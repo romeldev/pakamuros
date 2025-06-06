@@ -23,8 +23,9 @@ class RecibirCitaRequest extends FormRequest
      */
     public function rules()
     {   
-        $this->cita = RecibirCita::where('IdCuenta',$this->IdCuenta)->first();
+        
         $rules = [
+            'IdAtencion' => 'required',
             'IdReferenciaOrigen' => 'required',
             'CodigoIpressOrigen' => 'required',
             'IdServicio' => 'required',
@@ -50,6 +51,7 @@ class RecibirCitaRequest extends FormRequest
     {
         if( !$validator->fails() ) {
             $validator->after(function ($validator) {
+                $this->cita = RecibirCita::where('IdAtencion',$this->IdAtencion)->first();
 
                 if($this->cita) {
                     $validator->errors()->add('IdCuenta', 'La cuenta ya fue registrada');

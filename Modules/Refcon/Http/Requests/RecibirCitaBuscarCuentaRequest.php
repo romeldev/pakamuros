@@ -2,6 +2,7 @@
 
 namespace Modules\Refcon\Http\Requests;
 
+use App\Models\Atencion;
 use Illuminate\Foundation\Http\FormRequest;
 use Modules\Refcon\Models\RecibirCita;
 
@@ -36,8 +37,9 @@ class RecibirCitaBuscarCuentaRequest extends FormRequest
     {
         if( !$validator->fails() ) {
             $validator->after(function ($validator) {
-                
-                $this->cita = RecibirCita::where('IdCuenta',$this->IdCuenta)->first();
+                $atencion = Atencion::where('IdCuentaAtencion',$this->IdCuenta)->first();
+                //dd($at)
+                $this->cita = RecibirCita::where('IdAtencion',$atencion->IdAtencion)->first();
                 if($this->cita) {
                     $validator->errors()->add('IdCuenta', 'La cuenta ya fue registrada');
                 }

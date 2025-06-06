@@ -684,7 +684,11 @@ class Admision extends Atencion
 
         if($request->IdOrigenAtencion ==OrigenAtencion::CONSULTA_EXTERNA_REFERENCIA  && $request->IdTipoReferenciaOrigen == TipoReferencia::MINSA){
             if($request->IdEstadoReferencia == Estado::ACEPTADO){
-                $res = (new RecibirCita())->enviarByAtencion($this);
+                try {
+                    $res = (new RecibirCita())->enviarByAtencion($this);
+                } catch (\Exception $e) {
+                }
+               
             }
         }
     }

@@ -4,7 +4,6 @@ namespace Modules\Refcon\Models;
 
 use App\Models\ModelBase;
 use App\SIGH\Models\Common\Atencion;
-use App\SIGH\Models\Common\Medico;
 use Modules\Common\Models\Empleado;
 use App\SIGH\Models\Common\Servicio;
 use Carbon\Carbon;
@@ -19,7 +18,7 @@ class RecibirCita extends ModelBase {
     public $timestamps = false;
 
     protected $fillable = [
-        'IdCuenta',
+        'IdAtencion',
         'CodigoIpress',
         'IdReferencia',
         'NroReferencia',
@@ -32,12 +31,16 @@ class RecibirCita extends ModelBase {
     ];
 
     protected $casts = [
-        'IdCuenta' => 'integer',
+        'IdAtencion' => 'integer',
         'Fecha' => 'date',
         'IdServicio' => 'integer',
         'FechaRegistro' => 'datetime'
     ];
 
+    public function atencion()
+    {
+        return $this->belongsTo(Atencion::class, 'IdAtencion', 'IdAtencion');
+    }
 
     public function responsableMedico(){
         return $this->hasOne(ServicioResponsable::class, 'IdServicio', 'IdRecibirCita')
@@ -54,8 +57,8 @@ class RecibirCita extends ModelBase {
     }
 
     public function saveData($request){
-        //dd($request->all());
-        $this->IdCuenta = $request->IdCuenta;
+
+        $this->IdAtencion = $request->IdAtencion;
         $this->CodigoIpress = $request->CodigoIpressOrigen;
         $this->IdReferencia = $request->IdReferenciaOrigen;
         $this->NroReferencia = $request->NroReferenciaOrigen;
@@ -121,11 +124,11 @@ class RecibirCita extends ModelBase {
 
     }
 
-    public function enviarByAtencion(Atencion $atencion){
+    public function enviarByAtencion(Atencion $atencion){ // se usa desde la admision tambien
 
         $res = (new RefconServiceImpl())->recibirCita($atencion->buildTramaRecibirCita());
         
-        if(!$res['success']){
+        if($res['success']){
             $this->saveData(self::formatForm($atencion));
         }
         return $res;
@@ -136,9 +139,9 @@ class RecibirCita extends ModelBase {
         
         $trama = $atencion->buildTramaRecibirCita();
         $medicoEmpleado = $atencion->MedicoIngreso->Empleado;
-        //dd($trama);
+
         return (Object)[
-            'IdCuenta' => $atencion->IdCuentaAtencion,
+            'IdAtencion' => $atencion->IdAtencion,
             'CodigoIpressOrigen' => $trama['codUnicoDestino'],
             'IdReferenciaOrigen' => $trama['idReferencia'],
             'NroReferenciaOrigen' => $atencion->DatosAdicionales->NroReferenciaOrigen,

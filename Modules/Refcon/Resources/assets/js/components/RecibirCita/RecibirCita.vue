@@ -110,6 +110,7 @@ export default {
             tab: 'cita',
             form : new Form({
                 IdCuenta: null,
+                IdAtencion: null,
                 NroReferenciaOrigen: null,
                 IdReferenciaOrigen: null,
                 CodigoIpressOrigen: null,

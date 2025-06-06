@@ -125,7 +125,7 @@ class Cita extends ModelSIGH {
 
     public function citaRefcon()
     {
-        return $this->belongsTo(RecibirCita::class, 'IdAtencion', 'IdCuenta');
+        return $this->belongsTo(RecibirCita::class, 'IdAtencion', 'IdAtencion');
     }
 
     public function getFechaReferenciaAttribute()
