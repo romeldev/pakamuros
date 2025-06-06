@@ -18,7 +18,7 @@ export default {
     data() {
         return {
             statusOptions: [
-                { value: 'pending', text: 'PENDIENTE', color: '', icon: null },
+                { value: 'pending', text: 'PENDIENTE', color: 'grey darken-1', icon: null },
                 { value: 'processing', text: 'PROCESANDO', color: 'info', icon: null },
                 { value: 'success', text: 'ENVIADO', color: 'success', icon: null },
                 { value: 'failed', text: 'ERROR', color: 'error', icon: null },

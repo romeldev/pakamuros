@@ -56,6 +56,14 @@
                 ref="BtnHistoriaCe"
                 :EsAutor="_esAutor"
             />
+
+            <BtnEnvioRepositorio
+                class="mt-3"
+                ref="BtnEnvioRepositorio"
+                v-show="_tieneEgreso"
+                :IdAtencion="atencion.IdAtencion"
+                :FhirSync="egreso.FhirSync"
+            />
         </v-col>
     </v-row>
 </template>
@@ -68,6 +76,7 @@ import Interconsultas from '@moduleCommon/components/Interconsulta2/Index.vue'
 import BtnContrareferencia from '../../components/Egreso/BtnContrareferencia.vue'
 import BtnFua from '../../components/Egreso/BtnFua.vue'
 import BtnHistoriaCe from '../../components/Egreso/BtnHistoriaCe.vue'
+import BtnEnvioRepositorio from '../../components/Egreso/BtnEnvioRepositorio.vue'
 
 export default {
     components: {
@@ -76,6 +85,7 @@ export default {
         BtnContrareferencia,
         BtnFua,
         BtnHistoriaCe,
+        BtnEnvioRepositorio,
     },
 
     data() {

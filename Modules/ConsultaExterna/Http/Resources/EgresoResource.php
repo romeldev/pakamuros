@@ -33,6 +33,8 @@ class EgresoResource extends JsonResource
 
             'IdCondicionAlta' => $this->IdCondicionAlta,
             // 'IdReferencia' => $this->Referencia->IdReferencia, //no existe en prod
+
+            'FhirSync' => $this->FhirSync,
         ];
     }
 }

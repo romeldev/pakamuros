@@ -1,19 +1,19 @@
 export default {
     icon: "mdi-folder-account",
-    clave: "SI",
+    clave: "REPO",
     title: "Repositorio",
     items: [
         {
             icon: "mdi-cube",
-            title: "Recursos",
+            title: "Recursos (FHIR)",
             to: { name: "repositorio.resources" },
-            clave: "Fuas",
+            clave: "RECURSOS_FHIR",
         },
-        {
-            icon: "mdi-database",
-            title: "Servidores",
-            to: { name: "repositorio.servers" },
-            clave: "Fuas",
-        },
+        // {
+        //     icon: "mdi-database",
+        //     title: "Servidores",
+        //     to: { name: "repositorio.servers" },
+        //     clave: "Fuas",
+        // },
     ],
 };

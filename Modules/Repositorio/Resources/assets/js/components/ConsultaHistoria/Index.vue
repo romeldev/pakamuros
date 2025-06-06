@@ -6,19 +6,27 @@
         :fullscreen="$vuetify.breakpoint.smAndDown"
     >
         <template v-slot:activator="{ on, attrs }">
-
-            <v-badge
-                color="error"
-                :content="docsCount"
+            <!-- <v-badge
+                :color="showDocsCount? 'error': ''"
+                :content="showDocsCount? docsCount: null"
                 left
                 overlap
             >
                 <v-btn v-bind="attrs" v-on="on" icon :dark="btnDark">
                     <v-icon>mdi-folder-account</v-icon>
                 </v-btn>
+            </v-badge> -->
+            <v-badge
+                left
+                overlap
+                :color="_badgeIcon ? 'error' : ''"
+                :icon="_badgeIcon"
+                :title="_badgeTitle"
+            >
+                <v-btn v-bind="attrs" v-on="on" icon :dark="btnDark" title="CONSULTAR REPOSITORIO">
+                    <v-icon>mdi-folder-account</v-icon>
+                </v-btn>
             </v-badge>
-
-
         </template>
         <v-card outlined tile flat>
             <v-card-title>
@@ -38,12 +46,13 @@
                         :disabled="loading || disableInputSearch"
                     ></v-text-field>
                 </div>
-                <v-btn icon color="repositorio" @click="onSearch" :loading="loading" class="ml-2">
+                <v-btn icon color="repositorio" @click="onSearch" :disabled="loading" class="ml-2">
                     <v-icon>mdi-magnify</v-icon>
                 </v-btn>
 
-                total: {{ docsCount }}
-
+                <v-chip class="ml-5" label small color="repositorio" dark v-if="_hasDocs">
+                    {{ docsCount }} documentos
+                </v-chip>
 
                 <v-spacer></v-spacer>
                 <v-btn icon @click="close">
@@ -94,6 +103,11 @@ export default {
             type: Boolean,
             default: true,
         },
+
+        showBadgeCount: {
+            type: Boolean,
+            default: true,
+        },
     },
     components: {
         Docs,
@@ -132,7 +146,7 @@ export default {
         doc:{
             deep: true,
             handler(value) {
-                if(!value.bundle) {
+                if(value && !value.bundle) {
                     this.getBundle(value.bundle_id);
                 }
             },
@@ -168,6 +182,23 @@ export default {
             let windowHeight = this.$vuetify.breakpoint.height;
             return isMovil ? windowHeight - 70 : 0.8 * windowHeight;
         },
+
+        _hasDocs() {
+            return this.docsCount != null && this.docsCount > 0;
+        },
+
+        _badgeTitle() {
+            if (this.showBadgeCount) {
+                if(this._hasDocs) {
+                    return `${this.docsCount} documentos`;
+                }
+            }
+            return '';
+        },
+
+        _badgeIcon() {
+            return this.showBadgeCount && this._hasDocs ? "mdi-bell" : '';
+        },
     },
 
     methods: {
@@ -202,6 +233,8 @@ export default {
             this.form.page = 1;
             this.doc = null
             this.docs = [];
+            this.hasMore = false;
+            
             this.getDocs();
         },
 

@@ -136,6 +136,10 @@ export default {
             state.atencion.Egreso = value
         },
 
+        SET_EGRESO_SYNC_FHIR: (state, value) => {
+            state.atencion.Egreso.FhirSync = value
+        },
+
         SET_ANTECEDENTES: (state, value) => {
             state.atencion.Antecedentes = value
         },

@@ -14,7 +14,7 @@
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('repositorio')->group(function() {
-    Route::get('/', 'RepositorioController@index');
+    Route::post('/send', 'RepositorioController@send');
     Route::get('/resources', 'ResourceController@index');
     Route::get('/ips/docs', 'IpsController@docs');
     Route::get('/ips/bundle/{id}', 'IpsController@bundle');

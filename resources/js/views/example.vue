@@ -1,18 +1,14 @@
 <template>
     <div class="ma-3">
-        <v-btn @click="$refs.ConsentimientoTDPHC.open({
-
-        })">Open</v-btn>
-
-        <ConsentimientoTDPHC ref="ConsentimientoTDPHC" />
+        <ConsentimientoEHCR ref="ConsentimientoEHCR" />
     </div>
 </template>
 
 <script>
-import ConsentimientoTDPHC from '@moduleRepositorio/components/Consentimiento/ConsentimientoTDPHC.vue';
+import ConsentimientoEHCR from '@moduleRepositorio/components/Consentimiento/ConsentimientoEHCR.vue';
 export default {
     components: {
-        ConsentimientoTDPHC,
+        ConsentimientoEHCR,
     },
 
     data() {

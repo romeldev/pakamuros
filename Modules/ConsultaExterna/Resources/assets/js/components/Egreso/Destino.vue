@@ -146,12 +146,11 @@ import SelectEstablecimiento from '@moduleCommon/components/Select/SelectEstable
 import SolicitudHospForm from "@moduleCommon/components/SolicitudHosp/SolicitudHospForm.vue";
 import BtnFormatoCe from './BtnFormatoCe.vue';
 
-
 export default {
     components: {
         SelectEstablecimiento,
         SolicitudHospForm,
-        BtnFormatoCe,
+        BtnFormatoCe
     },
 
     props: {

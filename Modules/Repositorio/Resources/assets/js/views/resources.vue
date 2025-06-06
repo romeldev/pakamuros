@@ -7,15 +7,10 @@
           
             <v-spacer></v-spacer>
 
-
-            <v-btn icon
-                @click="$refs.ConsultaHistoria.open({nroDocumento: '72918104'})"
-                title="Consultar repositorio"
-                color="repositorio"
-            >
-                <v-icon>mdi-database-search</v-icon>
-            </v-btn>
-            <ConsultaHistoria ref="ConsultaHistoria" />
+            <ConsultaHistoria ref="ConsultaHistoria"
+                :initDocsCount="false"
+                :showBadgeCount="false"
+            />
         </v-card-title>
         <v-divider class="ma-0"></v-divider>
         <v-card-text>

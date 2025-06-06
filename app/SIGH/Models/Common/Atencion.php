@@ -68,6 +68,7 @@ use Modules\AnatoPatologia\Models\Solicitudes;
 use Modules\CentroQuirurgico\Models\Programacion as ProgramacionCqx;
 use Modules\Enfermeria\Models\EscalaAtencion;
 use Modules\Refcon\Models\Referencia;
+use Modules\Repositorio\Models\FhirSync;
 // use Modules\Topico\Models\DiagnosticoTopico;
 use Modules\Topico\Models\MotivoTopico;
 
@@ -382,6 +383,14 @@ class Atencion extends ModelSIGH
     // {
     //     $this->attributes['idFuenteFinanciamiento'] = $value;
     // }
+
+    public function fhirSync()
+    {
+        return $this->hasOne(FhirSync::class, 'entity_id', 'IdAtencion')
+            ->where('entity_type', 'Atencion')
+            ->where('res_type', 'Bundle:IPS')
+            ->withDefault();
+    }
 
     public function escalas()
     {
