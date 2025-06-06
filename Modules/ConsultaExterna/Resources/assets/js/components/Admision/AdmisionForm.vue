@@ -932,6 +932,7 @@ export default {
                 FechaReferencia: null, // (citas)
                 NroExpediente: null,
                 IdReferenciaOrigen: null,
+                IdEstadoReferencia: null,
 
                 IdProgramacion: null,
 
@@ -1172,6 +1173,7 @@ export default {
             this.form.FechaReferencia = data.FechaEnvio? this.$moment(data.FechaEnvio).format('YYYY-MM-DD'): null;
             this.form.EstablecimientoOrigen = `${data.IpressOrigen.Codigo} - ${data.IpressOrigen.Nombre}`
             this.form.IdReferenciaOrigen = data.IdReferencia
+            this.form.IdEstadoReferencia = data.Estado.IdEstado
         },
 
         removeReferencia(){

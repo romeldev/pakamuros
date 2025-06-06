@@ -18,7 +18,21 @@
             <td class="border-bottom">{{ cita.HoraFin }}</td>
             <td class="border-bottom">{{ cita.ApellidosNombres }}</td>
             <!--td class="border-bottom">{{ cita.NroHistoria }}</td-->
-            <td class="border-bottom">{{ cita.IdCuenta }}</td>
+            <td class="border-bottom">
+                {{ cita.IdCuenta }}
+                <template v-if="cita.EsOrigenReferencia">
+                    <v-icon small color="warning" v-if="cita.CitadoRefcon">mdi-alpha-r-circle-outline</v-icon>
+                    <v-btn @click="citarRefcon(cita)" 
+                        color="primary" dark icon small
+                        :loading="sending.includes(cita.IdCita)" 
+                        v-if="!cita.CitadoRefcon"
+                        title="Enviar"
+                    >
+                        <v-icon small>mdi-send</v-icon>
+                    </v-btn>
+                </template>
+                
+            </td>
             <td class="border-bottom">{{ cita.TipoFinanciamiento }}</td>
             <td class="border-bottom">
                 {{ $moment(cita.FechaSolicitud).format('DD-MM-YYYY') + ' ' + cita.HoraSolicitud }}
@@ -45,9 +59,45 @@ export default {
         RecibirCita
     },
 
+    data(){
+        return {
+            sending: [],
+        }
+    },
+
     methods: {
         goHojaFiliacion(IdPaciente) {
             window.open(`/archivoclinico/pacientes/${IdPaciente}/hoja-filiacion`, '_blank')
+        },
+
+        async citarRefcon(cita){
+            try {
+                this.sending.push(cita.IdCita)
+                const {data} = await axios.get(`/refcon/integracion/recibir-cita/${cita.IdAtencion}`)
+                if(!data.success){
+                    this.$toast('success', 'Citado en Refcon')
+                    const cita2 = this.citas.find(item => item.IdCita == cita.IdCita)               
+                    if(cita2) cita2.CitadoRefcon = true
+                }
+                else{
+                    const error = this.getErrors(data.data ?? '')
+                    this.$toast('warning', data.message+'<br>'+error)
+                }            
+            } catch (error) {
+                if(error.response.status == 422) this.$toast('error', error.response.data.errors.message[0])
+                else this.$toast('error', error)
+            }finally{
+                this.sending = this.sending.filter(x => x != cita.IdCita)
+            }
+        },
+
+        getErrors(data){
+            if(Array.isArray(data) &&
+                data.every(e => typeof e === 'object' && e !== null)){
+                    const items = data.map(e => `<li>${e.error}</li>`).join('')
+                    return `<ul>${items}</ul>`
+            }
+            return data
         },
     },
 

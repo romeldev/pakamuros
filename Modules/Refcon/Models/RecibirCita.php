@@ -3,6 +3,7 @@
 namespace Modules\Refcon\Models;
 
 use App\Models\ModelBase;
+use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Medico;
 use Modules\Common\Models\Empleado;
 use App\SIGH\Models\Common\Servicio;
@@ -86,6 +87,7 @@ class RecibirCita extends ModelBase {
         $this->ResponsableMedico->FechaNacimiento = $request->Medico['FechaNacimiento'];
         $this->ResponsableMedico->save();
 
+
     }
 
     public function saveResponsableRegistro(){
@@ -116,6 +118,49 @@ class RecibirCita extends ModelBase {
             $this->saveData($request);
         }
         return $res;
+
+    }
+
+    public function enviarByAtencion(Atencion $atencion){
+
+        $res = (new RefconServiceImpl())->recibirCita($atencion->buildTramaRecibirCita());
+        
+        if(!$res['success']){
+            $this->saveData(self::formatForm($atencion));
+        }
+        return $res;
+
+    }
+
+    public static function formatForm(Atencion $atencion){
+        
+        $trama = $atencion->buildTramaRecibirCita();
+        $medicoEmpleado = $atencion->MedicoIngreso->Empleado;
+        //dd($trama);
+        return (Object)[
+            'IdCuenta' => $atencion->IdCuentaAtencion,
+            'CodigoIpressOrigen' => $trama['codUnicoDestino'],
+            'IdReferenciaOrigen' => $trama['idReferencia'],
+            'NroReferenciaOrigen' => $atencion->DatosAdicionales->NroReferenciaOrigen,
+            'IdServicio' => $atencion->IdServicioIngreso,
+            'Fecha' => $atencion->FechaIngreso,
+            'Hora' => $atencion->HoraIngreso,
+            'Turno' => $trama['datosCita']['turno'],
+            'Trama' => $trama,
+            'Medico' => [
+                'IdEmpleado' => $medicoEmpleado->IdEmpleado,
+                'CodigoDocumento' => $medicoEmpleado->TipoDocumento->CodigoRefcon,
+                'NroDocumento' => $medicoEmpleado->NroDocumento,
+                'ApellidoPaterno' => $medicoEmpleado->ApellidoPaterno,
+                'ApellidoMaterno' => $medicoEmpleado->ApellidoMaterno,
+                'Nombres' => $medicoEmpleado->Nombres,
+                'CodigoProfesion' => $medicoEmpleado->TipoEmpleado->ProfesionRefcon->Codigo,
+                'CodigoColegio' => $medicoEmpleado->TipoEmpleado->ProfesionRefcon->CodigoColegio,
+                'CodigoSexo' => $medicoEmpleado->IdTipoSexo==1? 'M': ($medicoEmpleado->IdTipoSexo==2? 'F': null),
+                'FechaNacimiento' => $medicoEmpleado->FechaNacimiento,
+            ]
+
+        ];
 
     }
 

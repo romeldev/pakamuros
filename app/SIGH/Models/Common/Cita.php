@@ -8,6 +8,7 @@ use App\SIGH\Models\Maestra\Especialidad;
 use Carbon\Carbon;
 use Modules\Facturacion\Models\CatalogoServicio;
 use App\SIGH\Models\ConsultaExterna\AtencionCe;
+use Modules\Refcon\Models\RecibirCita;
 
 class Cita extends ModelSIGH {
 
@@ -120,6 +121,11 @@ class Cita extends ModelSIGH {
 
     public function producto(){
         return $this->belongsTo(CatalogoServicio::class, 'IdProducto', 'IdProducto');
+    }
+
+    public function citaRefcon()
+    {
+        return $this->belongsTo(RecibirCita::class, 'IdAtencion', 'IdCuenta');
     }
 
     public function getFechaReferenciaAttribute()

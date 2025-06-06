@@ -432,7 +432,7 @@ export default {
 
         submited({ action, item }) {
             // this.getCitas(item.IdProgramacion)
-            this.$emit('submited', { action, item })
+            //this.$emit('submited', { action, item })  /* SE COMENTÓ SOCKETS YA DIBUJA LA CITA DADA NO SE NECESITA RECARGAR */
             /*HGJ-PENDIENTE POR OPTIMIZAR*/
             // console.log({ action, item })
             // if (action == 'create') {

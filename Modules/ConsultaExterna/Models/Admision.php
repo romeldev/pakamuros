@@ -9,6 +9,7 @@ use App\SIGH\Models\Common\AtencionDiagnostico;
 use App\SIGH\Models\Common\Parametro;
 use App\SIGH\Models\Common\Receta;
 use App\SIGH\Models\Common\RecetaDetalle;
+use App\SIGH\Models\Maestra\OrigenAtencion;
 use App\SIGH\Models\Maestra\SubClasificacionDx;
 use App\SIGH\Models\Maestra\TipoReferencia;
 use Carbon\Carbon;
@@ -22,6 +23,8 @@ use Modules\Facturacion\Models\PuntoCarga;
 use Modules\Facturacion\Models\ServicioDespacho;
 use Modules\Facturacion\Models\ServicioFinanciamiento;
 use Modules\Facturacion\Models\ServicioPago;
+use Modules\Refcon\Models\Maestro\Estado;
+use Modules\Refcon\Models\RecibirCita;
 use Modules\SISPRO\Models\Rc\Rc24;
 
 class Admision extends Atencion
@@ -150,6 +153,9 @@ class Admision extends Atencion
 
         // con orden externa
         $this->saveProcedimientosAdmision($request);
+
+        // citar refcon
+        $this->citarRefcon($request);
 
         return $this;
     }
@@ -671,6 +677,15 @@ class Admision extends Atencion
             $this->admisionProcedimientos()->delete();
             $this->atencionDiagnosticos()->delete();
             $this->admisionDiagnosticos()->delete();
+        }
+    }
+
+    public function citarRefcon($request){
+
+        if($request->IdOrigenAtencion ==OrigenAtencion::CONSULTA_EXTERNA_REFERENCIA  && $request->IdTipoReferenciaOrigen == TipoReferencia::MINSA){
+            if($request->IdEstadoReferencia == Estado::ACEPTADO){
+                $res = (new RecibirCita())->enviarByAtencion($this);
+            }
         }
     }
 }
