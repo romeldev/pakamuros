@@ -1,39 +1,17 @@
 <template>
     <div>
-        <ResourceList ref="ResourceList"
-            @click:crud="$refs.ResourceForm.openForm($event)"
-            :readMode="readMode"
-            
-            :atencion="atencion"
-            :diagnosticos="diagnosticos"
-            :IdServicio="IdServicio"
-            :IdMedico="IdMedico"
+        <ResourceList ref="ResourceList" @click:crud="$refs.ResourceForm.openForm($event)" :readMode="readMode"
+            :isMinimizado="isMinimizado" :atencion="atencion" :diagnosticos="diagnosticos" :IdServicio="IdServicio"
+            :IdMedico="IdMedico" :SecuenciaEstancia="SecuenciaEstancia" :IdEvolucion="IdEvolucion" :items="items"
+            :loading="loading" :evoluciones="evoluciones" :tiposReceta="TiposReceta" :byTypeReceta="byTypeReceta"
+            :IdTipoRecetaAtencion="IdTipoRecetaAtencion" :title="title" />
 
-            :SecuenciaEstancia="SecuenciaEstancia"
-            :IdEvolucion="IdEvolucion"
-
-            :items="items"
-            :loading="loading"
-
-            :evoluciones="evoluciones"
-
-            :tiposReceta="TiposReceta"
-            :byTypeReceta="byTypeReceta"
-            :IdTipoRecetaAtencion="IdTipoRecetaAtencion"
-            :title="title"
-        />
-
-        <ResourceForm ref="ResourceForm"
-            @submited="$refs.ResourceList.updateItem($event)"
-            :atencion="atencion"
-            :diagnosticos="diagnosticos"
-            @generaTicket="$refs.ResourceList.generaTicket($event)"
-            @generaPrescripcion="$refs.ResourceList.generaPrescripcion($event)"
-            :IdServicio="IdServicio"
-            :IdFarmacia="IdFarmacia"
-
-            :tiposReceta="TiposReceta"
-        />
+        <ResourceForm ref="ResourceForm" @submited="$refs.ResourceList.getData($event)" :atencion="atencion"
+            :diagnosticos="diagnosticos" @generaTicket="$refs.ResourceList.generaTicket($event)"
+            @generaPrescripcion="$refs.ResourceList.generaPrescripcion($event)" :IdServicio="IdServicio"
+            @update:isMinimizado="$refs.ResourceList.onMinimizado($event)"
+            :IdFarmacia="IdFarmacia" :isMinimizado="isMinimizado"
+            :tiposReceta="TiposReceta" />
     </div>
 </template>
 
@@ -44,12 +22,12 @@ import ResourceList from './RecetaList.vue'
 export default {
     props: {
         readMode: { type: Boolean, default: false },
-        atencion: { type: Object, default: () => {} },
+        atencion: { type: Object, default: () => { } },
         diagnosticos: { type: Array, default: () => [] },
         IdServicio: { type: Number },
         IdMedico: { type: Number },
 
-        SecuenciaEstancia: { type: Object, default: () => {} },
+        SecuenciaEstancia: { type: Object, default: () => { } },
         IdEvolucion: { type: Number },
 
 
@@ -61,8 +39,8 @@ export default {
         evoluciones: { type: Array, default: () => [] },
 
         byTypeReceta: { type: Boolean, default: false },
-        IdTipoRecetaAtencion: { type: Number},
-        title: { type:String }
+        IdTipoRecetaAtencion: { type: Number },
+        title: { type: String }
 
     },
 
@@ -77,10 +55,10 @@ export default {
             loadedMeta: false
         }
     },
-    
-    async created(){
+
+    async created() {
         if (this.byTypeReceta || this.IdTipoRecetaAtencion) await this.getMeta()
-        
+
     },
 
     methods: {
@@ -98,13 +76,16 @@ export default {
                 const { data } = await axios.get("/common", { params });
                 this.TiposReceta = data;
                 this.loadedMeta = true;
-                
+
             } catch (error) {
                 this.$toast("error", error.message);
             } finally {
                 this.loadingMeta = false;
             }
         },
-    }
+    },
+ 
+
+
 }
 </script>

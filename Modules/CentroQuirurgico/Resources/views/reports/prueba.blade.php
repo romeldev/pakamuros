@@ -66,51 +66,51 @@
                 @endforeach
             </td>
         </tr>
-         @foreach ($reporteAnestesiologo->programacion->reporteCirujano as $reporteCirujano)
-        <tr>
-            <td colspan="2" class="bg-grey">CIRUGÍA PROPUESTA:</td>
-            <td colspan="6">
-                @foreach ($cirugiasPropuestas as $detalle)
-                    {{ $detalle->Procedimiento->Codigo . ': ' . $detalle->Procedimiento->Nombre }}<br>
-                @endforeach
-            </td>
-        </tr>
-        <tr>
-            <td colspan="4" class="bg-grey">ANETESIA</td>
-            {{-- <td colspan="2"></td> --}}
-            <td colspan="4" class="bg-grey">CIRUGÍA</td>
-        </tr>
-        <tr>
-            <td colspan="2" class="bg-grey">INICIO</td>
-            <td colspan="2">
-                @if ($reporteAnestesiologo->InicioAnestesia)
-                    {{ $reporteAnestesiologo->InicioAnestesia->format('d/m/Y H:i ') }}
-                @else
-                    No disponible
-                @endif
-            </td>
-            <td colspan="2" class="bg-grey">INICIO</td>
-            <td colspan="2">
-            {{ $reporteCirujano->InicioCirugia ? $reporteCirujano->InicioCirugia->format('d/m/Y H:i') : 'No disponible' }}
+        @foreach ($reporteAnestesiologo->programacion->reporteCirujano as $reporteCirujano)
+            <tr>
+                <td colspan="2" class="bg-grey">CIRUGÍA PROPUESTA:</td>
+                <td colspan="6">
+                    @foreach ($cirugiasPropuestas as $detalle)
+                        {{ $detalle->Procedimiento->Codigo . ': ' . $detalle->Procedimiento->Nombre }}<br>
+                    @endforeach
+                </td>
+            </tr>
+            <tr>
+                <td colspan="4" class="bg-grey">ANETESIA</td>
+                {{-- <td colspan="2"></td> --}}
+                <td colspan="4" class="bg-grey">CIRUGÍA</td>
+            </tr>
+            <tr>
+                <td colspan="2" class="bg-grey">INICIO</td>
+                <td colspan="2">
+                    @if ($reporteAnestesiologo->InicioAnestesia)
+                        {{ $reporteAnestesiologo->InicioAnestesia->format('d/m/Y H:i ') }}
+                    @else
+                        No disponible
+                    @endif
+                </td>
+                <td colspan="2" class="bg-grey">INICIO</td>
+                <td colspan="2">
+                    {{ $reporteCirujano->InicioCirugia ? $reporteCirujano->InicioCirugia->format('d/m/Y H:i') : 'No disponible' }}
 
-            </td>
-        </tr>
-        <tr>
-            <td colspan="2" class="bg-grey">FIN</td>
-            <td colspan="2">
-                @if ($reporteAnestesiologo->FinAnestesia)
-                    {{ $reporteAnestesiologo->FinAnestesia->format('d/m/Y H:i ') }}
-                @else
-                    No disponible
-                @endif
-            </td>
-            <td colspan="2" class="bg-grey">FIN</td>
-            <td colspan="2">
-                   {{ $reporteCirujano->FinCirugia ? $reporteCirujano->FinCirugia->format('d/m/Y H:i') : 'No disponible' }}
-               
-            </td>
-        </tr>
-           @endforeach
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2" class="bg-grey">FIN</td>
+                <td colspan="2">
+                    @if ($reporteAnestesiologo->FinAnestesia)
+                        {{ $reporteAnestesiologo->FinAnestesia->format('d/m/Y H:i ') }}
+                    @else
+                        No disponible
+                    @endif
+                </td>
+                <td colspan="2" class="bg-grey">FIN</td>
+                <td colspan="2">
+                    {{ $reporteCirujano->FinCirugia ? $reporteCirujano->FinCirugia->format('d/m/Y H:i') : 'No disponible' }}
+
+                </td>
+            </tr>
+        @endforeach
         @php
             $diagnosticos = collect();
 
@@ -199,42 +199,30 @@
         @endforeach
 
         <tr>
-            <td colspan="8" class="bg-grey">NOTA ANESTESIOLÓGICA</td>
+            <td colspan="8" class="bg-grey">NOTA ANESTESIOLÓGICA </td>
         </tr>
-
-
-        @foreach ($reporteAnestesiologo->notasQuirurgicas as $nota)
+        @if ($reporteAnestesiologo->notasQuirurgicas)
             <tr>
                 <td colspan="2" class="bg-grey">DATOS OBJETIVOS</td>
-                <td colspan="6">
-                    {{ $nota->DatosObjetivos }}
-                </td>
+                <td colspan="6">{{ $reporteAnestesiologo->notasQuirurgicas->DatosObjetivos }}</td>
             </tr>
-        @endforeach
-        @foreach ($reporteAnestesiologo->notasQuirurgicas as $nota)
             <tr>
                 <td colspan="2" class="bg-grey">DATOS SUBJETIVOS</td>
-                <td colspan="6">
-                    {{ $nota->DatosSubjetivos }}
-                </td>
+                <td colspan="6">{{ $reporteAnestesiologo->notasQuirurgicas->DatosSubjetivos }}</td>
             </tr>
-        @endforeach
-        @foreach ($reporteAnestesiologo->notasQuirurgicas as $nota)
             <tr>
                 <td colspan="2" class="bg-grey">APRECIACIÓN</td>
-                <td colspan="6">
-                    {{ $nota->Apreciacion }}
-                </td>
+                <td colspan="6">{{ $reporteAnestesiologo->notasQuirurgicas->Apreciacion }}</td>
             </tr>
-        @endforeach
-        @foreach ($reporteAnestesiologo->notasQuirurgicas as $nota)
             <tr>
                 <td colspan="2" class="bg-grey">PLAN PREANESTÉSICA</td>
-                <td colspan="6">
-                    {{ $nota->PlanPreanestesica }}
-                </td>
+                <td colspan="6">{{ $reporteAnestesiologo->notasQuirurgicas->PlanPreanestesica }}</td>
             </tr>
-        @endforeach
+        @else
+            <tr>
+                <td colspan="8" class="text-center text-muted">No hay nota quirúrgica disponible.</td>
+            </tr>
+        @endif
         <tr>
             <td colspan="2" class=" bg-grey">INDUCCIÓN</td>
             <td colspan="2" class=" bg-grey">MANTENIMIENTO</td>

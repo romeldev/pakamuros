@@ -51,7 +51,11 @@ class ReporteAnestesiologoController extends Controller
             return new ReporteAnestesiologoResource($anestesiologo);
         } catch (\Exception $e) {
             DB::rollBack();
-            return response()->json($e->getMessage(), 500);
+            return response()->json([
+                'error' => true,
+                'message' => $e->getMessage()
+            ], 400); // Puedes usar 400 (Bad Request) o 422
+            //  return response()->json($e->getMessage(), 500);
         }
     }
 

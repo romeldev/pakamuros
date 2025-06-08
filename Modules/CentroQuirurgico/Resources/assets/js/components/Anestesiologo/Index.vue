@@ -2,7 +2,7 @@
   <div>
      <ResourceForm ref="ResourceForm" @submited="$refs.ResourceList.updateItem($event)" :IdAtencion="IdAtencion" :IdProgramacion="programacionCqx.IdProgramacion" />
     <ResourceEdit ref="ResourceEdit" @click:crud="handleCrud" @submited="$refs.ResourceList.updateItem($event)" :IdProgramacion="programacionCqx.IdProgramacion" />
-    <ResourceList ref="ResourceList" @click:crud="handleCrud"    :IdProgramacion="programacionCqx.IdProgramacion"
+    <ResourceList ref="ResourceList" @click:crud="handleCrud"    :IdProgramacion="programacionCqx.IdProgramacion" 
      @submited="submited" :readMode="readMode" />
   </div>
 </template>

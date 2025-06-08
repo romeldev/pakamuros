@@ -6,7 +6,8 @@
                 v-if="!readMode && !byTypeReceta"
             >
             <v-icon left>mdi-plus</v-icon>
-            Nuevo
+             {{ formMinimizado ? 'Monitoreo en proceso' : 'Nuevo' }}
+            
         </v-btn>
         <v-menu offset-y v-if="!readMode && byTypeReceta">
             <template v-slot:activator="{ attrs, on }">
@@ -40,6 +41,7 @@ export default {
         tiposReceta: { type: Array, default: () => [] },
         readMode: { type: Boolean, default: false },
         IdTipoRecetaAtencion: { type: Number},
+        formMinimizado: { type: Boolean, default: false },
     },
 
     components: {
