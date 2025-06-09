@@ -9,7 +9,7 @@
                 @submited="handleDestinoAtencion"
             />
 
-            <BtnContrareferencia
+            <!-- <BtnContrareferencia
                 class="mt-3"
                 v-show="_tieneEgreso && _codigoDestino === 'C'"
                 :IdCuenta="atencion.IdCuenta"
@@ -17,7 +17,7 @@
                 ref="BtnContrareferencia"
                 @submited="handleContrareferenciaForm"
                 :EsAutor="_esAutor"
-            />
+            /> -->
 
             <BtnFua
                 class="mt-3"
@@ -27,8 +27,6 @@
                 :IdCuenta="atencion.IdCuenta"
                 :Fua="fua"
                 :CodigoDestino="_codigoDestino"
-                :IdContrareferencia="contrareferencia.IdSolicitud"
-                :IdReferencia="referencia.IdSolicitud"
                 :EsAutor="_esAutor"
             />
 
@@ -37,7 +35,7 @@
                 v-show="_tieneEgreso"
                 :IdCuenta="atencion.IdCuenta"
                 :IdAtencion="atencion.IdAtencion"
-                :HistoriaCe="historiaCe"
+                :ReporteTopico="reporteTopico"
                 ref="BtnHistoriaCe"
                 :EsAutor="_esAutor"
             />
@@ -79,7 +77,7 @@ export default {
             referencia: (state) => state.topico.atencion.referencia || {},
             fua: (state) => state.topico.atencion.fua,
             egreso: (state) => state.topico.atencion.atencion.Egreso,
-            historiaCe: (state) => state.topico.atencion.historiaCe,
+            reporteTopico: (state) => state.topico.atencion.reporteTopico,
 
             recetasFarm: (state) => state.topico.atencion.recetasFarm,
             recetasServ: (state) => state.topico.atencion.recetasServ,

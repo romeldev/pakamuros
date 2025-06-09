@@ -88,9 +88,9 @@
             <td colspan="2" rowspan="2" class="text-center">{{ $contrareferencia->NroReferenciaOrigen }}</td>
         </tr>
         <tr>
-            <td class="text-center">{{ $contrareferencia->FechaRegistro->format('Y') }}</td>
-            <td class="text-center">{{ $contrareferencia->FechaRegistro->format('m') }}</td>
             <td class="text-center">{{ $contrareferencia->FechaRegistro->format('d') }}</td>
+            <td class="text-center">{{ $contrareferencia->FechaRegistro->format('m') }}</td>
+            <td class="text-center">{{ $contrareferencia->FechaRegistro->format('Y') }}</td>
         </tr>
         {{-- Código IPRESS --}}
         <tr>

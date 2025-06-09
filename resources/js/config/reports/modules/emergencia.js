@@ -41,5 +41,15 @@ export default {
             clave: "ID_Emergencia",
             color: "",
         },
+        
+        {
+            icon: "mdi-file-document-multiple",
+            title: "Ingresos Triaje",
+            to: {
+                name: "emer.reportes.ingresos",
+            },
+            clave: "ID_EmergenciaTriaje",
+            color: "",
+        },
     ],
 };

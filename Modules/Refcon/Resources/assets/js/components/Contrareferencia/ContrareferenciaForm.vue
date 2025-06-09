@@ -25,10 +25,11 @@
                                 @keyup.enter="form.IdSolicitud? null: buscarCuenta()"
                                 :clearable="clearable"
                                 :readonly="readonly"
+                                maxlength="8"
                             >
                                 <template #append>
                                     <v-icon @click="buscarCuenta()" v-if="!form.IdAtencion" :disabled="action!=='create'">mdi-magnify</v-icon>
-                                    <v-icon @click="resetForm()" v-if="form.IdAtencion && action=='create'">mdi-delete-empty-outline</v-icon>
+                                    <v-icon @click="resetForm()" v-if="form.IdAtencion && action=='create'" color="error">mdi-close</v-icon>
                                 </template>
                             </v-text-field>
                         </div>

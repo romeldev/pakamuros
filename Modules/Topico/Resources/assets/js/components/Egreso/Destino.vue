@@ -63,7 +63,7 @@
                             type="date" :clearable="!readonly"
                             label="Próxima Cita"
                             v-model="form.ProximaCita"
-                            hide-details="auto"
+                            hide-details="auto" :min="minDate"
                             :error="form.errors.has('ProximaCita')"
                             :error-messages="form.errors.get('ProximaCita')"
                             :readonly="readonly"
@@ -128,7 +128,17 @@
                 </v-row>
             </v-card-text>
             <v-card-actions>
-                <BtnFormatoCe />
+                <v-alert
+                        v-if="form.errors.has('Diagnosticos')"
+                        type="error" dense text class="ml-3 mb-0"
+                    >
+                        {{ form.errors.get('Diagnosticos') }}
+                    </v-alert>
+                <!-- <BtnFormatoCe /> -->
+                <v-btn color="topico" v-if="form.TieneEgreso" @click="generateHojaAtencion()">
+                    <v-icon left>mdi-printer</v-icon>
+                    REPORTE
+                </v-btn>
                 <v-spacer></v-spacer>
                 <v-btn
                     @click="onDelete()"
@@ -156,8 +166,8 @@
                 </v-btn>
             </v-card-actions>
     
-            <span v-if="form.errors.has('Diagnosticos')" class="text-caption red--text ml-3 font-weight-bold">{{
-                    form.errors.get('Diagnosticos') }}</span>
+            <!-- <span v-if="form.errors.has('Diagnosticos')" class="text-caption red--text ml-3 font-weight-bold">{{
+                    form.errors.get('Diagnosticos') }}</span> -->
     
             <SolicitudHospForm ref="frmRef"></SolicitudHospForm>
         </v-card>
@@ -214,6 +224,7 @@ export default {
 
             autoloadEstabOnlyOnce: true,
             synchronizingFua: false,
+            minDate: new Date().toISOString().substr(0, 10),
         }
     },
 
@@ -280,6 +291,10 @@ export default {
         changeDestino() {
             this.form.IdCondicionAlta = null
         },
+        generateHojaAtencion() {
+            // window.open(`/topico/atenciones/${this.atencion.IdAtencion}/hoja-atencion`, '_blank')
+            window.open(`/topico/reportes/${this.Atencion.IdAtencion}/formato`, '_blank')
+        },
 
         async onSave() {
             try {
@@ -306,7 +321,7 @@ export default {
                 this.$store.commit('topico/atencion/SET_EGRESO', data.data)
                 this.$toast('info', 'Egreso Revertido!')
 
-                this.$store.commit('topico/atencion/SET_HISTORIA_CE', {})
+                this.$store.commit('topico/atencion/SET_INFORME_TOPICO', {})
 
                 this.$emit('submited', {action: 'delete' })
             } catch (error) {

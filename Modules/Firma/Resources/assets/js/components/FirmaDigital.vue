@@ -10,12 +10,13 @@
                 <v-icon class="mr-2" large color="red darken-3">{{icon}}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
-                <v-btn icon @click="close()"
+                <v-btn fab dark x-small color="error" @click="close()"
                     v-if="_canClose"
                 >
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
+            <v-divider class="ma-0"></v-divider>
             <v-card-text class="pt-3">
                 <v-container style="height: 150px;">
                     <v-row

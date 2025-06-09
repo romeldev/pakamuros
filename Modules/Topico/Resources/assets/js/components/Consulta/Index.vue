@@ -22,7 +22,7 @@
         </v-card-text>
         <v-divider class="ma-0"></v-divider>
         <v-card-actions>
-            <span v-if="form.Motivo != null" class="orange--text font-weight-medium">Nuevos cambios en la información...</span>
+            <span v-if="dataChanged" class="orange--text font-weight-medium">Nuevos cambios en la información...</span>
             <v-spacer></v-spacer> 
             <v-btn class="primary" @click="onSave()" :loading="saving" :disabled="readonly"
                 :class="{ 'heartbeat-chip': dataChanged }">Guardar</v-btn>
@@ -36,7 +36,7 @@ export default {
     props: {
         readonly: { type: Boolean },
         atencion: { type: Object },
-        // IdAtencion: {type: Number}
+        Motivo: {type: String}
     },
 
     data() {
@@ -59,79 +59,56 @@ export default {
             return JSON.stringify(this.form.data()) !== JSON.stringify(this.formData)
         }
     },
-    created() {
-        // Inicializa formData cuando se crea el componente
-        this.formData = JSON.stringify(this.form.data());
-    },
-    watch: {
-        // Carga los datos cuando cambia la atención
-        atencion: {
-        immediate: true,
-        deep: true,
-        handler(newVal) {
-            if (newVal?.IdAtencion) {
-                this.form.IdAtencion = newVal.IdAtencion;
-                this.loadMotivo();
-            }
-        },
-    },
-    },
-    methods: {
-        async loadMotivo() {
-            try {
-                const response = await axios.get(`/topico/atenciones/${this.atencion.IdAtencion}/consulta`);
-                
-                // Asegúrate de acceder a la estructura correcta de la respuesta
-                const responseData = response.data.data || response.data;
-                
-                console.log("Datos recibidos:", responseData); // Para depuración
-                
-                // Asigna los valores al formulario
-                this.form.IdMotivo = responseData.IdMotivo;
-                this.form.IdAtencion = responseData.IdAtencion; // Usar directamente IdAtencion de la respuesta
-                this.form.Motivo = responseData.Motivo;
-                
-                // Guarda el estado inicial para comparar cambios
-                this.formData = JSON.stringify(this.form.data());
-                
-            } catch (error) {
-                console.error("Error al cargar el motivo:", error);
-                // Inicializa con valores vacíos si hay error
-                this.form.reset();
-                this.formData = JSON.stringify(this.form.data());
+        watch: {
+        dataChanged: {
+            inmediate: true,
+            handler(value) {
+                this.$store.commit('topico/atencion/SET_CAN_NAV_TOPICO', !value)
             }
         },
 
+        atencion: {
+            immediate: true,
+            deep: true,
+            handler(value) {
+                if (value) {
+                    this.formData = {
+                        Motivo: value?.Motivo || ''
+                    }
+
+                    console.warn(this.formData)
+
+                    this.form.fill(JSON.parse(JSON.stringify(this.formData)))
+                }
+            }
+        }
+    },
+    methods: {
 
         // Guarda los cambios en la API
         async onSave() {
             try {
-                this.saving = true;
+                this.saving = true
                 this.form.IdAtencion = this.atencion.IdAtencion;
-                console.log("Enviando:", this.form.data());
-                const { data } = await this.form.submit(
-                    "patch",
-                    `/topico/atenciones/${this.atencion.IdAtencion}/consulta`
-                );
-
-                this.$toast('success', "¡Motivo actualizado!");
-                this.$emit("saved", data);
-                
-                // Opción 1: Recargar desde el servidor (recomendado)
-                await this.loadMotivo();
-                
-                // Opción 2: Actualizar localmente si el backend devuelve los datos completos
-                // this.form.fill(data); 
-                // this.formData = JSON.stringify(this.form.data());
-                
+                const { data } = await this.form.put(`/topico/atenciones/${this.atencion.IdAtencion}/consulta`)
+                // this.$store.commit('topico/atencion/SET_MOTIVO', data.data)
+                this.$store.commit('topico/atencion/SET_MOTIVO', data.data.Motivo);
+            
+            // 2. Actualizar los datos locales para resetear dataChanged
+            this.formData = {
+                Motivo: data.data.Motivo || '' // Asume que data.data contiene { Motivo: "valor" }
+            };
+            
+            // 3. Resetear el formulario con los nuevos valores
+            this.form.fill(JSON.parse(JSON.stringify(this.formData)));
+                this.$toast('success', 'Datos de consulta guardados!')
             } catch (error) {
-                this.$toast('error',
-                    error.response?.data?.message || "Error al guardar el motivo"
-                );
+                console.error(error.message)
+                this.$toast('error', 'Ocurrió un error al guardar datos de la consulta')
             } finally {
-                this.saving = false;
+                this.saving = false
             }
-        },
+        }
     }
 }
 </script>

@@ -17,7 +17,7 @@ class MotivoTopicoRequest extends FormRequest
         $this->atencion = $this->route('atencion');
 
         $rules = [
-            'Motivo' => 'required',
+            'Motivo' => 'required|min:10|max:1000',
         ];
 
         return $rules;

@@ -55,7 +55,7 @@ class SolicitudesController extends Controller
             $solicitud->Estado = $request->Estado;
             $solicitud->FechaRegistro = now()->format('Y-m-d H:i');
             $idServicio = $request->IdServicioIngreso;
-            if ($idServicio == 324) {
+            if ($idServicio == 1) {
                 $solicitud->IdUsuario = $request->IdUsuario;
             } else {
                 $solicitud->IdUsuario = auth()->id();
@@ -360,18 +360,27 @@ class SolicitudesController extends Controller
     }
     public function buscarPorCodigo(Request $request)
     {
-        // Obtén el código de barras desde la solicitud
         $codigo = $request->query('codigo');
+        $correlativo = $request->query('correlativo');
 
-        \Log::info('Código recibido:', ['codigo' => $codigo]); // Para depuración
+        \Log::info('Parámetros recibidos:', [
+            'codigo' => $codigo,
+            'correlativo' => $correlativo
+        ]);
 
-        if (empty($codigo)) {
-            return response()->json(['error' => 'El código no puede estar vacío'], 400);
+        if (empty($codigo) && empty($correlativo)) {
+            return response()->json(['error' => 'Debe proporcionar un código o correlativo'], 400);
         }
 
-        $solicitud = DB::table('sigh.dbo.AnatoSolicitudes')
-            ->where('CodigoMuestra', $codigo)
-            ->first();
+        $query = DB::table('sigh.dbo.AnatoSolicitudes');
+
+        if ($codigo) {
+            $query->where('CodigoMuestra', $codigo);
+        } elseif ($correlativo) {
+            $query->where('Correlativo', $correlativo);
+        }
+
+        $solicitud = $query->first();
 
         if ($solicitud) {
             return response()->json($solicitud);

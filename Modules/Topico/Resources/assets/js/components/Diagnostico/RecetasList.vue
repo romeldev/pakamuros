@@ -36,25 +36,13 @@
                 class="elevation-0"
               >
                 <!-- Columna del diagnóstico (agrupador) -->
-                <template v-slot:[`item.Dx`]="{ item }">
-                  <div class="d-flex align-center">
-                    <v-chip small outlined rounded class="mr-2">{{ item.IdReceta }}</v-chip>
-                    <span>{{ item.Fecha }} - {{ item.PuntoCarga }}</span>
+                <template v-slot:[`item.PuntoCarga`]="{ item }">
+                  <div class="d-flex align-center justify-center">
+                    <!-- <v-chip small outlined rounded class="mr-2">{{ item.IdReceta }}</v-chip> -->
+                    <span>{{ item.PuntoCarga.Descripcion }}</span>
                   </div>
                 </template>
-
-                <!-- Acciones solo para la fila principal -->
-                <!-- <template v-slot:[`item.actions`]="{ item }">
-                  <v-btn 
-                    :disabled="readonly" 
-                    icon small 
-                    @click="onSubmit(item)" 
-                    title="Seleccionar diagnóstico"
-                  >
-                    <v-icon>mdi-hand-pointing-right</v-icon>
-                  </v-btn>
-                </template> -->
-
+                
                 <!-- Área expandida con los detalles -->
                 <template v-slot:expanded-item="{ headers, item }">
                   <td :colspan="headers.length" class="pa-2 grey lighten-4">
@@ -132,9 +120,10 @@ export default {
             expanded: [],  // Para controlar qué filas están expandidas
 
             headers: [
-                  { text: 'N° Receta', value: 'IdReceta', width: '30%', align: 'center'  },
-                  { text: 'Fecha Receta', value: 'Fecha', width: '55%', align: 'center'  },
-                  { text: '', value: 'actions', width: '15%', align: 'center' }
+                  { text: 'N° Receta', value: 'IdReceta', align: 'center'  },
+                  { text: 'Fecha Receta', value: 'Fecha', align: 'center'  },
+                  { text: 'Punto Carga', value: 'PuntoCarga', align: 'center'  },
+                  { text: '', value: 'actions', align: 'center' }
                 ]
         }
     },
@@ -145,22 +134,24 @@ export default {
         
         // Ordenar las recetas por IdReceta descendente
         const recetasOrdenadas = [...this.items]
-          .sort((a, b) => b.IdReceta - a.IdReceta);
+          .sort((a, b) => parseInt(b.IdReceta) - parseInt(a.IdReceta));
 
-        // Agrupar manteniendo la estructura receta -> detalles
+        // 2. Agrupar manteniendo la estructura receta -> detalles
         recetasOrdenadas.forEach((receta, idx) => {
           const key = receta.IdReceta || 'sin-receta';
           
           if (!grupos[key]) {
             grupos[key] = {
               ...receta,
-              detalles: receta.Detalles || [], // Mantener los detalles originales
+              detalles: receta.Detalles || [],
               uniqueKey: `receta-${key}-${idx}`,
             };
           }
         });
         
-        return Object.values(grupos);
+        // 3. Convertir a array y ordenar nuevamente por si acaso
+        return Object.values(grupos)
+          .sort((a, b) => parseInt(b.IdReceta) - parseInt(a.IdReceta));
       }
     },
 

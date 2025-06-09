@@ -54,6 +54,17 @@
                             :readonly="readonly"
                             :clearable="clearable"
                         ></v-autocomplete>
+                        <!-- Mensaje de error personalizado -->
+                        <v-alert
+                            v-if="errorMessage"
+                            type="error"
+                            dense
+                            outlined
+                            class="mt-2"
+                        >
+                            No hay camas disponibles en el servicio seleccionado. 
+                            Coordine con Enfermería para solicitar un préstamo o liberar una cama.
+                        </v-alert>
                     </v-col>
 
                     <!-- IdDiagnostico -->
@@ -122,6 +133,7 @@ export default {
             }),
 
             action: null,
+            errorMessage: '', // Para almacenar el mensaje de error
         }
     },
 
@@ -172,6 +184,7 @@ export default {
         async openForm({action, item}){
             this.form.clear()
             this.form.reset()
+            this.errorMessage = ''; 
             this.dialog = true
             this.action = action
 
@@ -190,13 +203,15 @@ export default {
             this.form.clear()
             this.form.reset()
             this.action = null,
-            this.dialog = false
+            this.dialog = false,
+            this.errorMessage = ''; 
         },
 
         async onSubmit() {
             try {
                 this.saving = true
                 this.form.clear()
+                this.errorMessage = ''; // Limpia mensajes anteriores
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
                 const url = method=='POST'? `/emergencia/estancias`: `/emergencia/estancias/${this.form.IdEstancia}`
                 const {data} = await this.form.submit(method, url)
@@ -212,7 +227,20 @@ export default {
                 }
                 this.closeForm()
             } catch (error) {
-                this.$toast('error', error.message)
+                if (error.response && error.response.status === 422) {
+                    const errors = error.response.data.errors;
+                    if (errors.IdServicio) {
+                        // Verifica si el mensaje de error es específicamente de CamasDisponibles
+                        if (errors.IdServicio.some(msg => msg.includes('No hay camas disponibles'))) {
+                            this.errorMessage = errors.IdServicio.find(msg => msg.includes('No hay camas disponibles'));
+                        } else {
+                            // Otros errores de IdServicio se manejan normalmente
+                            this.form.errors.set('IdServicio', errors.IdServicio);
+                        }
+                    }
+                } else {
+                    this.$toast('error', error.message);
+                }
             } finally {
                 this.saving = false
             }

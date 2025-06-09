@@ -1,19 +1,20 @@
 <template>
-    <v-dialog v-model="dialog" scrollable width="500" persistent :fullscreen="$vuetify.breakpoint.smAndDown">
+    <v-dialog v-model="dialog" scrollable width="500" persistent :fullscreen="$vuetify.breakpoint.xsOnly">
         <v-card outlined>
             <v-card-title>
                 <v-icon left>{{ icon }}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
-                <v-btn icon @click="close()" tabindex="-1">
+                <v-btn dark fab x-small color="error" @click="close()" tabindex="-1">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-            <v-card-text class="pt-1">
+            <v-divider class="ma-0 mb-2"></v-divider>
+            <v-card-text class="pt-3">
                 <v-row>
                     <!-- url -->
                     <v-col cols="12">
-                        <v-textarea dense outlined rows="1" label="Url" v-model="form.Reportes[0].url"
+                        <v-textarea dense outlined rows="2" auto-grow label="Url" v-model="form.Reportes[0].url"
                             hide-details="auto" :error="form.errors.has('Reportes.0.url')"
                             :error-messages="form.errors.get('Reportes.0.url')" disabled></v-textarea>
                     </v-col>
@@ -41,7 +42,7 @@
 
                     <!-- copies -->
                     <v-col cols="12">
-                        <v-text-field dense outlined label="Copias" v-model="form.Reportes[0].copies" v-mask="'#'"
+                        <v-text-field dense outlined label="N° Copias" v-model="form.Reportes[0].copies" v-mask="'#'"
                             hide-details="auto" @change="changeCopies" :error="form.errors.has('Reportes.0.copies')"
                             :error-messages="form.errors.get('Reportes.0.copies')"></v-text-field>
                     </v-col>
@@ -50,12 +51,10 @@
 
             <v-card-actions>
                 <v-btn color="info" @click="onPrint('web')">
-                    <v-icon left>mdi-web</v-icon>
-                    Web
+                    <v-icon>mdi-web</v-icon>&nbsp;Web
                 </v-btn>
                 <v-btn color="orange" dark @click="onPrint('direct')" :loading="printing">
-                    <v-icon left>mdi-lightning-bolt</v-icon>
-                    Directa
+                    <v-icon>mdi-lightning-bolt</v-icon>&nbsp;Directa
                 </v-btn>
             </v-card-actions>
         </v-card>
@@ -69,7 +68,7 @@ export default {
     data() {
         return {
             icon: 'mdi-printer',
-            title: 'Imprimir Ticket',
+            title: 'IMPRIMIR TICKET',
             dialog: false,
             printing: false,
 
