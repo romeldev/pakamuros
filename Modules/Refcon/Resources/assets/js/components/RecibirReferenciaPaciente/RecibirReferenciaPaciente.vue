@@ -199,11 +199,13 @@ export default {
 
         async onSubmit(){
             try {
+                const success = false
                 this.saving = true
                 const {data} = await this.form.post(`${this.apiResource}`)
                 if(data.success){
                     this.resetForm()
                     this.dialog = false
+                    success = true
                 }
                 else{
                     const error = this.getErrors(data.data ?? '')

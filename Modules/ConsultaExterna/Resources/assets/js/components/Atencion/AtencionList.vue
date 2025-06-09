@@ -170,13 +170,21 @@
                 </v-col>
             </v-row>
         </v-card-text>
+        <RecibirReferenciaPaciente ref="RecibirReferenciaPaciente" />
     </v-card>
 </template>
 
 <script>
 import {mapState} from 'vuex'
 
+import RecibirReferenciaPaciente from  '@moduleRefcon/components/RecibirReferenciaPaciente/RecibirReferenciaPaciente.vue'
+
 export default {
+
+    components: {
+        RecibirReferenciaPaciente
+    },
+
     data() {
         return {
             icon: 'mdi-clipboard-file-outline',
@@ -258,6 +266,8 @@ export default {
                 alert('El paciente no pasó por Triaje. Este consultorio se configuró para que los pacientes pasen por triaje antes de ser atendidos.')
                 return
             }
+
+            await this.$refs.RecibirReferenciaPaciente.open({ cuenta: item.IdCuentaAtencion })
 
             // this.itemPlaying = item.IdAtencion
             this.$store.commit('externa/atencion/SET_RIA', 1);
