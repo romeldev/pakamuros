@@ -42,7 +42,7 @@ class FactCatalogoServiciosPtos extends Model
                 $nombre = $item->catalogoServiciosNuevo->Nombre ?? 'Sin nombre';
     
                 // Concatenar Codigo y Nombre
-                $text = $codigo . ' - ' . $nombre;
+                $text = '[' . $codigo . ']' . ' - ' . $nombre;
     
                 return [
                     'value' => $item->idProducto,

@@ -4,6 +4,11 @@ namespace Modules\AnatoPatologia\Http\Resources;
 
 use App\SIGH\Models\Maestra\TipoServicio;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Modules\ConsultaExterna\Http\Resources\AtencionContrareferenciaResource;
+use Modules\ConsultaExterna\Http\Resources\AtencionFuaResource;
+use Modules\AnatoPatologia\Http\Resources\AtencionProcedimientoResource;
+use Modules\ConsultaExterna\Http\Resources\AtencionReferenciaResource;
+use Modules\ConsultaExterna\Http\Resources\EgresoResource;
 use Modules\Emergencia\Http\Resources\AtencionDiagnosticoResource;
 use Modules\Emergencia\Http\Resources\EstanciaResource;
 use Modules\Emergencia\Http\Resources\PacienteShowResource;
@@ -17,7 +22,7 @@ class AtencionShowResource extends JsonResource
      * @return array
      */
     public function toArray($request)
-    {
+    {   $EsAnato = $this->servicioIngreso->EsAnatomiaPatologica == 1;
         // $emerHosp = $this->EmerHosp ? ($this->IdTipoServicio == TipoServicio::EMERGENCIA ? $this->EmerHosp->AtencionH : $this->EmerHosp->AtencionE) : null;
         return [
             'IdAtencion' => $this->IdAtencion,
@@ -26,6 +31,8 @@ class AtencionShowResource extends JsonResource
             'IdTipoServicio' => $this->IdTipoServicio,
             'IdOrigenAtencion' => $this->IdOrigenAtencion,
             'IdServicioIngreso' => $this->IdServicioIngreso,
+            'ServicioEsAP' => $this->servicioIngreso->EsAnatomiaPatologica ?? null,
+            'EsAnatomiaPatologica' => $this->servicioIngreso->EsAnatomiaPatologica ?? null,
             'IdEstado' => $this->idEstadoAtencion,
             'IdEstadoCuenta' => $this->Cuenta->IdEstado,
             'FechaHoraIngreso' => $this->FechaHoraIngreso,
@@ -56,22 +63,6 @@ class AtencionShowResource extends JsonResource
             'IdEspecialidad' => $this->IdEspecialidadMedico,
             'EsObservacionEmergencia' => $this->ServicioIngreso->EsObservacionEmergencia,
 
-            // Causas externas de morvilidad
-            'IdCausaExternaMorbilidad' => $this->AtencionEmergencia->IdCausaExternaMorbilidad,
-            'IdLugarEvento' => $this->AtencionEmergencia->IdLugarEvento,
-            'IdTipoEvento' => $this->AtencionEmergencia->IdTipoEvento,
-            'IdSeguridad' => $this->AtencionEmergencia->IdSeguridad,
-            'IdRelacionAgresorVictima' => $this->AtencionEmergencia->IdRelacionAgresorVictima,
-            'IdClaseAccidente' => $this->AtencionEmergencia->IdClaseAccidente,
-            'IdTipoVehiculo' => $this->AtencionEmergencia->IdTipoVehiculo,
-            'IdTipoTransporte' => $this->AtencionEmergencia->IdTipoTransporte,
-            'IdUbicacionLesionado' => $this->AtencionEmergencia->IdUbicacionLesionado,
-            'IdPosicionLesionadoALAB' => $this->AtencionEmergencia->IdPosicionLesionadoALAB,
-            'IdGrupoOcupacionalALAB' => $this->AtencionEmergencia->IdGrupoOcupacionalALAB,
-            'IdTipoAgenteAGAN' => $this->AtencionEmergencia->IdTipoAgenteAGAN,
-
-            'CausaExternaMorbilidad' => $this->AtencionEmergencia->CausaExternaMorbilidad->Descripcion,
-
             // RELACIONES
             'TipoServicio' => $this->TipoServicio->Descripcion,
             'Origen' => $this->origen->Descripcion,
@@ -90,8 +81,13 @@ class AtencionShowResource extends JsonResource
             'Estancias' => EstanciaResource::collection($this->Estancias->sortByDesc('Secuencia')),
 
             'Paciente' => new PacienteShowResource($this->Paciente),
-
             'Diagnosticos' => AtencionDiagnosticoResource::collection($this->AtencionDiagnosticos),
+            'Egreso' => $EsAnato ? new EgresoResource($this) : null,
+            'IdFua' => $EsAnato ? $this->Fua->IdFua : null,
+            'IdEstadoFua' => $EsAnato ? $this->Fua->IdEstado : null,
+            'Contrareferencia' => $EsAnato ? new AtencionContrareferenciaResource($this->Contrareferencia) : null,
+            'Referencia' => $EsAnato ? new AtencionReferenciaResource($this->Referencia) : null,
+            'Fua' => $EsAnato ? new AtencionFuaResource($this->Fua) : null,
 
             'Evoluciones' => $this->Evoluciones->map(function ($evolucion) {
                 return [
@@ -114,6 +110,9 @@ class AtencionShowResource extends JsonResource
                 'IdEstancia' => $this->EstanciaActual->IdEstanciaHospitalaria,
             ],
 
+            //PARA MODULO DE ANATOMIA PATOLOGICA
+            // 'Solicitudes' => SolicitudesResource::collection($this->SolicitudesAnato),
+            // 'Procedimientos' => AtencionProcedimientoResource::collection($this->Procedimientos),
             // 'EmerHosp' => $emerHosp ? [
             //     'Atencion' => $emerHosp->only(['IdAtencion','IdPaciente','FechaHoraIngreso','FechaHoraEgreso']),
             //     'Estancias' => EstanciaResource::collection($emerHosp->Estancias->sortByDesc('Secuencia')),

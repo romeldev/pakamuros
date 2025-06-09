@@ -1,7 +1,7 @@
 @php
     $DescripcionEstablecimiento = $params->firstWhere('Codigo', 'CODIGO')->ValorTexto.' '.$params->firstWhere('Codigo', 'NOMBRE')->ValorTexto;
-
-    $DescripcionServicio = "{$servicio->Codigo} = {$servicio->Nombre} ({$servicio->codigoServicioHIS})";
+    $ups = optional($servicio->Especialidad->UpsHis)->Codigo;
+    $DescripcionServicio = "{$servicio->Codigo} = {$servicio->Nombre} ({$ups})";
 @endphp
 
 <tr>
