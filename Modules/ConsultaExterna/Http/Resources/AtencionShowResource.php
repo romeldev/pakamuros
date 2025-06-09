@@ -72,6 +72,7 @@ class AtencionShowResource extends JsonResource
             'UsaFUA' => $this->ServicioIngreso->UsaFUA,
             'UsaGalenHos' => $this->ServicioIngreso->UsaGalenHos,
             'UsaModuloMaterno' => $this->ServicioIngreso->UsaModuloMaterno,
+            'EsAnatomiaPatologica' => $this->ServicioIngreso->EsAnatomiaPatologica,
             'UsaModuloOdontologico' => $this->ServicioIngreso->UsaModuloOdontologico,
             'RegistraCondicionMaterna' => $this->ServicioIngreso->RegistraCondicionMaterna,
             'TieneDatosAdicionales' => $this->DatosAdicionales->idAtencion != null,

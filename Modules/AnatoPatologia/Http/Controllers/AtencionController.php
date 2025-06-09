@@ -15,36 +15,23 @@ class AtencionController extends Controller
     {
         $query = Atencion::with([
             'FuenteFinanciamiento',
-            // 'ServicioEgreso',
-            // 'Paciente.TipoNumeracion',
-            // 'Estancias.Servicio',
-            // 'Cuenta.Estado',
-            // 'Cuenta.UsuarioCrea',
-
         ])
         ->whereHas('cuenta', function ($query) {
             $query->whereHas('estado', function ($query) {
                 $query->where('IdEstado', '<>', 9);
             });
         })
-        // ->where('GeneraSolicitudAP', 1)
-        
         ->where(function ($q) {
             $q->where('GeneraSolicitudAP', 1)
             ->orWhereHas('servicioIngreso', function ($q) {
                 $q->where('EsAnatomiaPatologica', 1); // 🔥 Si su servicio ingreso es 324
             });
         })
-        // ->whereHas('servicioIngreso', function ($q) {
-        //     $q->where('EsAnatomiaPatologica', 1);
-        // })
-        
         ->when($request->IdTipoServicio, function($query) use($request) {
             $query->where('IdTipoServicio', $request->IdTipoServicio);
         }, function($query){
             $query->whereIn('IdTipoServicio', [TipoServicio::EMERGENCIA, TipoServicio::EMERGENCIA_OBS, TipoServicio::HOSPITALIZACION, TipoServicio::CONSULTA_EXTERNA]);
         })
-        //->where('IdTipoServicio', [2, 4]) //emergencia
         ->where('EsPacienteExterno', '<>', 1);
 
         $query->when($request->Fecha, function($query) use($request){
@@ -95,25 +82,6 @@ class AtencionController extends Controller
 
     public function show(Atencion $atencion)
     {
-        // $atencion->load([
-        //     'Estancias',
-        //     'Estancias.Servicio',
-        //     'Estancias.Diagnostico',
-        //     'Estancias.MedicoRecibe.Empleado',
-        //     'Estancias.MedicoEnvia.Empleado',
-        //     'Estancias.Cama',
-        //     'Estancias.Cama.ServicioPropietario',
-        //     'Estancias.Cama.ServicioUbicacionActual',
-        //     'Estancias.Cama.TipoCama',
-        //     'Estancias.Cama.EstadoCama',
-
-        //     'AtencionDiagnosticos',
-        //     'AtencionDiagnosticos.Diagnostico',
-        //     'AtencionDiagnosticos.SubClasificacionDx',
-        //     'AtencionDiagnosticos.OrdenDx',
-
-        //     'Evoluciones.Medico.Empleado',
-        // ]);
         return new AtencionShowResource($atencion);
     }
 

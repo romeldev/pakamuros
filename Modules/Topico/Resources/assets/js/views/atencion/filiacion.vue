@@ -12,13 +12,13 @@
 
             <v-col cols="12" sm="12" md="10">
 
-                <BtnFormatoCe />
+                <!-- <BtnFormatoCe /> -->
 
 
-                <!-- <v-btn color="topico" @click="generateHojaAtencion()">
+                <v-btn color="topico" v-if="atencion.Egreso.TieneEgreso == true" @click="generateHojaAtencion()">
                     <v-icon left>mdi-printer</v-icon>
-                    ATENCION
-                </v-btn> -->
+                    REPORTE
+                </v-btn>
 
                 <v-btn color="info" class="ml-2" @click="openFua()" v-if="atencion.IdFua">
                     <v-icon left>mdi-format-line-style</v-icon>

@@ -21,6 +21,7 @@ use App\SIGH\Models\Maestra\OrigenAtencion;
 use App\SIGH\Models\Maestra\SubClasificacionDx;
 use App\SIGH\Models\Maestra\TipoInterconsulta;
 use App\SIGH\Models\Maestra\TipoServicio;
+use Modules\ConsultaExterna\Models\HisLab;
 use Modules\Emergencia\Models\FuncionBiologica;
 use Modules\Emergencia\Models\TriajeValorNormal;
 use Modules\Enfermeria\Models\CampoSubEscala;
@@ -100,7 +101,7 @@ class Repo extends ModelBase {
             ];
         });
 
-
+        $data['labList'] = HisLab::where('Estado', 1)->displaySelect();
         $data['tiposCondicionPaciente'] = CondicionPaciente::all();
         $data['condicionesAlta'] = CondicionAlta::all();
 

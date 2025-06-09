@@ -4,6 +4,7 @@
             :atencion="atencion"
             :readonly="!ateTopicoEditable"
             :IdAtencion="atencion.IdAtencion"
+            :Motivo="atencion.Motivo"
         />
     </div>
 </template>
