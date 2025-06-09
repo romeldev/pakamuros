@@ -60,46 +60,39 @@
                     <v-list dense class="py-0" v-if="!loadingItems">
                         <v-list-item @click="clickCrud('create', item)"
                             v-if="item.IdCita == null && $can('AdmisionCE', 'A') && item.Ocupado == undefined ">
-                            <v-list-item-title>
-                                Nuevo
-                            </v-list-item-title>
+                            <v-icon small left class="primary--text">mdi-plus</v-icon>
+                            <v-list-item-title class="primary--text">Nuevo</v-list-item-title>
                         </v-list-item>
                         <v-list-item @click="clickCrud('transfer', item)"
                             v-if="item.IdCita == null && $can('AdmisionCE', 'A') && item.Fecha>=now /*$moment(item.Fecha+' '+item.HoraInicio).format('YYYY-MM-DD HH:mm')>=hoy*/ &&  item.Ocupado == undefined" >
-                            <v-list-item-title>
-                                Asignar Cita
-                            </v-list-item-title>
+                            <v-icon small left class="warning--text">mdi-sort-calendar-descending</v-icon>
+                            <v-list-item-title class="warning--text">Asignar Cita</v-list-item-title>
                         </v-list-item>
                         <!-- agregado para  que el usuario que genero el cupo tenga habilitada la opcion -->
                         <v-list-item @click="clickCrud('create', item, 1)"
                             v-if="item.IdCita == null && $can('AdmisionCE', 'A') && item.Ocupado == '1' && item.IdEmpleado == $user().IdEmpleado">
-                            <v-list-item-title>
-                                Nuevo
-                            </v-list-item-title>
+                            <v-icon small left class="primary--text">mdi-plus</v-icon>
+                            <v-list-item-title class="primary--text">Nuevo</v-list-item-title>
                         </v-list-item>
                         <!-- fin -->
                         <v-list-item @click="clickCrud('show', item)"
                             v-if="isNotNull(item.IdCita) && $can('AdmisionCE', 'C')">
-                            <v-list-item-title>
-                                Ver
-                            </v-list-item-title>
+                            <v-icon small left>mdi-eye</v-icon>
+                            <v-list-item-title>Ver</v-list-item-title>
                         </v-list-item>
                         <v-list-item @click="clickCrud('edit', item)"
                             v-if="isNotNull(item.IdCita) && false && $can('AdmisionCE', 'M')">
-                            <v-list-item-title>
-                                Editar
-                            </v-list-item-title>
+                            <v-icon class="success--text" small left>mdi-pencil</v-icon>
+                            <v-list-item-title class="success--text">Editar</v-list-item-title>
                         </v-list-item>
                         <v-list-item @click="clickCrud('delete', item)"
                             v-if="isNotNull(item.IdCita) && $can('AdmisionCE', 'E') && item.Fecha>=now">
-                            <v-list-item-title>
-                                Eliminar
-                            </v-list-item-title>
+                            <v-icon class="error--text" small left>mdi-delete</v-icon>
+                            <v-list-item-title class="error--text">Eliminar</v-list-item-title>
                         </v-list-item>
                         <v-list-item @click="goTicket(item)" v-if="isNotNull(item.IdCita) && $can('AdmisionCE', 'C')">
-                            <v-list-item-title>
-                                Ticket
-                            </v-list-item-title>
+                            <v-icon class="primary--text" small left>mdi-printer</v-icon>
+                            <v-list-item-title class="primary--text">Ticket</v-list-item-title>
                         </v-list-item>
                     </v-list>
                 </v-menu>
@@ -110,8 +103,7 @@
             <v-spacer></v-spacer>
 
             <v-btn small outlined color="primary" @click="clickCrud('create', citaAdicional)">
-                <v-icon left>mdi-plus</v-icon>
-                ADICIONAL
+                <v-icon>mdi-plus</v-icon>&nbsp;ADICIONAL
             </v-btn>
         </v-card-actions>
 

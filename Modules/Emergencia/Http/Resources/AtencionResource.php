@@ -16,6 +16,7 @@ class AtencionResource extends JsonResource
     {
         // $ultimaEstancia = $this->Estancias->sortByDesc('Secuencia')->first();
         $estancia = $this->EstanciaActual;
+        $tieneCama = $estancia && $estancia->cama && $estancia->cama->exists;
 
         return [
             'IdAtencion' => $this->IdAtencion,
@@ -87,6 +88,14 @@ class AtencionResource extends JsonResource
             'NumeroHistoria' => $this->Paciente->NumeroHistoria,
             'NumeroArchivo' => $this->Paciente->NumeroArchivo,
             'TieneEgreso' => $this->TieneEgreso,
+
+            //para validar si tiene cama asignada
+            'TieneCama' => $tieneCama,
+            'Cama' => $tieneCama ? [
+                'IdCama' => $estancia->cama->IdTiposCama,
+                'Nombre' => $estancia->cama->tipoCama->Descripcion,
+                // Agrega otros campos de cama que necesites
+            ] : null,
 
         ];
     }

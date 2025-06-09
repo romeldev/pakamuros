@@ -18,6 +18,7 @@
                         :error-messages="form.errors.get(`IdCuenta`)"
                         append-icon="mdi-magnify"
                         :loading="searching"
+                        maxlength="8"
                         @keyup.enter="buscarCuenta()"
                     >
                         <template #append>

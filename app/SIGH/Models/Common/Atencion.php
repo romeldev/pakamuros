@@ -70,12 +70,13 @@ use Modules\CentroQuirurgico\Models\Programacion as ProgramacionCqx;
 use Modules\Enfermeria\Models\EscalaAtencion;
 use Modules\Refcon\Models\RecibirReferenciaPaciente;
 use Modules\Refcon\Models\Referencia;
+use Modules\Reporte\Traits\ReporteTopico;
 // use Modules\Topico\Models\DiagnosticoTopico;
 use Modules\Topico\Models\MotivoTopico;
 
 class Atencion extends ModelSIGH
 {
-    use \Awobaz\Compoships\Compoships, ReporteHistoriaCe;
+    use \Awobaz\Compoships\Compoships, ReporteHistoriaCe, ReporteTopico;
 
     protected $table = 'SIGH.dbo.Atenciones';
 
@@ -1057,6 +1058,13 @@ class Atencion extends ModelSIGH
             ->where('TipoReporte', Doc::HISTORIA_CE)
             ->withDefault(['TipoReporte' => Doc::HISTORIA_CE]);
     }
+    // Para ifnorme de topico
+    public function firmaTopico()
+    {
+        return $this->hasOne(Doc::class, 'IdReporte', 'IdAtencion')
+            ->where('TipoReporte', Doc::REPORTE_TOPICO)
+            ->withDefault(['TipoReporte' => Doc::REPORTE_TOPICO]);
+    }
 
     public function getTieneAltaAttribute()
     {
@@ -1255,8 +1263,16 @@ class Atencion extends ModelSIGH
         // Guardar condicion el paciente
         $this->saveCondicionPaciente();
 
-        // Generar reporte de historia clinica de consulta externa
-        $this->saveReporteHistoriaCe();
+        // Verificar si el servicio de egreso es "TopicoAmbulatorio"
+        //  sino, sería consulta externa y guarda "$this->saveReporteHistoriaCe();"
+        if ($this->servicioEgreso->TopicoAmbulatorio == true) {
+            $this->saveReporteTopico();
+        } else {
+            // Generar reporte de historia clinica de consulta externa
+            $this->saveReporteHistoriaCe();
+        }
+        // $this->saveReporteHistoriaCe();
+
     }
 
     public function saveCondicionPaciente()

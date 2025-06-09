@@ -132,7 +132,7 @@
                         :error-messages="form.errors.get('Cita.CodigoFinanciador')"
                         :readonly="readonly"
                     >
-                        <template #append-outer>
+                        <template #append-outer v-if="clearable">
                             <ConsultaFiliacionSis ref="ConsultaFiliacion" ShowOpenBtn @click:accept="handleConsultarFiliacion"/>
                         </template>
                     </v-select>
