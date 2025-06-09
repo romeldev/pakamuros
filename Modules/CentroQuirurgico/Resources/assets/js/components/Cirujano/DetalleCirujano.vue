@@ -78,7 +78,8 @@
                                                                 label="Cirugía - Inicio" v-model="form.InicioCirugia"
                                                                 hide-details="auto"
                                                                 :error="form.errors.has('InicioCirugia')"
-                                                                :error-messages="form.errors.get('InicioCirugia')"></v-text-field>
+                                                                :error-messages="form.errors.get('InicioCirugia')"
+                                                                :disabled="true"></v-text-field>
                                                         </v-col>
                                                         <!-- FinCirugia -->
                                                         <v-col cols="12" sm="6">
@@ -86,19 +87,20 @@
                                                                 label="Cirugía - Fin" v-model="form.FinCirugia"
                                                                 hide-details="auto"
                                                                 :error="form.errors.has('FinCirugia')"
-                                                                :error-messages="form.errors.get('FinCirugia')"></v-text-field>
+                                                                :error-messages="form.errors.get('FinCirugia')"
+                                                                :disabled="true"></v-text-field>
                                                         </v-col>
                                                     </v-row>
 
                                                 </v-row>
 
                                             </v-row>
-                                            <v-row justify="end" class="mt-4">
+                                            <!-- <v-row justify="end" class="mt-4">
                                                 <div class="d-flex justify-end">
                                                     <v-btn class="flash" color="primary"
                                                         @click="addRegSanitario('fechas')">Guardar</v-btn>
                                                 </div>
-                                            </v-row>
+                                            </v-row> -->
                                         </v-card-text>
                                     </v-tab-item>
                                     <v-tab-item>
@@ -397,6 +399,7 @@ export default {
             saving: false,
             loading: false,
             apiResource: '/cqx/reporte-cirujano',
+            IdProgramacion:null,
             // readonly: false,
             tabdos: 0,
             tabtres: 0,
@@ -500,12 +503,50 @@ export default {
 
 
     methods: {
+        // async obtenerUltimaFecha() {
+        //     // console.log('Obteniendo última fecha...');
+
+
+        //     try {
+        //         const response = await axios.get('/cqx/ultima-fecha');
+        //         let registro = response.data.data;
+        //         if (registro) {
+        //             const itemTmp = {
+        //                 InicioAnestesia: this.$moment(registro.InicioAnestesia).isValid()
+        //                     ? this.$moment(registro.InicioAnestesia).format('YYYY-MM-DDTHH:mm')
+        //                     : null,
+        //                 FinAnestesia: this.$moment(registro.FinAnestesia).isValid()
+        //                     ? this.$moment(registro.FinAnestesia).format('YYYY-MM-DDTHH:mm')
+        //                     : null,
+        //                 InicioCirugia: this.$moment(registro.InicioCirugia).isValid()
+        //                     ? this.$moment(registro.InicioCirugia).format('YYYY-MM-DDTHH:mm')
+        //                     : null,
+        //                 FinCirugia: this.$moment(registro.FinCirugia).isValid()
+        //                     ? this.$moment(registro.FinCirugia).format('YYYY-MM-DDTHH:mm')
+        //                     : null,
+        //             };
+        //             this.form.InicioAnestesia = itemTmp.InicioAnestesia;
+        //             this.form.FinAnestesia = itemTmp.FinAnestesia;
+        //             this.form.InicioCirugia = itemTmp.InicioCirugia;
+        //             this.form.FinCirugia = itemTmp.FinCirugia;
+        //              console.log('Fechas asignadas:', itemTmp);
+        //         } else {
+        //             this.$toast.error('No se encontró registro válido');
+        //         }
+        //     } catch (error) {
+        //         this.$toast.error('Hubo un error al obtener la última fecha');
+        //         console.error(error);
+        //     }
+        // },
         async obtenerUltimaFecha() {
-            // console.log('Obteniendo última fecha...');
-
-
+            console.log('ID de Programación:', this.IdProgramacion);
             try {
-                const response = await axios.get('/cqx/ultima-fecha');
+                const response = await axios.get('/cqx/ultima-fecha', {
+                    params: {
+                        IdProgramacion: this.IdProgramacion, // asegúrate de que esta variable tenga valor
+                    },
+                });
+
                 let registro = response.data.data;
                 if (registro) {
                     const itemTmp = {
@@ -515,18 +556,20 @@ export default {
                         FinAnestesia: this.$moment(registro.FinAnestesia).isValid()
                             ? this.$moment(registro.FinAnestesia).format('YYYY-MM-DDTHH:mm')
                             : null,
-                        // InicioCirugia: this.$moment(registro.InicioCirugia).isValid()
-                        //     ? this.$moment(registro.InicioCirugia).format('YYYY-MM-DDTHH:mm')
-                        //     : null,
-                        // FinCirugia: this.$moment(registro.FinCirugia).isValid()
-                        //     ? this.$moment(registro.FinCirugia).format('YYYY-MM-DDTHH:mm')
-                        //     : null,
+                        InicioCirugia: this.$moment(registro.InicioCirugia).isValid()
+                            ? this.$moment(registro.InicioCirugia).format('YYYY-MM-DDTHH:mm')
+                            : null,
+                        FinCirugia: this.$moment(registro.FinCirugia).isValid()
+                            ? this.$moment(registro.FinCirugia).format('YYYY-MM-DDTHH:mm')
+                            : null,
                     };
+
                     this.form.InicioAnestesia = itemTmp.InicioAnestesia;
                     this.form.FinAnestesia = itemTmp.FinAnestesia;
-                    // this.form.InicioCirugia = itemTmp.InicioCirugia;
-                    // this.form.FinCirugia = itemTmp.FinCirugia;
-                    //  console.log('Fechas asignadas:', itemTmp);
+                    this.form.InicioCirugia = itemTmp.InicioCirugia;
+                    this.form.FinCirugia = itemTmp.FinCirugia;
+
+                    console.log('Fechas asignadas:', itemTmp);
                 } else {
                     this.$toast.error('No se encontró registro válido');
                 }
@@ -535,6 +578,7 @@ export default {
                 console.error(error);
             }
         },
+
 
         //         async obtenerUltimaFechaa() {
         //     console.log('Obteniendo última fecha...');
@@ -726,12 +770,13 @@ export default {
             this.form.reset()
             this.dialog = true
             this.action = action
+             this.IdProgramacion=item.IdProgramacion
             if (action === 'edit') {
                 this.obtenerUltimaFecha()
             }
             this.form.IdReporteCirujano = item.IdReporteCirujano
             const itemTmp = { ...item };
-             itemTmp.InicioCirugia = this.$moment(itemTmp.InicioCirugia).isValid()
+            itemTmp.InicioCirugia = this.$moment(itemTmp.InicioCirugia).isValid()
                 ? this.$moment(itemTmp.InicioCirugia).format('YYYY-MM-DDTHH:mm')
                 : null;
 

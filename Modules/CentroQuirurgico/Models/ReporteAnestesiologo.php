@@ -53,8 +53,8 @@ class ReporteAnestesiologo extends ModelBase
         'IdProgramacion' => 'integer',
         'InicioAnestesia' => 'datetime',
         'FinAnestesia' => 'datetime',
-        // 'InicioCirugia' => 'datetime',
-        // 'FinCirugia' => 'datetime',
+         'InicioCirugia' => 'datetime',
+         'FinCirugia' => 'datetime',
         'FechaApertura' => 'datetime',
         'UltimoAnestEnSala' => 'boolean',
         'IdUltimoAnestesiologo' => 'integer',
@@ -175,8 +175,8 @@ class ReporteAnestesiologo extends ModelBase
         $this->IdProgramacion = $request->IdProgramacion;
         $this->InicioAnestesia = $request->InicioAnestesia;
         $this->FinAnestesia = $request->FinAnestesia;
-        // $this->InicioCirugia = $request->InicioCirugia;
-        // $this->FinCirugia = $request->FinCirugia;
+         $this->InicioCirugia = $request->InicioCirugia;
+         $this->FinCirugia = $request->FinCirugia;
         $this->UltimoAnestEnSala = $request->UltimoAnestEnSala;
         $this->IdUltimoAnestesiologo = $request->IdUltimoAnestesiologo;
         $this->IdTipoAnestesiaAplicada = $request->IdTipoAnestesiaAplicada;

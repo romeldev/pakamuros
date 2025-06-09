@@ -78,7 +78,7 @@
                     <td colspan="2" class="bg-grey">INICIO</td>
                     <td colspan="2">
                         <span class="fecha-hora">
-                            {{ $reporteCirujano->InicioCirugia ? $reporteCirujano->InicioCirugia->format('d/m/Y H:i') : 'No disponible' }}
+                            {{ $reporteAnestesiologo->InicioCirugia ? $reporteAnestesiologo->InicioCirugia->format('d/m/Y H:i') : 'No disponible' }}
                         </span>
                     </td>
                 </tr>
@@ -92,7 +92,7 @@
                     <td colspan="2" class="bg-grey">FIN</td>
                     <td colspan="2">
                         <span class="fecha-hora">
-                            {{ $reporteCirujano->FinCirugia ? $reporteCirujano->FinCirugia->format('d/m/Y H:i') : 'No disponible' }}
+                            {{ $reporteAnestesiologo->FinCirugia ? $reporteAnestesiologo->FinCirugia->format('d/m/Y H:i') : 'No disponible' }}
                         </span>
                     </td>
                 </tr>

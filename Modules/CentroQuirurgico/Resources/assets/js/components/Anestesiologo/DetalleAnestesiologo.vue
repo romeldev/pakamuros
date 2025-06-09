@@ -53,7 +53,7 @@
                                                         <v-col cols="12" sm="6">
                                                             <v-text-field dense outlined type="datetime-local"
                                                                 label="Anestesia - Inicio"
-                                                                v-model="form.InicioAnestesia" 
+                                                                v-model="form.InicioAnestesia"
                                                                 @change="enableInicioCirugia"
                                                                 :error="form.errors.has('InicioAnestesia')"
                                                                 :error-messages="form.errors.get('InicioAnestesia')"></v-text-field>
@@ -65,18 +65,16 @@
                                                                 label="Cirugía - Inicio" v-model="form.InicioCirugia"
                                                                 hide-details="auto"
                                                                 :error="form.errors.has('InicioCirugia')"
-                                                                :error-messages="form.errors.get('InicioCirugia')"
-                                                                 :disabled="true"></v-text-field>
+                                                                :error-messages="form.errors.get('InicioCirugia')"></v-text-field>
                                                         </v-col>
 
                                                         <!-- Cirugía - Fin -->
-                                                          <v-col cols="12" sm="6">
+                                                        <v-col cols="12" sm="6">
                                                             <v-text-field dense outlined type="datetime-local"
                                                                 label="Cirugía - Fin" v-model="form.FinCirugia"
                                                                 hide-details="auto"
                                                                 :error="form.errors.has('FinCirugia')"
-                                                                :error-messages="form.errors.get('FinCirugia')"
-                                                                 :disabled="true"></v-text-field>
+                                                                :error-messages="form.errors.get('FinCirugia')"></v-text-field>
                                                         </v-col>
 
                                                         <!-- Anestesia - Fin -->
@@ -409,34 +407,34 @@ export default {
     },
 
     methods: {
-            async obtenerUltimaFecha() {
-            // console.log('Obteniendo última fecha...');
+        // async obtenerUltimaFecha() {
+        //     // console.log('Obteniendo última fecha...');
 
 
-            try {
-                const response = await axios.get('/cqx/ultima-fecha-anestesiologo');
-                let registro = response.data.data;
-                if (registro) {
-                    const itemTmp = {
-                  
-                        InicioCirugia: this.$moment(registro.InicioCirugia).isValid()
-                            ? this.$moment(registro.InicioCirugia).format('YYYY-MM-DDTHH:mm')
-                            : null,
-                        FinCirugia: this.$moment(registro.FinCirugia).isValid()
-                            ? this.$moment(registro.FinCirugia).format('YYYY-MM-DDTHH:mm')
-                            : null,
-                    };
-                    this.form.InicioCirugia = itemTmp.InicioCirugia;
-                    this.form.FinCirugia = itemTmp.FinCirugia;
-                    //  console.log('Fechas asignadas:', itemTmp);
-                } else {
-                    this.$toast.error('No se encontró registro válido');
-                }
-            } catch (error) {
-                this.$toast.error('Hubo un error al obtener la última fecha');
-                console.error(error);
-            }
-        },
+        //     try {
+        //         const response = await axios.get('/cqx/ultima-fecha-anestesiologo');
+        //         let registro = response.data.data;
+        //         if (registro) {
+        //             const itemTmp = {
+
+        //                 InicioCirugia: this.$moment(registro.InicioCirugia).isValid()
+        //                     ? this.$moment(registro.InicioCirugia).format('YYYY-MM-DDTHH:mm')
+        //                     : null,
+        //                 FinCirugia: this.$moment(registro.FinCirugia).isValid()
+        //                     ? this.$moment(registro.FinCirugia).format('YYYY-MM-DDTHH:mm')
+        //                     : null,
+        //             };
+        //             this.form.InicioCirugia = itemTmp.InicioCirugia;
+        //             this.form.FinCirugia = itemTmp.FinCirugia;
+        //             //  console.log('Fechas asignadas:', itemTmp);
+        //         } else {
+        //             this.$toast.error('No se encontró registro válido');
+        //         }
+        //     } catch (error) {
+        //         this.$toast.error('Hubo un error al obtener la última fecha');
+        //         console.error(error);
+        //     }
+        // },
         goReport(item) {
             console.log('Item recibido en goReport:', item); // Aquí inspeccionas el objeto completo
 
@@ -459,7 +457,7 @@ export default {
                 'Indicaciones',
                 'RecuperacionPostAnestesica',
                 'CondicionAbandonarSop',
-               // 'IdDestinoPaciente',
+                // 'IdDestinoPaciente',
                 'DiagnosticosCirujanos',
                 'ProcedimientosCirujanos',
                 'Cirujanos',
@@ -502,8 +500,8 @@ export default {
         async saveFechas() {
             const data = {
                 InicioAnestesia: this.form.InicioAnestesia,
-                // InicioCirugia: this.form.InicioCirugia,
-                // FinCirugia: this.form.FinCirugia,
+                InicioCirugia: this.form.InicioCirugia,
+                FinCirugia: this.form.FinCirugia,
                 FinAnestesia: this.form.FinAnestesia,
                 IdReporteAnestesiologo: this.form.IdReporteAnestesiologo
             };
@@ -564,7 +562,7 @@ export default {
                 Indicaciones: this.form.Indicaciones,
                 RecuperacionPostAnestesica: this.form.RecuperacionPostAnestesica,
                 CondicionAbandonarSop: this.form.CondicionAbandonarSop,
-             //   IdDestinoPaciente: this.form.IdDestinoPaciente,
+                //   IdDestinoPaciente: this.form.IdDestinoPaciente,
                 IdReporteAnestesiologo: this.form.IdReporteAnestesiologo
             };
             try {
@@ -612,7 +610,7 @@ export default {
             this.dialog = true
             this.action = action
             if (action === 'edit') {
-                  this.obtenerUltimaFecha()
+                //this.obtenerUltimaFecha()
             }
             const itemTmp = { ...item };
             itemTmp.InicioAnestesia = this.$moment(itemTmp.InicioAnestesia).isValid()
@@ -622,8 +620,15 @@ export default {
             itemTmp.FinAnestesia = this.$moment(itemTmp.FinAnestesia).isValid()
                 ? this.$moment(itemTmp.FinAnestesia).format('YYYY-MM-DDTHH:mm')
                 : null;
+            itemTmp.InicioCirugia = this.$moment(itemTmp.InicioCirugia).isValid()
+                ? this.$moment(itemTmp.InicioCirugia).format('YYYY-MM-DDTHH:mm')
+                : null;
 
-          
+            itemTmp.FinCirugia = this.$moment(itemTmp.FinCirugia).isValid()
+                ? this.$moment(itemTmp.FinCirugia).format('YYYY-MM-DDTHH:mm')
+                : null;
+
+
             Object.assign(this.form, itemTmp);
             this.formProgramacion = JSON.parse(JSON.stringify(this.form))
 
@@ -640,8 +645,8 @@ export default {
                 const datos = {
                     InicioAnestesia: this.form.InicioAnestesia,
                     FinAnestesia: this.form.FinAnestesia,
-                    // InicioCirugia: this.form.InicioCirugia,
-                    // FinCirugia: this.form.FinCirugia
+                    InicioCirugia: this.form.InicioCirugia,
+                    FinCirugia: this.form.FinCirugia
                 };
                 localStorage.setItem('datosCirugia', JSON.stringify(datos));
                 this.$toast('success', 'Reporte anestesiólogo Registrados!')
@@ -662,8 +667,8 @@ export default {
                 const datos = {
                     InicioAnestesia: this.form.InicioAnestesia,
                     FinAnestesia: this.form.FinAnestesia,
-                    // InicioCirugia: this.form.InicioCirugia,
-                    // FinCirugia: this.form.FinCirugia
+                    InicioCirugia: this.form.InicioCirugia,
+                    FinCirugia: this.form.FinCirugia
                 };
                 localStorage.setItem('datosCirugia', JSON.stringify(datos));
 

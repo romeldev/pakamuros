@@ -161,20 +161,45 @@ class ReporteCirujanoController extends Controller
             ->header('Content-Type', 'application/pdf')
             ->header('Content-Disposition', 'inline; filename="reporte-cirujano.pdf"');
     }
-    public function ultimafecha()
+    // public function ultimafecha()
 
+    // {
+    //     $ReporteAnestesiologo = ReporteAnestesiologo::orderBy('IdReporteAnestesiologo', 'desc')->first();
+    //     if ($ReporteAnestesiologo) {
+    //         return response()->json([
+    //             'msje' => "Registro actualizado",
+    //             'data' =>  $ReporteAnestesiologo,
+    //         ]);
+    //     }
+    //     return response()->json([
+    //         'msje' => 'No se encontró el registro',
+    //     ]);
+    // }
+    public function ultimafecha(Request $request)
     {
-        $ReporteAnestesiologo = ReporteAnestesiologo::orderBy('IdReporteAnestesiologo', 'desc')->first();
-        if ($ReporteAnestesiologo) {
+        // Corregido el acceso al request
+        $idProgramacion = $request->query('IdProgramacion'); // para GET con parámetros en la URL
+
+        $reporte = ReporteAnestesiologo::where('IdProgramacion', $idProgramacion)->first();
+
+        if ($reporte) {
             return response()->json([
-                'msje' => "Registro actualizado",
-                'data' =>  $ReporteAnestesiologo,
+                'msje' => "Registro encontrado",
+                'data' => [
+                    'InicioAnestesia' => $reporte->InicioAnestesia,
+                    'FinAnestesia' => $reporte->FinAnestesia,
+                    'InicioCirugia' => $reporte->InicioCirugia,
+                    'FinCirugia' => $reporte->FinCirugia,
+                ],
             ]);
         }
+
         return response()->json([
-            'msje' => 'No se encontró el registro',
+            'msje' => 'No se encontró un reporte para el IdProgramacion indicado.',
         ]);
     }
+
+
 
     public function Profesionales(Request $request)
     {
