@@ -2,38 +2,49 @@
 
     <div>
         <v-card outlined>
-            
-            <v-card-text class="pa-0; card-fixed-size">
-               
-                <v-row>
+            <v-card-subtitle class="d-flex py-2">
+                <b>PACIENTE</b>
+                <v-btn class="ml-2 success" dense dark icon x-small v-if="Paciente.ApellidosNombres">
+                    <v-icon x-small
+                        title="Editar informacion del paciente"
+                        @click="openPacienteForm('edit', Paciente)"
+                    >mdi-pencil</v-icon>
+                </v-btn>
+
+                <v-spacer></v-spacer>
+                
+                <!-- <ConsultaHistoria
+                            v-if="_hasPaciente"
+                            :NroDocumento="Paciente.NroDocumento"
+                            ref="ConsultaHistoria"
+                        /> -->
+
+                
+                <v-chip v-if="_hasPaciente" color="repositorio" outlined>
+                    <v-btn :loading="loadingDocsCount" icon small left class="mr-1">
+                        <v-icon color="repositorio">
+                            mdi-database
+                        </v-icon>
+                    </v-btn>
+                    Repositorio
+
+                    <v-chip color="repositorio darken-1" dark small v-if="loadedDocsCount" class="ml-2 font-weight-bold">{{ docsCount }}</v-chip>
+                </v-chip>
+
+                <v-btn  x-small class="ml-3" color="blue" rounded outlined
+                    @click="openBuscarPaciente()"
+                    v-if="!_hasPaciente"
+                >
+                    <v-icon small left>mdi-magnify</v-icon>Buscar
+                </v-btn>
+            </v-card-subtitle>
+            <!-- <v-divider class="my-0"></v-divider> -->
+            <v-card-text class="pa-0; ">
+                <v-row no-gutters class="ma-0">
                     <v-col cols="12" sm="8">
-                      
-
-                        <v-row no-gutters class="pa-3">
-                            <v-col cols="12" class="d-flex">
-                                <b>PACIENTE</b>
-                                <v-btn class="ml-2 success" dense dark icon x-small v-if="Paciente.ApellidosNombres">
-                                    <v-icon x-small
-                                        title="Editar informacion del paciente"
-                                        @click="openPacienteForm('edit', Paciente)"
-                                    >mdi-pencil</v-icon>
-                                </v-btn>
-
-                                <v-spacer></v-spacer>
-
-
-                                <v-btn  x-small class="ml-3" color="blue" rounded outlined
-                                    @click="openBuscarPaciente()"
-                                    v-if="!Paciente.IdPaciente"
-                                >
-                                    <v-icon small left>mdi-magnify</v-icon>Buscar
-                                </v-btn>
-
-                            </v-col>
+                        <v-row no-gutters>
                             <v-col cols="12">
                                 {{ Paciente.ApellidosNombres }}
-
-                                
                             </v-col>
                             <v-col cols="12" sm="6">
                                 N° Historia: <br>
@@ -68,7 +79,6 @@
                 </v-row>
             </v-card-text>
         </v-card>
-      
 
         <BuscarPaciente ref="BuscarPaciente" 
             @click:select="handleSelectPaciente($event)"
@@ -83,6 +93,7 @@
 <script>
 import BuscarPaciente from './BuscarPaciente.vue'
 import PacienteForm from '@moduleArchivo/components/Paciente/PacienteForm.vue'
+import ConsultaHistoria from '@moduleRepositorio/components/ConsultaHistoria/Index.vue'
 
 export default {
     props: {
@@ -93,6 +104,21 @@ export default {
     components: {
         BuscarPaciente,
         PacienteForm,
+        ConsultaHistoria,
+    },
+
+    computed: {
+        _hasPaciente() {
+            return !!this.Paciente.IdPaciente
+        }
+    },
+
+    data() {
+        return {
+            docsCount: null,
+            loadingDocsCount: false,
+            loadedDocsCount: false,
+        }
     },
 
     methods: {
@@ -114,6 +140,7 @@ export default {
 
         handleSelectPaciente(data) {
             this.$emit('change', data)
+            this.getDocsCount(data.NroDocumento)
         },
 
         removePaciente() {
@@ -138,7 +165,25 @@ export default {
 
             const days = hoy.diff(nacimiento, 'days');
             return `${days} ${days === 1 ? 'día' : 'días'}`;
-        }
+        },
+
+        async getDocsCount(nroDocumento) {
+            this.docsCount = null;
+            this.loadedDocsCount = false;
+            try {
+                this.loadingDocsCount = true;
+                const params = {
+                    nroDocumento,
+                };
+                const { data } = await axios.get('/repositorio/ips/docs-count', { params });
+                this.docsCount = data.total;
+                this.loadedDocsCount = true;
+            } catch (error) {
+                console.error(error.message);
+            } finally {
+                this.loadingDocsCount = false;
+            }
+        },
     }
 }
 </script>
