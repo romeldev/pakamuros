@@ -128,6 +128,12 @@
                 </v-row>
             </v-card-text>
             <v-card-actions>
+                <v-alert
+                        v-if="form.errors.has('Diagnosticos')"
+                        type="error" dense text class="ml-3 mb-0"
+                    >
+                        {{ form.errors.get('Diagnosticos') }}
+                    </v-alert>
                 <!-- <BtnFormatoCe /> -->
                 <v-btn color="topico" v-if="form.TieneEgreso" @click="generateHojaAtencion()">
                     <v-icon left>mdi-printer</v-icon>
@@ -160,8 +166,8 @@
                 </v-btn>
             </v-card-actions>
     
-            <span v-if="form.errors.has('Diagnosticos')" class="text-caption red--text ml-3 font-weight-bold">{{
-                    form.errors.get('Diagnosticos') }}</span>
+            <!-- <span v-if="form.errors.has('Diagnosticos')" class="text-caption red--text ml-3 font-weight-bold">{{
+                    form.errors.get('Diagnosticos') }}</span> -->
     
             <SolicitudHospForm ref="frmRef"></SolicitudHospForm>
         </v-card>

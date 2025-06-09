@@ -3,6 +3,22 @@
     <v-card flat>
         <div class="text-center">
             <v-btn-toggle borderless v-model="tab">
+                <!-- Botón filiacion -->
+                <v-tooltip bottom>
+                    <template v-slot:activator="{ on, attrs }">
+                        <v-btn value="filiacion" v-bind="attrs" v-on="on" :color="tab === 'filiacion' ? 'cyan' : ''">
+                            <v-icon :left="!$vuetify.breakpoint.xsOnly && tab === 'filiacion'" :color="tab === 'filiacion' ? 'white' : 'black'">
+                                mdi-account-file-text
+                            </v-icon>
+                            <span class="white--text" v-if="!$vuetify.breakpoint.xsOnly && tab === 'filiacion'">
+                                FILIACIÓN
+                            </span>
+                        </v-btn>
+                    </template>
+                    <span v-if="tab !== 'filiacion' || $vuetify.breakpoint.xsOnly">
+                        FILIACIÓN
+                    </span>
+                </v-tooltip>
                 <!-- Botón Solicitudes -->
                 <v-tooltip bottom>
                     <template v-slot:activator="{ on, attrs }">
@@ -92,6 +108,10 @@
             </v-btn-toggle>
         </div>
         <div class="mt-3">
+            <Filiacion v-if="tab === 'filiacion'"
+                :IdAtencion="atencion.IdAtencion"
+                :Atencion="atencion"
+            />
             <Solicitudes v-show="tab === 'solicitudes'"
                 :IdAtencion="atencion.IdAtencion"
                 :Atencion="atencion"
@@ -120,6 +140,7 @@
 </template>
 
 <script>
+import Filiacion from './filiacion.vue'
 import Solicitudes from '../../components/Solicitudes/Index.vue'
 import Procesamientos from './procesamientos.vue'
 import Resultados from '../../components/Resultados/Index.vue'
@@ -130,6 +151,7 @@ import {mapState} from 'vuex'
 
 export default {
     components: {
+        Filiacion,
         Solicitudes,
         Procesamientos,
         Resultados,
@@ -139,7 +161,7 @@ export default {
 
     data() {
         return {
-            tab: 'solicitudes',
+            tab: 'filiacion',
             estanciasX : [],
         }
     },
