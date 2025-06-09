@@ -92,6 +92,7 @@
                         <template v-slot:[`item.IdCuentaAtencion`]="{ item }" >
                             {{ item.IdCuentaAtencion }}
                             <v-icon color="firma" v-if="item.Firma.EstaFirmado">mdi-seal-variant</v-icon>
+                            <v-icon small color="warning" v-if="item.EsRecibidoRefcon">mdi-alpha-r-circle-outline</v-icon>
                         </template>
                         <template v-slot:[`item.FechaHoraIngreso`]="{ item }" >
                             {{ item.FechaHoraIngreso | moment('DD/MM/YYYY HH:mm') }}
@@ -170,7 +171,7 @@
                 </v-col>
             </v-row>
         </v-card-text>
-        <RecibirReferenciaPaciente ref="RecibirReferenciaPaciente" />
+        <RecibirReferenciaPaciente ref="RecibirReferenciaPaciente" @submited="submited" />
     </v-card>
 </template>
 
@@ -233,6 +234,8 @@ export default {
             meta: { servicios: [] },
 
             itemPlaying: null,
+            
+            itemSelected: null,
         }
     },
 
@@ -267,7 +270,11 @@ export default {
                 return
             }
 
-            await this.$refs.RecibirReferenciaPaciente.open({ cuenta: item.IdCuentaAtencion })
+            if(item.EsOrigenReferencia && !item.EsRecibidoRefcon){
+                this.itemSelected = item
+                await this.$refs.RecibirReferenciaPaciente.open({ cuenta: item.IdCuentaAtencion })
+                return
+            }
 
             // this.itemPlaying = item.IdAtencion
             this.$store.commit('externa/atencion/SET_RIA', 1);
@@ -353,6 +360,19 @@ export default {
                 this.clearFiltro()
             }
         },
+
+        /*async recibirPaciente(item){
+            await this.$refs.RecibirReferenciaPaciente.open({ cuenta: item.IdCuentaAtencion })
+        },*/
+
+        async submited(resp){
+            this.itemPlaying = this.itemSelected.IdAtencion
+            if(resp){
+                this.$store.commit('externa/atencion/SET_RIA', 1);
+                const x = await this.$router.push({name: 'externa.atencion.index', params: {id: this.itemSelected.IdAtencion}})
+            }
+            this.itemSelected = null
+        }
     }
 }
 </script>

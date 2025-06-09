@@ -68,6 +68,7 @@ use Awobaz\Compoships\Database\Eloquent\Relations\BelongsTo;
 use Modules\AnatoPatologia\Models\Solicitudes;
 use Modules\CentroQuirurgico\Models\Programacion as ProgramacionCqx;
 use Modules\Enfermeria\Models\EscalaAtencion;
+use Modules\Refcon\Models\RecibirReferenciaPaciente;
 use Modules\Refcon\Models\Referencia;
 // use Modules\Topico\Models\DiagnosticoTopico;
 use Modules\Topico\Models\MotivoTopico;
@@ -1029,16 +1030,11 @@ class Atencion extends ModelSIGH
         return $this->hasOne(AtencionEmerHosp::class, 'IdcuentaatencionE', 'IdCuentaAtencion')
             ->orWhere('IdcuentaatencionH', $this->IdCuentaAtencion);
     }
-    /*
-    public function emerHosp()
+    
+    public function recibirReferenciaPaciente()
     {
-        if($this->IdTipoServicio == TipoServicio::EMERGENCIA){
-            return $this->hasOne(AtencionEmerHosp::class, 'IdcuentaatencionE', 'IdCuentaAtencion');
-        }
-        if($this->IdTipoServicio == TipoServicio::HOSPITALIZACION){
-            return $this->hasOne(AtencionEmerHosp::class, 'IdcuentaatencionH', 'IdCuentaAtencion');
-        }
-    }*/
+        return $this->hasOne(RecibirReferenciaPaciente::class, 'IdAtencion', 'IdAtencion');
+    }
 
     public function solicitudesAnato()
     {

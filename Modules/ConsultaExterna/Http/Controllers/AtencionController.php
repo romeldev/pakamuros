@@ -60,6 +60,7 @@ class AtencionController extends Controller
             'AtencionCe',
             'MedicoIngreso.Empleado',
             'Firma',
+            'RecibirReferenciaPaciente',
         ])
             ->where('IdTipoServicio', [TipoServicio::CONSULTA_EXTERNA])
             ->where('EsPacienteExterno', '<>', 1)

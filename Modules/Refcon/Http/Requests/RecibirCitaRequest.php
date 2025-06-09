@@ -25,7 +25,7 @@ class RecibirCitaRequest extends FormRequest
     {   
         
         $rules = [
-            'IdAtencion' => 'required',
+            'IdAtencion' => 'required|integer',
             'IdReferenciaOrigen' => 'required',
             'CodigoIpressOrigen' => 'required',
             'IdServicio' => 'required',

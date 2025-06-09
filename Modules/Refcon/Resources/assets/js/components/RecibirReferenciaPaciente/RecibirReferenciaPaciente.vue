@@ -114,11 +114,18 @@
             </v-card-text>
             <v-card-actions>
                 <v-spacer />
+                <v-btn color="secondary"
+                    @click="omitir()"
+                    :disabled="saving"
+                >
+                    OMITIR
+                </v-btn>
                 <v-btn color="primary"
                     @click="onSubmit()"
                     :loading="saving"
+                    :disabled="searching || loadingMeta"
                 >
-                    Registrar
+                    RECIBIR
                 </v-btn>
             </v-card-actions>
         </v-card>
@@ -147,6 +154,7 @@ export default {
             apiResource: '/refcon/integracion/recibir/referencia/paciente',
             form : new Form({
                 IdCuenta: null,
+                IdAtencion: null,
                 NroReferencia: null,
                 IdReferencia: null,
                 CodigoRenipressDestino: null,
@@ -194,18 +202,20 @@ export default {
             this.form.CodigoIpressOrigen = this.config.CodigoEstablecimiento.replace(/^0+/, '')
             this.dialog = true
             if(!this.loadedMeta) await this.getMeta()
-            if(cuenta) this.buscarCuenta() 
+            if(cuenta) await this.buscarCuenta()
         },
 
         async onSubmit(){
+            let success = false
             try {
-                const success = false
+                
                 this.saving = true
                 const {data} = await this.form.post(`${this.apiResource}`)
-                if(data.success){
+                if(!data.success){
                     this.resetForm()
                     this.dialog = false
                     success = true
+                    this.$toast('success', 'Paciente recibido en refcon')
                 }
                 else{
                     const error = this.getErrors(data.data ?? '')
@@ -215,6 +225,7 @@ export default {
                 this.$toast('error', error)
             }finally{
                 this.saving = false
+                this.$emit('submited',success)
             }
        },
 
@@ -223,6 +234,7 @@ export default {
                 this.searching = true
                 const {data} = await axios.get(`/refcon/integracion/buscar/cuenta/recibir/referencia?IdCuenta=${this.form.IdCuenta}`)            
                 this.form.fill(data)
+                this.form.LlegoPaciente = 'S'
             } catch (error) {
                 if(error.response?.status === 422) {
                     const errors = error.response.data.errors.IdCuenta
@@ -285,6 +297,11 @@ export default {
             }
             return data
         },
+
+        omitir(){
+            this.dialog = false
+            this.$emit('submited',true)
+        }
 
 
     }

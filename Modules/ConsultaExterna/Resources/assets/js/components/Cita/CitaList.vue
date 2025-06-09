@@ -44,7 +44,7 @@
                 </v-btn>
             </td>
         </tr>
-        <RecibirCita ref="RecibirCita" />
+        <RecibirCita ref="RecibirCita" @submited="submited" />
     </table>
 </template>
 
@@ -62,6 +62,7 @@ export default {
     data(){
         return {
             sending: [],
+            citaSelected: null
         }
     },
 
@@ -75,16 +76,23 @@ export default {
                 this.sending.push(cita.IdCita)
                 const {data} = await axios.get(`/refcon/integracion/recibir-cita/${cita.IdAtencion}`)
                 if(data.success){
+                    this.citaSelected = cita
                     this.$toast('success', 'Citado en Refcon')
                     const cita2 = this.citas.find(item => item.IdCita == cita.IdCita)               
                     if(cita2) cita2.CitadoRefcon = true
                 }
                 else{
+                    
                     const error = this.getErrors(data.data ?? '')
                     this.$toast('warning', data.message+'<br>'+error)
+                    if(data.code == '6000'){
+                        const idreferencia = Array.isArray(data.data) ? data.data.filter(data => data.error.includes('idreferencia')) : null
+                        if(idreferencia) this.$refs.RecibirCita.open({cuenta:cita.IdCuenta})
+                    }
+                    
                 }            
             } catch (error) {
-                if(error.response.status == 422) this.$toast('error', error.response.data.errors.message[0])
+                if(error.response?.status == 422) this.$toast('error', error.response.data.errors.message[0])
                 else this.$toast('error', error)
             }finally{
                 this.sending = this.sending.filter(x => x != cita.IdCita)
@@ -99,6 +107,13 @@ export default {
             }
             return data
         },
+
+        submited(res){
+            if(res){
+                const cita = this.citas.find(item => item.IdCita == this.citaSelected.IdCita)               
+                if(cita) cita.CitadoRefcon = true
+            }
+        }
     },
 
 }
