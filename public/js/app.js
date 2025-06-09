@@ -308030,6 +308030,7 @@ var render = function render() {
       }
     }
   }, [_c("v-icon", [_vm._v("mdi-minus")])], 1) : _vm._e(), _vm._v(" "), _c("v-btn", {
+    staticClass: "ml-3",
     attrs: {
       fab: "",
       dark: "",
@@ -323888,16 +323889,7 @@ var render = function render() {
     staticClass: "mr-3"
   }, [_vm._v(_vm._s(_vm.paciente.ApellidosNombres))]), _vm._v(" "), _c("span", {
     staticClass: "mr-3"
-  }, [_vm._v("(" + _vm._s(_vm.atencion.FuenteFinanciamiento) + ")")]), _vm._v(" "), _c("span", [_vm._v("(" + _vm._s(_vm.atencion.ServicioEgreso) + ")")]), _vm._v(" "), _c("v-spacer"), _vm._v(" "), !_vm.atencion.Recibido ? _c("v-chip", {
-    staticClass: "custom-chip mr-3 blinking-chip",
-    attrs: {
-      label: "",
-      color: "warning",
-      "text-color": "black"
-    }
-  }, [_vm._v("\n                    ⚠️ "), _c("span", {
-    staticClass: "big-text"
-  }, [_vm._v("¡Debe recibir al paciente!")])]) : _vm._e(), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
+  }, [_vm._v("(" + _vm._s(_vm.atencion.FuenteFinanciamiento) + ")")]), _vm._v(" "), _c("span", [_vm._v("(" + _vm._s(_vm.atencion.ServicioEgreso) + ")")]), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
     staticClass: "white--text",
     attrs: {
       icon: "",

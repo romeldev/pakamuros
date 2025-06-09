@@ -25,9 +25,9 @@
                         enfermería.
                     </v-alert> -->
                     <v-spacer></v-spacer>
-                    <v-chip v-if="!atencion.Recibido"  class="custom-chip mr-3 blinking-chip" label color="warning" text-color="black">
+                    <!-- <v-chip v-if="!atencion.Recibido"  class="custom-chip mr-3 blinking-chip" label color="warning" text-color="black">
                         ⚠️ <span class="big-text">¡Debe recibir al paciente!</span>
-                    </v-chip>
+                    </v-chip> -->
 
 
 

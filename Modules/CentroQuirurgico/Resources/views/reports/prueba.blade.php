@@ -66,51 +66,76 @@
                 @endforeach
             </td>
         </tr>
-        @foreach ($reporteAnestesiologo->programacion->reporteCirujano as $reporteCirujano)
+
+        <tr>
+            <td colspan="2" class="bg-grey">CIRUGÍA PROPUESTA:</td>
+            <td colspan="6">
+                @foreach ($cirugiasPropuestas as $detalle)
+                    {{ $detalle->Procedimiento->Codigo . ': ' . $detalle->Procedimiento->Nombre }}<br>
+                @endforeach
+            </td>
+        </tr>
+        @php
+            $programacion = $reporteAnestesiologo->programacion ?? null;
+        @endphp
+
+        @if ($programacion && $programacion->reporteCirujano->isNotEmpty())
+            @foreach ($programacion->reporteCirujano as $reporteCirujano)
+                <tr>
+                    <td colspan="4" class="bg-grey">ANESTESIA</td>
+                    <td colspan="4" class="bg-grey">CIRUGÍA</td>
+                </tr>
+                <tr>
+                    <td colspan="2" class="bg-grey">INICIO</td>
+                    <td colspan="2">
+                        {{ $reporteAnestesiologo && $reporteAnestesiologo->InicioAnestesia
+                            ? $reporteAnestesiologo->InicioAnestesia->format('d/m/Y H:i')
+                            : 'No disponible' }}
+                    </td>
+                    <td colspan="2" class="bg-grey">INICIO</td>
+                    <td colspan="2">
+                        {{ $reporteCirujano->InicioCirugia ? $reporteCirujano->InicioCirugia->format('d/m/Y H:i') : 'No disponible' }}
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2" class="bg-grey">FIN</td>
+                    <td colspan="2">
+                        {{ $reporteAnestesiologo && $reporteAnestesiologo->FinAnestesia
+                            ? $reporteAnestesiologo->FinAnestesia->format('d/m/Y H:i')
+                            : 'No disponible' }}
+                    </td>
+                    <td colspan="2" class="bg-grey">FIN</td>
+                    <td colspan="2">
+                        {{ $reporteCirujano->FinCirugia ? $reporteCirujano->FinCirugia->format('d/m/Y H:i') : 'No disponible' }}
+                    </td>
+                </tr>
+            @endforeach
+        @else
+            {{-- Mostrar solo anestesia si no hay cirugía --}}
             <tr>
-                <td colspan="2" class="bg-grey">CIRUGÍA PROPUESTA:</td>
-                <td colspan="6">
-                    @foreach ($cirugiasPropuestas as $detalle)
-                        {{ $detalle->Procedimiento->Codigo . ': ' . $detalle->Procedimiento->Nombre }}<br>
-                    @endforeach
-                </td>
-            </tr>
-            <tr>
-                <td colspan="4" class="bg-grey">ANETESIA</td>
-                {{-- <td colspan="2"></td> --}}
+                <td colspan="4" class="bg-grey">ANESTESIA</td>
                 <td colspan="4" class="bg-grey">CIRUGÍA</td>
             </tr>
             <tr>
                 <td colspan="2" class="bg-grey">INICIO</td>
                 <td colspan="2">
-                    @if ($reporteAnestesiologo->InicioAnestesia)
-                        {{ $reporteAnestesiologo->InicioAnestesia->format('d/m/Y H:i ') }}
-                    @else
-                        No disponible
-                    @endif
+                    {{ $reporteAnestesiologo && $reporteAnestesiologo->InicioAnestesia
+                        ? $reporteAnestesiologo->InicioAnestesia->format('d/m/Y H:i')
+                        : 'No disponible' }}
                 </td>
-                <td colspan="2" class="bg-grey">INICIO</td>
-                <td colspan="2">
-                    {{ $reporteCirujano->InicioCirugia ? $reporteCirujano->InicioCirugia->format('d/m/Y H:i') : 'No disponible' }}
-
-                </td>
+                <td colspan="4" class="text-muted text-center">No hay reporte de cirugía</td>
             </tr>
             <tr>
                 <td colspan="2" class="bg-grey">FIN</td>
                 <td colspan="2">
-                    @if ($reporteAnestesiologo->FinAnestesia)
-                        {{ $reporteAnestesiologo->FinAnestesia->format('d/m/Y H:i ') }}
-                    @else
-                        No disponible
-                    @endif
+                    {{ $reporteAnestesiologo && $reporteAnestesiologo->FinAnestesia
+                        ? $reporteAnestesiologo->FinAnestesia->format('d/m/Y H:i')
+                        : 'No disponible' }}
                 </td>
-                <td colspan="2" class="bg-grey">FIN</td>
-                <td colspan="2">
-                    {{ $reporteCirujano->FinCirugia ? $reporteCirujano->FinCirugia->format('d/m/Y H:i') : 'No disponible' }}
-
-                </td>
+                <td colspan="4"></td>
             </tr>
-        @endforeach
+        @endif
+
         @php
             $diagnosticos = collect();
 
@@ -141,11 +166,11 @@
                 @endforeach
             </td>
         </tr>
-        <tr>
+        {{-- <tr>
             <td colspan="2" class="bg-grey">TIEMPO DE HOSPITALIZACIÓN:</td>
             <td colspan="6">
             </td>
-        </tr>
+        </tr> --}}
         <tr>
             <td colspan="2" class="bg-grey">ANESTESIA APLICADA</td>
             <td colspan="6">
@@ -268,3 +293,8 @@
         </tr>
     </table>
 </body>
+<style scoped>
+    tr {
+        page-break-inside: avoid;
+    }
+</style>

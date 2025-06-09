@@ -11,12 +11,12 @@
 
                 <v-spacer></v-spacer>
 
-                <v-btn icon class="elevation-2"
+                <v-btn icon class="elevation-2 " 
                     style=" border-radius: 50%; border: 2px solid #1976D2;  background-color: white; color: black; "
                     @click="minimizarModal()" v-if="action == 'create'">
                     <v-icon>mdi-minus</v-icon>
                 </v-btn>
-                <v-btn fab dark x-small color="error" @click="closeForm()">
+                <v-btn fab dark x-small color="error" @click="closeForm()" class="ml-3">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
