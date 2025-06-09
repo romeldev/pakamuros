@@ -46,9 +46,9 @@
                     color="primary"
                     @click="onSave()"
                     v-if="!!$user().IdMedico || seleccionarMedico"
-                    block :disabled="!atencion.TieneCama"
+                    block 
                     :loading="saving"
-                >
+                > <!-- :disabled="!atencion.TieneCama" -->
                     Confirmar
                 </v-btn>
                 <v-alert 

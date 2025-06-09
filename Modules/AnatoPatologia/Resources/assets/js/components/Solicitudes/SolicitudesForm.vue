@@ -126,7 +126,7 @@
                         <v-col cols="12" sm="4">
                             <v-text-field dense outlined
                                     type="number"
-                                    label="Cantidad"
+                                    label="Cantidad Solicitada"
                                     min="1" max="10" step="1" 
                                     v-model="form.Cantidad"
                                     hide-details="auto"
@@ -134,7 +134,11 @@
                                     :error-messages="form.errors.get('Cantidad')"
                                     :readonly="readonly"
                                     :clearable="clearable"
-                                ></v-text-field>
+                                >
+                                <template v-slot:append v-if="form.IdProcedimiento && procedimientosConCantidad[form.IdProcedimiento]">
+                                    <span style="color: red">[{{ procedimientosConCantidad[form.IdProcedimiento] }}]</span>
+                                </template>
+                            </v-text-field>
                         </v-col>
                     <!-- </template> -->
 <!-- ----------------------------------------------------------------------------- -->
@@ -486,7 +490,7 @@ export default {
             form: new Form({
                 IdSolicitud: null,
                 IdAtencion: this.IdAtencion || null,
-                IdServicioIngreso: this.Atencion.IdServicioIngreso || null,
+                IdServicioIngreso: this.Atencion.ServicioEsAP || null,
                 IdUsuario: null,
                 CodigoMuestra: null,
                 Correlativo: null,
@@ -859,12 +863,18 @@ export default {
                     IdAtencion: this.IdAtencion, // Incluir IdAtencion en los params
                 }
                 const {data} = await this.form.get('/anatopatologia/common', {params})
+                // Guardar tanto las cantidades como los items normales
+                this.procedimientosConCantidad = data.solicitudCE.reduce((acc, item) => {
+                    acc[item.value] = item.cantidad;
+                    return acc;
+                }, {});
                 // Convertir los valores a números
                 this.meta = {
                     ...data,
                     solicitudCE: data.solicitudCE.map(item => ({
                         value: Number(item.value), // Convertir a número
                         text: item.text,
+                        cantidad: item.cantidad // Mantener la cantidad por si acaso
                     })),
                 };
                 this.loadedMeta = true

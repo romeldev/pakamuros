@@ -32,8 +32,8 @@ class EstanciaRequest extends FormRequest
 
         $rules = [
             'IdAtencion' => 'required',
-            'IdServicio' => ['required', new CamasDisponibles(), new ServicioSexoEdad($atencion->Paciente->IdTipoSexo, $atencion->IdTipoEdad, $atencion->Edad)],
-            'IdMedicoEnvia' => 'required',
+            'IdServicio' => ['required', new ServicioSexoEdad($atencion->Paciente->IdTipoSexo, $atencion->IdTipoEdad, $atencion->Edad)],
+            'IdMedicoEnvia' => 'required', // new CamasDisponibles(), add before new ServicioSexoEdad
             'IdDiagnostico' => ['required', new DiagnosticoSexoEdad($atencion->Paciente->IdTipoSexo, $atencion->IdTipoEdad, $atencion->Edad)],
             'FechaRegistro' => ['required', 'date' ],
         ];

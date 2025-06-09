@@ -55,7 +55,7 @@ class SolicitudesController extends Controller
             $solicitud->Estado = $request->Estado;
             $solicitud->FechaRegistro = now()->format('Y-m-d H:i');
             $idServicio = $request->IdServicioIngreso;
-            if ($idServicio == 324) {
+            if ($idServicio == 1) {
                 $solicitud->IdUsuario = $request->IdUsuario;
             } else {
                 $solicitud->IdUsuario = auth()->id();
