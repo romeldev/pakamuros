@@ -56,7 +56,7 @@
       },
       title: {
         type: String,
-        default: 'DIAGNÓSTICOS POST QUIRÚRGICOS(REGISTRADO POR CIRUJANO)',
+        default: 'DIAGNÓSTICOS POST QUIRÚRGICOS',
       },
       formKey: {
         type: String,

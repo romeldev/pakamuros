@@ -124,7 +124,7 @@
         @endif
 
 
-        <tr>
+        {{-- <tr>
             <td colspan="8" class="bg-grey">PROFESIONALES DE LA SALUD</td>
         </tr>
         @foreach ($reporteCirujano->cirujanos as $cirujano)
@@ -158,7 +158,69 @@
                 <td colspan="8"> {{ $tecnico->ApellidoPaterno }} {{ $tecnico->ApellidoMaterno }}
                     {{ $tecnico->Nombres }}</td>
             </tr>
-        @endforeach
+        @endforeach --}}
+        <tr>
+            <td colspan="8" class="bg-grey font-weight-bold">PROFESIONALES DE LA SALUD</td>
+        </tr>
+
+        {{-- CIRUJANOS(AS) --}}
+        @php
+            $cirujanos = [];
+            foreach ($reporteCirujano->cirujanos as $cirujano) {
+                $cirujanos[] = "{$cirujano->ApellidoPaterno} {$cirujano->ApellidoMaterno} {$cirujano->Nombres}";
+            }
+        @endphp
+        @if (count($cirujanos))
+            <tr>
+                <td colspan="2" class="bg-grey">CIRUJANOS(AS)</td>
+                <td colspan="6">{{ implode(', ', $cirujanos) }}</td>
+            </tr>
+        @endif
+
+        {{-- ANESTESIÓLOGOS(AS) --}}
+        @php
+            $anestesiologos = [];
+            foreach ($reporteCirujano->programacion->reporteAnestesiologo as $reporteAnestesiologo) {
+                foreach ($reporteAnestesiologo->anestesiologos as $anestesio) {
+                    $anestesiologos[] = "{$anestesio->ApellidoPaterno} {$anestesio->ApellidoMaterno} {$anestesio->Nombres}";
+                }
+            }
+        @endphp
+        @if (count($anestesiologos))
+            <tr>
+                <td colspan="2" class="bg-grey">ANESTESIÓLOGOS(AS)</td>
+                <td colspan="6">{{ implode(', ', $anestesiologos) }}</td>
+            </tr>
+        @endif
+
+        {{-- ENFERMERO(A) --}}
+        @php
+            $enfermeros = [];
+            foreach ($reporteCirujano->enfermeras as $enfermera) {
+                $enfermeros[] = "{$enfermera->ApellidoPaterno} {$enfermera->ApellidoMaterno} {$enfermera->Nombres}";
+            }
+        @endphp
+        @if (count($enfermeros))
+            <tr>
+                <td colspan="2" class="bg-grey">ENFERMERO(A)</td>
+                <td colspan="6">{{ implode(', ', $enfermeros) }}</td>
+            </tr>
+        @endif
+
+        {{-- TÉCNICOS ENFERMEROS(AS) --}}
+        @php
+            $tecnicos = [];
+            foreach ($reporteCirujano->tecnicos as $tecnico) {
+                $tecnicos[] = "{$tecnico->ApellidoPaterno} {$tecnico->ApellidoMaterno} {$tecnico->Nombres}";
+            }
+        @endphp
+        @if (count($tecnicos))
+            <tr>
+                <td colspan="2" class="bg-grey">TÉCNICOS ENFERMEROS(AS)</td>
+                <td colspan="6">{{ implode(', ', $tecnicos) }}</td>
+            </tr>
+        @endif
+
 
 
         {{-- <tr>

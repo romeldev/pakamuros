@@ -54,7 +54,7 @@
       },
       title: {
         type: String,
-        default: 'CIRUGÍAS REALIZADAS(REGISTRADO POR CIRUJANO)',
+        default: 'CIRUGÍAS REALIZADAS ',
       },
       formKey: {
         type: String,

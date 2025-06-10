@@ -128308,7 +128308,7 @@ __webpack_require__.r(__webpack_exports__);
     },
     title: {
       type: String,
-      "default": 'DIAGNÓSTICOS POST QUIRÚRGICOS(REGISTRADO POR CIRUJANO)'
+      "default": 'DIAGNÓSTICOS POST QUIRÚRGICOS'
     },
     formKey: {
       type: String,
@@ -129215,7 +129215,7 @@ __webpack_require__.r(__webpack_exports__);
     },
     title: {
       type: String,
-      "default": 'CIRUGÍAS REALIZADAS(REGISTRADO POR CIRUJANO)'
+      "default": 'CIRUGÍAS REALIZADAS '
     },
     formKey: {
       type: String,
@@ -129454,7 +129454,7 @@ __webpack_require__.r(__webpack_exports__);
     },
     title: {
       type: String,
-      "default": 'ANESTESIOLOGS'
+      "default": 'ANESTESIÓLOGOS'
     },
     formKey: {
       type: String,
@@ -129707,7 +129707,7 @@ __webpack_require__.r(__webpack_exports__);
     },
     title: {
       type: String,
-      "default": 'DIAGNÓSTICOS POST QUIRÚRGICOS(REGISTRADO POR ANESTESIÓLOGO)'
+      "default": 'DIAGNÓSTICOS POST QUIRÚRGICOS '
     },
     formKey: {
       type: String,
@@ -130457,7 +130457,7 @@ __webpack_require__.r(__webpack_exports__);
     },
     title: {
       type: String,
-      "default": 'CIRUGÍAS REALIZADAS(REGISTRADO POR ANESTESIÓLOGO)'
+      "default": 'CIRUGÍAS REALIZADAS '
     },
     formKey: {
       type: String,
@@ -305725,7 +305725,7 @@ var render = function render() {
     _c = _vm._self._c;
   return _c("v-dialog", {
     attrs: {
-      width: "1200",
+      width: "1000",
       scrollable: "",
       persistent: "",
       fullscreen: _vm.$vuetify.breakpoint.xsOnly
@@ -305757,26 +305757,16 @@ var render = function render() {
         return _vm.close();
       }
     }
-  }, [_c("v-icon", [_vm._v("mdi-close")])], 1)], 1), _vm._v(" "), _c("v-card-text", [_c("v-row", [_c("v-col", {
+  }, [_c("v-icon", [_vm._v("mdi-close")])], 1)], 1), _vm._v(" "), _c("v-card-text", {
+    staticClass: "pt-3"
+  }, [_c("v-row", [_c("v-col", {
     attrs: {
       cols: "12"
     }
-  }, [_c("v-row", {
-    attrs: {
-      align: "center"
-    }
-  }, [_c("v-card-text", {
-    staticClass: "pt-3 pa-0"
-  }, [_c("v-col", {
-    attrs: {
-      cols: "12",
-      sm: "12"
-    }
   }, [_c("v-tabs", {
-    staticClass: "pa-0",
+    staticClass: "pa-0 custom-tabs",
     attrs: {
-      "background-color": "#fff7b1",
-      dark: ""
+      "background-color": "#f0e47a"
     },
     model: {
       value: _vm.tab,
@@ -305785,28 +305775,28 @@ var render = function render() {
       },
       expression: "tab"
     }
-  }, [_c("v-tab", [_c("div", {
-    staticClass: "d-flex align-center"
-  }, [_c("span", {
-    staticClass: "text-body-2 font-weight-bold",
-    staticStyle: {
-      color: "black"
+  }, [_c("v-tab", {
+    staticClass: "custom-tab",
+    attrs: {
+      "active-class": "active-tab"
     }
-  }, [_vm._v("Fechas")])])]), _vm._v(" "), _c("v-tab", [_c("div", {
-    staticClass: "d-flex align-center"
   }, [_c("span", {
-    staticClass: "text-body-2 font-weight-bold",
-    staticStyle: {
-      color: "black"
+    staticClass: "text-body-2 font-weight-bold"
+  }, [_vm._v("Fechas")])]), _vm._v(" "), _c("v-tab", {
+    staticClass: "custom-tab",
+    attrs: {
+      "active-class": "active-tab"
     }
-  }, [_vm._v("Profesionales de la Salud")])])]), _vm._v(" "), _c("v-tab", [_c("div", {
-    staticClass: "d-flex align-center"
   }, [_c("span", {
-    staticClass: "text-body-2 font-weight-bold",
-    staticStyle: {
-      color: "black"
+    staticClass: "text-body-2 font-weight-bold"
+  }, [_vm._v("Profesionales de la Salud")])]), _vm._v(" "), _c("v-tab", {
+    staticClass: "custom-tab",
+    attrs: {
+      "active-class": "active-tab"
     }
-  }, [_vm._v("Diagnósticos/Cirugías")])])])], 1)], 1), _vm._v(" "), _c("v-tabs-items", {
+  }, [_c("span", {
+    staticClass: "text-body-2 font-weight-bold"
+  }, [_vm._v("Diagnósticos/Cirugías")])])], 1), _vm._v(" "), _c("v-tabs-items", {
     model: {
       value: _vm.tab,
       callback: function callback($$v) {
@@ -305815,19 +305805,9 @@ var render = function render() {
       expression: "tab"
     }
   }, [_c("v-tab-item", [_c("v-card-text", [_c("v-row", {
-    attrs: {
-      dense: ""
-    }
-  }, [_c("v-col", {
-    staticClass: "pt-0",
-    attrs: {
-      cols: "12 "
-    }
-  }, [_c("v-row", {
     staticClass: "pa-4",
     attrs: {
-      align: "center",
-      elevation: "2"
+      dense: ""
     }
   }, [_c("v-col", {
     attrs: {
@@ -305864,7 +305844,6 @@ var render = function render() {
       outlined: "",
       type: "datetime-local",
       label: "Cirugía - Inicio",
-      "hide-details": "auto",
       error: _vm.form.errors.has("InicioCirugia"),
       "error-messages": _vm.form.errors.get("InicioCirugia")
     },
@@ -305886,7 +305865,6 @@ var render = function render() {
       outlined: "",
       type: "datetime-local",
       label: "Cirugía - Fin",
-      "hide-details": "auto",
       error: _vm.form.errors.has("FinCirugia"),
       "error-messages": _vm.form.errors.get("FinCirugia")
     },
@@ -305918,13 +305896,11 @@ var render = function render() {
       },
       expression: "form.FinAnestesia"
     }
-  })], 1)], 1), _vm._v(" "), _c("v-row", {
-    staticClass: "mt-4",
+  })], 1), _vm._v(" "), _c("v-col", {
+    staticClass: "text-right mt-4",
     attrs: {
-      justify: "end"
+      cols: "12"
     }
-  }, [_c("div", {
-    staticClass: "d-flex justify-end"
   }, [_c("v-btn", {
     staticClass: "flash",
     attrs: {
@@ -305935,16 +305911,11 @@ var render = function render() {
         return _vm.addRegSanitario("fechas");
       }
     }
-  }, [_vm._v("Guardar")])], 1)])], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-tab-item", [_c("v-card-text", [_c("v-row", {
+  }, [_vm._v("Guardar")])], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-tab-item", [_c("v-card-text", [_c("v-row", {
     attrs: {
       dense: ""
     }
   }, [_c("v-col", {
-    staticClass: "pt-0",
-    attrs: {
-      cols: "12 "
-    }
-  }, [_c("v-row", [_c("v-col", {
     attrs: {
       cols: "12",
       sm: "6"
@@ -305963,7 +305934,6 @@ var render = function render() {
       innerHTML: _vm._s(_vm.form.errors.get("Cirujanos"))
     }
   }) : _vm._e()], 1), _vm._v(" "), _c("v-col", {
-    staticClass: "pt-0",
     attrs: {
       cols: "12",
       sm: "6"
@@ -306015,13 +305985,11 @@ var render = function render() {
     domProps: {
       innerHTML: _vm._s(_vm.form.errors.get("Tecnicos"))
     }
-  }) : _vm._e()], 1)], 1), _vm._v(" "), _c("v-row", {
-    staticClass: "mt-4",
+  }) : _vm._e()], 1), _vm._v(" "), _c("v-col", {
+    staticClass: "text-right mt-4",
     attrs: {
-      justify: "end"
+      cols: "12"
     }
-  }, [_c("div", {
-    staticClass: "d-flex justify-end"
   }, [_c("v-btn", {
     staticClass: "flash",
     attrs: {
@@ -306032,16 +306000,22 @@ var render = function render() {
         return _vm.addRegSanitario("profesionales");
       }
     }
-  }, [_vm._v("Guardar")])], 1)])], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-tab-item", [_c("v-card-text", [_c("v-row", {
+  }, [_vm._v("Guardar")])], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-tab-item", [_c("v-card-text", [_c("v-row", {
     attrs: {
       dense: ""
     }
   }, [_c("v-col", {
-    staticClass: "pt-0",
     attrs: {
-      cols: "12 "
+      cols: "12",
+      sm: "12"
     }
-  }, [_c("v-row", [_c("v-col", {
+  }, [_c("v-alert", {
+    attrs: {
+      color: "#BFE3CE",
+      variant: "tonal",
+      icon: "mdi-doctor"
+    }
+  }, [_vm._v("\n                                            DIAGNÓSTICOS Y PROCEDIMIENTOS REGISTRADOS POR CIRUJANO\n                                        ")])], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12",
       sm: "6"
@@ -306079,8 +306053,18 @@ var render = function render() {
     }
   }) : _vm._e()], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "12 ",
+      cols: "12",
       sm: "12"
+    }
+  }, [_c("v-alert", {
+    attrs: {
+      color: "#f0e47a",
+      variant: "tonal",
+      icon: "mdi-doctor"
+    }
+  }, [_vm._v("\n                                            DIAGNÓSTICOS Y PROCEDIMIENTOS REGISTRADOS POR ANESTESIÓLOGO\n                                        ")])], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
     }
   }, [_c("Diagnosticos", {
     attrs: {
@@ -306094,8 +306078,7 @@ var render = function render() {
     }
   }) : _vm._e()], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "12 ",
-      sm: "12"
+      cols: "12"
     }
   }, [_c("Procedimientos", {
     attrs: {
@@ -306112,6 +306095,7 @@ var render = function render() {
       cols: "12"
     }
   }, [_c("v-select", {
+    staticClass: "custom-textarea",
     attrs: {
       dense: "",
       outlined: "",
@@ -306134,6 +306118,7 @@ var render = function render() {
       sm: "6"
     }
   }, [_c("v-textarea", {
+    staticClass: "custom-textarea",
     attrs: {
       dense: "",
       outlined: "",
@@ -306156,6 +306141,7 @@ var render = function render() {
       sm: "6"
     }
   }, [_c("v-textarea", {
+    staticClass: "custom-textarea",
     attrs: {
       dense: "",
       outlined: "",
@@ -306178,6 +306164,7 @@ var render = function render() {
       sm: "6"
     }
   }, [_c("v-textarea", {
+    staticClass: "custom-textarea",
     attrs: {
       dense: "",
       outlined: "",
@@ -306200,6 +306187,7 @@ var render = function render() {
       sm: "6"
     }
   }, [_c("v-textarea", {
+    staticClass: "custom-textarea",
     attrs: {
       dense: "",
       outlined: "",
@@ -306219,9 +306207,10 @@ var render = function render() {
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12",
-      sm: "6"
+      sm: "12"
     }
   }, [_c("v-textarea", {
+    staticClass: "custom-textarea",
     attrs: {
       dense: "",
       outlined: "",
@@ -306241,20 +306230,18 @@ var render = function render() {
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12",
-      sm: "6"
+      sm: "12"
     }
   }, [_c("Estancia", {
     ref: "Estancia",
     attrs: {
       IdAtencion: _vm.atencion.IdAtencion
     }
-  })], 1)], 1), _vm._v(" "), _c("v-row", {
-    staticClass: "mt-4",
+  })], 1), _vm._v(" "), _c("v-col", {
+    staticClass: "text-right mt-4",
     attrs: {
-      justify: "end"
+      cols: "12"
     }
-  }, [_c("div", {
-    staticClass: "d-flex justify-end"
   }, [_c("v-btn", {
     staticClass: "flash",
     attrs: {
@@ -306265,7 +306252,7 @@ var render = function render() {
         return _vm.addRegSanitario("datos");
       }
     }
-  }, [_vm._v("Guardar")])], 1)])], 1)], 1)], 1)], 1)], 1)], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-row")], 1), _vm._v(" "), _c("v-card-actions", [_c("v-spacer"), _vm._v(" "), _vm.action == "delete" ? _c("v-btn", {
+  }, [_vm._v("Guardar")])], 1)], 1)], 1)], 1)], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-card-actions", [_c("v-spacer"), _vm._v(" "), _vm.action == "delete" ? _c("v-btn", {
     attrs: {
       color: "error",
       loading: _vm.saving,
@@ -309657,7 +309644,7 @@ var render = function render() {
     _c = _vm._self._c;
   return _c("v-dialog", {
     attrs: {
-      width: "1200",
+      width: "1000",
       scrollable: "",
       persistent: "",
       fullscreen: _vm.$vuetify.breakpoint.xsOnly
@@ -309677,7 +309664,7 @@ var render = function render() {
     attrs: {
       left: ""
     }
-  }, [_vm._v(_vm._s(_vm.icon))]) : _vm._e(), _vm._v("\n                " + _vm._s(_vm.title) + "\n                "), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
+  }, [_vm._v(_vm._s(_vm.icon))]) : _vm._e(), _vm._v("\n            " + _vm._s(_vm.title) + "\n            "), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
     attrs: {
       dark: "",
       fab: "",
@@ -309705,10 +309692,9 @@ var render = function render() {
       sm: "12"
     }
   }, [_c("v-tabs", {
-    staticClass: "pa-0",
+    staticClass: "pa-0 custom-tabs",
     attrs: {
-      "background-color": "#BFE3CE",
-      dark: ""
+      "background-color": "#BFE3CE"
     },
     model: {
       value: _vm.tab,
@@ -309717,28 +309703,28 @@ var render = function render() {
       },
       expression: "tab"
     }
-  }, [_c("v-tab", [_c("div", {
-    staticClass: "d-flex align-center"
-  }, [_c("span", {
-    staticClass: "text-body-2 font-weight-bold",
-    staticStyle: {
-      color: "black"
+  }, [_c("v-tab", {
+    staticClass: "custom-tab",
+    attrs: {
+      "active-class": "active-tab"
     }
-  }, [_vm._v("Fechas")])])]), _vm._v(" "), _c("v-tab", [_c("div", {
-    staticClass: "d-flex align-center"
   }, [_c("span", {
-    staticClass: "text-body-2 font-weight-bold",
-    staticStyle: {
-      color: "black"
+    staticClass: "text-body-2 font-weight-bold"
+  }, [_vm._v("Fechas")])]), _vm._v(" "), _c("v-tab", {
+    staticClass: "custom-tab",
+    attrs: {
+      "active-class": "active-tab"
     }
-  }, [_vm._v("Profesionales de la Salud")])])]), _vm._v(" "), _c("v-tab", [_c("div", {
-    staticClass: "d-flex align-center"
   }, [_c("span", {
-    staticClass: "text-body-2 font-weight-bold",
-    staticStyle: {
-      color: "black"
+    staticClass: "text-body-2 font-weight-bold"
+  }, [_vm._v("Profesionales de la Salud")])]), _vm._v(" "), _c("v-tab", {
+    staticClass: "custom-tab",
+    attrs: {
+      "active-class": "active-tab"
     }
-  }, [_vm._v("Diagnósticos/Cirugías ")])])])], 1)], 1), _vm._v(" "), _c("v-tabs-items", {
+  }, [_c("span", {
+    staticClass: "text-body-2 font-weight-bold"
+  }, [_vm._v("Diagnósticos/Cirugías")])])], 1)], 1), _vm._v(" "), _c("v-tabs-items", {
     model: {
       value: _vm.tab,
       callback: function callback($$v) {
@@ -309747,14 +309733,9 @@ var render = function render() {
       expression: "tab"
     }
   }, [_c("v-tab-item", [_c("v-card-text", [_c("v-row", {
-    attrs: {
-      dense: ""
-    }
-  }, [_c("v-row", [_c("v-row", {
     staticClass: "pa-4",
     attrs: {
-      align: "center",
-      elevation: "2"
+      dense: ""
     }
   }, [_c("v-col", {
     attrs: {
@@ -309848,16 +309829,11 @@ var render = function render() {
       },
       expression: "form.FinCirugia"
     }
-  })], 1)], 1)], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-tab-item", [_c("v-card-text", [_c("v-row", {
+  })], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-tab-item", [_c("v-card-text", [_c("v-row", {
     attrs: {
       dense: ""
     }
   }, [_c("v-col", {
-    staticClass: "pt-0",
-    attrs: {
-      cols: "12 "
-    }
-  }, [_c("v-row", [_c("v-col", {
     attrs: {
       cols: "12 ",
       sm: "6"
@@ -309938,16 +309914,22 @@ var render = function render() {
         return _vm.addRegSanitario("profesionales");
       }
     }
-  }, [_vm._v("Guardar")])], 1)])], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-tab-item", [_c("v-card-text", [_c("v-row", {
+  }, [_vm._v("Guardar")])], 1)])], 1)], 1), _vm._v(" "), _c("v-tab-item", [_c("v-card-text", [_c("v-row", {
     attrs: {
       dense: ""
     }
   }, [_c("v-col", {
-    staticClass: "pt-0",
     attrs: {
-      cols: "12 "
+      cols: "12",
+      sm: "12"
     }
-  }, [_c("v-row", [_c("v-col", {
+  }, [_c("v-alert", {
+    attrs: {
+      color: "#f0e47a",
+      variant: "tonal",
+      icon: "mdi-doctor"
+    }
+  }, [_vm._v("\n                                                    DIAGNÓSTICOS Y PROCEDIMIENTOS REGISTRADOS POR ANESTESIÓLOGO\n                                                ")])], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12",
       sm: "6"
@@ -309985,8 +309967,19 @@ var render = function render() {
     }
   }) : _vm._e()], 1), _vm._v(" "), _c("v-col", {
     attrs: {
+      cols: "12",
+      sm: "12"
+    }
+  }, [_c("v-alert", {
+    attrs: {
+      color: "#BFE3CE",
+      variant: "tonal",
+      icon: "mdi-doctor"
+    }
+  }, [_vm._v("\n                                                    DIAGNÓSTICOS Y PROCEDIMIENTOS REGISTRADOS POR CIRUJANO\n                                                ")])], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
       cols: "12 ",
-      sm: "6"
+      sm: "12"
     }
   }, [_c("Diagnosticos", {
     attrs: {
@@ -310001,7 +309994,7 @@ var render = function render() {
   }) : _vm._e()], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12 ",
-      sm: "6"
+      sm: "12"
     }
   }, [_c("Procedimientos", {
     attrs: {
@@ -310016,7 +310009,7 @@ var render = function render() {
   }) : _vm._e()], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12",
-      sm: "6"
+      sm: "12"
     }
   }, [_c("Drenajes", {
     attrs: {
@@ -310032,83 +310025,22 @@ var render = function render() {
   }) : _vm._e()], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12",
-      sm: "6"
-    }
-  }, [_c("v-sheet", {
-    staticClass: "header-box header-azul d-flex py-2"
-  }, [_c("span", {
-    staticClass: "font-weight-bold mr-3"
-  }, [_vm._v("HALLAZGOS\n                                                                    QUIRÚRGICOS")])]), _vm._v(" "), _c("v-sheet", {
-    staticClass: "header-box"
-  }, [_c("span", {
-    staticClass: "header-text"
-  })]), _vm._v(" "), _c("v-textarea", {
-    staticClass: "custom-textarea",
-    attrs: {
-      dense: "",
-      outlined: "",
-      rows: "1",
-      "hide-details": "auto",
-      error: _vm.form.errors.has("HallazgosQuirurgicos"),
-      "error-messages": _vm.form.errors.get("HallazgosQuirurgicos"),
-      placeholder: "Escriba los hallazgos quirúrgicos aquí..."
-    },
-    model: {
-      value: _vm.form.HallazgosQuirurgicos,
-      callback: function callback($$v) {
-        _vm.$set(_vm.form, "HallazgosQuirurgicos", $$v);
-      },
-      expression: "form.HallazgosQuirurgicos"
-    }
-  })], 1), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12",
-      sm: "6"
-    }
-  }, [_c("v-sheet", {
-    staticClass: "header-box header-azul d-flex py-2"
-  }, [_c("span", {
-    staticClass: "font-weight-bold mr-3"
-  }, [_vm._v("TÉCNICA\n                                                                    QUIRÚRGICA")])]), _vm._v(" "), _c("v-sheet", {
-    staticClass: "header-box"
-  }, [_c("span", {
-    staticClass: "header-text"
-  })]), _vm._v(" "), _c("v-textarea", {
-    attrs: {
-      dense: "",
-      outlined: "",
-      rows: "1",
-      "hide-details": "auto",
-      error: _vm.form.errors.has("ProcedimientoQuirurgico"),
-      "error-messages": _vm.form.errors.get("ProcedimientoQuirurgico"),
-      placeholder: "Escriba técnicas quirúrgicas aquí..."
-    },
-    model: {
-      value: _vm.form.ProcedimientoQuirurgico,
-      callback: function callback($$v) {
-        _vm.$set(_vm.form, "ProcedimientoQuirurgico", $$v);
-      },
-      expression: "form.ProcedimientoQuirurgico"
-    }
-  })], 1), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12",
-      sm: "6"
+      sm: "12"
     }
   }, [_c("span", {
     staticClass: "header-box header-azul d-flex py-2"
-  }, [_vm._v("RECUENTO\n                                                                DE\n                                                                GASAS")]), _vm._v(" "), _c("thead", [_c("tr", {
+  }, [_vm._v("RECUENTO DE\n                                                    GASAS")]), _vm._v(" "), _c("thead", [_c("tr", {
     staticStyle: {
       "background-color": "#124a71",
       color: "white"
     }
   }, [_c("th", {
-    staticClass: "header-box pa-2"
+    staticClass: "header-box pa-1"
   }, [_vm._v("Estado")]), _vm._v(" "), _c("th", {
-    staticClass: "header-box pa-2"
-  }, [_vm._v("Observaciones\n                                                                    ")])])]), _vm._v(" "), _c("tbody", [_c("tr", [_c("td", {
+    staticClass: "header-box pa-1"
+  }, [_vm._v("Observaciones\n                                                        ")])])]), _vm._v(" "), _c("tbody", [_c("tr", [_c("td", {
     staticStyle: {
-      width: "30%"
+      width: "20%"
     }
   }, [_c("v-select", {
     attrs: {
@@ -310133,7 +310065,7 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("td", {
     staticStyle: {
-      width: "70%"
+      width: "80%"
     }
   }, [_c("v-textarea", {
     attrs: {
@@ -310155,6 +310087,54 @@ var render = function render() {
     }
   })], 1)])])]), _vm._v(" "), _c("v-col", {
     attrs: {
+      cols: "12",
+      sm: "6"
+    }
+  }, [_c("v-textarea", {
+    staticClass: "custom-textarea",
+    attrs: {
+      dense: "",
+      outlined: "",
+      rows: "",
+      label: "HALLAZGOS QUIRÚRGICOS",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("HallazgosQuirurgicos"),
+      "error-messages": _vm.form.errors.get("HallazgosQuirurgicos"),
+      placeholder: "Escriba los hallazgos quirúrgicos aquí..."
+    },
+    model: {
+      value: _vm.form.HallazgosQuirurgicos,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "HallazgosQuirurgicos", $$v);
+      },
+      expression: "form.HallazgosQuirurgicos"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6"
+    }
+  }, [_c("v-textarea", {
+    staticClass: "custom-textarea",
+    attrs: {
+      dense: "",
+      outlined: "",
+      rows: "2",
+      label: "TÉCNICA QUIRÚRGICA",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("ProcedimientoQuirurgico"),
+      "error-messages": _vm.form.errors.get("ProcedimientoQuirurgico"),
+      placeholder: "Escriba técnicas quirúrgicas aquí..."
+    },
+    model: {
+      value: _vm.form.ProcedimientoQuirurgico,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "ProcedimientoQuirurgico", $$v);
+      },
+      expression: "form.ProcedimientoQuirurgico"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
       cols: "12"
     }
   }, [_c("v-textarea", {
@@ -310163,7 +310143,7 @@ var render = function render() {
       dense: "",
       outlined: "",
       rows: "2",
-      label: "Observaciones",
+      label: "OBSERVACIONES",
       "hide-details": "auto",
       error: _vm.form.errors.has("Observaciones"),
       "error-messages": _vm.form.errors.get("Observaciones")
@@ -310228,7 +310208,7 @@ var render = function render() {
         return _vm.addRegSanitario("datos");
       }
     }
-  }, [_vm._v("Guardar")])], 1)])], 1)], 1)], 1)], 1)], 1)], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-row")], 1), _vm._v(" "), _c("v-card-actions", [_c("v-spacer"), _vm._v(" "), _vm.action == "delete" ? _c("v-btn", {
+  }, [_vm._v("Guardar")])], 1)])], 1)], 1)], 1)], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-row")], 1), _vm._v(" "), _c("v-card-actions", [_c("v-spacer"), _vm._v(" "), _vm.action == "delete" ? _c("v-btn", {
     attrs: {
       color: "error",
       loading: _vm.saving,
@@ -319232,11 +319212,7 @@ var render = function render() {
     staticClass: "d-flex py-2"
   }, [_c("span", {
     staticClass: "font-weight-bold mr-3"
-  }, [_vm._v("\n            " + _vm._s(_vm.title) + "\n        ")]), _vm._v(" "), _c("v-spacer"), _vm._v(" "), !_vm.readonly ? _c("div", {
-    staticStyle: {
-      width: "300px"
-    }
-  }, [_c("v-autocomplete", {
+  }, [_vm._v("\n            " + _vm._s(_vm.title) + "\n        ")]), _vm._v(" "), _c("v-spacer"), _vm._v(" "), !_vm.readonly ? _c("div", [_c("v-autocomplete", {
     ref: "buscar",
     attrs: {
       dense: "",
@@ -319259,6 +319235,11 @@ var render = function render() {
     }], null, false, 1510278474)
   })], 1) : _vm._e()], 1), _vm._v(" "), _c("v-card-text", {
     staticClass: "pa-0"
+  }, [_c("div", {
+    staticStyle: {
+      height: "100px",
+      "overflow-y": "auto"
+    }
   }, [_c("v-data-table", {
     attrs: {
       dense: "",
@@ -319329,7 +319310,7 @@ var render = function render() {
         }, [_vm._v("mdi-delete")])], 1) : _vm._e()];
       }
     }], null, true)
-  })], 1)], 1);
+  })], 1)])], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -319483,6 +319464,11 @@ var render = function render() {
     staticClass: "font-weight-bold mr-3"
   }, [_vm._v(_vm._s(_vm.title))]), _vm._v(" "), _c("v-spacer")], 1), _vm._v(" "), _c("v-card-text", {
     staticClass: "pa-0"
+  }, [_c("div", {
+    staticStyle: {
+      height: "100px",
+      "overflow-y": "auto"
+    }
   }, [_c("v-data-table", {
     attrs: {
       dense: "",
@@ -319506,7 +319492,7 @@ var render = function render() {
         return [item.Rol ? _c("div", [_vm._v("\n          " + _vm._s(item.Rol) + "\n        ")]) : _c("div", [_vm._v("—")])];
       }
     }], null, true)
-  })], 1)], 1);
+  })], 1)])], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -319674,6 +319660,11 @@ var render = function render() {
     staticClass: "font-weight-bold mr-3"
   }, [_vm._v(_vm._s(_vm.title))]), _vm._v(" "), _c("v-spacer")], 1), _vm._v(" "), _c("v-card-text", {
     staticClass: "pa-0"
+  }, [_c("div", {
+    staticStyle: {
+      height: "100px",
+      "overflow-y": "auto"
+    }
   }, [_c("v-data-table", {
     attrs: {
       dense: "",
@@ -319697,7 +319688,7 @@ var render = function render() {
         return [item.Rol ? _c("div", [_vm._v("\n          " + _vm._s(item.Rol) + "\n        ")]) : _c("div", [_vm._v("—")])];
       }
     }], null, true)
-  })], 1)], 1);
+  })], 1)])], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -320533,6 +320524,11 @@ var render = function render() {
     staticClass: "font-weight-bold mr-3"
   }, [_vm._v(_vm._s(_vm.title))]), _vm._v(" "), _c("v-spacer")], 1), _vm._v(" "), _c("v-card-text", {
     staticClass: "pa-0"
+  }, [_c("div", {
+    staticStyle: {
+      height: "100px",
+      "overflow-y": "auto"
+    }
   }, [_c("v-data-table", {
     attrs: {
       dense: "",
@@ -320556,7 +320552,7 @@ var render = function render() {
         return [item.Rol ? _c("div", [_vm._v("\n          " + _vm._s(item.Rol) + "\n        ")]) : _c("div", [_vm._v("—")])];
       }
     }], null, true)
-  })], 1)], 1);
+  })], 1)])], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -320588,6 +320584,11 @@ var render = function render() {
     staticClass: "font-weight-bold mr-3"
   }, [_vm._v(_vm._s(_vm.title))]), _vm._v(" "), _c("v-spacer")], 1), _vm._v(" "), _c("v-card-text", {
     staticClass: "pa-0"
+  }, [_c("div", {
+    staticStyle: {
+      height: "100px",
+      "overflow-y": "auto"
+    }
   }, [_c("v-data-table", {
     attrs: {
       dense: "",
@@ -320611,7 +320612,7 @@ var render = function render() {
         return [item.Rol ? _c("div", [_vm._v("\n          " + _vm._s(item.Rol) + "\n        ")]) : _c("div", [_vm._v("—")])];
       }
     }], null, true)
-  })], 1)], 1);
+  })], 1)])], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -320668,6 +320669,11 @@ var render = function render() {
     }], null, false, 1510278474)
   })], 1) : _vm._e()], 1), _vm._v(" "), _c("v-card-text", {
     staticClass: "pa-0"
+  }, [_c("div", {
+    staticStyle: {
+      height: "100px",
+      "overflow-y": "auto"
+    }
   }, [_c("v-data-table", {
     attrs: {
       dense: "",
@@ -320738,7 +320744,7 @@ var render = function render() {
         }, [_vm._v("mdi-delete")])], 1) : _vm._e()];
       }
     }], null, true)
-  })], 1)], 1);
+  })], 1)])], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -320778,6 +320784,11 @@ var render = function render() {
     }
   }) : _vm._e()], 1), _vm._v(" "), _c("v-card-text", {
     staticClass: "pa-0"
+  }, [_c("div", {
+    staticStyle: {
+      height: "90px",
+      "overflow-y": "auto"
+    }
   }, [_c("v-data-table", {
     attrs: {
       dense: "",
@@ -320809,7 +320820,7 @@ var render = function render() {
         }, [_vm._v("mdi-delete")])], 1) : _vm._e()];
       }
     }], null, true)
-  })], 1)], 1);
+  })], 1)])], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -320841,6 +320852,11 @@ var render = function render() {
     staticClass: "font-weight-bold mr-3"
   }, [_vm._v(_vm._s(_vm.title))]), _vm._v(" "), _c("v-spacer")], 1), _vm._v(" "), _c("v-card-text", {
     staticClass: "pa-0"
+  }, [_c("div", {
+    staticStyle: {
+      height: "90px",
+      "overflow-y": "auto"
+    }
   }, [_c("v-data-table", {
     attrs: {
       dense: "",
@@ -320864,7 +320880,7 @@ var render = function render() {
         return [item.Rol ? _c("div", [_vm._v("\n          " + _vm._s(item.Rol) + "\n        ")]) : _c("div", [_vm._v("—")])];
       }
     }], null, true)
-  })], 1)], 1);
+  })], 1)])], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -321082,6 +321098,11 @@ var render = function render() {
     }
   }) : _vm._e()], 1), _vm._v(" "), _c("v-card-text", {
     staticClass: "pa-0"
+  }, [_c("div", {
+    staticStyle: {
+      height: "100px",
+      "overflow-y": "auto"
+    }
   }, [_c("v-data-table", {
     attrs: {
       dense: "",
@@ -321152,7 +321173,7 @@ var render = function render() {
         }, [_vm._v("mdi-delete")])], 1) : _vm._e()];
       }
     }], null, true)
-  })], 1)], 1);
+  })], 1)])], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -321501,6 +321522,11 @@ var render = function render() {
     }
   }) : _vm._e()], 1), _vm._v(" "), _c("v-card-text", {
     staticClass: "pa-0"
+  }, [_c("div", {
+    staticStyle: {
+      height: "100px",
+      "overflow-y": "auto"
+    }
   }, [_c("v-data-table", {
     attrs: {
       dense: "",
@@ -321613,7 +321639,7 @@ var render = function render() {
         }, [_vm._v("mdi-delete")])], 1) : _vm._e()];
       }
     }], null, true)
-  })], 1)], 1);
+  })], 1)])], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -321645,6 +321671,11 @@ var render = function render() {
     staticClass: "font-weight-bold mr-3"
   }, [_vm._v(_vm._s(_vm.title))]), _vm._v(" "), _c("v-spacer")], 1), _vm._v(" "), _c("v-card-text", {
     staticClass: "pa-0"
+  }, [_c("div", {
+    staticStyle: {
+      height: "90px",
+      "overflow-y": "auto"
+    }
   }, [_c("v-data-table", {
     attrs: {
       dense: "",
@@ -321668,7 +321699,7 @@ var render = function render() {
         return [item.Rol ? _c("div", [_vm._v("\n          " + _vm._s(item.Rol) + "\n        ")]) : _c("div", [_vm._v("—")])];
       }
     }], null, true)
-  })], 1)], 1);
+  })], 1)])], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -321708,6 +321739,11 @@ var render = function render() {
     }
   }) : _vm._e()], 1), _vm._v(" "), _c("v-card-text", {
     staticClass: "pa-0"
+  }, [_c("div", {
+    staticStyle: {
+      height: "100px",
+      "overflow-y": "auto"
+    }
   }, [_c("v-data-table", {
     attrs: {
       dense: "",
@@ -321778,7 +321814,7 @@ var render = function render() {
         }), 0)];
       }
     }], null, true)
-  })], 1)], 1);
+  })], 1)])], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -529295,7 +529331,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../../node_mod
 
 
 // module
-exports.push([module.i, "\n.big-icon-button[data-v-41ce8a11] {\r\n    width: 60px;\r\n    height: 40px;\n}\n.big-icon-button .v-icon[data-v-41ce8a11] {\r\n    font-size: 36px;\n}\r\n", ""]);
+exports.push([module.i, "\n.big-icon-button[data-v-41ce8a11] {\r\n    width: 60px;\r\n    height: 40px;\n}\n.big-icon-button .v-icon[data-v-41ce8a11] {\r\n    font-size: 36px;\n}\r\n\r\n/* Estilo base para todas las pestañas */\n.custom-tabs .v-tabs-slider[data-v-41ce8a11] {\r\n    background-color: #f0e47a !important;\r\n    /* Color de la línea activa */\r\n    border-bottom-color: transparent;\n}\n.custom-tab[data-v-41ce8a11] {\r\n    color: black !important;\r\n    /* Color de texto normal */\r\n    border-bottom-color: transparent;\n}\n.active-tab[data-v-41ce8a11] {\r\n    background-color: white !important;\r\n    /* Fondo del tab activo */\r\n    color: black !important;\r\n    /* Color del texto activo */\r\n    border-bottom-color: transparent;\n}\n.v-tab.v-tab--active[data-v-41ce8a11] {\r\n    color: black !important;\r\n    background-color: white !important;\r\n    /* opcional */\r\n    border-bottom-color: transparent;\n}\n.custom-textarea[data-v-41ce8a11] {\r\n    background-color: white;\r\n    border-radius: 4px;\r\n    border: 1px solid #BDBDBD;\n}\r\n", ""]);
 
 // exports
 
@@ -529390,7 +529426,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../../node_mod
 
 
 // module
-exports.push([module.i, "\n.v-custom-switch[data-v-04e338e3] {\r\n    margin-top: 0;\n}\n.header-box[data-v-04e338e3] {\r\n    background-color: #124A71;\r\n    /* Fondo blanco */\r\n    padding: 8px;\r\n    border-radius: 4px;\r\n    text-align: center;\r\n    font-weight: bold;\r\n    border: 1px solid #BDBDBD;\r\n    height: 32px;\n}\r\n\r\n/* Cabecera Azul */\n.header-azul[data-v-04e338e3] {\r\n    background-color: white;\r\n    font-weight: 700 !important;\r\n    color: rgba(0, 0, 0, 0.6);\r\n    font-family: \"Roboto\", sans-serif;\n}\n.custom-textarea[data-v-04e338e3] {\r\n    background-color: white;\r\n    border-radius: 4px;\r\n    border: 1px solid #BDBDBD;\n}\n.custom-sheet[data-v-04e338e3] {\r\n    /* Degradado suave */\r\n    box-shadow:\r\n        0px 10px 20px rgba(0, 0, 0, 0.5),\r\n        /* Sombra principal abajo */\r\n        0px 4px 6px rgba(255, 255, 255, 0.1) inset,\r\n        /* Luz interna para brillo */\r\n        0px -3px 8px rgba(255, 255, 255, 0.2);\r\n    /* Sombra superior para efecto elevado */\r\n    border: 2px solid rgba(255, 255, 255, 0.3);\r\n    /* Borde con brillo */\r\n    border-radius: 12px;\r\n    /* Bordes redondeados */\r\n    transition: all 0.3s ease-in-out;\r\n    /* Suaviza la animación */\n}\r\n\r\n/* Efecto flotante al pasar el mouse */\n.custom-sheet[data-v-04e338e3]:hover {\r\n    transform: translateY(-7px);\r\n    /* Se eleva un poco */\r\n    box-shadow:\r\n        0px 14px 25px rgba(0, 0, 0, 0.6),\r\n        /* Sombra más intensa al elevarse */\r\n        0px 6px 8px rgba(255, 255, 255, 0.15) inset,\r\n        0px -3px 8px rgba(255, 255, 255, 0.3);\n}\n.fixed-overlay-sheet[data-v-04e338e3] {\r\n    background: linear-gradient(90deg, rgba(224, 235, 228, 0.8), rgba(111, 193, 141, 0.8));\r\n    /* Verde translúcido */\r\n    box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.6);\r\n    /* Sombra más intensa para alto relieve */\r\n    border-radius: 12px;\r\n    /* Bordes redondeados */\r\n    border: 5px solid rgba(255, 255, 255, 0.014);\r\n    /* Borde con brillo */\r\n    padding: 16px;\r\n    -webkit-backdrop-filter: blur(20px);\r\n            backdrop-filter: blur(20px);\r\n    /* Efecto de difuminado en el fondo */\r\n\r\n    z-index: 20;\r\n    /* Para que se superponga */\n}\r\n", ""]);
+exports.push([module.i, "\n.v-custom-switch[data-v-04e338e3] {\r\n    margin-top: 0;\n}\n.header-box[data-v-04e338e3] {\r\n    background-color: #124A71;\r\n    /* Fondo blanco */\r\n    padding: 8px;\r\n    border-radius: 4px;\r\n    text-align: center;\r\n    font-weight: bold;\r\n    border: 1px solid #BDBDBD;\r\n    height: 32px;\n}\r\n\r\n/* Cabecera Azul */\n.header-azul[data-v-04e338e3] {\r\n    background-color: white;\r\n    font-weight: 700 !important;\r\n    color: rgba(0, 0, 0, 0.6);\r\n    font-family: \"Roboto\", sans-serif;\n}\n.custom-textarea[data-v-04e338e3] {\r\n    background-color: white;\r\n    border-radius: 4px;\r\n    border: 1px solid #BDBDBD;\n}\n.custom-sheet[data-v-04e338e3] {\r\n    /* Degradado suave */\r\n    box-shadow:\r\n        0px 10px 20px rgba(0, 0, 0, 0.5),\r\n        /* Sombra principal abajo */\r\n        0px 4px 6px rgba(255, 255, 255, 0.1) inset,\r\n        /* Luz interna para brillo */\r\n        0px -3px 8px rgba(255, 255, 255, 0.2);\r\n    /* Sombra superior para efecto elevado */\r\n    border: 2px solid rgba(255, 255, 255, 0.3);\r\n    /* Borde con brillo */\r\n    border-radius: 12px;\r\n    /* Bordes redondeados */\r\n    transition: all 0.3s ease-in-out;\r\n    /* Suaviza la animación */\n}\r\n\r\n/* Efecto flotante al pasar el mouse */\n.custom-sheet[data-v-04e338e3]:hover {\r\n    transform: translateY(-7px);\r\n    /* Se eleva un poco */\r\n    box-shadow:\r\n        0px 14px 25px rgba(0, 0, 0, 0.6),\r\n        /* Sombra más intensa al elevarse */\r\n        0px 6px 8px rgba(255, 255, 255, 0.15) inset,\r\n        0px -3px 8px rgba(255, 255, 255, 0.3);\n}\n.fixed-overlay-sheet[data-v-04e338e3] {\r\n    background: linear-gradient(90deg, rgba(224, 235, 228, 0.8), rgba(111, 193, 141, 0.8));\r\n    /* Verde translúcido */\r\n    box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.6);\r\n    /* Sombra más intensa para alto relieve */\r\n    border-radius: 12px;\r\n    /* Bordes redondeados */\r\n    border: 5px solid rgba(255, 255, 255, 0.014);\r\n    /* Borde con brillo */\r\n    padding: 16px;\r\n    -webkit-backdrop-filter: blur(20px);\r\n            backdrop-filter: blur(20px);\r\n    /* Efecto de difuminado en el fondo */\r\n\r\n    z-index: 20;\r\n    /* Para que se superponga */\n}\n.custom-tabs .v-tabs-slider[data-v-04e338e3] {\r\n    background-color: #f0e47a !important;\r\n    /* Color de la línea activa */\r\n    border-bottom-color: transparent;\n}\n.custom-tab[data-v-04e338e3] {\r\n    color: black !important;\r\n    /* Color de texto normal */\r\n    border-bottom-color: transparent;\n}\n.active-tab[data-v-04e338e3] {\r\n    background-color: white !important;\r\n    /* Fondo del tab activo */\r\n    color: black !important;\r\n    /* Color del texto activo */\r\n    border-bottom-color: transparent;\n}\n.v-tab.v-tab--active[data-v-04e338e3] {\r\n    color: black !important;\r\n    background-color: white !important;\r\n    /* opcional */\r\n    border-bottom-color: transparent;\n}\r\n", ""]);
 
 // exports
 
