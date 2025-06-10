@@ -299,6 +299,7 @@ class Paciente extends ModelSIGH
         $model->IdPaisNacimiento = Pais::PERU;
         $model->Imagen = $data['imagen'];
         $model->Firma = $data['firma'];
+        $model->IdEstadoCivil = $data['estado_civil'] == '1' ? 2  : ($data['estado_civil'] == '2' ? 1 : null);
 
         $model->NombrePadre = $data['nombre_padre'];
         $model->NombreMadre = $data['nombre_madre'];

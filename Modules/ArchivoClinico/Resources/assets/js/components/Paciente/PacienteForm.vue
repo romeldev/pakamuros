@@ -730,6 +730,7 @@ export default {
                 this.form.DistritoNacimiento = persona.DistritoNacimiento
                 this.form.Imagen = persona.Imagen
                 this.form.Firma = persona.Firma
+                this.form.IdEstadoCivil = persona.IdEstadoCivil
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', 'Ocurrio un error al consultar los datos RENIC')
@@ -791,6 +792,7 @@ export default {
 
                 this.form.Imagen = persona.Imagen
                 this.form.Firma = persona.Firma
+                this.form.IdEstadoCivil = persona.IdEstadoCivil
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {

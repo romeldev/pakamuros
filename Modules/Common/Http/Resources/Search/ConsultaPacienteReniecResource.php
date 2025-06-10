@@ -35,6 +35,7 @@ class ConsultaPacienteReniecResource extends JsonResource
             'DistritoDomicilio' => $this->DistritoDomicilio->Nombre,
             'DistritoNacimiento' => $this->DistritoNacimiento->Nombre,
             'TipoSexo' => $this->Sexo->Descripcion,
+            'IdEstadoCivil' => $this->IdEstadoCivil,
         ];
     }
 
