@@ -217,13 +217,13 @@ export default {
             loadingMeta: false,
 
             headers: [ 
-                { text: 'Seleccionar', value: 'actions', width: '60', align: 'center' },
                 { text: 'F. Registro', value: 'FechaRegistro', width: '150', align: 'center' },
                 { text: 'N° Cuenta', value: 'IdCuenta', width: '100', align: 'center' },
                 { text: 'Paciente', value: 'ApellidosNombres' },
                 { text: 'Cama', value: 'Cama', align: 'center' },
                 { text: 'Con Oxígeno', value: 'ConOxigeno', width: '100', align: 'center' },
-                { text: 'Con Ventilador', value: 'ConVentilador', width: '100', align: 'center' }
+                { text: 'Con Ventilador', value: 'ConVentilador', width: '100', align: 'center' },
+                { text: 'Asignar', value: 'actions', width: '60', align: 'center' },
             ],
 
             cama: null,
