@@ -233,6 +233,8 @@ class ReporteAnestesiologoController extends Controller
         DB::beginTransaction();
         try {
             $reporteAnestesiologo = ReporteAnestesiologo::where('IdReporteAnestesiologo', $request->IdReporteAnestesiologo)->first();
+            $reporteAnestesiologo->saveDiagnosticos($request->Diagnosticos);
+            $reporteAnestesiologo->saveProcedimientos($request->Procedimientos);
             $reporteAnestesiologo->IdTipoAnestesiaAplicada = $request->IdTipoAnestesiaAplicada;
             $reporteAnestesiologo->Induccion = $request->Induccion;
             $reporteAnestesiologo->Mantenimiento = $request->Mantenimiento;

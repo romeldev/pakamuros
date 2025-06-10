@@ -160,7 +160,8 @@
             </tr>
         @endforeach
 
-        <tr>
+
+        {{-- <tr>
             <td colspan="2" class="bg-grey ">DIAGNÓSTICO POST SOP:</td>
             <td colspan="6">
                 @foreach ($diagnosticosPostSop as $detalle)
@@ -177,7 +178,55 @@
                 @endforeach
             </td>
         </tr>
+        <tr> --}}
+        @php
+            // Unir diagnósticos
+            $diagnosticosCombinados = collect();
+
+            foreach ($reporteCirujano->programacion->reporteAnestesiologo as $anestesiologo) {
+                $diagnosticosCombinados = $diagnosticosCombinados->merge(
+                    $anestesiologo->reporteAnestesiologoDiagnosticos,
+                );
+            }
+
+            if (isset($diagnosticosPostSop)) {
+                $diagnosticosCombinados = $diagnosticosCombinados->merge($diagnosticosPostSop);
+            }
+
+            // Unir procedimientos
+            $procedimientosCombinados = collect();
+
+            foreach ($reporteCirujano->programacion->reporteAnestesiologo as $anestesiologo) {
+                $procedimientosCombinados = $procedimientosCombinados->merge(
+                    $anestesiologo->reporteAnestesiologoProcedimientos,
+                );
+            }
+
+            if (isset($cirugiasRealizadas)) {
+                $procedimientosCombinados = $procedimientosCombinados->merge($cirugiasRealizadas);
+            }
+        @endphp
+
         <tr>
+            <td colspan="2" class="bg-grey">DIAGNÓSTICO POST SOP:</td>
+            <td colspan="6">
+                @foreach ($diagnosticosCombinados as $detalle)
+                    {{ $detalle->diagnostico->Codigo ?? ($detalle->Diagnostico->Codigo ?? '') }}:
+                    {{ $detalle->diagnostico->Descripcion ?? ($detalle->Diagnostico->Descripcion ?? '') }}<br>
+                @endforeach
+            </td>
+        </tr>
+
+        <tr>
+            <td colspan="2" class="bg-grey">CIRUGÍA REALIZADA:</td>
+            <td colspan="6">
+                @foreach ($procedimientosCombinados as $detalle)
+                    {{ $detalle->procedimiento->Codigo ?? ($detalle->Procedimiento->Codigo ?? 'Código no disponible') }}:
+                    {{ $detalle->procedimiento->Nombre ?? ($detalle->Procedimiento->Nombre ?? 'Nombre no disponible') }}<br>
+                @endforeach
+            </td>
+        </tr>
+
         <tr>
             <td colspan="2" class="bg-grey">DRENAJES</td>
             <td colspan="6">

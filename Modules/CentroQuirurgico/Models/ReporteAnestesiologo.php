@@ -164,6 +164,14 @@ class ReporteAnestesiologo extends ModelBase
     {
         return $this->belongsTo(NotaQuirurgico::class, 'IdNota', 'IdNota');
     }
+     public function reporteAnestesiologoDiagnosticos()
+    {
+        return $this->hasMany(AnestesiologoDiagnostico::class, 'IdReporteAnestesiologo', 'IdReporteAnestesiologo');
+    }
+    public function reporteAnestesiologoProcedimientos()
+    {
+        return $this->hasMany(AnestesiologoProcedimiento::class, 'IdReporteAnestesiologo', 'IdReporteAnestesiologo');
+    }
 
     public function saveData($request)
     {

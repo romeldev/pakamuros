@@ -153,20 +153,34 @@
                                                 <v-col cols="12 " class="pt-0">
                                                     <v-row>
                                                         <v-col cols="12" sm="6">
-                                                            <Diagnosticos :form="form" :IdCuenta="atencion.IdCuenta"
+                                                            <DiagnosticosC :form="form" :IdCuenta="atencion.IdCuenta"
                                                                 :IdProgramacion="atencion.IdProgramacion"
                                                                 :DiagnosticosCirujanos="form.DiagnosticosCirujanos"
-                                                                formKey="Diagnosticos" />
+                                                                formKey="DiagnosticosC" />
                                                             <div class="red--text text-caption ml-3"
-                                                                v-if="form.errors.has('Diagnosticos')"
-                                                                v-html="form.errors.get('Diagnosticos')">
+                                                                v-if="form.errors.has('DiagnosticosC')"
+                                                                v-html="form.errors.get('DiagnosticosC')">
                                                             </div>
                                                         </v-col>
                                                         <v-col cols="12" sm="6">
-                                                            <Procedimientos :form="form" :IdCuenta="atencion.IdCuenta"
+                                                            <ProcedimientosC :form="form" :IdCuenta="atencion.IdCuenta"
                                                                 :IdProgramacion="atencion.IdProgramacion"
                                                                 :ProcedimientosCirujanos="form.ProcedimientosCirujanos"
-                                                                formKey="Diagnosticos" />
+                                                                formKey="ProcedimientosC" />
+                                                            <div class="red--text text-caption ml-3"
+                                                                v-if="form.errors.has('ProcedimientosC')"
+                                                                v-html="form.errors.get('ProcedimientosC')">
+                                                            </div>
+                                                        </v-col>
+                                                        
+                                                          <v-col cols="12 " sm="12">
+                                                            <Diagnosticos :form="form" formKey="Diagnosticos" />
+                                                            <div class="red--text text-caption ml-3"
+                                                                v-if="form.errors.has('Diagnosticos')"
+                                                                v-html="form.errors.get('Diagnosticos')"></div>
+                                                        </v-col>
+                                                        <v-col cols="12 " sm="12">
+                                                            <Procedimientos :form="form" formKey="Procedimientos" />
                                                             <div class="red--text text-caption ml-3"
                                                                 v-if="form.errors.has('Procedimientos')"
                                                                 v-html="form.errors.get('Procedimientos')">
@@ -278,7 +292,9 @@ import Anestesiologos from '../ReporteAnestesiologo/Anestesiologo.vue'
 import Enfermeras from '../ReporteAnestesiologo/Enfermeros.vue'
 import Tecnicos from '../ReporteAnestesiologo//TecEnfermeros.vue'
 import Diagnosticos from '../ReporteAnestesiologo/Diagnosticos.vue'
+import DiagnosticosC from '../ReporteAnestesiologo/DiagnosticosC.vue'
 import Procedimientos from '../ReporteAnestesiologo/Procedimientos.vue'
+import ProcedimientosC from '../ReporteAnestesiologo/ProcedimientosC.vue'
 import Derivacion from '@moduleEmer/components/Estancia/Index.vue'
 //import Estancia from './EstanciaForm.vue'
 import Estancia from '../Estancia/Index.vue'
@@ -311,7 +327,9 @@ export default {
         Enfermeras,
         Tecnicos,
         Diagnosticos,
+        DiagnosticosC,
         Procedimientos,
+        ProcedimientosC,
         Estancia,
         Derivacion
         //  NotaIngreso,
@@ -358,7 +376,9 @@ export default {
                 Cirujanos: [],
                 Anestesiologos: [],
                 Procedimientos: [],
+                ProcedimientosC: [],
                 Diagnosticos: [],
+                DiagnosticosC: [],
                 DiagnosticosCirujanos: [],
 
             }),
@@ -557,6 +577,8 @@ export default {
         async saveDatos() {
             const data = {
                 IdTipoAnestesiaAplicada: this.form.IdTipoAnestesiaAplicada,
+                Procedimientos: this.form.Procedimientos,
+                 Diagnosticos: this.form.Diagnosticos,
                 Induccion: this.form.Induccion,
                 Mantenimiento: this.form.Mantenimiento,
                 Indicaciones: this.form.Indicaciones,

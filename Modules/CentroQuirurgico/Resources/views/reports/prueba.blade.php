@@ -19,6 +19,9 @@
         $esEmergencia = $programacion->SolicitudSop->es_emergencia;
         $tipoCirugia = $esEmergencia === null ? 'DIAP' : ($esEmergencia === true ? 'EMER' : 'ELEC');
 
+        $diagnosticosPostSop = $reporteAnestesiologo->ReporteAnestesiologoDiagnosticos;
+        $cirugiasRealizadas = $reporteAnestesiologo->ReporteAnestesiologoProcedimientos;
+
     @endphp
 
     <table border="1">
@@ -136,7 +139,7 @@
             </tr>
         @endif
 
-        @php
+        {{-- @php
             $diagnosticos = collect();
 
             foreach ($reporteAnestesiologo->programacion->reporteCirujano as $cirujano) {
@@ -163,6 +166,67 @@
                             {{ $procedimiento->procedimiento->Nombre ?? 'Nombre no disponible' }}
                         </p>
                     @endforeach
+                @endforeach
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2" class="bg-grey ">DIAGNÓSTICO POST SOP:</td>
+            <td colspan="6">
+                @foreach ($diagnosticosPostSop as $detalle)
+                    {{ $detalle->Diagnostico->Codigo . ': ' . $detalle->Diagnostico->Descripcion }}<br>
+                @endforeach
+            </td>
+        </tr>
+
+        <tr>
+            <td colspan="2" class="bg-grey ">CIRUGÍA REALIZADA:</td>
+            <td colspan="6">
+                @foreach ($cirugiasRealizadas as $detalle)
+                    {{ $detalle->Procedimiento->Codigo . ': ' . $detalle->Procedimiento->Nombre }}<br>
+                @endforeach
+            </td>
+        </tr> --}}
+
+        @php
+            // Unir diagnósticos
+            $diagnosticosCombinados = collect();
+
+            foreach ($reporteAnestesiologo->programacion->reporteCirujano as $cirujano) {
+                $diagnosticosCombinados = $diagnosticosCombinados->merge($cirujano->reporteCirujanoDiagnosticos);
+            }
+
+            if (isset($diagnosticosPostSop)) {
+                $diagnosticosCombinados = $diagnosticosCombinados->merge($diagnosticosPostSop);
+            }
+
+            // Unir procedimientos
+            $procedimientosCombinados = collect();
+
+            foreach ($reporteAnestesiologo->programacion->reporteCirujano as $cirujano) {
+                $procedimientosCombinados = $procedimientosCombinados->merge($cirujano->reporteCirujanoProcedimientos);
+            }
+
+            if (isset($cirugiasRealizadas)) {
+                $procedimientosCombinados = $procedimientosCombinados->merge($cirugiasRealizadas);
+            }
+        @endphp
+
+        <tr>
+            <td colspan="2" class="bg-grey">DIAGNÓSTICO POST SOP:</td>
+            <td colspan="6">
+                @foreach ($diagnosticosCombinados as $detalle)
+                    {{ $detalle->diagnostico->Codigo ?? ($detalle->Diagnostico->Codigo ?? '') }}:
+                    {{ $detalle->diagnostico->Descripcion ?? ($detalle->Diagnostico->Descripcion ?? '') }}<br>
+                @endforeach
+            </td>
+        </tr>
+
+        <tr>
+            <td colspan="2" class="bg-grey">CIRUGÍA REALIZADA:</td>
+            <td colspan="6">
+                @foreach ($procedimientosCombinados as $detalle)
+                    {{ $detalle->procedimiento->Codigo ?? ($detalle->Procedimiento->Codigo ?? 'Código no disponible') }}:
+                    {{ $detalle->procedimiento->Nombre ?? ($detalle->Procedimiento->Nombre ?? 'Nombre no disponible') }}<br>
                 @endforeach
             </td>
         </tr>

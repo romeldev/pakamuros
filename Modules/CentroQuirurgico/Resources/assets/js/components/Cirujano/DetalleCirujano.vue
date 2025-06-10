@@ -185,6 +185,26 @@
                                             <v-row dense>
                                                 <v-col cols="12 " class="pt-0">
                                                     <v-row>
+                                                        <v-col cols="12" sm="6">
+                                                            <DiagnosticosC :form="form" :IdCuenta="atencion.IdCuenta"
+                                                                :IdProgramacion="atencion.IdProgramacion"
+                                                                :DiagnosticosAnestesiologos="form.DiagnosticosAnestesiologos"
+                                                                formKey="DiagnosticosC" />
+                                                            <div class="red--text text-caption ml-3"
+                                                                v-if="form.errors.has('DiagnosticosC')"
+                                                                v-html="form.errors.get('DiagnosticosC')">
+                                                            </div>
+                                                        </v-col>
+                                                        <v-col cols="12" sm="6">
+                                                            <ProcedimientosC :form="form" :IdCuenta="atencion.IdCuenta"
+                                                                :IdProgramacion="atencion.IdProgramacion"
+                                                                :ProcedimientosAnestesiologos="form.ProcedimientosAnestesiologos"
+                                                                formKey="ProcedimientosC" />
+                                                            <div class="red--text text-caption ml-3"
+                                                                v-if="form.errors.has('ProcedimientosC')"
+                                                                v-html="form.errors.get('ProcedimientosC')">
+                                                            </div>
+                                                        </v-col>
                                                         <v-col cols="12 " sm="6">
                                                             <Diagnosticos :form="form" formKey="Diagnosticos" />
                                                             <div class="red--text text-caption ml-3"
@@ -361,7 +381,9 @@ import Anestesiologos from '../ReporteCirujano/Anestesiologo.vue'
 import Enfermeras from '../ReporteCirujano/Enfermeros.vue'
 import Tecnicos from '../ReporteCirujano/TecEnfermeros.vue'
 import Diagnosticos from '../ReporteCirujano/Diagnosticos.vue'
+import DiagnosticosC from '../ReporteCirujano/DiagnosticosC.vue'
 import Procedimientos from '../ReporteCirujano/Procedimientos.vue'
+import ProcedimientosC from '../ReporteCirujano/ProcedimientosC.vue'
 import Drenajes from '../ReporteCirujano/Drenajes.vue'
 import AnatomiaPatologica from '@moduleAnatoPato/components/Solicitudes/Index.vue'
 
@@ -385,7 +407,9 @@ export default {
         Enfermeras,
         Tecnicos,
         Diagnosticos,
+        DiagnosticosC,
         Procedimientos,
+        ProcedimientosC,
         Drenajes,
         AnatomiaPatologica
 
@@ -399,7 +423,7 @@ export default {
             saving: false,
             loading: false,
             apiResource: '/cqx/reporte-cirujano',
-            IdProgramacion:null,
+            IdProgramacion: null,
             // readonly: false,
             tabdos: 0,
             tabtres: 0,
@@ -431,10 +455,13 @@ export default {
                 Cirujanos: [],
                 Anestesiologos: [],
                 Diagnosticos: [],
+                DiagnosticosC: [],
                 Procedimientos: [],
+                ProcedimientosC: [],
                 Drenajes: [],
                 Enfermeras: [],
                 Tecnicos: [],
+                 DiagnosticosAnestesiologos: [],
                 BuscarPor: 'NroCuenta',
                 generating: false,
                 showAnatomiaFormulario: false, // Control para mostrar el formulario
@@ -538,6 +565,7 @@ export default {
         //         console.error(error);
         //     }
         // },
+        
         async obtenerUltimaFecha() {
             console.log('ID de Programación:', this.IdProgramacion);
             try {
@@ -770,7 +798,7 @@ export default {
             this.form.reset()
             this.dialog = true
             this.action = action
-             this.IdProgramacion=item.IdProgramacion
+            this.IdProgramacion = item.IdProgramacion
             if (action === 'edit') {
                 this.obtenerUltimaFecha()
             }
