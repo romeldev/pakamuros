@@ -38,9 +38,11 @@ Route::prefix('topico')->group(function() {
     Route::get('receta-topico', 'DiagnosticoTopicoController@buscarReceta');
     Route::post('diagnostico-guardar', 'DiagnosticoTopicoController@store');
 
-    Route::patch('atenciones/{atencion}/consulta', 'AtencionTopicoController@saveConsulta');
+    Route::put('atenciones/{atencion}/consulta', 'AtencionTopicoController@saveConsulta');
     Route::get('atenciones/{atencion}/consulta', 'AtencionTopicoController@getConsulta');
     Route::put('atenciones/{atencion}/egreso', 'AtencionTopicoController@saveEgreso');
     Route::delete('atenciones/{atencion}/egreso', 'AtencionTopicoController@deleteEgreso');
+
+    Route::get('reportes/{atencion}/formato', 'AtencionTopicoController@informe');
 
 });

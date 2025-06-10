@@ -32,6 +32,12 @@
                         :error-messages="form.errors.get('IdMedico')" 
                     />
                 </v-col>
+                <!-- <v-alert style="width: 100%;" class="mt-2 mb-0" dense outlined type="warning"
+                    v-if="(!!$user().IdMedico || seleccionarMedico) && !atencion.TieneCama" text
+                >   
+                    Pendiente de asignación de Cama.
+                    Coordine con Enfermería.
+                </v-alert> -->
                 
             </v-card-text>
 
@@ -40,9 +46,9 @@
                     color="primary"
                     @click="onSave()"
                     v-if="!!$user().IdMedico || seleccionarMedico"
-                    block
+                    block 
                     :loading="saving"
-                >
+                > <!-- :disabled="!atencion.TieneCama" -->
                     Confirmar
                 </v-btn>
                 <v-alert 
@@ -71,8 +77,9 @@ export default {
             dialog: false,
             loading: false,
             saving: false,
-            atencion: null,
-
+            atencion: {
+                TieneCama: false // Valor por defecto
+            },
             form: new Form({
                 IdEstancia: null,
                 IdMedico: null,
@@ -120,7 +127,7 @@ export default {
 
         close() {
             this.dialog = false
-            this.atencion = null
+            this.atencion = { TieneCama: false }; // Resetea al valor inicial
             this.form.clear()
             this.form.reset()
         },

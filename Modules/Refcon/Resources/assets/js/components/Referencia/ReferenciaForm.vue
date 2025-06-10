@@ -13,7 +13,7 @@
                         {{  title  }}
                         <div style="width: 200px" class="ml-2 mt-n1 mb-n1">
                             <v-text-field outlined dense rounded
-                                label="N° Cuenta"
+                                label="N° Cuenta" maxlength="8"
                                 v-model="form.IdCuenta"
                                 hide-details="auto"
                                 :error="form.errors.has(`IdCuenta`)"

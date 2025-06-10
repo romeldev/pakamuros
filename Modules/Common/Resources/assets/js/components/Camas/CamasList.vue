@@ -58,7 +58,7 @@
                         clearable
                     ></v-autocomplete>
                 </v-col>
-                <v-col cols="12" sm="6" md="4" lg="3">
+                <v-col cols="12" sm="6" md="4" lg="2">
                     <v-autocomplete dense outlined
                         :items="meta.estados"
                         label="Estado Cama"
@@ -70,7 +70,7 @@
                         clearable
                     ></v-autocomplete>
                 </v-col>
-                <v-col cols="10" sm="5" md="4" lg="2">
+                <v-col cols="12" sm="6" md="4" lg="2">
                     <v-autocomplete dense outlined
                         :items="meta.tiposcamas"
                         label="Tipo de Cama"
@@ -82,7 +82,19 @@
                         clearable
                     ></v-autocomplete>
                 </v-col>
-                <v-col cols="2" sm="1" md="1">
+                <v-col cols="auto">
+                    <v-checkbox dense outlined class="custom-checkbox"
+                        label="Prestadas"
+                        :true-value="1"
+                        :false-value="0"
+                        v-model="form.EsPrestamo"
+                        hide-details="auto"
+                        :error="form.errors.has('EsPrestamo')"
+                        :error-messages="form.errors.get('EsPrestamo')"
+                        @change="getData()"
+                    ></v-checkbox>
+                </v-col>
+                <v-col cols="auto">
                     <v-btn class="primary" fab small @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
                 </v-col>
                 <v-col cols="12" class="mt-2 mb-2">
@@ -200,6 +212,7 @@ export default {
                 IdServicioUbicacionActual: null,
                 IdEstadoCama: null,
                 IdTiposCama: null,
+                EsPrestamo: null,
             }),
             items: [],
             meta: {
@@ -313,10 +326,15 @@ export default {
 </script>
 <style scoped>
     .custom-loader {
-    animation: loader 1s infinite linear;
+        animation: loader 1s infinite linear;
     }
     @keyframes loader {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+        .custom-checkbox >>> .v-label {
+        /* padding-bottom: 0 !important; */
+
+        margin-bottom: 0px !important;
     }
 </style>

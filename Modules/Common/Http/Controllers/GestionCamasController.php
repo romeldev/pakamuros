@@ -35,6 +35,13 @@ class GestionCamasController extends Controller
             ->when($request->IdServicioUbicacionActual, function($q, $value){
                 $q->where("IdServicioUbicacionActual", $value);
             })
+            ->when($request->has('EsPrestamo'), function($q) use ($request) {
+                if ($request->EsPrestamo == '1') {
+                    $q->whereColumn('IdServicioPropietario', '!=', 'IdServicioUbicacionActual');
+                } elseif ($request->EsPrestamo == '0') {
+                    $q->whereColumn('IdServicioPropietario', '=', 'IdServicioUbicacionActual');
+                }
+            })
             ->orderBy('IdPaciente', 'desc') //kldfjkldfkldf
             ->paginate($request->itemsPerPage?? 10);
 

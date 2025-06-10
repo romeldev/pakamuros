@@ -37,19 +37,6 @@ class DiagnosticoTopicoController extends Controller
 
         return AtencionDiagnosticoResource::collection($data);
     }
-    // public function store(DiagnosticoTopicoRequest $request)
-    // {   
-    //     DB::connection('sigh')->beginTransaction();
-    //     try {
-    //         $atencionDiagnostico = (new DiagnosticoTopico())->saveData($request);
-    //         // return new DiagnosticoTopicoResource($atencionDiagnostico);
-    //         DB::connection('sigh')->commit();
-    //         return new DiagnosticoTopicoResource($atencionDiagnostico);
-    //     } catch (\Exception $e) {
-    //         DB::connection('sigh')->rollBack();
-    //         return response()->json($e->getMessage(), 500);
-    //     }
-    // }
     public function store(AtencionDiagnosticoRequest $request)
     {   
         DB::connection('sigh')->beginTransaction();

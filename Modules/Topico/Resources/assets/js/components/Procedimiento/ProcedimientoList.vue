@@ -73,7 +73,7 @@
                                             Ver
                                         </v-list-item-title>
                                     </v-list-item>
-                                    <v-list-item @click="clickCrud('edit', item)">
+                                    <v-list-item @click="clickCrud('edit', item)" v-if="!readonly">
                                         <v-list-item-title class="success--text">
                                             <v-icon small class="success--text" left>mdi-pencil</v-icon>
                                             Editar
@@ -97,7 +97,7 @@
 export default {
     props: {
         readonly: { type: Boolean },
-        // items: { type: Array, default: () => [] },
+        items: { type: Array, default: () => [] },
         IdAtencion: { type: Number },
         diagnosticos:{type:Array,default:()=>[]},
         atencion:{type:Object,default:()=>{}},
@@ -121,13 +121,13 @@ export default {
                 { text: "Ejecutado", value: "CantidadEjecutada", align: "center" },
                 { text: "Acciones", value: "actions", width: 100, align: "center" },
             ],
-            items: [],
+            // items: [],
         }
         
     },
     
     mounted() {
-        this.getData();
+        // this.getData();
     },
 
     methods: {
@@ -156,39 +156,39 @@ export default {
             }            
         },
 
-        async getData() {
-            try {
-                this.loading = true
-                const params = {
-                    ...this.form.data(),
-                    // itemsPerPage: this.itemsPerPage,
-                    // page: this.page,
-                    IdAtencion: this.IdAtencion,
-                }
-                const {data} = await axios.get(`${this.apiResource}`, {params})
-                this.items = data.data
-                this.itemsLoaded = true
+        // async getData() {
+        //     try {
+        //         this.loading = true
+        //         const params = {
+        //             ...this.form.data(),
+        //             // itemsPerPage: this.itemsPerPage,
+        //             // page: this.page,
+        //             IdAtencion: this.IdAtencion,
+        //         }
+        //         const {data} = await axios.get(`${this.apiResource}`, {params})
+        //         this.items = data.data
+        //         this.itemsLoaded = true
 
-            } catch (error) {
-                console.error(error.message)
-                this.$toast('error', error.message)
-            } finally {
-                this.loading = false
-            }
-        },
+        //     } catch (error) {
+        //         console.error(error.message)
+        //         this.$toast('error', error.message)
+        //     } finally {
+        //         this.loading = false
+        //     }
+        // },
 
         updateItem({action, item}){
             if(action=='edit'){
                 const index = this.items.findIndex(x => x.IdAtencionProcedimiento==item.IdAtencionProcedimiento)
-                // this.items.splice(index, 1, item)
-                this.getData()
+                this.items.splice(index, 1, item)
+                // this.getData()
             } else if(action=='delete'){
                 const index = this.items.findIndex(x => x.IdAtencionProcedimiento==item.IdAtencionProcedimiento)
-                // this.items.splice(index, 1)
-                this.getData()
+                this.items.splice(index, 1)
+                // this.getData()
             }else{
-                // this.items.push(item)
-                this.getData()
+                this.items.push(item)
+                // this.getData()
             }
         },
     }
