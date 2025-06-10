@@ -34,7 +34,7 @@
                 </ul>
                 <div class="tab-content">
                     <div id="tab1" class="tab-pane fade show active">
-                        <Anamnesis :form="form" class="ma-2"/>
+                        <Anamnesis  class="ma-2"/>
                         <!-- <v-card class="pa-3">
                             <v-icon class="mr-2 font-weight-bold">mdi-file-edit-outline</v-icon>
                             <span class="font-weight-bold">S (Datos Subjetivos)</span>

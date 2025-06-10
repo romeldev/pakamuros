@@ -40,6 +40,7 @@ Route::prefix('obstetricia')->group(function() {
 
     // Route::get('notas-enfermeria/cerrar-nota/{id}/{fecha}/{hora}/{idmedico}', 'NotaEnfermeriaController@cerrarestadonota');
     Route::post('notas-enfermeria/cerrar-nota/', 'NotaEnfermeriaController@cerrarestadonota');
+    Route::post('saveanamnesis', 'NotaEnfermeriaController@saveAnamnesis');
     Route::get('fechaapertura/{idAtencion}', 'NotaEnfermeriaController@obtenerNotaEnfermeria');
     // Route::get('obtenerultimafecha_apertura', 'NotaEnfermeriaController@obtenerultimafecha_apertura');
     Route::get('obtenerultimafecha_apertura/{idAtencion}', 'NotaEnfermeriaController@obtenerultimafecha_apertura');

@@ -583,4 +583,8 @@ class NotaEnfermeriaController extends Controller
         $data['ApellidoPaetrno'] = Empleado::displaySelect();
         return response()->json($data);
     }
+    public function saveAnamnesis (Request $request)
+    {
+        dd($request);
+    }
 }

@@ -20,7 +20,7 @@ use Modules\Common\Models\Empleado;
 class NotaEnfermeria extends ModelBase
 {
 
-    protected $table = 'EnfNotas';
+    protected $table = 'ObsNotas';
 
     protected $primaryKey = 'IdNota';
 
@@ -33,13 +33,10 @@ class NotaEnfermeria extends ModelBase
         'IdResponsable',
         'FechaApertura',
         'FechaCierre',
-        'DatosSubjetivos',
-        'DatosObjetivos',
         'Observacion',
         'IdSignoVital',
         'IdNota',
         'Estado',
-        'CierreFinal'
     ];
 
     protected $casts = [
@@ -47,8 +44,6 @@ class NotaEnfermeria extends ModelBase
         'IdServicio' => 'integer',
         'FechaCierre' => 'datetime',
         'FechaApertura' => 'datetime',
-        // 'CierreFinal' => 'boolean'
-        // 'Fecha' => 'datetime',
     ];
 
     public function atencion()
@@ -59,16 +54,6 @@ class NotaEnfermeria extends ModelBase
     {
         return $this->belongsTo(Servicio::class, 'IdServicio', 'IdServicio');
     }
-    // public function estancia()
-    // {
-    //     return $this->belongsTo(
-    //         Estancia::class,
-    //         'IdAtencion',
-    //         'IdAtencion',
-    //         ['IdAtencion', 'Secuencia'],
-    //         ['IdAtencion', 'SecuenciaEstancia'],
-    //     );
-    // }
     public function ultimaEstancia()
     {
         return $this->hasOne(Estancia::class, 'IdAtencion', 'IdAtencion')->latest('Secuencia');
@@ -98,31 +83,18 @@ class NotaEnfermeria extends ModelBase
         return $this->belongsTo(Empleado::class, 'IdResponsable', 'IdEmpleado')->withDefault();
     }
 
-  
-
 
     public function evolucion()
     {
         return $this->hasOne(SignoVital::class, 'IdSignoVital', 'IdSignoVital');
     }
 
-    public function notasPlanes()
+ 
+        public function anamnesis()
     {
-        return $this->hasMany(NotaPlan::class, 'IdNota', 'IdNota');
+        return $this->hasOne(Anamnesis::class, 'IdNota', 'IdNota');
     }
-    public function notasEvaluacion()
-    {
-        return $this->hasMany(NotaEvaluacion::class, 'IdNota', 'IdNota');
-    }
-    public function notasIntervencion()
-    {
-        return $this->hasMany(NotaIntervencion::class, 'IdNota', 'IdNota');
-    }
-    public function notasDiagnosticos()
-    {
-        return $this->hasMany(NotaDiagnostico::class, 'IdNota', 'IdNota');
-    }
-
+   
   
   
     public function saveData($request)
@@ -160,8 +132,8 @@ class NotaEnfermeria extends ModelBase
         // $nota->FechaApertura = $fechahoraapertura;
         // $nota->FechaApertura = $fechahoraapertura ? Carbon::create($fechahoraapertura)->format('d/m/Y H:i:s') : null;
         $nota->FechaApertura = $fechahoraapertura ? Carbon::create($fechahoraapertura) : null;
-        $nota->DatosSubjetivos = $request->DatosSubjetivos;
-        $nota->DatosObjetivos = $request->DatosObjetivos;
+        // $nota->DatosSubjetivos = $request->DatosSubjetivos;
+        // $nota->DatosObjetivos = $request->DatosObjetivos;
         $nota->Observacion = $request->Observacion;
         $nota->IdMedico = $request->IdMedico;
         $nota->Estado = 0;
