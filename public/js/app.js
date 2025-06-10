@@ -106005,6 +106005,15 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     },
     Name: {
       type: String
+    },
+    iconSize: {
+      type: [String, Number],
+      "default": 24 // Tamaño por defecto
+    },
+
+    required: {
+      type: Boolean,
+      "default": false
     }
   },
   data: function data() {
@@ -106032,6 +106041,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       set: function set(value) {
         this.$emit('update:IdCondicionMaterna', value);
       }
+    },
+    shouldPulse: function shouldPulse() {
+      return this.required && this.IdCondicionMaterna === null;
     }
   },
   methods: {
@@ -164332,14 +164344,14 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
   },
   computed: _objectSpread(_objectSpread({
     readonly: function readonly() {
-      return ['delete', 'show'].includes(this.action);
+      return ['delete', 'show'].includes(this.action) || this.atencion.IdCondicionAlta != null;
     },
     clearable: function clearable() {
-      return ['create', 'edit'].includes(this.action);
+      return ['create', 'edit'].includes(this.action) && this.atencion.IdCondicionAlta == null;
     },
-    // esmasculino() {
-    //   return this.paciente.Sexo === 'Masculino';
-    // },
+    visibleAviso: function visibleAviso() {
+      this.atencion.IdCondicionAlta != null;
+    },
     condicionMaternaModel: function condicionMaternaModel() {
       if (this.action === 'create') {
         return this.paciente.IdCondicionMaterna;
@@ -164623,22 +164635,23 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     onSubmit: function onSubmit() {
       var _this3 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
-        var method, url, _yield$_this3$form$su, data;
+        var method, url, _yield$_this3$form$su, data, errors;
         return _regeneratorRuntime().wrap(function _callee2$(_context2) {
           while (1) switch (_context2.prev = _context2.next) {
             case 0:
               _this3.form.Filiacion = _this3.esAtencionSis ? _this3.atencion.Filiacion : null;
+              _this3.form.IdCondicionMaterna = _this3.paciente.IdCondicionMaterna; // Asegúrate de incluir esto
               // this.form.Filiacion.FechaCaducidad = '2024-01-14'
-              _context2.prev = 1;
+              _context2.prev = 2;
               // this.form.IdCondicionMaterna = this.paciente.IdCondicionMaterna;
 
               _this3.saving = true;
               _this3.form.clear();
               method = _this3.action == 'edit' ? 'PUT' : _this3.action == 'delete' ? 'DELETE' : 'POST';
               url = method == 'POST' ? "/ce/triajes" : "/ce/triajes/".concat(_this3.form.IdAtencion);
-              _context2.next = 8;
+              _context2.next = 9;
               return _this3.form.submit(method, url);
-            case 8:
+            case 9:
               _yield$_this3$form$su = _context2.sent;
               data = _yield$_this3$form$su.data;
               // return
@@ -164665,25 +164678,34 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                 });
               }
               _this3.closeForm();
-              _context2.next = 19;
+              _context2.next = 18;
               break;
-            case 14:
-              _context2.prev = 14;
-              _context2.t0 = _context2["catch"](1);
-              _this3.form.errors.has('TriajeFecha') && _this3.$toast('warning', _this3.form.errors.get('TriajeFecha'));
-              _this3.form.errors.has('IdAtencion') && _this3.$toast('warning', _this3.form.errors.get('IdAtencion'));
-              if (_context2.t0.response && _context2.t0.response.status != 422) {
+            case 15:
+              _context2.prev = 15;
+              _context2.t0 = _context2["catch"](2);
+              // Manejar errores de validación
+              if (_context2.t0.response && _context2.t0.response.status === 422) {
+                errors = _context2.t0.response.data.errors;
+                if (errors.IdCondicionMaterna) {
+                  _this3.$toast('warning', errors.IdCondicionMaterna[0], {
+                    timeout: 5000 // Duración de 5 segundos (5000ms)
+                  });
+                }
+                // Manejar otros errores...
+                _this3.form.errors.has('TriajeFecha') && _this3.$toast('warning', _this3.form.errors.get('TriajeFecha'));
+                _this3.form.errors.has('IdAtencion') && _this3.$toast('warning', _this3.form.errors.get('IdAtencion'));
+              } else if (_context2.t0.response && _context2.t0.response.status != 422) {
                 _this3.$toast('error', _context2.t0.message);
               }
-            case 19:
-              _context2.prev = 19;
+            case 18:
+              _context2.prev = 18;
               _this3.saving = false;
-              return _context2.finish(19);
-            case 22:
+              return _context2.finish(18);
+            case 21:
             case "end":
               return _context2.stop();
           }
-        }, _callee2, null, [[1, 14, 19, 22]]);
+        }, _callee2, null, [[2, 15, 18, 21]]);
       }))();
     },
     getMeta: function getMeta() {
@@ -294373,9 +294395,12 @@ var render = function render() {
       }
     }
   }, [_c("v-icon", {
+    "class": {
+      "heartbeat-chip": _vm.shouldPulse
+    },
     attrs: {
       color: "info",
-      size: "24"
+      size: _vm.iconSize
     }
   }, [_vm._v("mdi-mother-nurse")])], 1), _vm._v(" "), _c("v-dialog", {
     attrs: {
@@ -362571,11 +362596,20 @@ var render = function render() {
     }
   }) : _vm._e(), _vm._v(" "), _vm.paciente.Sexo !== "Masculino" ? _c("div", {
     staticClass: "mt-n3"
-  }, [_vm.atencion.IdAtencion != null && _vm.atencion.IdCondicionAlta == null ? _c("div", [_c("label", {
-    staticClass: "black--text"
-  }, [_vm._v("Condición Materna")]), _vm._v(" "), _c("br"), _vm._v(" "), _c("PacienteCondicionMaterna", {
+  }, [_vm.atencion.IdAtencion != null && _vm.atencion.IdCondicionAlta == null ? _c("div", {
+    staticClass: "text-center"
+  }, [_c("v-alert", {
+    staticClass: "mb-4",
+    attrs: {
+      type: "error",
+      dense: "",
+      text: ""
+    }
+  }, [_c("b", [_vm._v("ACTUALIZAR CONDICIÓN MATERNA")])]), _vm._v(" "), _c("PacienteCondicionMaterna", {
     ref: "PacienteCondicionMaterna",
     attrs: {
+      iconSize: 40,
+      required: _vm.paciente.IdTipoSexo == 2,
       IdPaciente: _vm.paciente.IdPaciente,
       Name: _vm.paciente.ApellidosNombres,
       IdCondicionMaterna: _vm.paciente.IdCondicionMaterna
@@ -362922,7 +362956,15 @@ var render = function render() {
       type: "error",
       icon: "mdi-alert"
     }
-  }, [_vm._v("\n                " + _vm._s(this.form.errors.get("message")) + "\n            ")]) : _vm._e(), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _vm.action == "create" ? _c("v-btn", {
+  }, [_vm._v("\n                " + _vm._s(this.form.errors.get("message")) + "\n            ")]) : _vm._e(), _vm._v(" "), _vm.visibleAviso ? _c("div", {
+    staticClass: "text-center mt-1"
+  }, [_c("v-alert", {
+    attrs: {
+      type: "warning",
+      dense: "",
+      text: ""
+    }
+  }, [_c("b", [_vm._v("NO SE PUEDES HACER ESTA ACCIÓN. PACIENTE CON EGRESO")])])], 1) : _vm._e(), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _vm.action == "create" ? _c("v-btn", {
     attrs: {
       color: "primary",
       loading: _vm.saving,
@@ -362937,7 +362979,7 @@ var render = function render() {
     attrs: {
       color: "success",
       loading: _vm.saving,
-      disabled: _vm.loadingForm
+      disabled: _vm.loadingForm || _vm.atencion.IdCondicionAlta != null
     },
     on: {
       click: function click($event) {
@@ -362948,7 +362990,7 @@ var render = function render() {
     attrs: {
       color: "error",
       loading: _vm.saving,
-      disabled: _vm.loadingForm
+      disabled: _vm.loadingForm || _vm.atencion.IdCondicionAlta != null
     },
     on: {
       click: function click($event) {
@@ -529027,7 +529069,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../../node_mod
 
 
 // module
-exports.push([module.i, "\n.custom-checkbox[data-v-41f7ec1c] .v-label {\n    margin-bottom: 0 !important;\n}\n", ""]);
+exports.push([module.i, "\n.custom-checkbox[data-v-41f7ec1c] .v-label {\n    margin-bottom: 0 !important;\n}\n.heartbeat-chip[data-v-41f7ec1c] {\n    animation: heartbeat-41f7ec1c 1.4s infinite;\n    border-radius: 50%;\n}\n@keyframes heartbeat-41f7ec1c {\n0% { transform: scale(1);\n}\n25% { transform: scale(1.5);\n}\n50% { transform: scale(1);\n}\n75% { transform: scale(1.5);\n}\n100% { transform: scale(1);\n}\n}\n.heartbeat-chip .v-icon[data-v-41f7ec1c] {\n    color: #ff5252 !important; /* Rojo para indicar alerta */\n}\n", ""]);
 
 // exports
 
@@ -812129,7 +812171,7 @@ __webpack_require__.r(__webpack_exports__);
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony default export */ __webpack_exports__["default"] = ({
-  icon: "img-nurse",
+  icon: "img-enf",
   clave: "EN",
   title: "Enfermería",
   items: [{
@@ -813462,7 +813504,6 @@ var map = {
 	"./caja.js": "./resources/js/config/reports/modules/caja.js",
 	"./ce.js": "./resources/js/config/reports/modules/ce.js",
 	"./emergencia.js": "./resources/js/config/reports/modules/emergencia.js",
-	"./emergenciahospit.js": "./resources/js/config/reports/modules/emergenciahospit.js",
 	"./estadistica.js": "./resources/js/config/reports/modules/estadistica.js",
 	"./farmacia.js": "./resources/js/config/reports/modules/farmacia.js",
 	"./his.js": "./resources/js/config/reports/modules/his.js",
@@ -813509,7 +813550,7 @@ __webpack_require__.r(__webpack_exports__);
   color: "",
   items: [{
     icon: "mdi-file-document",
-    title: "Reporte Solicitudes",
+    title: "Solicitudes",
     to: {
       name: "reporte-solicitudes"
     },
@@ -813534,15 +813575,15 @@ __webpack_require__.r(__webpack_exports__);
   clave: "ARCHIVO CLINICO",
   title: "Archivo clínico",
   color: "",
-  items: [{
-    icon: "mdi-file-document",
-    title: "Citas Solicitadas",
-    to: {
-      name: "report-hc-solicitudes"
-    },
-    clave: "ID_HCSOLICPORSERV",
-    color: ""
-  }, {
+  items: [
+  // {
+  //     icon: "mdi-file-document",
+  //     title: "Citas Solicitadas",
+  //     to: { name: "report-hc-solicitudes" },
+  //     clave: "ID_HCSOLICPORSERV",
+  //     color: "",
+  // },
+  {
     icon: "mdi-file-document",
     title: "Movimientos de HC",
     to: {
@@ -813571,7 +813612,7 @@ __webpack_require__.r(__webpack_exports__);
   color: "",
   items: [{
     icon: "mdi-file-document",
-    title: "Reporte caja diario",
+    title: "Reporte Diario",
     to: {
       name: "caja-reporte"
     },
@@ -813579,7 +813620,7 @@ __webpack_require__.r(__webpack_exports__);
     color: ""
   }, {
     icon: "mdi-file-document",
-    title: "Reporte detallado",
+    title: "Reporte Detallado",
     to: {
       name: "caja.comprobante.detalle"
     },
@@ -813614,6 +813655,15 @@ __webpack_require__.r(__webpack_exports__);
     color: ""
   }, {
     icon: "mdi-file-document",
+    title: "Citas Solicitadas",
+    to: {
+      name: "report-hc-solicitudes"
+    },
+    clave: "ID_EgresosConsultaExterna(Epicrisis)",
+    //ID_HCSOLICPORSERV clave de archivo clinico
+    color: ""
+  }, {
+    icon: "mdi-file-document",
     title: "Imprime Formato HIS",
     to: {
       name: "externa.reportes.his"
@@ -813628,15 +813678,15 @@ __webpack_require__.r(__webpack_exports__);
     },
     clave: "ID_ImprimeFormatoHIS",
     color: ""
-  }, {
-    icon: "mdi-file-document-multiple",
-    title: "Reporte de Citas",
-    to: {
-      name: "externa.reportes.citas"
-    },
-    clave: "ID_ImprimeFormatoHIS",
-    color: ""
-  }]
+  }
+  //    {
+  //         icon: "mdi-file-document-multiple",
+  //         title: "Reporte de Citas",
+  //         to: { name: "externa.reportes.citas"},
+  //         clave: "ID_ImprimeFormatoHIS",
+  //         color: "",
+  //     },
+  ]
 });
 
 /***/ }),
@@ -813695,32 +813745,13 @@ __webpack_require__.r(__webpack_exports__);
     },
     clave: "ID_EmergenciaTriaje",
     color: ""
-  }]
-});
-
-/***/ }),
-
-/***/ "./resources/js/config/reports/modules/emergenciahospit.js":
-/*!*****************************************************************!*\
-  !*** ./resources/js/config/reports/modules/emergenciahospit.js ***!
-  \*****************************************************************/
-/*! exports provided: default */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony default export */ __webpack_exports__["default"] = ({
-  icon: "mdi-file-document",
-  clave: "HOSPITALIZACION",
-  title: "Emergencia y Hospi",
-  color: "",
-  items: [{
+  }, {
     icon: "mdi-file-document",
-    title: "Emergencias",
+    title: "Cortes de Camas",
     to: {
-      name: "hospitalizacion.emergencia"
+      name: "cortecama"
     },
-    clave: "ID_IngresosHospitalarios",
+    clave: "ID_Emergencia",
     color: ""
   }]
 });

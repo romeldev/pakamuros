@@ -1902,16 +1902,17 @@ var render = function render() {
           return [_c("v-list-item-content", {
             staticStyle: {
               "margin-left": "-10px",
-              "margin-right": "-35px",
-              "padding-right": "5px"
+              "margin-right": "-40px",
+              "padding-right": "10px !important"
             }
           }, [_c("v-list-item-title", {
             staticClass: "v-list-item-title",
             style: {
-              marginRight: "-10px",
               color: _vm.isActiveGroup(grupo) ? "#fff" : "#fff",
               fontFamily: "Roboto, sans-serif",
-              fontSize: "1rem" // Cyan claro cuando está activo, blanco cuando está inactivo
+              fontSize: "1rem",
+              display: "inline-block",
+              maxWidth: "100%"
             }
           }, [_vm._v("\n            " + _vm._s(grupo.title) + " ")])], 1)];
         },
