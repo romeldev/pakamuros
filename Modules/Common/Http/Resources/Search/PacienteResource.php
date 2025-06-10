@@ -41,6 +41,8 @@ class PacienteResource extends JsonResource
             'IdEstadoCivil' => $this->IdEstadoCivil,
             'IdGradoInstruccion' => $this->IdGradoInstruccion,
             'IdTipoOcupacion' => $this->IdTipoOcupacion,
+            'TieneTelefono' => $this->TieneTelefono,
+            'Telefono' => $this->Telefono,
         ];
     }
 }

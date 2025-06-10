@@ -20,6 +20,7 @@
                     <!-- PACIENTE -->
                     <v-col cols="12" sm="12" md="6">
                         <InfoPaciente
+                            :ce="true"
                             ref="InfoPaciente"
                             :loading="loading"
                             :Paciente="form.Paciente"

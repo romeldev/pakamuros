@@ -339,7 +339,14 @@
                                             </v-col>
 
                                             <!-- Telefono -->
-                                            <v-col cols="12">
+                                            <v-col cols="6">
+                                                <v-checkbox class="custom-checkbox"
+                                                    hide-details="auto"
+                                                    v-model="form.TieneTelefono"
+                                                    label="Tiene Teléfono"
+                                                ></v-checkbox>
+                                            </v-col>
+                                            <v-col cols="6">
                                                 <v-text-field dense
                                                     type="tel"
                                                     label="Teléfono"
@@ -349,7 +356,7 @@
                                                     :error-messages="form.errors.get('Telefono')"
                                                     @keypress="onlyNumber($event)"
                                                     :clearable="clearable"
-                                                    :readonly="readonly"
+                                                    :readonly="readonly || !tieneTelefono"
                                                 ></v-text-field>
                                             </v-col>
                                             <!-- Email -->
@@ -508,6 +515,9 @@ import PacienteTutor from './PacienteTutor.vue'
 import PacienteCondicionMaterna from './PacienteCondicionMaterna.vue'
 
 export default {
+    props:{
+        ce: { type: Boolean, default: false }
+    },
     components: {
         PacienteUbigeo,
         PacienteTutor,
@@ -607,6 +617,8 @@ export default {
 
                 Imagen: null,
                 Firma: null,
+                TieneTelefono: true,
+                EsConsultaExterna: false,
             }),
 
             meta: {
@@ -650,6 +662,13 @@ export default {
                 this.calEdad(value)
             }
         },
+        'form.TieneTelefono':{
+            handler(value){
+                if (!value) {
+                    this.form.Telefono = null
+                }
+            }
+        }
     },
 
     computed: {
@@ -666,6 +685,9 @@ export default {
         clearable() {
             return ['create', 'edit'].includes(this.action)
         },
+        tieneTelefono(){
+            return this.form.TieneTelefono === true
+        }
     },
 
     mounted() {
@@ -884,6 +906,7 @@ export default {
                 this.saving = true
                 this.form.clear()
 
+                this.form.EsConsultaExterna = this.ce
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
                 const url = method=='POST'? `/emergencia/pacientes`: `/emergencia/pacientes/${this.IdPaciente}`
                 const { data } = await this.form.submit(method, url)
@@ -924,12 +947,20 @@ export default {
             if(!this.form.IdEstadoCivil) this.form.errors.set('IdEstadoCivil', 'El campo Estado civil es obligatorio');
             if(!this.form.IdGradoInstruccion) this.form.errors.set('IdGradoInstruccion', 'El campo Grado instruccion es obligatorio');
             if(!this.form.IdTipoOcupacion) this.form.errors.set('IdTipoOcupacion', 'El campo Ocupación es obligatorio');
+            if(this.form.TieneTelefono && !this.form.Telefono) this.form.errors.set('Telefono', 'El campo teléfono es obligatorio cuando tiene teléfono está seleccionado');
             
         }
     }
 }
 </script>
 
-<style>
+<style scoped>
+    .custom-checkbox >>> .v-label {
+        margin: 0px !important;
+    }
+
+    .custom-checkbox{
+        margin: 0px !important;
+    }
 
 </style>

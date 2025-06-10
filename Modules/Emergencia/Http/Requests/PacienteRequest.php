@@ -45,14 +45,18 @@ class PacienteRequest extends FormRequest
 
             'FactorRh' => 'nullable|in:-,+',
             'GrupoSanguineo' => 'nullable|in:A,B,AB,O',
-            'Religion' => 'required',
-            'IdEstadoCivil' => 'required',
-            'IdGradoInstruccion' => 'required',
-            'IdTipoOcupacion' => 'required',
+            'Telefono' => 'required_if:TieneTelefono,true'
         ];
 
         if($this->IdTipoNumeracion==sghTipoNumeracionDeNroHistoria_sghHistoriaDefinitivaManual){
             $rules['NroHistoriaClinica'] = 'required_if:IdTipoNumeracion,2';
+        }
+
+        if($this->EsConsultaExterna){
+            $rules['Religion'] = 'required';
+            $rules['IdEstadoCivil'] = 'required';
+            $rules['IdGradoInstruccion'] = 'required';
+            $rules['IdTipoOcupacion'] = 'required';
         }
 
         // if($this->FechaCreacion) $rules['FechaCreacion'] = ['date', 'before_or_equal:now'];

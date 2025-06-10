@@ -83,6 +83,7 @@
             </v-card-text>
         </v-card>
         <PacienteForm ref="PacienteForm"
+            :ce="ce"
             @submited="handlePacienteForm"
         />
     </v-dialog>
@@ -97,6 +98,7 @@ export default {
             type: Boolean,
             default: true,
         },
+        ce: { type: Boolean, default:false }
     },
 
     components: {
@@ -136,7 +138,7 @@ export default {
         },
 
         async onSelect(data) {
-            if(this.validaNuevosCamposRequeridos(data)){
+            if(this.ce && this.validaNuevosCamposRequeridos(data)){
                 await this.actualiarDatosPaciente(data)
             }else {
                 this.$emit('click:select', data)
@@ -185,7 +187,9 @@ export default {
         },
 
         validaNuevosCamposRequeridos(item){
-            if(!item.Religion || !item.IdEstadoCivil || !item.IdGradoInstruccion || !item.IdTipoOcupacion){
+            let telefono = true
+            if(item.TieneTelefono && !item.Telefono) telefono = false
+            if(!item.Religion || !item.IdEstadoCivil || !item.IdGradoInstruccion || !item.IdTipoOcupacion || !telefono){
                 return true
             }
             return false;

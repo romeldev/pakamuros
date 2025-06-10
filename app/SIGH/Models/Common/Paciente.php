@@ -107,6 +107,7 @@ class Paciente extends ModelSIGH
         'IdCondicionMaterna',
         'FechaUltimaMenstruacion',
         'FechaProbableParto',
+        'TieneTelefono',
 
     ];
 
@@ -143,6 +144,7 @@ class Paciente extends ModelSIGH
         'IdCondicionMaterna' => 'integer',
         'FechaUltimaMenstruacion' => 'date',
         'FechaProbableParto' => 'date',
+        'TieneTelefono' => 'boolean'
     ];
 
 
