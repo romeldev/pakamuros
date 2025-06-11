@@ -23,10 +23,18 @@ class TestController extends Controller
         RepositoryService $repositoryService
     )
     {
-        $this->fhirSyncService = $fhirSyncService;
-        $this->fhirInterfaceService = $fhirInterfaceService;
-        $this->fhirSyncHandlerFactory = $fhirSyncHandlerFactory;
-        $this->repositoryService = $repositoryService;
+        // $this->fhirSyncService = $fhirSyncService;
+        // $this->fhirInterfaceService = $fhirInterfaceService;
+        // $this->fhirSyncHandlerFactory = $fhirSyncHandlerFactory;
+        // $this->repositoryService = $repositoryService;
+
+        $atencionFull = Atencion::where('IdTipoServicio', 1)->where('idEstadoAtencion', '<>', '0')
+            ->whereNotNull('FechaEgreso')
+            ->has('AtencionDiagnosticos', '>', 1)
+            ->has('Recetas', '>', 1)
+            ->first();
+
+        dd($atencionFull->IdAtencion);
     }
 
     public function index()
