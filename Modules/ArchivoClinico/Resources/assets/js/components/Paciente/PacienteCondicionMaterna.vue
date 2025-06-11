@@ -1,7 +1,7 @@
 <template>
     <div>
         <v-btn x-small icon @click="open()">
-            <v-icon color="info" size="24">mdi-mother-nurse</v-icon>
+            <v-icon color="info" :size="iconSize" :class="{ 'heartbeat-chip': shouldPulse }">mdi-mother-nurse</v-icon>
         </v-btn>
         <v-dialog
             v-model="dialog"
@@ -60,6 +60,14 @@ export default {
         IdCondicionMaterna: { type: Number },
         IdPaciente: { type: Number },
         Name: { type: String },
+        iconSize: {
+            type: [String, Number],
+            default: 24 // Tamaño por defecto
+        },
+        required: {
+            type: Boolean,
+            default: false
+        },
     },
     
     data() {
@@ -90,6 +98,9 @@ export default {
             set(value) {
                 this.$emit('update:IdCondicionMaterna', value);
             }
+        },
+        shouldPulse() {
+            return this.required && this.IdCondicionMaterna === null;
         }
     },
 
@@ -136,7 +147,23 @@ export default {
 }
 </script>
 <style scoped>
-  .custom-checkbox >>> .v-label {
-      margin-bottom: 0 !important;
-  }
+    .custom-checkbox >>> .v-label {
+        margin-bottom: 0 !important;
+    }
+    .heartbeat-chip {
+        animation: heartbeat 1.4s infinite;
+        border-radius: 50%;
+    }
+
+    @keyframes heartbeat {
+        0% { transform: scale(1); }
+        25% { transform: scale(1.5); }
+        50% { transform: scale(1); }
+        75% { transform: scale(1.5); }
+        100% { transform: scale(1); }
+    }
+
+    .heartbeat-chip .v-icon {
+        color: #ff5252 !important; /* Rojo para indicar alerta */
+    }
 </style>

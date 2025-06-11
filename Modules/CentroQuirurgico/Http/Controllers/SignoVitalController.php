@@ -177,12 +177,13 @@ class SignoVitalController extends Controller
     //         return response()->json($e->getMessage(), 500);
     //     }
     // }
-    public function duplicarUltimoRegistro()
+    public function duplicarUltimoRegistro(Request $request)
     {
         DB::connection()->beginTransaction();
 
+ 
         try {
-            $ultimoRegistro = SignoVital::latest('IdSignoVital')->first();
+            $ultimoRegistro = SignoVital::where('IdAtencion',$request->IdAtencion)->latest('IdSignoVital')->first();
 
             if (!$ultimoRegistro) {
                 return response()->json(['message' => 'No hay datos para duplicar'], 400);
