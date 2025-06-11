@@ -250,7 +250,7 @@ class HisAtencion extends ModelBase
         return $this->Diagnosticos->map(function($dx){
             return (Object)[
                 'Orden'         => $dx->Orden,
-                'Descripcion'   => $dx->ActividadHis->Descripcion,
+                'Descripcion'   => optional($dx->ActividadHis)->Descripcion,
                 'TipoDx'        => $dx->TipoDx,
                 'IdHisLab'      => $dx->IdHisLab,
                 'IdHisLab2'     => $dx->IdHisLab2,
@@ -268,7 +268,7 @@ class HisAtencion extends ModelBase
         })->concat($this->Procedimientos->map(function($procedimiento){
             return (Object)[
                 'Orden' => $procedimiento->Orden,
-                'Descripcion'   => $procedimiento->ActividadHis->Descripcion,
+                'Descripcion'   => optional($procedimiento->ActividadHis)->Descripcion,
                 'TipoDx'        => $procedimiento->TipoDx,
                 'IdHisLab'      => $procedimiento->IdHisLab,
                 'IdHisLab2'     => $procedimiento->IdHisLab2,
