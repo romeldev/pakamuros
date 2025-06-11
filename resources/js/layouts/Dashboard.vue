@@ -345,6 +345,20 @@ export default {
         // setInterval(() => {
         //     this.$store.dispatch('printer/fetchConnections')
         // }, pulling)
+        this.$nextTick(() => {
+            const channel = window.Echo.private('derivacion');
+            
+            // Verificar suscripción
+            channel.subscription.bind('subscribed', () => {
+                console.log("¡Suscripción exitosa!");
+            });
+            
+            // Escuchar eventos
+            channel.listen('.estanciaEvents', (data) => {
+                console.log("¡Suscripción exitosa!");
+                // this.$toast('success', `Solicitud de cama: ${data.message}`, { timeout: 40000});
+            });
+        });
     },
 
     computed: {
@@ -370,10 +384,12 @@ export default {
 
     created() {
         window.addEventListener('keydown', this.handleKeyDown);
+        this.connectSocket();
     },
     beforeDestroy() {
         this.finishSocket()
         window.removeEventListener('keydown', this.handleKeyDown);
+        Echo.leave('derivacion');
     },
 
     methods: {
@@ -382,6 +398,38 @@ export default {
                 const data = e.payload
                 this.$store.commit('printer/SET_CONNECTIONS', data)
             })
+        },
+        connectSocket() {
+            Echo.private('derivacion')
+                .listen('.estanciaEvents', (e) => {
+                    const opcionesToastr = {
+                        closeButton: true,
+                        timeOut: 30000,
+                        preventDuplicates: true,
+                        positionClass: 'toast-top-right',
+                    };
+
+                    let tipo = 'Advertencia';
+                    let metodo = Toastr.warning;
+
+                    switch (e.action) {
+                        case 'success':
+                            tipo = 'Éxito';
+                            metodo = Toastr.success;
+                            break;
+                        case 'error':
+                            tipo = 'Error';
+                            metodo = Toastr.error;
+                            break;
+                        case 'create':
+                        default:
+                            tipo = 'Advertencia';
+                            metodo = Toastr.warning;
+                            break;
+                    }
+
+                    metodo.call(Toastr, e.message || 'Mensaje no definido', tipo, opcionesToastr);
+                });
         },
         async fetchLogos() {
             try {

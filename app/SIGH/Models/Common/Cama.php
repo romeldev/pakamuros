@@ -6,6 +6,8 @@ use App\Models\ModelSIGH;
 use App\SIGH\Models\Maestra\CondicionOcupacion;
 use App\SIGH\Models\Maestra\EstadoCama;
 use App\SIGH\Models\Maestra\TipoCama;
+use Carbon\Carbon;
+use Illuminate\Support\Facades\DB;
 
 class Cama extends ModelSIGH {
 
@@ -141,16 +143,46 @@ class Cama extends ModelSIGH {
     public static function desocupar($IdPaciente)
     {
         $camas = Cama::where('IdPaciente', $IdPaciente)->get();
-
+        
         $camas->each(function($cama) {
-            $cama->update([
+            // Datos base para la actualización
+            $datosActualizacion = [
                 'IdEstadoCama' => Cama::ESTADO_DISPONIBLE,
                 'IdPaciente' => null,
-                'IdEstancia' => null, //add
-                'IdAtencion' => null, //add
-            ]);
+                'IdEstancia' => null,
+                'IdAtencion' => null,
+            ];
+            
+            // Verificar si la cama está prestada (ubicación diferente a propietario)
+            if($cama->IdServicioUbicacionActual != $cama->IdServicioPropietario) {
+                // Crear movimiento de retorno al servicio propietario
+                $datosActualizacion['IdServicioUbicacionActual'] = $cama->IdServicioPropietario;
+                
+                // Registrar el movimiento (usando la lógica del método update que me mostraste)
+                $horaActualizacion = Carbon::now()->toIso8601String();
+                
+                // Cerrar movimiento anterior si existe
+                $movimientoAnterior = $cama->movimientos->first();
+                if($movimientoAnterior) {
+                    DB::update("
+                        UPDATE sigh.dbo.camasMovimientos 
+                        SET FechaSalida = CONVERT(DATETIME2, ?) 
+                        WHERE idMovimiento = ?
+                    ", [$horaActualizacion, $movimientoAnterior->idMovimiento]);
+                }
+                
+                // Crear nuevo movimiento de retorno
+                DB::table('sigh.dbo.camasMovimientos')->insert([
+                    "idCama" => $cama->IdCama,
+                    "idServicio" => $cama->IdServicioPropietario,
+                    "FechaIngreso" => DB::raw("CONVERT(DATETIME2, '".Carbon::now()->format('Y-m-d H:i:s.v')."')"),
+                    "FechaSalida" => null
+                ]);
+            }
+            
+            $cama->update($datosActualizacion);
         });
-
+        
         return $camas;
     }
 

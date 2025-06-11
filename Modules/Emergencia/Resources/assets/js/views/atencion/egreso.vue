@@ -1,5 +1,5 @@
 <template>
-    <v-card outlined width="765" class="mx-auto">
+    <v-card outlined width="850" class="mx-auto">
         <v-card-title>
             <v-icon left>{{ icon }}</v-icon>
             <span>{{ trasladoHospi ? 'TRANSFERENCIA' : title }}</span>
