@@ -253,7 +253,7 @@
                 <v-alert dense outlined type="error" v-if="this.form.errors.has('message')" icon="mdi-alert">
                     {{ this.form.errors.get('message') }}
                 </v-alert>
-                <div v-if="visibleAviso" class="text-center mt-1">
+                <div v-if="atencion.FechaEgreso != null" class="text-center mt-1">
                                 <v-alert type="warning" dense text>
                                     <b>NO SE PUEDES HACER ESTA ACCIÓN. PACIENTE CON EGRESO</b>
                                 </v-alert>
@@ -270,7 +270,7 @@
                     @click="onSubmit()"
                     v-if="action=='edit'"
                     :loading="saving"
-                    :disabled="loadingForm || atencion.IdCondicionAlta != null"
+                    :disabled="loadingForm || atencion.FechaEgreso != null"
                 >Actualizar</v-btn>
                 <v-btn color="error"
                     @click="onSubmit()"
@@ -364,13 +364,10 @@ export default {
 
     computed: {
         readonly() {
-            return ['delete', 'show'].includes(this.action) || this.atencion.IdCondicionAlta != null
+            return ['delete', 'show'].includes(this.action) || this.atencion.FechaEgreso != null
         },
         clearable() {
-            return ['create', 'edit'].includes(this.action) && this.atencion.IdCondicionAlta == null
-        },
-        visibleAviso() {
-            this.atencion.IdCondicionAlta != null
+            return ['create', 'edit'].includes(this.action) && this.atencion.FechaEgreso == null
         },
     condicionMaternaModel() {
         if (this.action === 'create') {
