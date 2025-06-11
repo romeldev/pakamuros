@@ -375951,7 +375951,13 @@ var render = function render() {
       paciente: _vm.paciente,
       estanciaActual: _vm.estanciaActual
     }
-  })] : _vm._e(), _vm._v(" "), _vm.$vuetify.breakpoint.smAndUp ? [_c("v-spacer")] : _vm._e(), _vm._v(" "), _c("HistorialAnato", {
+  })] : _vm._e(), _vm._v(" "), _vm.$vuetify.breakpoint.smAndUp ? [_c("v-spacer")] : _vm._e(), _vm._v(" "), _c("HistorialCirujano", {
+    ref: "HistorialCirujano",
+    attrs: {
+      IdAtencion: _vm.atencion.IdAtencion,
+      paciente: _vm.paciente
+    }
+  }), _vm._v(" "), _c("HistorialAnato", {
     ref: "HistorialAnato",
     attrs: {
       IdAtencion: _vm.atencion.IdAtencion,

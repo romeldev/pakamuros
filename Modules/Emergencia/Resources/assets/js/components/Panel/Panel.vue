@@ -50,7 +50,7 @@
                     <template v-if="$vuetify.breakpoint.smAndUp">
                         <v-spacer/>
                     </template>
-                    <!-- <HistorialCirujano :IdAtencion="atencion.IdAtencion" :paciente="paciente" ref="HistorialCirujano" /> -->
+                     <HistorialCirujano :IdAtencion="atencion.IdAtencion" :paciente="paciente" ref="HistorialCirujano" /> 
                     <HistorialAnato :IdAtencion="atencion.IdAtencion" :paciente="paciente" ref="HistorialAnato" />
                     <Historial :IdAtencion="atencion.IdAtencion" ref="Historial" />
                     <Laboratorio :IdAtencion="atencion.IdAtencion" ref="Laboratorio" />
