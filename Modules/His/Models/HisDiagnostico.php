@@ -46,7 +46,12 @@ class HisDiagnostico extends ModelBase
 
     public function diagnostico()
     {
-        return $this->belongsTo(Diagnostico::class, 'Codigo', 'codigoCIEsinPto')->withDefault();
+        return $this->belongsTo(Diagnostico::class, 'Codigo', 'CodigoHis')->withDefault();
+    }
+
+    public function actividadHis()
+    {
+        return $this->hasOne(ActividadHis::class, 'Codigo', 'Codigo');
     }
 
     public function hisLab(){

@@ -16,7 +16,6 @@ use App\SIGH\Models\Maestra\Sexo;
 use Carbon\Carbon;
 use Modules\Common\Models\Empleado;
 use Modules\His\Traits\HisBuilder;
-use Modules\SISPRO\Models\Maestra\CondicionMaterna;
 
 class HisAtencion extends ModelBase
 {
@@ -251,7 +250,7 @@ class HisAtencion extends ModelBase
         return $this->Diagnosticos->map(function($dx){
             return (Object)[
                 'Orden'         => $dx->Orden,
-                'Descripcion'   => $dx->Diagnostico->Descripcion,
+                'Descripcion'   => $dx->ActividadHis->Descripcion,
                 'TipoDx'        => $dx->TipoDx,
                 'IdHisLab'      => $dx->IdHisLab,
                 'IdHisLab2'     => $dx->IdHisLab2,
@@ -269,7 +268,7 @@ class HisAtencion extends ModelBase
         })->concat($this->Procedimientos->map(function($procedimiento){
             return (Object)[
                 'Orden' => $procedimiento->Orden,
-                'Descripcion'   => $procedimiento->Producto->Nombre,
+                'Descripcion'   => $procedimiento->ActividadHis->Descripcion,
                 'TipoDx'        => $procedimiento->TipoDx,
                 'IdHisLab'      => $procedimiento->IdHisLab,
                 'IdHisLab2'     => $procedimiento->IdHisLab2,

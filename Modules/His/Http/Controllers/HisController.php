@@ -175,20 +175,20 @@ class HisController extends Controller
                 'Paciente.DistritoProcedencia.Provincia.Departamento',
                 'Paciente.Etnia',
                 'AtencionDiagnosticos.Diagnostico',
-                'AtencionDiagnosticos.Diagnostico.TipoActividad',
+                'AtencionDiagnosticos.Diagnostico.ActividadHis',
                 'AtencionDiagnosticos.HisLab',
                 'AtencionDiagnosticos.HisLab2',
                 'AtencionDiagnosticos.HisLab3',
                 'AtencionDiagnosticos.SubClasificacionDx',
 
                 'Procedimientos.Producto',
-                'Procedimientos.Producto.TipoActividad',
+                'Procedimientos.Producto.ActividadHis',
                 'Procedimientos.HisLab',
                 'Procedimientos.HisLab2',
                 'Procedimientos.HisLab3',
 
                 'OtrasActividades.Producto',
-                'OtrasActividades.Producto.TipoActividad',
+                'OtrasActividades.Producto.ActividadHis',
                 'OtrasActividades.HisLab',
                 'OtrasActividades.HisLab2',
                 'OtrasActividades.HisLab3',
@@ -211,17 +211,20 @@ class HisController extends Controller
                 'Paciente.DistritoProcedencia.Provincia.Departamento',
                 'Paciente.Etnia',
                 'AtencionDiagnosticos.Diagnostico',
+                'AtencionDiagnosticos.Diagnostico.ActividadHis',
                 'AtencionDiagnosticos.HisLab',
                 'AtencionDiagnosticos.HisLab2',
                 'AtencionDiagnosticos.HisLab3',
                 'AtencionDiagnosticos.SubClasificacionDx',
 
                 'Procedimientos.Producto',
+                'Procedimientos.Producto.ActividadHis',
                 'Procedimientos.HisLab',
                 'Procedimientos.HisLab2',
                 'Procedimientos.HisLab3',
 
                 'OtrasActividades.Producto',
+                'OtrasActividades.Producto.ActividadHis',
                 'OtrasActividades.HisLab',
                 'OtrasActividades.HisLab2',
                 'OtrasActividades.HisLab3',
@@ -313,8 +316,8 @@ class HisController extends Controller
         //return $view;
     }
 
-    public function actividades(Request $request){
-        $data = CatalogoServicio::where('IdTipoActividad','<>', null)
+    public function searchProcedimiento(Request $request){
+        $data = CatalogoServicio::where('CodigoHis','<>', null)
                                     //->where('EsCPT', 1)
                                     ->where('idEstado',1)
                                     ->where(function ($q) use ($request) {
