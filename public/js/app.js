@@ -232784,6 +232784,11 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   components: {
     CalcGestacional: _ConsultaExterna_Resources_assets_js_components_Consulta_CalcGestacional_vue__WEBPACK_IMPORTED_MODULE_0__["default"]
   },
+  props: {
+    IdNota: {
+      type: Number
+    }
+  },
   data: function data() {
     return {
       icon: 'notranslate mdi mdi-clipboard-edit-outline theme--light',
@@ -232802,6 +232807,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       apiResource: '/obstetricia/notas-obstetricia',
       form: {
         condicionMaterna: '',
+        IdNota: '',
         Gestante: {
           FechaUltimaMenstruacion: '',
           EdadGestacionalSemanas: '',
@@ -232814,7 +232820,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           MotivoIngreso: '',
           AntecedentesObstetricosImportantes: '',
           AlergiaMedicamentos: '',
-          AntecedentesPatologicos: ''
+          AntecedentesPatologicos: '',
+          G: '',
+          Paridad: ''
         },
         Puerpera: {
           FUP: '',
@@ -232841,7 +232849,10 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           Dispareunia: '',
           Dismenorrea: '',
           AlergiaMedicamentos: '',
-          PAP: ''
+          PAP: '',
+          EvolucionObstetrica: '',
+          AntecedentesObstetricosImportantes: '',
+          AntecedentesPatologicos: ''
         }
 
         // Puedes agregar más secciones si las usas (por ejemplo: Puerpera, NoGestante)
@@ -232886,6 +232897,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       this.dialog = false;
       this.ingreso = {};
     }
+  },
+  mounted: function mounted() {
+    console.log('formulario', this.IdNota);
   },
   watch: {
     selectedTab: function selectedTab(newVal) {
@@ -449340,6 +449354,13 @@ var render = function render() {
       outlined: "",
       label: "G:",
       "hide-details": "auto"
+    },
+    model: {
+      value: _vm.form.Gestante.G,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form.Gestante, "G", $$v);
+      },
+      expression: "form.Gestante.G"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -449354,6 +449375,13 @@ var render = function render() {
       label: "PARIDAD:",
       placeholder: "000/000",
       "hide-details": "auto"
+    },
+    model: {
+      value: _vm.form.Gestante.Paridad,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form.Gestante, "Paridad", $$v);
+      },
+      expression: "form.Gestante.Paridad"
     }
   })], 1)], 1), _vm._v(" "), _c("v-row", [_c("v-col", {
     attrs: {
@@ -449400,6 +449428,13 @@ var render = function render() {
       cols: "12",
       sm: "6",
       md: "3"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      label: "N° PARTOS:",
+      "hide-details": "auto"
     },
     model: {
       value: _vm.form.Gestante.NroPartos,
@@ -449408,25 +449443,11 @@ var render = function render() {
       },
       expression: "form.Gestante.NroPartos"
     }
-  }, [_c("v-text-field", {
-    attrs: {
-      dense: "",
-      outlined: "",
-      label: "N° PARTOS:",
-      "hide-details": "auto"
-    }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12",
       sm: "6",
       md: "3"
-    },
-    model: {
-      value: _vm.form.Gestante.NroCesareas,
-      callback: function callback($$v) {
-        _vm.$set(_vm.form.Gestante, "NroCesareas", $$v);
-      },
-      expression: "form.Gestante.NroCesareas"
     }
   }, [_c("v-text-field", {
     attrs: {
@@ -449434,6 +449455,13 @@ var render = function render() {
       outlined: "",
       label: "N° CESAREAS:",
       "hide-details": "auto"
+    },
+    model: {
+      value: _vm.form.Gestante.NroCesareas,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form.Gestante, "NroCesareas", $$v);
+      },
+      expression: "form.Gestante.NroCesareas"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -449848,11 +449876,11 @@ var render = function render() {
       "hide-details": "auto"
     },
     model: {
-      value: _vm.form.Puerpera.FUR,
+      value: _vm.form.NoGestante.FUR,
       callback: function callback($$v) {
-        _vm.$set(_vm.form.Puerpera, "FUR", $$v);
+        _vm.$set(_vm.form.NoGestante, "FUR", $$v);
       },
-      expression: "form.Puerpera.FUR"
+      expression: "form.NoGestante.FUR"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -449868,11 +449896,11 @@ var render = function render() {
       "hide-details": "auto"
     },
     model: {
-      value: _vm.form.Puerpera.G,
+      value: _vm.form.NoGestante.G,
       callback: function callback($$v) {
-        _vm.$set(_vm.form.Puerpera, "G", $$v);
+        _vm.$set(_vm.form.NoGestante, "G", $$v);
       },
-      expression: "form.Puerpera.G"
+      expression: "form.NoGestante.G"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -449889,11 +449917,11 @@ var render = function render() {
       "hide-details": "auto"
     },
     model: {
-      value: _vm.form.Puerpera.Paridad,
+      value: _vm.form.NoGestante.Paridad,
       callback: function callback($$v) {
-        _vm.$set(_vm.form.Puerpera, "Paridad", $$v);
+        _vm.$set(_vm.form.NoGestante, "Paridad", $$v);
       },
-      expression: "form.Puerpera.Paridad"
+      expression: "form.NoGestante.Paridad"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -449910,11 +449938,11 @@ var render = function render() {
       "hide-details": "auto"
     },
     model: {
-      value: _vm.form.Puerpera.Cesarea,
+      value: _vm.form.NoGestante.Cesarea,
       callback: function callback($$v) {
-        _vm.$set(_vm.form.Puerpera, "Cesarea", $$v);
+        _vm.$set(_vm.form.NoGestante, "Cesarea", $$v);
       },
-      expression: "form.Puerpera.Cesarea"
+      expression: "form.NoGestante.Cesarea"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -449931,11 +449959,11 @@ var render = function render() {
       "hide-details": "auto"
     },
     model: {
-      value: _vm.form.Puerpera.Menarquia,
+      value: _vm.form.NoGestante.Menarquia,
       callback: function callback($$v) {
-        _vm.$set(_vm.form.Puerpera, "Menarquia", $$v);
+        _vm.$set(_vm.form.NoGestante, "Menarquia", $$v);
       },
-      expression: "form.Puerpera.Menarquia"
+      expression: "form.NoGestante.Menarquia"
     }
   })], 1)], 1), _vm._v(" "), _c("v-row", [_c("v-col", {
     attrs: {
@@ -449951,11 +449979,11 @@ var render = function render() {
       "hide-details": "auto"
     },
     model: {
-      value: _vm.form.Puerpera.RC,
+      value: _vm.form.NoGestante.RC,
       callback: function callback($$v) {
-        _vm.$set(_vm.form.Puerpera, "RC", $$v);
+        _vm.$set(_vm.form.NoGestante, "RC", $$v);
       },
-      expression: "form.Puerpera.RC"
+      expression: "form.NoGestante.RC"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -449971,11 +449999,11 @@ var render = function render() {
       "hide-details": "auto"
     },
     model: {
-      value: _vm.form.Puerpera.Dispareunia,
+      value: _vm.form.NoGestante.Dispareunia,
       callback: function callback($$v) {
-        _vm.$set(_vm.form.Puerpera, "Dispareunia", $$v);
+        _vm.$set(_vm.form.NoGestante, "Dispareunia", $$v);
       },
-      expression: "form.Puerpera.Dispareunia"
+      expression: "form.NoGestante.Dispareunia"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -449991,11 +450019,11 @@ var render = function render() {
       "hide-details": "auto"
     },
     model: {
-      value: _vm.form.Puerpera.Dismenorrea,
+      value: _vm.form.NoGestante.Dismenorrea,
       callback: function callback($$v) {
-        _vm.$set(_vm.form.Puerpera, "Dismenorrea", $$v);
+        _vm.$set(_vm.form.NoGestante, "Dismenorrea", $$v);
       },
-      expression: "form.Puerpera.Dismenorrea"
+      expression: "form.NoGestante.Dismenorrea"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -450011,11 +450039,11 @@ var render = function render() {
       "hide-details": "auto"
     },
     model: {
-      value: _vm.form.Puerpera.AlergiaMedicamentos,
+      value: _vm.form.NoGestante.AlergiaMedicamentos,
       callback: function callback($$v) {
-        _vm.$set(_vm.form.Puerpera, "AlergiaMedicamentos", $$v);
+        _vm.$set(_vm.form.NoGestante, "AlergiaMedicamentos", $$v);
       },
-      expression: "form.Puerpera.AlergiaMedicamentos"
+      expression: "form.NoGestante.AlergiaMedicamentos"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -450032,11 +450060,11 @@ var render = function render() {
       "hide-details": "auto"
     },
     model: {
-      value: _vm.form.Puerpera.PAP,
+      value: _vm.form.NoGestante.PAP,
       callback: function callback($$v) {
-        _vm.$set(_vm.form.Puerpera, "PAP", $$v);
+        _vm.$set(_vm.form.NoGestante, "PAP", $$v);
       },
-      expression: "form.Puerpera.PAP"
+      expression: "form.NoGestante.PAP"
     }
   })], 1)], 1), _vm._v(" "), _c("v-row", [_c("v-col", {
     attrs: {
@@ -450051,6 +450079,13 @@ var render = function render() {
       rows: "3",
       label: "EVOLUCION OBSTETRICA:",
       "hide-details": "auto"
+    },
+    model: {
+      value: _vm.form.NoGestante.EvolucionObstetrica,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form.NoGestante, "EvolucionObstetrica", $$v);
+      },
+      expression: "form.NoGestante.EvolucionObstetrica"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -450065,6 +450100,13 @@ var render = function render() {
       rows: "3",
       label: "ANTECEDENTES OBSTETRICOS IMPORTANTES:",
       "hide-details": "auto"
+    },
+    model: {
+      value: _vm.form.NoGestante.AntecedentesObstetricosImportantes,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form.NoGestante, "AntecedentesObstetricosImportantes", $$v);
+      },
+      expression: "form.NoGestante.AntecedentesObstetricosImportantes"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -450079,6 +450121,13 @@ var render = function render() {
       rows: "3",
       label: "ANTECEDENTES PATOLOGICOS:",
       "hide-details": "auto"
+    },
+    model: {
+      value: _vm.form.NoGestante.AntecedentesPatologicos,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form.NoGestante, "AntecedentesPatologicos", $$v);
+      },
+      expression: "form.NoGestante.AntecedentesPatologicos"
     }
   })], 1)], 1)], 1)], 1) : _vm._e()], 1), _vm._v(" "), _c("div", {
     staticClass: "d-flex justify-end"
@@ -450210,7 +450259,10 @@ var render = function render() {
       id: "tab1"
     }
   }, [_c("Anamnesis", {
-    staticClass: "ma-2"
+    staticClass: "ma-2",
+    attrs: {
+      IdNota: _vm.form.IdNota
+    }
   })], 1), _vm._v(" "), _c("div", {
     staticClass: "tab-pane fade",
     attrs: {
