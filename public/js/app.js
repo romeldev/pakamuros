@@ -306431,25 +306431,25 @@ var render = function render() {
           attrs: {
             dense: ""
           }
-        }, [item.Estado === "Abierto" ? [_c("v-list-item", {
+        }, [[_c("v-list-item", {
           on: {
             click: function click($event) {
               return _vm.clickCrud("show", item, index);
             }
           }
-        }, [_c("v-list-item-icon", [_c("v-icon", [_vm._v("mdi-eye")])], 1), _vm._v(" "), _c("v-list-item-title", [_vm._v("Ver")])], 1), _vm._v(" "), _c("v-list-item", {
+        }, [_c("v-list-item-icon", [_c("v-icon", [_vm._v("mdi-eye")])], 1), _vm._v(" "), _c("v-list-item-title", [_vm._v("Ver")])], 1), _vm._v(" "), item.Estado === "Abierto" ? _c("v-list-item", {
           on: {
             click: function click($event) {
               return _vm.clickCrud("edit", item, index);
             }
           }
-        }, [_c("v-list-item-icon", [_c("v-icon", [_vm._v("mdi-pencil")])], 1), _vm._v(" "), _c("v-list-item-title", [_vm._v("Registrar")])], 1), _vm._v(" "), _c("v-list-item", {
+        }, [_c("v-list-item-icon", [_c("v-icon", [_vm._v("mdi-pencil")])], 1), _vm._v(" "), _c("v-list-item-title", [_vm._v("Registrar")])], 1) : _vm._e(), _vm._v(" "), _c("v-list-item", {
           on: {
             click: function click($event) {
               return _vm.goReport(item);
             }
           }
-        }, [_c("v-list-item-icon", [_c("v-icon", [_vm._v("mdi-printer")])], 1), _vm._v(" "), _c("v-list-item-title", [_vm._v("Reporte")])], 1), _vm._v(" "), _c("v-list-item", {
+        }, [_c("v-list-item-icon", [_c("v-icon", [_vm._v("mdi-printer")])], 1), _vm._v(" "), _c("v-list-item-title", [_vm._v("Reporte")])], 1), _vm._v(" "), item.Estado === "Abierto" ? _c("v-list-item", {
           on: {
             click: function click($event) {
               return _vm.clickCrud("delete", item, index);
@@ -306459,7 +306459,7 @@ var render = function render() {
           attrs: {
             color: "error"
           }
-        }, [_vm._v("mdi-delete")])], 1), _vm._v(" "), _c("v-list-item-title", [_vm._v("Eliminar")])], 1)] : _vm._e()], 2)], 1)];
+        }, [_vm._v("mdi-delete")])], 1), _vm._v(" "), _c("v-list-item-title", [_vm._v("Eliminar")])], 1) : _vm._e()]], 2)], 1)];
       }
     }], null, true)
   })], 1)], 1);
