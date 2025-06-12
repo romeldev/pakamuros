@@ -23,7 +23,7 @@ class PackageProcessService implements PackageProcessInterface
     public function sendPackage(int $idPackage) : PackageProcess
     {
         $package = $this->fetchPackage($idPackage);
-
+        dd($package);
         $data = $this->apiPackageService->send($package->getFilePath());
 
         $sendEstatus = strtoupper($data['estado']);
