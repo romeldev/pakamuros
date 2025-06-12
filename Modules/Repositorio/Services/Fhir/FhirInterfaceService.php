@@ -10,7 +10,13 @@ class FhirInterfaceService
 
     public function __construct()
     {
-        $this->baseUrl = "http://localhost:9090/fhir";
+        $fhirInterfaceUrl = param('REPOSITORIO.FHIR_INTERFACE_URL');
+
+        if(trim($fhirInterfaceUrl) === '') {
+            throw new \Exception("Fhir Interface URL is not set in the configuration."); 
+        }
+
+        $this->baseUrl = $fhirInterfaceUrl;
     }
 
     public function client() : \Illuminate\Http\Client\PendingRequest

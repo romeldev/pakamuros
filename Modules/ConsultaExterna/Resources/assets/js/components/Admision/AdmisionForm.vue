@@ -859,19 +859,19 @@ export default {
     },
 
     mounted() {
-        this.open({
-            "action": "create",
-            "item": {
-                "IdCita": null,
-                "IdProgramacion": 78565,
-                "Fecha": "2025-06-19",
-                "HoraInicio": "08:00",
-                "HoraFin": "08:15",
-                "IdMedico": 2447,
-                "IdServicio": 169,
-                "IdEspecialidad": 5
-            }
-        })
+        // this.open({
+        //     "action": "create",
+        //     "item": {
+        //         "IdCita": null,
+        //         "IdProgramacion": 78565,
+        //         "Fecha": "2025-06-19",
+        //         "HoraInicio": "08:00",
+        //         "HoraFin": "08:15",
+        //         "IdMedico": 2447,
+        //         "IdServicio": 169,
+        //         "IdEspecialidad": 5
+        //     }
+        // })
     },
 
     computed: {
@@ -1155,6 +1155,11 @@ export default {
             }
         },
         async close() {
+
+            if(this.$refs.InfoPaciente) {
+                this.$refs.InfoPaciente.closeDocs()
+            }
+
             //elimino el cupo creado y lanzo websocket
             if (this.action == 'create' && !this.itemAux.EsCitaAdicional) {
                 await this.ocuparLiberarCupo(this.itemAux, 'cerrar')

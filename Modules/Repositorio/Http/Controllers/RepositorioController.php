@@ -17,7 +17,7 @@ class RepositorioController extends Controller
 
     public function send(EnviarAtencionRequest $request)
     {
-        $fhirSync = $this->fhirSyncService->register('Bundle:IPS','Atencion', $request->IdAtencion, 2);
+        $fhirSync = $this->fhirSyncService->register('Bundle:IPS','Atencion', $request->IdAtencion, 1);
 
         return response()->json(['data' => $fhirSync]);
 

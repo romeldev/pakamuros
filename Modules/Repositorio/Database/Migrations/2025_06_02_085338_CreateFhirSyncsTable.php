@@ -25,7 +25,7 @@ class CreateFhirSyncsTable extends Migration
             
             $table->integer('res_version_id')->nullable();
             $table->dateTime('res_last_modified', 7)->nullable();
-            $table->foreignId('server_id')->constrained('FhirServers');
+            $table->foreignId('server_id');
 
             $table->timestamps(7);         
         });

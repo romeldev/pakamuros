@@ -131,6 +131,7 @@ Route::prefix('common')->group(function() {
     Route::put('/sistema/migraciones','SistemaController@updateMigraciones');
     Route::put('/sistema/HISMINSA','SistemaController@updateHisMinsa');
     Route::put('/sistema/firma','SistemaController@updateFirma');
+    Route::put('/sistema/repositorio','SistemaController@updateRepositorio');
 
     Route::get('/sistema/check-updates','SistemaController@checkUpdates');
     Route::post('/sistema/make-updates','SistemaController@makeUpdates');

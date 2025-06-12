@@ -6,15 +6,19 @@ use App\SIGH\Models\Common\Atencion;
 use Illuminate\Support\Facades\Http;
 use Modules\Repositorio\Models\FhirSync;
 use Modules\Repositorio\Services\Fhir\FhirInterfaceService;
+use Modules\Repositorio\Services\Fhir\FhirServerService;
 
 class BundleIpsSyncHandler implements FhirSyncHandler
 {
     protected FhirInterfaceService $fhirInterfaceService;
+    protected FhirServerService $fhirServerService;
 
-    public function __construct(FhirInterfaceService $fhirInterfaceService)
+    public function __construct(FhirInterfaceService $fhirInterfaceService, FhirServerService $fhirServerService)
     {
         $this->fhirInterfaceService = $fhirInterfaceService;
+        $this->fhirServerService = $fhirServerService;
     }
+
 
     public function handle(FhirSync $sync): void
     {
@@ -46,9 +50,7 @@ class BundleIpsSyncHandler implements FhirSyncHandler
             }
         }
 
-        $fhirUrl = $sync->fhirServer->base_url; // se usa la base para registrar bundle
-
-        $res = Http::post($fhirUrl, $payloadResource);
+        $res = $this->fhirServerService->client()->post("", $payloadResource);
 
         if(!$res->successful()) {
             throw new \Exception('Failed to sync Bundle IPS: HTTP_STATUS ' . $res->status());

@@ -199,6 +199,12 @@ class Sistema extends ModelSIGH {
         $this->updateValue('FIRMA.TOKEN_URL', $request->TokenUrl);
     }
 
+    public function saveRepositorio($request)
+    {
+        $this->updateValue('REPOSITORIO.FHIR_SERVER_URL', $request->FhirServerUrl);
+        $this->updateValue('REPOSITORIO.FHIR_INTERFACE_URL', $request->FhirInterfaceUrl);
+    }
+
     public function getLogosAttribute()
     {
         return (object)[
@@ -340,6 +346,14 @@ class Sistema extends ModelSIGH {
             'ClientId' => $this->getValue('FIRMA.CLIENT_ID'),
             'ClientSecret' => $this->getValue('FIRMA.CLIENT_SECRET'),
             'TokenUrl' => $this->getValue('FIRMA.TOKEN_URL'),
+        ];
+    }
+
+    public function getRepositorioAttribute()
+    {
+        return (object)[
+            'FhirServerUrl' => $this->getValue('REPOSITORIO.FHIR_SERVER_URL'),
+            'FhirInterfaceUrl' => $this->getValue('REPOSITORIO.FHIR_INTERFACE_URL'),
         ];
     }
 

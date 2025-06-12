@@ -4,16 +4,18 @@
             left
             overlap
             color="error"
-            icon="mdi-bell"
             :title="_docsCountText"
             v-if="_showBadge"
         >
+            <template #badge>
+                <v-icon color="white" small>mdi-bell</v-icon>
+            </template>
             <v-btn @click="open" icon :dark="btnDark" title="CONSULTAR REPOSITORIO">
                 <v-icon>mdi-folder-account</v-icon>
             </v-btn>
         </v-badge>
 
-        <v-btn @click="open" icon :dark="btnDark" title="CONSULTAR REPOSITORIO2" v-else>
+        <v-btn @click="open" icon :dark="btnDark" title="CONSULTAR REPOSITORIO" v-else>
             <v-icon>mdi-folder-account</v-icon>
         </v-btn>
 
@@ -59,7 +61,7 @@
                     </v-btn>
         
                     <v-chip class="ml-5" label small color="repositorio" dark v-if="_hasDocs">
-                        {{ _docsCountText }} documentos
+                        {{ _docsCountText }}
                     </v-chip>
         
                     <v-spacer></v-spacer>

@@ -122,6 +122,12 @@ export default {
     },
 
     methods: {
+        closeDocs() {
+            this.docsCount = null;
+            this.loadingDocsCount = false;
+            this.loadedDocsCount = false;
+        },
+
         openPacienteForm(action='create', item=null) {
             this.$nextTick(() => {
                 this.$refs.PacienteForm.open({action, item})

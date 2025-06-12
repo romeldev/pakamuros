@@ -53,6 +53,9 @@
                 <v-col cols="12" sm="12" md="6">
                     <Firma :data-form="form.Firma"  @update="updateFirma" />
                 </v-col>
+                <v-col cols="12" sm="12" md="6">
+                    <Repositorio :data-form="form.Repositorio"  @update="updateRepositorio" />
+                </v-col>
             </v-row>
         </v-card-text>
     </v-card>
@@ -76,6 +79,7 @@ import Migraciones from '../components/Sistema/Migraciones.vue'
 import DevTools from '../components/Sistema/DevTools.vue'
 import HisMinsa from '../components/Sistema/HisMinsa.vue'
 import Firma from '../components/Sistema/Firma.vue'
+import Repositorio from '../components/Sistema/Repositorio.vue'
 
 export default {
     components: {
@@ -96,6 +100,7 @@ export default {
         DevTools,
         HisMinsa,
         Firma,
+        Repositorio,
     },
 
     data() {
@@ -116,6 +121,7 @@ export default {
                 Migraciones: {},
                 HisMinsa:{},
                 Firma:{},
+                Repositorio:{},
             })
         }
     },
@@ -175,6 +181,10 @@ export default {
 
         updateFirma(data){
             this.form.Firma = data
+        },
+
+        updateRepositorio(data){
+            this.form.Repositorio = data
         },
 
         async getData() {

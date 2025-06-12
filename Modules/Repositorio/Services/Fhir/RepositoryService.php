@@ -2,29 +2,18 @@
 
 namespace Modules\Repositorio\Services\Fhir;
 
-use Illuminate\Support\Facades\Http;
-use Modules\Repositorio\Models\FhirServer;
-
 class RepositoryService
 {
-    protected FhirServer $fhirServer;
+    protected FhirServerService $fhirServerService;
 
-    public function setFhirServer(FhirServer $fhirServer): void
+    public function __construct(FhirServerService $fhirServerService)
     {
-        $this->fhirServer = $fhirServer;
-    }
-
-    public function client(): \Illuminate\Http\Client\PendingRequest
-    {
-        return Http::withHeaders([
-            'Accept' => 'application/fhir+json',
-            'Content-Type' => 'application/fhir+json',
-        ])->baseUrl($this->fhirServer->base_url);
+        $this->fhirServerService = $fhirServerService;
     }
 
     public function getDocsCount(string $nroDocument): array
     {
-        $res = $this->client()->get("/DocumentReference", [
+        $res = $this->fhirServerService->client()->get("/DocumentReference", [
             'patient.identifier' => $nroDocument,
             '_summary' => 'count',
         ]);
@@ -47,7 +36,7 @@ class RepositoryService
 
         // $res = $this->client()->get("/DocumentReference?patient.identifier={$nroDocument}&_count={$size}&_getpagesoffset={$offset}");
 
-        $res = $this->client()->get("/DocumentReference", [
+        $res = $this->fhirServerService->client()->get("/DocumentReference", [
             'patient.identifier' => $nroDocument,
             '_count' => $size,
             '_getpagesoffset' => $offset,
@@ -130,7 +119,7 @@ class RepositoryService
 
     public function getITI68(string $bundleId) : array
     {
-        $res = $this->client()->get("/Bundle/{$bundleId}");
+        $res = $this->fhirServerService->client()->get("/Bundle/{$bundleId}");
 
         if (!$res->ok()) {
             throw new \Exception("Error fetching bundle: " . $res->body());
