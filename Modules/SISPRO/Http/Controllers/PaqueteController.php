@@ -91,6 +91,7 @@ class PaqueteController extends Controller
         DB::connection('sispro')->beginTransaction();
         try {
             $envio = $paquete->enviar();
+            dd($envio);
             // $request->tramas = $this->consultarTramas( [$paquete->nombre] );
             $data = [
                 'envio' => $envio,
