@@ -1,35 +1,32 @@
 <template>
     <div>
         <ResourceList ref="ResourceList"
-        
-        
-            @click:crud="$refs.ResourceForm.openForm($event)"
+            :items="items"
+            :loading="loading"
             :readonly="readonly"
-
             :atencion="atencion"
             :diagnosticos="diagnosticos"
             :IdServicio="IdServicio"
             :IdMedico="IdMedico"
-
             :SecuenciaEstancia="SecuenciaEstancia"
             :IdEvolucion="IdEvolucion"
+            @click:crud="$refs.ResourceForm.openForm($event)"
+            :isMinimizado="isMinimizado"
 
-            :items="items"
-            :loading="loading"
         />
 
         <ResourceForm ref="ResourceForm"
-         :isMinimizado="isMinimizado"
-         @update:isMinimizado="val => isMinimizado = val"
-            @submited="$refs.ResourceList.updateItem($event)"
+            
+            :isMinimizado="isMinimizado"
             :atencion="atencion"
             :diagnosticos="diagnosticos"
-            @generaTicket="$refs.ResourceList.generaTicket($event)"
-            @generaPrescripcion="$refs.ResourceList.generaPrescripcion($event)"
-
             :IdFarmacia="IdFarmacia"
             :enablePrescriptor="enablePrescriptor"
             :IdServicio="IdServicio"
+            @update:isMinimizado="val => isMinimizado = val"
+            @submited="$refs.ResourceList.updateItem($event)"
+            @generaTicket="$refs.ResourceList.generaTicket($event)"
+            @generaPrescripcion="$refs.ResourceList.generaPrescripcion($event)"
         />
     </div>
 </template>
@@ -39,6 +36,10 @@ import ResourceForm from './RecetaForm.vue'
 import ResourceList from './RecetaList.vue'
 
 export default {
+    components: {
+        ResourceForm,
+        ResourceList,
+    },
     props: {
         readonly: { type: Boolean, default: false },
         atencion: { type: Object, default: () => {} },
@@ -49,7 +50,6 @@ export default {
         SecuenciaEstancia: { type: Object, default: () => {} },
         IdEvolucion: { type: Number },
 
-
         items: { type: Array, default: () => [] },
         loading: { type: Boolean, default: false },
 
@@ -57,18 +57,17 @@ export default {
         enablePrescriptor: { type: Boolean, default: false },
     },
 
-    components: {
-        ResourceForm,
-        ResourceList,
+    
+    data() {
+        return {
+            isMinimizado: false,
+            // mostrarFormulario: false,
+            recetaActual: null,
+            action: 'create',
+            index: 0,
+            apiResource: 'recetas',
+        }
     },
-     data() {
-    return {
-      isMinimizado: false,
-      action: 'create',
-      index: 0,
-      apiResource: 'recetas',
-    }
-  },
 
     methods: {
         getData() {

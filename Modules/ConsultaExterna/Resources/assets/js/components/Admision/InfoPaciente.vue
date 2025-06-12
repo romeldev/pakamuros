@@ -70,11 +70,13 @@
         </v-card>
       
 
-        <BuscarPaciente ref="BuscarPaciente" 
+        <BuscarPaciente ref="BuscarPaciente"
+            :ce="ce" 
             @click:select="handleSelectPaciente($event)"
             @click:new="openPacienteForm()"
         />
         <PacienteForm ref="PacienteForm"
+            :ce="ce"
             @submited="handlePacienteForm"
         />
     </div>
@@ -88,6 +90,7 @@ export default {
     props: {
         Paciente: { type: Object, default: () => {} },
         loading: { type: Boolean, default: false },
+        ce: { type: Boolean, default: false },
     },
 
     components: {

@@ -1,5 +1,5 @@
 export default {
-    icon: "img-nurse",
+    icon: "img-enf",
     clave: "EN",
     title: "Enfermería",
     items: [

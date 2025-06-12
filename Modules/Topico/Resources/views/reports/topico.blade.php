@@ -8,8 +8,8 @@
         REPORTE {{ $atencion->ServicioIngreso->Nombre }}
     </title>
 
-    <link rel="stylesheet" href="{{ asset('css/oficio.css') }}">
-    {{-- {!! cssInLine('css/oficio.css') !!} --}}
+    {{-- <link rel="stylesheet" href="{{ asset('css/oficio.css') }}"> --}}
+    {!! cssInLine('css/oficio.css') !!}
 </head>
 <body>
     @php
@@ -124,7 +124,7 @@
             </td>
             <td colspan="2" height="20px" style="vertical-align: middle; border: 1px solid black;">
                 <div style="margin-left: 4px;">
-                    {{ $procedimiento->Producto->Nombre }}
+                    {{ $procedimiento->Producto->Nombre }} ({{ $procedimiento->diagnostico->CodigoCIE10 }})
                 </div>
             </td>
             <td colspan="1" height="20px" style="text-align: center; vertical-align: middle; border: 1px solid black;">

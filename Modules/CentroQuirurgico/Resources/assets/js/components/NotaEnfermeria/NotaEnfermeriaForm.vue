@@ -96,6 +96,10 @@ export default {
         IdAtencion: { type: Number },
         Atencion: { type: Object },
         readMode: { type: Boolean, default: false },
+             IdProgramacion: {
+            type: Number,
+            required: true
+        },
     },
     data() {
         return {
@@ -124,6 +128,7 @@ export default {
                 IdReporteAnestesiologo: null,
                 CierreFinal: false,
                 IdServicio: null,
+                IdProgramacion: null,
                 // HoraApertura: null,
                 HoraApertura: this.obtenghoraactual(),
                 HoraCierre: this.obtenghoraactual(),
@@ -363,6 +368,7 @@ export default {
             this.ingreso = {}
         },
         async onSubmit() {
+             this.form.IdProgramacion = this.IdProgramacion
             try {
                 this.saving = true
                 this.form.clear()
