@@ -432,7 +432,18 @@ export default {
             }
         },
 
-        async onDelete() {
+        async onDelete(){
+            const message = `Está seguro de realizar la acción. ¿Desea continuar?`
+            this.$store.dispatch('DIALOG_CONFIRM', {
+                title: 'Eliminar evolución',
+                message: message,
+                callback: () => {
+                   this.delete();
+                },
+            });
+        },
+
+        async delete() {
             if(!this.validateDelete()) return
             try {
                 this.deleting = true
