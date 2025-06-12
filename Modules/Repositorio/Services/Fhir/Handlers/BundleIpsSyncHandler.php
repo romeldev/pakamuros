@@ -50,7 +50,8 @@ class BundleIpsSyncHandler implements FhirSyncHandler
             }
         }
 
-        $res = $this->fhirServerService->client()->post("/", $payloadResource);
+        // $res = $this->fhirServerService->client()->post("/", $payloadResource);
+        $res = $this->fhirServerService->client()->post("http://192.168.27.36:81/fhir", $payloadResource);
 
         if(!$res->successful()) {
             throw new \Exception('Failed to sync Bundle IPS: HTTP_STATUS ' . $res->status());
