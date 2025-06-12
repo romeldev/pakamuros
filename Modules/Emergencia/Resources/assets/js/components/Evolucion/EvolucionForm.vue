@@ -441,14 +441,6 @@ export default {
                    this.delete();
                 },
             });
-            /*
-            this.$store.dispatch("SHOW_CONFIRM", {
-                title: "Eliminar evolución",
-                message: message,
-                callback: () => {
-                    this.delete();
-                },
-            });*/
         },
 
         async delete() {

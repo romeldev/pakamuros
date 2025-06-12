@@ -105,8 +105,6 @@ export const notification = {
             const dialog = Vue.prototype.$getConfirmDialog?.();
             if (dialog && typeof dialog.show === 'function') {
                 dialog.show(payload);
-            } else {
-                console.warn("ConfirmDialog no está disponible");
             }
         },
 

@@ -2,7 +2,7 @@
   <v-dialog v-model="visible" max-width="400">
     <v-card>
       <v-card-title class="headline grey lighten-2">
-        <v-icon>{{ options.icon }}</v-icon>
+        <v-icon class="mr-2">{{ options.icon }}</v-icon>
         {{ options.title }}
       </v-card-title>
 
