@@ -150,7 +150,7 @@ export default {
             { text: 'Servicio Propietario', value: 'ServProp', align: 'center' },
             { text: 'Servicio Actual', value: 'ServActual', align: 'center' },
             { text: 'Tipo de Cama', value: 'TipoCama', align: 'center' },
-            { text: 'Estado Cama', value: 'EstadoCama', align: 'center' },
+            // { text: 'Estado Cama', value: 'EstadoCama', align: 'center' },
         ],
         
         serviciosFiltrados: [],

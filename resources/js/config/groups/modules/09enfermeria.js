@@ -3,14 +3,14 @@ export default {
     clave: "EN",
     title: "Enfermería",
     items: [
-        {
-            icon: "mdi-bed",
-            // icon: "mdi-checkbox-blank-circle-outline",
-            // icon: "mdi-check-bold",
-            title: "Gestión de Camas",
-            to: { name: "enfermeria.camas" },
-            clave: "GestionCama",
-        },
+        // {
+        //     icon: "mdi-bed",
+        //     // icon: "mdi-checkbox-blank-circle-outline",
+        //     // icon: "mdi-check-bold",
+        //     title: "Asignar Camas",
+        //     to: { name: "enfermeria.camas" },
+        //     clave: "GestionCama",
+        // },
         {
             icon: "mdi-timer",
             title: "Turnos",

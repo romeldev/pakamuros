@@ -249,7 +249,10 @@ class Estancia extends ModelSIGH {
 
         // Actualizar servicioEgreso en la atencion (Nota: actualizar al momento de ocupar/recibir la estancia)
         // Liberar cama en la estancia anterior (Nota: liberar la cama al mometo de ocupar/recibir la estancia)
-            // 🔔 Emitir evento cuando se guarda con éxito
+        if ($isNew) {
+            Cama::desocupar($this->Atencion->IdPaciente);
+        }
+        // 🔔 Emitir evento cuando se guarda con éxito
         $pacienteNombre = $this->atencion->paciente->ApellidosNombres ?? 'Paciente desconocido';
         event(new EstanciaEvent($this->IdServicio, $this->IdMedicoEnvia, auth()->id(), 'success', $pacienteNombre));
         return $this;

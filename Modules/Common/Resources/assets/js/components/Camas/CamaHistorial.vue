@@ -2,7 +2,7 @@
   <div>
     <!-- Botón para abrir el diálogo -->
     <v-btn small color="error" class="mt-n1" @click="openVisualizacion()">
-      <v-icon small left>mdi-history</v-icon>Historial
+      <v-icon small left>mdi-history</v-icon>ORDEN
     </v-btn>
 
     <!-- Diálogo principal -->

@@ -125,7 +125,7 @@ export default {
     data() {
         return {
             icon: 'mdi-bed-clock',
-            title: 'MOVIMIENTO DE CAMAS',
+            title: 'PRÉSTAMO DE CAMAS',
             apiResource: '/common/camasprestamo', //referencia a mi Routes/web.php
             loading: false,
             headers: [
