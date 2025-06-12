@@ -8,6 +8,7 @@ use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\Parametro;
 use Carbon\Carbon;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class PacienteRequest extends FormRequest
 {
@@ -45,7 +46,11 @@ class PacienteRequest extends FormRequest
 
             'FactorRh' => 'nullable|in:-,+',
             'GrupoSanguineo' => 'nullable|in:A,B,AB,O',
-            'Telefono' => 'required_if:TieneTelefono,true'
+            'Telefono' => [
+                Rule::requiredIf(function () {
+                    return request('TieneTelefono') === true && request('EsConsultaExterna') === true;
+                }),
+            ]
         ];
 
         if($this->IdTipoNumeracion==sghTipoNumeracionDeNroHistoria_sghHistoriaDefinitivaManual){
