@@ -19,6 +19,11 @@ class FhirServerService
         $this->baseUrl = $fhirServerUrl;
     }
 
+    public function getBaseUrl() : string
+    {
+        return $this->baseUrl;
+    }
+
     public function client() : \Illuminate\Http\Client\PendingRequest
     {
         return Http::baseUrl($this->baseUrl);
