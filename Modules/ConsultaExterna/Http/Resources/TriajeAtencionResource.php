@@ -33,6 +33,7 @@ class TriajeAtencionResource extends JsonResource
             'TipoFinanciamiento' => $this->TipoFinanciamiento->Descripcion,
             'TipoServicio' => $this->TipoServicio->Descripcion,
             'FechaIngreso' => $this->FechaIngreso,
+            'FechaEgreso' => $this->FechaEgreso,
 
             'IdEstadoCuenta' => $this->Cuenta->IdEstado,
             'EstadoCuenta' => $this->Cuenta->estado->Descripcion,

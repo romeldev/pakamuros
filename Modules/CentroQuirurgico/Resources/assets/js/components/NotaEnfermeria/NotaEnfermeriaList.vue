@@ -52,8 +52,7 @@
                                     </v-list-item-title>
                                 </v-list-item> 
 
-                                <v-list-item @click="clickCrud('edit', item, index)" v-if="!readMode"
-                                    :disabled="String(item.IdResponsable) !== String($user().IdEmpleado)">
+                                <v-list-item @click="clickCrud('edit', item, index)" >
                                     <v-list-item-icon>
                                         <v-icon>mdi-pencil</v-icon>
                                     </v-list-item-icon>

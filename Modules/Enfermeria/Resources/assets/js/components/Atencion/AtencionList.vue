@@ -93,9 +93,9 @@
                             <v-chip x-small dark v-else color="warning">Pediátrico</v-chip>
                         </template>
                         <template v-slot:[`item.actions`]="{ item }">
-                            <v-btn x-small rounded outlined color="info"
+                            <v-btn title="Atender" color="info" icon
                                 @click="$router.push({ name: 'enfermeria.atencion.index', params: { id: item.IdAtencion } })">
-                                Atención
+                                <v-icon>mdi-arrow-right-drop-circle</v-icon>
                             </v-btn>
 
                             <v-menu offset-y>
@@ -194,7 +194,7 @@ export default {
 
             form: new Form({
                 // Fecha: this.$moment().format('YYYY-MM-DD'),
-                Fecha: null,
+                Fecha: this.$moment().format('YYYY-MM-DD'),
                 BuscarPor: 'NroCuenta',
                 SoloSinEgreso: '1',
                 BuscarTexto: null,
@@ -215,12 +215,12 @@ export default {
                 { text: 'N° Cuenta', value: 'IdCuentaAtencion', align: 'center' },
                 { text: 'Fecha Ingreso', value: 'FechaHoraIngreso', align: 'center' },
                 { text: 'Paciente', value: 'Paciente' },
-                { text: 'Fecha Nacimiento', value: 'FechaNac', align: 'center' },
-                { text: 'Tipo Paciente', value: 'TipoPaciente', align: 'center' },
+                // { text: 'Fecha Nacimiento', value: 'FechaNac', align: 'center' },
+                // { text: 'Tipo Paciente', value: 'TipoPaciente', align: 'center' },
                 { text: 'N° Archivo', value: 'NroHistoriaClinica', align: 'center' },
                 { text: 'N° Historia Clínica', value: 'NroDocumento', align: 'center' },
                 { text: 'Consultorio Actual', value: 'ServicioActual' },
-                { text: 'Llegó al Consultorio', value: 'LlegoAlServicio', align: 'center' },
+                { text: 'Atendido', value: 'LlegoAlServicio', align: 'center' },
                 // { text: 'Pago Consulta', value: 'text' },
                 // { text: 'Tipo Numeracion', value: 'TipoNumeracion' },
                 // { text: 'F.Egreso Adm', value: 'FechaEgresoAdministrativo' },

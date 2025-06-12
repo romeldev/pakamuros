@@ -51,5 +51,14 @@ export default {
             clave: "ID_EmergenciaTriaje",
             color: "",
         },
+        {
+            icon: "mdi-file-document",
+            title: "Cortes de Camas",
+            to: {
+                name: "cortecama",
+            },
+            clave: "ID_Emergencia",
+            color: "",
+        },
     ],
 };
