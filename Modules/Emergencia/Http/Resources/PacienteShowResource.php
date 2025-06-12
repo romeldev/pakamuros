@@ -123,6 +123,8 @@ class PacienteShowResource extends JsonResource
             'EdadEnSemanas' => $this->EdadEnSemanas,
             'edadEscalaTexto' => $this->edadEscalaTexto,
             'sexoEscala' => $this->sexoEscala,
+            'TieneTelefono' => $this->TieneTelefono,
+            'Telefono' => $this->Telefono,
         ];
     }
 }
