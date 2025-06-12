@@ -128,7 +128,7 @@ class RecibirCita extends ModelBase {
 
         $res = (new RefconServiceImpl())->recibirCita($atencion->buildTramaRecibirCita());
         
-        if($res['success']){
+        if(!$res['success']){
             $this->saveData(self::formatForm($atencion));
         }
         return $res;
@@ -143,7 +143,7 @@ class RecibirCita extends ModelBase {
         return (Object)[
             'IdAtencion' => $atencion->IdAtencion,
             'CodigoIpressOrigen' => $trama['codUnicoDestino'],
-            'IdReferenciaOrigen' => $trama['idReferencia'],
+            'IdReferenciaOrigen' => $trama['idReferencia'] ?? 12345678,
             'NroReferenciaOrigen' => $atencion->DatosAdicionales->NroReferenciaOrigen,
             'IdServicio' => $atencion->IdServicioIngreso,
             'Fecha' => $atencion->FechaIngreso,

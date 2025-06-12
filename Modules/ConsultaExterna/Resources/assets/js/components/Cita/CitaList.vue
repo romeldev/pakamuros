@@ -7,7 +7,7 @@
             <th class="border-bottom text-center" style="width: 44px;">HF</th>
             <th class="border-bottom border-left">PACIENTE</th>
             <!--th class="border-bottom">N°ARCHIVO</th-->
-            <th class="border-bottom text-center" style="width: 80px;">N° CUENTA</th>
+            <th class="border-bottom text-center" style="width: 92px;">N° CUENTA</th>
             <th class="border-bottom text-center" style="width: 30px;">FF</th>
             <th class="border-bottom text-center">F. SOLICITUD</th>
             <th class="border-bottom text-center">USUARIO</th>
@@ -19,7 +19,7 @@
             <td class="border-bottom text-center">{{ cita.HoraFin }}</td>
             <td class="border-bottom border-left">{{ cita.ApellidosNombres }}</td>
             <!--td class="border-bottom">{{ cita.NroHistoria }}</td-->
-            <td class="border-bottom text-center">
+            <td class="border-bottom">
                 {{ cita.IdCuenta }}
                 <template v-if="cita.EsOrigenReferencia">
                     <v-icon small color="warning" v-if="cita.CitadoRefcon">mdi-alpha-r-circle-outline</v-icon>
@@ -68,6 +68,12 @@ export default {
         }
     },
 
+    computed:{
+        /*_citas(){
+            return this.citas.sort((a, b) => a.HoraInicio.localeCompare(b.HoraInicio));
+        }*/
+    },
+
     methods: {
         goHojaFiliacion(IdPaciente) {
             window.open(`/archivoclinico/pacientes/${IdPaciente}/hoja-filiacion`, '_blank')
@@ -77,7 +83,7 @@ export default {
             try {
                 this.sending.push(cita.IdCita)
                 const {data} = await axios.get(`/refcon/integracion/recibir-cita/${cita.IdAtencion}`)
-                if(data.success){
+                if(!data.success){
                     this.citaSelected = cita
                     this.$toast('success', 'Citado en Refcon')
                     const cita2 = this.citas.find(item => item.IdCita == cita.IdCita)               
