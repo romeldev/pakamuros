@@ -4,13 +4,13 @@ export default {
     title: "Archivo clínico",
     color: "",
     items: [
-        {
-            icon: "mdi-file-document",
-            title: "Citas Solicitadas",
-            to: { name: "report-hc-solicitudes" },
-            clave: "ID_HCSOLICPORSERV",
-            color: "",
-        },
+        // {
+        //     icon: "mdi-file-document",
+        //     title: "Citas Solicitadas",
+        //     to: { name: "report-hc-solicitudes" },
+        //     clave: "ID_HCSOLICPORSERV",
+        //     color: "",
+        // },
         {
             icon: "mdi-file-document",
             title: "Movimientos de HC",

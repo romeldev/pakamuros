@@ -6,7 +6,7 @@ export default {
     items: [
         {
             icon: "mdi-file-document",
-            title: "Reporte Solicitudes",
+            title: "Solicitudes",
             to: { name: "reporte-solicitudes" },
             clave: "ID_ANATOPATOLOGIA",
             color: "",

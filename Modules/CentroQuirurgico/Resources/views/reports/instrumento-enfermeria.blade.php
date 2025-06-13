@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <style>
+    <style scoped>
         @page {
             margin: 60px 50px 130px 50px;
         }

@@ -13,6 +13,7 @@
             />
         </v-card-subtitle>
         <v-card-text class="pa-0">
+            <div style="height: 100px; overflow-y: auto;">
             <v-data-table
                 dense
                 :headers="headers"
@@ -63,6 +64,7 @@
                     </v-btn>
                 </template>
             </v-data-table>
+            </div>
         </v-card-text>
     </v-card>
 </template>

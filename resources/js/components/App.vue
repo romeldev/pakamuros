@@ -2,6 +2,7 @@
     <v-app id="inspire">
         <router-view />
         <!-- <HamsterLoader ref="loaded"></HamsterLoader> -->
+        <confirm-dialog ref="confirmDialog" />
     </v-app>
 </template>
 
@@ -27,7 +28,8 @@ export default {
         this.$store.commit("SET_ENV_LARAVEL", this.env);
         this.$store.commit("system/SET_CONFIG", this.config);
         this.$store.commit('printer/SET_PRINTER_SERVER_URL', this.config.PrinterServerUrl)
-        this.$store.dispatch("DISPATCH_LOGS"); /*
+        this.$store.dispatch("DISPATCH_LOGS"); 
+        this.$registerConfirmDialog(this.$refs.confirmDialog);/*
     var a = performance.now();
     var result = [1, 2, 3, 4, 5, 6, 7, 8].divides();
     var b = performance.now();
