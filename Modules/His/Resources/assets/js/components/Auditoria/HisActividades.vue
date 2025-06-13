@@ -3,13 +3,13 @@
         <v-card-subtitle class="d-flex py-2">
             <v-icon left :size="20">{{icon}}</v-icon>
             {{ title }}
-            <v-btn class="ml-2" color="info" dark rounded x-small 
+            <!--v-btn class="ml-2" color="info" dark rounded x-small 
                 @click="$refs.ActividadForm.open({})"
                 :disabled="readonly"
                 >
                 <v-icon small>mdi-plus</v-icon>
                 &nbsp;Nueva
-            </v-btn>
+            </v-btn-->
         </v-card-subtitle>
 
         <v-card-text class="px-0 py-0">

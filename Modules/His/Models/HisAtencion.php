@@ -134,6 +134,10 @@ class HisAtencion extends ModelBase
         ]);
     }
 
+    public function getIsSentAttribute(){
+        return !!$this->IdCitaMinsa;
+    }
+
     public function getTipoCondicionALEstabAttribute()
     {
         $condicion = self::tiposCondicion()->firstWhere('value', $this->IdTipoCondicionALEstab);
@@ -177,7 +181,7 @@ class HisAtencion extends ModelBase
 
     public function estado()
     {
-        return $this->belongsTo(HisEstado::class, 'IdEstado', 'Id');
+        return $this->belongsTo(HisEstado::class, 'IdEstado', 'Id')->withDefault();
     }
 
     public function distritoProcedencia()

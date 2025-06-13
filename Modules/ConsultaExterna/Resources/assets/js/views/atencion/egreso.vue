@@ -47,6 +47,15 @@
                 :EsAutor="_esAutor"
             />
 
+            <BtnHis
+                class="mt-3"
+                ref="BtnHis"
+                v-show="_tieneEgreso"
+                :IdAtencion="atencion.IdAtencion"
+                :His="his"
+                :EsAutor="_esAutor"
+            />
+
             <BtnHistoriaCe
                 class="mt-3"
                 v-show="_tieneEgreso"
@@ -67,6 +76,7 @@ import DestinoAtencion from '../../components/Egreso/Destino.vue'
 import Interconsultas from '@moduleCommon/components/Interconsulta2/Index.vue'
 import BtnContrareferencia from '../../components/Egreso/BtnContrareferencia.vue'
 import BtnFua from '../../components/Egreso/BtnFua.vue'
+import BtnHis from '../../components/Egreso/BtnHis.vue'
 import BtnHistoriaCe from '../../components/Egreso/BtnHistoriaCe.vue'
 
 export default {
@@ -76,6 +86,7 @@ export default {
         BtnContrareferencia,
         BtnFua,
         BtnHistoriaCe,
+        BtnHis,
     },
 
     data() {
@@ -93,6 +104,7 @@ export default {
             contrareferencia: (state) => state.externa.atencion.contrareferencia,
             referencia: (state) => state.externa.atencion.referencia || {},
             fua: (state) => state.externa.atencion.fua,
+            his: (state) => state.externa.atencion.his,
             egreso: (state) => state.externa.atencion.atencion.Egreso,
             historiaCe: (state) => state.externa.atencion.historiaCe,
 
