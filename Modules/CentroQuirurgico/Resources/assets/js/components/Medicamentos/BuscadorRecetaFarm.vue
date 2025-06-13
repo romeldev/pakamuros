@@ -3,8 +3,8 @@
         <v-menu v-model="menu" :close-on-content-click="false" :close-on-press-espace="true" :nudge-width="width"
             offset-y>
             <template v-slot:activator="{ on, attrs }">
-                <v-btn color="info" dark v-bind="attrs" v-on="on" rounded small icon>
-                    <v-icon>mdi-magnify</v-icon>
+                <v-btn color="info" dark v-bind="attrs" v-on="on" rounded small >
+                    <v-icon>mdi-magnify</v-icon>Agregar medicamentos para el monitoreo
                 </v-btn>
             </template>
 

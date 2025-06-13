@@ -15,7 +15,7 @@ export default {
     data() {
         return {
             icon: 'mdi-file-document-outline',
-            title: 'HISTORIA',
+            title: 'REPORTE',
             signing: false,
         }
     },
@@ -23,17 +23,17 @@ export default {
     computed: {
         ...mapState({
             atencion: (state) => state.topico.atencion.atencion,
-            historiaCe: (state) => state.topico.atencion.historiaCe,
+            reporteTopico: (state) => state.topico.atencion.reporteTopico,
         }),
 
         _isSigned() {
-            return this.historiaCe.IsSigned === true
+            return this.reporteTopico.IsSigned === true
         }
     },
 
     methods: {
         goReport() {
-            window.open(`/reporte/formato-ce/${this.atencion.IdAtencion}`, '_blank')
+            window.open(`/topico/reportes/${this.atencion.IdAtencion}/formato`, '_blank')
         },
     }
 }

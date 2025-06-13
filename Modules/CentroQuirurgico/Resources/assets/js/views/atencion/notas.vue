@@ -3,7 +3,9 @@
         <NotaaEnfermeria 
         :IdAtencion="atencion.IdAtencion" 
         :atencion="atencion"
-        @submited="submited" />
+        @submited="submited"
+        :programacion="programacion" 
+        />
     </div>
 </template>
 

@@ -10,11 +10,11 @@
                         <v-icon>mdi-plus</v-icon>
                     </v-btn>
                     <v-spacer></v-spacer>
-                    <v-btn color="#107D42" small dark
+                    <!-- <v-btn color="#107D42" small dark
                         :to="{name: 'emer.reportes.ingresos'}"
                     >
                         <v-icon size="20" left>mdi-microsoft-excel</v-icon>Exportar
-                    </v-btn>
+                    </v-btn> -->
         </v-card-title>
         <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text>
@@ -240,6 +240,8 @@
                 </v-card-text>
         <AlertPrint ref="AlertPrint" />
         <RecibirPaciente ref="RecibirPaciente" @submited="handleRecibirPaciente" />
+        <!-- <Reporte /> -->
+        <!-- <ReporteEM /> -->
     </v-card>
 </template>
 
@@ -247,10 +249,13 @@
 
 import { mapGetters, mapState } from 'vuex'
 import RecibirPaciente from './../Atencion/RecibirPaciente.vue'
+import Reporte from '../Reporte/ReporteIngresos.vue'
+import ReporteEM from '../Reporte/ReporteAltasEM.vue'
 
 export default {
     components: {
         RecibirPaciente,
+        Reporte, ReporteEM
     },
 
     props: {

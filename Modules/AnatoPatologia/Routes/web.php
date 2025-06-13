@@ -47,6 +47,10 @@ Route::prefix('anatopatologia')->group(function() {
     ]);
     Route::post('/resultados/{id}/revertirResultado', 'InformesController@revertirResultado');
 
+    
+    Route::apiResource('atencion-procedimientos', 'AtencionProcedimientoController')
+        ->parameters(['atencion-procedimientos' => 'atencionProcedimiento']);
+        
     // REPORTES
     Route::get('solicitudes/{solicitude}/solicitud', 'SolicitudesController@solicitud');
     Route::get('resultados/{informe}/informe', 'ResultadosController@informe');

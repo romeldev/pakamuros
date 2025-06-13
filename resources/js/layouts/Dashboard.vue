@@ -453,9 +453,9 @@ export default {
 };
 </script>
 <style scoped>
-.drawer-open {
-    margin-left: 9px; /* Margen cuando la barra lateral está abierta */
-}
+/* .drawer-open {
+    margin-left: 9px; /* Margen cuando la barra lateral está abierta 
+} */
 
 .drawer-closed {
     margin-left: 0; /* Sin margen cuando la barra lateral está cerrada */

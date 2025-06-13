@@ -62,21 +62,22 @@ public function getProcedimientosPorDiagnostico(Request $request)
             'IdAtencion' => 'required|integer'
         ]);
 
-        // 1. Obtener la atención ACTUAL
-        $atencionActual = Atencion::select('IdPaciente', 'FechaIngreso', 'IdAtencion')
+        // 1. Obtener la atención ACTUAL con el IdServicioIngreso
+        $atencionActual = Atencion::select('IdPaciente', 'FechaIngreso', 'IdAtencion', 'IdServicioIngreso')
                                 ->findOrFail($request->IdAtencion);
         
         // 2. Formatear fecha para SQL Server
         $fechaFormateada = now()->parse($atencionActual->FechaIngreso)->format('Y-m-d H:i:s.v');
         
-        // 3. Consulta segura para SQL Server
+        // 3. Consulta segura para SQL Server con filtro por IdServicioIngreso
         $procedimientos = AtencionProcedimiento::with(['atencion' => function($query) {
-                $query->select('IdAtencion', 'IdPaciente', 'FechaIngreso');
+                $query->select('IdAtencion', 'IdPaciente', 'FechaIngreso', 'IdServicioIngreso');
             }])
             ->whereHas('atencion', function($query) use ($fechaFormateada, $atencionActual) {
                 $query->where('IdPaciente', $atencionActual->IdPaciente)
                       ->where('FechaIngreso', '<', DB::raw("CONVERT(datetime, '{$fechaFormateada}', 121)"))
-                      ->where('IdAtencion', '!=', $atencionActual->IdAtencion);
+                      ->where('IdAtencion', '!=', $atencionActual->IdAtencion)
+                      ->where('IdServicioIngreso', $atencionActual->IdServicioIngreso); // Nuevo filtro
             })
             ->where('IdDiagnostico', $request->IdDiagnostico)
             ->whereColumn('CantidadSolicitada', '>', 'CantidadEjecutada')
@@ -91,7 +92,8 @@ public function getProcedimientosPorDiagnostico(Request $request)
             'data' => $procedimientos,
             'meta' => [
                 'id_atencion_referencia' => $atencionActual->IdAtencion,
-                'fecha_referencia' => $fechaFormateada
+                'fecha_referencia' => $fechaFormateada,
+                'id_servicio_ingreso' => $atencionActual->IdServicioIngreso // Nuevo meta dato
             ]
         ]);
 
