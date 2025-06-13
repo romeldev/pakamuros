@@ -34,7 +34,8 @@ class RecibirCita extends ModelBase {
         'IdAtencion' => 'integer',
         'Fecha' => 'date',
         'IdServicio' => 'integer',
-        'FechaRegistro' => 'datetime'
+        'FechaRegistro' => 'datetime',
+        'IdReferencia' => 'integer',
     ];
 
     public function atencion()

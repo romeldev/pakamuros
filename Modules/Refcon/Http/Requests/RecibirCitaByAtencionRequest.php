@@ -39,7 +39,7 @@ class RecibirCitaByAtencionRequest extends FormRequest
                     $validator->errors()->add('message', 'La Cita no tiene origen referencia');
                 }
 
-                if(isset($this->atencion->Cita->CitaRefcon->IdRecibirCita)) {
+                if(isset($this->atencion->DatosAdicionales->CitaRefcon->IdRecibirCita)) {
                     $validator->errors()->add('message', 'La Cita ya fue enviada al refcon');
                 }
             });

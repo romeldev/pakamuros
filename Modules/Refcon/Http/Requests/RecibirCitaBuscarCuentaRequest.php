@@ -2,7 +2,7 @@
 
 namespace Modules\Refcon\Http\Requests;
 
-use App\Models\Atencion;
+use App\SIGH\Models\Common\Atencion;
 use Illuminate\Foundation\Http\FormRequest;
 use Modules\Refcon\Models\RecibirCita;
 
@@ -44,9 +44,8 @@ class RecibirCitaBuscarCuentaRequest extends FormRequest
                     return;
                 } 
 
-                $cita = RecibirCita::where('IdAtencion',$atencion->IdAtencion)->first();
-                if($cita) {
-                    $validator->errors()->add('IdCuenta', 'La cuenta ya fue registrada');
+                if(isset($atencion->DatosAdicionales->CitaRefcon->IdRecibirCita)) {
+                    $validator->errors()->add('IdCuenta', 'El IdReferencia de la cuenta ya fue envia a refcon');
                 }
 
             });

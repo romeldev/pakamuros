@@ -12,6 +12,9 @@ class ChangeColumRefRecibirCitaTable extends Migration
         Schema::table('RefRecibirCita', function (Blueprint $table) {
             $table->renameColumn('IdCuenta','IdAtencion');
 
+            $table->index('IdAtencion','idx_IdAtencion');
+            $table->index('IdReferencia', 'idx_IdReferencia');
+            $table->index('IdServicio', 'idx_IdServicio');
         });
     }
 
@@ -19,7 +22,12 @@ class ChangeColumRefRecibirCitaTable extends Migration
     public function down()
     {
         Schema::table('RefRecibirCita', function (Blueprint $table) {
-             $table->renameColumn('IdAtencion','IdCuenta');
+
+            $table->dropIndex('idx_IdAtencion');
+            $table->dropIndex('idx_IdReferencia');
+            $table->dropIndex('idx_IdServicio');
+
+            $table->renameColumn('IdAtencion','IdCuenta');
 
         });
     }

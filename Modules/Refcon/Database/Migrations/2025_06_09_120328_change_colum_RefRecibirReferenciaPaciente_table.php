@@ -12,13 +12,20 @@ class ChangeColumRefRecibirReferenciaPacienteTable extends Migration
         Schema::table('RefRecibirReferenciaPaciente', function (Blueprint $table) {
             $table->renameColumn('IdCuenta','IdAtencion');
 
+            $table->index('IdAtencion', 'idx_IdAtencion');
+            $table->index('IdReferencia', 'idx_IdReferencia');
+
         });
     }
 
     public function down()
     {
         Schema::table('RefRecibirReferenciaPaciente', function (Blueprint $table) {
-             $table->renameColumn('IdAtencion','IdCuenta');
+
+            $table->dropIndex('idx_IdAtencion');
+            $table->dropIndex('idx_IdReferencia');
+
+            $table->renameColumn('IdAtencion','IdCuenta');
 
         });
     }

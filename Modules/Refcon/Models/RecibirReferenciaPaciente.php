@@ -34,7 +34,8 @@ class RecibirReferenciaPaciente extends ModelBase {
     protected $casts = [
         'IdAtencion' => 'integer',
         'FechaCita' => 'date',
-        'FechaRegistro' => 'datetime'
+        'FechaRegistro' => 'datetime',
+        'IdReferencia' => 'integer',
         
     ];
 

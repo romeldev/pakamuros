@@ -41,7 +41,7 @@ class BuscarCitaResource extends JsonResource
             'ApellidosNombres' => $this->Paciente->ApellidosNombres,
             'UsuarioCrea' => $this->Atencion->Cuenta->UsuarioCrea->Abreviatura,
             'Atendido' => $this->Atencion->FechaEgreso ? true : false,
-            'CitadoRefcon' => !!$this->CitaRefcon,
+            'CitadoRefcon' => isset($this->Atencion->DatosAdicionales->CitaRefcon->IdRecibirCita),
             'EsOrigenReferencia' => $this->Atencion->IdOrigenAtencion == OrigenAtencion::CONSULTA_EXTERNA_REFERENCIA,
         ];
     }
