@@ -37,6 +37,7 @@ class AtencionDiagnosticoResource extends JsonResource
             'Diagnostico' => $this->Diagnostico->Descripcion,
             'Codigo' => $this->Diagnostico->Codigo,
             'CodigoSis' => $this->Diagnostico->CodigoSis,
+            'CodigoHis' => $this->Diagnostico->CodigoHis,
 
             'SubClasificacionDx' => $this->SubClasificacionDx->Descripcion,
             'OrdenDx' => $this->OrdenDx->Descripcion,

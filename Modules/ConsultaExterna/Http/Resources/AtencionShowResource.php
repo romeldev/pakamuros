@@ -163,6 +163,7 @@ class AtencionShowResource extends JsonResource
             'HistoriaCe' => new AtencionHistoriaCeResource($this),
 
             'NroReferenciaOrigen' => $this->DatosAdicionales->NroReferenciaOrigen,
+            'His' => new AtencionHisResource($this->HisAtencion),
         ];
     }
 

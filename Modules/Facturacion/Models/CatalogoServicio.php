@@ -3,6 +3,7 @@
 namespace Modules\Facturacion\Models;
 
 use App\Models\ModelSIGH;
+use Modules\His\Models\ActividadHis;
 use Modules\His\Models\HisTipoActividad;
 
 class CatalogoServicio extends ModelSIGH
@@ -33,6 +34,7 @@ class CatalogoServicio extends ModelSIGH
         // (new)
         'CodigoCpt',
         'IdTipoActividad',
+        'CodigoHis'
     ];
 
     protected $casts = [
@@ -90,6 +92,11 @@ class CatalogoServicio extends ModelSIGH
     public function tipoActividad()
     {
         return $this->belongsTo(HisTipoActividad::class, 'IdTipoActividad', 'Id')->withDefault();
+    }
+
+    public function actividadHis()
+    {
+        return $this->hasOne(ActividadHis::class, 'Codigo', 'CodigoHis');
     }
 
     public function scopeCatalogo($query, $IdPuntoCarga, $IdFuenteFiananciamiento=0)
