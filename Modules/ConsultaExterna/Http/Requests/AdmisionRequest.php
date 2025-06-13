@@ -201,7 +201,7 @@ class AdmisionRequest extends FormRequest
                 // validar que la hora de inicio y fin no se crucen
                 if( !$this->validarHoraInicioFin($validator) ) return;
 
-                //if( !$this->validaCruceProgramacionMedico($validator)) return; 
+                if( !$this->validaCruceProgramacionMedico($validator)) return; 
 
                 // Validar precio para el producto de admision
                 $producto = CatalogoServicio::find($this->IdProductoCita);
@@ -355,6 +355,7 @@ class AdmisionRequest extends FormRequest
         
         $programacionMedico = ProgramacionMedica::whereDate("Fecha", $fechaFormateada)
               ->where('IdMedico', $this->IdMedicoIngreso)
+              ->where('IdProgramacion','<>', $this->IdProgramacion)
               ->get();
 
         $programacion = $programacionMedico->first(function($prog) use($horaInicio,$horaFin){
