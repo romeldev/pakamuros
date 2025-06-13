@@ -23,9 +23,9 @@ class RolController extends Controller
             ->when($request->Estado === '1', function ($q) {
                 $q->where('Estado', true); // Filtrar registros activos
             })
-            ->when($request->Estado === '0', function ($q) {
-                $q->where('Estado', false); // Filtrar registros inactivos
-            })     
+            // ->when($request->Estado === '0', function ($q) {
+            //     $q->where('Estado', false); // Filtrar registros inactivos
+            // })     
             
             ->orderBy('Estado', 'desc')
             ->orderBy('Nombre')
@@ -78,13 +78,28 @@ class RolController extends Controller
     {
         DB::connection('sigh')->beginTransaction();
         try {
+            // Primero verificamos si el rol está asignado a algún empleado
+            if ($rol->empleados()->count() > 0) {
+                return response()->json([
+                    'error' => 'No se puede eliminar el rol',
+                    'message' => 'Este rol está asignado a '.$rol->empleados()->count().' empleado(s).'
+                ], 422); // Código 422 para entidad no procesable
+            }
+    
             $deleted = $rol->deleteData();
-            // return response()->json(['deleted' => $deleted]);
             DB::connection('sigh')->commit();
-            return response()->json(['deleted' => $deleted]);
+            
+            return response()->json([
+                'deleted' => $deleted,
+                'message' => 'Rol eliminado correctamente'
+            ]);
+            
         } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();
-            return response()->json($e->getMessage(), 500);
+            return response()->json([
+                'error' => 'Error al eliminar el rol',
+                'message' => $e->getMessage()
+            ], 500);
         }
     }
 }

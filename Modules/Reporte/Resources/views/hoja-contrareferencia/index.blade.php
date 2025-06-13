@@ -7,7 +7,8 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>CONTRAREFERENCIA</title>
 
-    <link rel="stylesheet" href="{{ asset('build/css/refcon.css') }}">
+    {{-- <link rel="stylesheet" href="{{ asset('build/css/refcon.css') }}"> --}}
+    {!! cssInLine('build/css/refcon.css') !!}
 </head>
 
 <body>
@@ -87,9 +88,9 @@
             <td colspan="2" rowspan="2" class="text-center">{{ $contrareferencia->NroReferenciaOrigen }}</td>
         </tr>
         <tr>
-            <td class="text-center">{{ $contrareferencia->FechaRegistro->format('Y') }}</td>
-            <td class="text-center">{{ $contrareferencia->FechaRegistro->format('m') }}</td>
             <td class="text-center">{{ $contrareferencia->FechaRegistro->format('d') }}</td>
+            <td class="text-center">{{ $contrareferencia->FechaRegistro->format('m') }}</td>
+            <td class="text-center">{{ $contrareferencia->FechaRegistro->format('Y') }}</td>
         </tr>
         {{-- Código IPRESS --}}
         <tr>

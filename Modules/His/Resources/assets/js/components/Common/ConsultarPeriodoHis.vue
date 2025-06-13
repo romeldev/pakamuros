@@ -1,7 +1,7 @@
 <template>
     <v-dialog
         v-model="dialog"
-        scrollable width="520"
+        scrollable width="600"
         persistent
     >
         <v-card :loading="loading">
@@ -9,13 +9,14 @@
                 <v-icon left>{{ icon }}</v-icon>
                 <span>{{ title }}</span>
                 <v-spacer></v-spacer>
-                <v-btn icon @click="dialog=false">
+                <v-btn dark fab x-small color="error" @click="dialog=false">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-            <v-card-text>
-                <v-row class="mt-2">
-                    <v-col cols="12">
+            <v-divider class="ma-0 mb-2"></v-divider>
+            <v-card-text class="pt-3">
+                <v-row>
+                    <v-col cols="10" sm="10">
                         <v-text-field dense outlined clearable
                             ref="FechaField"
                             type="date"
@@ -26,26 +27,19 @@
                             :error-messages="form.errors.get('Fecha')"
                             @keyup.enter="consultarFecha"
                         >
-                            <template #append><!-- append : final  prepend:inicio -->
-                                <div style="width: 35px;">
-                                    <v-btn class="mb-1" fab dark x-small color="primary" @click="consultarFecha">
-                                        <v-icon dark>
-                                            mdi-magnify
-                                        </v-icon>
-                                    </v-btn>
-                                </div>
-                            </template>
                         </v-text-field>
+                    </v-col>
+                    <v-col cols="2" sm="1">
+                        <v-btn class="primary right" fab small @click="consultarFecha"><v-icon>mdi-magnify</v-icon></v-btn>
                     </v-col>
                     <v-col>
                         <v-alert
-                        
-                        v-if="message.Descripcion"
-                        outlined
-                        :type="message.Tipo"
-                        text
+                            v-if="message.Descripcion"
+                            outlined
+                            :type="message.Tipo"
+                            text
                         >
-                       {{ message.Descripcion }}
+                            {{ message.Descripcion }}
                         </v-alert>
                     </v-col>
                 </v-row>
@@ -65,7 +59,7 @@ export default {
 
     data() {
         return {
-            title: 'Consultar Periodo',
+            title: 'CONSULTAR PERIODO',
             icon: 'mdi-calendar-blank-multiple',
             apiResource: '/his/HISMINSA/consultar-periodo',
 
@@ -100,12 +94,12 @@ export default {
                 }
                 const {data} = await this.form.get(`${this.apiResource}`, {params})
                 
-                if (data.message == '1') {
-                    this.message.Descripcion = 'Peridodo Habilitado'
+                if (data.success) {
+                    this.message.Descripcion = data.message
                     this.message.Tipo = 'success'
                 }
-                else if(data.message == '0'){
-                    this.message.Descripcion = 'Periodo no se encuentra habilitado'
+                else{
+                    this.message.Descripcion = data.message
                     this.message.Tipo = 'warning'
                 }
                 

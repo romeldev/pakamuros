@@ -147,7 +147,8 @@
         <li style="margin-top: 12px;">
             <div class="text-bold">ENFERMEDAD ACTUAL</div>
             <div>
-                <div>
+                <div> 
+                    {{-- consicion para evaluar el tipo de consultorio --}}
                     <b>Motivo de consulta:</b> {{ $consulta->CitaMotivoJson->MotivoConsulta?? '' }}
                 </div>
                 <div>
@@ -393,7 +394,7 @@
                             </ol>
                         </li>
                     @endif
-                    @if ($medicamentos->count())
+                    @if ($otrDetalles->count())
                         <li>
                             <div class="text-bold">Otros procedimientos</div>
                             <ol class="list-none">

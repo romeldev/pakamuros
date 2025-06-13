@@ -3,7 +3,7 @@
 namespace Modules\His\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule;
+use Modules\His\Models\HisAtencion;
 use Modules\His\Models\HisEstado;
 
 class HisRequest extends FormRequest
@@ -38,8 +38,8 @@ class HisRequest extends FormRequest
             'IdTipoCondicionALEstab' => 'required',
             //'NumeroAfiliacion' => 'required', // opcional
             //'IdUps' => 'required'
-            //'FechaUltimaRegla' => 'required', no obligatorio
-            //'IdCondicionGestante' => 'required|integer'
+            'IdCondicionGestante' => 'nullable|integer',
+            'FechaUltimaRegla' => 'required_if:IdCondicionGestante,'.HisAtencion::GESTANTE,
             'IdPais' => 'required',// opcional
             //'IdEstablecimiento' => 'required', ----
             //'IdEstablecimientoPaciente' => 'required', ----
@@ -106,19 +106,19 @@ class HisRequest extends FormRequest
         $actividades = $this->input('Actividades', []);
         foreach ($actividades as $index => $actividad) {
             if (isset($actividad['Lab1']['Codigo']) && $actividad['Lab1']['Codigo'] == 999999 && $actividad['Lab1']['Estado'] == '1') {
-                if (empty($actividad['LabsNumericos'][0])) {
+                if (!isset($actividad['LabsNumericos'][0])) {
                     $validator->errors()->add("Actividades.$index.Lab1", 'Ingresar Lab Numérico');
                 }
             }
 
             if (isset($actividad['Lab2']['Codigo']) && $actividad['Lab2']['Codigo'] == 999999 && $actividad['Lab2']['Estado'] == '1') {
-                if (empty($actividad['LabsNumericos'][1])) {
+                if (!isset($actividad['LabsNumericos'][1])) {
                     $validator->errors()->add("Actividades.$index.Lab2", 'Ingresar Lab Numérico');
                 }
             }
 
             if (isset($actividad['Lab3']['Codigo']) && $actividad['Lab3']['Codigo'] == 999999 && $actividad['Lab3']['Estado'] == '1') {
-                if (empty($actividad['LabsNumericos'][2])) {
+                if (!isset($actividad['LabsNumericos'][2])) {
                     $validator->errors()->add("Actividades.$index.Lab3", 'Ingresar Lab Numérico');
                 }
             }

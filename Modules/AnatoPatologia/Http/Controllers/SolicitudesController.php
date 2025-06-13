@@ -2,6 +2,7 @@
 
 namespace Modules\AnatoPatologia\Http\Controllers;
 
+use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Auditoria;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -54,7 +55,7 @@ class SolicitudesController extends Controller
             $solicitud->Estado = $request->Estado;
             $solicitud->FechaRegistro = now()->format('Y-m-d H:i');
             $idServicio = $request->IdServicioIngreso;
-            if ($idServicio == 324) {
+            if ($idServicio == 1) {
                 $solicitud->IdUsuario = $request->IdUsuario;
             } else {
                 $solicitud->IdUsuario = auth()->id();
@@ -120,6 +121,10 @@ class SolicitudesController extends Controller
                 $detallesBiospia->DatosMuestra = $detalles['DatosMuestra'] ?? null;
                 $detallesBiospia->save();
             }
+            //actualizar a esa atencion el campo GeneraSolicitudAP }
+            // evaluar si es servicio diferente a EsAnatomiaPatologica
+            Atencion::where('IdAtencion', $request->IdAtencion)
+                ->update(['GeneraSolicitudAP' => 1]); // Asumo que 1 significa "Sí" o "Generado"
 
             DB::connection('sigh')->commit();
             return response()->json(['message' => 'Solicitud creada con éxito'], 201);
@@ -258,6 +263,8 @@ class SolicitudesController extends Controller
     {
         DB::connection('sigh')->beginTransaction();
         try {
+            // Guardamos el IdAtencion antes de eliminar
+            $idAtencion = $solicitude->IdAtencion;
             // Eliminar detalles relacionados según el tipo de solicitud
             if ($solicitude->IdTipoSolicitud == 3) {
                 // Eliminar detalles de DetalleCervical
@@ -288,6 +295,14 @@ class SolicitudesController extends Controller
                 deviceName(),                  // Dispositivo
                 $solicitude->toArray()          // Datos completos
             );
+            //si esa atencion tiene 0 solicitudes, GeneraSolicitudAP cambiar a false
+            $solicitudesRestantes = Solicitudes::where('IdAtencion', $idAtencion)->count();
+        
+            // Si no hay más solicitudes, actualizar GeneraSolicitudAP a 0
+            if ($solicitudesRestantes == 0) {
+                Atencion::where('IdAtencion', $idAtencion)
+                    ->update(['GeneraSolicitudAP' => 0]);
+            }
             DB::connection('sigh')->commit();
 
             // Devolver una respuesta de éxito
@@ -345,18 +360,27 @@ class SolicitudesController extends Controller
     }
     public function buscarPorCodigo(Request $request)
     {
-        // Obtén el código de barras desde la solicitud
         $codigo = $request->query('codigo');
+        $correlativo = $request->query('correlativo');
 
-        \Log::info('Código recibido:', ['codigo' => $codigo]); // Para depuración
+        \Log::info('Parámetros recibidos:', [
+            'codigo' => $codigo,
+            'correlativo' => $correlativo
+        ]);
 
-        if (empty($codigo)) {
-            return response()->json(['error' => 'El código no puede estar vacío'], 400);
+        if (empty($codigo) && empty($correlativo)) {
+            return response()->json(['error' => 'Debe proporcionar un código o correlativo'], 400);
         }
 
-        $solicitud = DB::table('sigh.dbo.AnatoSolicitudes')
-            ->where('CodigoMuestra', $codigo)
-            ->first();
+        $query = DB::table('sigh.dbo.AnatoSolicitudes');
+
+        if ($codigo) {
+            $query->where('CodigoMuestra', $codigo);
+        } elseif ($correlativo) {
+            $query->where('Correlativo', $correlativo);
+        }
+
+        $solicitud = $query->first();
 
         if ($solicitud) {
             return response()->json($solicitud);

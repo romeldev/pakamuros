@@ -2,10 +2,12 @@
 
 namespace Modules\Refcon\Http\Controllers;
 
+use App\Services\Identidad;
 use App\Services\ServicioRefcon;
 use App\SIGH\Models\Common\Diagnostico;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
+use App\SIGH\Models\Maestra\DocIdentidad;
 use Illuminate\Routing\Controller;
 use Modules\Refcon\Http\Requests\BuscarPacienteRequest;
 use Modules\Refcon\Http\Resources\BuscarPacienteResource;
@@ -16,6 +18,7 @@ use Modules\Refcon\Http\Resources\BuscarMedicamentoResource;
 use Modules\Refcon\Http\Resources\BuscarProcedimientoResource;
 use Illuminate\Support\Facades\Validator;
 use Modules\Common\Models\Empleado;
+use Modules\Refcon\Http\Resources\BuscarIdentidadResource;
 use Modules\Refcon\Http\Resources\BuscarResponsableResource;
 use Modules\Refcon\Http\Resources\ConsultaReferenciaResource;
 use Modules\Refcon\Services\RefconService;
@@ -59,6 +62,28 @@ class RefconController extends Controller
             ->firstOrFail();
 
         return new BuscarResponsableResource($data);
+    }
+
+    public function consultaIdentidad(Request $request){
+        $validator = Validator::make($request->all(), [
+            'NroDocumento' => [
+                'required','digits_between:8,12',
+                function ($attribute, $value, $fail) use ($request) {
+                    if ($request->input('CodigoDocumento') == DocIdentidad::DNI && strlen($value) != 8) {
+                        $fail('Debe contener 8 caracteres');
+                    }
+                },
+            ],
+            'CodigoDocumento' => 'required|in:1,2',
+        ]);
+
+        if($validator->fails()) return response()->json($validator->errors(), 422);
+
+        $data = Identidad::buscar($request->CodigoDocumento, $request->NroDocumento, false);
+        if($data['success']){
+            $data['data'] = BuscarIdentidadResource::make($data['data']);
+        }
+        return response()->json($data);
     }
 
     public function buscarDiagnosticoCiex($ciex)
@@ -115,7 +140,7 @@ class RefconController extends Controller
 
     public function consultaReferencia(Request $request)
     {
-        $servicioRefcon = new ServicioRefcon();
+        //$servicioRefcon = new ServicioRefcon();
         $serviceRefconImpl = new RefconServiceImpl();
         
         if($request->TipoConsulta==='consultaReferenciaPaciente') {
@@ -144,7 +169,7 @@ class RefconController extends Controller
             return response()->json($res);
         }
 
-        if($request->TipoConsulta==='consultaReferencia') {
+        /*if($request->TipoConsulta==='consultaReferencia') {
 
             dd('aki');
             
@@ -160,6 +185,6 @@ class RefconController extends Controller
                 $res['data'] = ConsultaReferenciaResource::collection($data);
             }
             return response()->json($res);
-        }
+        }*/
     }
 }

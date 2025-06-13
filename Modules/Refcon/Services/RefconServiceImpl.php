@@ -3,8 +3,9 @@
 namespace Modules\Refcon\Services;
 
 use Illuminate\Database\Eloquent\Collection;
-use Modules\Log\Models\ExternalApiStat;
+use Modules\Refcon\Http\Resources\BandejaReferidoEnviadoResource;
 use Modules\Refcon\Models\ConsultaRefcon;
+use Modules\Refcon\Models\Referencia;
 
 class RefconServiceImpl
 {   
@@ -23,8 +24,30 @@ class RefconServiceImpl
             return [
                 'success' => $success,
                 'code' => $res['codigo'],
-                'message' => $res['mensaje'],
+                'message' => $res['mensaje'] ?? self::getMessageCode($res['codigo']),
                 'data' => $res['datos'],
+                'res' => $res,
+            ];
+        } catch (\Exception $e) {
+            return [
+				'success' => false,
+				'code' => $e->getCode(),
+				'message' => 'Exception '.$e->getMessage()
+			];
+        } 
+        
+    }
+    public function saveReferencia($data)
+    {  
+        try {
+            $res = $this->refconService->saveReferencia($data);
+            $success = $res['codigo'] == '0000';
+            return [
+                'success' => $success,
+                'code' => $res['codigo'],
+                'message' => $res['mensaje'] ?? self::getMessageCode($res['codigo']),
+                'data' => $res['datos'],
+                'res' => $res,
             ];
         } catch (\Exception $e) {
             return [
@@ -36,7 +59,74 @@ class RefconServiceImpl
         
     }
 
-	public function consultaReferencia($codEstab, $tipoDocumento, $nroDocumento, $pagina, $limite)
+    public function consultaBandejaReferidosEnviados($data)
+    {  
+        try {
+            $res = $this->refconService->consultaBandejaReferidosEnviados($data);
+            $res = (new BandejaReferidoEnviadoResource($res))->resolve();
+            $success = $res['codigo'] == '0000';
+            return [
+                'success' => $success,
+                'code' => $res['codigo'],
+                'message' => $res['mensaje'] ?? self::getMessageCode($res['codigo']),
+                'data' => $res['datos'],
+                'res' => $res,
+            ];
+        } catch (\Exception $e) {
+            return [
+				'success' => false,
+				'code' => $e->getCode(),
+				'message' => 'Exception '.$e->getMessage()
+			];
+        } 
+        
+    }
+
+    public function recibirCita($data){
+
+        try {
+            $res = $this->refconService->recibirCita($data);
+            $success = $res['codigo'] == '0000';
+            return [
+                'success' => $success,
+                'code' => $res['codigo'],
+                'message' => $res['mensaje'] ?? self::getMessageCode($res['codigo']),
+                'data' => $res['datos'],
+                'res' => $res,
+            ];
+        } catch (\Exception $e) {
+            return [
+				'success' => false,
+				'code' => $e->getCode(),
+				'message' => 'Exception '.$e->getMessage()
+			];
+        }
+
+    }
+
+    public function recibirReferenciaPaciente($data){
+
+        try {
+            $res = $this->refconService->recibirReferenciaPaciente($data);
+            $success = $res['codigo'] == '0000';
+            return [
+                'success' => $success,
+                'code' => $res['codigo'],
+                'message' => $res['mensaje'] ?? self::getMessageCode($res['codigo']),
+                'data' => $res['datos'],
+                'res' => $res,
+            ];
+        } catch (\Exception $e) {
+            return [
+				'success' => false,
+				'code' => $e->getCode(),
+				'message' => 'Exception '.$e->getMessage()
+			];
+        }
+
+    }
+
+	public function consultaReferencia($codEstab, $tipoDocumento, $nroDocumento, $pagina=1, $limite=10)
 	{   
         try {
 
@@ -49,31 +139,18 @@ class RefconServiceImpl
             ];
 
             $res = $this->refconService->consultaReferencia($data);
-
             $success = $res['codigo'] == '0000';
-
-            ExternalApiStat::create([
-                'service_name' => 'refcon',
-                'query_type' => 'search_reference',
-                'document_number' => $nroDocumento,
-                'search_params' => $data,
-                'was_successful' => $success,
-                'response_code' => $res['codigo'],
-                'error_message' => $success ? null : $res['mensaje'],
-                'requested_at' => now(),
-            ]);
 
             return [
                 'success' => $success,
                 'code' => $res['codigo'],
                 'message' => $res['mensaje'],
-                //'data' => $success ? $this->collectionConsultas($res['datos']['datos']) : $res['datos'],
-                'data' => $success ? $this->collectionConsultas($res['datos']) : $res['datos'],
-                /*'paginate' =>[
-                    "paginas" => $res['datos']["paginas"] ?? 1,
-                    "porPagina" => $res['datos']["porPagina"] ?? 3,
-                    "total" => $res['datos']["total"] ?? null,
-                ]*/
+                'data' => $success ? $this->collectionConsultas($res['datos']['datos'] ?? $res['datos']) : $res['datos']['datos'] ?? $res['datos'] ,
+                'paginate' =>[
+                    "paginas" => $res['datos']["paginas"] ?? 0,
+                    "porPagina" => intval($res['datos']["porPagina"] ?? 10),
+                    "total" => $res['datos']["total"] ?? 0,
+                ]
             ];
 
         } catch (\Exception $e) {
@@ -87,16 +164,59 @@ class RefconServiceImpl
         
 	}
 
+    public function listadoUpsByEstab($IdEstab)
+    {  
+        try {
+            $res = $this->refconService->listadoUpsByEstab($IdEstab);
+            $success = $res['codigo'] == '0000';
+            return [
+                'success' => $success,
+                'code' => $res['codigo'],
+                'message' => $res['mensaje'],
+                'data' => $res['datos'],
+            ];
+        } catch (\Exception $e) {
+            return [
+				'success' => false,
+				'code' => $e->getCode(),
+				'message' => 'Exception '.$e->getMessage()
+			];
+        } 
+        
+    }
+
 
     public function collectionConsultas($data)
 	{
 		$consultas = new Collection();
 		foreach ($data as $item) {
-			//$consulta = ConsultaRefcon::fillFromApi($item['data']);
-            $consulta = ConsultaRefcon::fillFromApi($item);
+            $consulta = ConsultaRefcon::fillFromApi($item['data'] ?? $item);
 			$consultas->push($consulta);
 		}
 		return $consultas;
+	}
+
+    public function collectionReferencias($data)
+	{
+		$consultas = new Collection();
+		foreach ($data as $item) {
+            $consulta = Referencia::fillFromBandeja($data);
+			$consultas->push($consulta);
+		}
+		return $consultas;
+	}
+
+    private static function getMessageCode($code){
+
+		$message = [
+			'0000' => 'Operación correcta',
+            '0001' => 'No se encontró registro de la referencia',
+			'0002' => 'Verificar la fecha de fechaCita y horaCita ya que no coincide en el registro',
+			'6000' => 'Mensaje de error de registro, validación de los campos requeridos, formatos y valores',
+            '9000' => 'Error del servicio',
+		];
+		return $message[$code] ?? '['.$code.'] Código de error no especificado';
+
 	}
 
 }

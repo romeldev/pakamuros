@@ -6,7 +6,7 @@
           </span>
 
           <v-spacer></v-spacer>
-          <div style="width: 300px" v-if="!readonly">
+          <div  v-if="!readonly">
               <v-autocomplete dense outlined rounded
                   :items="medicos"
                   placeholder="Buscar..."
@@ -23,6 +23,7 @@
 
       </v-card-subtitle>
       <v-card-text class="pa-0">
+         <div style="height: 100px; overflow-y: auto;">
           <v-data-table
               dense
               :headers="headers"
@@ -55,6 +56,7 @@
                   </v-btn>
               </template>
           </v-data-table>
+          </div>
       </v-card-text>
   </v-card>
 </template>
@@ -66,7 +68,7 @@ export default {
   props: {
       title: {
           type: String,
-          default: 'ANESTESIOLOGO'
+          default: 'ANESTESIÓLOGOS'
       },
 
       form: {
@@ -100,9 +102,20 @@ export default {
           ]
       }
   },
+  created() {
+  //console.log('🧪 Computed items al crear:', this.items)
+},
+  mounted(){
+    //console.log('ItemsAnestesiologo:', this.items)
 
+    
+  },
   computed: {
       items() {
+        // console.log('form',this.form)
+        // console.log('formkey',this.formKey)
+        // console.log('form-key',this.form[this.formKey])
+
           return this.form[this.formKey]
       },
 
@@ -127,7 +140,10 @@ export default {
           }
 
           //verificar que el cirujano no este asignado como anestesiologo
-          const foundCirujano = this.form.Anestesiologos.find(i => i.IdEmpleado === item.IdEmpleado)
+        //   const foundCirujano = this.form.anestesiologos.find(i => i.IdEmpleado === item.IdEmpleado)
+          const foundCirujano = (this.form.anestesiologos || []).find(i => i.IdEmpleado === item.IdEmpleado)
+
+
           if(foundCirujano) {
               this.$toast('warning', `El profesional seleccionado ${item.text} ya ha sido asignado como anestesiologo`)
               return
@@ -144,11 +160,11 @@ export default {
     //       this.items.splice(index, 1)
     //   },
       removeItem(item) {
-          console.log('Item:', item);  // Verifica que el objeto tiene la propiedad IdEmpleado
-          console.log('Items antes de eliminar:', this.items);  // Verifica la lista completa de items
+        //   console.log('Item:', item);  // Verifica que el objeto tiene la propiedad IdEmpleado
+        //   console.log('Items antes de eliminar:', this.items);  // Verifica la lista completa de items
 
           const index = this.items.findIndex(x => x.IdEmpleado === item.IdEmpleado);
-          console.log('Índice encontrado:', index);  // Verifica el índice que se encuentra
+          //console.log('Índice encontrado:', index);  // Verifica el índice que se encuentra
 
           if (index !== -1) {
               this.items.splice(index, 1);
@@ -158,7 +174,7 @@ export default {
                   Rol: item.Rol, // El ID del anestesiologo que deseas eliminar
               };
 
-              console.log('Datos enviados al backend:', data);  // Verifica los datos que se enviarán
+            //  console.log('Datos enviados al backend:', data);  // Verifica los datos que se enviarán
 
               axios.post('/cqx/eliminar-profesional', data)
                   .then(response => {
@@ -169,7 +185,7 @@ export default {
                       console.error(error);
                   });
           } else {
-              console.log('No se encontró el IdEmpleado en la lista.');
+             // console.log('No se encontró el IdEmpleado en la lista.');
           }
       }
   }

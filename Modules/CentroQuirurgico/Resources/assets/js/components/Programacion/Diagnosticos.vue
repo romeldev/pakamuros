@@ -70,6 +70,7 @@ export default {
 
     computed: {
         items() {
+         //   console.log('Items:', this.form[this.formKey])
             return this.form[this.formKey]
         },
     },

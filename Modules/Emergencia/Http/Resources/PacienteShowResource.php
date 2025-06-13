@@ -108,6 +108,8 @@ class PacienteShowResource extends JsonResource
 
             'Imagen' => $this->Imagen,
             'Firma' => $this->Firma,
+            'IdCondicionMaterna' => $this->IdCondicionMaterna ?? null,
+            'CondicionMaterna' => $this->condicionMaterna->Descripcion ?? null,
 
             'FactorSanguineo' => $this->FactorSanguineo,
             'GrupoRh' => $this->GrupoRh,
@@ -121,6 +123,8 @@ class PacienteShowResource extends JsonResource
             'EdadEnSemanas' => $this->EdadEnSemanas,
             'edadEscalaTexto' => $this->edadEscalaTexto,
             'sexoEscala' => $this->sexoEscala,
+            'TieneTelefono' => $this->TieneTelefono,
+            'Telefono' => $this->Telefono,
         ];
     }
 }

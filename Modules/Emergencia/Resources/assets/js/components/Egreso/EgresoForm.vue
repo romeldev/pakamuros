@@ -12,13 +12,14 @@
                         <v-icon left v-if="icon">{{icon}}</v-icon>
                         {{ title }}
                         <v-spacer></v-spacer>
-                        <v-btn icon @click="close()">
+                        <v-btn dark fab x-small color="error" @click="close()">
                             <v-icon>mdi-close</v-icon>
                         </v-btn>
                     </v-col>
                 </v-row>
             </v-card-title>
-            <v-card-text>
+            <v-divider class="ma-0 mb-2"></v-divider>
+            <v-card-text class="pt-3">
                 <v-row>
                     <!-- IdServicio -->
                     <v-col cols="12" v-if="form.Paciente.IdPaciente">
@@ -84,7 +85,7 @@
                     </v-col>
                     <!-- IdDestino -->
                     <v-col cols="12" sm="6">
-                        <v-select dense rows="2" outlined
+                        <v-autocomplete dense rows="2" outlined
                             :items="meta.destinosAtencion"
                             label="Destino"
                             v-model="form.IdDestino"
@@ -93,11 +94,11 @@
                             :error-messages="form.errors.get('IdDestino')"
                             :readonly="readonly"
                             :loading="loadingMeta"
-                        ></v-select>
+                        ></v-autocomplete>
                     </v-col>
                     <!-- IdTipo -->
                     <v-col cols="12" sm="6">
-                        <v-select dense rows="2" outlined
+                        <v-autocomplete dense rows="2" outlined
                             :items="meta.tiposAlta"
                             label="Tipo"
                             v-model="form.IdTipo"
@@ -105,11 +106,11 @@
                             :error="form.errors.has('IdTipo')"
                             :error-messages="form.errors.get('IdTipo')"
                             :readonly="readonly"
-                        ></v-select>
+                        ></v-autocomplete>
                     </v-col>
                     <!-- IdCondicion -->
                     <v-col cols="12" sm="6">
-                        <v-select dense rows="2" outlined
+                        <v-autocomplete dense rows="2" outlined
                             :items="meta.condicionesAlta"
                             label="Condición"
                             v-model="form.IdCondicion"
@@ -117,7 +118,7 @@
                             :error="form.errors.has('IdCondicion')"
                             :error-messages="form.errors.get('IdCondicion')"
                             :readonly="readonly"
-                        ></v-select>
+                        ></v-autocomplete>
                     </v-col>
                     <!-- NroActaDef -->
                     <v-col cols="12" sm="6">

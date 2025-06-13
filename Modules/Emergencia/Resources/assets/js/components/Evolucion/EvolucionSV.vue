@@ -1,15 +1,16 @@
 <template>
     <div>
         <v-card-subtitle class="py-2">
-            <v-icon left>mdi-heart-pulse</v-icon>
+            <v-icon size="20" left>mdi-heart-pulse</v-icon>
             <span>SIGNOS VITALES</span>
 
             <v-btn icon small @click="$refs.BuscarSV.open(form.IdAtencion)"  v-if="!readMode">
-                <v-icon small>mdi-magnify</v-icon>
+                <v-icon color="primary" small>mdi-magnify</v-icon>
             </v-btn>
             <BuscarSV ref="BuscarSV" @select="handleSelectSV"/>
         </v-card-subtitle>
-        <v-row class="m-2">
+        <v-card-text class="pt-0">
+            <v-row class="ma-n1">
             <table width="100%" class="table-grey">
                 <tr class="text-center">
                     <th width="80px">T°</th>
@@ -51,6 +52,7 @@
 
             <ErrorMessage :message="form.errors.get('IdSignoVital')" />
         </v-row>
+        </v-card-text>
     </div>
 </template>
 

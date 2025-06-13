@@ -28,7 +28,7 @@
                         @search="getData()"
                     ></v-text-field>
                 </v-col>
-                <v-col cols="6" sm="3" md="2" class="mt-n3">
+                <v-col cols="auto" class="mt-n3 mr-2">
                     <v-switch dense inset
                         class="custom-checkbox"
                         true-value="1"
@@ -127,7 +127,7 @@ export default {
            form: new Form({
                 BuscarPor: 'Nombre',
                 BuscarTexto: null,
-                Estado: '1'
+                Estado: '0'
             }),
 
 

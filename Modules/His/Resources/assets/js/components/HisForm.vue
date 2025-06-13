@@ -48,7 +48,10 @@
                 <tr>
                     <td class="text-left pl-1 p-color">NOMBRE Y APELLIDOS: <strong>{{ item.Paciente }}</strong></td>
                     <td colspan="8" class="text-left">
-                      (*)FECHA DE NACIMIENTO: {{ $moment(item.FechaNacimiento, "YYYY-MM-DD").format('DD/MM/YYYY') }} 
+                      <strong>Fecha Nacimiento:</strong> {{ $moment(item.FechaNacimiento).format('DD/MM/YYYY') }}
+                      <span class="ml-2" v-if="item.FechaUltimaRegla"><br>
+                        <strong>Fecha última Regla:</strong> {{ item.FechaUltimaRegla ? $moment(item.FechaUltimaRegla).format('DD/MM/YYYY') : '' }}
+                      </span> 
                     </td>
                 </tr>
                 <tr v-for="(det, indexDet) in item.Actividades" :key="indexDet" class="hover-row">

@@ -106,20 +106,31 @@
                                     </v-btn>
                                 </div>
                             </v-card-text>
-                            <!-- PAGINACIÓN -->
-                            <!--v-col cols="12" class="p-0">
-                                <v-pagination
-                                    v-model="page"
-                                    :length="pageCount"
-                                    total-visible="7"
-                                    @input="getData()"
-                                    class="my-4"
-                                ></v-pagination>
-                            </v-col-->
+                            
                         </v-card>
                         
                     </v-col>
-
+                    <!-- PAGINACIÓN -->
+                    <template  v-if="paginate.total > 0">
+                        <v-col cols="12" sm="3" md="3">
+                            <v-select dense outlined
+                                v-model="paginate.porPagina"
+                                :items="[3, 10, 25, 50, 100]"
+                                label="Por página"
+                                hide-details="auto"
+                                @change="getData()"
+                            ></v-select>
+                        </v-col>
+                        <v-col cols="12" sm="9" md="9">
+                            <v-pagination
+                                v-model="page"
+                                :length="paginate.paginas"
+                                total-visible="7"
+                                @input="getData()"
+                            ></v-pagination>
+                        </v-col>
+                    </template>
+                    
                 </v-row>
             </v-card-text>
         </v-card>
@@ -168,8 +179,12 @@ export default {
             blockNumeroDocumento: false,
 
             page: 1,
-            pageCount: 0,
-            itemsPerPage: 3,
+            paginate: {
+                paginas: 0,
+                porPagina: 10,
+                total: 0,
+            }
+            
         }
     },
 
@@ -198,6 +213,7 @@ export default {
             this.form.reset()
             this.dialog = true
             this.referencias = []
+            this.paginate.total = 0
             if(!this.loadedMeta) await this.getMeta()
 
             // por defecto el condigo del establecimiento
@@ -237,7 +253,7 @@ export default {
                 const params = {
                     ...this.form.data(),
                     pagina: this.page,
-                    limite: this.itemsPerPage,
+                    limite: this.paginate.porPagina,
 
                 }
                 const {data} = await this.form.get(this.apiResource, {params})
@@ -245,9 +261,10 @@ export default {
                 if(data.success){
                     this.$toast('success', data.message ?? 'Consulta exitosa')
                     this.referencias = data.data
-                    //this.pageCount = data.paginate.paginas
+                    this.paginate = data?.paginate
                 }else {
                     this.referencias = []
+                    this.paginate.total = 0
                     this.$toast('warning', data.message)
                 }
             } catch (error) {

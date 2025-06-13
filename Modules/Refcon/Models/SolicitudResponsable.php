@@ -22,6 +22,7 @@ class SolicitudResponsable extends ModelBase {
     const TIPO_ACOMPANIA = 'A';
     const TIPO_ESTABLECIMIENTO = 'E';
     const TIPO_REGISTRO = 'U';
+    const TIPO_TUTOR = 'T';
 
     protected $fillable = [
         'IdSolicitud',
@@ -36,6 +37,7 @@ class SolicitudResponsable extends ModelBase {
         'CodigoColegio',
         'CodigoSexo',
         'FechaNacimiento',
+        'Celular',
     ];
 
     protected $casts = [
@@ -76,6 +78,15 @@ class SolicitudResponsable extends ModelBase {
             $this->ApellidoPaterno,
             $this->ApellidoMaterno,
             $this->Nombres,
+        ]));
+    }
+
+    public function getNombresApellidosAttribute()
+    {
+        return trim(implode(" ", [
+            $this->Nombres,
+            $this->ApellidoPaterno,
+            $this->ApellidoMaterno,
         ]));
     }
 

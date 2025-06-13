@@ -20,21 +20,15 @@ use Modules\CentroQuirurgico\Http\Resources\ProgramacionCirujanoResource;
 class ReporteCirujanoController extends Controller
 {
 
+
     public function index(Request $request)
     {
-        if (!$request->has('BuscarTexto')) {
-            return response()->json(['error' => 'El ID de atención es requerido'], 400);
-        }
-
-        // Busca Programacion donde IdAtencion coincida y carga la relación 'atencion'
-        $programacion = Programacion::where('IdAtencion', $request->BuscarTexto)
-            ->with('atencion')
-            ->first(); // Usamos first() porque es hasOne (solo debería haber uno)
-
-        if (!$programacion) {
-            return response()->json(['error' => 'No se encontraron registros para esa atención'], 404);
-        }
-        return new ProgramacionCirujanoResource($programacion);
+        $cirujanos  = ReporteCirujano::where('IdProgramacion', $request->IdProgramacion)->get();
+        return response()->json([
+            'data' => [
+                'Cirujano' => ReporteCirujanoResource::collection($cirujanos)
+            ]
+        ]);
     }
 
 
@@ -78,19 +72,28 @@ class ReporteCirujanoController extends Controller
         return new ReporteCirujanoResource($reporteCirujano);
     }
 
-    public function destroy(ReporteCirujano $ReporteCirujano)
+    public function destroy(ReporteCirujano $reporteCirujano)
     {
-        DB::beginTransaction();
+        DB::connection()->beginTransaction();
         try {
-            $deleted = $reporteCirujano->deleteData();
-            // return response()->json(['deleted' => $deleted]);
-            DB::commit();
+            // Eliminar relaciones hijas primero
+            $reporteCirujano->ReporteCirujanoDiagnosticos()->delete();
+            $reporteCirujano->ReporteCirujanoProcedimientos()->delete();
+            $reporteCirujano->ReporteCirujanoDrenajes()->delete();
+            $reporteCirujano->CirujanoProfesionales()->delete();
+
+            // Luego eliminar el reporte principal
+            $deleted = $reporteCirujano->delete();
+
+            DB::connection()->commit();
             return response()->json(['deleted' => $deleted]);
         } catch (\Exception $e) {
-            DB::rollBack();
+            DB::connection()->rollBack();
             return response()->json($e->getMessage(), 500);
         }
     }
+
+
 
     // public function report(Request $request, ReporteCirujano $reporteCirujano)
     // {
@@ -106,8 +109,16 @@ class ReporteCirujanoController extends Controller
     // }
     public function report(Request $request, ReporteCirujano $reporteCirujano)
     {
-        $reporteCirujano->load('reporteCirujanoDrenajes','cirujanos', 'anestesiologos', 'enfermeras', 'tecnicos');
-       // dd($reporteCirujano->reporteCirujanoDrenajes);
+        $reporteCirujano->load(
+            'reporteCirujanoDrenajes',
+            'cirujanos',
+            'anestesiologos',
+            'enfermeras',
+            'tecnicos',
+            'programacion.reporteAnestesiologo.anestesiologos',
+            'programacion.reporteAnestesiologo',
+        );
+        // dd($reporteCirujano->reporteCirujanoDrenajes);
         $view = view('centroquirurgico::reports.reporte-cirujano', compact('reporteCirujano'))->render();
         if ($request->format == 'html') return $view;
 
@@ -116,7 +127,7 @@ class ReporteCirujanoController extends Controller
         $pdf->setOption('margin-left', '15mm');
         $pdf->setOption('margin-right', '15mm');
         $pdf->setOption('margin-bottom', '30mm');
-        $pdf->setOption('footer-left', $reporteCirujano->programacion->atencion->MedicoEgreso->Empleado->ApellidosNombres);
+        // $pdf->setOption('footer-left', $reporteCirujano->programacion->atencion->MedicoEgreso->Empleado->ApellidosNombres);
         $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
 
         $pdf->loadHTML($view);
@@ -144,26 +155,51 @@ class ReporteCirujanoController extends Controller
     public function documento(ReporteCirujano $reporteCirujano)
     {
         $doc = $reporteCirujano->documento;
-        $contentB64 = $doc->Firmado?? $doc->Original;
+        $contentB64 = $doc->Firmado ?? $doc->Original;
         $contents = base64_decode($contentB64);
         return response($contents)
             ->header('Content-Type', 'application/pdf')
             ->header('Content-Disposition', 'inline; filename="reporte-cirujano.pdf"');
     }
-    public function ultimafecha()
+    // public function ultimafecha()
 
+    // {
+    //     $ReporteAnestesiologo = ReporteAnestesiologo::orderBy('IdReporteAnestesiologo', 'desc')->first();
+    //     if ($ReporteAnestesiologo) {
+    //         return response()->json([
+    //             'msje' => "Registro actualizado",
+    //             'data' =>  $ReporteAnestesiologo,
+    //         ]);
+    //     }
+    //     return response()->json([
+    //         'msje' => 'No se encontró el registro',
+    //     ]);
+    // }
+    public function ultimafecha(Request $request)
     {
-        $ReporteAnestesiologo = ReporteAnestesiologo::orderBy('IdReporteAnestesiologo', 'desc')->first();
-        if ($ReporteAnestesiologo) {
+        // Corregido el acceso al request
+        $idProgramacion = $request->query('IdProgramacion'); // para GET con parámetros en la URL
+
+        $reporte = ReporteAnestesiologo::where('IdProgramacion', $idProgramacion)->first();
+
+        if ($reporte) {
             return response()->json([
-                'msje' => "Registro actualizado",
-                'data' =>  $ReporteAnestesiologo,
+                'msje' => "Registro encontrado",
+                'data' => [
+                    'InicioAnestesia' => $reporte->InicioAnestesia,
+                    'FinAnestesia' => $reporte->FinAnestesia,
+                    'InicioCirugia' => $reporte->InicioCirugia,
+                    'FinCirugia' => $reporte->FinCirugia,
+                ],
             ]);
         }
+
         return response()->json([
-            'msje' => 'No se encontró el registro',
+            'msje' => 'No se encontró un reporte para el IdProgramacion indicado.',
         ]);
     }
+
+
 
     public function Profesionales(Request $request)
     {
@@ -173,14 +209,14 @@ class ReporteCirujanoController extends Controller
             if (!$reporteCirujano) {
                 return response()->json(['error' => 'Reporte de cirujano no encontrado'], 404);
             }
-                if ($request->has('Cirujanos') && !empty($request->Cirujanos)) {
+            if ($request->has('Cirujanos') && !empty($request->Cirujanos)) {
                 $cirujanos = $request->Cirujanos; // Un array de cirujanos
                 $detallesCirujanos = collect($cirujanos)->mapWithKeys(function ($row) {
                     if (isset($row['IdEmpleado']) && isset($row['Rol'])) {
                         return [
                             $row['IdEmpleado'] => [
-                                'Tipo' => CirujanoProfesional::TIPO_CIRUJANO, 
-                                'Rol' => $row['Rol'], 
+                                'Tipo' => CirujanoProfesional::TIPO_CIRUJANO,
+                                'Rol' => $row['Rol'],
                             ]
                         ];
                     }
@@ -194,8 +230,8 @@ class ReporteCirujanoController extends Controller
                     if (isset($row['IdEmpleado']) && isset($row['Rol'])) {
                         return [
                             $row['IdEmpleado'] => [
-                                'Tipo' => EnfermeraProfesional::TIPO_ENFERMERA, 
-                                'Rol' => $row['Rol'], 
+                                'Tipo' => EnfermeraProfesional::TIPO_ENFERMERA,
+                                'Rol' => $row['Rol'],
                             ]
                         ];
                     }
@@ -210,8 +246,8 @@ class ReporteCirujanoController extends Controller
                     if (isset($row['IdEmpleado']) && isset($row['Rol'])) {
                         return [
                             $row['IdEmpleado'] => [
-                                'Tipo' => TecnicoProfesional::TIPO_TECNICO, 
-                                'Rol' => $row['Rol'], 
+                                'Tipo' => TecnicoProfesional::TIPO_TECNICO,
+                                'Rol' => $row['Rol'],
                             ]
                         ];
                     }
@@ -241,9 +277,9 @@ class ReporteCirujanoController extends Controller
             $reporteCirujano->IdTipoRecuentoGasa = $request->IdTipoRecuentoGasa;
             $reporteCirujano->RecuentoGasasObservacion = $request->RecuentoGasasObservacion;
             $reporteCirujano->Observaciones = $request->Observaciones;
-            $reporteCirujano->TieneMuestraQuirurgica = $request->TieneMuestraQuirurgica;    
+            $reporteCirujano->TieneMuestraQuirurgica = $request->TieneMuestraQuirurgica;
             $reporteCirujano->save();
-    
+
             DB::commit();
             return response()->json($reporteCirujano, 200);
         } catch (\Exception $e) {
@@ -253,5 +289,17 @@ class ReporteCirujanoController extends Controller
             ], 500);
         }
     }
-    
+    public function guardarfechas(Request $request)
+    {
+
+        $ReporteCirujano = ReporteCirujano::where('IdReporteCirujano', $request->IdReporteCirujano)
+            ->first();
+        $ReporteCirujano->InicioCirugia = $request->InicioCirugia;
+        $ReporteCirujano->FinCirugia = $request->FinCirugia;
+        $ReporteCirujano->save();
+
+        return response()->json([
+            'msje' => "registro actualizado",
+        ]);
+    }
 }

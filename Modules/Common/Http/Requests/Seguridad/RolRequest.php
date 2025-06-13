@@ -26,7 +26,21 @@ class RolRequest extends FormRequest
         $rules = [
             'Nombre' => "required|unique:sigh.Roles,nombre,$id,IdRol",
         ];
+        // Validación para evitar cambiar el estado si tiene empleados asociados
+        if ($this->isMethod('patch') || $this->isMethod('put')) {
+            $rol = $this->route('rol');
+            if ($rol && $rol->empleados()->exists()) {
+                // Forzar a mantener el estado actual
+                $rules['Estado'] = 'in:'.$rol->Estado;
+            }
+        }
 
         return $rules;
+    }
+    public function messages()
+    {
+        return [
+            'Estado.in' => 'No se puede cambiar el estado de un rol que está asignado a empleados',
+        ];
     }
 }

@@ -5,62 +5,73 @@
                 {{ title }}
             </span>
 
-            <!-- <BuscarServicioDialog
+            <BuscarServicioDialog
                 ref="BuscarServicioDialog"
                 @select="handleBuscarServicio"
                 :close-after-select="false"
                 v-if="!readonly"
-            />  -->
+            />
         </v-card-subtitle>
         <v-card-text class="pa-0">
-            <v-data-table dense :headers="headers" :items="items" disable-filtering disable-sort disable-pagination
-                hide-default-footer>
-                <template v-slot:[`item.ProcedimientosCirujanos`]="{ item }">
-                    <div v-if="item.ProcedimientosCirujanos && item.ProcedimientosCirujanos.length > 0">
-                        <div v-for="(dx, i) in item.ProcedimientosCirujanos" :key="i">
+             <div style="height: 100px; overflow-y: auto;">
+            <v-data-table
+                dense
+                :headers="headers"
+                :items="items"
+
+                disable-filtering
+                disable-sort
+                disable-pagination
+                hide-default-footer
+            >
+                <template v-slot:[`item.Diagnostico`]="{ item, index }" >
+                    <select v-model="item.IdDiagnostico"
+                        :class="{
+                            'input-cell': true,
+                            'input-invalid': form.errors.has(`${formKey}.${index}.IdDiagnostico`)
+                        }"
+                        :readonly="readonly"
+                    >
+                        <option v-for="(dx, key) in diagnosticos"
+                            :key="key"
+                            :value="dx.IdDiagnostico"
+                            :title="dx.Descripcion"
+                        >
                             {{ dx.Codigo }}
-                        </div>
-                    </div>
-                    <div v-else>Sin Diagnósticos</div>
+                        </option>
+                    </select>
                 </template>
-                <template v-slot:[`item.Tipo`]="{ item }">
-                    <div v-if="item.ProcedimientosCirujanos && item.ProcedimientosCirujanos.length > 0">
-                        <div v-for="(dx, i) in item.ProcedimientosCirujanos" :key="i">
-                            {{ dx.Tipo }}
-                        </div>
-                    </div>
-                    <div v-else>Sin Diagnósticos</div>
-                </template>
-                <template v-slot:[`item.Nombre`]="{ item }">
-                    <div v-if="item.ProcedimientosCirujanos && item.ProcedimientosCirujanos.length > 0">
-                        <div v-for="(dx, i) in item.ProcedimientosCirujanos" :key="i">
-                            {{ dx.Nombre }}
-                        </div>
-                    </div>
-                    <div v-else>Sin Diagnósticos</div>
+                <template v-slot:[`item.Tipo`]="{ item, index }" >
+                    <select v-model="item.Tipo"
+                        :class="{
+                            'input-cell': true,
+                            'input-invalid': form.errors.has(`${formKey}.${index}.Tipo`)
+                        }"
+                        :readonly="readonly"
+                    >
+                        <option v-for="(item, key) in tiposDx"
+                            :key="key"
+                            :value="item.value"
+                        >
+                            {{ item.text }}
+                        </option>
+                    </select>
                 </template>
 
-
-
-                <!-- <template v-slot:[`item.actions`]="{ item }" >
+                <template v-slot:[`item.actions`]="{ item }" >
                     <v-btn icon small @click="removeItem(item)" v-if="!readonly">
                         <v-icon small>mdi-delete</v-icon>
                     </v-btn>
-                </template> -->
+                </template>
             </v-data-table>
+            </div>
         </v-card-text>
     </v-card>
 </template>
 
 <script>
-import { mapState, mapGetters } from 'vuex'
-
 export default {
     props: {
-        IdCuenta: {
-            type: [String, Number],
-            required: true,
-        },
         title: {
             type: String,
             default: 'CIRUGÍAS REALIZADAS'
@@ -84,16 +95,13 @@ export default {
 
     data() {
         return {
-            apiResource: '/cqx/reporte-anestesiologo',
-            loading: false,
-            items: [],
 
             headers: [
-                { text: 'Código', value: 'ProcedimientosCirujanos' },
-             //   { text: 'Dx', value: 'Diagnostico'},
-                { text: 'Tipo', value: 'Tipo' },
+                { text: 'Código', value: 'Codigo', width: 100 },
+                { text: 'Dx', value: 'Diagnostico', width: 100 },
+                { text: 'Tipo', value: 'Tipo', width: 100 },
                 { text: 'Nombre', value: 'Nombre' },
-                { text: '', value: 'actions'}
+                { text: '', value: 'actions', width: 50 }
             ],
 
             tiposDx: [
@@ -105,59 +113,17 @@ export default {
         }
     },
 
-    // computed: {
-    //     items() {
-    //         return this.form[this.formKey]
-    //     },
-
-    //     diagnosticos() {
-    //         return this.form.Diagnosticos
-    //     },
-    // },
     computed: {
-        ...mapState({
-            reporteAnestesiologo: state => state.cqx.atencion.reporteAnestesiologo,
-            //   programacion: state => state.cqx.atencion.programacion,
-            reporteCirujano: state => state.cqx.atencion.reporteCirujano,
-            medicos: state => state.repo.maestras.medicos,
-            tiposAnestesia: state => state.cqx.meta.tiposAnestesia,
-            destinosPaciente: state => state.cqx.meta.destinosPaciente,
-            servicios: state => state.repo.maestras.servicios,
-            atencion: (state) => state.cqx.atencion.data,
-            paciente: (state) => state.cqx.atencion.data.Paciente || {},
-            emerHosp: (state) => state.enfermeria.atencion.atencion.EmerHosp,
-            readonly() {
-                return ['delete', 'show'].includes(this.action)
-            }
+        items() {
+            return this.form[this.formKey]
+        },
 
-
-        }),
-
+        diagnosticos() {
+            return this.form.Diagnosticos
+        },
     },
-    mounted() {
-        console.log("IdProgramacion actual:", this.IdProgramacion); // 👈 Verificar antes de llamar a getData()
-        this.getData();
-    },
-
 
     methods: {
-        async getData() {
-            try {
-                this.loading = true;
-                const { data } = await axios.get(this.apiResource, {
-                    params: {
-                        BuscarTexto: this.IdCuenta,
-                    },
-                });
-                console.log('Datos recibidos:', data);
-                this.items = [data.data];
-            } catch (error) {
-                console.error('Error cargando datos:', error);
-                this.$toast('error', error.message);
-            } finally {
-                this.loading = false;
-            }
-        },
         handleBuscarServicio(data) {
             this.addItem(data)
         },

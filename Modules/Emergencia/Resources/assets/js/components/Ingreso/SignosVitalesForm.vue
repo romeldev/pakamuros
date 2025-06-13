@@ -5,10 +5,11 @@
                 <v-icon left v-if="icon">{{icon}}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
-                <v-btn icon @click="closeForm()">
+                <v-btn dark fab x-small color="error" @click="closeForm()">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
+            <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text class="pt-3">
                 <v-row>
                     <v-col cols="12" sm="4">
@@ -19,31 +20,41 @@
                     <v-col cols="12" sm="8">
                         <v-row>
                             <!-- PresionSistolica -->
-                            <v-col cols="6" sm="6">
+                            <v-col cols="12" sm="6">
                                 <v-text-field dense outlined
                                     type="tel"
-                                    :label="`P.Sist ${rangeStr(vnPS)}`"
+                                    :label="`P. Sist ${rangeStr(vnPS)}`"
                                     v-model="form.PresionSistolica"
                                     hide-details="auto"
                                     :error="form.errors.has('PresionSistolica')"
                                     :error-messages="form.errors.get('PresionSistolica')"
                                     suffix="mmHg"
+                                    :readonly="readonly"
+                                    :clearable="clearable"
+                                    @keypress="onlyNumber($event)"
+                                    maxlength="3"
+                                    minlength="2"
                                 ></v-text-field>
                             </v-col>
                             <!-- PresionDiastolica-->
-                            <v-col cols="6" sm="6">
+                            <v-col cols="12" sm="6">
                                 <v-text-field dense outlined
                                     type="tel"
-                                    :label="`P.Diast ${rangeStr(vnPD)}`"
+                                    :label="`P. Diast ${rangeStr(vnPD)}`"
                                     v-model="form.PresionDiastolica"
                                     hide-details="auto"
                                     :error="form.errors.has('PresionDiastolica')"
                                     :error-messages="form.errors.get('PresionDiastolica')"
                                     suffix="mmHg"
+                                    :readonly="readonly"
+                                    :clearable="clearable"
+                                    @keypress="onlyNumber($event)"
+                                    maxlength="3"
+                                    minlength="2"
                                 ></v-text-field>
                             </v-col>
                             <!-- Temp -->
-                            <v-col cols="12" sm="6">
+                            <v-col cols="6" sm="6">
                                 <v-text-field dense outlined
                                     type="tel"
                                     :label="`Temp ${rangeStr(vnTemp)}`"
@@ -52,10 +63,15 @@
                                     :error="form.errors.has('Temp')"
                                     :error-messages="form.errors.get('Temp')"
                                     suffix="°C"
+                                    :readonly="readonly"
+                                    :clearable="clearable"
+                                    @keypress="onlyNumber($event)"
+                                    maxlength="5"
+                                    minlength="2"
                                 ></v-text-field>
                             </v-col>
                             <!-- Peso -->
-                            <v-col cols="12" sm="6">
+                            <v-col cols="6" sm="6">
                                 <v-text-field dense outlined
                                     type="tel"
                                     label="Peso"
@@ -64,6 +80,11 @@
                                     :error="form.errors.has('Peso')"
                                     :error-messages="form.errors.get('Peso')"
                                     suffix="Kg"
+                                    :readonly="readonly"
+                                    :clearable="clearable"
+                                    @keypress="onlyNumber($event)"
+                                    maxlength="7"
+                                    minlength="1"
                                 ></v-text-field>
                             </v-col>
                             <!-- Talla -->
@@ -76,6 +97,11 @@
                                     :error="form.errors.has('Talla')"
                                     :error-messages="form.errors.get('Talla')"
                                     suffix="cm"
+                                    :readonly="readonly"
+                                    :clearable="clearable"
+                                    @keypress="onlyNumber($event)"
+                                    maxlength="7"
+                                    minlength="2"
                                 ></v-text-field>
                             </v-col>
                             <!-- Pulso -->
@@ -88,42 +114,62 @@
                                     :error="form.errors.has('Pulso')"
                                     :error-messages="form.errors.get('Pulso')"
                                     suffix="ppm"
+                                    :readonly="readonly"
+                                    :clearable="clearable"
+                                    @keypress="onlyNumber($event)"
+                                    maxlength="3"
+                                    minlength="1"
                                 ></v-text-field>
                             </v-col>
                             <!-- Sato2 -->
                             <v-col cols="12" sm="6">
                                 <v-text-field dense outlined
                                     type="tel"
-                                    :label="`SATO2 ${rangeStr(vnSAT)}`"
+                                    :label="`SAT O2 ${rangeStr(vnSAT)}`"
                                     v-model="form.Sato2"
                                     hide-details="auto"
                                     :error="form.errors.has('Sato2')"
                                     :error-messages="form.errors.get('Sato2')"
                                     suffix="%"
+                                    :readonly="readonly"
+                                    :clearable="clearable"
+                                    @keypress="onlyNumber($event)"
+                                    maxlength="3"
+                                    minlength="1"
                                 ></v-text-field>
                             </v-col>
                             <!-- Fr -->
                             <v-col cols="12" sm="6">
                                 <v-text-field dense outlined
                                     type="tel"
-                                    :label="`F.Respiratoria ${rangeStr(vnFR)}`"
+                                    :label="`F. Respiratoria ${rangeStr(vnFR)}`"
                                     v-model="form.Fr"
                                     hide-details="auto"
                                     :error="form.errors.has('Fr')"
                                     :error-messages="form.errors.get('Fr')"
                                     suffix="rpm"
+                                    :readonly="readonly"
+                                    :clearable="clearable"
+                                    @keypress="onlyNumber($event)"
+                                    maxlength="2"
+                                    minlength="1"
                                 ></v-text-field>
                             </v-col>
                             <!-- Fc -->
                             <v-col cols="12" sm="6">
                                 <v-text-field dense outlined
                                     type="tel"
-                                    :label="`F.Cardiaca ${rangeStr(vnFC)}`"
+                                    :label="`F. Cardiaca ${rangeStr(vnFC)}`"
                                     v-model="form.Fc"
                                     hide-details="auto"
                                     :error="form.errors.has('Fc')"
                                     :error-messages="form.errors.get('Fc')"
                                     suffix="ppm"
+                                    :readonly="readonly"
+                                    :clearable="clearable"
+                                    @keypress="onlyNumber($event)"
+                                    maxlength="3"
+                                    minlength="1"
                                 ></v-text-field>
                             </v-col>
                             <!-- Pab -->
@@ -136,6 +182,11 @@
                                     :error="form.errors.has('Pab')"
                                     :error-messages="form.errors.get('Pab')"
                                     suffix="cm"
+                                    :readonly="readonly"
+                                    :clearable="clearable"
+                                    @keypress="onlyNumber($event)"
+                                    maxlength="7"
+                                    minlength="2"
                                 ></v-text-field>
                             </v-col>
                             <!-- FechaCreacion -->
@@ -147,6 +198,8 @@
                                     hide-details="auto"
                                     :error="form.errors.has('FechaCreacion')"
                                     :error-messages="form.errors.get('FechaCreacion')"
+                                    :readonly="readonly"
+                                    :clearable="clearable"
                                 ></v-text-field>
                             </v-col>
                         </v-row>
@@ -239,7 +292,12 @@ export default {
     },
 
     computed: {
-
+        readonly() {
+            return ['delete', 'show'].includes(this.action)
+        },
+        clearable() {
+            return ['create', 'edit'].includes(this.action)
+        },
         edadDias() {
             let tipoEdad = this.ingreso.IdTipoEdad
             let edad = this.isNull(this.ingreso.Edad)? 0: parseInt(this.ingreso.Edad)
@@ -297,7 +355,20 @@ export default {
             }
             return ''
         },
-
+        onlyNumber(event) {
+            const charCode = event.which || event.keyCode;
+            
+            // Teclas permitidas para todos los campos
+            const commonAllowedKeys = [
+                46, // . y /
+                48,49,50,51,52,53,54,55,56,57  // números 0-9
+            ];
+            
+            // Bloquear cualquier otra tecla no permitida
+            if (!commonAllowedKeys.includes(charCode)) {
+                event.preventDefault();
+            }
+        },
         rangeArr(vn) {
             let range = []
             if(vn){

@@ -61,7 +61,8 @@
                 <v-col cols="12" sm="6" md="3">
                     <v-select dense outlined multiple
                         :items="meta.fuaEstados"
-                        label="Estado" clearable
+                        label="Estado"
+                        clearable
                         v-model="form.Estado"
                         hide-details="auto"
                         :error="form.errors.has('Estado')"
@@ -69,6 +70,7 @@
                         @keyup.enter="getData()"
                     ></v-select>
                 </v-col>
+
                 <!-- Desde -->
                 <v-col cols="6" sm="6" md="3">
                     <v-text-field dense outlined clearable
@@ -94,8 +96,21 @@
                     ></v-text-field>
                 </v-col>
 
+                <!-- Envio (estado) -->
+                <v-col cols="12" sm="6" md="3">
+                    <v-select dense outlined clearable
+                        :items="estadosEnvio"
+                        label="Envío"
+                        v-model="form.EstadoEnvio"
+                        hide-details="auto"
+                        :error="form.errors.has('EstadoEnvio')"
+                        :error-messages="form.errors.get('EstadoEnvio')"
+                        @keyup.enter="getData()"
+                    ></v-select>
+                </v-col>
+                
                 <!-- FormatoManual -->
-                <v-col cols="6" sm="4" md="2">
+                <v-col cols="6" sm="auto">
                     <v-checkbox dense outlined
                         true-value="1"
                         false-value="0"
@@ -107,9 +122,15 @@
                     ></v-checkbox>
                 </v-col>
 
-                <v-col cols="2" md="1" sm="2" class="text-left">
-                    <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
+                <v-col cols="2" md="1" sm="1" class="text-left">
+                    <v-btn fab small class="primary ml-2" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
                 </v-col>
+                <!-- <v-col cols="2" sm="6" md="3">
+                    <v-btn class="primary" @click="getData()">
+                        <v-icon left>mdi-magnify</v-icon>
+                        BUSCAR
+                    </v-btn>
+                </v-col> -->
                 <v-col cols="12" class="mb-2 mt-2">
                     <v-data-table
                         :headers="headers"
@@ -129,9 +150,20 @@
                         </template>
 
                         <template v-slot:[`item.Estado`]="{ item }" >
+
                             <v-chip x-small dark
                                 :color="item.Estado.Color"
                             >{{item.Estado.Descripcion}}</v-chip>
+
+                            <v-chip x-small dark label outlined
+                                color="yellow darken-4"
+                                v-if="item.IdPaqueteActual"
+                            >PAQ ID: {{item.IdPaqueteActual}}</v-chip>
+
+                        </template>
+
+                        <template v-slot:[`item.EstadoEnvio`]="{ item }" >
+                            <FuaSendStatus :status-value="item.EstadoEnvio" />
                         </template>
 
                         <template v-slot:[`item.actions`]="{ item, index }" >
@@ -232,10 +264,12 @@
 
 <script>
 import IframeVideo from './IframeVideo.vue'
+import FuaSendStatus from './FuaSendStatus.vue'
 
 export default {
     components: {
         IframeVideo,
+        FuaSendStatus,
     },
 
     data() {
@@ -256,22 +290,25 @@ export default {
                 Estado: null,
                 FormatoManual: 0,
                 IdServicio: null,
-                IdDigitador: null
+                IdDigitador: null,
+                EstadoEnvio: null,
             }),
 
             headers: [
                 { text: 'ID', value: 'IdFua', align: 'center' },
-                { text: 'Fecha', value: 'FechaAtencion', align: 'center' },
+                { text: 'Fecha Atención', value: 'FechaAtencion', align: 'center' },
                 { text: 'Lote', value: 'Lote', align: 'center' },
                 { text: 'Correlativo', value: 'Correlativo', align: 'center' },
                 { text: 'Servicio', value: 'CodigoPrestacion', align: 'center' },
                 { text: 'Periodo', value: 'Periodo', align: 'center' },
-                { text: 'Cuenta', value: 'Cuentas', align: 'center' },
+                { text: 'N° Cuenta', value: 'Cuentas', align: 'center' },
                 { text: 'Mes', value: 'Mes', align: 'center' },
                 { text: 'Asegurado', value: 'Asegurado' },
                 { text: 'Fecha Creación', value: 'FechaRegistro', align: 'center' },
                 { text: 'Digitador', value: 'Digitador' },
                 { text: 'Estado', value: 'Estado', align: 'center' },
+                { text: 'Envío', value: 'EstadoEnvio', align: 'center' },
+                { text: 'Auditor', value: 'Auditor', align: 'center' },
                 { text: 'Acciones', value: 'actions', width: 100, align: 'center' },
             ],
 
@@ -290,6 +327,13 @@ export default {
                 { text: 'Asegurado', value: 'Asegurado' },
                 { text: 'Correlativo', value: 'Correlativo' },
                 { text: 'ID FUA', value: 'IdFua' },
+            ],
+
+            estadosEnvio: [
+                'PENDIENTE',
+                'PROCESANDO',
+                'OBSERVADO',
+                'ACEPTADO',
             ],
 
             /*fuaEstados: [

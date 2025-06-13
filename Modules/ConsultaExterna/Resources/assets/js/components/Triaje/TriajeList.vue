@@ -14,7 +14,7 @@
                         <!-- Buscar -->
                         <v-col cols="12" sm="6" md="4">
                             <v-text-field dense outlined
-                                type="search"
+                                type="search" clearable
                                 label="Buscar filtro"
                                 v-model="form.BuscarTexto"
                                 hide-details="auto"
@@ -138,7 +138,7 @@ export default {
         return {
             icon: 'mdi-heart-pulse',
 
-            title: 'CE - TRIAJE',
+            title: 'TRIAJE - CE',
 
             loading: false,
 
@@ -152,12 +152,12 @@ export default {
 
             headers: [
                 { text: 'N° Cuenta', value: 'IdCuenta', align: 'center' },
-                { text: 'Fecha', value: 'TriajeFecha', align: 'center' },
+                { text: 'Fecha Registro', value: 'TriajeFecha', align: 'center' },
                 { text: 'N° Historia Clínica', value: 'NumeroHistoria', align: 'center' },
                 { text: 'N° Archivo', value: 'NumeroArchivo', align: 'center' },
                 { text: 'Paciente', value: 'NombrePaciente' },
                 { text: 'Consultorio', value: 'ServicioIngreso' },
-                { text: 'Tipo Financiamiento', value: 'FuenteFinanciamiento', align: 'center' },
+                { text: 'Financiamiento', value: 'FuenteFinanciamiento', align: 'center' },
                 { text: 'Acciones', value: 'actions', width: 100, align: 'center' },
             ],
 

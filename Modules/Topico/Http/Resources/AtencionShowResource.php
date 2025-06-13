@@ -1,0 +1,85 @@
+<?php
+
+namespace Modules\Topico\Http\Resources;
+
+use App\SIGH\Models\Common\Paciente;
+use App\SIGH\Models\Maestra\TipoServicio;
+use Illuminate\Http\Resources\Json\JsonResource;
+use Modules\ConsultaExterna\Http\Resources\EgresoResource;
+use Modules\ConsultaExterna\Http\Resources\AtencionDiagnosticoResource;
+use Modules\ConsultaExterna\Http\Resources\AtencionFuaResource;
+use Modules\ConsultaExterna\Http\Resources\AtencionHistoriaCeResource;
+use Modules\ConsultaExterna\Http\Resources\AtencionProcedimientoResource;
+use Modules\Emergencia\Http\Resources\PacienteShowResource;
+use Modules\His\Http\Resources\OtraActividadResource;
+
+class AtencionShowResource extends JsonResource
+{
+    public function toArray($request)
+    {
+        return [
+            'IdAtencion' => $this->IdAtencion,
+            'IdPaciente' => $this->IdPaciente,
+            'IdCuenta' => $this->IdCuenta,
+            'IdTipoServicio' => $this->IdTipoServicio,
+            'IdOrigenAtencion' => $this->IdOrigenAtencion,
+            'IdServicioIngreso' => $this->IdServicioIngreso,
+            'IdEstado' => $this->idEstadoAtencion,
+            'IdEstadoCuenta' => $this->Cuenta->IdEstado,
+            'IdPuntoCargaSI' => $this->ServicioIngreso->PuntoCarga->IdPuntoCarga,
+            'FechaHoraIngreso' => $this->FechaHoraIngreso,
+            'FechaHoraEgreso' => $this->FechaHoraEgreso,
+            'IdMedicoIngreso' => $this->IdMedicoIngreso,
+            'Edad' => $this->Edad,
+            'IdTipoEdad' => $this->IdTipoEdad,
+            'IdCamaIngreso' => $this->IdCamaIngreso,
+            'IdTipoGravedad' => $this->IdTipoGravedad,
+            'RecienNacido' => $this->DatosAdicionales->RecienNacido,
+            'NombreAcompaniante' => $this->DatosAdicionales->NombreAcompaniante,
+            'EdadText' => $this->EdadText,
+            'TieneAlta' => $this->TieneAlta,
+
+            // FINANCIAMIENTO
+            'IdFuenteFinanciamiento' => $this->idFuenteFinanciamiento,
+            'IdTipoFinanciamiento' => $this->idTipoFinanciamiento,
+            'IdFormaPago' => $this->IdFormaPago,
+            'CodigoPrestacion' => $this->DatosAdicionales->FuaCodigoPrestacion,
+            'IdSiaSis' => $this->DatosAdicionales->IdSiaSis,
+            'CodigoEstablAdscripcion' => null,
+
+            // Control
+            'IdEspecialidad' => $this->IdEspecialidadMedico,
+
+            // RELACIONES
+            'TipoServicio' => $this->TipoServicio->Descripcion,
+            'Origen' => $this->origen->Descripcion,
+            'ServicioIngreso' => $this->ServicioIngreso->Nombre,
+            'MedicoIngreso' => needle($this->medicoIngreso->empleado)->ApellidosNombres,
+            'FuenteFinanciamiento' => $this->fuenteFinanciamiento->Descripcion,
+            'TipoFinanciamiento' => $this->tipoFinanciamiento->Descripcion,
+            'CodigoAsegurado' => $this->DatosAdicionales->SisFiliacion->CodigoAsegurado,
+            'IdFua' => $this->Fua->IdFua?? null,
+            'IdEstadoFua' => $this->Fua->IdEstado?? null,
+            'EstadoCuenta' => $this->Cuenta->Estado->Descripcion,
+            'EstadoCuentaColor' => $this->Cuenta->Estado->Color,
+            'Fua' => new AtencionFuaResource($this->Fua),
+
+            'Paciente' => new PacienteShowResource($this->Paciente),
+            'IdTipoCondicionAlEstab' => $this->IdTipoCondicionALEstab? : Paciente::calCondEstab($this->IdPaciente, $this->FechaHoraIngreso, $this->IdAtencion),
+            'IdTipoCondicionAlServicio' => $this->IdTipoCondicionAlServicio ? : Paciente::calCondServ($this->IdPaciente, $this->FechaHoraIngreso, $this->IdAtencion, $this->IdServicioIngreso),
+            'Egreso' => new EgresoResource($this),
+            'Motivo' => $this->topicoMotivo->Motivo ?? null,
+            'Diagnosticos' => AtencionDiagnosticoResource::collection($this->AtencionDiagnosticos),
+            'Procedimientos' => AtencionProcedimientoResource::collection($this->Procedimientos),
+
+            //OTRAS ACTIVIDADES HIS
+            'OtrasActividades' => OtraActividadResource::collection($this->OtrasActividades),
+            'HisProgramas'=> $this->ServicioIngreso->HisProgramas,
+
+            //para firma
+            'IdReporteTopico' => $this->ReporteTopico->Firmado? $this->ReporteTopico->IdDoc: null,
+            'ReporteTopico' => new ReporteTopicoResource($this),
+
+        ];
+    }
+}

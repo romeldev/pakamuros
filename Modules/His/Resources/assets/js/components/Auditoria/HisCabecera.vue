@@ -1,15 +1,16 @@
 <template>
-    <v-row class="ma-1">
+    <v-row class="mt-1">
 
         <!-- De la Institución Prestadora de Servicios de Salud (IPRESS) -->
         <v-col cols="12">
             <v-card outlined>
-                <v-card-subtitle>
+                <v-card-subtitle class="d-flex py-1">
                     <b>DATOS DE LA CITA</b>
                 </v-card-subtitle>
+                <v-divider class="ma-0"></v-divider>
                 <v-card-text>
-                    <v-row>
-                        <v-col cols="12" md="6">
+                    <v-row dense>
+                        <v-col cols="12" sm="8" md="6">
                             <v-text-field dense outlined
                                 label="Establecimiento"
                                 v-model="form.Establecimiento"
@@ -19,10 +20,10 @@
                                 :readonly="readonly"
                             ></v-text-field>
                         </v-col>
-                        <v-col cols="12" md="3"><!-- datetime-local -->
+                        <v-col cols="12" sm="4" md="3"><!-- datetime-local -->
                             <v-text-field dense outlined
                                 type="date"
-                                label="Fecha Atencion"
+                                label="Fecha Atención"
                                 v-model="form.FechaIngreso"
                                 hide-details="auto"
                                 :error="form.errors.has('FechaIngreso')"
@@ -30,9 +31,9 @@
                                 :readonly="readonly"
                             ></v-text-field>
                         </v-col>
-                        <v-col cols="12" md="3">
+                        <v-col cols="12" sm="6" md="3">
                             <v-text-field dense outlined
-                                label="Numero Afiliación"
+                                label="N° Afiliación"
                                 v-model="form.NumeroAfiliacion"
                                 hide-details="auto"
                                 :error="form.errors.has('NumeroAfiliacion')"
@@ -40,7 +41,7 @@
                                 :readonly="readonly"
                             ></v-text-field>
                         </v-col>
-                        <v-col cols="12" md="2">
+                        <v-col cols="6" sm="3" md="2">
                             <v-text-field dense outlined
                                 label="Edad"
                                 v-model="form.Edad"
@@ -50,7 +51,7 @@
                                 :readonly="readonly"
                             ></v-text-field>
                         </v-col>
-                        <v-col cols="12" md="2">
+                        <v-col cols="6" sm="3" md="2">
                             <v-select dense outlined
                                 label="Tipo Edad"
                                 :items="meta.tiposEdad"
@@ -62,7 +63,7 @@
                             ></v-select>
                         </v-col>
 
-                        <v-col cols="12" md="2">
+                        <v-col cols="12" sm="4" md="2">
                             <v-select dense outlined
                                 label="Financiador"
                                 :items="meta.financiadores"
@@ -73,7 +74,7 @@
                                 :readonly="readonly"
                             ></v-select>
                         </v-col>
-                        <v-col cols="12" md="3">
+                        <v-col cols="6" sm="4" md="3">
                             <v-select dense outlined
                                 label="Condición Estab"
                                 :items="meta.condiciones"
@@ -84,9 +85,9 @@
                                 :readonly="readonly"
                             ></v-select>
                         </v-col>
-                        <v-col cols="12" md="3">
+                        <v-col cols="6" sm="4" md="3">
                             <v-select dense outlined
-                                label="Condición Serv."
+                                label="Condición Serv"
                                 :items="meta.condiciones"
                                 v-model="form.IdTipoCondicionAlServicio"
                                 hide-details="auto"
@@ -96,28 +97,30 @@
                             ></v-select>
                         </v-col>
 
-                        <!--v-col cols="12" md="2"--><!-- no obligatorio-->
-                            <!--v-text-field dense outlined
-                                type="date"
-                                label="Fecha última regla"
-                                v-model="form.FechaAtencion"
-                                hide-details="auto"
-                                :error="form.errors.has('FechaAtencion')"
-                                :error-messages="form.errors.get('FechaAtencion')"
-                                :readonly="readonly"
-                            ></v-text-field>
-                        </v-col-->
-
-                        <!--v-col cols="12" md="3">< no obligatorio>
-                            <v-select dense outlined
+                        <v-col cols="12" md="3" v-if="form.IdSexo == 2">
+                            <v-select dense outlined clearable
                                 label="Condición Gestante"
-                                v-model="form.FechaAtencion"
+                                :items="meta.condicionesGestante"
+                                v-model="form.IdCondicionGestante"
                                 hide-details="auto"
-                                :error="form.errors.has('FechaAtencion')"
-                                :error-messages="form.errors.get('FechaAtencion')"
+                                :error="form.errors.has('IdCondicionGestante')"
+                                :error-messages="form.errors.get('IdCondicionGestante')"
                                 :readonly="readonly"
                             ></v-select>
-                        </v-col-->
+                        </v-col>
+
+                        <v-col cols="12" md="2" v-if="form.IdSexo == 2">
+                            <v-text-field dense outlined clearable
+                                type="date"
+                                label="Fecha última regla"
+                                v-model="form.FechaUltimaRegla"
+                                hide-details="auto"
+                                :error="form.errors.has('FechaUltimaRegla')"
+                                :error-messages="form.errors.get('FechaUltimaRegla')"
+                                :readonly="readonly"
+                            ></v-text-field>
+                        </v-col>
+
                     </v-row>
                 </v-card-text>
             </v-card>
@@ -126,15 +129,16 @@
         <!-- Datos del asegurado -->
         <v-col cols="12" md="12">
             <v-card outlined>
-                <v-card-subtitle>
+                <v-card-subtitle class="d-flex py-1">
                     <b>DATOS DEL PACIENTE</b>
                 </v-card-subtitle>
+                <v-divider class="ma-0"></v-divider>
                 <v-card-text>
-                    <v-row>
-                        <v-col cols="12" sm="3">
+                    <v-row dense>
+                        <v-col cols="12" sm="4" md="3">
                             <v-select dense outlined
                                 :items="meta.tiposDocumento"
-                                label="Tipo Doc."
+                                label="Tipo Documento"
                                 v-model="form.IdTipoDoc"
                                 hide-details="auto"
                                 :error="form.errors.has('IdTipoDoc')"
@@ -143,7 +147,7 @@
                                 @change="changeTipoDoc"
                             ></v-select>
                         </v-col>
-                        <v-col cols="12" sm="3">
+                        <v-col cols="6" sm="4" md="3">
                             <v-text-field dense outlined
                                 label="N° Documento"
                                 v-model="form.NroDocumento"
@@ -153,7 +157,7 @@
                                 :readonly="readonly"
                             ></v-text-field>
                         </v-col>
-                        <v-col cols="12" sm="3">
+                        <v-col cols="6" sm="4" md="3">
                             <v-text-field dense outlined
                                 label="N° Historia"
                                 v-model="form.NroArchivo"
@@ -163,7 +167,7 @@
                                 :readonly="readonly"
                             ></v-text-field>
                         </v-col>
-                        <v-col cols="12" sm="3">
+                        <v-col cols="12" sm="4" md="3">
                             <v-select dense outlined
                                 :items="meta.tiposSexo"
                                 label="Sexo"
@@ -175,7 +179,7 @@
                             ></v-select>
                         </v-col>
 
-                         <v-col cols="12" sm="6">
+                         <v-col cols="12" sm="8" md="3">
                             <v-text-field dense outlined
                                 label="Apellidos y Nombres"
                                 v-model="form.Paciente"
@@ -186,7 +190,7 @@
                             ></v-text-field>
                         </v-col>
 
-                        <v-col cols="12" sm="3">
+                        <v-col cols="6" sm="4" md="3">
                             <v-select dense outlined
                                 :items="meta.etnias"
                                 label="Etnia"
@@ -198,10 +202,10 @@
                             ></v-select>
                         </v-col>
 
-                        <v-col cols="12" sm="3">
+                        <v-col cols="6" sm="4" md="3">
                             <v-text-field dense outlined
                                 type="date"
-                                label="F.Nacimiento"
+                                label="F. Nacimiento"
                                 v-model="form.FechaNacimiento"
                                 hide-details="auto"
                                 :error="form.errors.has('FechaNacimiento')"
@@ -209,10 +213,10 @@
                                 :readonly="readonly"
                             ></v-text-field>
                         </v-col>
-                        <v-col cols="12" sm="3">
+                        <v-col cols="12" sm="4" md="3">
                             <v-select dense outlined
                                 :items="meta.paises"
-                                label="Pais"
+                                label="País"
                                 v-model="form.IdPais"
                                 hide-details="auto"
                                 :error="form.errors.has('IdPais')"
@@ -221,7 +225,7 @@
                             ></v-select>
                         </v-col>
 
-                        <v-col cols="12" md="9">
+                        <v-col cols="12" sm="12" md="9">
                             <v-text-field dense outlined
                                 label="Establecimiento"
                                 v-model="form.Establecimiento"
@@ -237,13 +241,14 @@
             </v-card>
         </v-col>
         <!-- PERSONAL QUE ATIENDE -->
-        <v-col cols="12" sm="6">
+        <v-col cols="12" sm="12" md="6">
             <v-card outlined>
-                <v-card-subtitle>
+                <v-card-subtitle class="d-flex py-1">
                     <b>PERSONAL QUE ATIENDE</b>
                 </v-card-subtitle>
+                <v-divider class="ma-0"></v-divider>
                 <v-card-text>
-                    <v-row>
+                    <v-row dense>
                         <v-col cols="12" sm="8">
                             <BuscadorMedico @selected="selectedAtiende" ref="buscadorMedico" :medico="dataAtiende" :disabled="readonly"/>
                         </v-col>
@@ -270,7 +275,7 @@
                                 @change="changeTipoDoc"
                             ></v-select>
                         </v-col>
-                        <v-col cols="12" sm="6">
+                        <v-col cols="6" sm="6">
                             <v-text-field dense outlined
                                 label="N° Documento"
                                 v-model="form.PersonalAtiende.NumeroDocumento"
@@ -280,10 +285,10 @@
                                 :readonly="readonly"
                             ></v-text-field>
                         </v-col>
-                        <v-col cols="12" sm="6">
+                        <v-col cols="6" sm="6">
                             <v-text-field dense outlined
                                 type="date"
-                                label="F.Nacimiento"
+                                label="F. Nacimiento"
                                 v-model="form.PersonalAtiende.FechaNacimiento"
                                 hide-details="auto"
                                 :error="form.errors.has('PersonalAtiende.FechaNacimiento')"
@@ -316,7 +321,7 @@
                         <v-col cols="12" sm="6">
                             <v-autocomplete dense outlined
                                 :items="meta.condicionesEmpleado"
-                                label="Condición"
+                                label="Condición Laboral"
                                 v-model="form.PersonalAtiende.IdCondicion"
                                 hide-details="auto"
                                 :error="form.errors.has('PersonalAtiende.IdCondicion')"
@@ -330,13 +335,14 @@
         </v-col>
 
          <!-- PERSONAL QUE REGISTRA -->
-         <v-col cols="12" sm="6">
+         <v-col cols="12" sm="12" md="6">
             <v-card outlined>
-                <v-card-subtitle>
+                <v-card-subtitle class="d-flex py-1">
                     <b>PERSONAL QUE REGISTRA</b>
                 </v-card-subtitle>
+                <v-divider class="ma-0"></v-divider>
                 <v-card-text>
-                    <v-row>
+                    <v-row dense>
                         <v-col cols="12" sm="8">
                             <BuscadorEmpleado ref="BuscadorEmpleado" @selected="selectedRegistra" :empleado="dataRegistra" :disabled="readonly"/>
                         </v-col>
@@ -354,7 +360,7 @@
                         <v-col cols="12" sm="6">
                             <v-select dense outlined
                                 :items="meta.tiposDocumento"
-                                label="Tipo Doc."
+                                label="Tipo Documento"
                                 v-model="form.PersonalRegistra.IdTipoDocumento"
                                 hide-details="auto"
                                 :error="form.errors.has('PersonalRegistra.IdTipoDocumento')"
@@ -363,7 +369,7 @@
                                 @change="changeTipoDoc"
                             ></v-select>
                         </v-col>
-                        <v-col cols="12" sm="6">
+                        <v-col cols="6" sm="6">
                             <v-text-field dense outlined
                                 label="N° Documento"
                                 v-model="form.PersonalRegistra.NumeroDocumento"
@@ -373,10 +379,10 @@
                                 :readonly="readonly"
                             ></v-text-field>
                         </v-col>
-                        <v-col cols="12" sm="6">
+                        <v-col cols="6" sm="6">
                             <v-text-field dense outlined
                                 type="date"
-                                label="F.Nacimiento"
+                                label="F. Nacimiento"
                                 v-model="form.PersonalRegistra.FechaNacimiento"
                                 hide-details="auto"
                                 :error="form.errors.has('PersonalRegistra.FechaNacimiento')"
@@ -409,7 +415,7 @@
                         <v-col cols="12" sm="6">
                             <v-select dense outlined
                                 :items="meta.condicionesEmpleado"
-                                label="Condición"
+                                label="Condición Laboral"
                                 v-model="form.PersonalRegistra.IdCondicion"
                                 hide-details="auto"
                                 :error="form.errors.has('PersonalRegistra.IdCondicion')"

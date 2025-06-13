@@ -116,25 +116,42 @@ class ReporteController extends Controller
         $hastaFecha = Carbon::parse($request->hastaFecha);
 
         $triajes = Triaje::with([
-            'Atencion.Paciente',
+            'ingreso',
             'Ingreso.Usuario',
             'Ingreso.SisFiliacion',
             'Servicio',
             'Usuario',
+            'atencion',
             'TriajeDiagnosticos.Diagnostico',
             'TriajeDiagnosticos.SubclasificacionDx',
             'TriajeDiagnosticos.OrdenDx',
         ])
         ->where('FechaCreacion', '>=', $desdeFecha->format('d-m-Y H:i'))
         ->where('FechaCreacion', '<=', $hastaFecha->format('d-m-Y H:i'))
-        ->orderBy('FechaCreacion')
+        ->when($request->BuscarPor == 'ApellidosNombres' && $request->BuscarTexto, function($q) use ($request) {
+                $q->whereHas('ingreso', function($subQuery) use ($request) {
+                    $value = str_replace(' ', '', $request->BuscarTexto);
+                    $subQuery->whereRaw("REPLACE(CONCAT(ApellidoPaterno, ApellidoMaterno, Nombres), ' ', '') LIKE ?", ["%{$value}%"]);
+                });
+            })
+            ->when($request->BuscarPor == 'NroDocumento' && $request->BuscarTexto, function($q) use ($request) {
+                $q->whereHas('ingreso', function($subQuery) use ($request) {
+                    $subQuery->where('NroDocumento', 'like', '%' . $request->BuscarTexto . '%');
+                });
+            })
+            ->when($request->BuscarPor == 'NroCuenta' && $request->BuscarTexto, function($q) use ($request) {
+                $q->whereHas('atencion', function($subQuery) use ($request) {
+                    $subQuery->where('IdCuentaAtencion', 'like', '%' . $request->BuscarTexto . '%');
+                });
+            })
+        ->orderByDesc('FechaCreacion')
         ->get();
 
         if($request->format=='pdf'){
             $view = view('emergencia::reports.ingresos', ['triajes' => $triajes]);
             // return $view;
 
-            return Excel::download(new TriajeExport($view), 'triajes.xlsx');
+            return Excel::download(new TriajeExport($view), 'Triajes_Emergencia.xlsx');
 
         }else {
             return ReporteTriajeResource::collection($triajes);
@@ -172,7 +189,10 @@ class ReporteController extends Controller
                                 'estancias.servicio:IdServicio,Nombre',
                                 'estancias.diagnostico:IdDiagnostico,Descripcion,CodigoCIE10',
                                 'estancias.medicoEnvia.empleado:IdEmpleado,ApellidoPaterno,ApellidoMaterno,Nombres',
-                                'estancias.medicoRecibe.empleado:IdEmpleado,ApellidoPaterno,ApellidoMaterno,Nombres'
+                                'estancias.medicoRecibe.empleado:IdEmpleado,ApellidoPaterno,ApellidoMaterno,Nombres',
+                                'fua',
+                                'paciente.ultimoMovimiento.destino:IdServicio,Nombre',
+                                'paciente.ultimoMovimiento.empleadoArchivo:IdEmpleado,ApellidoPaterno,ApellidoMaterno,Nombres',
                             ])
                     ->where('idEstadoAtencion','!=',0)
                     ->when($request->BuscarPor=='NroCuenta' && $request->BuscarTexto, function($q){
@@ -220,17 +240,12 @@ class ReporteController extends Controller
                         }
                     })
                     //->where('EsPacienteExterno', '<>', 1)
-                    
-                    ->when(($request->fecha_desde || $request->fecha_hasta), function($q) use ($request, $parametroFecha) {
-                        if ($request->fecha_desde && $request->fecha_hasta) {
-                            $q->whereDate($parametroFecha, '>=', $request->fecha_desde)
-                            ->whereDate($parametroFecha, '<=', $request->fecha_hasta);
-                        }else if($request->desde){
-                            $q->whereDate($parametroFecha, '>=', $request->fecha_desde);
-                        }else $q->whereDate($parametroFecha, '<=', $request->fecha_hasta);
-                        
+                    ->when($request->fecha_desde, function($q, $value) use ($parametroFecha){
+                        $q->whereDate($parametroFecha, '>=', $value);
+                    })
+                    ->when($request->fecha_hasta, function($q, $value) use ($parametroFecha){
+                        $q->whereDate($parametroFecha, '<=', $value);
                     });
-                    
         return $data;
 
     }
@@ -321,15 +336,11 @@ class ReporteController extends Controller
                                     ', [$value]);
                                 });
                             })
-                            ->when(($request->FechaDesde || $request->FechaHasta), function ($q) use ($request) {
-                                if ($request->FechaDesde && $request->FechaHasta) {
-                                    $q->whereDate('FechaRegistro', '>=', $request->FechaDesde)
-                                        ->whereDate('FechaRegistro', '<=', $request->FechaHasta);
-                                } elseif ($request->FechaDesde) {
-                                    $q->whereDate('FechaRegistro', '>=', $request->FechaDesde);
-                                } else {
-                                    $q->whereDate('FechaRegistro', '<=', $request->FechaHasta);
-                                }
+                            ->when($request->FechaDesde, function($q, $value){
+                                $q->whereDate('FechaRegistro', '>=', $value);
+                            })
+                            ->when($request->FechaHasta, function($q, $value){
+                                $q->whereDate('FechaRegistro', '<=', $value);
                             });
                                 
                     

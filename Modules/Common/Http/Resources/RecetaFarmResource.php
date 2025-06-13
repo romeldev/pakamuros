@@ -44,6 +44,9 @@ class RecetaFarmResource extends JsonResource
                     'Frecuencia' => $detalle->FrecuenciaModel->Descripcion,
                     'Observaciones' => $detalle->observaciones,
                     'IdDiagnostico' => $detalle->idDiagnostico,
+                    //new
+                    'Dx' => $detalle->diagnostico->CodigoCIE10,
+                    'NombreDx' => $detalle->diagnostico->Descripcion,
 
                     'IdVia' => $detalle->IdViaAdministracion,
                     'Via'   => $detalle->Via->Descripcion,
@@ -57,6 +60,9 @@ class RecetaFarmResource extends JsonResource
 
                     'TipoProducto' => $detalle->Item->TipoProducto,
                     'DosisUnitaria' => $detalle->DosisUnitaria,
+                    'DosisUnitariaAnestesiologo' => is_string($detalle->DosisUnitariaAnestesiologo)
+                        ? array_map('trim', explode(',', $detalle->DosisUnitariaAnestesiologo))
+                        : ($detalle->DosisUnitariaAnestesiologo ?? []),
 
                     'UnidadMedida' => $detalle->UnidadMedida,
                     'IdUnidadMedidaDosis' => $detalle->IdUnidadMedidaDosis,

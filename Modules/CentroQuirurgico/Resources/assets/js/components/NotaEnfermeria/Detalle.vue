@@ -170,8 +170,8 @@ export default {
             this.getData();
         },
         async cerrarnotaenfermeria() {
-            console.log('Holacerrar')
-            console.log('DescripcionEvol:', this.form);
+            // console.log('Holacerrar')
+            // console.log('DescripcionEvol:', this.form);
             if (!this.form.DatosSubjetivos) {
                 this.$toast('error', 'Registrar Datos Subjetivos');
                 return;
@@ -186,7 +186,7 @@ export default {
         },
 
         async addRegSanitario(tipo) {
-            console.log('tipotipo===>', tipo)
+          //  console.log('tipotipo===>', tipo)
             if (tipo == 'subjetivos') {
                 this.saveSubjetivo();
             }
@@ -203,8 +203,8 @@ export default {
 
         },
         editDescripcion(tipo, item) {
-            console.log('tipotipoeditar===>', tipo)
-            console.log('itemeditar===>', item)
+            // console.log('tipotipoeditar===>', tipo)
+            // console.log('itemeditar===>', item)
         },
 
 
@@ -212,7 +212,7 @@ export default {
             let txtDatosSubjetivos = this.form.DatosSubjetivos;
             let idnota = this.form.IdNota;
             let campo = 'DatosSubjetivos';
-            console.log('datossubjetivos', txtDatosSubjetivos)
+          //  console.log('datossubjetivos', txtDatosSubjetivos)
             try {
                 let response = await axios.post(`/cqx/actualizar_notas_null/${idnota}`,
                     {
@@ -220,7 +220,7 @@ export default {
                         campo: campo
                     }
                 );
-                console.log('responseresponseresponse===>', response);
+            //    console.log('responseresponseresponse===>', response);
                 (response.data.msms == 'success')
                 this.$toast('success', 'Datos Subjetivos Registrado!')
                 this.$emit('submited', { action: this.action, item: { idnota, txtDatosSubjetivos }, index: this.index });
@@ -239,7 +239,7 @@ export default {
                         campo: campo
                     }
                 );
-                console.log('responseresponseresponse===>', response);
+             //   console.log('responseresponseresponse===>', response);
                 (response.data.msms == 'success')
                 this.$toast('success', 'Datos Subjetivos Registrado!')
                 this.$emit('submited', { action: this.action, item: { idnota, txtDatosObjetivos }, index: this.index });
@@ -258,7 +258,7 @@ export default {
                         campo: campo
                     }
                 );
-                console.log('responseresponseresponse===>', response);
+              //  console.log('responseresponseresponse===>', response);
                 (response.data.msms == 'success')
                 this.$toast('success', 'Apreciacion Registrado!')
                 this.$emit('submited', { action: this.action, item: { idnota, txtapreciacion }, index: this.index });
@@ -277,7 +277,7 @@ export default {
                         campo: campo
                     }
                 );
-                console.log('responseresponseresponse===>', response);
+             //   console.log('responseresponseresponse===>', response);
                 (response.data.msms == 'success')
                 this.$toast('success', 'Plan preanestesica Registrado!')
                 this.$emit('submited', { action: this.action, item: { idnota, txtplan }, index: this.index });
@@ -302,7 +302,7 @@ export default {
             } else {
                 this.validarbtnvereditar = false
             }
-            console.log('editoooooo==>', item.IdResponsable)
+           // console.log('editoooooo==>', item.IdResponsable)
             this.form.FechaApertura = item.FechaApertura
             this.form.DatosSubjetivos = item.DatosSubjetivos;
             this.form.DatosObjetivos = item.DatosObjetivos;

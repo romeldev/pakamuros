@@ -1,9 +1,10 @@
 <template>
     <v-card outlined>
         <v-card-subtitle class="d-flex py-2">
+            <v-icon size="20" left>mdi-tools</v-icon>
             <b>PROCEDIMIENTOS</b>
-            <v-btn x-small rounded class="primary ml-3" @click="openBuscarProcedimiento()">
-                Buscar
+            <v-btn x-small rounded class="primary ml-2" v-if="!readonly" @click="openBuscarProcedimiento()">
+                <v-icon left x-small>mdi-magnify</v-icon><span class="ml-n2">Buscar</span>
             </v-btn>
         </v-card-subtitle>
         <v-card-text class="pa-0">
@@ -16,8 +17,8 @@
                 hide-default-footer
             >
                 <template v-slot:[`item.actions`]="{ item }" >
-                    <v-btn @click="removeItem(item)" icon small>
-                        <v-icon>mdi-delete-empty-outline</v-icon>
+                    <v-btn @click="removeItem(item)" icon :disabled="readonly" x-small>
+                        <v-icon color="error">mdi-delete</v-icon>
                     </v-btn>
                 </template>
             </v-data-table>
@@ -42,16 +43,18 @@ export default {
         form: {
             type: Object,
             required: true
-        }
+        },
+        readonly: { type: Boolean, default: false },
+        clearable: { type: Boolean, default: false },
     },
 
     data() {
         return {
             headers: [
-                { text: 'Codigo', value: 'Codigo' },
-                { text: 'Descripcion', value: 'Descripcion' },
-                { text: 'Grupo', value: 'Grupo' },
-                { text: '', value: 'actions', width: 60, align: 'right' }
+                { text: 'Código', value: 'Codigo', align: 'center' },
+                { text: 'Descripción', value: 'Descripcion' },
+                { text: 'Grupo', value: 'Grupo', align: 'center' },
+                { text: 'Acciones', value: 'actions', width: 60, align: 'center' }
             ],
         }
     },

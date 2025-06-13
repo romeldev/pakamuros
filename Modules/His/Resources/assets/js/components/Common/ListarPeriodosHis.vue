@@ -1,7 +1,7 @@
 <template>
     <v-dialog
         v-model="dialog"
-        scrollable width="520"
+        scrollable width="600"
         persistent
     >
         <v-card :loading="loadingMeta">
@@ -9,16 +9,19 @@
                 <v-icon left>{{ icon }}</v-icon>
                 <span>{{ title }}</span>
                 <v-spacer></v-spacer>
-                <v-btn icon @click="dialog=false">
+                <v-btn dark fab x-small color="error" @click="dialog=false">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-            <v-card-text>
+            <v-divider class="ma-0"></v-divider>
+            <v-card-text class="pt-3">
                 <v-data-table dense
                     :items-per-page="10"
                     :headers="headers"
                     :items="items"
                     :loading="loading"
+                    disable-sort
+                    class="elevation-2 rounded"
                 >
                 <template v-slot:[`item.mes`]="{ item }">
                     {{ meses[item.mes] }}
@@ -40,14 +43,14 @@ export default {
 
     data() {
         return {
-            title: 'Listado de Periodos',
+            title: 'LISTADO DE PERIODOS',
             icon: 'mdi-calendar-blank-multiple',
             apiResource: '/his/HISMINSA/listar-periodos',
 
             items: [],
 
             headers: [
-                { text: 'Año', value: 'anio' },
+                { text: 'Año', value: 'anio', align: 'center' },
                 { text: 'Mes', value: 'mes' },
             ],
 
@@ -55,7 +58,7 @@ export default {
                 1 : 'Enero',
                 2 : 'Febrero',
                 3 : 'Marzo',
-                4 : 'Abril,',
+                4 : 'Abril',
                 5 : 'Mayo',
                 6 : 'Junio',
                 7 : 'Julio',
@@ -85,9 +88,11 @@ export default {
             try {
                 this.loading = true
                 const {data} = await axios.get(`${this.apiResource}`)
-                if (data.codigo == '0000') {
+                if (data.success) {
                     this.items = data.periodos
                     this.items.sort((a, b) => b.anio - a.anio || b.mes - a.mes) 
+                }else {
+                    this.$toast('info', data.message)
                 }
                 
             } catch (error) {

@@ -19,7 +19,7 @@
                     <!-- Codigo -->
                     <v-col cols="12" sm="3">
                         <v-text-field dense
-                            label="Codigo"
+                            label="Código"
                             v-model="form.Codigo"
                             hide-details="auto"
                             :error="form.errors.has('Codigo')"
@@ -34,7 +34,7 @@
                     <!-- Diagnostico -->
                     <v-col cols="12" sm="9">
                         <v-text-field dense
-                            label="Diagnostico"
+                            label="Diagnóstico"
                             v-model="form.Diagnostico"
                             hide-details="auto"
                             :error="form.errors.has('IdDiagnostico')"

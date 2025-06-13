@@ -103,6 +103,7 @@ class DocumentController extends Controller
             //$factControl->fecha = $currentDate;
             $factControl->origen = isset($request->idFarmacia) ? 'FARMACIA' : 'CAJA';
             $TipoDetalle = isset($request->idFarmacia) ? 'B' : 'S';
+            $billDetalles = $this->buildBillDetails($detalles, $TipoDetalle);
             //FARMACIA
             if ($request->idFarmacia) {
                 $query = FactOrdenBien::query();
@@ -125,6 +126,7 @@ class DocumentController extends Controller
                 $farMov->idUsuario          = $ordenFarm->idUsuario;
                 $farMov->fechaCreacion      = $currentDateAlter;
                 $farMov->idEstadoMovimiento = 1;
+                $farMov->LockWeb            = 1;
                 $farMov->save();
                 /* DETALLES */
                 $prod_ids = array_column($detalles, 'IdProducto');
@@ -138,6 +140,8 @@ class DocumentController extends Controller
                     $saldos = $all_saldos->where('idProducto', $detalle['IdProducto']);
                     $detalle['saldos'] = $saldos;
                 }
+                //update bill details
+                // $billDetalles = $this->buildFarmBillDetails($detalles, $TipoDetalle);
                 //farmPreVentaModificar
                 $farmPreventa = FarmPreVenta::lockForUpdate()->find($idPreventa);
                 $farmPreventa->idEstadoPreVenta = 2;
@@ -257,8 +261,7 @@ class DocumentController extends Controller
                 }
             }
             //CajaComprobanteDetallesAgregar
-            $detalles = $this->buildDetails($detalles, $TipoDetalle);
-            $comprobante->detallesPago()->saveMany($detalles);
+            $comprobante->detallesPago()->saveMany($billDetalles);
             if ($sendApiFact) {
                 $job = new ComprobantePagoJob($comprobante->IdComprobantePago);
                 dispatch($job);
@@ -300,7 +303,7 @@ class DocumentController extends Controller
                 $farmMovDet->FechaVencimiento = $fechaVenc;
                 $farmMovDet->IdTipoSalidaBienInsumo = $saldo->IdTipoSalidaBienInsumo;
                 $farmMovDet->Item            = $itemNumber;
-                $farmMovDet->RegistroSanitario = $saldo->RegistroSanitario ?? 'S/R';
+                $farmMovDet->RegistroSanitario = $saldo->RegistroSanitario;
                 $farmMovDet->DocumentoNumero = $documentoNumero;
                 $itemNumber++;
                 if ($saldo->Cantidad >= $detalle['Cantidad']) {
@@ -381,7 +384,7 @@ class DocumentController extends Controller
         }
     }
 
-    private function buildDetails(array $detalles, $tipo): Collection
+    private function buildBillDetails(array $detalles, $tipo): Collection
     {
         $news = collect([]);
         $IdUser = auth()->user()->IdEmpleado;
@@ -400,6 +403,56 @@ class DocumentController extends Controller
             $new->IdUsuarioCreacion = $IdUser;
             $new->IdTipoFinanciamiento = $row['IdTipoFinanciamiento'];
             $news->push($new);
+        }
+        return $news;
+    }
+
+    private function buildFarmBillDetails(array $detalles, $tipo): Collection
+    {
+        $news = collect([]);
+        $IdUser = auth()->user()->IdEmpleado;
+        foreach ($detalles as $row) {
+            $saldos = $row['saldos'];
+            $stock_total = $saldos->sum('Cantidad');
+
+            if ($stock_total < $row['Cantidad']) throw new \Exception("No hay suficiente stock del producto {$row['Codigo']}, stock actual {$stock_total}");
+
+            $CantPendiente = $row['Cantidad'];
+            $saldos = $saldos->where("Cantidad", ">", 0);
+            foreach ($saldos as $saldo) {
+                $fechaVenc = $saldo->FechaVencimiento->format('d-m-Y H:i:s');
+                $PrecioUnit = $saldo->Precio;
+
+                $new = new ComprobanteDetalle();
+                $new->Tipo = $tipo;
+                $new->IdProducto = $row['IdProducto'];
+                $new->Descuento = 0;
+                $new->IdUsuarioCreacion = $IdUser;
+                $new->IdTipoFinanciamiento = $row['IdTipoFinanciamiento'];
+                $new->FechaVencimiento = $fechaVenc;
+                $new->PrecioUnitario = $PrecioUnit;
+                $new->Lote = $saldo->Lote;
+                $new->RegistroSanitario = $saldo->RegistroSanitario ?? 'S/R';
+
+                if ($saldo->Cantidad >= $CantPendiente) {
+                    $Cantidad = (int)$row['Cantidad'];
+                    $SubTotal = $Cantidad * $PrecioUnit;
+
+                    $new->Cantidad = $Cantidad;
+                    $new->SubTotal = $SubTotal;
+                    $new->Total = $SubTotal;
+                } else {
+                    $CantPendiente -= $saldo->Cantidad;
+                    $Cantidad = $CantPendiente;
+                    $SubTotal = $Cantidad * $PrecioUnit;
+                    //
+                    $new->Cantidad = $Cantidad;
+                    $new->SubTotal = $SubTotal;
+                    $new->Total = $SubTotal;
+                }
+
+                $news->push($new);
+            }
         }
         return $news;
     }

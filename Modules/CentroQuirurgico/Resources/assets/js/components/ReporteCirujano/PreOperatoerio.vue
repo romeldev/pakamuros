@@ -54,6 +54,10 @@
         type: [String, Number],
         required: true,
       },
+      programacionCqx: {
+        type: Object,
+        default: () => null
+      },
       // programacion: {
       //       type: Object,
       //       required: true,
@@ -73,7 +77,7 @@
           { text: 'Diagnósticos', value: 'Diagnosticos', width: '250px' },
           { text: 'Procedimientos', value: 'Procedimientos', width: '350px' },
           { text: 'Especialidad', value: 'Especialidad', width: '250px' },
-        { text: 'Estancia', value: 'Estancias', width: '250px' },
+        { text: 'Estancia', value: 'Estancia', width: '250px' },
         { text: 'Tratamiento para SOP', value: 'TratamientoSOP', width: '250px' },
         { text: 'Complicacion para SOP', value: 'ComplicacionesSOP', width: '250px' },
         ],
@@ -104,28 +108,31 @@
     },
   
     mounted() {
-      console.log("IdProgramacion actual:", this.IdProgramacion); // 👈 Verificar antes de llamar a getData()
-      this.getData();
+     // console.log('programacionCqxwwwwwwwwwwww', this.programacionCqx)
+      if (this.programacionCqx) {
+        this.items = [this.programacionCqx]  // 👈 se mete como un solo item
+      }
+
     },
   
     methods: {
-      async getData() {
-      try {
-        this.loading = true;
-        const { data } = await axios.get(this.apiResource, {
-          params: {
-            BuscarTexto: this.IdCuenta,
-          },
-        });
-        console.log('Datos recibidos:', data);
-        this.items = [data.data]; 
-      } catch (error) {
-        console.error('Error cargando datos:', error);
-        this.$toast('error', error.message);
-      } finally {
-        this.loading = false;
-      }
-    },
+    //   async getData() {
+    //   try {
+    //     this.loading = true;
+    //     const { data } = await axios.get(this.apiResource, {
+    //       params: {
+    //         BuscarTexto: this.IdCuenta,
+    //       },
+    //     });
+    //     console.log('Datos recibidos:', data);
+    //     this.items = [data.data]; 
+    //   } catch (error) {
+    //     console.error('Error cargando datos:', error);
+    //     this.$toast('error', error.message);
+    //   } finally {
+    //     this.loading = false;
+    //   }
+    // },
 
     },
   }

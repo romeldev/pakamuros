@@ -59,7 +59,6 @@ class EgresoRequest extends FormRequest
                     }
                         
                 }
-
                 // validar que la atencion tenga algun tipo de recurso consumido (medicamentos, apoyo_dx, solicitudes_procedimientos, solicitudes)
 
 

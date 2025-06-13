@@ -1,5 +1,10 @@
 export default [
     {
+        path: "/spa/sis/fua/monitor",
+        name: "sis.fua.monitor",
+        component: require('./views/monitor.vue').default,
+    },
+    {
         path: "/spa/sis/fua/registros",
         name: "sis.fua.registros",
         component: require('@moduleSIS/views/registros').default,
@@ -43,5 +48,10 @@ export default [
         path: "/spa/sis/maestros",
         name: "sis.maestros",
         component: require('./views/maestros.vue').default,
+    },
+    {
+        path: "/spa/sis/fua/packages",
+        name: "sis.fua.packages",
+        component: require('./views/packages').default,
     },
 ];

@@ -13,6 +13,7 @@ class CreateCqxSignosVitalesTable extends Migration
      */
     public function up()
     {
+      if (!Schema::hasTable('cqx_signos_vitales')) {
         Schema::create('cqx_signos_vitales', function (Blueprint $table) {
             $table->id('IdSignoVital');
             $table->foreignId('IdAtencion');
@@ -49,7 +50,8 @@ class CreateCqxSignosVitalesTable extends Migration
 
 
 
-        });
+          });
+        }
     }
 
     /**

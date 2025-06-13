@@ -1,9 +1,8 @@
 <template>
     <v-card outlined>
         <v-card-subtitle class="d-flex py-2">
-            <v-icon left>{{icon}}</v-icon>
+            <v-icon size="20" left>{{icon}}</v-icon>
             {{ title }}
-            <v-spacer></v-spacer>
             <!-- Evo: {{IdEvolucion}} -->
 
             <!--v-btn x-small color="primary"
@@ -18,16 +17,16 @@
                     :readMode="readMode"
                     :IdTipoRecetaAtencion="IdTipoRecetaAtencion"
                     @click:crud="clickCrud($event)" />
-
-            <v-btn rounded class="ml-3 info" x-small
+            <v-spacer></v-spacer>
+            <v-btn class="error" x-small
                 @click="$refs.recetaHistory.open()"
                 v-if="existeHistorial"
             >
-                <v-icon small left>mdi-timeline</v-icon> Historial
+                <v-icon small left>mdi-timeline</v-icon>Historial
             </v-btn>
         </v-card-subtitle>
 
-        <v-card-text class="px-0 py-0">
+        <v-card-text class="px-0 py-0" v-if="items.length">
             <v-data-table dense
                 :headers="headers"
                 :items="_items"
@@ -36,6 +35,8 @@
                 disable-pagination
                 hide-default-footer
                 :loading="loading"
+                show-expand 
+                item-key="IdReceta" 
             >   
                 <!--template v-slot:[`item.IdReceta`]="{ item}">
                     {{ item.IdReceta }}
@@ -49,6 +50,30 @@
                         {{ item.TipoRecetaAtencion }}
                     </v-chip>
                 </template-->
+                <template v-slot:expanded-item="{ headers, item }">
+                    <td :colspan="headers.length" class="px-0">
+                        <v-list dense>
+                            <template v-for="(detalle, index) in item.Detalles">
+                                <v-list-item :key="detalle.IdItem">
+                                    <v-list-item-content>
+                                        <v-list-item-title>
+                                            {{ detalle.Nombre }} ({{ detalle.Cantidad }} {{ detalle.UnidadMedida }})
+                                        </v-list-item-title>
+                                        <!-- <v-list-item-subtitle>
+                                            {{ detalle.Indicacion }}
+                                        </v-list-item-subtitle> -->
+                                    </v-list-item-content>
+                                    <v-list-item-action>
+                                        <v-chip x-small outlined>
+                                            DX: {{ diagnostico(detalle.IdDiagnostico)?.Codigo || 'N/A' }}
+                                        </v-chip>
+                                    </v-list-item-action>
+                                </v-list-item>
+                                <v-divider class="ma-0" v-if="index < item.Detalles.length - 1"></v-divider>
+                            </template>
+                        </v-list>
+                    </td>
+                </template>
                 <template v-slot:[`item.Fecha`]="{ item }" >
                     {{ item.Fecha | moment('DD/MM/YYYY HH:mm') }}
                 </template>
@@ -69,19 +94,15 @@
                                  <v-icon small>mdi-cog</v-icon>
                             </v-btn>
                         </template>
-                        <v-list>
+                        <v-list dense>
                             <v-list-item @click="clickCrud({action:'show', item, index })">
-                                <v-list-item-title>
-                                    <v-icon left>mdi-eye</v-icon>
-                                    Ver
-                                </v-list-item-title>
+                                <v-icon small left>mdi-eye</v-icon>
+                                <v-list-item-title>Ver</v-list-item-title>
                             </v-list-item>
                             <!-- Solo se puede modificar si el estado esta en Registrado = 1 -->
                             <v-list-item @click="clickCrud({action:'edit', item, index })" v-if="!readMode" :disabled="item.IdEstado!=1">
-                                <v-list-item-title>
-                                    <v-icon left>mdi-pencil</v-icon>
-                                    Editar
-                                </v-list-item-title>
+                                <v-icon class="success--text" small left>mdi-pencil</v-icon>
+                                <v-list-item-title class="success--text">Editar</v-list-item-title>
                             </v-list-item>
                             <!-- <v-list-item @click="generaTicket(item)">
                                 <v-list-item-title>
@@ -90,16 +111,12 @@
                                 </v-list-item-title>
                             </v-list-item> -->
                             <v-list-item @click="generaPrescripcion(item)">
-                                <v-list-item-title>
-                                    <v-icon left>mdi-book-open-outline</v-icon>
-                                    Prescripción
-                                </v-list-item-title>
+                                <v-icon class="primary--text" small left>mdi-book-open-outline</v-icon>
+                                <v-list-item-title class="primary--text">Prescripción</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud({action:'delete', item, index })" v-if="!readMode" :disabled="item.IdEstado!=1">
-                                <v-list-item-title class="error--text">
-                                    <v-icon left color="error">mdi-delete</v-icon>
-                                    Eliminar
-                                </v-list-item-title>
+                                <v-icon class="error--text" small left>mdi-delete</v-icon>
+                                <v-list-item-title class="error--text">Eliminar</v-list-item-title>
                             </v-list-item>
                         </v-list>
                     </v-menu>
@@ -156,12 +173,13 @@ export default {
             }),
 
             headers: [
-                { text: 'Codigo', value: 'IdReceta' },
-                { text: 'Tipo', value: 'TipoRecetaAtencion' },
-                { text: 'Fecha', value: 'Fecha' },
+                { text: '', value: 'data-table-expand', align: 'center' },
+                { text: 'Código', value: 'IdReceta', align: 'center' },
+                { text: 'Tipo', value: 'TipoRecetaAtencion', align: 'center' },
+                { text: 'Fecha Registro', value: 'Fecha', align: 'center' },
                 { text: 'Estado', value: 'Estado', align: 'center' },
-                { text: 'Punto', value: 'PuntoCarga' },
-                { text: '', value: 'actions', width: 100, align: 'center' },
+                { text: 'Punto Carga', value: 'PuntoCarga', align: 'center' },
+                { text: 'Acciones', value: 'actions', width: 100, align: 'center' },
             ],
 
             DISPOSITIVOSMEDICOS : 4,
@@ -192,6 +210,9 @@ export default {
     },
 
     methods: {
+            diagnostico(id) {
+        return this.diagnosticos.find(x => x.IdDiagnostico == id) || {};
+    },
         clickCrud({action='create', item=null, index=null, idTipoRecetaAtencion=null}) {
             if(action=='create'){
                 item = {

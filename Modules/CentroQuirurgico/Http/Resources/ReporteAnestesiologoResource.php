@@ -20,6 +20,9 @@ class ReporteAnestesiologoResource extends JsonResource
         return [
             'IdReporteAnestesiologo' => $this->IdReporteAnestesiologo,
             'IdProgramacion' => $this->IdProgramacion,
+            'IdNota' => $this->IdNota,
+           // 'IdNota' => $this->NotasQuirurgicas->IdNota,
+           // 'IdNota' => $this->NotasQuirurgicas->pluck('IdNota'),
             'InicioAnestesia' => $this->InicioAnestesia,
             'FinAnestesia' => $this->FinAnestesia,
             'InicioCirugia' => $this->InicioCirugia,
@@ -41,32 +44,68 @@ class ReporteAnestesiologoResource extends JsonResource
             'TratamientoSOP' => $this->TratamientoSOP,
             'ComplicacionesSOP' => $this->ComplicacionesSOP,
             'FechaApertura'=> $this->FechaApertura,
-            'Estado'=> $this->Estado,
-            'Cirujanos' => $this->Cirujanos->map(function ($cirujano) {
-                return [
-                    'ApellidosNombres' => $cirujano->ApellidosNombres,
-                    // 'Rol' => $anestesio->Rol ?? 'Cirujano',  // Agregar Rol si es necesario
-                ];
-            })->toArray(),
+            'Estado' => $this->Estado == 0 ? 'Abierto' : 'Cerrado' ,
+
+           // 'Estado'=> $this->Estado,
+            // 'Cirujanos' => $this->Cirujanos->map(function ($cirujano) {
+            //     return [
+            //         'ApellidosNombres' => $cirujano->ApellidosNombres,
+            //         // 'Rol' => $anestesio->Rol ?? 'Cirujano',  // Agregar Rol si es necesario
+            //     ];
+            // })->toArray(),
+            'Cirujanos' => $this->programacion && $this->programacion->reporteCirujano
+            ? $this->programacion->reporteCirujano->flatMap(function ($reporte) {
+                return $reporte->cirujanos->map(function ($cirujano) {
+                    return [
+                        'ApellidosNombres' => $cirujano->ApellidosNombres,
+                        'Rol' => $cirujano->pivot->Rol,
+                        'IdEmpleado' => $cirujano->IdEmpleado,
+                    ];
+                });
+            })->values()->toArray()
+            : [],
+            'Enfermeras' => $this->programacion && $this->programacion->reporteCirujano
+            ? $this->programacion->reporteCirujano->flatMap(function ($reporte) {
+                return $reporte->enfermeras->map(function ($enfermera) {
+                    return [
+                        'ApellidosNombres' => $enfermera->ApellidosNombres,
+                        'Rol' => $enfermera->pivot->Rol,
+                        'IdEmpleado' => $enfermera->IdEmpleado,
+                    ];
+                });
+            })->values()->toArray()
+            : [],
+            'Tecnicos' => $this->programacion && $this->programacion->reporteCirujano
+            ? $this->programacion->reporteCirujano->flatMap(function ($reporte) {
+                return $reporte->tecnicos->map(function ($tecnico) {
+                    return [
+                        'ApellidosNombres' => $tecnico->ApellidosNombres,
+                        'Rol' => $tecnico->pivot->Rol,
+                        'IdEmpleado' => $tecnico->IdEmpleado,
+                    ];
+                });
+            })->values()->toArray()
+            : [],
+            
             'Anestesiologos' => $this->Anestesiologos->map(function ($anestesio) {
                 return [
                     'ApellidosNombres' => $anestesio->ApellidosNombres,
                     'Rol' => $anestesio->pivot->Rol,  // Accediendo al campo 'Rol' desde el pivote
-                    'IdEmpleado' => $anestesio-> IdEmpleado, 
+                        // 'Enfermeras' => $this->Enfermeras->map(function($enfermero) {
+            //     return [
+            //         'ApellidoPaterno' => $enfermero->ApellidoPaterno,
+            //         //'Rol' => $tecnico->Rol ?? 'tecnico',  // Agregar rol si lo deseas
+            //     ];
+            // })->toArray(),
+            // 'Tecnicos' => $this->Tecnicos->map(function($tecnico) {
+            //     return [
+            //         'ApellidoPaterno' => $tecnico->ApellidoPaterno,
+            //         //'Rol' => $tecnico->Rol ?? 'tecnico',  // Agregar rol si lo deseas
+            //     ];
+            // })->toArray(),      'IdEmpleado' => $anestesio-> IdEmpleado, 
                 ];
             })->toArray(),
-            'Enfermeras' => $this->Enfermeras->map(function($enfermero) {
-                return [
-                    'ApellidoPaterno' => $enfermero->ApellidoPaterno,
-                    //'Rol' => $tecnico->Rol ?? 'tecnico',  // Agregar rol si lo deseas
-                ];
-            })->toArray(),
-            'Tecnicos' => $this->Tecnicos->map(function($tecnico) {
-                return [
-                    'ApellidoPaterno' => $tecnico->ApellidoPaterno,
-                    //'Rol' => $tecnico->Rol ?? 'tecnico',  // Agregar rol si lo deseas
-                ];
-            })->toArray(),
+  
             'Especialidad' => $this->Programacion->Especialidad->Descripcion?? null,
             'Estancias' => $this->Programacion->Atencion->Estancias->map(function($estancia) {
                 return [
@@ -105,6 +144,35 @@ class ReporteAnestesiologoResource extends JsonResource
                     'Tipo' => $programacionProcedimiento->Tipo,
                 ];
             }),
+            'DiagnosticosCirujanos'=> $this->programacion && $this->programacion->reporteCirujano
+            ? $this->programacion->reporteCirujano->flatMap(function ($reporte) {
+                return $reporte->cirujanoDiagnosticos->map(function ($cirujano) {
+                    return [
+                        'IdDiagnostico' => $cirujano->IdDiagnostico,
+                        'Codigo' => $cirujano->Diagnostico->Codigo,
+                        'Descripcion' => $cirujano->Diagnostico->Descripcion,
+                       
+                    ];
+                });
+            })->values()->toArray()
+            : [], 
+            'ProcedimientosCirujanos'=> $this->programacion && $this->programacion->reporteCirujano
+            ? $this->programacion->reporteCirujano->flatMap(function ($reporte) {
+                return $reporte->cirujanoProcedimientos->map(function ($cirujano) {
+                    return [
+                        'IdProducto' => $cirujano->IdProducto,
+                    'Codigo' => $cirujano->Procedimiento->Codigo,
+                    'Nombre' => $cirujano->Procedimiento->Nombre,
+                    'IdDiagnostico' => $cirujano->IdDiagnostico,
+                    'Tipo' => $cirujano->Tipo,
+                       
+                    ];
+                });
+            })->values()->toArray()
+            : [],
+
+     
+            
   
             'Programacion' => new ProgramacionShowResource($this->Programacion),
 

@@ -38,27 +38,28 @@
                 
                 <v-spacer></v-spacer>
                 
-                <v-btn icon @click="closeForm()">
+                <v-btn fab dark x-small color="error" @click="closeForm()">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-            <v-card-text class="py-0">
-                <table class="table table-bordered table-sm">
-                    <thead>
+            <v-divider class="ma-0 mb-2"></v-divider>
+            <v-card-text class="pt-3">
+                <table class="table table-bordered table-sm" style="margin-bottom: 0px;">
+                    <thead style="background-color: #115884; color: white !important;">
                         <tr class="text-center">
                             <th width="50">DX</th>
                             <th>MEDICAMENTOS</th>
-                            <th width="100">VIA</th>
+                            <th width="100">VÍA</th>
                             <th>DOSIS</th>
                             <th width="80">UM</th>
                             <th>FRECUENCIA</th>
-                            <th>DURACION</th>
+                            <th>DURACIÓN</th>
                             <th width="50">CANT</th>
                             <th>HAY</th>
                             <th></th>
                         </tr>
                     </thead>
-                    <tbody>
+                    <tbody style="background-color: #f3faff;">
                         <tr v-for="(item, index) in form.Detalles.filter(x => x.TipoProducto==0)" :key="`med-${index}`">
                             <!-- DIAGNOSTICO -->
                             <td>
@@ -208,22 +209,23 @@
                             </td>
                             <!-- actions -->
                             <td class="text-center">
-                                <v-btn @click="removeItem(item)" icon small tabindex="-1" v-if="!readonly">
-                                    <v-icon small>mdi-delete</v-icon>
+                                <v-btn @click="removeItem(item)" icon small tabindex="-1" :disabled="readonly">
+                                    <v-icon color="error" small>mdi-delete</v-icon>
                                 </v-btn>
                             </td>
                         </tr>
                     </tbody>
                     <!-- INSUMOS -->
-                    <thead>
+                    <thead style="background-color: #115884; color: white !important;">
                         <tr class="text-center">
                             <th>DX</th>
                             <th colspan="6">INSUMOS</th>
                             <th>CANT</th>
                             <th>HAY</th>
+                            <th></th>
                         </tr>
                     </thead>
-                    <tbody>
+                    <tbody style="background-color: #f3faff;">
                         <tr v-for="(item, key) in form.Detalles.filter(x => x.TipoProducto==1)" :key="`med-${key}`">
                             <!-- DIAGNOSTICO -->
                             <td>
@@ -272,8 +274,8 @@
                             </td>
                             <!-- actions -->
                             <td class="text-center">
-                                <v-btn @click="removeItem(item)" icon small tabindex="-1" v-if="!readonly">
-                                    <v-icon small>mdi-delete</v-icon>
+                                <v-btn @click="removeItem(item)" icon small tabindex="-1" :disabled="readonly">
+                                    <v-icon color="error" small>mdi-delete</v-icon>
                                 </v-btn>
                             </td>
                         </tr>
@@ -299,17 +301,16 @@
                     class="mb-0"
                     v-if="_itemsSinStock.length"
                 >
-                    Esta receta continen {{ _itemsSinStock.length }} productos sin stock en nuestro establecimiento
+                    Esta receta contiene {{ _itemsSinStock.length }} productos sin stock en nuestro establecimiento
                 </v-alert>
                 <v-spacer></v-spacer>
                 <v-btn
                     @click="$emit('generaPrescripcion', form.data())"
                     v-if="form.IdReceta"
-                    text
                     color="info"
-                    title="Imprimir prescripcion"
+                    title="Imprimir prescripción"
                 >
-                    <v-icon left>mdi-book-open</v-icon>
+                    <v-icon left>mdi-book-open</v-icon>Prescripción
                 </v-btn>
                 <v-btn color="primary"
                     @click="onSubmit()"
@@ -321,7 +322,7 @@
                     @click="onSubmit()"
                     :loading="saving"
                     v-if="action=='edit'"
-                >Modificar</v-btn>
+                >Actualizar</v-btn>
 
                 <v-btn color="error"
                     @click="onSubmit()"
@@ -347,7 +348,6 @@
 <script>
 import { mapState } from 'vuex'
 import SelectorPaqueteFarmacia from '@moduleCommon/components/Common/SelectorPaqueteFarmacia.vue'
-import { event } from 'jquery';
 
 export default {
     components: {

@@ -4,6 +4,7 @@ namespace Modules\Refcon\Services;
 
 use Modules\Refcon\Contracts\RefconServiceInterface;
 use Illuminate\Support\Facades\Http;
+use Modules\Log\Models\ExternalApiStat;
 
 class RefconService implements RefconServiceInterface
 {
@@ -20,10 +21,10 @@ class RefconService implements RefconServiceInterface
     public function __construct($real=true)
     {
         $this->real = $real;
-        $this->ipcliente = param('REFCON.IP_CLIENT');
-        $this->username = param('REFCON.USERNAME');
-        $this->password = param('REFCON.PASSWORD');
-        $this->url = param('REFCON.URL_INTEGRA');
+        $this->ipcliente = param('REFCON.IP_CLIENT'); //*/'190.119.93.164';
+        $this->username = param('REFCON.USERNAME'); //*/'USR_00004210';
+        $this->password = param('REFCON.PASSWORD'); //*/'demo@2025@';
+        $this->url = param('REFCON.URL_INTEGRA'); //*/'https://dservicios.minsa.gob.pe/mcs-servicios-refcon';
 
         if(!$this->real) $this->configFakeServices();
     }
@@ -38,17 +39,63 @@ class RefconService implements RefconServiceInterface
         return $res;
 	}
 
+    public function saveReferencia($data): array
+	{   
+        $slug = 'servicio/v1.0.0/saveReferencia';
+        $url = $this->url.'/'.$slug;
+        $res = $this->http('post', $url, $data);
+      
+        return $res;
+	}
+
     public function consultaReferencia($data)
-    {
+    {   
+        // consultar a produccion 
+        $this->url = 'https://servicios.minsa.gob.pe/mcs-servicios-refcon';
+        $this->password = 'H0sp$G3n3r4lJ43n';
+
         $slug = 'servicio/v1.0.0/consultaReferencia';
         $url = $this->url.'/'.$slug;
         $res = $this->http('post', $url, $data);
+        $this->saveApiStat($data, $res);
         
         return $res;
     }
 
+    public function listadoUpsByEstab($IdEstab){
+        $slug = 'servicio/v1.0.0/listadoUps/'.$IdEstab;
+        $url = $this->url.'/'.$slug;
+        $res = $this->http('get', $url, null);
+      
+        return $res;
+    }
+
+    public function consultaBandejaReferidosEnviados($data){
+        $slug = 'servicio/v1.0.0/consultaBandejaReferidosEnviados';
+        $url = $this->url.'/'.$slug;
+        $res = $this->http('post', $url, $data);
+      
+        return $res;
+    }
+
+    public function recibirCita($data){
+        $slug = 'servicio/v1.0.0/recibirCita';
+        $url = $this->url.'/'.$slug;
+        $res = $this->http('post', $url, $data);
+      
+        return $res;
+    }
+
+    public function recibirReferenciaPaciente($data){
+        $slug = 'servicio/v1.0.0/recibirReferenciaPaciente';
+        $url = $this->url.'/'.$slug;
+        $res = $this->http('post', $url, $data);
+      
+        return $res;
+    }
+
     public function http($method, $url, $payload)
-    {
+    {     
         $response =  Http::withHeaders([
             'ipclient' => $this->ipcliente,
             'username' => $this->username,
@@ -58,9 +105,7 @@ class RefconService implements RefconServiceInterface
         $code = $response->status();
         $data = $response->json();
 
-        \Log::info("send_contra_code", [$code]);
-        \Log::info("send_contra_data", $data);
-        
+                
         if($code === 200) {
             return $data;
         }else {
@@ -99,6 +144,21 @@ class RefconService implements RefconServiceInterface
         }
 
         return compact('success', 'message', 'data');
+    }
+
+    public function saveApiStat($data, $res){
+
+        $success = $res['codigo'] == '0000';
+        ExternalApiStat::create([
+            'service_name' => 'refcon',
+            'query_type' => 'search_reference',
+            'document_number' => $data['numerodocumento'],
+            'search_params' => $data,
+            'was_successful' => $success,
+            'response_code' => $res['codigo'],
+            'error_message' => $success ? null : $res['mensaje'],
+            'requested_at' => now(),
+        ]);
     }
 
 

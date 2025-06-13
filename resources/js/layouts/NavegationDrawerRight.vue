@@ -7,12 +7,12 @@
     >
         <v-list>
             <v-list-item>
-                <v-list-item-title>CONFIGURACION</v-list-item-title>
+                <v-list-item-title><v-icon left>mdi-cog</v-icon>CONFIGURACIÓN</v-list-item-title>
             </v-list-item>
             <v-divider class="ma-0"></v-divider>
             <ZoomPicker />
-            <v-divider class="ma-0"></v-divider>
-            <!--ClearCache /-->
+            <!-- <v-divider class="ma-0"></v-divider>
+            <ClearCache /> -->
             <v-divider class="ma-0"></v-divider>
             <ModoTema />
             <v-divider class="ma-0"></v-divider>

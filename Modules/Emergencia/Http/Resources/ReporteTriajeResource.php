@@ -14,8 +14,7 @@ class ReporteTriajeResource extends JsonResource
      */
     public function toArray($request)
     {
-        $atencion = $this->Atencion;
-        $historia = $atencion->IdPaciente? $atencion->Paciente->NroHistoriaClinica: '';
+        $atencion = $this->atencion;
         return [
             'IdTriaje' => $this->IdTriaje,
             'TipoAtencion' => $this->TipoAtencionText,
@@ -23,7 +22,9 @@ class ReporteTriajeResource extends JsonResource
 
 
             // RELACIONES
+            'IdCuenta' => optional($this->atencion)->IdCuentaAtencion ?? null,
             'Servicio' => $this->Servicio->Nombre,
+            'TriajeIngreso' => $this->ingreso->servicioTriaje->Nombre,
             'Paciente' => $this->Ingreso->ApellidosNombres,
             'Medico' => $this->Usuario->ApellidosNombres,
             'Tecnico' => $this->Ingreso->Usuario->ApellidosNombres,
@@ -38,7 +39,7 @@ class ReporteTriajeResource extends JsonResource
                 ];
             }),
 
-            'Historia' => $historia,
+            'Historia' => $this->ingreso->NroDocumento,
         ];
     }
 }

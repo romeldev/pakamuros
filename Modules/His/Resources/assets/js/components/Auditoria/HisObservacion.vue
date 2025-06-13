@@ -1,15 +1,14 @@
 <template>
     <v-card outlined>
         <v-card-subtitle class="d-flex py-2">
-            <v-icon left>{{icon}}</v-icon>
+            <v-icon :size="20" left>{{icon}}</v-icon>
             {{ title }}
         </v-card-subtitle>
-
-        <v-card-text class="pt-1">
+        <v-divider class="ma-0 mb-2"></v-divider>
+        <v-card-text class="pt-3">
             <v-row>
                 <v-col cols="12">
                     <v-textarea dense outlined rows="3"
-                        placeholder="Escribir aqui..."
                         v-model="form.Observacion"
                         hide-details="auto"
                         :error="form.errors.has('Observacion')"

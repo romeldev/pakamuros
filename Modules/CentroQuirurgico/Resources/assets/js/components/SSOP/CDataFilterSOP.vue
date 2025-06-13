@@ -1,96 +1,40 @@
 <template>
-    <fieldset class="border-none">
-        <legend class="full-width">
-            <v-row dense no-gutters justify="space-between">
-                <v-col cols="auto">
-                    <v-chip small label outlined>
-                        <VueIcon :icon="iconTag" :color="iconColor" />
-                        {{ textTag }}
-                    </v-chip>
+    <v-card class="elevation-0">
+        <v-card-title>
+            <VueIcon :icon="iconTag" :color="iconColor" class="mr-2" />
+            
+            <b>{{ textTag }}</b>
 
-                    <!-- <template v-if="filter">
-                        <v-btn class="font-weight-bold font-custom control-label"
-                            :color="seeMoreCmp ? 'error' : 'primary'" small text @click="clickSeeMore">
-                            <strong> {{ seeMoreCmp ? "- Filtros" : "+ Filtros" }}
-                            </strong>
-                        </v-btn>
-                    </template> -->
-                    <template>
-                        <!-- <v-btn color="primary" @click="$emit('click:search')" fab x-small title="BUSCAR"
-                            :loading="loading">
-                            <v-icon>mdi-magnify</v-icon>
-                        </v-btn> -->
-                        <v-btn v-if="clearable" color="error" @click="clickClean()" fab x-small title="LIMPIAR FILTROS"
-                            :loading="loading" outlined>
-                            <v-icon>mdi-broom</v-icon>
-                        </v-btn>
-                    </template>
+            <!-- Botón con solo ícono "más", alineado junto al título -->
+            <v-btn small icon color="primary" class="ml-1" @click="emitCrudEvent"
+                v-if="crud && $emit('click:create')">
+                <v-icon>mdi-plus</v-icon>
+            </v-btn>
 
-                </v-col>
+            <!-- Slot adicional si se desea agregar más elementos al header -->
+            <slot name="footer.append"></slot>
+        </v-card-title>
 
-                <slot name="footer.append">
-                </slot>
+        <v-divider class="ma-0"></v-divider>
 
+        <v-card-text>
+            <template v-if="seeMoreCmp">
+                <v-row dense>
+                    <slot name="body.append"></slot>
 
-                <template v-if="crud">
-                    <slot name="crud">
-                        <v-col cols="auto">
-                            <!-- <v-spacer></v-spacer> -->
-                            <template v-if="$vuetify.breakpoint.xsOnly">
-                                <v-btn color="primary" dark fab style="width: 24px; height: 24px;"
-                                    @click="$emit('click:create')">
-                                    <v-icon small>mdi-plus</v-icon>
-                                </v-btn>
-                            </template>
-                            <template v-else>
-                                <!-- <v-btn color="primary" small @click="$emit('click:create')">
-                                    <v-icon left>mdi-plus</v-icon>
-                                    Nuevo
-                                </v-btn> -->
-                                <v-btn color="primary" small @click="emitCrudEvent">
-                                    <v-icon left>mdi-plus</v-icon>
-                                    Nuevo
-                                </v-btn>
-
-                            </template>
-                        </v-col>
-                    </slot>
-                </template>
-
-            </v-row>
-        </legend>
-
-        <template v-if="seeMoreCmp">
-            <v-row dense>
-                <!-- <slot name="body.prepend">
-                </slot> -->
-                <!-- <slot name="date-filter">
-                    <v-col cols="12" sm="3">
-                        <v-text-field label="Buscar" outlined dense hide-details="auto"></v-text-field>
-                    </v-col>
-                </slot> -->
-
-                <slot name="body.append">
-                </slot>
-                <template>
-                    <v-col cols="2" sm="2" md="1">
-
+                    <!-- <v-col cols="2" sm="2" md="1" class="text-left">
                         <v-btn color="primary" @click="$emit('click:search')" fab small title="BUSCAR"
                             :loading="loading">
                             <v-icon>mdi-magnify</v-icon>
                         </v-btn>
-                    </v-col>
-                </template>
-            </v-row>
-
-        </template>
-
-
-        <!-- <slot name="footer.append">
-        </slot> -->
-
-    </fieldset>
+                    </v-col> -->
+                </v-row>
+            </template>
+        </v-card-text>
+    </v-card>
 </template>
+  
+
 
 <script>
 export default {

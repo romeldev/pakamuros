@@ -10,11 +10,11 @@
                         <v-icon>mdi-plus</v-icon>
                     </v-btn>
                     <v-spacer></v-spacer>
-                    <v-btn color="#107D42" small dark
+                    <!-- <v-btn color="#107D42" small dark
                         :to="{name: 'emer.reportes.ingresos'}"
                     >
-                        <v-icon>mdi-microsoft-excel</v-icon>Exportar
-                    </v-btn>
+                        <v-icon size="20" left>mdi-microsoft-excel</v-icon>Exportar
+                    </v-btn> -->
         </v-card-title>
         <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text>
@@ -176,7 +176,7 @@
                                         Signos V.
                                     </v-btn>
 
-                                    <v-btn x-small
+                                    <v-btn x-small v-if="item.IdSigno != null"
                                         @click="clickCrudTriaje(item, index )"
                                         rounded outlined
                                         :color="item.IdTriaje? 'primary': 'grey'"
@@ -196,21 +196,20 @@
                                             </v-btn>
                                         </template>
                                         <v-list dense>
+                                            <v-list-item @click="clickCrud('show', item, index)">
+                                                <v-icon small left>mdi-eye</v-icon>
+                                                <v-list-item-title>Ver</v-list-item-title>
+                                            </v-list-item>
                                             <v-list-item @click="clickCrud('edit', item, index )"  v-if="registraPreAdmision">
-                                                <v-list-item-icon>
-                                                    <v-icon>mdi-file-document</v-icon>
-                                                </v-list-item-icon>
-                                                <v-list-item-title>Ingreso</v-list-item-title>
+                                                <v-icon class="success--text" small left>mdi-pencil</v-icon>
+                                                <v-list-item-title class="success--text">Editar</v-list-item-title>
                                             </v-list-item>
                                             <v-list-item @click="clickCrud('delete', item, index )"
                                                 v-if="registraPreAdmision && item.IdAtencion==null"
                                                 :disabled="item.IdUsuario!==$user().IdEmpleado"
                                             >
-                                                <v-list-item-icon>
-                                                    <v-icon>mdi-delete</v-icon>
-                                                </v-list-item-icon>
-                                                <v-list-item-title
-                                                >Eliminar</v-list-item-title>
+                                                <v-icon class="error--text" small left>mdi-delete</v-icon>
+                                                <v-list-item-title class="error--text">Eliminar</v-list-item-title>
                                             </v-list-item>
                                         </v-list>
                                     </v-menu>
@@ -241,6 +240,8 @@
                 </v-card-text>
         <AlertPrint ref="AlertPrint" />
         <RecibirPaciente ref="RecibirPaciente" @submited="handleRecibirPaciente" />
+        <!-- <Reporte /> -->
+        <!-- <ReporteEM /> -->
     </v-card>
 </template>
 
@@ -248,10 +249,13 @@
 
 import { mapGetters, mapState } from 'vuex'
 import RecibirPaciente from './../Atencion/RecibirPaciente.vue'
+import Reporte from '../Reporte/ReporteIngresos.vue'
+import ReporteEM from '../Reporte/ReporteAltasEM.vue'
 
 export default {
     components: {
         RecibirPaciente,
+        Reporte, ReporteEM
     },
 
     props: {

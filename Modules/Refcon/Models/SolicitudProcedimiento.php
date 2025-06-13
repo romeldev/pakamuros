@@ -3,7 +3,7 @@
 namespace Modules\Refcon\Models;
 
 use App\Models\ModelBase;
-use Modules\Refcon\Models\Maestro\CatalogoServicio;
+use App\SIGH\Models\Facturacion\CatalogoServicio;
 
 class SolicitudProcedimiento extends ModelBase {
 
@@ -23,9 +23,9 @@ class SolicitudProcedimiento extends ModelBase {
         'IdSolicitud' => 'integer',
     ];
 
-    public function servicio()
-    {
-        return $this->hasOne(CatalogoServicio::class, 'Codigo', 'Codigo')->withDefault();
+
+    public function procedimiento(){
+        return $this->hasOne(CatalogoServicio::class, 'Codigo', 'Codigo');
     }
 }
 

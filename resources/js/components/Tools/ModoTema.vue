@@ -3,7 +3,7 @@
         <v-card-text>
            <v-switch dense hide-details="auto"
                 v-model="darkTheme"
-                inset
+                inset class="mt-1 custom-checkbox"
                 label="Tema oscuro"
                 true-value="1"
                 false-value="0"
@@ -44,6 +44,8 @@ export default {
 }
 </script>
 
-<style>
-
+<style scoped>
+    .custom-checkbox >>> .v-label {
+        margin-bottom: 0 !important;
+    }
 </style>

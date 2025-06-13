@@ -13,6 +13,7 @@ use Modules\Reporte\Models\CatpreGenerator;
 
 use Modules\CentroQuirurgico\Models\SOPSolicitud;
 use Modules\Hospitalizacion\Entities\HospSolicitud;
+use Modules\Refcon\Models\Referencia;
 
 class ReporteController extends Controller
 {
@@ -61,5 +62,14 @@ class ReporteController extends Controller
     public function informesAnato(Informes $informe)
     {
         return $informe->reporteInformeAnatoPdf();
+    }
+
+    public function hojaReferencia(Referencia $referencia)
+    {
+        return $referencia->reporteHojaReferenciaPdf();
+    }
+    public function reporteTopico(Atencion $atencion)
+    {
+        return $atencion->reporteTopicoPdf();
     }
 }

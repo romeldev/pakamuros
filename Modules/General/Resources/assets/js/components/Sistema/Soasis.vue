@@ -18,6 +18,17 @@
                         :readonly="readonly"
                     ></v-text-field>
                 </v-col>
+                <!-- SetisisUrl -->
+                <v-col cols="12">
+                    <v-text-field dense outlined
+                        label="SITISIS URL"
+                        v-model="form.SetisisUrl"
+                        hide-details="auto"
+                        :error="form.errors.has('SetisisUrl')"
+                        :error-messages="form.errors.get('SetisisUrl')"
+                        :readonly="readonly"
+                    ></v-text-field>
+                </v-col>
                 <!-- Canal -->
                 <v-col cols="12" sm="6">
                     <v-text-field dense outlined
@@ -94,6 +105,7 @@ export default {
                 Autorizacion: null,
                 Webservice: null,
                 PasswordZip: null,
+                SetisisUrl: null,
             })
         }
     },
