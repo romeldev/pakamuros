@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 use App\SIGH\Models\Common\Atencion;
 use Illuminate\Support\Facades\Http;
 use Modules\Repositorio\Models\FhirServer;
+use Modules\Repositorio\Models\FhirSync;
 use Modules\Repositorio\Services\Fhir\FhirInterfaceService;
 use Modules\Repositorio\Services\Fhir\RepositoryService;
 use Modules\Repositorio\Services\Fhir\FhirSyncHandlerFactory;
@@ -31,6 +32,9 @@ class TestController extends Controller
 
     public function index()
     {
+
+        $fhirSync = FhirSync::find(2);
+        $this->fhirSyncHandlerFactory->make($fhirSync)->handle($fhirSync);
 
         dd('testing...');
 
