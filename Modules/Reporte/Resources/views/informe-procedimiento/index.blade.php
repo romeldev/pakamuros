@@ -289,7 +289,14 @@
                         <div class="text-bold">{{ $item->SolicitudAnato->Descripcion }}</div>
                         <div class="text-bold">Datos de muestra</div>
                         <div>
-                            {!! nl2br(e($item->DetallesBiospia->DatosMuestra)) !!}
+                            @if( in_array($item->SolicitudAnato->IdTipoSolicitud, [1,2,6]))
+                                {!! nl2br(e(optional($item->DetallesBiospia)->DatosMuestra)) !!}
+                            @endif
+
+                            @if( in_array($item->SolicitudAnato->IdTipoSolicitud, [4,5]))
+                                {!! nl2br(e(optional($item->DetalleCitologia)->DatosMuestraCito)) !!}
+                            @endif
+                          
                         </div>
                     </li>
                 </ol>
