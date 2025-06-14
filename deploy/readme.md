@@ -19,15 +19,17 @@ docker exec -i pk.mssql /opt/mssql-tools/bin/sqlcmd -S localhost -U sa -P "D3v3l
 
 # Instalar dependencias del proyecto
 docker exec -it pk.fpm php -v
+
 docker exec -it pk.fpm composer install
+## copiar el driver de sqlserver para java 
+docker exec -it pk.fpm cp bin/sqljdbc41.jar vendor/geekcom/phpjasper/bin/jasperstarter/jdbc
+
 docker exec -it pk.fpm php artisan key:generate
 docker exec -it pk.fpm php artisan storage:link
 
 # Dar permisos de ejecuaion a los binarios
-chmod +x -R src/bin
+chmod +x -R bin
 
-# Copiar el driver de sqlserver para java 
-docker exec -it pk.fpm cp bin/sqljdbc41.jar vendor/geekcom/phpjasper/bin/jasperstarter/jdbc
 
 # Dar permiso a carpetas
 docker exec -it pk.fpm chmod -R 777 storage bootstrap/cache  vendor/geekcom/phpjasper
