@@ -1,4 +1,4 @@
-FROM rodira/fpm-java-mssql
+FROM rodira/pk-base
 
 # Instala supervisord
 RUN apt-get update && apt-get install -y --no-install-recommends supervisor \
