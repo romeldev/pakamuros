@@ -12,7 +12,7 @@ services:
       - fpm
     restart: always
   fpm:
-    image: pk-base
+    image: rodira/pk-base
     container_name: pk.fpm
     volumes:
       - ./:/var/www
