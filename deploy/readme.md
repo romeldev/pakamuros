@@ -1,3 +1,6 @@
+# crear red pakamuros
+docker network create pakamuros
+
 # levantar aplicacion
 docker compose up -d
 
@@ -26,6 +29,7 @@ docker exec -it pk.fpm cp bin/sqljdbc41.jar vendor/geekcom/phpjasper/bin/jaspers
 
 docker exec -it pk.fpm php artisan key:generate
 docker exec -it pk.fpm php artisan storage:link
+docker exec -it pk.fpm php artisan module:migrate Repositorio
 
 # Dar permisos de ejecuaion a los binarios
 chmod +x -R bin
@@ -36,6 +40,9 @@ docker exec -it pk.fpm chmod -R 777 storage bootstrap/cache  vendor/geekcom/phpj
 
 # no usado!
 docker exec -it pk.fpm chmod +x artisan
+
+# Reinicia contenedores
+docker compose restart
 
 # consultar estado de supervidor
 docker exec -it pk.spv supervisorctl status

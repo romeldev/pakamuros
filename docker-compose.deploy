@@ -12,7 +12,7 @@ services:
       - fpm
     restart: always
   fpm:
-    image: rodira/fpm-java-mssql
+    image: pk-base
     container_name: pk.fpm
     volumes:
       - ./:/var/www
