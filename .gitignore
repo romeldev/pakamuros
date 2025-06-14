@@ -25,3 +25,6 @@ docker-compose.yml
 !/certs/.gitkeep
 /storage/metrics.sqlite
 /dev/*
+
+
+/deploy/mssql/data/*
