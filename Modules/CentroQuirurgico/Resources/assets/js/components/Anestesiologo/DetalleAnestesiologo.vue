@@ -32,29 +32,29 @@
                             <v-tab-item>
                                 <v-card-text>
                                     <v-row dense class="pa-4">
-                                        <v-col cols="12" sm="6">
+                                        <v-col cols="12" sm="6" >
                                             <v-text-field dense outlined type="datetime-local"
                                                 label="Anestesia - Inicio" v-model="form.InicioAnestesia"
                                                 @change="enableInicioCirugia"
                                                 :error="form.errors.has('InicioAnestesia')"
-                                                :error-messages="form.errors.get('InicioAnestesia')" />
+                                                :error-messages="form.errors.get('InicioAnestesia')" :readonly="readonly"  />
                                         </v-col>
                                         <v-col cols="12" sm="6">
                                             <v-text-field dense outlined type="datetime-local" label="Cirugía - Inicio"
                                                 v-model="form.InicioCirugia" :error="form.errors.has('InicioCirugia')"
-                                                :error-messages="form.errors.get('InicioCirugia')" />
+                                                :error-messages="form.errors.get('InicioCirugia')" :readonly="readonly" />
                                         </v-col>
                                         <v-col cols="12" sm="6">
                                             <v-text-field dense outlined type="datetime-local" label="Cirugía - Fin"
                                                 v-model="form.FinCirugia" :error="form.errors.has('FinCirugia')"
-                                                :error-messages="form.errors.get('FinCirugia')" />
+                                                :error-messages="form.errors.get('FinCirugia')" :readonly="readonly" />
                                         </v-col>
                                         <v-col cols="12" sm="6">
                                             <v-text-field dense outlined type="datetime-local" label="Anestesia - Fin"
                                                 v-model="form.FinAnestesia" :error="form.errors.has('FinAnestesia')"
-                                                :error-messages="form.errors.get('FinAnestesia')" />
+                                                :error-messages="form.errors.get('FinAnestesia')"  :readonly="readonly"/>
                                         </v-col>
-                                        <v-col cols="12" class="text-right mt-4">
+                                        <v-col cols="12" class="text-right mt-4" v-if="!readMode">
                                             <v-btn class="flash" color="primary"
                                                 @click="addRegSanitario('fechas')">Guardar</v-btn>
                                         </v-col>
@@ -75,10 +75,10 @@
                                         </v-col>
                                         <v-col cols="12" sm="6">
                                             <Anestesiologos :form="form" :IdCuenta="atencion.IdCuenta"
-                                                formKey="Anestesiologos" />
+                                                formKey="Anestesiologos" :readonly="readonly" />
                                             <div class="red--text text-caption ml-3"
                                                 v-if="form.errors.has('Anestesiologos')"
-                                                v-html="form.errors.get('Anestesiologos')"></div>
+                                                v-html="form.errors.get('Anestesiologos')"  ></div>
                                         </v-col>
                                         <v-col cols="12" sm="6">
                                             <Enfermeras :form="form" :IdCuenta="atencion.IdCuenta"
@@ -95,8 +95,8 @@
                                             <div class="red--text text-caption ml-3" v-if="form.errors.has('Tecnicos')"
                                                 v-html="form.errors.get('Tecnicos')"></div>
                                         </v-col>
-                                        <v-col cols="12" class="text-right mt-4">
-                                            <v-btn class="flash" color="primary"
+                                        <v-col cols="12" class="text-right mt-4" v-if="!readMode" >
+                                            <v-btn class="flash" color="primary"  
                                                 @click="addRegSanitario('profesionales')">Guardar</v-btn>
                                         </v-col>
                                     </v-row>
@@ -136,62 +136,62 @@
                                             </v-alert>
                                         </v-col>
                                         <v-col cols="12">
-                                            <Diagnosticos :form="form" formKey="Diagnosticos" />
+                                            <Diagnosticos :form="form" formKey="Diagnosticos" :readonly="readonly" />
                                             <div class="red--text text-caption ml-3"
                                                 v-if="form.errors.has('Diagnosticos')"
-                                                v-html="form.errors.get('Diagnosticos')"></div>
+                                                v-html="form.errors.get('Diagnosticos')"  ></div>
                                         </v-col>
                                         <v-col cols="12">
-                                            <Procedimientos :form="form" formKey="Procedimientos" />
+                                            <Procedimientos :form="form" formKey="Procedimientos" :readonly="readonly" />
                                             <div class="red--text text-caption ml-3"
                                                 v-if="form.errors.has('Procedimientos')"
-                                                v-html="form.errors.get('Procedimientos')"></div>
+                                                v-html="form.errors.get('Procedimientos')" ></div>
                                         </v-col>
                                         <v-col cols="12">
                                             <v-select dense outlined :items="tiposAnestesia" label="Anestesia aplicada" hide-details="auto"
                                                 v-model="form.IdTipoAnestesiaAplicada"
                                                 :error="form.errors.has('IdTipoAnestesiaAplicada')"
                                                 :error-messages="form.errors.get('IdTipoAnestesiaAplicada')" 
-                                                 class="custom-textarea" />
+                                                 class="custom-textarea" :readonly="readonly" />
                                         </v-col>
                                         <v-col cols="12" sm="6">
                                             <v-textarea dense outlined rows="2" label="Inducción" hide-details="auto"
                                                 v-model="form.Induccion" :error="form.errors.has('Induccion')"
                                                 :error-messages="form.errors.get('Induccion')"
-                                                class="custom-textarea" />
+                                                class="custom-textarea" :readonly="readonly" />
                                         </v-col>
                                         <v-col cols="12" sm="6">
                                             <v-textarea dense outlined rows="2" label="Mantenimiento" hide-details="auto"
                                                 v-model="form.Mantenimiento" :error="form.errors.has('Mantenimiento')"
                                                 :error-messages="form.errors.get('Mantenimiento')"
-                                                class="custom-textarea" />
+                                                class="custom-textarea"  :readonly="readonly"/>
                                         </v-col>
                                         <v-col cols="12" sm="6">
                                             <v-textarea dense outlined rows="2" label="Indicaciones" hide-details="auto"
                                                 v-model="form.Indicaciones" :error="form.errors.has('Indicaciones')"
                                                 :error-messages="form.errors.get('Indicaciones')"
-                                                class="custom-textarea" />
+                                                class="custom-textarea" :readonly="readonly" />
                                         </v-col>
                                         <v-col cols="12" sm="6">
                                             <v-textarea dense outlined rows="2" label="Recuperación post anestésica" hide-details="auto"
                                                 v-model="form.RecuperacionPostAnestesica"
                                                 :error="form.errors.has('RecuperacionPostAnestesica')"
                                                 :error-messages="form.errors.get('RecuperacionPostAnestesica')" 
-                                                class="custom-textarea"/>
+                                                class="custom-textarea" :readonly="readonly"/>
                                         </v-col>
                                         <v-col cols="12" sm="12">
                                             <v-textarea dense outlined rows="2" label="Condiciones al abandonar SOP" hide-details="auto"
                                                 v-model="form.CondicionAbandonarSop"
                                                 :error="form.errors.has('CondicionAbandonarSop')"
                                                 :error-messages="form.errors.get('CondicionAbandonarSop')"
-                                                class="custom-textarea" />
+                                                class="custom-textarea" :readonly="readonly" />
                                         </v-col>
-                                        <v-col cols="12" sm="12">
+                                        <v-col cols="12" sm="12"  v-if="!readMode">
                                             <Estancia :IdAtencion="atencion.IdAtencion" ref="Estancia" />
                                         </v-col>
-                                        <v-col cols="12" class="text-right mt-4">
+                                        <v-col cols="12" class="text-right mt-4" v-if="!readMode">
                                             <v-btn class="flash" color="primary"
-                                                @click="addRegSanitario('datos')">Guardar</v-btn> </v-col>
+                                                @click="addRegSanitario('datos')" >Guardar</v-btn> </v-col>
 
                                     </v-row>
                                 </v-card-text>
@@ -328,6 +328,9 @@ export default {
 
         }
     },
+    mounted() {
+  console.log('🔍 readMode recibido:', this.readMode)
+},
     computed: {
         ...mapState({
             reporteAnestesiologo: state => state.cqx.atencion.reporteAnestesiologo,
