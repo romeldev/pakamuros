@@ -206,7 +206,7 @@ export default {
         },
 
         async onSubmit(){
-            let success = false
+            let action = 'error'
             try {
                 
                 this.saving = true
@@ -214,7 +214,7 @@ export default {
                 if(!data.success){
                     this.resetForm()
                     this.dialog = false
-                    success = true
+                    action = 'send'
                     this.$toast('success', 'Paciente recibido en refcon')
                 }
                 else{
@@ -225,7 +225,7 @@ export default {
                 this.$toast('error', error)
             }finally{
                 this.saving = false
-                this.$emit('submited',success)
+                this.$emit('submited',action)
             }
        },
 
@@ -300,7 +300,7 @@ export default {
 
         omitir(){
             this.dialog = false
-            this.$emit('submited',true)
+            this.$emit('submited','omitir')
         }
 
 

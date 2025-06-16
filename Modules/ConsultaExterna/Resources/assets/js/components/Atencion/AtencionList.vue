@@ -270,7 +270,7 @@ export default {
                 return
             }
 
-            if(item.EsOrigenReferencia && !item.EsRecibidoRefcon){
+            if(item.EsOrigenReferencia /*&& item.IdMedicoIngreso == this.$user().IdMedico*/ && !item.EsRecibidoRefcon){
                 this.itemSelected = item
                 await this.$refs.RecibirReferenciaPaciente.open({ cuenta: item.IdCuentaAtencion })
                 return
@@ -361,17 +361,16 @@ export default {
             }
         },
 
-        /*async recibirPaciente(item){
-            await this.$refs.RecibirReferenciaPaciente.open({ cuenta: item.IdCuentaAtencion })
-        },*/
-
-        async submited(resp){
-            this.itemPlaying = this.itemSelected.IdAtencion
-            if(resp){
+        async submited(action){
+            
+            if(action == 'send' || action == 'omitir'){
+                this.itemPlaying = this.itemSelected.IdAtencion
+ 
+                if(action == 'send')this.itemSelected.EsRecibidoRefcon = true
                 this.$store.commit('externa/atencion/SET_RIA', 1);
                 const x = await this.$router.push({name: 'externa.atencion.index', params: {id: this.itemSelected.IdAtencion}})
             }
-            this.itemSelected = null
+
         }
     }
 }
