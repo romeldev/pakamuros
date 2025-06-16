@@ -57,6 +57,9 @@ export default {
         contrareferencia: {},
         contrareferenciaLoaded: false,
 
+        referencia: {},
+        referenciaLoaded: false,
+
         fua: {},
         fuaLoaded: false,
 
@@ -180,6 +183,11 @@ export default {
             state.contrareferenciaLoaded = true
         },
 
+        SET_REFERENCIA: (state, value={}) => {
+            state.referencia = value
+            state.referenciaLoaded = true
+        },
+
         SET_FUA: (state, value={}) => {
             state.fua = value
             state.fuaLoaded = true
@@ -243,6 +251,9 @@ export default {
             state.contrareferencia = {}
             state.contrareferenciaLoaded = false
 
+            state.referencia = {}
+            state.referenciaLoaded = false
+
             state.fua = {}
             state.fuaLoaded = false
 
@@ -301,6 +312,9 @@ export default {
 
                 commit('SET_CONTRAREFERENCIA', data.Contrareferencia)
                 delete data.Contrareferencia
+
+                commit('SET_REFERENCIA', data.Referencia)
+                delete data.Referencia
 
                 commit('SET_FUA', data.Fua)
                 delete data.Fua
