@@ -110,6 +110,11 @@ export default [
         component: require('./views/tipocargo.vue').default,
     },
     {
+        path: "/spa/common/tipocama",
+        name: "common.tipocama",
+        component: require('./views/tipocama.vue').default,
+    },
+    {
         path: "/spa/common/tipodocumento",
         name: "common.tipodocumento",
         component: require('./views/tipodocumento.vue').default,

@@ -61,6 +61,12 @@ export default {
             clave:"CatalogoEspecialidades",
         },
         {
+            icon: "mdi-bunk-bed",
+            title: "Tipo de Cama",
+            to: { name: "common.tipocama" },
+            clave: "CamasHospitalizacion",
+        },
+        {
             icon: "mdi-bed",
             // icon: "mdi-checkbox-blank-circle-outline",
             // icon: "mdi-check-bold",

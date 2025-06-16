@@ -125,6 +125,8 @@
             @submited="handleSeleccionarPaciente"
             :tiposServicios="meta.tiposServicios"
             :servicios="meta.servicios"
+            :conOxi="meta.conOxigeno"
+            :conVenti="meta.conVentilador"
         />
     </v-dialog>
 </template>
@@ -176,6 +178,8 @@ export default {
                 estados: [],
                 servicios: [],
                 tiposServicios: [],
+                conOxigeno: [],
+                conVentilador: []
             },
             loadedMeta: false,
             loadingMeta: false,

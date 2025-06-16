@@ -1,9 +1,9 @@
 <template>
     <v-dialog
         v-model="dialog"
-        scrollable width="1000"
+        scrollable width="1200"
         persistent
-        :fullscreen="$vuetify.breakpoint.xsOnly"
+        :fullscreen="$vuetify.breakpoint.smAndDown"
     >
         <v-card outlined>
             <v-card-title>
@@ -84,9 +84,9 @@
                                 <v-btn @click="getData()" fab small hide-details="auto" dark class="primary" title="BUSCAR"><v-icon>mdi-magnify</v-icon></v-btn>
                             </v-col>
 
-                    <!-- Atenciones -->
-                    <v-col cols="12" sm="12">
-                                <v-data-table dense
+                            <!-- Atenciones -->
+                            <v-col cols="12" sm="12">
+                                <v-data-table
                                     :headers="headers"
                                     :items="items"
                                     :loading="loading"
@@ -101,7 +101,7 @@
                                             <v-radio-group row dense
                                                 v-model="item.ConOxigeno" 
                                                 hide-details 
-                                                class="mt-0 pt-0"
+                                                class="mt-0 pt-0 pr-0 mr-n2"
                                                 :error="form.errors.has('ConOxigeno')"
                                                 :error-messages="form.errors.get('ConOxigeno')"
                                                 @change="updateOxigeno(item)"
@@ -113,6 +113,36 @@
                                                     :value="false" label="No" color="primary"
                                                 ></v-radio>
                                             </v-radio-group>
+                                            <div style="width: 120px;" v-if="item.ConOxigeno == true">
+                                                <v-select
+                                                    v-model="item.IdCamasConOxigeno"
+                                                    :items="conOxi"
+                                                    item-text="siglas"
+                                                    item-value="value"
+                                                    dense outlined hide-details
+                                                    class="mt-1" label="Tipo"
+                                                    :error="form.errors.has('IdCamasConOxigeno')"
+                                                    :error-messages="form.errors.get('IdCamasConOxigeno')"
+                                                    @change="updateOxigeno(item)"
+                                                >
+                                                    <template v-slot:item="{ item }">
+                                                        <v-tooltip bottom>
+                                                            <template v-slot:activator="{ on, attrs }">
+                                                                <span v-bind="attrs" v-on="on">{{ item.siglas }}</span>
+                                                            </template>
+                                                            <span>{{ item.text }}</span>
+                                                        </v-tooltip>
+                                                    </template>
+                                                    <template v-slot:selection="{ item }">
+                                                        <v-tooltip bottom>
+                                                            <template v-slot:activator="{ on, attrs }">
+                                                                <span v-bind="attrs" v-on="on">{{ item.siglas }}</span>
+                                                            </template>
+                                                            <span>{{ item.text }}</span>
+                                                        </v-tooltip>
+                                                    </template>
+                                                </v-select>
+                                            </div>
                                         </div>
                                     </template>
 
@@ -121,19 +151,48 @@
                                             <v-radio-group 
                                                 v-model="item.ConVentilador" 
                                                 hide-details row dense
-                                                class="mt-0 pt-0"
+                                                class="mt-0 pt-0 pr-0 mr-n2"
                                                 :error="form.errors.has('ConVentilador')"
                                                 :error-messages="form.errors.get('ConVentilador')"
                                                 @change="updateVentilador(item)"
                                             >
                                                 <v-radio :value="true" color="primary"
                                                     label="Sí" class="custom-checkbox"
-                                                    
                                                 ></v-radio>
                                                 <v-radio :value="false" color="primary"
                                                     label="No" class="custom-checkbox"
                                                 ></v-radio>
                                             </v-radio-group>
+                                            <div style="width: 120px;" v-if="item.ConVentilador == true">
+                                                <v-select
+                                                    v-model="item.IdCamasConVentilador"
+                                                    :items="conVenti"
+                                                    item-text="siglas"
+                                                    item-value="value"
+                                                    dense outlined hide-details
+                                                    class="mt-1" label="Tipo"
+                                                    :error="form.errors.has('IdCamasConVentilador')"
+                                                    :error-messages="form.errors.get('IdCamasConVentilador')"
+                                                    @change="updateVentilador(item)"
+                                                >
+                                                    <template v-slot:item="{ item }">
+                                                        <v-tooltip bottom>
+                                                            <template v-slot:activator="{ on, attrs }">
+                                                                <span v-bind="attrs" v-on="on">{{ item.siglas }}</span>
+                                                            </template>
+                                                            <span>{{ item.text }}</span>
+                                                        </v-tooltip>
+                                                    </template>
+                                                    <template v-slot:selection="{ item }">
+                                                        <v-tooltip bottom>
+                                                            <template v-slot:activator="{ on, attrs }">
+                                                                <span v-bind="attrs" v-on="on">{{ item.siglas }}</span>
+                                                            </template>
+                                                            <span>{{ item.text }}</span>
+                                                        </v-tooltip>
+                                                    </template>
+                                                </v-select>
+                                            </div>
                                         </div>
                                     </template>
                                     <template v-slot:[`item.ApellidosNombres`]="{ item }" >
@@ -177,6 +236,14 @@ export default {
             type: Array,
             default: () => [],
         },
+        conOxi: {
+            type: Array,
+            default: () => [],
+        },
+        conVenti: {
+            type: Array,
+            default: () => [],
+        },
     },
 
     data() {
@@ -195,6 +262,8 @@ export default {
 
                 ConOxigeno: null,
                 ConVentilador: null,
+                IdCamasConOxigeno: null,
+                IdCamasConVentilador: null,
 
                 BuscarPor: 'Cuenta',
                 BuscarTexto: null,
@@ -217,10 +286,10 @@ export default {
             loadingMeta: false,
 
             headers: [ 
-                { text: 'F. Registro', value: 'FechaRegistro', width: '150', align: 'center' },
-                { text: 'N° Cuenta', value: 'IdCuenta', width: '100', align: 'center' },
+                { text: 'F. Registro', value: 'FechaRegistro', width: '100', align: 'center' },
+                { text: 'N° Cuenta', value: 'IdCuenta', width: '80', align: 'center' },
                 { text: 'Paciente', value: 'ApellidosNombres' },
-                { text: 'Cama', value: 'Cama', align: 'center' },
+                { text: 'Cama', value: 'Cama', align: 'center', width: '60' },
                 { text: 'Con Oxígeno', value: 'ConOxigeno', width: '100', align: 'center' },
                 { text: 'Con Ventilador', value: 'ConVentilador', width: '100', align: 'center' },
                 { text: 'Asignar', value: 'actions', width: '60', align: 'center' },
@@ -286,9 +355,11 @@ export default {
         },
         updateOxigeno(item) {
             this.form.ConOxigeno = item.ConOxigeno;
+            this.form.IdCamasConOxigeno = item.IdCamasConOxigeno
         },
         updateVentilador(item) {
             this.form.ConVentilador = item.ConVentilador;
+            this.form.IdCamasConVentilador = item.IdCamasConVentilador
         },
         async onSubmit(estancia) {
             try {
@@ -297,7 +368,9 @@ export default {
                     IdEstancia: estancia.IdEstancia,
                     IdCama: this.cama.IdCama,
                     ConOxigeno: this.form.ConOxigeno,
-                    ConVentilador: this.form.ConVentilador
+                    ConVentilador: this.form.ConVentilador,
+                    IdCamasConOxigeno: this.form.IdCamasConOxigeno,
+                    IdCamasConVentilador: this.form.IdCamasConVentilador,
                 }
                 const { data } = await axios.post('/common/camas/recibir/estancias', params)
                 this.$emit('submited', data.data)

@@ -3,6 +3,7 @@
 namespace Modules\Common\Models;
 
 use App\Models\ModelSIGH;
+use App\SIGH\Models\Common\Diagnostico;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\Servicio;
 use Modules\Enfermeria\Models\EstadoCama;
@@ -24,8 +25,11 @@ class CorteCamaDetalle extends ModelSIGH
         'IdEstadoCama',
         'IdServicioPropietario',
         'IdServicioUbicacionActual',
+        'Dx'
     ];
-
+    protected $casts = [
+        'Dx' => 'array',
+    ];
     public function corte()
     {
         return $this->belongsTo(CorteCama::class, 'IdCorteCama');

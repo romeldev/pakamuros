@@ -2,6 +2,7 @@
 
 namespace Modules\Common\Http\Controllers;
 
+use App\SIGH\Models\Common\Diagnostico;
 use Illuminate\Routing\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -57,11 +58,26 @@ class CorteCamaController extends Controller
             'detallesCorte.servicioCamas',
             'detallesCorte.servicioCamas.especialidad',
             'detallesCorte.servicioCamas.especialidad.departamento',
-            'detallesCorte.servicioCamas.tipoServicio'
+            'detallesCorte.servicioCamas.tipoServicio',
         ])->findOrFail($cortecama);
-    
+        // Obtener todos los IDs de diagnósticos de una sola consulta
+        $allDiagnosticosIds = $corte->detallesCorte->pluck('Dx')->flatten()->filter()->unique()->toArray();
+        
+        // Precargar los diagnósticos
+        $diagnosticosData = Diagnostico::whereIn('IdDiagnostico', $allDiagnosticosIds)
+            ->pluck('CodigoCIE10', 'IdDiagnostico')
+            ->toArray();
         // Preparar los datos para la vista
-        $filteredData = $corte->detallesCorte->map(function ($item) use ($corte) {
+        $filteredData = $corte->detallesCorte->map(function ($item) use ($corte, $diagnosticosData) {
+            // Obtener códigos CIE10 para esta cama
+            $cie10Codes = [];
+            if (!empty($item->Dx)) {
+                foreach ($item->Dx as $diagnosticoId) {
+                    if (isset($diagnosticosData[$diagnosticoId])) {
+                        $cie10Codes[] = $diagnosticosData[$diagnosticoId];
+                    }
+                }
+            }
             return [
                 'IdCama' => $item->IdCama,
                 'CodigoCama' => optional($item->cama)->Codigo ?? 'N/A',
@@ -76,7 +92,9 @@ class CorteCamaController extends Controller
                 'Departamento' => optional($item->servicioCamas->especialidad->departamento)->Nombre ?? 'N/A',
                 'TipoServicio' => optional($item->servicioCamas->tipoServicio)->Descripcion ?? 'N/A',
                 'FechaCorte' => $corte->FechaCorte->format('d/m/Y H:i'),
-                'UsuarioCorte' => $corte->usuarioCorte->ApellidosNombres ?? 'N/A'
+                'UsuarioCorte' => $corte->usuarioCorte->ApellidosNombres ?? 'N/A',
+                'Paciente' => optional($item->cama->paciente)->ApellidosNombres ?? null,
+                'Dx' => !empty($cie10Codes) ? implode(', ', $cie10Codes) : 'N/A',
             ];
         });
     

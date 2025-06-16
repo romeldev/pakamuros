@@ -7,6 +7,7 @@ use App\SIGH\Models\Common\Servicio;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
+use Modules\Emergencia\Models\EvolucionActual;
 use Modules\Enfermeria\Models\TipoCama;
 
 class Cama extends Model

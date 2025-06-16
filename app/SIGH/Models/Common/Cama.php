@@ -32,7 +32,9 @@ class Cama extends ModelSIGH {
         'IdEstancia',
         'IdAtencion',
         'ConOxigeno',
-        'ConVentilador'
+        'ConVentilador',
+        'IdCamasConOxigeno',
+        'IdCamasConVentilador'
     ];
 
     protected $casts = [
@@ -47,6 +49,8 @@ class Cama extends ModelSIGH {
         'IdAtencion' => 'integer',
         'ConOxigeno' => 'boolean',
         'ConVentilador' => 'boolean',
+        'IdCamasConOxigeno' => 'integer',
+        'IdCamasConVentilador' => 'integer',
     ];
     
 

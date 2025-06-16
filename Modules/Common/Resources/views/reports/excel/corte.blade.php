@@ -40,6 +40,8 @@
         <th style="text-align: center; width: 15px; white-space: normal; word-wrap: break-word;">Es Aislado</th>
         <th style="text-align: center; width: 15px; white-space: normal; word-wrap: break-word;">Con Oxígeno</th>
         <th style="text-align: center; width: 15px; white-space: normal; word-wrap: break-word;">Con Ventilador</th>
+        <th style="text-align: center; width: 35px; white-space: normal; word-wrap: break-word;">Dx</th>
+        <th style="text-align: center; width: 40px; white-space: normal; word-wrap: break-word;">Paciente</th>
     </tr>
     
     <!-- Datos -->
@@ -57,6 +59,9 @@
         <td style="text-align: center;">{{ $item['EsAislado'] }}</td>
         <td style="text-align: center;">{{ $item['ConOxigeno'] }}</td>
         <td style="text-align: center;">{{ $item['ConVentilador'] }}</td>
+        <td style="text-align: center;">{{ $item['Dx'] }}</td>
+        <td style="text-align: left;">&nbsp;{{ $item['Paciente'] }}</td>
+
     </tr>
     @endforeach
 </table>

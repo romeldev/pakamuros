@@ -21,8 +21,11 @@ class CamaRecibirEstancia extends JsonResource
 
             'Cama' => $this->Cama->Codigo,
 
+
             'ConOxigeno' => $this->Cama->ConOxigeno ?? null,
             'ConVentilador' => $this->Cama->ConVentilador ?? null,
+            'IdCamasConOxigeno' => $this->Cama->IdCamasConOxigeno ?? null,
+            'IdCamasConVentilador' => $this->Cama->IdCamasConVentilador ?? null,
             
             'IdAtencion' => $this->IdAtencion,
             'IdCuenta' => $this->Atencion->IdCuenta,

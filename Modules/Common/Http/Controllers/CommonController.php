@@ -114,6 +114,8 @@ use App\SIGH\Models\Maestra\EstadoCama;
 use App\SIGH\Models\Maestra\TipoCama;
 use Modules\Almacen\Models\Producto;
 use Modules\Common\Models\CajaCaja;
+use Modules\Common\Models\CamasConOxigeno;
+use Modules\Common\Models\CamasConVentilador;
 use Modules\Common\Models\Consultorio as VConsultorio;
 use Modules\Common\Models\TipoComprobante as ModelsTipoComprobante;
 
@@ -1185,7 +1187,8 @@ class CommonController extends Controller
 
         $tiposServicios = $servicios->pluck('TipoServicio')->unique()->values();
 
-
+        $data['conOxigeno'] = CamasConOxigeno::displaySelect();
+        $data['conVentilador'] = CamasConVentilador::displaySelect();
         $data['estados'] = EstadoCama::orderBy('Descripcion')->get()->map(function ($item) {
             return [
                 'IdEstado' => $item->IdEstadoCama,

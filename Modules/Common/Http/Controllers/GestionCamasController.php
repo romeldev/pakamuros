@@ -13,6 +13,7 @@ use Modules\Common\Http\Resources\GestionCamaResource;
 use Modules\Common\Models\CorteCama;
 use Modules\Common\Models\CorteCamaDetalle;
 use Modules\Common\Models\GestionCama;
+use Modules\Emergencia\Models\EvolucionActual;
 use Modules\Hospitalizacion\Entities\Cama;
 
 class GestionCamasController extends Controller
@@ -194,11 +195,13 @@ class GestionCamasController extends Controller
 
             $corte = CorteCama::create([
                 'FechaCorte' => $fecha,
-                'IdUsuarioCorte' => auth()->id(), // Asegúrate de que el usuario esté autenticado
+                'IdUsuarioCorte' => auth()->id(),
             ]);
 
             $camas = DB::connection('sigh')->table('camas')->select([
                 'IdCama',
+                'IdPaciente',
+                'IdAtencion', 
                 'IdEstadoCama',
                 'IdServicioPropietario',
                 'IdServicioUbicacionActual',
@@ -208,6 +211,9 @@ class GestionCamasController extends Controller
             ])->get();
 
             foreach ($camas as $cama) {
+                // Obtener diagnósticos actuales para la cama
+                $diagnosticosIds = $this->obtenerIdsDiagnosticos($cama);
+
                 CorteCamaDetalle::create([
                     'IdCorteCama' => $corte->IdCorteCama,
                     'IdCama' => $cama->IdCama,
@@ -217,6 +223,7 @@ class GestionCamasController extends Controller
                     'ConVentilador' => $cama->ConVentilador,
                     'IdServicioPropietario' => $cama->IdServicioPropietario,
                     'IdServicioUbicacionActual' => $cama->IdServicioUbicacionActual,
+                    'Dx' => $diagnosticosIds,
                 ]);
             }
 
@@ -273,5 +280,24 @@ class GestionCamasController extends Controller
             'movimientos' => $movimientosFormateados,
             'success' => true
         ]);
+    }
+    protected function obtenerIdsDiagnosticos($cama)
+    {
+        if (empty($cama->IdAtencion)) {
+            return null;
+        }
+
+        $evolucionActual = EvolucionActual::where('IdAtencion', $cama->IdAtencion)->first();
+
+        if (!$evolucionActual) {
+            return null;
+        }
+
+        $diagnosticos = DB::table('SISJAEN.dbo.evolucion_diagnosticos')
+            ->where('IdEvolucion', $evolucionActual->IdEvolucion)
+            ->pluck('IdDiagnostico');
+
+        // Convertir explícitamente a array
+        return $diagnosticos->isNotEmpty() ? $diagnosticos->toArray() : null;
     }
 }

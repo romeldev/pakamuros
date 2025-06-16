@@ -194,6 +194,9 @@ Route::prefix('common')->group(function() {
     Route::apiResource('/tipocargo','TipoCargoController')
     ->parameters(['tipocargo' => 'tipocargo']);
 
+    Route::apiResource('/tipocama','TipoCamaController')
+    ->parameters(['tipocama' => 'tipocama']);
+
     Route::apiResource('/tipodocumento','TipoDocumentoController')
     ->parameters(['tipodocumento' => 'tipodocumento']);
 
