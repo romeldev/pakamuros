@@ -159,6 +159,7 @@ class SOPSolicitudController extends Controller
             'descripcion' => 'required|string|unique:cqx_complicaciones,descripcion',
         ]);
         $complicacion = Complicacion::create($request->all());
+         $complicacion->load('tipoComplicacion');
         return response()->json($complicacion);
     }
 
