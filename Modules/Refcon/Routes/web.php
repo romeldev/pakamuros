@@ -43,5 +43,7 @@ Route::prefix('refcon')->group(function() {
         Route::post('/recibir/referencia/paciente', 'RefconIntegracionController@sendRecibirReferenciaPaciente');
         Route::get('/buscar/cuenta', 'RefconIntegracionController@buscarCuentaRecibirCita');
         Route::get('/buscar/cuenta/recibir/referencia', 'RefconIntegracionController@buscarCuentaRecibirReferenciaPaciente');
+
+        Route::get('/recibir-cita/{atencion}', 'RefconIntegracionController@sendRecibirCitaByAtencion');
     });
 });

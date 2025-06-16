@@ -92,6 +92,7 @@
                         <template v-slot:[`item.IdCuentaAtencion`]="{ item }" >
                             {{ item.IdCuentaAtencion }}
                             <v-icon color="firma" v-if="item.Firma.EstaFirmado">mdi-seal-variant</v-icon>
+                            <v-icon small color="warning" v-if="item.EsRecibidoRefcon">mdi-alpha-r-circle-outline</v-icon>
                         </template>
                         <template v-slot:[`item.FechaHoraIngreso`]="{ item }" >
                             {{ item.FechaHoraIngreso | moment('DD/MM/YYYY HH:mm') }}
@@ -170,13 +171,21 @@
                 </v-col>
             </v-row>
         </v-card-text>
+        <RecibirReferenciaPaciente ref="RecibirReferenciaPaciente" @submited="submited" />
     </v-card>
 </template>
 
 <script>
 import {mapState} from 'vuex'
 
+import RecibirReferenciaPaciente from  '@moduleRefcon/components/RecibirReferenciaPaciente/RecibirReferenciaPaciente.vue'
+
 export default {
+
+    components: {
+        RecibirReferenciaPaciente
+    },
+
     data() {
         return {
             icon: 'mdi-clipboard-file-outline',
@@ -225,6 +234,8 @@ export default {
             meta: { servicios: [] },
 
             itemPlaying: null,
+            
+            itemSelected: null,
         }
     },
 
@@ -256,6 +267,12 @@ export default {
             // validar triaje
             if(this.servicioRequiereTriaje(item.IdServicioIngreso) && !item.FechaTriaje) {
                 alert('El paciente no pasó por Triaje. Este consultorio se configuró para que los pacientes pasen por triaje antes de ser atendidos.')
+                return
+            }
+
+            if(item.EsOrigenReferencia /*&& item.IdMedicoIngreso == this.$user().IdMedico*/ && !item.EsRecibidoRefcon){
+                this.itemSelected = item
+                await this.$refs.RecibirReferenciaPaciente.open({ cuenta: item.IdCuentaAtencion })
                 return
             }
 
@@ -343,6 +360,18 @@ export default {
                 this.clearFiltro()
             }
         },
+
+        async submited(action){
+            
+            if(action == 'send' || action == 'omitir'){
+                this.itemPlaying = this.itemSelected.IdAtencion
+ 
+                if(action == 'send')this.itemSelected.EsRecibidoRefcon = true
+                this.$store.commit('externa/atencion/SET_RIA', 1);
+                const x = await this.$router.push({name: 'externa.atencion.index', params: {id: this.itemSelected.IdAtencion}})
+            }
+
+        }
     }
 }
 </script>
