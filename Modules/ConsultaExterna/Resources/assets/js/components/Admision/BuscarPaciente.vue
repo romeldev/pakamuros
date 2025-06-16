@@ -82,10 +82,15 @@
                 </v-row>
             </v-card-text>
         </v-card>
+        <PacienteForm ref="PacienteForm"
+            :ce="ce"
+            @submited="handlePacienteForm"
+        />
     </v-dialog>
 </template>
 
 <script>
+import PacienteForm from '@moduleArchivo/components/Paciente/PacienteForm.vue'
 export default {
 
     props: {
@@ -93,6 +98,11 @@ export default {
             type: Boolean,
             default: true,
         },
+        ce: { type: Boolean, default:false }
+    },
+
+    components: {
+        PacienteForm
     },
 
     data() {
@@ -127,9 +137,14 @@ export default {
             this.close()
         },
 
-        onSelect(data) {
-            this.$emit('click:select', data)
-            if(this.closeAfterSelect) this.close()
+        async onSelect(data) {
+            if(this.ce && this.validaNuevosCamposRequeridos(data)){
+                await this.actualiarDatosPaciente(data)
+            }else {
+                this.$emit('click:select', data)
+                if(this.closeAfterSelect) this.close()
+            }
+            
         },
 
         async open() {
@@ -170,6 +185,26 @@ export default {
                 this.loading = false
             }
         },
+
+        validaNuevosCamposRequeridos(item){
+            let telefono = true
+            if(item.TieneTelefono && !item.Telefono) telefono = false
+            if(!item.Religion || !item.IdEstadoCivil || !item.IdGradoInstruccion || !item.IdTipoOcupacion || !telefono){
+                return true
+            }
+            return false;
+        },
+
+        async actualiarDatosPaciente(item){
+            const action = 'edit'
+            await this.$refs.PacienteForm.open({action, item})
+            this.$refs.PacienteForm.addMessageRequired()
+        },
+
+        handlePacienteForm(data){
+            this.$emit('click:select', data.item)
+            this.close()
+        }
     }
 }
 </script>

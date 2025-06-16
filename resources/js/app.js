@@ -16,6 +16,8 @@ Vue.component('formulario-item-plantilla', require('./views/laboratorio/itemsPla
 
 Vue.component('firma-digital', require('@moduleFirma/components/FirmaDigital.vue').default);
 
+import ConfirmDialogManager from './plugins/confirm-dialog-manager';
+Vue.use(ConfirmDialogManager);
 //
 import VueObserveVisibility from 'vue-observe-visibility'
 Vue.use(VueObserveVisibility)
