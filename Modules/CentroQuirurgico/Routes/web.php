@@ -137,6 +137,8 @@ Route::prefix('cqx')->group(function () {
     Route::post('guardar-profesionalescirujanos', 'ReporteCirujanoController@profesionales');
     Route::post('guardar-datoscirujano', 'ReporteCirujanoController@datosCirujano');
     Route::post('guardar-fechas-cirujano', 'ReporteCirujanoController@guardarfechas');
+     Route::get('historial-reporte/{atencion}/historial', 'ReporteCirujanoController@historial');
+
 
 
     

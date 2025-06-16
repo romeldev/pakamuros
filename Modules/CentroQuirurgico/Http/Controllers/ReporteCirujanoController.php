@@ -311,7 +311,7 @@ class ReporteCirujanoController extends Controller
         $atenciones = Atencion::where('IdPaciente', $atencion->IdPaciente)
             ->whereIn('IdTipoServicio', [TipoServicio::CONSULTA_EXTERNA, TipoServicio::EMERGENCIA, TipoServicio::HOSPITALIZACION])
             ->where('IdCuentaAtencion', '<>', $atencion->IdCuentaAtencion)
-            ->where('idEstadoAtencion', '<>', EstadoAtencion::ANULADO)
+          //  ->where('idEstadoAtencion', '<>', EstadoAtencion::ANULADO)
             //->whereDate('FechaIngreso', '<', $atencion->FechaIngreso->format('Y-m-d'))
             ->orderBy('FechaIngreso', 'desc')
             ->orderBy('HoraIngreso', 'desc')
@@ -321,7 +321,6 @@ class ReporteCirujanoController extends Controller
                 //'AtencionCe',
             ])
             ->get();
-
-        return AtencionPCQXResource::collection($atenciones);
+        return ReporteCirujanoResource::collection($atenciones);
     }
 }
