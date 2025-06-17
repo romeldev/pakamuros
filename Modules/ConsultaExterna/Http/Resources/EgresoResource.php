@@ -32,7 +32,7 @@ class EgresoResource extends JsonResource
             'DestinoAtencionCodigo' => $this->DestinoAtencion->Codigo,
 
             'IdCondicionAlta' => $this->IdCondicionAlta,
-            'Recomendaciones' => $this->AtencionProcedimientoDatosAdicionales->Recomendaciones,
+            'Recomendaciones' => optional($this->AtencionProcedimientoDatosAdicionales)->Recomendaciones,
             // 'IdReferencia' => $this->Referencia->IdReferencia, //no existe en prod
         ];
     }

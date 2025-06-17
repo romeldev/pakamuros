@@ -596,8 +596,8 @@
                                     align-tabs="center"
                                     >
                                     <v-tab>Orden</v-tab>
-                                    <v-tab v-if="form.OrdenExterna">Diagnósticos</v-tab>
-                                    <v-tab v-if="form.OrdenExterna">Procedimientos</v-tab>
+                                    <v-tab>Diagnósticos</v-tab>
+                                    <v-tab>Procedimientos</v-tab>
                                 </v-tabs>
                                 <v-tabs-items v-model="tab" class="pa-3 pt-0">
                                     <v-tab-item>
