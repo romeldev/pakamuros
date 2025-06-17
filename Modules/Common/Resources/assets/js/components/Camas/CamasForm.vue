@@ -136,7 +136,7 @@
                             :readonly="readonly"
                         ></v-autocomplete>
                     </v-col>
-                    <v-col cols="12" sm="6">
+                    <!-- <v-col cols="12" sm="6">
                         <v-checkbox
                             v-model="form.EsVirtual"
                             label="¿Es Cama Virtual?"
@@ -146,7 +146,7 @@
                             :error="form.errors.has('EsVirtual')"
                             :error-messages="form.errors.get('EsVirtual')" 
                         ></v-checkbox>
-                    </v-col>
+                    </v-col> -->
                     <v-col cols="12" sm="6">
                         <v-checkbox
                             v-model="form.EsAislado"
@@ -166,7 +166,7 @@
                     label="Estado"
                     dense hide-details
                     class="custom-checkbox ml-2"
-                    :readonly="readonly"
+                    :readonly="action != 'edit'"
                     :error="form.errors.has('Estado')"
                     :error-messages="form.errors.get('Estado')" 
                 ></v-checkbox>
@@ -217,7 +217,7 @@ export default {
             Codigo: null,
             IdTiposCama: null,
             IdEstadoCama: 1,
-            IdCondicionOcupacion: null,
+            IdCondicionOcupacion: 1,
             EsVirtual: false,
             EsAislado: false,
             IdServicioPropietario: null,

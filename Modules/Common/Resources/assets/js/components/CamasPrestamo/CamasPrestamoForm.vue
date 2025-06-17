@@ -68,7 +68,7 @@
                 </v-row>
             </v-card-text>
             <v-card-actions>
-                <v-checkbox
+                <!-- <v-checkbox
                     v-model="form.EsVirtual"
                     label="¿Es Cama Virtual?"
                     dense hide-details
@@ -76,7 +76,7 @@
                     readonly
                     :error="form.errors.has('EsVirtual')"
                     :error-messages="form.errors.get('EsVirtual')" 
-                ></v-checkbox>
+                ></v-checkbox> -->
                 <v-spacer></v-spacer>
                 <v-btn
                     color="primary"
