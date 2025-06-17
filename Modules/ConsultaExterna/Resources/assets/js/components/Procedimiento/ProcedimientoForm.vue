@@ -13,27 +13,15 @@
             <v-card-text class="pt-3">
                 <v-row>
                     <!-- IdProducto -->
-                    <v-col cols="12" sm="12">
+                    <v-col cols="12" :sm="HisProgramas ? 9 : 12">
                         <SelectProcedimiento v-model="form.IdProducto" label="Procedimiento"
                             :error="form.errors.has('IdProducto')" :error-messages="form.errors.get('IdProducto')"
                             ref="SelectProcedimiento" :IdTipoFinanciamiento="IdTipoFinanciamiento"
                             :IdPuntoCarga="IdPuntoCarga" 
                             :readonly="readonly" :clearable="clearable"/>
                     </v-col>
-
-                    <!-- IdDiagnostico -->
-                    <v-col cols="12" sm="6">
-                        <v-select dense outlined item-value="IdDiagnostico"
-                            :item-text="x => `${x.Codigo} - ${x.Diagnostico}`" :items="diagnosticos" label="Diagnóstico"
-                            v-model="form.IdDiagnostico" hide-details="auto" :error="form.errors.has('IdDiagnostico')"
-                            :error-messages="form.errors.get('IdDiagnostico')"
-                            @change="selectDx(diagnosticos, $event)"
-                            :readonly="readonly" :clearable="clearable">
-                        </v-select>
-                    </v-col>
-
                     <!-- tipo diagnostico -->
-                    <v-col cols="12" v-if="HisProgramas" sm="2">
+                    <v-col cols="12" v-if="HisProgramas" sm="3">
                         <v-select dense outlined 
                             :items="SubClasificacionesDx.filter(x => x.IdClasificacionDx==IdClasificacionDx)" 
                             label="Tipo"
@@ -45,8 +33,19 @@
                         </v-select>
                     </v-col>
 
+                    <!-- IdDiagnostico -->
+                    <v-col cols="12" sm="6">
+                        <v-select dense outlined item-value="IdDiagnostico"
+                            :item-text="x => `${x.Codigo} - ${x.Diagnostico}`" :items="diagnosticos" label="Diagnóstico"
+                            v-model="form.IdDiagnostico" hide-details="auto" :error="form.errors.has('IdDiagnostico')"
+                            :error-messages="form.errors.get('IdDiagnostico')"
+                            :readonly="readonly" :clearable="clearable">
+                        </v-select>
+                    </v-col>
+
+
                     <!-- CantidadSolicitada -->
-                    <v-col cols="12" :sm="HisProgramas ? 2 : 3">
+                    <v-col cols="12" sm="3">
                         <v-text-field dense outlined type="number" min="1" label="Cant.Solicitada"
                             v-model="form.CantidadSolicitada" hide-details="auto"
                             :error="form.errors.has('CantidadSolicitada')"
@@ -55,7 +54,7 @@
                     </v-col>
 
                     <!-- CantidadEjecutada -->
-                    <v-col cols="12" :sm="HisProgramas ? 2 : 3">
+                    <v-col cols="12" sm="3">
                         <v-text-field dense outlined type="number" min="1" label="Cant.Ejecutada"
                             v-model="form.CantidadEjecutada" hide-details="auto"
                             :error="form.errors.has('CantidadEjecutada')"
@@ -194,10 +193,10 @@ export default {
             // this.$refs.SelectProcedimiento.initFocus()
         },
 
-        selectDx(diagnosticos, event){
+        /*selectDx(diagnosticos, event){
             const diagnostico = diagnosticos.find( dx => dx.IdDiagnostico==event)
             this.form.IdSubclasificacionDx = diagnostico.IdSubClasificacionDx;
-        },
+        },*/
 
         async onSubmit() {
             try {
