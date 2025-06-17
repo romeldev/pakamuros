@@ -10,6 +10,13 @@
                 <v-icon small>mdi-plus</v-icon>
                 &nbsp;Nueva
             </v-btn-->
+            <v-btn class="ml-2" x-small icon
+                :loading="loadedActiviades"   
+                @click="getDataAtencion(form?.IdAtencion)">
+                <v-icon color="primary" small>
+                    mdi-sync
+                </v-icon>
+            </v-btn>
         </v-card-subtitle>
 
         <v-card-text class="px-0 py-0">
@@ -37,6 +44,11 @@
                         }"
                     >
                     </input>
+                </template>
+
+                <template v-slot:[`item.TipoDx`]="{ item, index }" >
+                    {{ item.TipoDx }}
+                    <error-message class="ml-2" :message="form.errors.get(`Actividades.${index}.TipoDx`)"></error-message>
                 </template>
 
                 <template v-slot:[`item.Lab1`]="{ item, index }" >
@@ -115,6 +127,7 @@ export default {
                 TiposActividad: []
             },
             LAB_NUMERIC: 999999,
+            loadedActiviades: false,
         }
     },
 
@@ -208,6 +221,24 @@ export default {
             } finally {
                 this.loadingMeta = false
                 this.loadedMeta = false
+            }
+        },
+
+        async getDataAtencion(idAtencion){
+            try{
+                this.loadedActiviades = true
+                const params = {
+                    'idAtencion' : idAtencion
+                };
+                const { data } = await this.form.get("/his/atencion",{ params })
+                if (data) {
+                    this.form.Actividades =  data.data.Actividades
+                }
+                this.$toast('info','Se revirtieron los cambios')
+            }catch (error) {
+                this.$toast("error", error.message);
+            } finally {
+                this.loadedActiviades = false
             }
         },
     }

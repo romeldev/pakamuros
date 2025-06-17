@@ -4,11 +4,11 @@
             <v-icon left color="refcon">{{ icon }}</v-icon>
             <b>{{ title }}</b>
             <template v-if="controlestadoabierto === 0">
-            <v-btn small icon color="primary" class="ml-1" @click="clickCrud()"
-                v-if="$canItem('Contrareferencias', 'Agregar')">
-                <v-icon>mdi-plus</v-icon>
-            </v-btn>
-        </template>
+                <v-btn small icon color="primary" class="ml-1" @click="clickCrud()"
+                    v-if="$canItem('Contrareferencias', 'Agregar')">
+                    <v-icon>mdi-plus</v-icon>
+                </v-btn>
+            </template>
             <v-spacer></v-spacer>
         </v-card-title>
         <v-divider class="ma-0"></v-divider>
@@ -27,32 +27,33 @@
                             </v-btn>
                         </template>
                         <v-list dense>
-                            <template v-if="item.Estado === 'Abierto'">
-                            <v-list-item @click="clickCrud('show', item, index)">
-                                <v-list-item-icon>
-                                    <v-icon>mdi-eye</v-icon>
-                                </v-list-item-icon>
-                                <v-list-item-title>Ver</v-list-item-title>
-                            </v-list-item>
-                            <v-list-item @click="clickCrud('edit', item, index)">
-                                <v-list-item-icon>
-                                    <v-icon>mdi-pencil</v-icon>
-                                </v-list-item-icon>
-                                <v-list-item-title>Registrar</v-list-item-title>
-                            </v-list-item>
-                            <v-list-item @click="goReport(item)">
-                                <v-list-item-icon>
-                                    <v-icon>mdi-printer</v-icon>
-                                </v-list-item-icon>
-                                <v-list-item-title>Reporte</v-list-item-title>
-                            </v-list-item>
-                            <v-list-item @click="clickCrud('delete', item, index)">
+                            <!-- <template v-if="item.Estado === 'Abierto'"> -->
+                            <template>
+                                <v-list-item @click="clickCrud('show', item, index)">
+                                    <v-list-item-icon>
+                                        <v-icon>mdi-eye</v-icon>
+                                    </v-list-item-icon>
+                                    <v-list-item-title>Ver</v-list-item-title>
+                                </v-list-item>
+                                <v-list-item @click="clickCrud('edit', item, index)" v-if="item.Estado === 'Abierto'">
+                                    <v-list-item-icon>
+                                        <v-icon>mdi-pencil</v-icon>
+                                    </v-list-item-icon>
+                                    <v-list-item-title>Registrar</v-list-item-title>
+                                </v-list-item>
+                                <v-list-item @click="goReport(item)">
+                                    <v-list-item-icon>
+                                        <v-icon>mdi-printer</v-icon>
+                                    </v-list-item-icon>
+                                    <v-list-item-title>Reporte</v-list-item-title>
+                                </v-list-item>
+                                <v-list-item @click="clickCrud('delete', item, index)" v-if="item.Estado === 'Abierto'">
                                     <v-list-item-icon>
                                         <v-icon color="error">mdi-delete</v-icon>
                                     </v-list-item-icon>
                                     <v-list-item-title>Eliminar</v-list-item-title>
-                                </v-list-item> 
-                        </template>
+                                </v-list-item>
+                            </template>
                             <!-- <v-btn color="green" dark @click="goReport()" v-if="form.IdReporteAnestesiologo">Documento</v-btn> -->
                             <!-- <v-list-item @click="clickCrud('delete', item, index)">
                                     <v-list-item-icon>
@@ -74,13 +75,13 @@ import { mapState, mapGetters } from 'vuex'
 
 export default {
     props: {
-  
-        IdProgramacion:{
+
+        IdProgramacion: {
             type: Number,
-            required:true
+            required: true
         }
 
-  
+
     },
     data() {
         return {
@@ -123,7 +124,7 @@ export default {
         // console.log(" Mounted hijo ReporteAnestesiologoList");
         // console.log(" IdProgramacion:", this.IdProgramacion);
         this.getData();
-       // this.getData()
+        // this.getData()
     },
     computed: {
         ...mapState({
@@ -141,7 +142,7 @@ export default {
             }
         }),
     },
- 
+
     methods: {
         goReport(item) {
             if (!item || !item.IdReporteAnestesiologo) {
@@ -229,9 +230,9 @@ export default {
         openForm(action = 'create', item = null, index = null) {
             if (action == 'create') {
                 item = {
-                     
+
                 }
-              //  console.log('itemlist',item)
+                //  console.log('itemlist',item)
             }
             this.$emit('click:crud', { action, item, index })
         },

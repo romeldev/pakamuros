@@ -17,6 +17,7 @@ class ReporteCirujanoResource extends JsonResource
         return [
             'IdReporteCirujano' => $this->IdReporteCirujano,
             'IdProgramacion' => $this->IdProgramacion,
+            'IdAtencion' =>  $this->Programacion->IdAtencion,
             'HallazgosQuirurgicos' => $this->HallazgosQuirurgicos,
             'ProcedimientoQuirurgico' => $this->ProcedimientoQuirurgico,
             'IdTipoRecuentoGasa' => $this->IdTipoRecuentoGasa,

@@ -33,6 +33,15 @@
                 @submited="handleContrareferenciaForm"
                 :EsAutor="_esAutor"
             />
+            <BtnReferencia
+                class="mt-3"
+                v-show="_tieneEgreso && _idDestino === 84"
+                :IdCuenta="atencion.IdCuenta"
+                :Referencia="referencia"
+                ref="BtnReferencia"
+                @submited="handleReferenciaForm"
+                :EsAutor="_esAutor"
+            />
 
             <BtnFua
                 class="mt-3"
@@ -75,6 +84,7 @@ import { mapState } from 'vuex'
 import DestinoAtencion from '../../components/Egreso/Destino.vue'
 import Interconsultas from '@moduleCommon/components/Interconsulta2/Index.vue'
 import BtnContrareferencia from '../../components/Egreso/BtnContrareferencia.vue'
+import BtnReferencia from '../../components/Egreso/BtnReferencia.vue'
 import BtnFua from '../../components/Egreso/BtnFua.vue'
 import BtnHis from '../../components/Egreso/BtnHis.vue'
 import BtnHistoriaCe from '../../components/Egreso/BtnHistoriaCe.vue'
@@ -84,6 +94,7 @@ export default {
         DestinoAtencion,
         Interconsultas,
         BtnContrareferencia,
+        BtnReferencia,
         BtnFua,
         BtnHistoriaCe,
         BtnHis,
@@ -131,6 +142,10 @@ export default {
             return this.egreso.DestinoAtencionCodigo
         },
 
+        _idDestino() {
+            return this.egreso.IdDestinoAtencion
+        },
+
         _esAutor() {
             return this.atencion.IdMedicoIngreso == this.$user().IdMedico
         },
@@ -143,10 +158,11 @@ export default {
                     this.$refs.BtnContrareferencia.open()
                     return;
                 }
-                // else if(this.registrarReferencia()) {
-                //     alert('Registrar referencia')
-                //     return;
-                // }
+                else if(this.registrarReferencia()) {
+                    this.$refs.BtnReferencia.open()
+                    //alert('Registrar referencia')
+                    return;
+                }
                 else if(this.registrarFua()) {
                     this.$refs.BtnFua.open()
                     return;
@@ -162,7 +178,8 @@ export default {
 
         registrarReferencia() {
             return this._tieneEgreso === true
-                && this.egreso.DestinoAtencionCodigo === 'R'
+                //&& this.egreso.DestinoAtencionCodigo === 'R'
+                && this.egreso.IdDestinoAtencion == 84 // solo referencia consulta externa
                 && this.referencia.IdSolicitud == null;
         },
 
@@ -177,11 +194,36 @@ export default {
             // console.warn('handleContrareferenciaForm', action, item);
             if(action==='create') {
                 const vm = this
-                setTimeout(() => {
+                const message = `La contrareferencia se registró correctamente!. ¿Desea enviarla al REFCON?`
+                this.$store.dispatch('DIALOG_CONFIRM', {
+                    title: 'Envío a Refcon',
+                    message: message,
+                    callback: () => {
+                        vm.$refs.BtnContrareferencia.onSend()
+                    },
+                });
+                /*setTimeout(() => {
                     if(confirm('¿La contrareferencia se registró correctamente!. ¿Desea enviarla al REFCON?')) {
                         vm.$refs.BtnContrareferencia.onSend()
                     }
-                }, 1000)
+                }, 1000)*/
+            }
+            else if(action==='send' && this.registrarFua()) {
+                this.$refs.BtnFua.open()
+            }
+        },
+
+        handleReferenciaForm({action, item}){
+            if(action==='create') {
+                const vm = this
+                const message = `La referencia se registró correctamente!. ¿Desea enviarla al REFCON?`
+                this.$store.dispatch('DIALOG_CONFIRM', {
+                    title: 'Envío a Refcon',
+                    message: message,
+                    callback: () => {
+                        vm.$refs.BtnReferencia.onSend()
+                    },
+                });
             }
             else if(action==='send' && this.registrarFua()) {
                 this.$refs.BtnFua.open()

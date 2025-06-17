@@ -50,7 +50,7 @@
                     <template v-if="$vuetify.breakpoint.smAndUp">
                         <v-spacer/>
                     </template>
-                    <!-- <HistorialCirujano :IdAtencion="atencion.IdAtencion" :paciente="paciente" ref="HistorialCirujano" /> -->
+                    <HistorialCirujano :IdAtencion="atencion.IdAtencion"  ref="HistorialCirujano" /> 
                     <HistorialAnato :IdAtencion="atencion.IdAtencion" :paciente="paciente" ref="HistorialAnato" />
                     <Historial :IdAtencion="atencion.IdAtencion" ref="Historial" />
                     <Laboratorio :IdAtencion="atencion.IdAtencion" ref="Laboratorio" />
@@ -123,6 +123,7 @@ import Historial from '../../../../../../ConsultaExterna/Resources/assets/js/com
 import ImagenesPaciente from '@moduleImagenologia/components/ImagenesPaciente.vue'
 import HistorialAnato from '@moduleAnatoPato/components/Resultados/HistorialAnatomiaPatologica.vue'
 import HistorialCirujano from '../../../../../../CentroQuirurgico/Resources/assets/js/views/atencion/historial.vue'
+//import HistorialCirujano from '../../../../../../CentroQuirurgico/Resources/assets/js/components/Historial/Index.vue'
 
 export default {
     components: {
