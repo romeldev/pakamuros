@@ -1,29 +1,17 @@
 <template>
     <v-card outlined>
-                <v-card-subtitle class="d-flex py-2">
-            <v-icon left>{{icon}}</v-icon>
-            <b class="mt-1">{{ title }}</b>
-        </v-card-subtitle>
-        <v-divider class="ma-0"></v-divider>
-        <v-card-text>
-            <v-row>
-                <v-col cols="12">
-                    <v-textarea dense outlined rows="3"
-                        label="Motivo" auto-grow
-                        v-model="form.Motivo"
-                        hide-details="auto"
-                        :error="form.errors.has('Motivo')"
-                        :error-messages="form.errors.get('Motivo')"
-                        :readonly="readonly"
-                    ></v-textarea> 
-                    <!-- {{ this.atencion.IdAtencion }} -->
-                </v-col>
-            </v-row>
-        </v-card-text>
+        <v-row no-gutters>
+            <v-col cols="12" md="12">
+                <Anamnesis :form="form" :readonly="readonly" />
+            </v-col>
+            <v-col cols="12" class="col-border-top" v-if="atencion.Paciente.IdTipoSexo == 2">
+                <ExamenGestante :form="form" :readonly="readonly" />
+            </v-col>
+        </v-row>
         <v-divider class="ma-0"></v-divider>
         <v-card-actions>
             <span v-if="dataChanged" class="orange--text font-weight-medium">Nuevos cambios en la información...</span>
-            <v-spacer></v-spacer> 
+            <v-spacer></v-spacer>
             <v-btn class="primary" @click="onSave()" :loading="saving" :disabled="readonly"
                 :class="{ 'heartbeat-chip': dataChanged }">Guardar</v-btn>
         </v-card-actions>
@@ -31,23 +19,37 @@
 </template>
 
 <script>
-import axios from 'axios';
+import Anamnesis from './Anamnesis.vue'
+import ExamenGestante from './ExamenGestante.vue'
+
 export default {
     props: {
         readonly: { type: Boolean },
         atencion: { type: Object },
-        Motivo: {type: String}
+        consulta: { type: Object },
+    },
+    components: {
+        Anamnesis,
+        ExamenGestante,
     },
 
     data() {
         return {
-            icon: 'mdi-file-account-outline',
-            title: 'MOTIVO DE CONSULTA',
             saving: false,
             form: new Form({
-                IdMotivo: null,
-                Motivo: null,
-                IdAtencion: null,
+                Anamnesis: {
+                    MotivoConsulta: null,
+                },
+                Gestante: {
+                    IdCondicionMaterna: null,
+                    AlturaUterina: null,
+                    FechaUltimaMenstruacion: null,
+                    FechaProbableParto: null,
+                    FechaParto:null,
+                    EdadGestacionalSemanas: null,
+                    EdadGestacionalDias: null,
+
+                },
             }),
 
             formData: null,
@@ -59,7 +61,8 @@ export default {
             return JSON.stringify(this.form.data()) !== JSON.stringify(this.formData)
         }
     },
-        watch: {
+
+    watch: {
         dataChanged: {
             inmediate: true,
             handler(value) {
@@ -67,13 +70,27 @@ export default {
             }
         },
 
-        atencion: {
+        consulta: {
             immediate: true,
             deep: true,
             handler(value) {
                 if (value) {
                     this.formData = {
-                        Motivo: value?.Motivo || ''
+                        Anamnesis: {
+                            MotivoConsulta: value.Anamnesis?.MotivoConsulta || '',
+                            TiempoEnfermedad: value.Anamnesis?.TiempoEnfermedad || '',
+                            Relato: value.Anamnesis?.Relato || '',
+                            FuncionesBiologicas: value.Anamnesis?.FuncionesBiologicas || '',
+                        },
+                        Gestante: {
+                            IdCondicionMaterna: value.Gestante?.IdCondicionMaterna,
+                            FechaUltimaMenstruacion: value.Gestante?.FechaUltimaMenstruacion || null,
+                            FechaProbableParto: value.Gestante?.FechaProbableParto || null,
+                            FechaParto: value.Gestante?.FechaParto || null,
+                            AlturaUterina: value.Gestante?.AlturaUterina || null,
+                            EdadGestacionalSemanas: value.Gestante?.EdadGestacionalSemanas || null,
+                            EdadGestacionalDias: value.Gestante?.EdadGestacionalDias || null,
+                        }
                     }
 
                     console.warn(this.formData)
@@ -84,23 +101,11 @@ export default {
         }
     },
     methods: {
-
-        // Guarda los cambios en la API
         async onSave() {
             try {
                 this.saving = true
-                this.form.IdAtencion = this.atencion.IdAtencion;
                 const { data } = await this.form.put(`/topico/atenciones/${this.atencion.IdAtencion}/consulta`)
-                // this.$store.commit('topico/atencion/SET_MOTIVO', data.data)
-                this.$store.commit('topico/atencion/SET_MOTIVO', data.data.Motivo);
-            
-            // 2. Actualizar los datos locales para resetear dataChanged
-            this.formData = {
-                Motivo: data.data.Motivo || '' // Asume que data.data contiene { Motivo: "valor" }
-            };
-            
-            // 3. Resetear el formulario con los nuevos valores
-            this.form.fill(JSON.parse(JSON.stringify(this.formData)));
+                this.$store.commit('topico/atencion/SET_CONSULTA', data.data)
                 this.$toast('success', 'Datos de consulta guardados!')
             } catch (error) {
                 console.error(error.message)
@@ -114,34 +119,31 @@ export default {
 </script>
 
 <style scoped>
-.col-border-top {
-    border-top: 1px solid #e0e0e0;
-}
-
-.col-border-left {
-    border-left: 1px solid #e0e0e0;
-}
-
-
-
-@keyframes heartbeat {
-    0% {
-        transform: scale(1);
-        /* background-color: red; */
+    .col-border-top {
+        border-top: 1px solid #e0e0e0;
     }
 
-    50% {
-        transform: scale(1.2);
-        /* background-color: yellow; */
+    .col-border-left {
+        border-left: 1px solid #e0e0e0;
+    }
+    @keyframes heartbeat {
+        0% {
+            transform: scale(1);
+            /* background-color: red; */
+        }
+
+        50% {
+            transform: scale(1.2);
+            /* background-color: yellow; */
+        }
+
+        100% {
+            transform: scale(1);
+            /* background-color: blue; */
+        }
     }
 
-    100% {
-        transform: scale(1);
-        /* background-color: blue; */
+    .heartbeat-chip {
+        animation: heartbeat 1.2s infinite;
     }
-}
-
-.heartbeat-chip {
-    animation: heartbeat 1s infinite;
-}
 </style>
