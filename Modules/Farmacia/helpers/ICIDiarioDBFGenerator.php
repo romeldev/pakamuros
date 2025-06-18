@@ -222,7 +222,7 @@ class ICIDiarioDBFGenerator
         $nombreDisa = '';
         $nombreEje = param('DATOS_GENERALES.NOMBRE');
         $tipoPto = 'E';
-        $fecha = Carbon::now()->format('d/m/Y');
+        $fecha = Carbon::now()->format('Ymd');
         $hora = Carbon::now()->format('H:i:s');
         $tipoEnvio = '';
         $clavePto = '';
