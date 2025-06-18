@@ -111,6 +111,7 @@ export default {
             tab: 'cita',
             form : new Form({
                 IdCuenta: null,
+                IdAtencion: null,
                 NroReferenciaOrigen: null,
                 IdReferenciaOrigen: null,
                 CodigoIpressOrigen: null,
@@ -190,12 +191,14 @@ export default {
         },
 
         async onSubmit(){
+            let success = false
             try {
                 this.saving = true
                 const {data} = await this.form.post(`${this.apiResource}`)
                 if(data.success){
                     this.resetForm()
                     this.dialog = false
+                    success = true
                 }
                 else{
                     const error = this.getErrors(data.data ?? '')
@@ -205,6 +208,7 @@ export default {
                 this.$toast('error', error)
             }finally{
                 this.saving = false
+                this.$emit('submited', success)
             }
        },
 
@@ -213,6 +217,7 @@ export default {
                 this.searching = true
                 const {data} = await axios.get(`/refcon/integracion/buscar/cuenta?IdCuenta=${this.form.IdCuenta}`)            
                 this.form.fill(data)
+                if(!this.form.IdReferenciaOrigen) this.form.NroReferenciaOrigen = null
             } catch (error) {
                 if(error.response?.status === 422) {
                     const errors = error.response.data.errors.IdCuenta

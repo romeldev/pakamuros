@@ -57,8 +57,14 @@ export default {
         contrareferencia: {},
         contrareferenciaLoaded: false,
 
+        referencia: {},
+        referenciaLoaded: false,
+
         fua: {},
         fuaLoaded: false,
+
+        his: {},
+        hisLoaded: false,
 
         historiaCe: {},
         historiaCeLoaded: false,
@@ -180,9 +186,19 @@ export default {
             state.contrareferenciaLoaded = true
         },
 
+        SET_REFERENCIA: (state, value={}) => {
+            state.referencia = value
+            state.referenciaLoaded = true
+        },
+
         SET_FUA: (state, value={}) => {
             state.fua = value
             state.fuaLoaded = true
+        },
+
+        SET_HIS: (state, value={}) => {
+            state.his = value
+            state.hisLoaded = true
         },
 
         SET_HISTORIA_CE: (state, value={}) => {
@@ -243,8 +259,14 @@ export default {
             state.contrareferencia = {}
             state.contrareferenciaLoaded = false
 
+            state.referencia = {}
+            state.referenciaLoaded = false
+
             state.fua = {}
             state.fuaLoaded = false
+
+            state.his = {}
+            state.hisLoaded = false
 
             state.historiaCe = {}
             state.historiaCeLoaded = false
@@ -299,8 +321,14 @@ export default {
                 commit('SET_CONTRAREFERENCIA', data.Contrareferencia)
                 delete data.Contrareferencia
 
+                commit('SET_REFERENCIA', data.Referencia)
+                delete data.Referencia
+
                 commit('SET_FUA', data.Fua)
                 delete data.Fua
+
+                commit('SET_HIS', data.His)
+                delete data.His
 
                 commit('SET_HISTORIA_CE', data.HistoriaCe)
                 delete data.HistoriaCe

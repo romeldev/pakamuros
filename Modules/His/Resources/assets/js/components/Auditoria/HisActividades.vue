@@ -3,12 +3,19 @@
         <v-card-subtitle class="d-flex py-2">
             <v-icon left :size="20">{{icon}}</v-icon>
             {{ title }}
-            <v-btn class="ml-2" color="info" dark rounded x-small 
+            <!--v-btn class="ml-2" color="info" dark rounded x-small 
                 @click="$refs.ActividadForm.open({})"
                 :disabled="readonly"
                 >
                 <v-icon small>mdi-plus</v-icon>
                 &nbsp;Nueva
+            </v-btn-->
+            <v-btn class="ml-2" x-small icon
+                :loading="loadedActiviades"   
+                @click="getDataAtencion(form?.IdAtencion)">
+                <v-icon color="primary" small>
+                    mdi-sync
+                </v-icon>
             </v-btn>
         </v-card-subtitle>
 
@@ -37,6 +44,11 @@
                         }"
                     >
                     </input>
+                </template>
+
+                <template v-slot:[`item.TipoDx`]="{ item, index }" >
+                    {{ item.TipoDx }}
+                    <error-message class="ml-2" :message="form.errors.get(`Actividades.${index}.TipoDx`)"></error-message>
                 </template>
 
                 <template v-slot:[`item.Lab1`]="{ item, index }" >
@@ -115,6 +127,7 @@ export default {
                 TiposActividad: []
             },
             LAB_NUMERIC: 999999,
+            loadedActiviades: false,
         }
     },
 
@@ -162,7 +175,8 @@ export default {
         },
 
         selected(data){
-
+            console.log('=>>>'+JSON.stringify(data))
+            
             const actividad = this.items.find(item => item.Codigo === data.Codigo)
             if(actividad) {
                 this.$toast('warning', `La actividad ${actividad.Descripcion} ya esta agregada.`)
@@ -202,6 +216,24 @@ export default {
             } catch (error) {
                 this.$toast("error", error.message);
             } finally {
+            }
+        },
+
+        async getDataAtencion(idAtencion){
+            try{
+                this.loadedActiviades = true
+                const params = {
+                    'idAtencion' : idAtencion
+                };
+                const { data } = await this.form.get("/his/atencion",{ params })
+                if (data) {
+                    this.form.Actividades =  data.data.Actividades
+                }
+                this.$toast('info','Se revirtieron los cambios')
+            }catch (error) {
+                this.$toast("error", error.message);
+            } finally {
+                this.loadedActiviades = false
             }
         },
     }

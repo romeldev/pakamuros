@@ -2,6 +2,7 @@
 
 namespace Modules\ConsultaExterna\Http\Resources;
 
+use App\SIGH\Models\Maestra\OrigenAtencion;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Modules\CentroQuirurgico\Http\Resources\FirmaResource;
 
@@ -60,6 +61,8 @@ class AtencionResource extends JsonResource
             'IdMedicoIngreso' => $this->IdMedicoIngreso,
             'MedicoIngreso' => $this->MedicoIngreso->Empleado->ApellidosNombres,
             'Firma' => FirmaResource::make($this->Firma),
+            'EsOrigenReferencia' => $this->IdOrigenAtencion == OrigenAtencion::CONSULTA_EXTERNA_REFERENCIA,
+            'EsRecibidoRefcon' => isset($this->DatosAdicionales->RecibirPacienteRefcon->IdRecibirReferenciaPaciente)
            
         ];
     }

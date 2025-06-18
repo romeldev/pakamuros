@@ -108,7 +108,7 @@ export default {
                     search: this.search,
                     page: this.page,
                 }
-                const {data} = await axios.get('/his/select-actividad', {params})
+                const {data} = await axios.get('/his/select-procedimiento', {params})
                 this.items = data.data.map(item => ({
                     ...item,
                     value: item.IdProducto,

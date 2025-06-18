@@ -31,6 +31,11 @@ class Referencia extends Solicitud {
         });
     }
 
+    public function getIsSignedAttribute()
+    {
+        return !!$this->reporteHojaReferencia->IdDoc && !!$this->reporteHojaReferencia->Firmado;
+    }
+
     public function responsableSolicitud()
     {
         return $this->hasOne(SolicitudResponsable::class, 'IdSolicitud', 'IdSolicitud')

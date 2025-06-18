@@ -2,6 +2,7 @@
 
 namespace Modules\ConsultaExterna\Http\Resources;
 
+use App\SIGH\Models\Maestra\OrigenAtencion;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class BuscarCitaResource extends JsonResource
@@ -40,6 +41,8 @@ class BuscarCitaResource extends JsonResource
             'ApellidosNombres' => $this->Paciente->ApellidosNombres,
             'UsuarioCrea' => $this->Atencion->Cuenta->UsuarioCrea->Abreviatura,
             'Atendido' => $this->Atencion->FechaEgreso ? true : false,
+            'CitadoRefcon' => isset($this->Atencion->DatosAdicionales->CitaRefcon->IdRecibirCita),
+            'EsOrigenReferencia' => $this->Atencion->IdOrigenAtencion == OrigenAtencion::CONSULTA_EXTERNA_REFERENCIA,
         ];
     }
 }

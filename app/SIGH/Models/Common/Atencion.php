@@ -56,6 +56,7 @@ use Modules\ConsultaExterna\Models\AtencionMaterna;
 use Modules\SISPRO\Models\Maestra\CondicionMaterna;
 use Modules\ArchivoClinico\Models\SolicitudHistoria;
 use App\SIGH\Models\Facturacion\ServicioFinanciamiento;
+use App\SIGH\Models\Maestra\Establecimiento;
 use Modules\ConsultaExterna\Models\AdmisionDiagnostico;
 use Awobaz\Compoships\Database\Eloquent\Relations\HasOne;
 use Modules\ConsultaExterna\Models\AdmisionProcedimiento;
@@ -66,6 +67,7 @@ use Awobaz\Compoships\Database\Eloquent\Relations\BelongsTo;
 use Modules\AnatoPatologia\Models\Solicitudes;
 use Modules\CentroQuirurgico\Models\Programacion as ProgramacionCqx;
 use Modules\Enfermeria\Models\EscalaAtencion;
+use Modules\Refcon\Models\RecibirReferenciaPaciente;
 use Modules\Refcon\Models\Referencia;
 use Modules\Reporte\Traits\ReporteTopico;
 // use Modules\Topico\Models\DiagnosticoTopico;
@@ -1028,16 +1030,11 @@ class Atencion extends ModelSIGH
         return $this->hasOne(AtencionEmerHosp::class, 'IdcuentaatencionE', 'IdCuentaAtencion')
             ->orWhere('IdcuentaatencionH', $this->IdCuentaAtencion);
     }
-    /*
-    public function emerHosp()
+    
+    public function recibirReferenciaPaciente()
     {
-        if($this->IdTipoServicio == TipoServicio::EMERGENCIA){
-            return $this->hasOne(AtencionEmerHosp::class, 'IdcuentaatencionE', 'IdCuentaAtencion');
-        }
-        if($this->IdTipoServicio == TipoServicio::HOSPITALIZACION){
-            return $this->hasOne(AtencionEmerHosp::class, 'IdcuentaatencionH', 'IdCuentaAtencion');
-        }
-    }*/
+        return $this->hasOne(RecibirReferenciaPaciente::class, 'IdAtencion', 'IdAtencion');
+    }
 
     public function solicitudesAnato()
     {
@@ -1827,5 +1824,47 @@ class Atencion extends ModelSIGH
             $puntoCarga =  PuntoCarga::find(PuntoCarga::ADMISION_EMER);
         }
         return $puntoCarga;
+    }
+
+    public function buildTramaRecibirCita(){
+
+        $empleado = Empleado::find(userId());
+        $ipressOrigen = Establecimiento::where('Codigo', param('DATOS_GENERALES.CODIGO'))->first();
+        $empleadoMedico = $this->MedicoIngreso->Empleado;
+        
+        $trama = [
+            'codUnicoDestino' => ltrim($ipressOrigen? $ipressOrigen->CodigoSusalud : null,'0'),
+            'idReferencia' => $this->DatosAdicionales->IdReferenciaOrigen,
+            'datosCita' => [
+                'consultorio' => $this->ServicioIngreso->Nombre,
+                'fecha' => $this->FechaIngreso->format('Ymd'),
+                'hora' =>  Carbon::parse($this->HoraIngreso)->format('H:i:s'),
+                'turno' => $this->HoraIngreso <= '13:59' ? 'M' : 'T'
+            ],
+            'datosMedico' =>[
+                'nombres' => $empleadoMedico->Nombres,
+                'apellidoMaterno' => $empleadoMedico->ApellidoMaterno,
+                'apellidoPaterno' => $empleadoMedico->ApellidoPaterno,
+                'fechaNacimiento' => $empleadoMedico->FechaNacimiento->format('Ymd'),
+                'nroDocumento' => $empleadoMedico->NroDocumento,
+                'sexo' => $empleadoMedico->IdTipoSexo==1? 'M': ($empleadoMedico->IdTipoSexo==2? 'F': null),
+                'tipoDocumento' => $empleadoMedico->TipoDocumento->CodigoRefcon,
+                'idcolegio' => $empleadoMedico->TipoEmpleado->ProfesionRefcon->CodigoColegio,
+                'idprofesion' => $empleadoMedico->TipoEmpleado->ProfesionRefcon->Codigo,
+            ],
+            'personalRegistra' =>[
+                'nombres' => $empleado->Nombres,
+                'apellidoMaterno' => $empleado->ApellidoMaterno,
+                'apellidoPaterno' => $empleado->ApellidoPaterno,
+                'fechaNacimiento' => $empleado->FechaNacimiento->format('Ymd'),
+                'nroDocumento' => $empleado->NroDocumento,
+                'sexo' => $empleado->IdTipoSexo==1? 'M': ($empleado->IdTipoSexo==2? 'F': null),
+                'tipoDocumento' => $empleado->TipoDocumento->CodigoRefcon,
+                'idcolegio' => $empleado->TipoEmpleado->ProfesionRefcon->CodigoColegio,
+                'idprofesion' => $empleado->TipoEmpleado->ProfesionRefcon->Codigo,
+            ],
+        ];
+
+        return $trama;
     }
 }
