@@ -2,6 +2,7 @@
 
 namespace Modules\ConsultaExterna\Http\Requests;
 
+use App\SIGH\Models\Common\Atencion;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Modules\ConsultaExterna\Models\HisLab;
@@ -32,6 +33,11 @@ class AtencionProcedimientoRequest extends FormRequest
             'Lab3Numeric'  => $this->getLabValidation('IdHisLab3'),
         ];
 
+        $atencion = Atencion::find($this->IdAtencion);
+
+        if($atencion->ServicioIngreso->HisProgramas){
+            $rules['IdSubclasificacionDx'] = "required|integer";
+        }
 
         if($this->IdEvolucion) {
             $rules['IdProducto'] = "required|integer|unique:atenciones_procedimientos,IdProducto,$id,IdAtencionProcedimiento,IdAtencion,$this->IdAtencion,IdEvolucion,$this->IdEvolucion";
@@ -40,6 +46,13 @@ class AtencionProcedimientoRequest extends FormRequest
         }
 
         return $rules;
+    }
+
+    public function messages()
+    {
+        return [
+            'IdSubclasificacionDx.required' => 'El campo tipo es obligatorio'
+        ];
     }
 
     public function withValidator($validator)

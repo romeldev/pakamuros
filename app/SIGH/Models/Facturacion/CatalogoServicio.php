@@ -6,6 +6,7 @@ use App\Models\ModelSIGH;
 use Modules\Facturacion\Models\CatalogoServicioGrupo;
 use Modules\Facturacion\Models\CatalogoServicioSubGrupo;
 use Modules\Facturacion\Models\TipoFinanciamiento;
+use Modules\His\Models\ActividadHis;
 use Modules\His\Models\HisTipoActividad;
 
 class CatalogoServicio extends ModelSIGH {
@@ -39,6 +40,7 @@ class CatalogoServicio extends ModelSIGH {
         // (new)
         'CodigoCpt',
         'IdTipoActividad',
+        'CodigoHis'
     ];
 
     protected $casts = [
@@ -104,6 +106,11 @@ class CatalogoServicio extends ModelSIGH {
     public function tipoActividad()
     {
         return $this->belongsTo(HisTipoActividad::class, 'IdTipoActividad', 'Id')->withDefault();
+    }
+
+    public function actividadHis()
+    {
+        return $this->hasOne(ActividadHis::class, 'Codigo', 'CodigoHis');
     }
 
     public function tiposFinanciamiento()
@@ -353,6 +360,7 @@ class CatalogoServicio extends ModelSIGH {
         // $this->NoCubreSIS = $request->NoCubreSis;
         // $this->CodigoCpt = $request->CodigoCpt;
         $this->IdTipoActividad = $request->IdTipoActividad;
+        $this->CodigoHis = $request->CodigoHis;
         $this->save();
 
         $this->savePrecios($request->Precios);

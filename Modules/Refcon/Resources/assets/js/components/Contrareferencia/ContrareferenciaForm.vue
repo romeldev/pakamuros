@@ -567,7 +567,7 @@ export default {
                 if(data.contrareferencia.IsSent) {
                     this.$toast('success', 'Contrareferencia enviada!')
                 }else {
-                    const error = this.getErrors(envio.data ?? 'Ocurrio en el envio de la contrareferencia!')
+                    const error = this.getErrors(envio.data ?? 'Ocurrio un error en el envío de la contrareferencia!')
                     this.$toast('warning', envio.message+'<br>'+error)
                     //this.$toast('warning', 'Ocurrio en el envio de la contrareferencia!')
                 }

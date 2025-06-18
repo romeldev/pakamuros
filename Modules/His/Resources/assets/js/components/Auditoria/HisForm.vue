@@ -310,7 +310,7 @@ export default {
         }
     },
     mounted(){
-        this.getMeta()
+        //this.getMeta()
     },
 
     computed: {

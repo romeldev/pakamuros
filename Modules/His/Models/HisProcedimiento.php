@@ -35,7 +35,12 @@ class HisProcedimiento extends ModelBase
 
     public function producto()
     {
-        return $this->belongsTo(CatalogoServicio::class, 'Codigo', 'Codigo')->withDefault();
+        return $this->belongsTo(CatalogoServicio::class, 'Codigo', 'CodigoHis')->withDefault();
+    }
+
+    public function actividadHis()
+    {
+        return $this->hasOne(ActividadHis::class, 'Codigo', 'Codigo');
     }
 
     public function hisLab()

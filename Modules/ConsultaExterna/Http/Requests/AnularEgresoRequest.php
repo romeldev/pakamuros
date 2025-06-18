@@ -46,6 +46,10 @@ class AnularEgresoRequest extends FormRequest
                 if($this->atencion->Contrareferencia->IdSolicitud) {
                     $validator->errors()->add('Contrareferencia', 'No se puede anular el egreso, ya que se registró la contrareferencia');
                 }
+
+                if($this->atencion->Referencia->IdSolicitud) {
+                    $validator->errors()->add('Referencia', 'No se puede anular el egreso, ya que se registró la referencia');
+                }
             });
         }
     }
