@@ -83,7 +83,7 @@ export default {
             try {
                 this.sending.push(cita.IdCita)
                 const {data} = await axios.get(`/refcon/integracion/recibir-cita/${cita.IdAtencion}`)
-                if(!data.success){
+                if(data.success){
                     this.citaSelected = cita
                     this.$toast('success', 'Citado en Refcon')
                     const cita2 = this.citas.find(item => item.IdCita == cita.IdCita)               

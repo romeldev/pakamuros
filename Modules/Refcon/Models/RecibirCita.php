@@ -129,7 +129,7 @@ class RecibirCita extends ModelBase {
 
         $res = (new RefconServiceImpl())->recibirCita($atencion->buildTramaRecibirCita());
         
-        if(!$res['success']){
+        if($res['success']){
             $this->saveData(self::formatForm($atencion));
         }
         return $res;

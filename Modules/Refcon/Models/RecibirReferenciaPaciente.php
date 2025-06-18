@@ -102,7 +102,7 @@ class RecibirReferenciaPaciente extends ModelBase {
         $trama = $this->trama($request);
         $res = (new RefconServiceImpl())->recibirReferenciaPaciente($trama);
         
-        if(!$res['success']){
+        if($res['success']){
             $request->Trama = $trama;
             $this->saveData($request);
         }

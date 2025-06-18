@@ -211,7 +211,7 @@ export default {
                 
                 this.saving = true
                 const {data} = await this.form.post(`${this.apiResource}`)
-                if(!data.success){
+                if(data.success){
                     this.resetForm()
                     this.dialog = false
                     action = 'send'

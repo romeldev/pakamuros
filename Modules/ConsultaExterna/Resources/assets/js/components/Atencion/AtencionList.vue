@@ -270,7 +270,7 @@ export default {
                 return
             }
 
-            if(item.EsOrigenReferencia /*&& item.IdMedicoIngreso == this.$user().IdMedico*/ && !item.EsRecibidoRefcon){
+            if(item.EsOrigenReferencia && item.IdMedicoIngreso == this.$user().IdMedico && !item.EsRecibidoRefcon){
                 this.itemSelected = item
                 await this.$refs.RecibirReferenciaPaciente.open({ cuenta: item.IdCuentaAtencion })
                 return
