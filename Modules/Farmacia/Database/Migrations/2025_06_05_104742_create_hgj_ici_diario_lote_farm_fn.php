@@ -1,11 +1,9 @@
 <?php
 
-use Illuminate\Support\Facades\Schema;
-use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\DB;
 
-class CreateHgjIciDiarioLoteFn extends Migration
+class CreateHgjIciDiarioLoteFarmFn extends Migration
 {
     /**
      * Run the migrations.
@@ -15,7 +13,7 @@ class CreateHgjIciDiarioLoteFn extends Migration
     public function up()
     {
         DB::statement("
-            CREATE FUNCTION hgj_ici_diario_lote_fn(@FechaInicio DATETIME, @FechaFin DATETIME, @idAlmacen INT)
+            CREATE FUNCTION hgj_ici_diario_lote_farm_fn(@FechaInicio DATETIME, @FechaFin DATETIME, @idAlmacen INT)
             RETURNS TABLE
             AS
             RETURN
@@ -498,7 +496,7 @@ class CreateHgjIciDiarioLoteFn extends Migration
                     COALESCE(sf.Cantidad, 0) as StockFin,
                     --fe.FechaVencimiento as FechaVencimiento,
                     fed.FechaVencimiento as DonacionFechaVencimiento,
-                    COALESCE(ts.Cantidad, 0) as Requerimiento,
+                    (COALESCE(ts.Cantidad, 0) - COALESCE(e.Cantidad, 0)) as Requerimiento,
                     COALESCE(spd.Cantidad, 0) as DonacionSaldoPrevio,
                     COALESCE(sfd.Cantidad, 0) as DonacionSaldo,
                     COALESCE(ed.Cantidad, 0) as DonacionIngreso,
@@ -572,6 +570,6 @@ class CreateHgjIciDiarioLoteFn extends Migration
      */
     public function down()
     {
-        DB::statement("DROP FUNCTION hgj_ici_diario_lote_fn");
+        DB::statement("DROP FUNCTION hgj_ici_diario_lote_farm_fn");
     }
 }

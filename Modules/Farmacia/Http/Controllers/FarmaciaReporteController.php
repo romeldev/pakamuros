@@ -3,17 +3,12 @@
 namespace Modules\Farmacia\Http\Controllers;
 
 use App\Classes\MPDFClass;
-use App\Exports\IciDiarioExport;
 use App\Exports\IciMensualExport;
 use App\Exports\SaldoAlmacenDetallado;
 use App\Exports\SaldoAlmacenDetalleExport;
-use App\Exports\SaldoAlmacenDettallado;
 use App\Exports\SaldoAlmacenGeneralExport;
 use App\Http\Controllers\Controller;
-use App\Models\Facturacion\Paciente;
-use App\Models\Farmacia\FactCatalogoBienesInsumos;
 use App\Models\Farmacia\FactCatalogoPaquete;
-use App\Models\Farmacia\IciDiario;
 use App\Models\Farmacia\IciMensual;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use Carbon\Carbon;
@@ -21,6 +16,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Maatwebsite\Excel\Facades\Excel;
+use Modules\Farmacia\Exports\IciDiarioLoteExport;
+use Modules\Farmacia\Models\IciDiarioLote;
 
 class FarmaciaReporteController extends Controller
 {
@@ -32,10 +29,9 @@ class FarmaciaReporteController extends Controller
         $mes = date("m", $tiempo);
         $anio = date("Y", $tiempo);
         $periodo = $anio . $mes . $dia;
-        $detalles = IciDiario::with('item')->where('PERIODO', $periodo)->get();
-        dd($detalles);
-        return Excel::download(new IciDiarioExport($detalles, $periodo), "ICIDIARIO-$periodo.xlsx");
-        //        return view('excel.Farmacia.IciDiario', compact('detalles', 'periodo'));
+        $detalles = IciDiarioLote::with('Item')->where('PERIODO', $periodo)->get();
+        // dd($detalles[0]->toArray());
+        return Excel::download(new IciDiarioLoteExport($detalles, $periodo), "ICIDIARIO-$periodo.xlsx");
     }
 
     public function reporte_ici_mensual(Request $request)

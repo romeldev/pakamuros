@@ -25,8 +25,8 @@ class CreateHgjIciDiarioLoteFarmSp extends Migration
             DECLARE @FechaInicio DATETIME = CAST(@fecha + ' 00:00:00' AS DATETIME);
             DECLARE @FechaFin DATETIME = CAST(@fecha + ' 23:59:59' AS DATETIME);
             DECLARE @codigoFarmacia VARCHAR(12) = (SELECT codigoSISMED FROM SIGH.DBO.farmAlmacen WHERE idAlmacen = @idAlmacen);
-            DECLARE @periodoActual VARCHAR(8) = (SELECT dbo.v_sismed_periodo_mensual(@fecha));
-            DECLARE @periodoAnterior VARCHAR(8) = (SELECT dbo.v_sismed_periodo_mensual_anterior(@fecha, -1));
+            DECLARE @periodoActual VARCHAR(8) = (SELECT dbo.v_sismed_periodo_diario(@fecha));
+            DECLARE @periodoAnterior VARCHAR(8) = (SELECT dbo.v_sismed_periodo_diario_anterior(@fecha, -1));
             DECLARE @tipoSuministro CHAR(1) = (SELECT CASE idTipoSuministro WHEN '01' THEN 'S' ELSE 'D' END FROM SIGH.DBO.farmAlmacen WHERE idAlmacen = @IdAlmacen);
             DECLARE @CodigoEje VARCHAR(3) = (SELECT valorTexto FROM h_farmacia_config WHERE clave = 'CODIGO_DISA' AND tipo = 'text');
 
@@ -95,7 +95,7 @@ class CreateHgjIciDiarioLoteFarmSp extends Migration
 
             -- Llenar la tabla temporal con los datos de la función
             INSERT INTO #hgj_ici_diario
-            SELECT * FROM SISJAEN.dbo.hgj_ici_diario_lote_fn(@FechaInicio, @FechaFin, @idAlmacen)
+            SELECT * FROM SISJAEN.dbo.hgj_ici_diario_lote_farm_fn(@FechaInicio, @FechaFin, @idAlmacen)
             WHERE TuvoActividad = 1;
 
             -- Insertar en la tabla HGJ_ICI_DIARIO_LOTE usando los datos de la tabla temporal
@@ -116,7 +116,7 @@ class CreateHgjIciDiarioLoteFarmSp extends Migration
                 RegistroSanitario AS RegistroSanitario,
                 Lote AS Lote,
                 FechaVencimiento AS FecExp,
-                PrecioCompra AS PrecioAdquisicion,
+                COALESCE(PrecioCompra, 0) AS PrecioAdquisicion,
                 PrecioOperacion AS PrecioOperacion,
                 SaldoPrevio AS SaldoPrevio,
                 Saldo AS Saldo,

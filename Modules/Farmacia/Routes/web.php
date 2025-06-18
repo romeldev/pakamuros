@@ -137,4 +137,9 @@ Route::group(['prefix' => 'farmacia'], function () {
         Route::get('fix-devoluciones', 'TestController@fix');
         Route::get('test', 'TestController@test');
     });
+
+    //digemid
+    Route::group(['prefix' => 'digemid'], function () {
+        Route::get('ici_diario', 'IciDiarioController@generar');
+    });
 });
