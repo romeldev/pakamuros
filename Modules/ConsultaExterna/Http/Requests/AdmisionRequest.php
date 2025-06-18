@@ -24,6 +24,7 @@ use Modules\Facturacion\Models\TipoFinanciamiento as ModelsTipoFinanciamiento;
 class AdmisionRequest extends FormRequest
 {
     public $admision;
+    public $servicio;
 
     public function authorize()
     {
@@ -120,30 +121,30 @@ class AdmisionRequest extends FormRequest
         if($this->IdTipoFinanciamiento==TipoFinanciamiento::SIS && $this['Filiacion.FechaCaducidad']) {
             $rules['Filiacion.FechaCaducidad'] = 'nullable|date|after_or_equal:FechaIngreso';
         }
-        $servicio = Servicio::find($this->IdServicioIngreso);
+        $this->servicio = Servicio::find($this->IdServicioIngreso);
 
         // Verificar el valor de SincronizaLab
-        if ($servicio->SincronizaLab == 1) {
+        if ($this->servicio->SincronizaLab == 1) {
             $rules['IdEmpleadoPrueba'] = 'required';
             $rules['EsPrograma'] = 'required';
         }
     
         // Verificar el campo GeneraOrden
-        if ($servicio->GeneraOrden) {
+        if ($this->servicio->GeneraOrden) {
             $rules['IdRecetaV'] = 'required';
     
-            if ($this->OrdenExterna == '1') {
-                $rules['IdRecetaV'] = 'nullable';
-                $rules = array_merge($rules, [
-                    'Diagnosticos' => 'required|array',
-                    'Diagnosticos.*.IdDiagnostico' => 'required',
-                    'Diagnosticos.*.IdSubClasificacionDx' => 'required',
-                    'Procedimientos' => 'required|array',
-                    'Procedimientos.*.IdProducto' => 'required',
-                    'Procedimientos.*.IdDiagnostico' => 'required',
-                    'Procedimientos.*.Cantidad' => 'required',
-                ]);
-            }
+            if ($this->OrdenExterna) $rules['IdRecetaV'] = 'nullable';
+               
+            $rules = array_merge($rules, [
+                'Diagnosticos' => 'required|array',
+                'Diagnosticos.*.IdDiagnostico' => 'required',
+                'Diagnosticos.*.IdSubClasificacionDx' => 'required',
+                'Procedimientos' => 'required|array',
+                'Procedimientos.*.IdProducto' => 'required',
+                'Procedimientos.*.IdDiagnostico' => 'required',
+                'Procedimientos.*.Cantidad' => 'required',
+            ]);
+            
         }
     
 
@@ -375,7 +376,7 @@ class AdmisionRequest extends FormRequest
 
     public function validarCuentaVinculadaYOrden($validator)
     {   
-        if (!empty($this->IdRecetaV) ) {
+        if ( $this->servicio->GeneraOrden && !$this->OrdenExterna /*!empty($this->IdRecetaV)*/ ) {
 
             // validamos si orden pertenece al paciente
             $receta = Receta::find($this->IdRecetaV);

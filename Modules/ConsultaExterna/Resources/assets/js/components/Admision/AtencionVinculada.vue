@@ -42,9 +42,14 @@
                                 :error-messages="form.errors.get('IdRecetaV')"
                                 type="number"
                                 min="1"
-                                :disabled="disabled || form.OrdenExterna"
+                                :disabled="disabled || form.OrdenExterna || tieneProcedimientos"
                                 @keyup.enter="buscarReceta('validar')"
-                            ></v-text-field>
+                            >
+                                <template #append>
+                                    <v-icon @click="buscarReceta('validar')" v-if="!tieneProcedimientos" :disabled="disabled">mdi-magnify</v-icon>
+                                    <v-icon @click="resetReceta()" v-if="tieneProcedimientos && !disabled">mdi-delete-empty-outline</v-icon>
+                                </template>
+                            </v-text-field>
                         </v-col>
                         <v-col cols="12" v-if="form.SincronizaLab == '1'">
                             <v-autocomplete  dense outlined clearable
@@ -251,6 +256,10 @@ export default {
     },
 
     computed: {
+
+        tieneProcedimientos(){
+            return this.form.Procedimientos.length > 0
+        }
     },
 
     methods:{
@@ -309,17 +318,22 @@ export default {
             if (tipo == 'Dx') {
                 const index = this.form.Diagnosticos.findIndex(x => x.IdDiagnostico == item.IdDiagnostico)
                 if(index >= 0){
-                    this.form.Diagnosticos.splice(index, 1)
+                    
                     const procedimiento = this.form.Procedimientos.find(x => x.IdDiagnostico == item.IdDiagnostico)
-                    if(procedimiento) procedimiento.IdDiagnostico = null
-                    this.$toast("info", "Diagóstico eliminado")
+                    if(procedimiento){
+                        this.$toast("info", "Diagóstico esta vinculado a un procedimiento")
+                        return
+                    } //procedimiento.IdDiagnostico = null
+
+                    this.form.Diagnosticos.splice(index, 1)
+                    this.$toast("success", "Diagóstico eliminado")
                 }
             }
             if(tipo == 'Proc'){
                 const index = this.form.Procedimientos.findIndex(x => x.IdProducto == item.IdProducto)
                 if(index >= 0){
                     this.form.Procedimientos.splice(index, 1)
-                    this.$toast("info", "Procedimiento eliminado")
+                    this.$toast("success", "Procedimiento eliminado")
                 }
             }
 
@@ -359,8 +373,9 @@ export default {
                 const {data} = await this.form.get(`/externa/receta-vinculada`, {params})
                 this.form.Diagnosticos.push(...data.Diagnosticos || [])
                 this.form.Procedimientos.push(...data.Procedimientos || [])
+                if(data.Procedimientos.length > 0) this.$toast('success', 'Orden extraida')
+                else this.$toast('info', 'Orden sin resultados')
 
-                //this.$refs.RecetaVinculada.open(data)
             } catch (error) {
                 if (error.response && error.response.status != 422) {
                     this.$toast("error", error.message);
@@ -373,7 +388,15 @@ export default {
         },
 
         OrdenExterna(){
+            this.form.Diagnosticos = []
+            this.form.Procedimientos = []
             if(this.form.OrdenExterna) this.form.IdRecetaV = ''
+        },
+
+        resetReceta(){
+            this.form.IdRecetaV = null
+            this.form.Diagnosticos = []
+            this.form.Procedimientos = []
         }
     }
 }

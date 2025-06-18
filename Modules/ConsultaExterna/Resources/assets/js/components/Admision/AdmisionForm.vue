@@ -577,7 +577,10 @@
                 <v-row>
                     <!-- ATENCIÓN VINCULADA -->
                     <v-col cols="12" v-if="form.GeneraOrden">
-                        <AtencionVinculada :disabled="action!='create'" :form="form" :meta="meta" />
+                        <AtencionVinculada ref="AtencionVinculada" 
+                            :disabled="action!='create'" 
+                            :form="form" 
+                            :meta="meta" />
                     </v-col>
                     <v-col cols="12" class="py-0" v-if="_deleteErrors.length">
                         <v-alert text color="warning" class="mb-0">
@@ -811,6 +814,18 @@ export default {
             estadoCupo: false, // maneja estado cupo si fue liberado
 
             RupturaAdscripcion: 0,
+            ID_ORIGEN_REFERENCIA_CE: 12
+        }
+    },
+
+    watch:{
+        'form.IdOrigenAtencion': {
+            handler: 'watcherReferencia'
+        },
+
+        'form.Filiacion': {
+            handler: 'watcherReferencia',
+            deep: true
         }
     },
 
@@ -862,12 +877,23 @@ export default {
         },
 
         esReferencia(){
-            let origen = this.origenesAtencion.find(origen => origen.IdOrigenAtencion == this.form.IdOrigenAtencion)
-            return origen?.Codigo == 'R'
+            return this.form.IdOrigenAtencion == this.ID_ORIGEN_REFERENCIA_CE
         }
     },
 
     methods: {
+
+        watcherReferencia(){
+            if(this.form.IdFuenteFinanciamiento == 3){
+                if(!this.esDeNuestroEstab){
+                    if(this.RupturaAdscripcion == 1) this.form.IdOrigenAtencion = 10 // Casa
+                    else{
+                        this.form.IdTipoReferenciaOrigen = 1
+                        this.form.IdOrigenAtencion = this.ID_ORIGEN_REFERENCIA_CE
+                    }
+                }
+            }
+        },
 
         async handleBeforeUnload(event) {
             if(this.estadoCupo && this.itemAux) await this.ocuparLiberarCupo(this.itemAux,'cerrar')
@@ -1175,12 +1201,7 @@ export default {
                 this.form.IdFuenteFinanciamiento = 3
                 this.form.IdTipoFinanciamiento = 2
 
-                if(this.form.Filiacion.CodigoEstab!==this._codigoEstab) {
-                    this.form.IdTipoReferenciaOrigen = 1
-                    if(this.RupturaAdscripcion == 1) this.form.IdOrigenAtencion = 10 // Casa
-                    else this.form.IdOrigenAtencion = 12 // Referencia
-                }
-            }          
+            }         
             console.log('esreferencia::'+this.esReferencia);
             
         },
@@ -1263,7 +1284,7 @@ export default {
             } catch (error) {
                 this.$toast('error', error.message)
                 if(error.response && error.response.data && error.response.data.errors){
-                    this.errorTab(error.response.data.errors)
+                    this.$refs.AtencionVinculada.errorTab(error.response.data.errors)
                 }
 
             } finally {
