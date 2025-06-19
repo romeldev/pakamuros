@@ -424,7 +424,7 @@ export default {
 
         submited({ action, item }) {
             // this.getCitas(item.IdProgramacion)
-            this.$emit('submited', { action, item })
+            this.$emit('submited', { action, item })  /* ****** */
             /*HGJ-PENDIENTE POR OPTIMIZAR*/
             // console.log({ action, item })
             // if (action == 'create') {

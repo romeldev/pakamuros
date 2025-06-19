@@ -12,6 +12,8 @@ class OrigenAtencion extends ModelSIGH {
 
     const CONSULTA_EXTERNA = 30;
 
+    const CONSULTA_EXTERNA_REFERENCIA = 12;
+
     protected $fillable = [
         'Codigo',
         'Descripcion',

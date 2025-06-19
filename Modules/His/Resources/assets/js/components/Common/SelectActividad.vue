@@ -50,7 +50,6 @@ export default {
         readonly: { type: Boolean },
         clearable: { type: Boolean },
         disabled: { type: Boolean },
-        IdTipoActividad: { type: Number},
     },
 
     data() {
@@ -127,7 +126,6 @@ export default {
                 const params = {
                     search: this.search,
                     page: this.page,
-                    IdTipoActividad: this.IdTipoActividad,
                 }
                 const {data} = await axios.get(this.apiResource, {params})
                 this.items = data.data.map(item => ({

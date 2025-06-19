@@ -16,7 +16,6 @@ use App\SIGH\Models\Maestra\Sexo;
 use Carbon\Carbon;
 use Modules\Common\Models\Empleado;
 use Modules\His\Traits\HisBuilder;
-use Modules\SISPRO\Models\Maestra\CondicionMaterna;
 
 class HisAtencion extends ModelBase
 {
@@ -135,6 +134,10 @@ class HisAtencion extends ModelBase
         ]);
     }
 
+    public function getIsSentAttribute(){
+        return !!$this->IdCitaMinsa;
+    }
+
     public function getTipoCondicionALEstabAttribute()
     {
         $condicion = self::tiposCondicion()->firstWhere('value', $this->IdTipoCondicionALEstab);
@@ -178,7 +181,7 @@ class HisAtencion extends ModelBase
 
     public function estado()
     {
-        return $this->belongsTo(HisEstado::class, 'IdEstado', 'Id');
+        return $this->belongsTo(HisEstado::class, 'IdEstado', 'Id')->withDefault();
     }
 
     public function distritoProcedencia()
@@ -251,7 +254,7 @@ class HisAtencion extends ModelBase
         return $this->Diagnosticos->map(function($dx){
             return (Object)[
                 'Orden'         => $dx->Orden,
-                'Descripcion'   => $dx->Diagnostico->Descripcion,
+                'Descripcion'   => optional($dx->ActividadHis)->Descripcion,
                 'TipoDx'        => $dx->TipoDx,
                 'IdHisLab'      => $dx->IdHisLab,
                 'IdHisLab2'     => $dx->IdHisLab2,
@@ -269,7 +272,7 @@ class HisAtencion extends ModelBase
         })->concat($this->Procedimientos->map(function($procedimiento){
             return (Object)[
                 'Orden' => $procedimiento->Orden,
-                'Descripcion'   => $procedimiento->Producto->Nombre,
+                'Descripcion'   => optional($procedimiento->ActividadHis)->Descripcion,
                 'TipoDx'        => $procedimiento->TipoDx,
                 'IdHisLab'      => $procedimiento->IdHisLab,
                 'IdHisLab2'     => $procedimiento->IdHisLab2,

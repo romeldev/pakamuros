@@ -936,6 +936,7 @@ export default {
                 FechaReferencia: null, // (citas)
                 NroExpediente: null,
                 IdReferenciaOrigen: null,
+                IdEstadoReferencia: null,
 
                 IdProgramacion: null,
 
@@ -1037,6 +1038,18 @@ export default {
             ],
             IdClasificacionDx: 1,
             RupturaAdscripcion: 0,
+            ID_ORIGEN_REFERENCIA_CE: 12
+        }
+    },
+
+    watch:{
+        'form.IdOrigenAtencion': {
+            handler: 'watcherReferencia'
+        },
+
+        'form.Filiacion': {
+            handler: 'watcherReferencia',
+            deep: true
         }
     },
 
@@ -1094,6 +1107,18 @@ export default {
     },
 
     methods: {
+
+        watcherReferencia(){
+            if(this.form.IdFuenteFinanciamiento == 3){
+                if(!this.esDeNuestroEstab){
+                    if(this.RupturaAdscripcion == 1) this.form.IdOrigenAtencion = 10 // Casa
+                    else{
+                        this.form.IdTipoReferenciaOrigen = 1
+                        this.form.IdOrigenAtencion = this.ID_ORIGEN_REFERENCIA_CE
+                    }
+                }
+            }
+        },
 
         async handleBeforeUnload(event) {
             if(this.estadoCupo && this.itemAux) await this.ocuparLiberarCupo(this.itemAux,'cerrar')
@@ -1176,6 +1201,7 @@ export default {
             this.form.FechaReferencia = data.FechaEnvio? this.$moment(data.FechaEnvio).format('YYYY-MM-DD'): null;
             this.form.EstablecimientoOrigen = `${data.IpressOrigen.Codigo} - ${data.IpressOrigen.Nombre}`
             this.form.IdReferenciaOrigen = data.IdReferencia
+            this.form.IdEstadoReferencia = data.Estado.IdEstado
         },
 
         removeReferencia(){
@@ -1400,11 +1426,6 @@ export default {
                 this.form.IdFuenteFinanciamiento = 3
                 this.form.IdTipoFinanciamiento = 2
 
-                if(this.form.Filiacion.CodigoEstab!==this._codigoEstab) {
-                    this.form.IdTipoReferenciaOrigen = 1
-                    if(this.RupturaAdscripcion == 1) this.form.IdOrigenAtencion = 10 // Casa
-                    else this.form.IdOrigenAtencion = 12 // Referencia
-                }
             }          
             console.log('esreferencia::'+this.esReferencia);
             

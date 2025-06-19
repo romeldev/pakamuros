@@ -43,6 +43,7 @@ class AtencionProcedimientoResource extends JsonResource
             'Resultado'=>$this->Resultado,
             
             'CodigoProducto' => $this->Producto->Codigo,
+            'CodigoHis' => $this->Producto->CodigoHis,
             'NombreProducto' => $this->Producto->Nombre,
             
 
