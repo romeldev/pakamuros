@@ -90,13 +90,15 @@
                         class="elevation-2 rounded"
                     >
                         <template v-slot:[`item.IdCuentaAtencion`]="{ item }" >
-                            <span :class="item.HisEstado?.Id == 4 ? 'pulse-text' : ''">{{ item.IdCuentaAtencion }}</span>
+                            {{ item.IdCuentaAtencion }}
                             <v-icon color="firma" v-if="item.Firma.EstaFirmado">mdi-seal-variant</v-icon>
                             <v-icon small color="warning" v-if="item.EsRecibidoRefcon">mdi-alpha-r-circle-outline</v-icon>
                         </template>
+
                         <template v-slot:[`item.FechaHoraIngreso`]="{ item }" >
                             {{ item.FechaHoraIngreso | moment('DD/MM/YYYY HH:mm') }}
                         </template>
+
                         <template v-slot:[`item.Paciente`]="{ item }" >
                             {{ item.Paciente | capitalize }}
                         </template>
@@ -115,17 +117,12 @@
                             >{{item.EstadoCuenta}}</v-chip>
                         </template>
 
-                        <template v-slot:[`item.HisEstado`]="{ item }" >
-                            <v-chip v-if="item.HisEstado.Descripcion" x-small dark
-                                :color="item.HisEstado.Color"
-                            >{{item.HisEstado.Descripcion}}</v-chip>
-                        </template>
-
                         <template v-slot:[`item.Estado`]="{ item }" >
                             <v-chip x-small dark
                                 :color="item.EstadoColor"
                             >{{item.Estado}}</v-chip>
                         </template>
+
                         <template v-slot:[`item.TieneAlta`]="{ item }" >
                             <v-icon v-if="item.TieneAlta" color="success" small>mdi-check-bold</v-icon>
                         </template>
@@ -141,21 +138,27 @@
                             </div>
                         </template>
 
-                        <template v-slot:[`item.actions`]="{ item }" >
-                            <v-btn icon
-                                color="info"
-                                title="Atender"
-                                @click="goToConsulta(item)"
-                                :loading="itemPlaying===item.IdAtencion"
-                                :disabled="itemPlaying!==null"
-
-                                v-if="item.IdEstado!==0"
+                        <template v-slot:[`item.actions`]="{ item }">
+                            <v-badge
+                                :content="item.HisEstado?.Id == 4 ? 'Observado' : ''"
+                                :value="item.HisEstado?.Id == 4"
+                                color="red"
+                                overlap
+                                left
+                                bordered
                             >
-                                <!-- Atencion -->
-                                <v-icon>mdi-arrow-right-drop-circle</v-icon>
-                            </v-btn>
-
+                                <v-btn icon
+                                    color="info"
+                                    title="Atender"
+                                    @click="goToConsulta(item)"
+                                    :loading="itemPlaying === item.IdAtencion"
+                                    :disabled="itemPlaying !== null"
+                                >
+                                    <v-icon>mdi-arrow-right-drop-circle</v-icon>
+                                </v-btn>
+                            </v-badge>
                         </template>
+
                     </v-data-table>
                 </v-col>
                 <v-col cols="12" sm="2" md="2">
@@ -224,7 +227,6 @@ export default {
                 { text: 'N° Historia Clínica', value: 'NroDocumento', align: 'center' },
                 // { text: 'C.Estado', value: 'EstadoCuenta', align: 'center' },
                 { text: 'Estado Atención', value: 'Estado', align: 'center' },
-                { text: 'Estado His', value: 'HisEstado', align: 'center' },
                 { text: 'Financiamiento', value: 'Plan', align: 'center' },
                 { text: 'Consultorio', value: 'ServicioIngreso' },
                 { text: 'Profesional de la Salud', value: 'MedicoIngreso' },
@@ -403,18 +405,11 @@ export default {
         }
     }
 
-    .pulse-text {
-  display: inline-block;
-  color: red;
-  animation: pulse 1.5s ease-in-out infinite;
-}
-
-@keyframes pulse {
-  0%, 100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.12);
-  }
-}
+    ::v-deep(.v-badge__badge) {
+        font-size: 0.6rem !important;
+        padding: 3px 4px !important;
+        height: auto !important;
+        min-width: auto !important;
+        line-height: 1 !important;
+    }
 </style>

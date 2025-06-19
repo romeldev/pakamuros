@@ -60,7 +60,7 @@ class AtencionController extends Controller
             'MedicoIngreso.Empleado',
             'Firma',
             'DatosAdicionales.RecibirPacienteRefcon',
-            'HisAtencion'
+            'HisAtencion.Estado',
         ])
             ->whereHas('servicioIngreso', function ($q) {
                 $q->where('EsAnatomiaPatologica', null);
