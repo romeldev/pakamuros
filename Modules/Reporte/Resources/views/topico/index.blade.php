@@ -14,6 +14,7 @@
 <body>
     @php
         use Carbon\Carbon;
+        $citaMotivo = $atencion->atencionCe->CitaMotivoJson;
         $datosAdicionales = $atencion->DatosAdicionales;
         $codSeguro = $atencion->DatosAdicionales->SisFiliacion->CodigoAsegurado;
         $tipoSeguro = $atencion->fuenteFinanciamiento->Descripcion;
@@ -80,7 +81,7 @@
         <tr>
             <td colspan="4" height="20px" style="vertical-align: middle; border: 1px solid black;">
                 <div style="margin-left: 4px;">
-                    {{ $atencion->topicoMotivo->Motivo }}
+                    {{ $atencion->topicoMotivo->Motivo ?? $citaMotivo->MotivoConsulta }}
                 </div>
             </td>
         </tr>
