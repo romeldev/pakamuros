@@ -54,7 +54,7 @@
                                                 v-model="form.FinAnestesia" :error="form.errors.has('FinAnestesia')"
                                                 :error-messages="form.errors.get('FinAnestesia')"  :readonly="readonly"/>
                                         </v-col>
-                                        <v-col cols="12" class="text-right mt-4" v-if="!readMode">
+                                        <v-col cols="12" class="text-right mt-4"   v-if="action == 'edit'">
                                             <v-btn class="flash" color="primary"
                                                 @click="addRegSanitario('fechas')">Guardar</v-btn>
                                         </v-col>
@@ -95,7 +95,7 @@
                                             <div class="red--text text-caption ml-3" v-if="form.errors.has('Tecnicos')"
                                                 v-html="form.errors.get('Tecnicos')"></div>
                                         </v-col>
-                                        <v-col cols="12" class="text-right mt-4" v-if="!readMode" >
+                                        <v-col cols="12" class="text-right mt-4"  v-if="action == 'edit'" >
                                             <v-btn class="flash" color="primary"  
                                                 @click="addRegSanitario('profesionales')">Guardar</v-btn>
                                         </v-col>
@@ -186,10 +186,10 @@
                                                 :error-messages="form.errors.get('CondicionAbandonarSop')"
                                                 class="custom-textarea" :readonly="readonly" />
                                         </v-col>
-                                        <v-col cols="12" sm="12"  v-if="!readMode">
+                                        <v-col cols="12" sm="12"  v-if="action == 'edit'">
                                             <Estancia :IdAtencion="atencion.IdAtencion" ref="Estancia" />
                                         </v-col>
-                                        <v-col cols="12" class="text-right mt-4" v-if="!readMode">
+                                        <v-col cols="12" class="text-right mt-4"  v-if="action == 'edit'">
                                             <v-btn class="flash" color="primary"
                                                 @click="addRegSanitario('datos')" >Guardar</v-btn> </v-col>
 

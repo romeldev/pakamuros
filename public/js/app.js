@@ -119702,11 +119702,11 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       });
     },
     goReport: function goReport(item) {
-      if (!item || !item.IdReporteCirujano) {
+      if (!item || !item.IdReporteAnestesiologo) {
         alert('ID del reporte no disponible');
         return;
       }
-      var url = "".concat(this.apiResource, "/").concat(item.IdReporteCirujano, "/report");
+      var url = "".concat(this.apiResource, "/").concat(item.IdReporteAnestesiologo, "/report");
       window.open(url, '_blank');
     },
     open: function open() {
@@ -125490,37 +125490,43 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
             case 3:
               _yield$axios$get = _context.sent;
               data = _yield$axios$get.data;
-              // console.log("datanavegacion", data);
-
-              if (data !== null && data !== void 0 && data.LlegoAlServicio) {
-                // ✅ Si llegó al servicio, redirige
-                _this.$router.push({
-                  name: 'cqx.atencion.index',
-                  params: {
-                    id: data.IdAtencionFinal
-                  }
-                });
-              } else {
-                if (!data.IdAtencionFinal || data.IdAtencionFinal === item.IdAtencion) {
-                  Swal.fire({
-                    icon: 'warning',
-                    title: 'Sin hospitalización',
-                    text: 'Esta atención no tiene una cuenta de hospitalización asociada.',
-                    confirmButtonText: 'Aceptar'
-                  });
-                } else {
-                  Swal.fire({
-                    icon: 'warning',
-                    title: 'Paciente sin recibir',
-                    text: 'No es posible ingresar porque el paciente aún no ha sido recibido.',
-                    confirmButtonText: 'Cerrar'
-                  });
-                }
+              console.log("datanavegacion", data);
+              if (!(data !== null && data !== void 0 && data.LlegoAlServicio)) {
+                _context.next = 13;
+                break;
               }
-              _context.next = 12;
+              if (!(!data.IdAtencionFinal || data.IdAtencionFinal === item.IdAtencion)) {
+                _context.next = 10;
+                break;
+              }
+              Swal.fire({
+                icon: 'warning',
+                title: 'Sin hospitalización',
+                text: 'Esta atención no tiene una cuenta de hospitalización asociada.',
+                confirmButtonText: 'Aceptar'
+              });
+              return _context.abrupt("return");
+            case 10:
+              _this.$router.push({
+                name: 'cqx.atencion.index',
+                params: {
+                  id: data.IdAtencionFinal
+                }
+              });
+              _context.next = 14;
               break;
-            case 8:
-              _context.prev = 8;
+            case 13:
+              Swal.fire({
+                icon: 'warning',
+                title: 'Paciente sin recibir',
+                text: 'No es posible ingresar porque el paciente aún no ha sido recibido.',
+                confirmButtonText: 'Cerrar'
+              });
+            case 14:
+              _context.next = 20;
+              break;
+            case 16:
+              _context.prev = 16;
               _context.t0 = _context["catch"](0);
               console.error('Error al buscar cuenta de hospitalización', _context.t0);
               Swal.fire({
@@ -125529,11 +125535,11 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
                 text: 'Ocurrió un error al buscar la hospitalización.',
                 confirmButtonText: 'Aceptar'
               });
-            case 12:
+            case 20:
             case "end":
               return _context.stop();
           }
-        }, _callee, null, [[0, 8]]);
+        }, _callee, null, [[0, 16]]);
       }))();
     },
     clickCrud: function clickCrud() {
@@ -306420,7 +306426,7 @@ var render = function render() {
       },
       expression: "form.FinAnestesia"
     }
-  })], 1), _vm._v(" "), !_vm.readMode ? _c("v-col", {
+  })], 1), _vm._v(" "), _vm.action == "edit" ? _c("v-col", {
     staticClass: "text-right mt-4",
     attrs: {
       cols: "12"
@@ -306510,7 +306516,7 @@ var render = function render() {
     domProps: {
       innerHTML: _vm._s(_vm.form.errors.get("Tecnicos"))
     }
-  }) : _vm._e()], 1), _vm._v(" "), !_vm.readMode ? _c("v-col", {
+  }) : _vm._e()], 1), _vm._v(" "), _vm.action == "edit" ? _c("v-col", {
     staticClass: "text-right mt-4",
     attrs: {
       cols: "12"
@@ -306760,7 +306766,7 @@ var render = function render() {
       },
       expression: "form.CondicionAbandonarSop"
     }
-  })], 1), _vm._v(" "), !_vm.readMode ? _c("v-col", {
+  })], 1), _vm._v(" "), _vm.action == "edit" ? _c("v-col", {
     attrs: {
       cols: "12",
       sm: "12"
@@ -306770,7 +306776,7 @@ var render = function render() {
     attrs: {
       IdAtencion: _vm.atencion.IdAtencion
     }
-  })], 1) : _vm._e(), _vm._v(" "), !_vm.readMode ? _c("v-col", {
+  })], 1) : _vm._e(), _vm._v(" "), _vm.action == "edit" ? _c("v-col", {
     staticClass: "text-right mt-4",
     attrs: {
       cols: "12"

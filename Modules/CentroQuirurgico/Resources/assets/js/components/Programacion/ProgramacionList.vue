@@ -297,15 +297,10 @@ export default {
 
             try {
                 const { data } = await axios.get(`/cqx/programaciones/buscar/hospitalizaciones/${item.IdAtencion}`);
-                // console.log("datanavegacion", data);
-
+                console.log("datanavegacion", data);
+              
                 if (data?.LlegoAlServicio) {
                     // ✅ Si llegó al servicio, redirige
-                    this.$router.push({
-                        name: 'cqx.atencion.index',
-                        params: { id: data.IdAtencionFinal },
-                    });
-                } else {
                     if (!data.IdAtencionFinal || data.IdAtencionFinal === item.IdAtencion) {
                         Swal.fire({
                             icon: 'warning',
@@ -313,14 +308,20 @@ export default {
                             text: 'Esta atención no tiene una cuenta de hospitalización asociada.',
                             confirmButtonText: 'Aceptar',
                         });
-                    } else {
-                        Swal.fire({
+                        return
+                    } 
+                    this.$router.push({
+                        name: 'cqx.atencion.index',
+                        params: { id: data.IdAtencionFinal },
+                    });
+                } else {
+                     
+                     Swal.fire({
                             icon: 'warning',
                             title: 'Paciente sin recibir',
                             text: 'No es posible ingresar porque el paciente aún no ha sido recibido.',
                             confirmButtonText: 'Cerrar',
                         });
-                    }
                 }
 
             } catch (error) {

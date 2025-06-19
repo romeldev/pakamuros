@@ -98,6 +98,7 @@ export default {
                 { text: 'FECHA REGISTRO', value: 'FechaApertura' },
                 { text: 'FORMATO', value: 'actions', width: 60, align: 'center' },
             ],
+       
             emerHospi: [2, 3],
             ce: 1,
             items: [],
@@ -114,12 +115,12 @@ export default {
             this.$emit('click:crud', { action, item, index })
         },
         goReport(item) {
-            if (!item || !item.IdReporteCirujano) {
+            if (!item || !item.IdReporteAnestesiologo) {
                 alert('ID del reporte no disponible');
                 return;
             }
 
-            const url = `${this.apiResource}/${item.IdReporteCirujano}/report`;
+            const url = `${this.apiResource}/${item.IdReporteAnestesiologo}/report`;
             window.open(url, '_blank');
         },
         open( item = null, index = null) {
