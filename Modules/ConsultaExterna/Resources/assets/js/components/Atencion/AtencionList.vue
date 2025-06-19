@@ -90,7 +90,7 @@
                         class="elevation-2 rounded"
                     >
                         <template v-slot:[`item.IdCuentaAtencion`]="{ item }" >
-                            {{ item.IdCuentaAtencion }}
+                            <span :class="item.HisEstado?.Id == 4 ? 'pulse-text' : ''">{{ item.IdCuentaAtencion }}</span>
                             <v-icon color="firma" v-if="item.Firma.EstaFirmado">mdi-seal-variant</v-icon>
                             <v-icon small color="warning" v-if="item.EsRecibidoRefcon">mdi-alpha-r-circle-outline</v-icon>
                         </template>
@@ -113,6 +113,12 @@
                             <v-chip x-small dark
                                 :color="item.EstadoCuentaColor"
                             >{{item.EstadoCuenta}}</v-chip>
+                        </template>
+
+                        <template v-slot:[`item.HisEstado`]="{ item }" >
+                            <v-chip v-if="item.HisEstado.Descripcion" x-small dark
+                                :color="item.HisEstado.Color"
+                            >{{item.HisEstado.Descripcion}}</v-chip>
                         </template>
 
                         <template v-slot:[`item.Estado`]="{ item }" >
@@ -218,6 +224,7 @@ export default {
                 { text: 'N° Historia Clínica', value: 'NroDocumento', align: 'center' },
                 // { text: 'C.Estado', value: 'EstadoCuenta', align: 'center' },
                 { text: 'Estado Atención', value: 'Estado', align: 'center' },
+                { text: 'Estado His', value: 'HisEstado', align: 'center' },
                 { text: 'Financiamiento', value: 'Plan', align: 'center' },
                 { text: 'Consultorio', value: 'ServicioIngreso' },
                 { text: 'Profesional de la Salud', value: 'MedicoIngreso' },
@@ -270,7 +277,7 @@ export default {
                 return
             }
 
-            if(item.EsOrigenReferencia && item.IdMedicoIngreso == this.$user().IdMedico && !item.EsRecibidoRefcon){
+            if(item.GeneraCitaRefcon && item.EsOrigenReferencia && item.IdMedicoIngreso == this.$user().IdMedico && !item.EsRecibidoRefcon){
                 this.itemSelected = item
                 await this.$refs.RecibirReferenciaPaciente.open({ cuenta: item.IdCuentaAtencion })
                 return
@@ -395,4 +402,19 @@ export default {
             max-width: 20.80% !important;
         }
     }
+
+    .pulse-text {
+  display: inline-block;
+  color: red;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.12);
+  }
+}
 </style>

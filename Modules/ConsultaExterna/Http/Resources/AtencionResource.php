@@ -62,7 +62,9 @@ class AtencionResource extends JsonResource
             'MedicoIngreso' => $this->MedicoIngreso->Empleado->ApellidosNombres,
             'Firma' => FirmaResource::make($this->Firma),
             'EsOrigenReferencia' => $this->IdOrigenAtencion == OrigenAtencion::CONSULTA_EXTERNA_REFERENCIA,
-            'EsRecibidoRefcon' => isset($this->DatosAdicionales->RecibirPacienteRefcon->IdRecibirReferenciaPaciente)
+            'EsRecibidoRefcon' => isset($this->DatosAdicionales->RecibirPacienteRefcon->IdRecibirReferenciaPaciente),
+            'GeneraCitaRefcon' => $this->ServicioIngreso->GeneraCitaRefcon,
+            'HisEstado' =>  $this->HisAtencion->Estado,
            
         ];
     }

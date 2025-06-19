@@ -477,6 +477,17 @@
                                                     :readonly="readonly"
                                                 ></v-checkbox>
                                             </v-col>
+                                            <v-col cols="12" class="py-0">
+                                                <v-checkbox dense
+                                                    class="custom-checkbox"
+                                                    label="Genera Cita Refcon"
+                                                    v-model="form.GeneraCitaRefcon"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('GeneraCitaRefcon')"
+                                                    :error-messages="form.errors.get('GeneraCitaRefcon')"
+                                                    :readonly="readonly"
+                                                ></v-checkbox>
+                                            </v-col>
                                         </v-row>
                                     </v-card-text>
                                 </v-card>
@@ -587,6 +598,7 @@ export default {
                 GeneraRecetaDU: false,
                 VigenciaReceta: 1,
                 EsAnatomiaPatologica: null,
+                GeneraCitaRefcon: false
             }),
 
             meta: {
