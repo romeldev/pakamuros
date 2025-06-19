@@ -43,7 +43,7 @@ class GestionCamasController extends Controller
                     $q->whereColumn('IdServicioPropietario', '=', 'IdServicioUbicacionActual');
                 }
             })
-            ->orderBy('IdPaciente', 'desc') //kldfjkldfkldf
+            ->orderBy('IdCama', 'asc') //kldfjkldfkldf
             ->paginate($request->itemsPerPage?? 10);
 
         return GestionCamaResource::collection($data);
@@ -208,6 +208,9 @@ class GestionCamasController extends Controller
                 'EsAislado',
                 'ConOxigeno',
                 'ConVentilador',
+                'EquipoMulti',
+                'MonitorFetal',
+                'BombaInfusion',
             ])->get();
 
             foreach ($camas as $cama) {
@@ -217,10 +220,14 @@ class GestionCamasController extends Controller
                 CorteCamaDetalle::create([
                     'IdCorteCama' => $corte->IdCorteCama,
                     'IdCama' => $cama->IdCama,
+                    'IdPaciente' => $cama->IdPaciente,
                     'IdEstadoCama' => $cama->IdEstadoCama,
                     'EsAislado' => $cama->EsAislado,
                     'ConOxigeno' => $cama->ConOxigeno,
                     'ConVentilador' => $cama->ConVentilador,
+                    'EquipoMulti' => $cama->EquipoMulti,
+                    'MonitorFetal' => $cama->MonitorFetal,
+                    'BombaInfusion' => $cama->BombaInfusion,
                     'IdServicioPropietario' => $cama->IdServicioPropietario,
                     'IdServicioUbicacionActual' => $cama->IdServicioUbicacionActual,
                     'Dx' => $diagnosticosIds,

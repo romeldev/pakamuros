@@ -19,7 +19,8 @@
             Reservadas: {{ $resumen['camas_reservadas'] }} | 
             Necesita Limpieza: {{ $resumen['camas_limpieza'] }} | 
             Necesita Reparación: {{ $resumen['camas_reparacion'] }} |
-            No Disponible: {{ $resumen['camas_no_disponible'] }}
+            No Disponibles: {{ $resumen['camas_no_disponible'] }} |
+            PRESTADAS: {{ $resumen['camas_prestadas'] }}
         </td>
     </tr>
     <tr>
@@ -37,11 +38,15 @@
         <th style="text-align: center; width: 30px; white-space: normal; word-wrap: break-word;">Servicio</th>
         <th style="text-align: center; width: 35px; white-space: normal; word-wrap: break-word;">Departamento</th>
         <th style="text-align: center; width: 25px; white-space: normal; word-wrap: break-word;">Tipo Servicio</th>
+        <th style="text-align: center; width: 15px; white-space: normal; word-wrap: break-word;">Prestada</th>
         <th style="text-align: center; width: 15px; white-space: normal; word-wrap: break-word;">Es Aislado</th>
         <th style="text-align: center; width: 15px; white-space: normal; word-wrap: break-word;">Con Oxígeno</th>
         <th style="text-align: center; width: 15px; white-space: normal; word-wrap: break-word;">Con Ventilador</th>
-        <th style="text-align: center; width: 35px; white-space: normal; word-wrap: break-word;">Dx</th>
-        <th style="text-align: center; width: 40px; white-space: normal; word-wrap: break-word;">Paciente</th>
+        <th style="text-align: center; width: 15px; white-space: normal; word-wrap: break-word;">Con Equipo Multi</th>
+        <th style="text-align: center; width: 15px; white-space: normal; word-wrap: break-word;">Con Monitor Fetal</th>
+        <th style="text-align: center; width: 15px; white-space: normal; word-wrap: break-word;">Con Bomba Infusión</th>
+        <th style="text-align: center; width: 45px; white-space: normal; word-wrap: break-word;">Paciente</th>
+        <th style="text-align: center; width: 65px; white-space: normal; word-wrap: break-word;">Dx</th>
     </tr>
     
     <!-- Datos -->
@@ -56,12 +61,15 @@
         <td style="text-align: center;">{{ $item['Especialidad'] }}</td>
         <td style="text-align: center;">{{ $item['Departamento'] }}</td>
         <td style="text-align: center;">{{ $item['TipoServicio'] }}</td>
+        <td style="text-align: center;">{{ $item['Prestada'] }}</td>
         <td style="text-align: center;">{{ $item['EsAislado'] }}</td>
         <td style="text-align: center;">{{ $item['ConOxigeno'] }}</td>
         <td style="text-align: center;">{{ $item['ConVentilador'] }}</td>
-        <td style="text-align: center;">{{ $item['Dx'] }}</td>
+        <td style="text-align: center;">{{ $item['EquipoMulti'] }}</td>
+        <td style="text-align: center;">{{ $item['MonitorFetal'] }}</td>
+        <td style="text-align: center;">{{ $item['BombaInfusion'] }}</td>
         <td style="text-align: left;">&nbsp;{{ $item['Paciente'] }}</td>
-
+        <td style="text-align: left;">{!! nl2br(e($item['Dx'])) !!}</td>
     </tr>
     @endforeach
 </table>

@@ -33,6 +33,9 @@ class Cama extends ModelSIGH {
         'IdAtencion',
         'ConOxigeno',
         'ConVentilador',
+        'EquipoMulti',
+        'MonitorFetal',
+        'BombaInfusion',
         'IdCamasConOxigeno',
         'IdCamasConVentilador'
     ];
@@ -49,6 +52,9 @@ class Cama extends ModelSIGH {
         'IdAtencion' => 'integer',
         'ConOxigeno' => 'boolean',
         'ConVentilador' => 'boolean',
+        'EquipoMulti' => 'boolean',
+        'MonitorFetal' => 'boolean',
+        'BombaInfusion' => 'boolean',
         'IdCamasConOxigeno' => 'integer',
         'IdCamasConVentilador' => 'integer',
     ];

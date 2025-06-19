@@ -27,7 +27,6 @@
                             :error="form.errors.has('Codigo')"
                             :error-messages="form.errors.get('Codigo')"
                             :loading="loadingMeta"
-                            :readonly="action != 'create'"
                         ></v-text-field>
                     </v-col>
                     <v-col cols="8" sm="4" md="4">

@@ -9,6 +9,7 @@ use App\SIGH\Models\Common\Estancia;
 use App\SIGH\Models\Common\EstanciaActual;
 use App\SIGH\Models\Maestra\EstadoAtencion;
 use App\SIGH\Models\Maestra\TipoServicio;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -81,6 +82,34 @@ class CamaController extends Controller
             $cama->ConVentilador = null; // Resetear ventilador al desocupar
             $cama->IdCamasConOxigeno = null; // Resetear tipo oxígeno al desocupar
             $cama->IdCamasConVentilador = null; // Resetear tipo ventilador al desocupar
+            $cama->EquipoMulti = null;  // Resetear EquipoMulti al desocupar
+            $cama->MonitorFetal = null;  // Resetear MonitorFetal al desocupar
+            $cama->BombaInfusion = null;  // Resetear BombaInfusion al desocupar
+
+            //REGRESAR A SU SERVICIO DE ORIGEN
+            if($cama->IdServicioUbicacionActual != $cama->IdServicioPropietario) {
+
+                $horaActualizacion = Carbon::now()->toIso8601String();
+
+                $movimientoAnterior = $cama->movimientos->first();
+                if($movimientoAnterior) {
+                    DB::update("
+                        UPDATE sigh.dbo.camasMovimientos 
+                        SET FechaSalida = CONVERT(DATETIME2, ?) 
+                        WHERE idMovimiento = ?
+                    ", [$horaActualizacion, $movimientoAnterior->idMovimiento]);
+                }
+
+                DB::table('sigh.dbo.camasMovimientos')->insert([
+                    "idCama" => $cama->IdCama,
+                    "idServicio" => $cama->IdServicioPropietario,
+                    "FechaIngreso" => DB::raw("CONVERT(DATETIME2, '".Carbon::now()->format('Y-m-d H:i:s.v')."')"),
+                    "FechaSalida" => null
+                ]);
+
+                $cama->IdServicioUbicacionActual = $cama->IdServicioPropietario;
+            }
+            //GUARDAR DESOCUPAR CAMA
             $cama->save();
             $data = new CamaResource($cama);
             GenericEvent::dispatch('auth', 'cama-desocupar', $data);
@@ -155,6 +184,9 @@ class CamaController extends Controller
                 $cama->ConVentilador = false; // Resetear ventilador al desocupar
                 $cama->IdCamasConOxigeno = null; // Resetear tipo oxígeno al desocupar
                 $cama->IdCamasConVentilador = null; // Resetear tipo ventilador al desocupar
+                $cama->EquipoMulti = false;  // Resetear EquipoMulti al desocupar
+                $cama->MonitorFetal = false;  // Resetear MonitorFetal al desocupar
+                $cama->BombaInfusion = false;  // Resetear BombaInfusion al desocupar
                 $cama->save();
                 GenericEvent::dispatch('auth', 'cama-desocupar', new CamaResource($cama));
             }
@@ -169,6 +201,10 @@ class CamaController extends Controller
             $cama->ConVentilador = $request->ConVentilador ?? false; // Nuevo campo
             $cama->IdCamasConOxigeno = $request->IdCamasConOxigeno ?? null;      // Nuevo campo
             $cama->IdCamasConVentilador = $request->IdCamasConVentilador ?? null; // Nuevo campo
+            $cama->EquipoMulti = $request->EquipoMulti ?? false; 
+            $cama->MonitorFetal = $request->MonitorFetal ?? false; 
+            $cama->BombaInfusion = $request->BombaInfusion ?? false; 
+            // dd($cama);
             $cama->save();
             GenericEvent::dispatch('auth', 'cama-ocupar', new CamaResource($cama));
 
@@ -176,7 +212,7 @@ class CamaController extends Controller
             $estancia->IdCama = $cama->IdCama;
             $estancia->save();
             // Guardar en CamasDetalleOxVen solo si hay configuración de oxígeno o ventilador
-            if ($request->ConOxigeno && $request->ConVentilador) {
+            if ($request->ConOxigeno || $request->ConVentilador) {
                 $detalle = new CamasDetalleOxVen();
                 $detalle->saveData([
                     'IdCamasConOxigeno' => $request->IdCamasConOxigeno,

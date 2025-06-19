@@ -52,6 +52,7 @@ class CorteCamaController extends Controller
         
         $corte = CorteCama::with([
             'usuarioCorte',
+            'detallesCorte.paciente',
             'detallesCorte.cama',
             'detallesCorte.estadocama',
             'detallesCorte.servicioCamasProp',
@@ -65,16 +66,22 @@ class CorteCamaController extends Controller
         
         // Precargar los diagnósticos
         $diagnosticosData = Diagnostico::whereIn('IdDiagnostico', $allDiagnosticosIds)
-            ->pluck('CodigoCIE10', 'IdDiagnostico')
-            ->toArray();
+            ->get(['IdDiagnostico', 'CodigoCIE10', 'Descripcion'])
+            ->mapWithKeys(function ($item) {
+                return [$item->IdDiagnostico => [
+                    'codigo' => $item->CodigoCIE10,
+                    'descripcion' => $item->Descripcion
+                ]];
+            })->toArray();
         // Preparar los datos para la vista
         $filteredData = $corte->detallesCorte->map(function ($item) use ($corte, $diagnosticosData) {
-            // Obtener códigos CIE10 para esta cama
-            $cie10Codes = [];
+            // Formatear diagnósticos con código + descripción y saltos de línea
+            $diagnosticosFormateados = [];
             if (!empty($item->Dx)) {
                 foreach ($item->Dx as $diagnosticoId) {
                     if (isset($diagnosticosData[$diagnosticoId])) {
-                        $cie10Codes[] = $diagnosticosData[$diagnosticoId];
+                        $diagnosticosFormateados[] = $diagnosticosData[$diagnosticoId]['codigo'] . ' - ' . 
+                                                $diagnosticosData[$diagnosticoId]['descripcion'];
                     }
                 }
             }
@@ -86,6 +93,9 @@ class CorteCamaController extends Controller
                 'EsAislado' => $item->EsAislado == 1 ? 'SI' : 'NO',
                 'ConOxigeno' => $item->ConOxigeno == 1 ? 'SI' : 'NO',
                 'ConVentilador' => $item->ConVentilador == 1 ? 'SI' : 'NO',
+                'EquipoMulti' => $item->EquipoMulti == 1 ? 'SI' : 'NO',
+                'MonitorFetal' => $item->MonitorFetal == 1 ? 'SI' : 'NO',
+                'BombaInfusion' => $item->BombaInfusion == 1 ? 'SI' : 'NO',
                 'ServicioPropietario' => optional($item->servicioCamasProp)->Nombre ?? 'N/A',
                 'ServicioUbicacion' => optional($item->servicioCamas)->Nombre ?? 'N/A',
                 'Especialidad' => optional($item->servicioCamas->especialidad)->Nombre ?? 'N/A',
@@ -93,8 +103,9 @@ class CorteCamaController extends Controller
                 'TipoServicio' => optional($item->servicioCamas->tipoServicio)->Descripcion ?? 'N/A',
                 'FechaCorte' => $corte->FechaCorte->format('d/m/Y H:i'),
                 'UsuarioCorte' => $corte->usuarioCorte->ApellidosNombres ?? 'N/A',
-                'Paciente' => optional($item->cama->paciente)->ApellidosNombres ?? null,
-                'Dx' => !empty($cie10Codes) ? implode(', ', $cie10Codes) : 'N/A',
+                'Paciente' => $item->paciente->ApellidosNombres ?? null,
+                'Dx' => !empty($diagnosticosFormateados) ? implode("<br>", $diagnosticosFormateados) : 'N/A',
+                'Prestada' => $this->esCamaPrestada($item) ? 'SI' : 'NO'
             ];
         });
     
@@ -108,6 +119,18 @@ class CorteCamaController extends Controller
             'camas_reparacion' => $corte->detallesCorte->where('IdEstadoCama', 5)->count(),
             'camas_no_disponible' => $corte->detallesCorte->where('IdEstadoCama', 6)->count(),
             'fecha_corte' => $corte->FechaCorte->format('d/m/Y H:i'),
+            'camas_prestadas' => $corte->detallesCorte->filter(function($item) {
+            // Asegurarnos de que ambos valores existen y son comparables
+            $idPropietario = is_object($item->IdServicioPropietario) 
+                ? $item->servicioCamasProp->IdServicio 
+                : $item->IdServicioPropietario;
+            
+            $idUbicacion = is_object($item->IdServicioUbicacionActual) 
+                ? $item->servicioCamas->IdServicio 
+                : $item->IdServicioUbicacionActual;
+            
+            return $idPropietario != $idUbicacion;
+        })->count(),
             'usuario_corte' => $corte->usuarioCorte->ApellidosNombres ?? 'N/A'
         ];
     
@@ -147,5 +170,16 @@ class CorteCamaController extends Controller
     
         return $pdf->inline();
     }
-
+    private function esCamaPrestada($item)
+    {
+        $idPropietario = is_object($item->IdServicioPropietario) 
+            ? $item->IdServicioPropietario->IdServicio 
+            : $item->IdServicioPropietario;
+        
+        $idUbicacion = is_object($item->IdServicioUbicacionActual) 
+            ? $item->IdServicioUbicacionActual->IdServicio 
+            : $item->IdServicioUbicacionActual;
+        
+        return $idPropietario != $idUbicacion;
+    }
 }

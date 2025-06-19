@@ -30,10 +30,10 @@ class CorteCamaExcelExport implements FromView, WithStyles, WithEvents
     public function styles(Worksheet $sheet)
     {
         // Aplica filtros automáticos a los encabezados (C5:J5)
-        $sheet->setAutoFilter('C5:N5');
+        $sheet->setAutoFilter('C5:R5');
         $sheet->getRowDimension(5)->setRowHeight(30);
         // Estilo para los encabezados
-        $sheet->getStyle('A5:N5')->applyFromArray([
+        $sheet->getStyle('A5:R5')->applyFromArray([
             'font' => [
                 'bold' => true,
                 'color' => ['rgb' => '000000'],
@@ -66,11 +66,22 @@ class CorteCamaExcelExport implements FromView, WithStyles, WithEvents
         $sheet->getColumnDimension('G')->setWidth(30);
         $sheet->getColumnDimension('H')->setWidth(35);
         $sheet->getColumnDimension('I')->setWidth(25);
-        $sheet->getColumnDimension('J')->setWidth(10);
+        $sheet->getColumnDimension('J')->setWidth(15);
         $sheet->getColumnDimension('K')->setWidth(15);
         $sheet->getColumnDimension('L')->setWidth(15);
-        $sheet->getColumnDimension('M')->setWidth(35);
-        $sheet->getColumnDimension('N')->setWidth(40);
+        $sheet->getColumnDimension('M')->setWidth(15);
+        $sheet->getColumnDimension('N')->setWidth(15);
+        $sheet->getColumnDimension('O')->setWidth(15);
+        $sheet->getColumnDimension('P')->setWidth(15);
+        $sheet->getColumnDimension('Q')->setWidth(45);
+        $sheet->getColumnDimension('R')->setWidth(65);
+
+        $sheet->getStyle('R6:R' . $sheet->getHighestRow())
+            ->getAlignment()
+            ->setWrapText(true);
+        foreach ($sheet->getRowDimensions() as $rowDimension) {
+            $rowDimension->setRowHeight(-1); // Autoajuste
+        }
     }
 
     // Eventos para asegurar que los filtros se apliquen correctamente
@@ -78,8 +89,20 @@ class CorteCamaExcelExport implements FromView, WithStyles, WithEvents
     {
         return [
             AfterSheet::class => function(AfterSheet $event) {
-                // Congelar la fila de encabezados para que sea visible al desplazarse
                 $event->sheet->freezePane('A6');
+                
+                // Forzar interpretación de HTML
+                $worksheet = $event->sheet->getDelegate();
+                foreach ($worksheet->getRowIterator() as $row) {
+                    foreach ($row->getCellIterator() as $cell) {
+                        if ($cell->getColumn() == 'R') { // Columna de diagnósticos
+                            $cell->setValueExplicit(
+                                str_replace("<br>", "\n", $cell->getValue()),
+                                \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING
+                            );
+                        }
+                    }
+                }
             },
         ];
     }
