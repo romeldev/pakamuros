@@ -123,6 +123,16 @@
                             >{{item.Estado}}</v-chip>
                         </template>
 
+                        <template v-slot:[`item.EstadoHis`]="{ item }" >
+                            <v-chip x-small dark v-if="item.EstadoHis?.Descripcion"
+                                :color="item.EstadoHis?.Color"
+                            >{{item.EstadoHis?.Descripcion}}</v-chip>
+
+                            <v-chip x-small outlined v-if="!item.EstadoHis?.Descripcion"
+                                color="#A1887F"
+                            >Sin His</v-chip>
+                        </template>
+
                         <template v-slot:[`item.TieneAlta`]="{ item }" >
                             <v-icon v-if="item.TieneAlta" color="success" small>mdi-check-bold</v-icon>
                         </template>
@@ -138,25 +148,20 @@
                             </div>
                         </template>
 
-                        <template v-slot:[`item.actions`]="{ item }">
-                            <v-badge
-                                :content="item.HisEstado?.Id == 4 ? 'Observado' : ''"
-                                :value="item.HisEstado?.Id == 4"
-                                color="red"
-                                overlap
-                                left
-                                bordered
+                        <template v-slot:[`item.actions`]="{ item }" >
+                            <v-btn icon
+                                color="info"
+                                title="Atender"
+                                @click="goToConsulta(item)"
+                                :loading="itemPlaying===item.IdAtencion"
+                                :disabled="itemPlaying!==null"
+
+                                v-if="item.IdEstado!==0"
                             >
-                                <v-btn icon
-                                    color="info"
-                                    title="Atender"
-                                    @click="goToConsulta(item)"
-                                    :loading="itemPlaying === item.IdAtencion"
-                                    :disabled="itemPlaying !== null"
-                                >
-                                    <v-icon>mdi-arrow-right-drop-circle</v-icon>
-                                </v-btn>
-                            </v-badge>
+                                <!-- Atencion -->
+                                <v-icon>mdi-arrow-right-drop-circle</v-icon>
+                            </v-btn>
+
                         </template>
 
                     </v-data-table>
@@ -188,6 +193,7 @@
 import {mapState} from 'vuex'
 
 import RecibirReferenciaPaciente from  '@moduleRefcon/components/RecibirReferenciaPaciente/RecibirReferenciaPaciente.vue'
+import { info } from 'toastr'
 
 export default {
 
@@ -232,6 +238,7 @@ export default {
                 { text: 'Profesional de la Salud', value: 'MedicoIngreso' },
                 { text: 'Atendido', value: 'TieneAlta', align: 'center' },
                 { text: 'Triaje', value: 'FechaTriaje', align: 'center' },
+                { text: 'Estado His', value: 'EstadoHis', align: 'center' },
                 { text: 'Acciones', value: 'actions', align: 'center' },
             ],
 
@@ -405,11 +412,4 @@ export default {
         }
     }
 
-    ::v-deep(.v-badge__badge) {
-        font-size: 0.6rem !important;
-        padding: 3px 4px !important;
-        height: auto !important;
-        min-width: auto !important;
-        line-height: 1 !important;
-    }
 </style>

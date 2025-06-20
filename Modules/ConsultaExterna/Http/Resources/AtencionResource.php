@@ -64,7 +64,7 @@ class AtencionResource extends JsonResource
             'EsOrigenReferencia' => $this->IdOrigenAtencion == OrigenAtencion::CONSULTA_EXTERNA_REFERENCIA,
             'EsRecibidoRefcon' => isset($this->DatosAdicionales->RecibirPacienteRefcon->IdRecibirReferenciaPaciente),
             'GeneraCitaRefcon' => $this->ServicioIngreso->GeneraCitaRefcon,
-            'HisEstado' =>  $this->HisAtencion->Estado,
+            'EstadoHis' =>  $this->HisAtencion->Estado,
            
         ];
     }
