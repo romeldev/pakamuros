@@ -54,7 +54,7 @@
                             Eliminar
                         </v-list-item-title>
                     </v-list-item>
-                    <v-list-item @click="open('edit')" v-if="_hasIdHis && !_isSent && _hisAbierto && EsAutor">
+                    <v-list-item @click="open('edit')" v-if="_hasIdHis && !_isSent && (_hisAbierto || _hisObservado) && EsAutor">
                         <v-list-item-title class="success--text">
                             <v-icon small class="success--text" left>mdi-pencil</v-icon>
                             Editar
@@ -119,8 +119,12 @@ export default {
         },*/
 
         _hisAbierto() {
-            return this.His.Estado.Id === 1
+            return this.His.Estado.Id === 1 
         },
+
+        _hisObservado(){
+            return this.His.Estado.Id === 4
+        }
     },
     
     methods: {

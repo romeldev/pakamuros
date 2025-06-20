@@ -55,7 +55,7 @@
 
                             <v-col cols="12" sm="4" md="3">
                                 <v-select dense outlined
-                                    :items="meta.hisEstados"
+                                    :items="_estados"
                                     label="ESTADO"
                                     v-model="form.IdEstado"
                                     hide-details="auto"
@@ -326,6 +326,17 @@ export default {
             }else 
                 return ['show', 'delete','delete-actividad'].includes(this.action)
         },
+
+        auditorModificar(){
+            return this.$canItem('HisAuditor', 'Modificar')
+        },
+
+        _estados(){
+            if(!this.auditorModificar && this.action == 'edit'){
+                return this.meta.hisEstados.filter(item => ['Abierto','Subsanado','Observado'].includes(item.text.trim()))
+            }
+            return this.meta.hisEstados
+        }
 
     },
 
