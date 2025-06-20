@@ -209,7 +209,8 @@ export default {
                 const response = await axios.post('/topico/diagnostico-guardar', saveDiagnostico);
                 
                 this.$toast('success', 'Diagnóstico guardado correctamente');
-                EventBus.$emit('diagnostico-guardado');
+                // EventBus.$emit('diagnostico-guardado');
+                await this.$store.dispatch('topico/atencion/fetchSoloDiagnosticos');
                 this.$emit('diagnostico-guardado', response.data);
                 
             } catch (error) {

@@ -14,6 +14,7 @@
 <body>
     @php
         use Carbon\Carbon;
+        $citaMotivo = $atencion->atencionCe->CitaMotivoJson;
         $datosAdicionales = $atencion->DatosAdicionales;
         $codSeguro = $atencion->DatosAdicionales->SisFiliacion->CodigoAsegurado;
         $tipoSeguro = $atencion->fuenteFinanciamiento->Descripcion;
@@ -80,10 +81,36 @@
         <tr>
             <td colspan="4" height="20px" style="vertical-align: middle; border: 1px solid black;">
                 <div style="margin-left: 4px;">
-                    {{ $atencion->topicoMotivo->Motivo }}
+                    {{ $atencion->topicoMotivo->Motivo ?? $citaMotivo->MotivoConsulta }}
                 </div>
             </td>
         </tr>
+        <!-- Gestante -->
+        @if ($atencion->paciente->IdTipoSexo == 2)
+        <tr>
+            <td colspan="4" height="25px" style="text-align: center; vertical-align: middle; border: 1px solid black; background-color: #d8d8d8;">
+                <strong>CONDICIÓN MATERNA [{{ strtoupper($atencion->condicionMaterna->Descripcion) }}]</strong>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2" height="20px" style="vertical-align: middle; border: 1px solid black;">
+                <div style="margin-left: 4px;">
+                    FECHA PROBABLE DE PARTO: {{ $atencion->FechaProbableParto ? $atencion->FechaProbableParto->format('d-m-Y') : '' }}
+                </div>
+            </td>
+            {{-- <td colspan="1" height="20px" style="vertical-align: middle; border: 1px solid black;">
+                <div style="margin-left: 4px;">
+                    Altura Uterina: {{ $atencion->AlturaUterina }}
+                </div>
+            </td> --}}
+            <td colspan="2" height="20px" style="vertical-align: middle; border: 1px solid black;">
+                <div style="margin-left: 4px;">
+                    EDAD GESTACIONAL: {{ $atencion->EdadGestacionalSemanas ?? 0 }} SEMANAS, {{  
+                                         $atencion->EdadGestacionalDias ?? 0 }} DIAS
+                </div>
+            </td>
+        </tr>
+        @endif
         <!-- Diagnsoticos -->
         <tr>
             <td colspan="4" height="25px" style="text-align: center; vertical-align: middle; border: 1px solid black; background-color: #d8d8d8;">
