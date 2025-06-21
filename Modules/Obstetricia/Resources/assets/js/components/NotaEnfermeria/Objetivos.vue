@@ -55,14 +55,17 @@
                                                     <v-col cols="12">
                                                         <v-text-field label="Mamas:" outlined dense hide-details />
                                                     </v-col>
-                                                   <v-col cols="12" md="12">
-                                                        <v-alert color="#b3cde0" variant="tonal" icon="mdi-stomach"
-                                                            class="mt-2">
+                                                    <v-col cols="12" md="12">
+                                                        <v-alert color="#b3cde0" variant="tonal"
+                                                            icon="mdi-human-pregnant" class="mt-2">
                                                             ABDOMEN
                                                         </v-alert>
                                                     </v-col>
 
                                                     <!-- Abdomen -->
+                                                    <v-col cols="12" md="12">
+                                                        <v-text-field label="Abdomen:" outlined dense hide-details />
+                                                    </v-col>
                                                     <v-col cols="6" md="4">
                                                         <v-text-field label="A.U:" outlined dense hide-details />
                                                     </v-col>
@@ -95,11 +98,11 @@
                                                     <v-col cols="12" md="6">
                                                         <v-text-field label="D.U:" outlined dense hide-details />
                                                     </v-col>
-                                                    
+
 
                                                     <!-- Genitales Externos -->
                                                     <v-col cols="12">
-                                                          <v-divider   class="mb-4"></v-divider>
+                                                        <v-divider class="mb-4"></v-divider>
                                                         <v-text-field label="Genitales Externos:" outlined dense
                                                             hide-details />
                                                     </v-col>
@@ -109,8 +112,8 @@
                                                     </v-col>
                                                     <!-- CERVIX:  -->
                                                     <v-col cols="12" md="12">
-                                                        <v-alert color="#b3cde0" variant="tonal" icon="mdi-gender-female" 
-                                                            class="mt-2">
+                                                        <v-alert color="#b3cde0" variant="tonal"
+                                                            icon="mdi-gender-female" class="mt-2">
                                                             CERVIX
                                                         </v-alert>
                                                     </v-col>
@@ -136,7 +139,8 @@
                                                         <v-text-field label="Dilatación:" outlined dense hide-details />
                                                     </v-col>
                                                     <v-col cols="12" md="2">
-                                                        <v-text-field label="Borramiento:" outlined dense hide-details />
+                                                        <v-text-field label="Borramiento:" outlined dense
+                                                            hide-details />
                                                     </v-col>
                                                     <v-col cols="12" md="2">
                                                         <v-text-field label="Altura de P." outlined dense
@@ -239,7 +243,7 @@
                                                     </v-col>
 
                                                     <!-- Extremidades -->
-                                              
+
                                                     <v-col cols="12" md="6">
                                                         <v-select :items="['Sin Edema', 'Con Edema']"
                                                             label="Extremidades" outlined dense hide-details
@@ -283,7 +287,7 @@
                                                         <v-text-field label="Cervix:" outlined dense hide-details />
                                                     </v-col>
                                                     <!-- Extremidades -->
-                                               
+
                                                     <v-col cols="12" md="6">
                                                         <v-select :items="['Sin Edema', 'Con Edema']"
                                                             label="Extremidades" outlined dense hide-details

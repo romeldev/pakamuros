@@ -139,18 +139,18 @@ class AtencionController extends Controller
             return $pdf->stream();
         }
     }
-        public function report(Request $request, Atencion $reporteAnestesiologo)
+        public function report(Request $request, Atencion $reporteConsentimiento)
     {
      
-        // $reporteAnestesiologo->load('programacion.reporteCirujano.reporteCirujanoDiagnosticos', 'anestesiologoProcedimientos', 'tipoAnestesia', 'cirujanos', 'anestesiologos', 'enfermeras', 'tecnicos', 'notasQuirurgicas');
-        $view = view('obstetricia::reports.reporte-anestesiologo', compact('reporteAnestesiologo'))->render();
+        // $reporteConsentimiento->load('programacion.reporteCirujano.reporteCirujanoDiagnosticos', 'anestesiologoProcedimientos', 'tipoAnestesia', 'cirujanos', 'anestesiologos', 'enfermeras', 'tecnicos', 'notasQuirurgicas');
+        $view = view('obstetricia::reports.reporte-general', compact('reporteConsentimiento'))->render();
         if ($request->format == 'html') return $view;
         $pdf = \App::make('snappy.pdf.wrapper');
         $pdf->setOption('margin-top', '30mm');
         $pdf->setOption('margin-left', '15mm');
         $pdf->setOption('margin-right', '15mm');
         $pdf->setOption('margin-bottom', '30mm');
-        //$pdf->setOption('footer-left', $reporteAnestesiologo->programacion->atencion->MedicoEgreso->Empleado->ApellidosNombres);
+        //$pdf->setOption('footer-left', $reporteConsentimiento->programacion->atencion->MedicoEgreso->Empleado->ApellidosNombres);
         $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
         $pdf->loadHTML($view);
         return $pdf->inline();

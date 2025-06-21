@@ -16,6 +16,13 @@
                 </v-card-title>
                 <v-divider class="ma-0 mb-2"></v-divider>
                 <v-card-text class="pt-3">
+                    <!-- <div class="d-flex justify-end mb-3">
+                        <v-btn rounded class="ml-3" x-small color="primary">
+                            <v-icon small>mdi-plus</v-icon>&nbsp;Hoja de valoración
+                        </v-btn>
+                    </div> -->
+                  
+
                     <v-data-table :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering
                         disable-pagination hide-default-footer class="elevation-2 rounded">
                         <template v-slot:[`item.FechaHoraIngreso`]="{ item }">
@@ -51,7 +58,7 @@
                                             GENERAR CONSENTIMIENTO GENEREAL
                                         </v-list-item-title>
                                     </v-list-item>
-                                     <v-list-item @click="goReport(item)">
+                                    <v-list-item @click="goReport(item)">
                                         <v-list-item-title class="success--text">
                                             <v-icon left x-small color="success"> mdi-printer </v-icon>
                                             GENERAR CONSENTIMIENTO PARTO
@@ -62,6 +69,9 @@
 
                         </template>
                     </v-data-table>
+                      <v-col cols="12" sm="12">
+                        <HojaValoracion  ref="HojaValoracion" />
+                    </v-col>
                     <v-col cols="12" sm="10" md="10">
                         <v-pagination v-model="form.page" :length="pageCount" total-visible="7"
                             @input="getData(false)"></v-pagination>
@@ -76,10 +86,15 @@
 </template>
 
 <script>
+import HojaValoracion from '../HojaValoracion/Index.vue'
+
 
 export default {
     props: {
         IdAtencion: { type: Number },
+    },
+     components: {
+        HojaValoracion,
     },
     data() {
         return {

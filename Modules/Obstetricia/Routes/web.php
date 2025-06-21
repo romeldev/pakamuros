@@ -12,7 +12,7 @@ Route::prefix('obstetricia')->group(function() {
     Route::get('atenciones/{atencion}/historial', 'AtencionController@historial');
    // Route::get('print/{solicitud}', 'AtencionController@print');
   //  Route::get('reportes-anestesiologicos/{reporteAnestesiologo}/reporte', [AtencionController::class, 'report']);
-    Route::get('atenciones/{reporteAnestesiologo}/report', 'AtencionController@report');
+    Route::get('atenciones/{reporteConsentimiento}/report', 'AtencionController@report');
 
 
     Route::apiResource('atenciones', 'AtencionController')->only(['index', 'show'])->parameters(['atenciones' => 'atencion']);
