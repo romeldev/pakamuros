@@ -25,7 +25,7 @@ Route::prefix('his')->group(function() {
     Route::get('config', 'HisController@hisearAtencion');
     Route::get('atencion', 'HisController@atencion');
     Route::get('reporte/pdf', 'HisController@reporteHis');
-    Route::get('select-actividad', 'HisController@actividades');
+    Route::get('select-procedimiento', 'HisController@searchProcedimiento');
 
     Route::get('buscar/atenciones', 'HisController@buscarAtenciones');
 

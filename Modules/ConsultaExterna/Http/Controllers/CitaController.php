@@ -73,7 +73,11 @@ class CitaController extends Controller
     public function buscar(Request $request)
     {
         $data = Cita::where('IdProgramacion', $request->IdProgramacion)
-            ->with(['Paciente', 'Atencion.TipoFinanciamiento', 'Atencion.Cuenta' => function ($query) {
+            ->with(['Paciente', 
+                        'Atencion.TipoFinanciamiento',
+                        'Atencion.DatosAdicionales',
+                        'Atencion.ServicioIngreso',
+                        'Atencion.Cuenta' => function ($query) {
                 $query->with(['UsuarioCrea']);
             }])
             ->orderBy('HoraInicio', 'ASC')

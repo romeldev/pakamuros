@@ -46,13 +46,25 @@
                                 ></v-text-field>
                             </v-col>
                             <!-- CodigoSis -->
-                            <v-col cols="12">
+                            <v-col cols="6">
                                 <v-text-field dense outlined
                                     label="Codigo (SIS)"
                                     v-model="form.CodigoSis"
                                     hide-details="auto" :clearable="clearable"
                                     :error="form.errors.has('CodigoSis')"
                                     :error-messages="form.errors.get('CodigoSis')"
+                                    :readonly="readonly"
+                                ></v-text-field>
+                            </v-col>
+
+                            <!-- Codigo HIS -->
+                            <v-col cols="6">
+                                <v-text-field dense outlined
+                                    label="Codigo (HIS)"
+                                    v-model="form.CodigoHis"
+                                    hide-details="auto" :clearable="clearable"
+                                    :error="form.errors.has('CodigoHis')"
+                                    :error-messages="form.errors.get('CodigoHis')"
                                     :readonly="readonly"
                                 ></v-text-field>
                             </v-col>
@@ -153,7 +165,7 @@
                                 ></v-autocomplete>
                             </v-col>
 
-                            <v-col cols="12">
+                            <!--v-col cols="12">
                                 <v-autocomplete dense outlined clearable
                                     :items="meta.tiposActividad"
                                     label="Tipo Actividad His"
@@ -163,7 +175,7 @@
                                     :error-messages="form.errors.get('IdTipoActividad')"
                                     :readonly="readonly"
                                 ></v-autocomplete>
-                            </v-col>
+                            </v-col-->
                             
                         </v-row>
                     </v-col>
@@ -359,6 +371,7 @@ export default {
                 Precios: [],
                 Puntos: [],
                 IdTipoActividad: null,
+                CodigoHis: null,
             }),
 
             action: null,

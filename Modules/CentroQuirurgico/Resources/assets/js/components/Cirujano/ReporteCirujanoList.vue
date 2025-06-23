@@ -4,8 +4,7 @@
             <v-icon left color="refcon">{{ icon }}</v-icon>
             <b>{{ title }}</b>
             <template v-if="controlestadoabierto === 0">
-            <v-btn small icon color="primary" class="ml-1" @click="clickCrud()"
-                v-if="$canItem('Contrareferencias', 'Agregar')">
+            <v-btn small icon color="primary" class="ml-1" @click="clickCrud()">
                 <v-icon>mdi-plus</v-icon>
             </v-btn>
         </template>

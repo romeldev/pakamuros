@@ -92,7 +92,7 @@ class DiagnosticoTopicoController extends Controller
 
     public function buscarReceta(Request $request) {
         $busqueda = $request->input('IdReceta');
-        $yearActual = date('Y'); // Obtener el año actual
+        // $yearActual = date('Y'); // Obtener el año actual
         
         if (empty($busqueda)) {
             return response()->json([
@@ -101,7 +101,9 @@ class DiagnosticoTopicoController extends Controller
                 'data' => null
             ], 400);
         }
-
+        // Obtener fechas para el filtro de 2 meses
+        $mesActual = now();
+        $mesAnterior = now()->subMonth();
         // PRIMERO: Buscar como DNI (NroDocumento) del paciente
         $paciente = Paciente::where('NroDocumento', $busqueda)->first();
         
@@ -114,15 +116,23 @@ class DiagnosticoTopicoController extends Controller
                 $recetas = $recetas->merge(
                     $atencion->recetasFarm()
                         ->with(['detalles.item', 'detalles.diagnostico'])
-                        ->whereYear('FechaReceta', $yearActual) // Filtro por año actual
+                        ->where(function($query) use ($mesActual, $mesAnterior) {
+                        $query->whereMonth('FechaReceta', $mesActual->month)
+                              ->orWhereMonth('FechaReceta', $mesAnterior->month);
+                    })
+                    ->whereYear('FechaReceta', $mesActual->year)
                         ->get()
                 );
-                $recetas = $recetas->merge(
-                    $atencion->recetasServ()
-                        ->with(['detalles.item', 'detalles.diagnostico'])
-                        ->whereYear('FechaReceta', $yearActual) // Filtro por año actual
-                        ->get()
-                );
+                // $recetas = $recetas->merge(
+                //     $atencion->recetasServ()
+                //         ->with(['detalles.item', 'detalles.diagnostico'])
+                //         ->where(function($query) use ($mesActual, $mesAnterior) {
+                //     $query->whereMonth('FechaReceta', $mesActual->month)
+                //           ->orWhereMonth('FechaReceta', $mesAnterior->month);
+                // })
+                // ->whereYear('FechaReceta', $mesActual->year)
+                //         ->get()
+                // ); COMENTADO PARA QUE SOLO BUSQUE RECETAS DE FARMACIA POR DNI
             }
 
             if ($recetas->isEmpty()) {
@@ -142,12 +152,20 @@ class DiagnosticoTopicoController extends Controller
         // SEGUNDO: Si no encontró por DNI, buscar como número de receta del año actual
         $recetaFarm = RecetaFarm::with(['detalles.item', 'detalles.diagnostico'])
                     ->where('idReceta', $busqueda)
-                    ->whereYear('FechaReceta', $yearActual) // Filtro por año actual
+                    ->where(function($query) use ($mesActual, $mesAnterior) {
+                        $query->whereMonth('FechaReceta', $mesActual->month)
+                              ->orWhereMonth('FechaReceta', $mesAnterior->month);
+                    })
+                    ->whereYear('FechaReceta', $mesActual->year)
                     ->get();
         
         $recetaServ = RecetaServ::with(['detalles.item', 'detalles.diagnostico'])
                     ->where('idReceta', $busqueda)
-                    ->whereYear('FechaReceta', $yearActual) // Filtro por año actual
+                    ->where(function($query) use ($mesActual, $mesAnterior) {
+                        $query->whereMonth('FechaReceta', $mesActual->month)
+                              ->orWhereMonth('FechaReceta', $mesAnterior->month);
+                    })
+                    ->whereYear('FechaReceta', $mesActual->year)
                     ->get();
         
         $resultadosCombinados = $recetaFarm->merge($recetaServ);

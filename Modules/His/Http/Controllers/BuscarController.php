@@ -42,21 +42,22 @@ class BuscarController extends Controller
     }
 
     public function buscarActividad(Request $request){
-        $tipo = $request->IdTipoActividad;
-        $data = HisActividad::where('Estado','1')
-            ->where('IdTipoActividad', '<>', null)
-            ->when($request->search, function($q) use($request) {
+        $data = HisActividad::with(['ActividadHis'])
+                ->has('ActividadHis')
+                ->where('Estado','1')
+                ->where('CodigoHis', '<>', null)
+                ->when($request->search, function($q) use($request) {
                 $q->where(function($q) use($request) {
-                    $q->where('Codigo', 'like', "{$request->search}%");
-                    $q->orWhere('Descripcion', 'like', "%{$request->search}%");
+                    $q->whereHas('ActividadHis',function($q) use($request){
+                        $q->where('Codigo', 'like', "{$request->search}%");
+                        $q->orWhere('Descripcion', 'like', "%{$request->search}%");
+                    });
+                    /*$q->where('CodigoHis', 'like', "{$request->search}%");
+                    $q->orWhere('Descripcion', 'like', "%{$request->search}%");*/
                 });
-            })
-            ->when($tipo, function($q, $value){
-                $q->where('IdTipoActividad',$value);
             })
             ->where('Estado', true)
             ->orderBy('Codigo')
-            //->orderBy('Descripcion')
             ->paginate($request->itemsPerPage?? 10);
 
             return ItemResource::collection($data);

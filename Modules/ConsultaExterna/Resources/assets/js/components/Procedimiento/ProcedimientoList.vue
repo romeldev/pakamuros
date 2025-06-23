@@ -78,7 +78,15 @@
                 :items="items"
                 disable-sort
                 disable-filtering
-            > 
+            >   
+                <template v-slot:[`item.CodigoProducto`]="{ item }" >
+                    <v-chip x-small class="success" >{{ item.CodigoProducto }}</v-chip>
+                </template>
+                
+                <template v-slot:[`item.CodigoHis`]="{ item }" >
+                    <v-chip x-small color="indigo" text-color="white">{{ item.CodigoHis }}</v-chip>
+                </template>
+
                 <template v-slot:[`item.CodigoDx`]="{ item }">                
                     <template v-if="item.CodigoDx">                        
                         <v-chip x-small outlined color="success">{{ item.CodigoDx }}</v-chip>
@@ -171,6 +179,7 @@ export default {
             }),
             headers: [
                 { text: "Código", value: "CodigoProducto", align: "center" },
+                { text: "Código His", value: "CodigoHis", align: "center" },
                 { text: "Descripción", value: "NombreProducto" },                             
                 { text: "Diagnóstico", value: "CodigoDx", align: "center" },
                 { text: "Resultado", value: "Resultado", align: "center" },

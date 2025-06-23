@@ -23,8 +23,8 @@ class RecibirReferenciaPacienteRequest extends FormRequest
      */
     public function rules()
     {   
-        $this->recibirReferencia = RecibirReferenciaPaciente::where('IdCuenta',$this->IdCuenta)->first();
         $rules = [
+            'IdAtencion' => 'required|integer',
             'IdReferencia' => 'required',
             'CodigoRenipressDestino' => 'required',
             'FechaCita' => 'required',
@@ -40,6 +40,9 @@ class RecibirReferenciaPacienteRequest extends FormRequest
     {
         if( !$validator->fails() ) {
             $validator->after(function ($validator) {
+
+                $this->recibirReferencia = RecibirReferenciaPaciente::where('IdAtencion',$this->IdAtencion)->first();
+                
                 if($this->recibirReferencia) {
                     $validator->errors()->add('IdCuenta', 'La cuenta ya fue registrada');
                 }

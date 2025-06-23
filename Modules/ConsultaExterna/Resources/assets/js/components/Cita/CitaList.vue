@@ -7,7 +7,7 @@
             <th class="border-bottom text-center" style="width: 44px;">HF</th>
             <th class="border-bottom border-left">PACIENTE</th>
             <!--th class="border-bottom">N°ARCHIVO</th-->
-            <th class="border-bottom text-center" style="width: 80px;">N° CUENTA</th>
+            <th class="border-bottom text-center" style="width: 92px;">N° CUENTA</th>
             <th class="border-bottom text-center" style="width: 30px;">FF</th>
             <th class="border-bottom text-center">F. SOLICITUD</th>
             <th class="border-bottom text-center">USUARIO</th>
@@ -19,7 +19,21 @@
             <td class="border-bottom text-center">{{ cita.HoraFin }}</td>
             <td class="border-bottom border-left">{{ cita.ApellidosNombres }}</td>
             <!--td class="border-bottom">{{ cita.NroHistoria }}</td-->
-            <td class="border-bottom text-center">{{ cita.IdCuenta }}</td>
+            <td class="border-bottom">
+                {{ cita.IdCuenta }}
+                <template v-if="cita.GeneraCitaRefcon && cita.EsOrigenReferencia">
+                    <v-icon small color="warning" v-if="cita.CitadoRefcon">mdi-alpha-r-circle-outline</v-icon>
+                    <v-btn @click="citarRefcon(cita)" 
+                        color="primary" dark icon small
+                        :loading="sending.includes(cita.IdCita)" 
+                        v-if="!cita.CitadoRefcon"
+                        title="Enviar"
+                    >
+                        <v-icon small>mdi-send</v-icon>
+                    </v-btn>
+                </template>
+                
+            </td>
             <td class="border-bottom text-center">{{ cita.TipoFinanciamiento }}</td>
             <td class="border-bottom text-center">
                 {{ $moment(cita.FechaSolicitud).format('DD-MM-YYYY') + ' ' + cita.HoraSolicitud }}
@@ -31,7 +45,7 @@
                 </v-btn>
             </td>
         </tr>
-        <RecibirCita ref="RecibirCita" />
+        <RecibirCita ref="RecibirCita" @submited="submited" />
     </table>
     </div>
 </template>
@@ -47,10 +61,67 @@ export default {
         RecibirCita
     },
 
+    data(){
+        return {
+            sending: [],
+            citaSelected: null
+        }
+    },
+
+    computed:{
+        /*_citas(){
+            return this.citas.sort((a, b) => a.HoraInicio.localeCompare(b.HoraInicio));
+        }*/
+    },
+
     methods: {
         goHojaFiliacion(IdPaciente) {
             window.open(`/archivoclinico/pacientes/${IdPaciente}/hoja-filiacion`, '_blank')
         },
+
+        async citarRefcon(cita){
+            try {
+                this.sending.push(cita.IdCita)
+                const {data} = await axios.get(`/refcon/integracion/recibir-cita/${cita.IdAtencion}`)
+                if(data.success){
+                    this.citaSelected = cita
+                    this.$toast('success', 'Citado en Refcon')
+                    const cita2 = this.citas.find(item => item.IdCita == cita.IdCita)               
+                    if(cita2) cita2.CitadoRefcon = true
+                }
+                else{
+                    
+                    const error = this.getErrors(data.data ?? '')
+                    this.$toast('warning', data.message+'<br>'+error)
+                    if(data.code == '6000'){
+                        const idreferencia = Array.isArray(data.data) ? data.data.filter(data => data.error.includes('idreferencia')) : null
+                        if(idreferencia) this.$refs.RecibirCita.open({cuenta:cita.IdCuenta})
+                    }
+                    
+                }            
+            } catch (error) {
+                if(error.response?.status == 422) this.$toast('error', error.response.data.errors.message[0])
+                else this.$toast('error', error)
+            }finally{
+                this.sending = this.sending.filter(x => x != cita.IdCita)
+            }
+        },
+
+        getErrors(data){
+            if(Array.isArray(data) &&
+                data.every(e => typeof e === 'object' && e !== null)){
+                    const items = data.map(e => `<li>${e.error}</li>`).join('')
+                    return `<ul>${items}</ul>`
+            }
+            return data
+        },
+
+        submited(res){
+            if(res){
+                const cita = this.citas.find(item => item.IdCita == this.citaSelected.IdCita)               
+                if(cita) cita.CitadoRefcon = true
+            }
+        }
     },
 
 }
