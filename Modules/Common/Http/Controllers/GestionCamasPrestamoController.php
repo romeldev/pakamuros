@@ -2,6 +2,7 @@
 
 namespace Modules\Common\Http\Controllers;
 
+use App\SIGH\Models\Common\Auditoria;
 use Carbon\Carbon;
 use Modules\Common\Models\CondicionTrabajo;
 use Illuminate\Routing\Controller;
@@ -57,10 +58,12 @@ class GestionCamasPrestamoController extends Controller
             DB::beginTransaction();
             $cama = Cama::findOrFail($id);
             $data = $request->all();
+            $auditarCama = false;
             
             if(isset($data["IdServicioNuevo"]) && ($cama->IdServicioUbicacionActual != $data["IdServicioNuevo"])) {
                 // Formato ISO-8601 compatible con SQL Server
                 $horaActualizacion = Carbon::now()->toIso8601String();
+                $auditarCama = true;
                 
                 // Actualización directa con parámetros bindeados
                 $camaMovimientoAnterior = $cama->cama_movimientos->first();
@@ -84,8 +87,19 @@ class GestionCamasPrestamoController extends Controller
                 
                 $data["IdServicioUbicacionActual"] = $data["IdServicioNuevo"];
             }
-            
+            $camaBefore = $cama->toArray();
             $cama->update($data);
+                if ($auditarCama) {
+                    Auditoria::Agregar(
+                        auth()->id(),
+                        Auditoria::MODIFICAR,
+                        $cama->IdCama,
+                        $cama->getTable(),
+                        deviceName(),
+                        $cama->toArray(), // Todos los datos actuales (no solo cambios)
+                        $camaBefore // Todos los datos anteriores
+                    );
+                }
             DB::commit();
             
             return response()->json([

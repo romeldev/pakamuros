@@ -56,7 +56,8 @@ export default {
         IdAtencion: { type: Number },
         IdProgramacion: {
             type: Number,
-            required: true
+            required: false, // Cambiar a false
+            default: null   // Añadir valor por defecto
         }
     },
     data() {

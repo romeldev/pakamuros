@@ -3,6 +3,7 @@
 namespace Modules\Common\Http\Controllers;
 
 use App\Events\GenericEvent;
+use App\SIGH\Models\Common\Auditoria;
 use App\SIGH\Models\Common\Cama;
 use App\SIGH\Models\Common\CamaMovimiento;
 use App\SIGH\Models\Common\Estancia;
@@ -193,6 +194,7 @@ class CamaController extends Controller
 
             // Ocupar la cama seleccionada
             $cama = Cama::find($request->IdCama);
+            $camaBefore = $cama->toArray(); // Datos antes del cambio (para auditoría)
             $cama->IdEstadoCama = Cama::ESTADO_OCUPADA;
             $cama->IdPaciente = $estancia->Atencion->IdPaciente;
             $cama->IdEstancia = $estancia->IdEstancia;
@@ -206,6 +208,16 @@ class CamaController extends Controller
             $cama->BombaInfusion = $request->BombaInfusion ?? false; 
             // dd($cama);
             $cama->save();
+                    // Auditoría: Ocupar cama
+                Auditoria::Agregar(
+                    auth()->id(),
+                    Auditoria::MODIFICAR,
+                    $cama->IdCama,
+                    $cama->getTable(),
+                    deviceName(),
+                    $cama->toArray(),
+                    $camaBefore // Datos anteriores
+                );
             GenericEvent::dispatch('auth', 'cama-ocupar', new CamaResource($cama));
 
             // Actualizar la estancia actual
