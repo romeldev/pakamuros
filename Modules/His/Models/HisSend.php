@@ -194,18 +194,19 @@ class HisSend extends HisAtencion
 
                 $this->IdCitaMinsa = null;
                 $this->IdEstado = HisEstado::CERRADO;
+                $this->IdPaquete = null;
 
             }else {
 
                 $this->IdCitaMinsa = $citaMinsa;
                 $this->IdEstado = HisEstado::ENVIADO;
+                $this->IdPaquete = $idPaquete;
 
             }
 
             $this->FechaEnvio = now();
             $this->IdUsuarioEnvio = userId();
             $this->Accion = $action;
-            $this->IdPaquete = $idPaquete;
 
             $this->save();
             $response['His'] = new HisResource($this);
