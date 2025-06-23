@@ -17,9 +17,7 @@ use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Facturacion\CatalogoServicio;
 use App\SIGH\Models\Maestra\TipoServicio;
-use Illuminate\Support\Facades\Validator;
 use Modules\His\Http\Requests\HisAllRequest;
-use Modules\His\Http\Requests\HisArrayRequest;
 use Modules\His\Http\Requests\HisDestroyRequest;
 use Modules\His\Http\Requests\HisRequest;
 use Modules\His\Http\Resources\ActividadResource;
@@ -27,6 +25,7 @@ use Modules\His\Http\Resources\BuscarAtencionResource;
 use Modules\His\Http\Resources\DetalleHisResource;
 use Modules\His\Http\Resources\HisResource;
 use Modules\His\Models\AtencionHis;
+use Modules\His\Models\HisSend;
 
 class HisController extends Controller
 {
@@ -81,7 +80,6 @@ class HisController extends Controller
                                     $query->whereDate('FechaIngreso','<=', $fechaFin)
                                     ->whereTime('HoraIngreso','<=', $fechaFin->format('H:i'));
                                 })
-                                //->whereRaw("CONCAT(CONVERT(VARCHAR, FechaIngreso, 23), ' ', HoraIngreso) BETWEEN ? And ?", [$fechaInicio->format('Y-m-d H:i'), $fechaFin->format('Y-m-d H:i')])
                                 ->orderBy('FechaIngreso','desc')
                                 ->orderBy('HoraIngreso','desc')
                                 ->paginate($request->itemsPerPage);
@@ -93,9 +91,10 @@ class HisController extends Controller
     {   
         DB::beginTransaction();
         try {
-            $data = (new HisAtencion())->saveHis($request);
+            $his = (new HisAtencion())->saveHis($request);
+            Auditoria::Agregar( auth()->id(), Auditoria::AGREGAR, $his->Id, $his->getTable(), deviceName(), $his->load(['Diagnosticos','Procedimientos'])->toArray() );
             DB::commit();
-            return new HisResource($data);
+            return new HisResource($his);
         } catch (\Exception $e) {
             DB::rollBack();
             return response()->json($e,500);
@@ -103,12 +102,19 @@ class HisController extends Controller
         
     }
 
-    public function update(HisRequest $request ,HisAtencion $his)
+    public function update(HisRequest $request ,HisSend $his)
     {
         DB::beginTransaction();
         try {
-            $a = Auditoria::Agregar( auth()->id(), Auditoria::MODIFICAR, $his->Id, $his->getTable(), deviceName(), $his->load(['Diagnosticos','Procedimientos'])->toArray() );
             $data = $his->saveHis($request);
+            if($request->Accion == HisAtencion::ACCION_ACTUALIZAR){
+                $response = (new HisMinsaController)->update($his);
+                if(!$response['success']){
+                    DB::rollBack();
+                    return response()->json($response);
+                }
+            }
+            Auditoria::Agregar( auth()->id(), Auditoria::MODIFICAR, $his->Id, $his->getTable(), deviceName(), $his->load(['Diagnosticos','Procedimientos'])->toArray() );
             DB::commit();
             return new HisResource($data);
         } catch (\Exception $e) {

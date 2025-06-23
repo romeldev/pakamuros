@@ -81,7 +81,7 @@ class HisRequest extends FormRequest
         if( !$validator->fails() ) {
             $validator->after(function ($validator) {
 
-                if( !$this->validarUpdateRegistro($validator)) return;
+                //if( !$this->validarUpdateRegistro($validator)) return;
                 if( $this->validarLabsNumericos($validator));
 
             });
@@ -94,11 +94,7 @@ class HisRequest extends FormRequest
             $message = "El registro ya fue enviado a HISMINSA";
             $validator->errors()->add('message', $message);
             return false;
-        }/*else if($this->His->IdEstado == HisEstado::CERRADO){
-            $message = "El registro ya está cerrado";
-            $validator->errors()->add('message', $message);
-            return false;
-        }*/
+        }
         return true;
     }
 
