@@ -21,7 +21,7 @@
                             <v-icon small>mdi-plus</v-icon>&nbsp;Hoja de valoración
                         </v-btn>
                     </div> -->
-                  
+
 
                     <v-data-table :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering
                         disable-pagination hide-default-footer class="elevation-2 rounded">
@@ -69,8 +69,11 @@
 
                         </template>
                     </v-data-table>
-                      <v-col cols="12" sm="12">
+                    <!-- <v-col cols="12" sm="12">
                         <HojaValoracion  ref="HojaValoracion" />
+                    </v-col> -->
+                    <v-col cols="12" sm="12">
+                        <Escalas ref="Escalas" />
                     </v-col>
                     <v-col cols="12" sm="10" md="10">
                         <v-pagination v-model="form.page" :length="pageCount" total-visible="7"
@@ -86,15 +89,15 @@
 </template>
 
 <script>
-import HojaValoracion from '../HojaValoracion/Index.vue'
+import Escalas from '../../../../../../Enfermeria/Resources/assets/js/components/EscalaAtencionDetalle/Index.vue'
 
 
 export default {
     props: {
         IdAtencion: { type: Number },
     },
-     components: {
-        HojaValoracion,
+    components: {
+        Escalas,
     },
     data() {
         return {
