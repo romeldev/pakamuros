@@ -41,6 +41,9 @@ export default {
         fua: {},
         fuaLoaded: false,
 
+        his: {},
+        hisLoaded: false,
+
         reporteTopico: {},
         reporteTopicoLoaded: false,
 
@@ -139,6 +142,11 @@ export default {
             state.fuaLoaded = true
         },
 
+        SET_HIS: (state, value={}) => {
+            state.his = value
+            state.hisLoaded = true
+        },
+
         SET_RIA: (state, value) =>  state.ria = value,
 
         RESET_STATE: (state) => {
@@ -174,6 +182,9 @@ export default {
 
             state.fua = {}
             state.fuaLoaded = false
+
+            state.his = {}
+            state.hisLoaded = false
 
             state.reporteTopico = {}
             state.reporteTopicoLoaded = false
@@ -227,6 +238,9 @@ export default {
 
                 commit('SET_FUA', data.Fua)
                 delete data.Fua
+
+                commit('SET_HIS', data.His)
+                delete data.His
 
                 commit('SET_ATENCION', data)
 

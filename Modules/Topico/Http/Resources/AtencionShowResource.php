@@ -8,6 +8,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
 use Modules\ConsultaExterna\Http\Resources\EgresoResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionDiagnosticoResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionFuaResource;
+use Modules\ConsultaExterna\Http\Resources\AtencionHisResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionHistoriaCeResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionProcedimientoResource;
 use Modules\ConsultaExterna\Http\Resources\ConsultaResource;
@@ -82,6 +83,7 @@ class AtencionShowResource extends JsonResource
             'IdReporteTopico' => $this->ReporteTopico->Firmado? $this->ReporteTopico->IdDoc: null,
             'ReporteTopico' => new ReporteTopicoResource($this),
             'Consulta' => new ConsultaResource($this),
+            'His' => new AtencionHisResource($this->HisAtencion),
         ];
     }
 }
