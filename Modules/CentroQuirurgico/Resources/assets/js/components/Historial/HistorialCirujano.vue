@@ -82,12 +82,12 @@ export default {
 
     methods: {
         goReport(item) {
-            if (!item || !item.IdReporteAnestesiologo) {
+            if (!item || !item.IdReporteCirujano) {
                 alert('ID del reporte no disponible');
                 return;
             }
 
-            const url = `${this.apiResource}/${item.IdReporteAnestesiologo}/report`;
+            const url = `${this.apiResource}/${item.IdReporteCirujano}/report`;
             window.open(url, '_blank');
         },
         open() {

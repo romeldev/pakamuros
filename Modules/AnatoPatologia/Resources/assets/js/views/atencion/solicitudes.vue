@@ -2,17 +2,10 @@
 
     <v-card flat class="mt-n4 mx-0 px-0" style="width: 100%">
         <div class="full-width-bottom-nav">
-            <v-bottom-navigation 
-            v-model="tab"
-            color="primary" class="elevation-2 mx-0 px-0"
-        >
-            <template v-for="(item, index) in navigationItems">
+            <v-bottom-navigation v-model="tab" color="primary" class="elevation-2 mx-0 px-0">
+            <template v-for="(item, index) in filteredNavigationItems">
                 <!-- Versión móvil con tooltip -->
-                <v-tooltip 
-                    v-if="$vuetify.breakpoint.smAndDown" 
-                    :key="`mobile-${index}`" 
-                    bottom
-                >
+                <v-tooltip v-if="$vuetify.breakpoint.smAndDown" :key="`mobile-${index}`" bottom>
                     <template v-slot:activator="{ on, attrs }">
                         <v-btn 
                             :value="item.value"
@@ -156,6 +149,7 @@ export default {
     computed: {
         ...mapState({
             atencion: (state) => state.anatopatologia.atencion.atencion,
+            esAnato: (state) => state.anatopatologia.atencion.atencion.ServicioEsAP,
             estancia: (state) => state.anatopatologia.atencion.atencion?.EstanciaActual || {},
             estancias: (state) => state.anatopatologia.atencion.atencion.Estancias,
             emerHosp: (state) => state.anatopatologia.atencion.atencion.EmerHosp,
@@ -167,7 +161,15 @@ export default {
                 this.estanciasX.sort((a, b) => b.IdEstancia - a.IdEstancia || b.Secuencia - a.Secuencia)
             }
             return this.estanciasX.filter(estancia => estancia.TieneSignos > 0)
-        }
+        },
+        filteredNavigationItems() {
+            return this.navigationItems.filter(item => {
+                // Si no tiene condición, siempre se muestra
+                if (!item.show) return true;
+                // Si tiene condición, evalúa si debe mostrarse
+                return item.show();
+            });
+        },
     },
     methods: {
         // irAEgreso() {
