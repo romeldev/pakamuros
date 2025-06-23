@@ -3,7 +3,7 @@
     <v-card flat class="elevation-0 overflow-hidden" style="height: calc(100vh - 76px)" tile>
     <!-- <v-card outlined flat class="mx-auto"> -->
         <!-- <v-system-bar color="deep-purple darken-3"></v-system-bar> -->
-        <v-app-bar
+        <v-app-bar tile flat
             color="anatoPato accent-0"
             dark
         >

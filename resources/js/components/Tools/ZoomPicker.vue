@@ -22,7 +22,7 @@ import { mapState } from 'vuex';
 export default {
     data() {
         return {
-            options: [80, 90, 100, 110, 120],
+            options: [70, 85, 100, 115, 130],
         }
     },
 
@@ -44,9 +44,9 @@ export default {
     methods: {
         onClick(value) {
             if(value==='-'){
-                if(this.zoom-10 >= 80) this.zoom -= 10
+                if(this.zoom-15 >= 70) this.zoom -= 15
             }else if( value==='+' ){
-                if(this.zoom+10 <= 120) this.zoom += 10
+                if(this.zoom+15 <= 130) this.zoom += 15
             }else {
                 this.zoom = value
             }

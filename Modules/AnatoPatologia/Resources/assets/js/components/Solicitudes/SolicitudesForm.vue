@@ -9,7 +9,7 @@
         <v-card outlined>
             <v-card-title>
                 <v-icon left>{{icon}}</v-icon>
-                {{ title }}
+                {{ title }} {{ IdEvolucion }}
                 <!-- - {{ Atencion.Paciente.sexoEscala }} -->
                 <template v-if="action !='create'"> [{{ this.IdAtencion }}]</template>
                 <v-spacer></v-spacer>
@@ -471,6 +471,8 @@ export default {
                 Paciente: {}, // Asegúrate de que Paciente esté definido
             }),
         },
+        IdEvolucion: { type: Number, default: null },
+        evoluciones: { type: Array, default: () => [] },
     },
     components: {
         Diagnosticos,
@@ -506,6 +508,7 @@ export default {
                     Examenes: [], // Aquí se guardarán los exámenes seleccionados
                     Diagnosticos: [],
                 },
+                IdEvolucion: this.IdEvolucion || null,
             }),
             estados: [
                 { text: "Solicitado", value: "0" },

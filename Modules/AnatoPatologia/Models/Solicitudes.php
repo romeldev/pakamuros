@@ -7,6 +7,7 @@ use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\AtencionDiagnostico;
 use App\SIGH\Models\Common\Diagnostico;
 use App\SIGH\Models\Common\Empleado;
+use App\SIGH\Models\Common\Evolucion;
 use App\SIGH\Models\Facturacion\CatalogoServicio;
 use Modules\Firma\Models\Doc;
 
@@ -34,7 +35,8 @@ class Solicitudes extends ModelSIGH
         'Correlativo',
         'FechaRegistro',
         'IdUsuario',
-        'IdBiopsiaPieza'
+        'IdBiopsiaPieza',
+        'IdEvolucion'
     ];
 
     protected $casts = [
@@ -45,6 +47,7 @@ class Solicitudes extends ModelSIGH
         'IdDiagnostico' => 'integer',
         'IdBiopsiaPieza' => 'integer',
         'IdUsuario' => 'integer',
+        'IdEvolucion' => 'integer',
     ];
 
     public function scopeDisplaySelect($builder)
@@ -86,6 +89,10 @@ class Solicitudes extends ModelSIGH
     public function solicitudAnato()
     {                                                   //actual            pk de la otra tabla
         return $this->belongsTo(TipoSolicitud::class, 'IdTipoSolicitud', 'IdTipoSolicitud');
+    }
+    public function evolucionesAnato()
+    {                                                   //actual            pk de la otra tabla
+        return $this->belongsTo(Evolucion::class, 'IdEvolucion', 'IdEvolucion');
     }
     public function biopsiaPieza()
     {                                                   //actual            pk de la otra tabla

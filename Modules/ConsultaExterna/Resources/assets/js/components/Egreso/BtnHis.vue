@@ -50,7 +50,7 @@
                 <v-list dense class="py-0">
                     <v-list-item @click="open('delete')" v-if="_hasIdHis && !_isSent && _hisAbierto && EsAutor">
                         <v-list-item-title class="error--text">
-                            <v-icon small class="error--text" left>mdi-file</v-icon>
+                            <v-icon small class="error--text" left>mdi-delete</v-icon>
                             Eliminar
                         </v-list-item-title>
                     </v-list-item>
@@ -63,7 +63,7 @@
                     <v-list-item @click="open('show')" v-if="_hasIdHis && EsAutor">
                         <v-list-item-title>
                             <v-icon small left>mdi-eye</v-icon>
-                            ver
+                            Ver
                         </v-list-item-title>
                     </v-list-item>
                 </v-list>

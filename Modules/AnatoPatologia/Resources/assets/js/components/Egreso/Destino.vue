@@ -20,7 +20,7 @@
                         ></v-text-field>
                     </v-col>
                     <v-col cols="12" sm="6">
-                        <v-select dense outlined
+                        <v-autocomplete dense outlined
                             :items="_destinos"
                             label="Destino" :clearable="!readonly"
                             v-model="form.IdDestinoAtencion"
@@ -29,7 +29,7 @@
                             :error-messages="form.errors.get('IdDestinoAtencion')"
                             @change="changeDestino"
                             :readonly="readonly"
-                        ></v-select>
+                        ></v-autocomplete>
                     </v-col>
                    
                     <v-col cols="12" sm="6" v-if="form.IdDestinoAtencion === 60 || form.IdDestinoAtencion === 91">  
@@ -44,7 +44,7 @@
                         ></v-text-field>
                     </v-col>
                     <v-col cols="12">
-                        <v-select dense outlined
+                        <v-autocomplete dense outlined
                             :items="_condicionesAlta"
                             label="Condición del paciente"
                             v-model="form.IdCondicionAlta"
@@ -52,7 +52,7 @@
                             :error="form.errors.has('IdCondicionAlta')"
                             :error-messages="form.errors.get('IdCondicionAlta')"
                             :readonly="readonly"
-                        ></v-select>
+                        ></v-autocomplete>
                     </v-col>
                     <v-col cols="12">
                         <v-textarea
