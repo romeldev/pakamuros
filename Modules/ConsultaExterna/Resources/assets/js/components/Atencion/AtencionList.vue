@@ -94,9 +94,11 @@
                             <v-icon color="firma" v-if="item.Firma.EstaFirmado">mdi-seal-variant</v-icon>
                             <v-icon small color="warning" v-if="item.EsRecibidoRefcon">mdi-alpha-r-circle-outline</v-icon>
                         </template>
+
                         <template v-slot:[`item.FechaHoraIngreso`]="{ item }" >
                             {{ item.FechaHoraIngreso | moment('DD/MM/YYYY HH:mm') }}
                         </template>
+
                         <template v-slot:[`item.Paciente`]="{ item }" >
                             {{ item.Paciente | capitalize }}
                         </template>
@@ -120,6 +122,17 @@
                                 :color="item.EstadoColor"
                             >{{item.Estado}}</v-chip>
                         </template>
+
+                        <template v-slot:[`item.EstadoHis`]="{ item }" >
+                            <v-chip x-small dark v-if="item.EstadoHis?.Descripcion"
+                                :color="item.EstadoHis?.Color"
+                            >{{item.EstadoHis?.Descripcion}}</v-chip>
+
+                            <v-chip x-small outlined v-if="!item.EstadoHis?.Descripcion"
+                                color="#A1887F"
+                            >Sin His</v-chip>
+                        </template>
+
                         <template v-slot:[`item.TieneAlta`]="{ item }" >
                             <v-icon v-if="item.TieneAlta" color="success" small>mdi-check-bold</v-icon>
                         </template>
@@ -150,6 +163,7 @@
                             </v-btn>
 
                         </template>
+
                     </v-data-table>
                 </v-col>
                 <v-col cols="12" sm="2" md="2">
@@ -179,6 +193,7 @@
 import {mapState} from 'vuex'
 
 import RecibirReferenciaPaciente from  '@moduleRefcon/components/RecibirReferenciaPaciente/RecibirReferenciaPaciente.vue'
+import { info } from 'toastr'
 
 export default {
 
@@ -223,6 +238,7 @@ export default {
                 { text: 'Profesional de la Salud', value: 'MedicoIngreso' },
                 { text: 'Atendido', value: 'TieneAlta', align: 'center' },
                 { text: 'Triaje', value: 'FechaTriaje', align: 'center' },
+                { text: 'Estado His', value: 'EstadoHis', align: 'center' },
                 { text: 'Acciones', value: 'actions', align: 'center' },
             ],
 
@@ -270,7 +286,7 @@ export default {
                 return
             }
 
-            if(item.EsOrigenReferencia && item.IdMedicoIngreso == this.$user().IdMedico && !item.EsRecibidoRefcon){
+            if(item.GeneraCitaRefcon && item.EsOrigenReferencia && item.IdMedicoIngreso == this.$user().IdMedico && !item.EsRecibidoRefcon){
                 this.itemSelected = item
                 await this.$refs.RecibirReferenciaPaciente.open({ cuenta: item.IdCuentaAtencion })
                 return
@@ -395,4 +411,5 @@ export default {
             max-width: 20.80% !important;
         }
     }
+
 </style>

@@ -1201,7 +1201,7 @@ export default {
                 this.form.IdFuenteFinanciamiento = 3
                 this.form.IdTipoFinanciamiento = 2
 
-            }         
+            }          
             console.log('esreferencia::'+this.esReferencia);
             
         },

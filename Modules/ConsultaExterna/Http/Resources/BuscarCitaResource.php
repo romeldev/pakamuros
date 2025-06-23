@@ -43,6 +43,7 @@ class BuscarCitaResource extends JsonResource
             'Atendido' => $this->Atencion->FechaEgreso ? true : false,
             'CitadoRefcon' => isset($this->Atencion->DatosAdicionales->CitaRefcon->IdRecibirCita),
             'EsOrigenReferencia' => $this->Atencion->IdOrigenAtencion == OrigenAtencion::CONSULTA_EXTERNA_REFERENCIA,
+            'GeneraCitaRefcon' => $this->Atencion->ServicioIngreso->GeneraCitaRefcon,
         ];
     }
 }

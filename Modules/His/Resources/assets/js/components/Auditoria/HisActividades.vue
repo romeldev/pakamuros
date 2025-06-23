@@ -3,13 +3,14 @@
         <v-card-subtitle class="d-flex py-2">
             <v-icon left :size="20">{{icon}}</v-icon>
             {{ title }}
-            <!--v-btn class="ml-2" color="info" dark rounded x-small 
+            <v-btn class="ml-2" color="info" dark rounded x-small 
+                v-if="auditorModificar"
                 @click="$refs.ActividadForm.open({})"
                 :disabled="readonly"
                 >
                 <v-icon small>mdi-plus</v-icon>
                 &nbsp;Nueva
-            </v-btn-->
+            </v-btn>
             <v-btn class="ml-2" x-small icon
                 :loading="loadedActiviades"   
                 @click="getDataAtencion(form?.IdAtencion)">
@@ -151,6 +152,10 @@ export default {
             })
         },
 
+        auditorModificar(){
+            return this.$canItem('HisAuditor', 'Modificar')
+        },
+
     },
 
     methods: {
@@ -175,7 +180,6 @@ export default {
         },
 
         selected(data){
-            console.log('=>>>'+JSON.stringify(data))
             
             const actividad = this.items.find(item => item.Codigo === data.Codigo)
             if(actividad) {

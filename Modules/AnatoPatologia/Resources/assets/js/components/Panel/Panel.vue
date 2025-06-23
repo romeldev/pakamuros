@@ -13,7 +13,7 @@
 
             <!-- <v-toolbar-title>ENFERMERIA</v-toolbar-title> -->
 
-            <v-chip small label color="#693ba2" class="font-weight-bold;" style="color: white; font-weight: bold;">{{ atencion.IdCuenta }}</v-chip>
+            <v-chip small label color="#693ba2" class="font-weight-bold;" style="color: white; font-weight: bold;"><v-icon left>mdi-cash</v-icon>{{ atencion.IdCuenta }}</v-chip>
 
             <span class="ml-3 font-weight-bold">{{ descripcionPaciente }}</span>
 

@@ -31,7 +31,9 @@ use Modules\ConsultaExterna\Http\Resources\AtencionesLabResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionHistorialResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionProcedimientoResource;
 use Modules\ConsultaExterna\Models\TiempoAtencion;
+use Modules\Topico\Http\Requests\ConsultaSaveRequest;
 use Modules\Topico\Http\Requests\MotivoTopicoRequest;
+use Modules\Topico\Http\Resources\ConsultaResource;
 use Modules\Topico\Http\Resources\MotivoTopicoResource;
 
 class AtencionTopicoController extends Controller
@@ -141,19 +143,32 @@ class AtencionTopicoController extends Controller
 
         return new AtencionShowResource($atencion);
     }
-    public function saveConsulta(MotivoTopicoRequest $request, Atencion $atencion)
+    // public function saveConsulta(MotivoTopicoRequest $request, Atencion $atencion)
+    // {
+    //     DB::connection('sigh')->beginTransaction();
+    //     try {
+    //         // Busca el MotivoTopico relacionado (o lo crea si no existe)
+    //         $motivo = $atencion->topicoMotivo()->firstOrCreate([]);
+    //         $motivo->saveData($request); // Asumo que saveData() es un método personalizado
+            
+    //         DB::connection('sigh')->commit();
+    //         return new MotivoTopicoResource($motivo);
+    //     } catch (\Exception $e) {
+    //         DB::connection('sigh')->rollBack();
+    //         return response()->json(['error' => $e->getMessage()], 500);
+    //     }
+    // }
+    public function saveConsulta(ConsultaSaveRequest $request, Atencion $atencion)
     {
         DB::connection('sigh')->beginTransaction();
         try {
-            // Busca el MotivoTopico relacionado (o lo crea si no existe)
-            $motivo = $atencion->topicoMotivo()->firstOrCreate([]);
-            $motivo->saveData($request); // Asumo que saveData() es un método personalizado
-            
+            $atencion->saveConsulta($request);
+            // return new ConsultaResource($atencion);
             DB::connection('sigh')->commit();
-            return new MotivoTopicoResource($motivo);
+            return new ConsultaResource($atencion);
         } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();
-            return response()->json(['error' => $e->getMessage()], 500);
+            return response()->json($e->getMessage(), 500);
         }
     }
 

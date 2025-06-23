@@ -18,7 +18,7 @@ class HisSend extends HisAtencion
             'idEntidad' => $this->codigoEstablecimiento, //código de Ipress
             'fecEnvio'  => now()->format('Ymd'),
             'tipoEnvio' => "1",
-            'accion'    => "1",
+            'accion'    => $this->Accion == "2" ? "2" :  "1",
             'registro'  => [$this->registro()],
         ];
 
@@ -178,6 +178,7 @@ class HisSend extends HisAtencion
 
         $data = $response['res']['data'][0] ?? null;
         $citaMinsa = $data['idCita'] ?? null;
+        $idPaquete = $response['res']['idPaquete'] ?? null;
         if($response['success'] /*&& $response['data']['estado']=='2'*/ && $citaMinsa ){ // estado 2 => migrado
 
             HisRespuesta::create([
@@ -189,13 +190,23 @@ class HisSend extends HisAtencion
                 'Fecha' => now(),
             ]);
 
-            if($action == HisRespuesta::ELIMINADO){
+            if($action == HisAtencion::ACCION_ELIMINAR){
+
                 $this->IdCitaMinsa = null;
                 $this->IdEstado = HisEstado::CERRADO;
-            }else{
+
+            }else {
+
                 $this->IdCitaMinsa = $citaMinsa;
                 $this->IdEstado = HisEstado::ENVIADO;
+
             }
+
+            $this->FechaEnvio = now();
+            $this->IdUsuarioEnvio = userId();
+            $this->Accion = $action;
+            $this->IdPaquete = $idPaquete;
+
             $this->save();
             $response['His'] = new HisResource($this);
         }else{
