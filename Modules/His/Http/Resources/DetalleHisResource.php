@@ -85,7 +85,7 @@ class DetalleHisResource extends JsonResource
             'IdEstado' => $this->IdEstado,
             'IdCitaMinsa' => $this->IdCitaMinsa,
             'Observacion' => $this->Observacion,
-            'ItemsDelete' => [],
+            'Accion' => $this->Accion,
  
         ];
     }

@@ -34,6 +34,7 @@ class Medico extends ModelSIGH {
     {
         return $query->join('Empleados as e', 'e.IdEmpleado', '=', 'Medicos.IdEmpleado')
             ->orderBy('e.ApellidoPaterno')
+            ->where('e.esActivo', true)
             ->orderBy('e.ApellidoMaterno')
             ->orderBy('e.Nombres')
             ->with('empleado')
