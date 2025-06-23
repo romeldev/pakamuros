@@ -73,11 +73,11 @@ class HisController extends Controller
                                     $query->where('IdCitaMinsa', request()->BuscarTexto);
                                 })
                                 ->when($fechaInicio, function($query) use($fechaInicio){
-                                    $query->whereDate('FechaIngreso','>=', $fechaInicio)
+                                    $query->whereDate('FechaIngreso','>=', $fechaInicio->format('Y-m-d'))
                                     ->whereTime('HoraIngreso','>=', $fechaInicio->format('H:i'));
                                 })
                                 ->when($fechaFin, function($query) use($fechaFin){
-                                    $query->whereDate('FechaIngreso','<=', $fechaFin)
+                                    $query->whereDate('FechaIngreso','<=', $fechaFin->format('Y-m-d'))
                                     ->whereTime('HoraIngreso','<=', $fechaFin->format('H:i'));
                                 })
                                 ->orderBy('FechaIngreso','desc')

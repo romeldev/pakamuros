@@ -90,7 +90,7 @@ class HisRequest extends FormRequest
 
     public function validarUpdateRegistro($validator)
     {   
-        if(optional($this->His)->IdEstado == HisEstado::ENVIADO || optional($this->His)->IdCitaMinsa){
+        if(optional($this->His)->IdCitaMinsa && optional($this->His)->Accion != HisAtencion::ACCION_ACTUALIZAR){
             $message = "El registro ya fue enviado a HISMINSA";
             $validator->errors()->add('message', $message);
             return false;

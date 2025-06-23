@@ -179,7 +179,6 @@ export default {
         },
 
         selected(data){
-            console.log('=>>>'+JSON.stringify(data))
             
             const actividad = this.items.find(item => item.Codigo === data.Codigo)
             if(actividad) {

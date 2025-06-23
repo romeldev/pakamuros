@@ -434,7 +434,7 @@ export default {
                         this.$toast("info", data.message)
                         return
                     }else {
-                        this.$toast('success', 'Envio His Actualizado!')
+                        this.$toast('success', 'Envío His Actualizado!')
                         this.$emit('submited', {action: this.action, item: data.data })
                     }  
                 }else if( this.action== 'delete'){
