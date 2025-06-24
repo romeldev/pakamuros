@@ -4,19 +4,24 @@ namespace Modules\Common\Models;
 
 use App\Models\ModelSIGH;
 
-class CamasDetalleOxVen extends ModelSIGH
+class CamasDetalleHistorico extends ModelSIGH
 {
-    protected $table = 'SIGH.dbo.CamasDetalleOxVen'; // Asegúrate de que el nombre de la tabla sea correcto
+    protected $table = 'SIGH.dbo.CamasDetalleHistorico'; // Asegúrate de que el nombre de la tabla sea correcto
 
     protected $connection = 'sigh';
     public $timestamps = true;
-    protected $primaryKey = 'IdCamasDetalleOxVen';
+    protected $primaryKey = 'IdCamasDetalleHistorico';
 
     protected $fillable = [
         'IdCamasConOxigeno',
         'IdCamasConVentilador',
         'IdEstanciaHospitalaria',
         'IdCama',
+        'ConOxigeno',
+        'ConVentilador',
+        'EquipoMulti',
+        'MonitorFetal',
+        'BombaInfusion',
         'IdAtencion',
         'FechaRegistro',
         'IdUsuario',
@@ -28,6 +33,12 @@ class CamasDetalleOxVen extends ModelSIGH
         'IdCamasConVentilador' => 'integer',
         'IdAtencion' => 'integer',
         'FechaRegistro' => 'datetime',
+        'IdCama' => 'integer',
+        'ConOxigeno' => 'boolean',
+        'ConVentilador' => 'boolean',
+        'EquipoMulti' => 'boolean',
+        'MonitorFetal' => 'boolean',
+        'BombaInfusion' => 'boolean',
     ];
 
     public function saveData($data)
@@ -36,6 +47,11 @@ class CamasDetalleOxVen extends ModelSIGH
         $this->IdCamasConVentilador = $data['IdCamasConVentilador'] ?? null;
         $this->IdEstanciaHospitalaria = $data['IdEstanciaHospitalaria'] ?? $data['IdEstancia'] ?? null;
         $this->IdCama = $data['IdCama'];
+        $this->ConOxigeno = $data['ConOxigeno'] ?? null;
+        $this->ConVentilador = $data['ConVentilador'] ?? null;
+        $this->EquipoMulti = $data['EquipoMulti'] ?? null;
+        $this->MonitorFetal = $data['MonitorFetal'] ?? null;
+        $this->BombaInfusion = $data['BombaInfusion'] ?? null;
         $this->IdAtencion = $data['IdAtencion'] ?? $data['IdAtencion'] ?? null;
         $this->FechaRegistro = now();
         $this->IdUsuario = auth()->id();

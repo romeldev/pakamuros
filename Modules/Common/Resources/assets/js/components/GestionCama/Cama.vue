@@ -4,7 +4,7 @@
             <span class="font-weight-bold text-uppercase">{{ `${cama.Tipo} ${cama.Codigo}` }}</span>
             <v-tooltip top  v-if="esPrestamo">
                 <template v-slot:activator="{ on, attrs }">
-                    <v-chip x-small v-bind="attrs" v-on="on" class="ma-1" >
+                    <v-chip x-small v-bind="attrs" v-on="on" class="ml-1" style="margin-top: 1px;" >
                         Préstamo
                     </v-chip>
                 </template>

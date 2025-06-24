@@ -2,6 +2,7 @@
 
 namespace Modules\Common\Http\Controllers;
 
+use App\SIGH\Models\Common\Auditoria;
 use Modules\Common\Models\CondicionTrabajo;
 use Illuminate\Routing\Controller;
 use Illuminate\Http\Request;
@@ -56,6 +57,15 @@ class GestionCamasController extends Controller
         try {
             $gestioncama = (new GestionCama())->saveData($request);
             // return new CondicionTrabajoResource($gestioncama);
+                    // Auditoría: Creación
+            Auditoria::Agregar(
+                auth()->id(),
+                Auditoria::AGREGAR,
+                $gestioncama->IdCama, // Asegúrate de que sea el ID correcto
+                $gestioncama->getTable(),
+                deviceName(),
+                $gestioncama->toArray()
+            );
             DB::commit();
             return new GestionCamaResource($gestioncama);
         } catch (\Exception $e) {
@@ -69,6 +79,15 @@ class GestionCamasController extends Controller
         DB::beginTransaction();
         try{
             $gestioncama->saveData($request);
+            // Auditoría: Actualización
+            $a = Auditoria::Agregar(
+                auth()->id(),                   // ID usuario
+                Auditoria::MODIFICAR,             // Acción (Modificar)
+                $gestioncama->IdCama,       // ID registro afectado
+                $gestioncama->getTable(),        // Tabla (ej: "camas")
+                deviceName(),                  // Dispositivo
+                $gestioncama->toArray()          // Datos completos
+            );       
             DB::commit();
             return new GestionCamaResource($gestioncama);
         }catch(\Exception $e){
@@ -89,7 +108,16 @@ class GestionCamasController extends Controller
         DB::connection('sigh')->beginTransaction();
         try {
             $deleted = $gestioncama->deleteData($request);
-            // return response()->json(['deleted' => $deleted]);
+            // Eliminar la solicitud
+            $gestioncama->delete();
+            $a = Auditoria::Agregar(
+                auth()->id(),                   // ID usuario
+                Auditoria::ELIMINAR,             // Acción (Modificar)
+                $gestioncama->IdCama,       // ID registro afectado
+                $gestioncama->getTable(),        // Tabla (ej: "camas")
+                deviceName(),                  // Dispositivo
+                $gestioncama->toArray()          // Datos completos
+            );
             DB::connection('sigh')->commit();
             return response()->json(['deleted' => $deleted]);
         } catch (\Exception $e) {

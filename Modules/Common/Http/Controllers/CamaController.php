@@ -18,7 +18,7 @@ use Modules\Common\Http\Requests\DesocuparCamaRequest;
 use Modules\Common\Http\Requests\SaveRecibirEstanciaRequest;
 use Modules\Common\Http\Resources\CamaRecibirEstancia;
 use Modules\Common\Http\Resources\CamaResource;
-use Modules\Common\Models\CamasDetalleOxVen;
+use Modules\Common\Models\CamasDetalleHistorico;
 
 class CamaController extends Controller
 {
@@ -223,17 +223,22 @@ class CamaController extends Controller
             // Actualizar la estancia actual
             $estancia->IdCama = $cama->IdCama;
             $estancia->save();
-            // Guardar en CamasDetalleOxVen solo si hay configuración de oxígeno o ventilador
-            if ($request->ConOxigeno || $request->ConVentilador) {
-                $detalle = new CamasDetalleOxVen();
+            // Guardar en CamasDetalleHistorico solo si hay configuración de oxígeno o ventilador
+            // if ($request->ConOxigeno || $request->ConVentilador) {
+                $detalle = new CamasDetalleHistorico();
                 $detalle->saveData([
                     'IdCamasConOxigeno' => $request->IdCamasConOxigeno,
                     'IdCamasConVentilador' => $request->IdCamasConVentilador,
                     'IdEstanciaHospitalaria' => $request->IdEstancia, // Aquí mapeamos IdEstancia a IdEstanciaHospitalaria
+                    'ConOxigeno' => $request->ConOxigeno,
+                    'ConVentilador' => $request->ConVentilador,
+                    'EquipoMulti' => $request->EquipoMulti,
+                    'MonitorFetal' => $request->MonitorFetal,
+                    'BombaInfusion' => $request->BombaInfusion,
                     'IdCama' => $request->IdCama,
                     'IdAtencion' => $estancia->IdAtencion,
                 ]);
-            }
+            // }
             // return new CamaResource($cama);
             DB::connection('sigh')->commit();
             return new CamaResource($cama);
