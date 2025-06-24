@@ -1,0 +1,97 @@
+<template>
+    <v-row>
+        <v-col cols="12" sm="8">
+            <DiagnosticosEgreso
+                :readonly="!ateImgEditable"
+                :IdAtencion="atencion.IdAtencion"
+                :IdClasificacionDx="11"
+                :items="diagnosticosEgreso"
+                :IdFuenteFinanciamiento="atencion.IdFuenteFinanciamiento"
+                :HisProgramas="atencion.HisProgramas"
+            />
+        </v-col>
+
+        <v-col cols="12" sm="4">
+            <v-textarea :clearable="ateImgEditable"
+                v-model="form.DescripcionResultado"
+                filled
+                auto-grow
+                class="mx-2"
+                background-color="grey lighten-5"
+                label="Descripción"
+                rows="3"
+                append-icon="mdi-comment"
+                shaped
+                hide-details="auto"
+                ></v-textarea>
+            <div class="text-right mt-2">
+                <v-btn color="primary" dark small
+                    :loading="saving"
+                    @click="saveDatos()"
+                    :disabled="!ateImgEditable"
+                    >
+                    Guardar
+                </v-btn>
+            </div>
+        </v-col>
+    </v-row>
+    
+</template>
+
+<script>
+
+import { mapState } from 'vuex'
+import DiagnosticosEgreso from '../../components/DiagnosticoEgreso/Index.vue'
+
+
+export default {
+    components: {
+        DiagnosticosEgreso,
+    },
+
+    data(){
+        return {
+            apiUrl: '/imagenologia/atenciones',
+            form: new Form({
+                DescripcionResultado: null
+            }),
+            saving: false,
+            
+        }
+
+    },
+
+    mounted(){
+        this.form.fill(this.datosAdicionales)        
+    },
+
+    computed: {
+        ...mapState({
+            atencion: (state) => state.imagenologia.atencion.atencion,
+            diagnosticosEgreso: (state) => state.imagenologia.atencion.diagnosticosEgreso,
+            datosAdicionales: (state) => state.imagenologia.atencion.datosAdicionales,
+        }),
+    },
+
+    methods: {
+
+        async saveDatos(){
+            try {
+                this.saving = true
+                const {data} = await this.form.post(`${this.apiUrl}/${this.atencion.IdAtencion}/datos-adicionales`)           
+                this.$store.commit('imagenologia/atencion/SET_DATOS_ADICIONALES', data.data)
+                this.$toast('success', 'Datos registrados!')    
+            } catch (error) {
+                this.$toast('error', error.message)
+            }
+            finally{
+                this.saving = false
+            }
+        }
+    }
+}
+</script>
+
+<style>
+
+</style>

@@ -51,6 +51,7 @@ class AddColumEsImagenologiaInVconsultorio extends Migration
                 TopicoAmbulatorio,
                 VigenciaReceta,
                 EsAnatomiaPatologica,
+                GeneraCitaRefcon,
                 EsImagenologia
                 
             FROM
@@ -103,7 +104,8 @@ class AddColumEsImagenologiaInVconsultorio extends Migration
                 GeneraOrdenTerapia,
                 TopicoAmbulatorio,
                 VigenciaReceta,
-                EsAnatomiaPatologica
+                EsAnatomiaPatologica,
+                GeneraCitaRefcon
                 
             FROM
                 dbo.Servicios'
