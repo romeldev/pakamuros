@@ -4,9 +4,11 @@ namespace Modules\Farmacia\Models;
 
 use App\Models\ModelBase;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
+use Awobaz\Compoships\Compoships;
 
 class IciDiarioLote extends ModelBase
 {
+    use Compoships;
     protected $table = 'HGJ_ICI_DIARIO_LOTE';
 
     protected $attributes = [
@@ -62,6 +64,7 @@ class IciDiarioLote extends ModelBase
         'FechaReporte',
         'FechaGenerado',
         'IdProducto',
+        'IdAlmacen',
         'Corregido',
     ];
 
@@ -81,8 +84,13 @@ class IciDiarioLote extends ModelBase
         return $this->belongsTo(CatalogoBienInsumo::class, 'IdProducto');
     }
 
-    // public function almacen()
+    public function almacen()
+    {
+        return $this->belongsTo(Almacen::class, 'IdAlmacen', 'idAlmacen')->withDefault();
+    }
+
+    // public function movements()
     // {
-    //     return $this->belongsTo(Almacen::class, 'CodigoPre', 'codigoSISMED')->withDefault();
+    //     return $this->hasMany(FarmMovimientoDetalle::class, ['idProducto', 'Lote'], ['IdProducto', 'Lote']);
     // }
 }

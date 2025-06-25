@@ -67,6 +67,7 @@ class CreateIciDiarioLoteTable extends Migration
             $table->date('FechaReporte');
             $table->date('FechaGenerado')->useCurrent();
             $table->bigInteger('IdProducto');
+            $table->bigInteger('IdAlmacen');
             $table->bigInteger('Corregido')->default(0);
 
             $table->index(['IdProducto', 'Periodo', 'Lote'], 'idx_producto_periodo_lote');

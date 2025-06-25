@@ -106,7 +106,7 @@ class CreateHgjIciDiarioLoteFarmSp extends Migration
                                             DevStock, Vencido, Merma, Distribucion, Transferencia, VentaInst, DevVencido, DevMerma,
                                             OtrasSalidas, DevPacTotal, TotalSalidas, StockFin, DoFecExp, Requerimiento, DoSaldoPrevio, DoSaldo,
                                             DoIngreso, DoSalida, DoOtraSalida, DoTotalSalida, DoStockFin, FechaReporte, FechaGenerado,
-                                            IdProducto, Corregido)
+                                            IdProducto, IdAlmacen, Corregido)
             SELECT
                 @CodigoEje AS CodigoEje,
                 @codigoFarmacia AS CodigoPre,
@@ -160,6 +160,7 @@ class CreateHgjIciDiarioLoteFarmSp extends Migration
                 @fecha AS FechaReporte,
                 CAST(GETDATE() AS DATE) AS FechaGenerado,
                 IdProducto AS IdProducto,
+                @idAlmacen AS IdAlmacen,
                 0 AS Corregido
             FROM #hgj_ici_diario;
 

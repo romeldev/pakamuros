@@ -35,94 +35,6 @@ class ICIDiarioDBFGenerator
         dd($paths);
     }
 
-    // public static function generate($periodoCalculo, $fechaReporte)
-    // {
-    //     $calculoDesde = Carbon::parse($periodoCalculo)->startOfMonth();
-    //     $calculoHasta = Carbon::parse($periodoCalculo)->endOfMonth();
-    //     $fechaReporte = Carbon::parse($fechaReporte);
-
-    //     $codigoEstab = param('DATOS_GENERALES.CODIGO');
-    //     $codigoEstab = fill($codigoEstab, '0', 5);
-
-    //     $filename = "catprec".$fechaReporte->format('Ymd').".DBF";
-    //     $zipname = "Catprec_".$calculoDesde->format('Ym')."_".$codigoEstab."_".$fechaReporte->format('Ymd').".zip";
-
-
-    //     // crear app/tmp si no existe
-    //     if(!file_exists(storage_path('app/tmp'))) mkdir(storage_path('app/tmp'), 0777, true);
-
-    //     $filepath = storage_path('app/tmp/'.$filename);
-    //     $zippath = storage_path('app/tmp/'.$zipname);
-
-
-
-    //     $data = DB::connection('sigh')->select(
-    //         "exec usp_Select_Reportecatprec_20221006 ?, ?",
-    //         [ $calculoDesde->format('d/m/Y'), $calculoHasta->format('d/m/Y') ]
-    //     );
-
-    //     $struct = [
-    //         ['CDISA', 'C', 3],
-    //         ['CPERIODO', 'C', 6],
-    //         ['CCODUE', 'C', 10],
-    //         ['MEDCOD', 'C', 8],
-    //         ['DESCR', 'C', 250],
-    //         ['MEDTIP', 'C', 1],
-    //         ['PREADJ', 'N', 12, 6],
-    //         ['PREDIST', 'N', 12, 6],
-    //         ['PREOPE', 'N', 12, 6],
-    //         ['FECHAMOD', 'D', 8],
-    //         ['REG_SANIT', 'C', 20],
-    //     ];
-
-    //     $dbase = new DBase($filepath);
-    //     $dbase->create($struct);
-
-    //     foreach($data as $item)
-    //     {
-    //         $fechaMod = Carbon::createFromFormat('d/m/Y', $item->FECHAMOD)->format('Ymd');
-    //         $dbase->addRecord([
-    //             'CDISA' => $item->CDISA,
-    //             'CPERIODO' => $item->CPERIODO,
-    //             'CCODUE' => $item->CCODUE,
-    //             'MEDCOD' => $item->MEDCOD,
-    //             'DESCR' => $item->DESCR,
-    //             'MEDTIP' => $item->MEDTIP,
-    //             'PREADJ' => number_format($item->PREADJ, 6, '.', ''),
-    //             'PREDIST' => number_format($item->PREDIST, 6, '.', ''),
-    //             'PREOPE' => number_format($item->PREOPE, 6, '.', ''),
-    //             'FECHAMOD' => $fechaMod,
-    //             'REG_SANIT' => $item->REG_SANIT,
-    //         ]);
-    //     }
-
-    //     $dbase->close();
-
-    //     // Generar ZIP
-    //     $zip = new \ZipArchive;
-    //     if ($zip->open($zippath, \ZipArchive::CREATE) === TRUE) {
-    //         $zip->addFile($filepath, basename($filepath));
-    //         $zip->close();
-    //     }else {
-    //         throw new \Exception('Error al crear zip');
-    //     }
-
-    //     // Eliminar archivo DBF
-    //     if(file_exists($filepath)) unlink($filepath);
-
-    //     // dd([
-    //     //     'calculoDesde' => $calculoDesde->format('Y-m-d'),
-    //     //     'calculoHasta' => $calculoHasta->format('Y-m-d'),
-    //     //     'fechaReporte' => $fechaReporte->format('Y-m-d'),
-    //     //     'filename' => $filename,
-    //     //     'zipname' => $zipname,
-    //     //     'filepath' => $filepath,
-    //     //     'zippath' => $zippath,
-    //     // ]);
-
-    //     return $zippath;
-    // }
-
     public static function generate($periodoCalculo, $fechaReporte)
     {
         // crear app/tmp si no existe
@@ -544,6 +456,349 @@ class ICIDiarioDBFGenerator
                 'total_cons' => $row->TotalSalidas,
                 'stock_fina' => $row->StockFin,
             ]);
+        }
+
+        $dbase->close();
+
+        return $filepath;
+    }
+
+    public static function xDetIng(Almacen $almacen, $periodoCalculo)
+    {
+        $filepath = storage_path('app/tmp/xDetIng.DBF');
+        $periodoCalculo = Carbon::parse($periodoCalculo);
+        $idAlmacen = $almacen->idAlmacen;
+
+        $struct = [
+            ['medcodi', 'C', 7],
+            ['medlotei', 'C', 20],
+            ['fechvtoi', 'D', 8],
+            ['movcanti', 'N', 12, 2],
+            ['movpreci', 'N', 12, 6],
+            ['fechulti', 'T', 8],
+        ];
+
+        $dbase = new DBase($filepath);
+        $dbase->create($struct);
+        $records = [];
+
+        foreach ($records as $key => $row) {
+            $dbase->addRecord([]);
+        }
+
+        $dbase->close();
+
+        return $filepath;
+    }
+
+    public static function xDetIntL(Almacen $almacen, $periodoCalculo)
+    {
+        $filepath = storage_path('app/tmp/xDetIng.DBF');
+        $periodoCalculo = Carbon::parse($periodoCalculo);
+        $idAlmacen = $almacen->idAlmacen;
+
+        $struct = [
+            ['almcod', 'C', 12],
+            ['medcod', 'C', 7],
+            ['medregsan', 'C', 20],
+            ['medlote', 'C', 20],
+            ['medfechvto', 'D', 8],
+            ['tipsum', 'C', 2],
+            ['ffinan', 'C', 3],
+            ['stksaldode', 'N', 12, 0],
+        ];
+
+        $dbase = new DBase($filepath);
+        $dbase->create($struct);
+        $records = [];
+
+        foreach ($records as $key => $row) {
+            $dbase->addRecord([]);
+        }
+
+        $dbase->close();
+
+        return $filepath;
+    }
+
+    public static function xDetNom(Almacen $almacen, $periodoCalculo)
+    {
+        $filepath = storage_path('app/tmp/xDetIng.DBF');
+        $periodoCalculo = Carbon::parse($periodoCalculo);
+        $idAlmacen = $almacen->idAlmacen;
+
+        $struct = [
+            ['dependenci', 'C', 8],
+            ['almcod', 'C', 12],
+            ['vtanumero', 'C', 9],
+            ['almcodsub', 'C', 12],
+            ['clicod', 'C', 8],
+            ['clitipodoc', 'C', 2],
+            ['tipnom', 'C', 30],
+            ['clinumedoc', 'C', 20],
+            ['clides', 'C', 40],
+            ['clifua', 'C', 12],
+            ['vtainditip', 'C', 1],
+            ['pvtnumero', 'C', 9],
+            ['vtanumedoc', 'C', 10],
+            ['vtasubtot', 'N', 8, 2],
+            ['vtatotal', 'N', 8, 2],
+            ['movnumero', 'C', 9],
+            ['vtafechreg', 'D', 8],
+            ['diagcod', 'C', 5],
+            ['diagcod1', 'C', 5],
+            ['diagcod2', 'C', 5],
+            ['pctcod', 'C', 4],
+            ['pernumedoc', 'C', 12],
+            ['pernom', 'C', 40],
+            ['perapepat', 'C', 40],
+            ['perapemat', 'C', 40],
+            ['nomprescri', 'C', 182],
+            ['cmp', 'C', 5],
+            ['vencod', 'C', 3],
+            ['nomvend', 'C', 60],
+            ['vtaformpag', 'C', 2],
+            ['fpgdes', 'C', 20],
+            ['vtatiprec', 'C', 1],
+            ['progcod', 'C', 2],
+            ['progdes', 'C', 40],
+        ];
+
+        $dbase = new DBase($filepath);
+        $dbase->create($struct);
+        $records = [];
+
+        foreach ($records as $key => $row) {
+            $dbase->addRecord([]);
+        }
+
+        $dbase->close();
+
+        return $filepath;
+    }
+
+    public static function xDetNomR(Almacen $almacen, $periodoCalculo)
+    {
+        $filepath = storage_path('app/tmp/xDetIng.DBF');
+        $periodoCalculo = Carbon::parse($periodoCalculo);
+        $idAlmacen = $almacen->idAlmacen;
+
+        $struct = [
+            ['almcod', 'C', 12],
+            ['almcodsub', 'C', 12],
+            ['movnumero', 'C', 9],
+            ['vtanumero', 'C', 9],
+            ['medcod', 'C', 7],
+            ['medregsan', 'C', 20],
+            ['medlote', 'C', 20],
+            ['medfechvto', 'D', 8],
+            ['tipsum', 'C', 2],
+            ['ffinan', 'C', 3],
+            ['vtacantid', 'N', 12, 2],
+            ['vtaprecio', 'N', 12, 6],
+            ['prdpreadq', 'N', 12, 6],
+        ];
+
+        $dbase = new DBase($filepath);
+        $dbase->create($struct);
+        $records = [];
+
+        foreach ($records as $key => $row) {
+            $dbase->addRecord([]);
+        }
+
+        $dbase->close();
+
+        return $filepath;
+    }
+
+    public static function xMStckDe(Almacen $almacen, $periodoCalculo)
+    {
+        $filepath = storage_path('app/tmp/xMStckDe.DBF');
+        $periodoCalculo = Carbon::parse($periodoCalculo);
+        $idAlmacen = $almacen->idAlmacen;
+
+        $struct = [
+            ['almcod', 'C', 12],
+            ['medcod', 'C', 7],
+            ['medfbr', 'C', 5],
+            ['provruc', 'C', 11],
+            ['medregsan', 'C', 20],
+            ['medlote', 'C', 20],
+            ['tipsum', 'C', 2],
+            ['ffinan', 'C', 3],
+            ['medcodmar', 'C', 10],
+            ['medfechvto', 'D', 8],
+            ['stksaldode', 'N', 16, 0],
+            ['stkprecio', 'N', 12, 6],
+            ['n_pedido', 'C', 6],
+            ['correlat', 'N', 5, 0],
+            ['cod_siga', 'C', 12],
+            ['fechavrs', 'D', 8],
+        ];
+
+        $dbase = new DBase($filepath);
+        $dbase->create($struct);
+        $records = [];
+
+        foreach ($records as $key => $row) {
+            $dbase->addRecord([]);
+        }
+
+        $dbase->close();
+
+        return $filepath;
+    }
+
+    public static function xMStkAlm(Almacen $almacen, $periodoCalculo)
+    {
+        $filepath = storage_path('app/tmp/xMStkAlm.DBF');
+        $periodoCalculo = Carbon::parse($periodoCalculo);
+        $idAlmacen = $almacen->idAlmacen;
+
+        $struct = [
+            ['almcod', 'C', 12],
+            ['medcod', 'C', 7],
+            ['stksaldo', 'N', 12, 0],
+            ['stkprecio', 'N', 12, 6],
+            ['stkfechult', 'T', 8],
+            ['flg_socket', 'C', 1],
+        ];
+
+        $dbase = new DBase($filepath);
+        $dbase->create($struct);
+        $records = [];
+
+        foreach ($records as $key => $row) {
+            $dbase->addRecord([]);
+        }
+
+        $dbase->close();
+
+        return $filepath;
+    }
+
+    public static function xTMovdet(Almacen $almacen, $periodoCalculo)
+    {
+        $filepath = storage_path('app/tmp/XTMovdet.DBF');
+        $periodoCalculo = Carbon::parse($periodoCalculo);
+        $idAlmacen = $almacen->idAlmacen;
+
+        $struct = [
+            ['almcodiorg', 'C', 12],
+            ['almorgvir', 'C', 12],
+            ['almcodidst', 'C', 12],
+            ['almdstvir', 'C', 12],
+            ['movcoditip', 'C', 1],
+            ['movnumero', 'C', 9],
+            ['movnumeite', 'C', 4],
+            ['medcod', 'C', 7],
+            ['medcodifab', 'C', 5],
+            ['medregsan', 'C', 20],
+            ['medlote', 'C', 20],
+            ['medfechvto', 'D', 8],
+            ['movcantid', 'N', 12, 2],
+            ['movprecio', 'N', 12, 6],
+            ['movtotal', 'N', 12, 6],
+            ['movcantcon', 'N', 8, 0],
+            ['movfechult', 'T', 8],
+            ['movsitua', 'C', 1],
+            ['n_pedido', 'C', 6],
+            ['correlat', 'N', 5, 0],
+            ['n_ppa', 'C', 6],
+            ['cod_siga', 'C', 20],
+            ['movcatcon', 'N', 8, 0],
+            ['movindicon', 'C', 1],
+            ['movref', 'C', 9],
+            ['id_proceso', 'C', 4],
+            ['fechavrs', 'D', 8],
+            ['movfechreg', 'T', 8],
+            ['tipsum2', 'C', 2],
+            ['ffinan', 'C', 2],
+            ['cant_perdi', 'N', 12, 2],
+            ['marca', 'C', 50],
+            ['tipoprod', 'N', 1, 0],
+            ['tipsum', 'C', 1],
+        ];
+
+        $dbase = new DBase($filepath);
+        $dbase->create($struct);
+        $records = [];
+
+        foreach ($records as $key => $row) {
+            $dbase->addRecord([]);
+        }
+
+        $dbase->close();
+
+        return $filepath;
+    }
+
+    public static function xTmovim(Almacen $almacen, $periodoCalculo)
+    {
+        $filepath = storage_path('app/tmp/XTmovim.DBF');
+        $periodoCalculo = Carbon::parse($periodoCalculo);
+        $idAlmacen = $almacen->idAlmacen;
+
+        $struct = [
+            ['movcoditip', 'C', 1],
+            ['movnumero', 'C', 9],
+            ['almcodiorg', 'C', 12],
+            ['almorgvir', 'C', 12],
+            ['almcodidst', 'C', 12],
+            ['almdstvir', 'C', 12],
+            ['movtipodci', 'C', 2],
+            ['movnumedci', 'C', 12],
+            ['movtipodco', 'C', 2],
+            ['movnumedco', 'C', 15],
+            ['movnumeped', 'N', 5, 0],
+            ['movfechrec', 'T', 8],
+            ['movfechemi', 'T', 8],
+            ['cctcodigo', 'C', 2],
+            ['clicod', 'C', 8],
+            ['pctcod', 'C', 4],
+            ['diagcod', 'C', 5],
+            ['progcod', 'C', 2],
+            ['percod', 'C', 5],
+            ['movtot', 'N', 12, 2],
+            ['prvnumeruc', 'C', 11],
+            ['prvdescrip', 'C', 40],
+            ['movrefe', 'C', 80],
+            ['movindprc', 'C', 1],
+            ['usrcodigo', 'C', 3],
+            ['movfechreg', 'T', 8],
+            ['movfechult', 'T', 8],
+            ['movsitua', 'C', 1],
+            ['tip_comp', 'C', 1],
+            ['tip_proc', 'C', 2],
+            ['num_proc', 'C', 50],
+            ['movtipest', 'C', 1],
+            ['movcodsub', 'C', 2],
+            ['movtiprec', 'C', 1],
+            ['motcod', 'C', 2],
+            ['fdocor', 'D', 8],
+            ['movfecanul', 'T', 8],
+            ['movusuanul', 'C', 3],
+            ['id_proceso', 'C', 4],
+            ['dni_clie', 'C', 11],
+            ['diagcod1', 'C', 5],
+            ['diagcod2', 'C', 5],
+            ['archcarga', 'C', 17],
+            ['ups_a', 'C', 3],
+            ['movenvio', 'C', 1],
+            ['movffinan', 'C', 3],
+            ['bloqueo', 'C', 1],
+            ['usrbloq', 'C', 3],
+            ['ups_b', 'C', 3],
+            ['fua', 'C', 25],
+        ];
+
+        $dbase = new DBase($filepath);
+        $dbase->create($struct);
+        $records = [];
+
+        foreach ($records as $key => $row) {
+            $dbase->addRecord([]);
         }
 
         $dbase->close();
