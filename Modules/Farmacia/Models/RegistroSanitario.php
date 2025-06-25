@@ -73,6 +73,9 @@ class RegistroSanitario extends ModelSIGH
             //     throw new \Exception($json['message'], 1);
             // };
             $resp = digemid_scrap($registro);
+            if (!$resp) {
+                throw new \Exception('Error al realizar la petición a la API de Digemid', 1);
+            }
             if (!$resp->success) {
                 throw new \Exception($resp->error, 1);
             }
