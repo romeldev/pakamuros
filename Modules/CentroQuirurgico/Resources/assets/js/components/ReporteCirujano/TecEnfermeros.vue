@@ -12,6 +12,7 @@
                v-if="!readonly" />  
         </v-card-subtitle>
         <v-card-text class="pa-0">
+            <div style="height: 100px; overflow-y: auto;">
             <v-data-table 
                dense 
                :headers="headers" 
@@ -46,6 +47,7 @@
                     {{ item.ApellidoPaterno }}
                 </template> -->
             </v-data-table>
+            </div>
         </v-card-text>
     </v-card>
 </template>

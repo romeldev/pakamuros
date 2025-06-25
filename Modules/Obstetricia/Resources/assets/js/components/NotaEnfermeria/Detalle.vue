@@ -336,7 +336,7 @@ export default {
             saving: false,
             loading: false,
             loadingMeta: false,
-            apiResource: '/obstetricia/notas-obstetricia',
+            apiResource: `/obstetricia/notas-enfermeria`,
             currentAction: '',
             currentItem: null,
             currentIndex: null,

@@ -339,7 +339,14 @@
                                             </v-col>
 
                                             <!-- Telefono -->
-                                            <v-col cols="12">
+                                            <v-col cols="6">
+                                                <v-checkbox class="custom-checkbox"
+                                                    hide-details="auto"
+                                                    v-model="form.TieneTelefono"
+                                                    label="Tiene Teléfono"
+                                                ></v-checkbox>
+                                            </v-col>
+                                            <v-col cols="6">
                                                 <v-text-field dense
                                                     type="tel"
                                                     label="Teléfono"
@@ -349,7 +356,7 @@
                                                     :error-messages="form.errors.get('Telefono')"
                                                     @keypress="onlyNumber($event)"
                                                     :clearable="clearable"
-                                                    :readonly="readonly"
+                                                    :readonly="readonly || !tieneTelefono"
                                                 ></v-text-field>
                                             </v-col>
                                             <!-- Email -->
@@ -404,8 +411,24 @@
                                                     :readonly="readonly"
                                                 ></v-text-field>
                                             </v-col>
-                                            <!-- Observacion -->
-                                            <v-col cols="12">
+                                            <v-col cols="12" v-if="this.form.IdTipoSexo == 2">
+                                                <v-text-field dense readonly
+                                                    label="¿Es Gestante?"
+                                                    v-model="form.CondicionMaterna"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('CondicionMaterna')"
+                                                    :error-messages="form.errors.get('CondicionMaterna')"
+                                                >
+                                                    <template v-slot:append>
+                                                        <PacienteCondicionMaterna :IdPaciente="form.IdPaciente" :Name="form.ApellidosNombres"
+                                                            :IdCondicionMaterna.sync="form.IdCondicionMaterna" v-if="action == 'edit'"
+                                                            ref="PacienteCondicionMaterna" :readonly="readonly"
+                                                            @updated="handleCondicionMaternaUpdated"
+                                                        />
+                                                    </template>
+                                                </v-text-field>
+                                            </v-col>
+                                            <v-col cols="12" v-if="this.form.IdTipoSexo != 2">
                                                 <v-textarea dense rows="1"
                                                     label="Observación"
                                                     v-model="form.Observacion"
@@ -416,8 +439,24 @@
                                                     :readonly="readonly"
                                                 ></v-textarea>
                                             </v-col>
+                                            <!-- <v-col cols="auto">
+                                                <PacienteCondicionMaterna :action="action" ref="PacienteCondicionMaterna" 
+                                                :clearable="clearable" :readonly="readonly"/>
+                                            </v-col> -->
                                         </v-row>
                                     </v-col>
+                                            <!-- Observacion -->
+                                            <v-col cols="12" v-if="this.form.IdTipoSexo == 2">
+                                                <v-textarea dense rows="1"
+                                                    label="Observación"
+                                                    v-model="form.Observacion"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('Observacion')"
+                                                    :error-messages="form.errors.get('Observacion')"
+                                                    :clearable="clearable"
+                                                    :readonly="readonly"
+                                                ></v-textarea>
+                                            </v-col>
                                 </v-row>
                             </v-card-text>
                         </v-card>
@@ -473,11 +512,16 @@
 <script>
 import PacienteUbigeo from './PacienteUbigeo.vue'
 import PacienteTutor from './PacienteTutor.vue'
+import PacienteCondicionMaterna from './PacienteCondicionMaterna.vue'
 
 export default {
+    props:{
+        ce: { type: Boolean, default: false }
+    },
     components: {
         PacienteUbigeo,
         PacienteTutor,
+        PacienteCondicionMaterna
     },
 
     data() {
@@ -563,6 +607,9 @@ export default {
                 GrupoSanguineo: null,
                 FactorRh: null,
                 Religion: null,
+                IdCondicionMaterna: null,
+                CondicionMaterna: null,
+                ApellidosNombres: null,
                 // UsoWebReniec: null,
                 // Autogenerado: null,
                 // Sector: null,
@@ -570,6 +617,8 @@ export default {
 
                 Imagen: null,
                 Firma: null,
+                TieneTelefono: true,
+                EsConsultaExterna: false,
             }),
 
             meta: {
@@ -613,6 +662,13 @@ export default {
                 this.calEdad(value)
             }
         },
+        'form.TieneTelefono':{
+            handler(value){
+                if (!value) {
+                    this.form.Telefono = null
+                }
+            }
+        }
     },
 
     computed: {
@@ -629,6 +685,9 @@ export default {
         clearable() {
             return ['create', 'edit'].includes(this.action)
         },
+        tieneTelefono(){
+            return this.form.TieneTelefono === true
+        }
     },
 
     mounted() {
@@ -671,6 +730,7 @@ export default {
                 this.form.DistritoNacimiento = persona.DistritoNacimiento
                 this.form.Imagen = persona.Imagen
                 this.form.Firma = persona.Firma
+                this.form.IdEstadoCivil = persona.IdEstadoCivil
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', 'Ocurrio un error al consultar los datos RENIC')
@@ -732,6 +792,7 @@ export default {
 
                 this.form.Imagen = persona.Imagen
                 this.form.Firma = persona.Firma
+                this.form.IdEstadoCivil = persona.IdEstadoCivil
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {
@@ -769,7 +830,7 @@ export default {
             }
         },
 
-        open({action='create', item=null, payload=null}){
+        async open({action='create', item=null, payload=null}){
             this.form.clear()
             this.form.reset()
             this.dialog = true
@@ -779,7 +840,7 @@ export default {
 
             if(action!='create'){
                 this.IdPaciente = item.IdPaciente
-                this.getItem()
+                await this.getItem()
             }else{
                 this.form.FechaCreacion = this.$moment().format('YYYY-MM-DD')
 
@@ -847,6 +908,7 @@ export default {
                 this.saving = true
                 this.form.clear()
 
+                this.form.EsConsultaExterna = this.ce
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
                 const url = method=='POST'? `/emergencia/pacientes`: `/emergencia/pacientes/${this.IdPaciente}`
                 const { data } = await this.form.submit(method, url)
@@ -871,11 +933,36 @@ export default {
             } finally {
                 this.saving = false
             }
+        },
+        handleCondicionMaternaUpdated(data) {
+            // Actualizar el formulario padre
+            this.getItem();
+            
+            // Si necesitas resetear algo específico en el hijo:
+            if (this.$refs.PacienteCondicionMaterna) {
+                this.$refs.PacienteCondicionMaterna.form.reset();
+            }
+        },
+
+        addMessageRequired(){
+            if(!this.form.Religion) this.form.errors.set('Religion', 'El campo Religion es obligatorio');
+            if(!this.form.IdEstadoCivil) this.form.errors.set('IdEstadoCivil', 'El campo Estado civil es obligatorio');
+            if(!this.form.IdGradoInstruccion) this.form.errors.set('IdGradoInstruccion', 'El campo Grado instruccion es obligatorio');
+            if(!this.form.IdTipoOcupacion) this.form.errors.set('IdTipoOcupacion', 'El campo Ocupación es obligatorio');
+            if(this.form.TieneTelefono && !this.form.Telefono) this.form.errors.set('Telefono', 'El campo teléfono es obligatorio cuando tiene teléfono está seleccionado');
+            
         }
     }
 }
 </script>
 
-<style>
+<style scoped>
+    .custom-checkbox >>> .v-label {
+        margin: 0px !important;
+    }
+
+    .custom-checkbox{
+        margin: 0px !important;
+    }
 
 </style>

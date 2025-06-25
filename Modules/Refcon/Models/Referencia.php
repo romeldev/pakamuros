@@ -31,6 +31,11 @@ class Referencia extends Solicitud {
         });
     }
 
+    public function getIsSignedAttribute()
+    {
+        return !!$this->reporteHojaReferencia->IdDoc && !!$this->reporteHojaReferencia->Firmado;
+    }
+
     public function responsableSolicitud()
     {
         return $this->hasOne(SolicitudResponsable::class, 'IdSolicitud', 'IdSolicitud')
@@ -70,6 +75,7 @@ class Referencia extends Solicitud {
     public function deleteData()
     {
         $this->delete();
+        $this->deleteReporteHojaReferencia();
         return true;
     }
 
@@ -121,6 +127,7 @@ class Referencia extends Solicitud {
         //     'SolicitudTratamientos',
         // ]);
         // dd('contrareferencia', $this->toArray());
+        $this->saveReporteHojaReferencia();
         return $this;
     }
 
@@ -132,8 +139,8 @@ class Referencia extends Solicitud {
         $modelo->ApellidoPaterno = $data['ApellidoPaterno'];
         $modelo->ApellidoMaterno = $data['ApellidoMaterno'];
         $modelo->Nombres = $data['Nombres'];
-        $modelo->CodigoProfesion = $data['CodigoProfesion'];
-        $modelo->CodigoColegio = $data['CodigoColegio'];
+        $modelo->CodigoProfesion = $data['CodigoProfesion'] ?? null;
+        $modelo->CodigoColegio = $data['CodigoColegio'] ?? null;
         $modelo->CodigoSexo = $data['CodigoSexo'];
         $modelo->FechaNacimiento = $data['FechaNacimiento'];
         $modelo->Celular = $data['Celular'] ?? null;
@@ -307,9 +314,10 @@ class Referencia extends Solicitud {
             $idRefcon = $data['data']['idReferencia'] ?? $data['data']['idreferencia'] ?? null;
             $this->IdRefcon = $idRefcon;
             $this->Numero = $numero;
-            $this->ResEnvio = $data;
+            $this->ResEnvio = $data['res'];
             $this->FechaEnvio = now();
             $this->IdEstado = Estado::PENDIENTE;
+            $this->saveReporteHojaReferencia();
             $this->save();
         }
 

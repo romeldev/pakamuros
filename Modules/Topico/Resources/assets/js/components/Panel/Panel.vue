@@ -13,7 +13,7 @@
 
             <!-- <v-toolbar-title>ENFERMERIA</v-toolbar-title> -->
 
-            <v-chip small label color="#9c816d" class="font-weight-bold; mr-2" style="color: white; font-weight: bold;">{{ atencion.IdCuenta }}</v-chip>
+            <v-chip small label color="#9c816d" class="font-weight-bold; mr-2" style="color: white; font-weight: bold;"><v-icon left>mdi-cash</v-icon>{{ atencion.IdCuenta }}</v-chip>
 
             <v-avatar color="white" size="28" title="Masculino" v-if="paciente.IdTipoSexo==1">
                         <v-icon dark color="blue">
@@ -42,7 +42,7 @@
         <v-bottom-navigation v-model="group" color="primary" dense>
             <template v-for="(menu, key) in menus">
                 <v-btn v-if="!$vuetify.breakpoint.xsOnly" :key="`btn-${key}`"
-                    @click="goTo(menu.path)">
+                    @click="goTo(menu.path)" :disabled="canNavTopico==false">
                     <span>{{ menu.text }}</span>
                     <v-icon>{{ menu.icon }}</v-icon>
                 </v-btn>
@@ -51,7 +51,7 @@
                     <template v-slot:activator="{ on, attrs }">
                         <v-btn style="min-width: 40px;"
                             v-bind="attrs"
-                            v-on="on"
+                            v-on="on" :disabled="canNavTopico==false"
                             @click="goTo(menu.path)">
                             <v-icon>{{ menu.icon }}</v-icon>
                         </v-btn>
@@ -86,7 +86,7 @@ export default {
 
     computed: {
         ...mapState({
-            canNavCe: (state) => state.topico.atencion.canNavCe,
+            canNavTopico: (state) => state.topico.atencion.canNavTopico,
             atencion: (state) => state.topico.atencion.atencion,
             paciente: (state) => state.topico.atencion.paciente,
             atencionFechaExacta: (state) => state.system.config.AtencionCeFechaExacta=='1',
@@ -147,10 +147,6 @@ export default {
                 this.group = this.menus.indexOf(activeMenu);
             }
         },
-
-        // goAtencionMed() {
-        //     window.open(`/spa/emergencia/atencion/${this.atencion.IdAtencion}`, '_blank')
-        // },
     },
 }
 </script>

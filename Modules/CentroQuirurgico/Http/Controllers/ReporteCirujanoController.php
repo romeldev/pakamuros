@@ -6,6 +6,9 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Firma\Models\Documento;
+use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Maestra\TipoServicio;
+use App\SIGH\Models\Maestra\EstadoAtencion;
 use Modules\CentroQuirurgico\Models\Programacion;
 use Modules\CentroQuirurgico\Models\ReporteCirujano;
 use Modules\CentroQuirurgico\Models\TecnicoProfesional;
@@ -13,6 +16,7 @@ use Modules\CentroQuirurgico\Models\CirujanoProfesional;
 use Modules\CentroQuirurgico\Models\EnfermeraProfesional;
 use Modules\CentroQuirurgico\Models\ReporteAnestesiologo;
 use Modules\CentroQuirurgico\Models\AnestesiologoProfesional;
+use Modules\CentroQuirurgico\Http\Resources\AtencionPCQXResource;
 use Modules\CentroQuirurgico\Http\Requests\ReporteCirujanoRequest;
 use Modules\CentroQuirurgico\Http\Resources\ReporteCirujanoResource;
 use Modules\CentroQuirurgico\Http\Resources\ProgramacionCirujanoResource;
@@ -116,6 +120,7 @@ class ReporteCirujanoController extends Controller
             'enfermeras',
             'tecnicos',
             'programacion.reporteAnestesiologo.anestesiologos',
+            'programacion.reporteAnestesiologo',
         );
         // dd($reporteCirujano->reporteCirujanoDrenajes);
         $view = view('centroquirurgico::reports.reporte-cirujano', compact('reporteCirujano'))->render();
@@ -160,20 +165,45 @@ class ReporteCirujanoController extends Controller
             ->header('Content-Type', 'application/pdf')
             ->header('Content-Disposition', 'inline; filename="reporte-cirujano.pdf"');
     }
-    public function ultimafecha()
+    // public function ultimafecha()
 
+    // {
+    //     $ReporteAnestesiologo = ReporteAnestesiologo::orderBy('IdReporteAnestesiologo', 'desc')->first();
+    //     if ($ReporteAnestesiologo) {
+    //         return response()->json([
+    //             'msje' => "Registro actualizado",
+    //             'data' =>  $ReporteAnestesiologo,
+    //         ]);
+    //     }
+    //     return response()->json([
+    //         'msje' => 'No se encontró el registro',
+    //     ]);
+    // }
+    public function ultimafecha(Request $request)
     {
-        $ReporteAnestesiologo = ReporteAnestesiologo::orderBy('IdReporteAnestesiologo', 'desc')->first();
-        if ($ReporteAnestesiologo) {
+        // Corregido el acceso al request
+        $idProgramacion = $request->query('IdProgramacion'); // para GET con parámetros en la URL
+
+        $reporte = ReporteAnestesiologo::where('IdProgramacion', $idProgramacion)->first();
+
+        if ($reporte) {
             return response()->json([
-                'msje' => "Registro actualizado",
-                'data' =>  $ReporteAnestesiologo,
+                'msje' => "Registro encontrado",
+                'data' => [
+                    'InicioAnestesia' => $reporte->InicioAnestesia,
+                    'FinAnestesia' => $reporte->FinAnestesia,
+                    'InicioCirugia' => $reporte->InicioCirugia,
+                    'FinCirugia' => $reporte->FinCirugia,
+                ],
             ]);
         }
+
         return response()->json([
-            'msje' => 'No se encontró el registro',
+            'msje' => 'No se encontró un reporte para el IdProgramacion indicado.',
         ]);
     }
+
+
 
     public function Profesionales(Request $request)
     {
@@ -262,5 +292,35 @@ class ReporteCirujanoController extends Controller
                 'error' => $e->getMessage()
             ], 500);
         }
+    }
+    public function guardarfechas(Request $request)
+    {
+
+        $ReporteCirujano = ReporteCirujano::where('IdReporteCirujano', $request->IdReporteCirujano)
+            ->first();
+        $ReporteCirujano->InicioCirugia = $request->InicioCirugia;
+        $ReporteCirujano->FinCirugia = $request->FinCirugia;
+        $ReporteCirujano->save();
+
+        return response()->json([
+            'msje' => "registro actualizado",
+        ]);
+    }
+    public function historial(Atencion $atencion)
+    {
+        $atenciones = Atencion::where('IdPaciente', $atencion->IdPaciente)
+            ->whereIn('IdTipoServicio', [TipoServicio::CONSULTA_EXTERNA, TipoServicio::EMERGENCIA, TipoServicio::HOSPITALIZACION])
+            ->where('IdCuentaAtencion', '<>', $atencion->IdCuentaAtencion)
+          //  ->where('idEstadoAtencion', '<>', EstadoAtencion::ANULADO)
+            //->whereDate('FechaIngreso', '<', $atencion->FechaIngreso->format('Y-m-d'))
+            ->orderBy('FechaIngreso', 'desc')
+            ->orderBy('HoraIngreso', 'desc')
+            ->with([
+                'ServicioIngreso',
+                'MedicoIngreso.Empleado',
+                //'AtencionCe',
+            ])
+            ->get();
+        return ReporteCirujanoResource::collection($atenciones);
     }
 }

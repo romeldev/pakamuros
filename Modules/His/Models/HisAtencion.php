@@ -36,6 +36,9 @@ class HisAtencion extends ModelBase
 
     const TC_CONTINUADOR = 3;
 
+    const GESTANTE = 1;
+    const PUERPERA = 2;
+
     protected $fillable = [
         "IdAtencion",
         "IdServicio",
@@ -112,6 +115,7 @@ class HisAtencion extends ModelBase
         'IdEstado' => 'integer',
         'IdCondicionGestante' => 'integer',
         'IdPais' => 'integer',
+        'FechaUltimaRegla' => 'date',
     ];
 
     public static function tiposCondicion()
@@ -121,6 +125,17 @@ class HisAtencion extends ModelBase
             (object)['value' => self::TC_REINGRESANTE, 'text' => 'Reingresante', 'abrev' => 'R'],
             (object)['value' => self::TC_CONTINUADOR, 'text' => 'Continuador', 'abrev' => 'C'],
         ]);
+    }
+
+    public static function CondicionesGestante(){
+        return collect([
+            (object)['value' => self::GESTANTE, 'text' => 'Gestante' ],
+            (object)['value' => self::PUERPERA, 'text' => 'Puérpera' ],
+        ]);
+    }
+
+    public function getIsSentAttribute(){
+        return !!$this->IdCitaMinsa;
     }
 
     public function getTipoCondicionALEstabAttribute()
@@ -166,7 +181,7 @@ class HisAtencion extends ModelBase
 
     public function estado()
     {
-        return $this->belongsTo(HisEstado::class, 'IdEstado', 'Id');
+        return $this->belongsTo(HisEstado::class, 'IdEstado', 'Id')->withDefault();
     }
 
     public function distritoProcedencia()
@@ -239,7 +254,7 @@ class HisAtencion extends ModelBase
         return $this->Diagnosticos->map(function($dx){
             return (Object)[
                 'Orden'         => $dx->Orden,
-                'Descripcion'   => $dx->Diagnostico->Descripcion,
+                'Descripcion'   => optional($dx->ActividadHis)->Descripcion,
                 'TipoDx'        => $dx->TipoDx,
                 'IdHisLab'      => $dx->IdHisLab,
                 'IdHisLab2'     => $dx->IdHisLab2,
@@ -257,7 +272,7 @@ class HisAtencion extends ModelBase
         })->concat($this->Procedimientos->map(function($procedimiento){
             return (Object)[
                 'Orden' => $procedimiento->Orden,
-                'Descripcion'   => $procedimiento->Producto->Nombre,
+                'Descripcion'   => optional($procedimiento->ActividadHis)->Descripcion,
                 'TipoDx'        => $procedimiento->TipoDx,
                 'IdHisLab'      => $procedimiento->IdHisLab,
                 'IdHisLab2'     => $procedimiento->IdHisLab2,
@@ -381,9 +396,10 @@ class HisAtencion extends ModelBase
     }
 
 
-    public function saveHis($request, $fill=false){
+    public function saveHis($request/*, $fill=false*/){
+        //dd($request);
 
-        if($fill) $request = $this->fillRequest($request);
+        //if($fill) $request = $this->fillRequest($request);
 
         $this->IdAtencion       = $request->IdAtencion;
         $this->IdPaciente       = $request->IdPaciente;
@@ -431,6 +447,9 @@ class HisAtencion extends ModelBase
         $this->IdEstablecimientoPaciente = $this->Establecimiento->IdEstablecimiento;
         $this->IdUps    = $this->Servicio->Especialidad->IdUpsHis ?? null;
         $this->Observacion = $request->Observacion ?? null;
+
+        $this->IdCondicionGestante = $this->IdSexo == Sexo::FEMENINO ? $request->IdCondicionGestante : null;
+        $this->FechaUltimaRegla = $this->IdCondicionGestante == self::GESTANTE ? $request->FechaUltimaRegla : null;
         $this->save();
 
         $this->saveActividades($request->Actividades);
@@ -528,6 +547,8 @@ class HisAtencion extends ModelBase
             'NroArchivo'       => $request['Paciente']['NroHistoriaClinica'],
             'IdDistritoProcedencia' => $request['Paciente']['IdDistritoProcedencia'],
             'IdCentroPobladoProcedencia' => $request['Paciente']['IdCentroPobladoProcedencia'],
+            'FechaUltimaRegla' => $request['Paciente']['FechaUltimaRegla'],
+            'IdCondicionGestante' => $request['Paciente']['IdCondicionGestante'],
             'IdFinanciamiento' => $request['IdFinanciamiento'],
             'IdEtnia'         => $request['Paciente']['IdEtnia'],
             'Edad'             => $request['Edad'],
@@ -547,7 +568,7 @@ class HisAtencion extends ModelBase
             'IdFlag'           => $request['Paciente']['IdPaciente'],
             'Actividades'      => $request['Actividades'],
             'PersonalAtiende'  => $request['PersonalAtiende'] ?? $this->getPersonalAtiende($request['IdMedicoIngreso']),
-            'PersonalRegistra' => $request['PersonalRegistra'] ?? $this->getPersonalAtiende($request['IdMedicoIngreso']), 
+            'PersonalRegistra' => $request['PersonalRegistra'] ?? $this->getPersonalAtiende($request['IdMedicoIngreso']),
         ];
 
     }

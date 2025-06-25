@@ -42,8 +42,13 @@ class FuaRequest extends FormRequest
             'IdTipoDocumento' => 'required',
             // 'NumeroDocumento' => 'required|string|max:10',
             'NumeroHistoria' => 'required',
-            'ApellidoPaterno' => 'required',
-            'ApellidoMaterno' => 'required',
+
+            // 'ApellidoPaterno' => 'required',
+            // 'ApellidoMaterno' => 'required',
+
+            'ApellidoPaterno' => 'required_without:ApellidoMaterno',
+            'ApellidoMaterno' => 'required_without:ApellidoPaterno',
+
             'PrimerNombre' => 'required',
             'OtrosNombres' => 'nullable',
             'IdSexo' => 'required',

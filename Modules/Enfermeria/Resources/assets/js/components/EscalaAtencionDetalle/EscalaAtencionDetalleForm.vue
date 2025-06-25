@@ -31,7 +31,9 @@
                             :readonly="action !='create'"
                             :loading="loading"
                             @change="inicializarSubescalas"
-                        ></v-autocomplete>
+                        ></v-autocomplete>  
+                 
+              
                     </v-col>
 
                     <!-- Renderizar subescalas, campos y valores dinámicamente -->
@@ -191,7 +193,9 @@ export default {
             return subescalas;
         },
         paciente() {
-            return this.Atencion.Paciente;
+            console.log("Atencionform--->",this.Atencion)
+             return this.Atencion.paciente || this.Atencion.Paciente ;
+            //return this.Atencion.Paciente;
         },
         readonly() {
             return ['delete', 'show'].includes(this.action);

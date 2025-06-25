@@ -353,7 +353,7 @@ export default {
             // tabtres: null,
             tab: null, // Inicia en la primera pestaña
             selectedTab: null,
-            apiResource: '/obstetricia/notas-obstetricia',
+            apiResource: `/obstetricia/notas-enfermeria`,
             form: {
                 condicionMaterna: '',
 

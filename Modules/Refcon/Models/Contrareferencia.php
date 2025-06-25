@@ -249,7 +249,7 @@ class Contrareferencia extends Solicitud {
             $idRefcon = $data['data']['idreferencia'] ?? $data['data']['idReferencia'] ?? $data['idreferencia']?? $data['idReferencia']?? null;
             $this->IdRefcon = $idRefcon;
             $this->Numero = $numero;
-            $this->ResEnvio = $data;
+            $this->ResEnvio = $data['res'];
             $this->FechaEnvio = now();
             $this->IdEstado = Estado::PENDIENTE;
             $this->save();

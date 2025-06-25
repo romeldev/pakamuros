@@ -52,6 +52,10 @@ class Anamnesis extends ModelBase {
         'IdNota' => 'integer',
         'FechaUltimaMenstruacion' => 'datetime',
     ];
+       public function nota()
+    {
+        return $this->belongsTo(NotaEnfermeria::class, 'IdNota', 'IdNota')->withDefault();
+    }
 
    
 

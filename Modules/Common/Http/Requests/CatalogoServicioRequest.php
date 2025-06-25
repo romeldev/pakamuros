@@ -35,7 +35,8 @@ class CatalogoServicioRequest extends FormRequest
             'IdCentroCosto' => 'required|integer',
             'IdPartida' => 'required|integer',
 
-            'EsCpt' => 'required'
+            'EsCpt' => 'required',
+            'CodigoHis' => 'nullable|exists:ActividadesHis,Codigo',
         ];
 
         return $rules;

@@ -3,7 +3,7 @@
 namespace Modules\Refcon\Models;
 
 use App\Models\ModelBase;
-use App\SIGH\Models\Common\Medico;
+use App\SIGH\Models\Common\Atencion;
 use Modules\Common\Models\Empleado;
 use App\SIGH\Models\Common\Servicio;
 use Carbon\Carbon;
@@ -18,7 +18,7 @@ class RecibirCita extends ModelBase {
     public $timestamps = false;
 
     protected $fillable = [
-        'IdCuenta',
+        'IdAtencion',
         'CodigoIpress',
         'IdReferencia',
         'NroReferencia',
@@ -26,28 +26,40 @@ class RecibirCita extends ModelBase {
         'Fecha',
         'Hora',
         'Turno',
-        'IdMedico',
-        'IdEmpleado',
         'Trama',
         'FechaRegistro',
     ];
 
     protected $casts = [
-        'IdCuenta' => 'integer',
+        'IdAtencion' => 'integer',
         'Fecha' => 'date',
         'IdServicio' => 'integer',
-        'IdMedico' => 'integer',
-        'IdEmpleado' => 'integer',
+        'FechaRegistro' => 'datetime',
+        'IdReferencia' => 'integer',
     ];
 
-    public function medico()
+    public function atencion()
     {
-        return $this->belongsTo(Medico::class, 'IdMedico', 'IdMedico')->withDefault();
+        return $this->belongsTo(Atencion::class, 'IdAtencion', 'IdAtencion');
     }
 
-    Public function saveData($request){
+    public function responsableMedico(){
+        return $this->hasOne(ServicioResponsable::class, 'IdServicio', 'IdRecibirCita')
+                    ->where('Servicio', ServicioResponsable::SERVICIO_RECIBIR_CITA)
+                    ->where('Tipo', ServicioResponsable::TIPO_MEDICO)
+                    ->withDefault(['Servicio' => ServicioResponsable::SERVICIO_RECIBIR_CITA, 'Tipo' =>ServicioResponsable::TIPO_MEDICO ]);
+    }
 
-        $this->IdCuenta = $request->IdCuenta;
+    public function responsableRegistro(){
+        return $this->hasOne(ServicioResponsable::class, 'IdServicio', 'IdRecibirCita')
+                    ->where('Servicio', ServicioResponsable::SERVICIO_RECIBIR_CITA)
+                    ->where('Tipo', ServicioResponsable::TIPO_REGISTRO)
+                    ->withDefault(['Servicio' => ServicioResponsable::SERVICIO_RECIBIR_CITA, 'Tipo' =>ServicioResponsable::TIPO_REGISTRO ]);
+    }
+
+    public function saveData($request){
+
+        $this->IdAtencion = $request->IdAtencion;
         $this->CodigoIpress = $request->CodigoIpressOrigen;
         $this->IdReferencia = $request->IdReferenciaOrigen;
         $this->NroReferencia = $request->NroReferenciaOrigen;
@@ -55,13 +67,50 @@ class RecibirCita extends ModelBase {
         $this->Fecha = $request->Fecha;
         $this->Hora = Carbon::create($request->Hora)->format('H:m');
         $this->Turno = $request->Turno;
-        $this->IdEmpleadoMedico = $request->Medico['IdEmpleado'];
-        $this->IdEmpleadoRegistra = userId();
         $this->Trama = json_encode($request->Trama);
         $this->FechaRegistro = now();
+        
         $this->save();
 
+        $this->saveMedico($request);
+        $this->saveResponsableRegistro();
+
     }
+
+    public function saveMedico($request){
+
+        $this->ResponsableMedico->IdEmpleado = $request->Medico['IdEmpleado'];
+        $this->ResponsableMedico->CodigoDocumento = $request->Medico['CodigoDocumento'];
+        $this->ResponsableMedico->NroDocumento = $request->Medico['NroDocumento'];
+        $this->ResponsableMedico->ApellidoPaterno = $request->Medico['ApellidoPaterno'];
+        $this->ResponsableMedico->ApellidoMaterno = $request->Medico['ApellidoMaterno'];
+        $this->ResponsableMedico->Nombres = $request->Medico['Nombres'];
+        $this->ResponsableMedico->CodigoProfesion = $request->Medico['CodigoProfesion'];
+        $this->ResponsableMedico->CodigoColegio = $request->Medico['CodigoColegio'];
+        $this->ResponsableMedico->CodigoSexo = $request->Medico['CodigoSexo'];
+        $this->ResponsableMedico->FechaNacimiento = $request->Medico['FechaNacimiento'];
+        $this->ResponsableMedico->save();
+
+
+    }
+
+    public function saveResponsableRegistro(){
+
+        $empleado = Empleado::find(userId());
+        $this->ResponsableRegistro->IdEmpleado = $empleado->IdEmpleado;
+        $this->ResponsableRegistro->CodigoDocumento = $empleado->TipoDocumento->CodigoRefcon;
+        $this->ResponsableRegistro->NroDocumento = $empleado->NroDocumento;
+        $this->ResponsableRegistro->ApellidoPaterno = $empleado->ApellidoPaterno;
+        $this->ResponsableRegistro->ApellidoMaterno = $empleado->ApellidoMaterno;
+        $this->ResponsableRegistro->Nombres = $empleado->Nombres;
+        $this->ResponsableRegistro->CodigoProfesion = $empleado->TipoEmpleado->ProfesionRefcon->Codigo;
+        $this->ResponsableRegistro->CodigoColegio = $empleado->TipoEmpleado->ProfesionRefcon->CodigoColegio;
+        $this->ResponsableRegistro->CodigoSexo = $empleado->IdTipoSexo==1? 'M': ($empleado->IdTipoSexo==2? 'F': null);
+        $this->ResponsableRegistro->FechaNacimiento = $empleado->FechaNacimiento;
+        $this->ResponsableRegistro->save();
+
+    }
+
 
     public function enviar($request){
 
@@ -76,13 +125,54 @@ class RecibirCita extends ModelBase {
 
     }
 
+    public function enviarByAtencion(Atencion $atencion){ // se usa desde la admision tambien
+
+        $res = (new RefconServiceImpl())->recibirCita($atencion->buildTramaRecibirCita());
+        
+        if($res['success']){
+            $this->saveData(self::formatForm($atencion));
+        }
+        return $res;
+
+    }
+
+    public static function formatForm(Atencion $atencion){
+        
+        $trama = $atencion->buildTramaRecibirCita();
+        $medicoEmpleado = $atencion->MedicoIngreso->Empleado;
+
+        return (Object)[
+            'IdAtencion' => $atencion->IdAtencion,
+            'CodigoIpressOrigen' => $trama['codUnicoDestino'],
+            'IdReferenciaOrigen' => $trama['idReferencia'] ?? 12345678,
+            'NroReferenciaOrigen' => $atencion->DatosAdicionales->NroReferenciaOrigen,
+            'IdServicio' => $atencion->IdServicioIngreso,
+            'Fecha' => $atencion->FechaIngreso,
+            'Hora' => $atencion->HoraIngreso,
+            'Turno' => $trama['datosCita']['turno'],
+            'Trama' => $trama,
+            'Medico' => [
+                'IdEmpleado' => $medicoEmpleado->IdEmpleado,
+                'CodigoDocumento' => $medicoEmpleado->TipoDocumento->CodigoRefcon,
+                'NroDocumento' => $medicoEmpleado->NroDocumento,
+                'ApellidoPaterno' => $medicoEmpleado->ApellidoPaterno,
+                'ApellidoMaterno' => $medicoEmpleado->ApellidoMaterno,
+                'Nombres' => $medicoEmpleado->Nombres,
+                'CodigoProfesion' => $medicoEmpleado->TipoEmpleado->ProfesionRefcon->Codigo,
+                'CodigoColegio' => $medicoEmpleado->TipoEmpleado->ProfesionRefcon->CodigoColegio,
+                'CodigoSexo' => $medicoEmpleado->IdTipoSexo==1? 'M': ($medicoEmpleado->IdTipoSexo==2? 'F': null),
+                'FechaNacimiento' => $medicoEmpleado->FechaNacimiento,
+            ]
+
+        ];
+
+    }
+
     public function trama($data){
 
         $empleado = Empleado::find(userId());
 
         $servicio = Servicio::find($data->IdServicio);
-
-        $profesion = $empleado->Medico->Especialidad->ProfesionRefcon;
 
         $trama = [
             'codUnicoDestino' => ltrim($data->CodigoIpressOrigen,'0'),
@@ -112,8 +202,8 @@ class RecibirCita extends ModelBase {
                 'nroDocumento' => $empleado->NroDocumento,
                 'sexo' => $empleado->IdTipoSexo==1? 'M': ($empleado->IdTipoSexo==2? 'F': null),
                 'tipoDocumento' => $empleado->TipoDocumento->CodigoRefcon,
-                'idcolegio' => $profesion->Codigo,
-                'idprofesion' => $profesion->CodigoColegio,
+                'idcolegio' => $empleado->TipoEmpleado->ProfesionRefcon->CodigoColegio,
+                'idprofesion' => $empleado->TipoEmpleado->ProfesionRefcon->Codigo,
             ],
         ];
 

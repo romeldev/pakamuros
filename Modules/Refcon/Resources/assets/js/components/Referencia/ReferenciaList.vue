@@ -11,13 +11,19 @@
             </v-btn>
 
             <v-spacer></v-spacer>
-            <v-btn small color="primary" rounded class="ml-3"
+            <v-btn small color="primary"
+                @click="$refs.RecibirReferenciaPaciente.open()"
+            >
+                <v-icon left>mdi-hand-extended</v-icon>
+                Recibir Referencia Paciente
+            </v-btn>
+            <v-btn small color="primary" class="ml-2"
                 @click="$refs.RecibirCita.open()"
             >
                 <v-icon left>mdi-calendar-clock-outline</v-icon>
                 Registra Cita
             </v-btn>
-            <v-btn small color="primary" rounded class="ml-3"
+            <v-btn small color="primary" class="ml-2"
                 @click="$refs.ReferidosEnviados.open()"
             >
                 <v-icon left>mdi-inbox-arrow-up</v-icon>
@@ -27,7 +33,7 @@
         <v-divider class="ma-0"></v-divider>
         <v-card-text>
             <v-row dense>
-                <v-col cols="12" sm="6" md="5">
+                <v-col cols="12" sm="6" md="5" lg="4">
                     <v-text-field dense outlined
                         type="search" clearable
                         label="Buscar"
@@ -39,7 +45,7 @@
                         class="input-prepend"
                     >
                         <template #prepend>
-                            <div style="width: 150px;">
+                            <div style="width: 140px;">
                                 <v-select dense outlined
                                     :items="filtros"
                                     label="Filtro"
@@ -53,7 +59,7 @@
                         </template>
                     </v-text-field>
                 </v-col>
-                <v-col cols="10" sm="4" md="3">
+                <v-col cols="10" sm="5" md="4" lg="3">
                     <v-select dense outlined clearable
                         :items="meta.estados"
                         item-value="IdEstado"
@@ -82,7 +88,7 @@
                         </template>
                     </v-select>
                 </v-col>
-                <v-col cols="2" md="2" sm="2" class="text-left">
+                <v-col cols="2" sm="1" md="1" class="text-left">
                     <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
                 </v-col>
                 <v-col cols="12">
@@ -178,17 +184,20 @@
         </v-card-text>
         <ReferidosEnviados ref="ReferidosEnviados" />
         <RecibirCita ref="RecibirCita" />
+        <RecibirReferenciaPaciente ref="RecibirReferenciaPaciente" />
     </v-card>
 </template>
 
 <script>
 import ReferidosEnviados from '../Bandeja/ReferidosEnviados.vue'
 import RecibirCita from '../RecibirCita/RecibirCita.vue'
+import RecibirReferenciaPaciente from '../RecibirReferenciaPaciente/RecibirReferenciaPaciente.vue'
 
 export default {
     components:{
         ReferidosEnviados,
-        RecibirCita
+        RecibirCita,
+        RecibirReferenciaPaciente
     },
 
     data() {

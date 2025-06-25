@@ -3,18 +3,14 @@
         <v-card :loading="loading">
             <v-card-title>
                 <v-icon left v-if="icon">{{icon}}</v-icon>
-                {{ title }} -
+                {{ title }} - CUENTA: {{ form.IdCuentas }}
 
-                <span>
-                    &nbsp;CUENTA: {{ form.IdCuentas }}
-                </span>
-
-                <span class="ml-3 orange--text" v-if="form.Manual">
+                <span class="ml-2 orange--text" v-if="form.Manual">
                     <v-icon color="orange">mdi-file-document-outline</v-icon>
                     Formato manual
                 </span>
 
-                <span class="error--text text-caption ml-3 font-weight-bold"
+                <span class="error--text text-caption ml-2 font-weight-bold"
                     v-if="form.errors.has('IdAtencion')"
                 >
                     {{ form.errors.get('IdAtencion') }}

@@ -4,6 +4,32 @@
             <v-card-subtitle class="d-flex py-2">
                 <v-icon size="20" left>{{icon}}</v-icon>
                 <b class="mt-1">{{ title }}</b>
+                <v-spacer></v-spacer>
+                <v-menu offset-y v-if="Atencion.IdFua">
+                    <template v-slot:activator="{ on, attrs }">
+                        <v-btn icon small v-bind="attrs" v-on="on"
+                            :loading="synchronizingFua"
+                            title="Sincronizar FUA"
+                            :disabled="readonly"
+                        >
+                            <v-icon color="success">mdi-update</v-icon>
+                        </v-btn>
+                    </template>
+                    <v-list dense class="py-0">
+                        <v-list-item @click="onSyncFua(Atencion.IdFua, 'farmacia')">
+                            <v-icon small left class="pink--text">mdi-hospital-building</v-icon>
+                            <v-list-item-title class="pink--text">Farmacia</v-list-item-title>
+                        </v-list-item>
+                        <v-list-item @click="onSyncFua(Atencion.IdFua, 'diagnosticos')">
+                            <v-icon small left class="primary--text">mdi-loupe</v-icon>
+                            <v-list-item-title class="primary--text">Diagnósticos</v-list-item-title>
+                        </v-list-item>
+                        <v-list-item @click="onSyncFua(Atencion.IdFua, 'procedimientos')">
+                            <v-icon small left class="warning--text">mdi-tools</v-icon>
+                            <v-list-item-title class="warning--text">Procedimientos</v-list-item-title>
+                        </v-list-item>
+                    </v-list>
+                </v-menu>
             </v-card-subtitle>
             <v-divider class="ma-0"></v-divider>
             <v-card-text>
@@ -20,7 +46,7 @@
                         ></v-text-field>
                     </v-col>
                     <v-col cols="12" sm="6">
-                        <v-select dense outlined
+                        <v-autocomplete dense outlined
                             :items="_destinos"
                             label="Destino" :clearable="!readonly"
                             v-model="form.IdDestinoAtencion"
@@ -29,7 +55,7 @@
                             :error-messages="form.errors.get('IdDestinoAtencion')"
                             @change="changeDestino"
                             :readonly="readonly"
-                        ></v-select>
+                        ></v-autocomplete>
                     </v-col>
                    
                     <v-col cols="12" sm="6" v-if="form.IdDestinoAtencion === 60 || form.IdDestinoAtencion === 91">  
@@ -37,7 +63,7 @@
                             type="date" :clearable="!readonly"
                             label="Próxima Cita"
                             v-model="form.ProximaCita"
-                            hide-details="auto"
+                            hide-details="auto" :min="minDate"
                             :error="form.errors.has('ProximaCita')"
                             :error-messages="form.errors.get('ProximaCita')"
                             :readonly="readonly"
@@ -77,7 +103,7 @@
                         ></select-establecimiento>
                     </v-col> -->
                     <v-col cols="12">
-                        <v-select dense outlined
+                        <v-autocomplete dense outlined
                             :items="_condicionesAlta"
                             label="Condición del paciente"
                             v-model="form.IdCondicionAlta"
@@ -85,7 +111,7 @@
                             :error="form.errors.has('IdCondicionAlta')"
                             :error-messages="form.errors.get('IdCondicionAlta')"
                             :readonly="readonly"
-                        ></v-select>
+                        ></v-autocomplete>
                     </v-col>
                     <v-col cols="12">
                         <v-textarea
@@ -102,12 +128,22 @@
                 </v-row>
             </v-card-text>
             <v-card-actions>
-                <BtnFormatoCe />
+                <v-alert
+                        v-if="form.errors.has('Diagnosticos')"
+                        type="error" dense text class="ml-3 mb-0"
+                    >
+                        {{ form.errors.get('Diagnosticos') }}
+                    </v-alert>
+                <!-- <BtnFormatoCe /> -->
+                <v-btn color="topico" v-if="form.TieneEgreso" @click="generateHojaAtencion()">
+                    <v-icon left>mdi-printer</v-icon>
+                    REPORTE
+                </v-btn>
                 <v-spacer></v-spacer>
                 <v-btn
                     @click="onDelete()"
                     :loading="deleting"
-                    v-if="form.TieneEgreso"
+                    v-if="form.TieneEgreso && $user().IdMedico === Atencion.IdMedicoIngreso"
                     color="error"
                 >
                     Anular
@@ -117,7 +153,7 @@
                 <v-btn
                     @click="onSave()"
                     :loading="saving"
-                    v-if="!form.TieneEgreso"
+                    v-if="!form.TieneEgreso && $user().IdMedico === Atencion.IdMedicoIngreso"
                     color="primary"
                 ><!-- v-if="!form.TieneEgreso && $user().IdMedico === Atencion.IdMedicoIngreso" -->
                     Guardar
@@ -130,8 +166,8 @@
                 </v-btn>
             </v-card-actions>
     
-            <span v-if="form.errors.has('Diagnosticos')" class="text-caption red--text ml-3 font-weight-bold">{{
-                    form.errors.get('Diagnosticos') }}</span>
+            <!-- <span v-if="form.errors.has('Diagnosticos')" class="text-caption red--text ml-3 font-weight-bold">{{
+                    form.errors.get('Diagnosticos') }}</span> -->
     
             <SolicitudHospForm ref="frmRef"></SolicitudHospForm>
         </v-card>
@@ -187,6 +223,8 @@ export default {
             ],
 
             autoloadEstabOnlyOnce: true,
+            synchronizingFua: false,
+            minDate: new Date().toISOString().substr(0, 10),
         }
     },
 
@@ -253,6 +291,10 @@ export default {
         changeDestino() {
             this.form.IdCondicionAlta = null
         },
+        generateHojaAtencion() {
+            // window.open(`/topico/atenciones/${this.atencion.IdAtencion}/hoja-atencion`, '_blank')
+            window.open(`/topico/reportes/${this.Atencion.IdAtencion}/formato`, '_blank')
+        },
 
         async onSave() {
             try {
@@ -279,7 +321,7 @@ export default {
                 this.$store.commit('topico/atencion/SET_EGRESO', data.data)
                 this.$toast('info', 'Egreso Revertido!')
 
-                this.$store.commit('topico/atencion/SET_HISTORIA_CE', {})
+                this.$store.commit('topico/atencion/SET_INFORME_TOPICO', {})
 
                 this.$emit('submited', {action: 'delete' })
             } catch (error) {
@@ -310,7 +352,46 @@ export default {
             this.$refs.frmRef.form.IdCuenta = this.Atencion.IdCuenta;
             await this.$nextTick();
             this.$refs.frmRef.searchCuenta();
-        }
+        },
+        async onSyncFua(IdFua, Context) {
+            try {
+                this.synchronizingFua = true
+                const params = { Context }
+                const { data } = await this.form.get(`/sis/fuas/${IdFua}/sync`, { params })
+
+
+                if (Context == 'farmacia') {
+                    if (data.success) {
+                        this.$toast('success', 'Medicamentos sincronizados correctamente')
+                    } else {
+                        this.$toast('error', 'Error al sincronizar medicamentos')
+                    }
+                }
+
+                if (Context == 'procedimientos') {
+                    if (data.success) {
+                        this.$toast('success', 'Procedimientos sincronizados correctamente')
+                    } else {
+                        this.$toast('error', 'Error al sincronizar procedimientos')
+                    }
+                }
+
+                if (Context == 'diagnosticos') {
+                    if (data.success) {
+                        this.$toast('success', 'Diagnósticos sincronizados correctamente')
+                    } else {
+                        this.$toast('error', 'Error al sincronizar diagnósticos')
+                    }
+                }
+
+            } catch (error) {
+                console.log(error)
+                this.$toast('error', error.message)
+            } finally {
+                this.loading = false
+                this.synchronizingFua = false
+            }
+        },
     }
 }
 </script>

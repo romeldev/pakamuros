@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\Auth;
 use Modules\Obstetricia\Models\NotaPlan;
 use Illuminate\Support\Facades\Validator;
 use Modules\Obstetricia\Models\Anamnesis;
+use Modules\Obstetricia\Models\Objetivos;
 use Modules\Obstetricia\Models\NotaEnfermeria;
 use Modules\Obstetricia\Models\NotaEvaluacion;
 use Modules\Obstetricia\Models\NotaDiagnostico;
@@ -670,6 +671,90 @@ class NotaEnfermeriaController extends Controller
 
         $anamnesis->save();
     }
+       public function saveObjetivos(Request $request)
+    {
+        //condicionMaterna===0  --->Paciente Gestante
+        //condicionMaterna===1  --->Paciente PUERPERA
+        //condicionMaterna===2  --->Paciente no Gestante
+        $condicionMaterna = $request->condicionMaterna;
+
+        $objetivos =   Objetivos::where('IdNota', $request->IdNota)->first();
+
+        if (!$objetivos) {
+            $objetivos = new Objetivos();
+            $objetivos->IdNota = $request->IdNota;
+        }
+
+        if ($condicionMaterna === 0) {
+            $data = $request->Gestante;
+
+            $objetivos->EstadoGeneral = $data['EstadoGeneral'];
+            $objetivos->PielMucosas = $data['PielMucosas'];
+            $objetivos->Mamas = $data['Mamas'];
+            $objetivos->Abdomen = $data['Abdomen'];
+            $objetivos->AlturaUterina = $data['AlturaUterina'];
+            $objetivos->IdGradoEncajamiento = $data['IdGradoEncajamiento'];
+            $objetivos->PF = $data['PF'];
+            $objetivos->SPP = $data['SPP'];
+            $objetivos->FCF = $data['FCF'];
+            $objetivos->MF = $data['MF'];
+            $objetivos->TonoUterino = $data['TonoUterino'];
+            $objetivos->DU = $data['DU'];
+            $objetivos->GenitalesExternos = $data['GenitalesExternos'];
+            $objetivos->Vagina = $data['Vagina'];
+            $objetivos->Cervix = $data['Cervix'];
+            $objetivos->Tamaño = $data['Tamaño'];
+            $objetivos->Posicion = $data['Posicion'];
+            $objetivos->Orificios = $data['Orificios'];
+            $objetivos->Consistencia = $data['Consistencia'];
+            $objetivos->Dilatacion = $data['Dilatacion'];
+            $objetivos->Borramiento = $data['Borramiento'];
+            $objetivos->AlturaP = $data['AlturaP'];
+            $objetivos->MembranasO = $data['MembranasO'];
+            $objetivos->VariedadP = $data['VariedadP'];
+            $objetivos->PerdidaTM = $data['PerdidaTM'];
+            $objetivos->PerdidaSV = $data['PerdidaSV'];
+            $objetivos->ProlapsoCU = $data['ProlapsoCU'];
+            $objetivos->IdLiquido = $data['IdLiquido'];
+            $objetivos->Color = $data['Color'];
+            $objetivos->IdOlor = $data['IdOlor'];
+            $objetivos->IdExtremidades = $data['IdExtremidades'];
+            $objetivos->Edema = $data['Edema'];
+            $objetivos->condicionMaterna = $condicionMaterna;
+        }
+        if ($condicionMaterna === 1) {
+            $data = $request->Puerpera;
+            $objetivos->EstadoGeneral = $data['EstadoGeneral']; 
+            $objetivos->PielMucosas = $data['PielMucosas'];
+            $objetivos->Mamas = $data['Mamas'];
+            $objetivos->Abdomen = $data['Abdomen'];
+            $objetivos->Utero = $data['Utero'];
+            $objetivos->HeridaOperatoria = $data['HeridaOperatoria'];
+            $objetivos->GenitalesExternos = $data['GenitalesExternos'];
+            $objetivos->IdExtremidades = $data['IdExtremidades'];
+            $objetivos->condicionMaterna = $condicionMaterna;
+
+        }
+     
+        if ($condicionMaterna === 2) {
+            $data = $request->NoGestante;
+            $objetivos->EstadoGeneral = $data['EstadoGeneral']; 
+            $objetivos->PielMucosas = $data['PielMucosas'];
+            $objetivos->Mamas = $data['Mamas'];
+            $objetivos->Abdomen = $data['Abdomen'];
+            $objetivos->GenitalesExternos = $data['GenitalesExternos'];
+            $objetivos->Vagina = $data['Vagina'];
+            $objetivos->Cervix = $data['Cervix'];
+            $objetivos->IdExtremidades = $data['IdExtremidades'];
+            $objetivos->Observaciones = $data['Observaciones'];
+             $objetivos->condicionMaterna = $condicionMaterna;
+           
+
+        }
+
+        $objetivos->save();
+    }
+
 
  
    

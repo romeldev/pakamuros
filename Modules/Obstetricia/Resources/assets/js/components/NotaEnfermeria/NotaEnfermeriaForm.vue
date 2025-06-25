@@ -125,7 +125,7 @@ export default {
             saving: false,
             loading: false,
             loadingMeta: false,
-            apiResource: '/obstetricia/notas-enfermeria',
+            apiResource: `/obstetricia/notas-enfermeria`,
             contenido: '',
             today: this.getTodayDate(),
 

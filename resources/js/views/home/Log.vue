@@ -1,10 +1,10 @@
 <template>
   <div>
-    <v-card>
+    <v-card class="elevation-0">
       <v-card-title>
         <h6>REGISTRO DE ACTIVIDADES</h6>
       </v-card-title>
-      <v-card-text class="pb-0">
+      <v-card-text class="pb-0" style="max-height: 75vh; overflow-y: auto;">
         <v-container style="max-width: 600px">
           <v-timeline clipped>
             <v-timeline-item

@@ -23,9 +23,9 @@ class ItemResource extends JsonResource
         ];*/
         return [
             //'IdItem' => $this->IdItem,
-            'Codigo' => $this->Codigo ?? '',
-            'Nombre' => $this->Descripcion,
-            'Tipo'   => $this->TipoActividad,
+            'Codigo' => $this->CodigoHis ?? '',
+            'Nombre' => $this->ActividadHis->Descripcion,
+            'TipoItem'   => $this->ActividadHis->Tipo,
             'TipoAct' => $this->Tabla == 'Diagnosticos' ? 'DX' : 'PRO',
         ];
     }

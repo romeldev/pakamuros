@@ -10,23 +10,24 @@
                 <v-icon left>{{icon}}</v-icon>
                 {{ title }}
 
-                <v-btn class="enfermeria ml-3" rounded x-small @click="openSignoVitalForm()">
-                    <v-icon left>mdi-plus</v-icon>
-                    Nueva Toma
+                <v-btn class="ml-1" icon small @click="openSignoVitalForm()" title="NUEVA TOMA">
+                    <v-icon color="primary">mdi-plus</v-icon>
                 </v-btn>
 
                 <v-spacer></v-spacer>
-                <v-btn icon @click="close()">
+                <v-btn dark fab x-small color="error" @click="close()">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-            <v-card-text class="pa-0">
+            <v-divider class="ma-0"></v-divider>
+            <v-card-text class="pt-3">
                 <v-data-table dense
                     :headers="headers"
                     :items="items"
                     disable-filtering
                     disable-sort
                     :loading="loading"
+                    class="elevation-2 rounded"
                 >
                     <template v-slot:[`item.Fecha`]="{ item }" >
                         {{ item.Fecha | moment('DD/MM/YYYY HH:mm A') }}
@@ -63,7 +64,7 @@ export default {
     data() {
         return {
             icon: 'mdi-heart-pulse',
-            title: 'ENFERMERIA - SIGNOS VITALES',
+            title: 'ENFERMERÍA - SIGNOS VITALES',
             dialog: false,
             loading: false,
             form: new Form({
@@ -73,19 +74,19 @@ export default {
             items: [],
 
             headers: [
-                { text: '', value: 'actions', align: 'center' },
+                { text: '', value: 'actions', align: 'center', width: '30' },
                 //{ text: 'ID', value: 'IdSignoVital' },
-                { text: 'Fecha', value: 'Fecha' },
-                { text: 'Temp', value: 'Temp' },
-                { text: 'Presion', value: 'Presion' },
-                { text: 'Pulso', value: 'Pulso' },
-                { text: 'Fc', value: 'Fc' },
-                { text: 'Fr', value: 'Fr' },
-                { text: 'Sato2', value: 'Sato2' },
-                { text: 'Peso', value: 'Peso' },
-                { text: 'Talla', value: 'Talla' },
-                { text: 'Pab', value: 'Pab' },
-                { text: 'Servicio', value: 'Servicio' },
+                { text: 'Fecha', value: 'Fecha', align: 'center', width: '100' },
+                { text: 'Temp', value: 'Temp', align: 'center', width: '60' },
+                { text: 'Presión', value: 'Presion', align: 'center' },
+                { text: 'Pulso', value: 'Pulso', align: 'center' },
+                { text: 'Fc', value: 'Fc', align: 'center' },
+                { text: 'Fr', value: 'Fr', align: 'center' },
+                { text: 'Sat O2', value: 'Sato2', align: 'center' },
+                { text: 'Peso', value: 'Peso', align: 'center' },
+                { text: 'Talla', value: 'Talla', align: 'center' },
+                { text: 'Pab', value: 'Pab', align: 'center' },
+                { text: 'Consultorio', value: 'Servicio' },
                 { text: 'Usuario', value: 'Usuario' },
             ],
 

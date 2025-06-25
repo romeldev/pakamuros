@@ -10,8 +10,8 @@
 
     {{-- importar hce.css --}}
     {{-- {{ !! cssInLine('css/oficio.css') !! }} --}}
-    <link rel="stylesheet" href="{{ asset('css/oficio.css') }}">
-    {{-- {!! cssInLine('css/oficio.css') !!} --}}
+    {{-- <link rel="stylesheet" href="{{ asset('css/oficio.css') }}"> --}}
+    {!! cssInLine('css/oficio.css') !!}
 </head>
 <body>
     @php
@@ -43,7 +43,7 @@
 
     {{-- TITULO --}}
     <div class="text-center">
-        <h1>SOLICITUD DE EXAMEN ANATOPATOMOLÓGICO</h1>
+        <h1>SOLICITUD DE EXAMEN ANATOMOPATOLÓGICO</h1>
     </div>
 
     {{-- <br> --}}

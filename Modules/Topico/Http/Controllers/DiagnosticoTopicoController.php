@@ -3,6 +3,7 @@
 namespace Modules\Topico\Http\Controllers;
 
 use App\SIGH\Models\Common\AtencionDiagnostico;
+use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\Receta;
 use App\SIGH\Models\Common\RecetaFarm;
 use App\SIGH\Models\Common\RecetaServ;
@@ -16,6 +17,7 @@ use Modules\ConsultaExterna\Http\Resources\AtencionDiagnosticoResource;
 use Modules\Emergencia\Http\Resources\RecetaResource;
 use Modules\Topico\Http\Requests\DiagnosticoTopicoRequest;
 use Modules\Topico\Http\Resources\DiagnosticoTopicoResource;
+use Modules\Topico\Http\Resources\PacienteRecetasResource;
 use Modules\Topico\Models\DiagnosticoTopico;
 
 class DiagnosticoTopicoController extends Controller
@@ -35,19 +37,6 @@ class DiagnosticoTopicoController extends Controller
 
         return AtencionDiagnosticoResource::collection($data);
     }
-    // public function store(DiagnosticoTopicoRequest $request)
-    // {   
-    //     DB::connection('sigh')->beginTransaction();
-    //     try {
-    //         $atencionDiagnostico = (new DiagnosticoTopico())->saveData($request);
-    //         // return new DiagnosticoTopicoResource($atencionDiagnostico);
-    //         DB::connection('sigh')->commit();
-    //         return new DiagnosticoTopicoResource($atencionDiagnostico);
-    //     } catch (\Exception $e) {
-    //         DB::connection('sigh')->rollBack();
-    //         return response()->json($e->getMessage(), 500);
-    //     }
-    // }
     public function store(AtencionDiagnosticoRequest $request)
     {   
         DB::connection('sigh')->beginTransaction();
@@ -101,37 +90,97 @@ class DiagnosticoTopicoController extends Controller
         return new AtencionDiagnosticoResource($atencionDiagnostico);
     }
 
-    public function buscarReceta(Request $request){
+    public function buscarReceta(Request $request) {
+        $busqueda = $request->input('IdReceta');
+        // $yearActual = date('Y'); // Obtener el año actual
+        
+        if (empty($busqueda)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Debe proporcionar un número de receta o DNI',
+                'data' => null
+            ], 400);
+        }
+        // Obtener fechas para el filtro de 2 meses
+        $mesActual = now();
+        $mesAnterior = now()->subMonth();
+        // PRIMERO: Buscar como DNI (NroDocumento) del paciente
+        $paciente = Paciente::where('NroDocumento', $busqueda)->first();
+        
+        if ($paciente) {
+            // Cargar recetas con relaciones necesarias
+            $recetas = collect();
+            
+            // Cargar recetas de farmacia con relaciones del año actual
+            foreach ($paciente->atenciones as $atencion) {
+                $recetas = $recetas->merge(
+                    $atencion->recetasFarm()
+                        ->with(['detalles.item', 'detalles.diagnostico'])
+                        ->where(function($query) use ($mesActual, $mesAnterior) {
+                        $query->whereMonth('FechaReceta', $mesActual->month)
+                              ->orWhereMonth('FechaReceta', $mesAnterior->month);
+                    })
+                    ->whereYear('FechaReceta', $mesActual->year)
+                        ->get()
+                );
+                // $recetas = $recetas->merge(
+                //     $atencion->recetasServ()
+                //         ->with(['detalles.item', 'detalles.diagnostico'])
+                //         ->where(function($query) use ($mesActual, $mesAnterior) {
+                //     $query->whereMonth('FechaReceta', $mesActual->month)
+                //           ->orWhereMonth('FechaReceta', $mesAnterior->month);
+                // })
+                // ->whereYear('FechaReceta', $mesActual->year)
+                //         ->get()
+                // ); COMENTADO PARA QUE SOLO BUSQUE RECETAS DE FARMACIA POR DNI
+            }
 
-        $numeroReceta = $request->input('IdReceta');
-    
-        // Buscar en ambos modelos
-        $recetaFarm = RecetaFarm::where('idReceta', $numeroReceta)->get();
-        $recetaServ = RecetaServ::where('idReceta', $numeroReceta)->get();
+            if ($recetas->isEmpty()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'El paciente no tiene recetas registradas en el año actual',
+                    'data' => null
+                ], 404);
+            }
 
-        // Combinar resultados
+            return response()->json([
+                'success' => true,
+                'data' => PacienteRecetasResource::collection($recetas)
+            ]);
+        }
+
+        // SEGUNDO: Si no encontró por DNI, buscar como número de receta del año actual
+        $recetaFarm = RecetaFarm::with(['detalles.item', 'detalles.diagnostico'])
+                    ->where('idReceta', $busqueda)
+                    ->where(function($query) use ($mesActual, $mesAnterior) {
+                        $query->whereMonth('FechaReceta', $mesActual->month)
+                              ->orWhereMonth('FechaReceta', $mesAnterior->month);
+                    })
+                    ->whereYear('FechaReceta', $mesActual->year)
+                    ->get();
+        
+        $recetaServ = RecetaServ::with(['detalles.item', 'detalles.diagnostico'])
+                    ->where('idReceta', $busqueda)
+                    ->where(function($query) use ($mesActual, $mesAnterior) {
+                        $query->whereMonth('FechaReceta', $mesActual->month)
+                              ->orWhereMonth('FechaReceta', $mesAnterior->month);
+                    })
+                    ->whereYear('FechaReceta', $mesActual->year)
+                    ->get();
+        
         $resultadosCombinados = $recetaFarm->merge($recetaServ);
 
         if ($resultadosCombinados->isEmpty()) {
             return response()->json([
                 'success' => false,
-                'message' => 'No se encontraron recetas con ese número',
+                'message' => 'No se encontraron recetas del año actual con el valor proporcionado',
                 'data' => null
             ], 404);
         }
 
-        // Transformar según el tipo de receta
-        $recetasTransformadas = $resultadosCombinados->map(function ($receta) {
-            if ($receta instanceof RecetaFarm) {
-                return new RecetaFarmResource($receta);
-            } else {
-                return new RecetaServResource($receta);
-            }
-        });
-
         return response()->json([
             'success' => true,
-            'data' => $recetasTransformadas
+            'data' => PacienteRecetasResource::collection($resultadosCombinados)
         ]);
     }
 }

@@ -139,9 +139,9 @@ class AtencionController extends Controller
             return $pdf->stream();
         }
     }
-        public function report(Request $request, Atencion $reporteConsentimiento)
+    public function report(Request $request, Atencion $reporteConsentimiento)
     {
-     
+
         // $reporteConsentimiento->load('programacion.reporteCirujano.reporteCirujanoDiagnosticos', 'anestesiologoProcedimientos', 'tipoAnestesia', 'cirujanos', 'anestesiologos', 'enfermeras', 'tecnicos', 'notasQuirurgicas');
         $view = view('obstetricia::reports.reporte-general', compact('reporteConsentimiento'))->render();
         if ($request->format == 'html') return $view;
@@ -155,6 +155,71 @@ class AtencionController extends Controller
         $pdf->loadHTML($view);
         return $pdf->inline();
     }
+    public function reportDocencia(Request $request, Atencion $reporteConsentimientoDocencia)
+    {
+
+        // $reporteConsentimientoDocencia->load('programacion.reporteCirujano.reporteCirujanoDiagnosticos', 'anestesiologoProcedimientos', 'tipoAnestesia', 'cirujanos', 'anestesiologos', 'enfermeras', 'tecnicos', 'notasQuirurgicas');
+        $view = view('obstetricia::reports.reporte-conocimiento-actividades', compact('reporteConsentimientoDocencia'))->render();
+        if ($request->format == 'html') return $view;
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '30mm');
+        $pdf->setOption('margin-left', '15mm');
+        $pdf->setOption('margin-right', '15mm');
+        $pdf->setOption('margin-bottom', '30mm');
+        //$pdf->setOption('footer-left', $reporteConsentimientoDocencia->programacion->atencion->MedicoEgreso->Empleado->ApellidosNombres);
+        $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
+        $pdf->loadHTML($view);
+        return $pdf->inline();
+    }
+        public function reportParto(Request $request, Atencion $reporteConsentimientoParto)
+    {
+
+        // $reporteConsentimientoParto->load('programacion.reporteCirujano.reporteCirujanoDiagnosticos', 'anestesiologoProcedimientos', 'tipoAnestesia', 'cirujanos', 'anestesiologos', 'enfermeras', 'tecnicos', 'notasQuirurgicas');
+        $view = view('obstetricia::reports.reporte-consentimiento-parto-vaginal', compact('reporteConsentimientoParto'))->render();
+        if ($request->format == 'html') return $view;
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '30mm');
+        $pdf->setOption('margin-left', '15mm');
+        $pdf->setOption('margin-right', '15mm');
+        $pdf->setOption('margin-bottom', '30mm');
+        //$pdf->setOption('footer-left', $reporteConsentimientoParto->programacion->atencion->MedicoEgreso->Empleado->ApellidosNombres);
+        $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
+        $pdf->loadHTML($view);
+        return $pdf->inline();
+    }
+    public function reportImplantes(Request $request, Atencion $reporteConsentimientoImplantes)
+    {
+
+        // $reporteConsentimientoParto->load('programacion.reporteCirujano.reporteCirujanoDiagnosticos', 'anestesiologoProcedimientos', 'tipoAnestesia', 'cirujanos', 'anestesiologos', 'enfermeras', 'tecnicos', 'notasQuirurgicas');
+        $view = view('obstetricia::reports.reporte-consentimiento-implantes', compact('reporteConsentimientoImplantes'))->render();
+        if ($request->format == 'html') return $view;
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '30mm');
+        $pdf->setOption('margin-left', '15mm');
+        $pdf->setOption('margin-right', '15mm');
+        $pdf->setOption('margin-bottom', '30mm');
+        //$pdf->setOption('footer-left', $reporteConsentimientoParto->programacion->atencion->MedicoEgreso->Empleado->ApellidosNombres);
+        $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
+        $pdf->loadHTML($view);
+        return $pdf->inline();
+    }
+      public function reportPartoEutocico(Request $request, Atencion $reportePartoEutocico)
+    {
+
+        // $reporteConsentimientoParto->load('programacion.reporteCirujano.reporteCirujanoDiagnosticos', 'anestesiologoProcedimientos', 'tipoAnestesia', 'cirujanos', 'anestesiologos', 'enfermeras', 'tecnicos', 'notasQuirurgicas');
+        $view = view('obstetricia::reports.reporte-consentimiento-parto-eutocico', compact('reportePartoEutocico'))->render();
+        if ($request->format == 'html') return $view;
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '30mm');
+        $pdf->setOption('margin-left', '15mm');
+        $pdf->setOption('margin-right', '15mm');
+        $pdf->setOption('margin-bottom', '30mm');
+        //$pdf->setOption('footer-left', $reporteConsentimientoParto->programacion->atencion->MedicoEgreso->Empleado->ApellidosNombres);
+        $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
+        $pdf->loadHTML($view);
+        return $pdf->inline();
+    }
+
 
 
     public function show(Atencion $atencion)

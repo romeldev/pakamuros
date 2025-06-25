@@ -58,10 +58,28 @@
                                             GENERAR CONSENTIMIENTO GENEREAL
                                         </v-list-item-title>
                                     </v-list-item>
-                                    <v-list-item @click="goReport(item)">
+                                    <v-list-item @click="goReportDocencia(item)">
                                         <v-list-item-title class="success--text">
                                             <v-icon left x-small color="success"> mdi-printer </v-icon>
-                                            GENERAR CONSENTIMIENTO PARTO
+                                            GENERAR CONSENTIMIENTO DOCENCIA
+                                        </v-list-item-title>
+                                    </v-list-item>
+                                    <v-list-item @click="goReportParto(item)">
+                                        <v-list-item-title class="success--text">
+                                            <v-icon left x-small color="success"> mdi-printer </v-icon>
+                                            GENERAR CONSENTIMIENTO PARTO VAGINAL
+                                        </v-list-item-title>
+                                    </v-list-item>
+                                    <v-list-item @click="goReportImplantes(item)">
+                                        <v-list-item-title class="success--text">
+                                            <v-icon left x-small color="success"> mdi-printer </v-icon>
+                                            GENERAR CONSENTIMIENTO Y SOLICITUD INSERCION DE IMPLANTES
+                                        </v-list-item-title>
+                                    </v-list-item>
+                                    <v-list-item @click="goReportPartoEutocico(item)">
+                                        <v-list-item-title class="success--text">
+                                            <v-icon left x-small color="success"> mdi-printer </v-icon>
+                                            GENERAR CONSENTIMIENTO Y SOLICITUD INSERCION DE IMPLANTES
                                         </v-list-item-title>
                                     </v-list-item>
                                 </v-list>
@@ -73,12 +91,14 @@
                         <HojaValoracion  ref="HojaValoracion" />
                     </v-col> -->
                     <v-col cols="12" sm="12">
-                        <Escalas ref="Escalas" />
+                        <Escalas :IdAtencion="atencion.IdAtencion" :Atencion="atencion" :readMode="readMode"
+                            :tipoEscala=1 ref="Escalas" />
                     </v-col>
+                    <!-- 
                     <v-col cols="12" sm="10" md="10">
                         <v-pagination v-model="form.page" :length="pageCount" total-visible="7"
                             @input="getData(false)"></v-pagination>
-                    </v-col>
+                    </v-col> -->
                     <!-- <v-alert v-else type="error" class="mt-2">
                         No hay datos de historial disponibles.
                     </v-alert> -->
@@ -89,12 +109,17 @@
 </template>
 
 <script>
-import Escalas from '../../../../../../Enfermeria/Resources/assets/js/components/EscalaAtencionDetalle/Index.vue'
+import Escalas from '../EscalaAtencionDetalle/Index.vue'
+import { mapState } from 'vuex'
+
 
 
 export default {
     props: {
         IdAtencion: { type: Number },
+        Atencion: { type: Object },
+        readMode: { type: Boolean, default: false },
+
     },
     components: {
         Escalas,
@@ -109,13 +134,8 @@ export default {
             pageCount: 0,
             form: new Form({
                 // Fecha: this.$moment().format('YYYY-MM-DD'),
-                Fecha: null,
-                BuscarPor: 'NroCuenta',
-                SoloSinEgreso: '1',
-                BuscarTexto: null,
-                IdServicio: null,
-                SoloSinEgreso: '1',
-                page: 1,
+
+
             }),
 
 
@@ -140,6 +160,18 @@ export default {
 
 
         }
+    },
+    mounted() {
+        console.log('Se está montando el componente Escalas con tipoEscala:', 1);
+    },
+    computed: {
+        ...mapState({
+            atencion: (state) => state.obstetricia.atencion,
+            // atencion: (state) => state.obstetricia.atencion.atencion,
+            paciente: (state) => state.emergencia.atencion.paciente,
+        }),
+
+
     },
 
 
@@ -178,6 +210,43 @@ export default {
             const url = `${this.apiResource}/${item.IdAtencion}/report`;
             window.open(url, '_blank');
         },
+        goReportDocencia(item) {
+            if (!item || !item.IdAtencion) {
+                alert('ID del reporte no disponible');
+                return;
+            }
+
+            const url = `${this.apiResource}/${item.IdAtencion}/reportDocencia`;
+            window.open(url, '_blank');
+        },
+        goReportParto(item) {
+            if (!item || !item.IdAtencion) {
+                alert('ID del reporte no disponible');
+                return;
+            }
+
+            const url = `${this.apiResource}/${item.IdAtencion}/reportParto`;
+            window.open(url, '_blank');
+        },
+        goReportImplantes(item) {
+            if (!item || !item.IdAtencion) {
+                alert('ID del reporte no disponible');
+                return;
+            }
+
+            const url = `${this.apiResource}/${item.IdAtencion}/reportImplantes`;
+            window.open(url, '_blank');
+        },
+        goReportPartoEutocico(item) {
+            if (!item || !item.IdAtencion) {
+                alert('ID del reporte no disponible');
+                return;
+            }
+
+            const url = `${this.apiResource}/${item.IdAtencion}/reportPartoEutocico`;
+            window.open(url, '_blank');
+        },
+
 
 
         printHistoria(IdAtencion) {

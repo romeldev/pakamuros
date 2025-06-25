@@ -17,6 +17,9 @@ use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Facturacion\CatalogoServicio;
 use App\SIGH\Models\Maestra\TipoServicio;
+use Illuminate\Support\Facades\Validator;
+use Modules\His\Http\Requests\HisAllRequest;
+use Modules\His\Http\Requests\HisArrayRequest;
 use Modules\His\Http\Requests\HisDestroyRequest;
 use Modules\His\Http\Requests\HisRequest;
 use Modules\His\Http\Resources\ActividadResource;
@@ -115,16 +118,16 @@ class HisController extends Controller
     }
 
 
-    public function registrar(Request $request){
+    public function registrar(HisAllRequest $request){
 
         $data = $request->all();
         DB::beginTransaction();
         try{
-            if (!$this->validaAcceso($request[0]['IdMedicoIngreso'])) {
+            if (!$this->validaAcceso($data['registros'][0]['IdMedico'])) {
                 return ['message' => false];
             }
-            foreach ($data as $data) {
-                (new HisAtencion())->saveHis($data, true);
+            foreach ($data['registros'] as $data) {
+                (new HisAtencion())->saveHis((object)$data);
             }
             DB::commit();
             return ['message' => True];
@@ -172,20 +175,20 @@ class HisController extends Controller
                 'Paciente.DistritoProcedencia.Provincia.Departamento',
                 'Paciente.Etnia',
                 'AtencionDiagnosticos.Diagnostico',
-                'AtencionDiagnosticos.Diagnostico.TipoActividad',
+                'AtencionDiagnosticos.Diagnostico.ActividadHis',
                 'AtencionDiagnosticos.HisLab',
                 'AtencionDiagnosticos.HisLab2',
                 'AtencionDiagnosticos.HisLab3',
                 'AtencionDiagnosticos.SubClasificacionDx',
 
                 'Procedimientos.Producto',
-                'Procedimientos.Producto.TipoActividad',
+                'Procedimientos.Producto.ActividadHis',
                 'Procedimientos.HisLab',
                 'Procedimientos.HisLab2',
                 'Procedimientos.HisLab3',
 
                 'OtrasActividades.Producto',
-                'OtrasActividades.Producto.TipoActividad',
+                'OtrasActividades.Producto.ActividadHis',
                 'OtrasActividades.HisLab',
                 'OtrasActividades.HisLab2',
                 'OtrasActividades.HisLab3',
@@ -208,17 +211,20 @@ class HisController extends Controller
                 'Paciente.DistritoProcedencia.Provincia.Departamento',
                 'Paciente.Etnia',
                 'AtencionDiagnosticos.Diagnostico',
+                'AtencionDiagnosticos.Diagnostico.ActividadHis',
                 'AtencionDiagnosticos.HisLab',
                 'AtencionDiagnosticos.HisLab2',
                 'AtencionDiagnosticos.HisLab3',
                 'AtencionDiagnosticos.SubClasificacionDx',
 
                 'Procedimientos.Producto',
+                'Procedimientos.Producto.ActividadHis',
                 'Procedimientos.HisLab',
                 'Procedimientos.HisLab2',
                 'Procedimientos.HisLab3',
 
                 'OtrasActividades.Producto',
+                'OtrasActividades.Producto.ActividadHis',
                 'OtrasActividades.HisLab',
                 'OtrasActividades.HisLab2',
                 'OtrasActividades.HisLab3',
@@ -310,8 +316,8 @@ class HisController extends Controller
         //return $view;
     }
 
-    public function actividades(Request $request){
-        $data = CatalogoServicio::where('IdTipoActividad','<>', null)
+    public function searchProcedimiento(Request $request){
+        $data = CatalogoServicio::where('CodigoHis','<>', null)
                                     //->where('EsCPT', 1)
                                     ->where('idEstado',1)
                                     ->where(function ($q) use ($request) {

@@ -92,10 +92,13 @@
                         <template v-slot:[`item.IdCuentaAtencion`]="{ item }" >
                             {{ item.IdCuentaAtencion }}
                             <v-icon color="firma" v-if="item.Firma.EstaFirmado">mdi-seal-variant</v-icon>
+                            <v-icon small color="warning" v-if="item.EsRecibidoRefcon">mdi-alpha-r-circle-outline</v-icon>
                         </template>
+
                         <template v-slot:[`item.FechaHoraIngreso`]="{ item }" >
                             {{ item.FechaHoraIngreso | moment('DD/MM/YYYY HH:mm') }}
                         </template>
+
                         <template v-slot:[`item.Paciente`]="{ item }" >
                             {{ item.Paciente | capitalize }}
                         </template>
@@ -119,6 +122,17 @@
                                 :color="item.EstadoColor"
                             >{{item.Estado}}</v-chip>
                         </template>
+
+                        <template v-slot:[`item.EstadoHis`]="{ item }" >
+                            <v-chip x-small dark v-if="item.EstadoHis?.Descripcion"
+                                :color="item.EstadoHis?.Color"
+                            >{{item.EstadoHis?.Descripcion}}</v-chip>
+
+                            <v-chip x-small outlined v-if="!item.EstadoHis?.Descripcion"
+                                color="#A1887F"
+                            >Sin His</v-chip>
+                        </template>
+
                         <template v-slot:[`item.TieneAlta`]="{ item }" >
                             <v-icon v-if="item.TieneAlta" color="success" small>mdi-check-bold</v-icon>
                         </template>
@@ -149,6 +163,7 @@
                             </v-btn>
 
                         </template>
+
                     </v-data-table>
                 </v-col>
                 <v-col cols="12" sm="2" md="2">
@@ -170,13 +185,22 @@
                 </v-col>
             </v-row>
         </v-card-text>
+        <RecibirReferenciaPaciente ref="RecibirReferenciaPaciente" @submited="submited" />
     </v-card>
 </template>
 
 <script>
 import {mapState} from 'vuex'
 
+import RecibirReferenciaPaciente from  '@moduleRefcon/components/RecibirReferenciaPaciente/RecibirReferenciaPaciente.vue'
+import { info } from 'toastr'
+
 export default {
+
+    components: {
+        RecibirReferenciaPaciente
+    },
+
     data() {
         return {
             icon: 'mdi-clipboard-file-outline',
@@ -214,6 +238,7 @@ export default {
                 { text: 'Profesional de la Salud', value: 'MedicoIngreso' },
                 { text: 'Atendido', value: 'TieneAlta', align: 'center' },
                 { text: 'Triaje', value: 'FechaTriaje', align: 'center' },
+                { text: 'Estado His', value: 'EstadoHis', align: 'center' },
                 { text: 'Acciones', value: 'actions', align: 'center' },
             ],
 
@@ -225,6 +250,8 @@ export default {
             meta: { servicios: [] },
 
             itemPlaying: null,
+            
+            itemSelected: null,
         }
     },
 
@@ -256,6 +283,12 @@ export default {
             // validar triaje
             if(this.servicioRequiereTriaje(item.IdServicioIngreso) && !item.FechaTriaje) {
                 alert('El paciente no pasó por Triaje. Este consultorio se configuró para que los pacientes pasen por triaje antes de ser atendidos.')
+                return
+            }
+
+            if(item.GeneraCitaRefcon && item.EsOrigenReferencia && item.IdMedicoIngreso == this.$user().IdMedico && !item.EsRecibidoRefcon){
+                this.itemSelected = item
+                await this.$refs.RecibirReferenciaPaciente.open({ cuenta: item.IdCuentaAtencion })
                 return
             }
 
@@ -343,6 +376,18 @@ export default {
                 this.clearFiltro()
             }
         },
+
+        async submited(action){
+            
+            if(action == 'send' || action == 'omitir'){
+                this.itemPlaying = this.itemSelected.IdAtencion
+ 
+                if(action == 'send')this.itemSelected.EsRecibidoRefcon = true
+                this.$store.commit('externa/atencion/SET_RIA', 1);
+                const x = await this.$router.push({name: 'externa.atencion.index', params: {id: this.itemSelected.IdAtencion}})
+            }
+
+        }
     }
 }
 </script>
@@ -366,4 +411,5 @@ export default {
             max-width: 20.80% !important;
         }
     }
+
 </style>

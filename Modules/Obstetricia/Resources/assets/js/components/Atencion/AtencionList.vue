@@ -186,7 +186,7 @@ export default {
     data() {
         return {
             icon: 'mdi-clipboard-file-outline',
-            title: 'ATENCIONES - ENFERMERÍA',
+            title: 'ATENCIONES - OBSTETRICIA',
             loading: false,
             pageCount: 0,
             itemsPerPage: 10,

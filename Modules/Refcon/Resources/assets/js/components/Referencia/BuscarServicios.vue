@@ -4,6 +4,7 @@
         persistent
         scrollable
         width="700"
+        :fullscreen="$vuetify.breakpoint.xsOnly"
     >
         <v-card>
             <v-card-title>
@@ -17,7 +18,7 @@
             <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text class="pt-3">
                 <v-row dense>
-                    <v-col cols="10" sm="8" md="6">
+                    <v-col cols="10" sm="8" md="8">
                             <v-text-field dense outlined
                                 label="Buscar" clearable
                                 v-model="search"
@@ -62,7 +63,7 @@ export default {
     data() {
         return {
             icon: 'mdi-magnify',
-            title: 'Buscar Servicios (UPS)',
+            title: 'BUSCAR SERVICIOS (UPS)',
             loading: false,
             dialog: false,
 

@@ -1,8 +1,9 @@
 <template>
     <v-card outlined>
         <v-card-subtitle class="d-flex py-2">
+            <v-icon size="20" left>mdi-loupe</v-icon>
             <b>DIAGNÓSTICOS</b>
-            <v-btn x-small rounded class="primary ml-3" v-if="!readonly" @click="openBuscarDiagnostico()">
+            <v-btn x-small rounded class="primary ml-2" v-if="!readonly" @click="openBuscarDiagnostico()">
                 <v-icon left x-small>mdi-magnify</v-icon><span class="ml-n2">Buscar</span>
             </v-btn>
         </v-card-subtitle>
@@ -106,13 +107,12 @@ export default {
         removeItem(item) {
 
             // verificar si el diagnostico no esta usando en un tratamiento
-            const medicamentoFound = this.form.Tratamientos.find(x => x.CodigoDx === item.Ciex)
+            const medicamentoFound = this.form.Tratamientos.find(x => x.CodigoDx === item.Codigo)
             if(medicamentoFound) {
-                this.$toast('warning', `El diagnóstico <b>${item.Ciex}</b> está siendo usado en un tratamiento.`)
+                this.$toast('warning', `El diagnóstico <b>${item.Codigo}</b> está siendo usado en un tratamiento.`)
                 return
             }
-
-            const index = this.form.Diagnosticos.findIndex(x => x.Ciex === item.Ciex)
+            const index = this.form.Diagnosticos.findIndex(x => x.Codigo === item.Codigo)
             this.form.Diagnosticos.splice(index, 1)
         }
     }

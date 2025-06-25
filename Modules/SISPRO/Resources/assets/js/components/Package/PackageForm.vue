@@ -1,7 +1,7 @@
 <template>
     <v-dialog
         v-model="dialog"
-        width="900"
+        width="1000"
         scrollable
         persistent
         :fullscreen="$vuetify.breakpoint.smAndDown"
@@ -11,7 +11,7 @@
                 <v-icon left v-if="icon">{{ icon }}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
-                <v-btn icon @click="close()" tabindex="-1">
+                <v-btn dark fab x-small color="error" @click="close()" tabindex="-1">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
@@ -74,7 +74,7 @@
                     </v-col>
                 </v-row>
                 <v-row>
-                    <v-col cols="12" sm="6">
+                    <v-col cols="12" :sm="6" v-show="!readonly">
                         <SelectFuas
                             ref="SelectFuas"
                             :excludes="form.Fuas"
@@ -82,7 +82,7 @@
                             @onTransfer="onTransferFuas"
                         />
                     </v-col>
-                    <v-col cols="12" sm="6">
+                    <v-col cols="12" :sm="readonly? 12: 6">
                         <PackageFuas
                             ref="PackageFuas"
                             :items="form.Fuas"
@@ -90,7 +90,7 @@
                             @onDelete="onDeleteFuas"
                         />
                         <error-message
-                            class="ml-3 mt-1"
+                            class="ml-2 mt-1"
                             :message="form.errors.get('Fuas')"
                         />
                     </v-col>

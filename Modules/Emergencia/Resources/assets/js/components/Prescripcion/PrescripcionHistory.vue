@@ -1,8 +1,7 @@
 <template>
     <v-card outlined>
         <v-card-subtitle class="d-flex py-2">
-            <v-icon size="20" left>mdi-history</v-icon>
-            HISTORIAL
+            <b><v-icon size="20" left>mdi-history</v-icon>&nbsp;HISTORIAL</b>
         </v-card-subtitle>
         <v-divider class="ma-0"></v-divider>
         <v-card-text class="pt-0 overflow-y-auto" style="max-height: 55vh;">

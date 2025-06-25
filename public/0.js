@@ -1024,7 +1024,11 @@ var render = function render() {
         return _vm.onClear();
       }
     }
-  }, [_c("v-list-item-title", [_c("v-icon", [_vm._v("mdi-broom")]), _vm._v("\n        Limpiar cache\n    ")], 1)], 1);
+  }, [_c("v-list-item-title", [_c("v-icon", {
+    attrs: {
+      color: "primary"
+    }
+  }, [_vm._v("mdi-broom")]), _vm._v("\n        Limpiar cache\n    ")], 1)], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -1032,10 +1036,10 @@ render._withStripped = true;
 
 /***/ }),
 
-/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/Tools/ModoTema.vue?vue&type=template&id=740dbd11&":
-/*!***********************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/Tools/ModoTema.vue?vue&type=template&id=740dbd11& ***!
-  \***********************************************************************************************************************************************************************************************************************************************/
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/Tools/ModoTema.vue?vue&type=template&id=740dbd11&scoped=true&":
+/*!***********************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/Tools/ModoTema.vue?vue&type=template&id=740dbd11&scoped=true& ***!
+  \***********************************************************************************************************************************************************************************************************************************************************/
 /*! exports provided: render, staticRenderFns */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
@@ -1052,6 +1056,7 @@ var render = function render() {
       tile: ""
     }
   }, [_c("v-card-text", [_c("v-switch", {
+    staticClass: "mt-1 custom-checkbox",
     attrs: {
       dense: "",
       "hide-details": "auto",
@@ -1797,7 +1802,6 @@ var render = function render() {
     staticClass: "drawer",
     staticStyle: {
       height: "calc(100%) !important",
-      width: "265px",
       "background-color": "#124A71"
     },
     attrs: {
@@ -1898,15 +1902,17 @@ var render = function render() {
           return [_c("v-list-item-content", {
             staticStyle: {
               "margin-left": "-10px",
-              "margin-right": "-20px"
+              "margin-right": "-40px",
+              "padding-right": "10px !important"
             }
           }, [_c("v-list-item-title", {
             staticClass: "v-list-item-title",
             style: {
-              marginRight: "-10px",
               color: _vm.isActiveGroup(grupo) ? "#fff" : "#fff",
               fontFamily: "Roboto, sans-serif",
-              fontSize: "1rem" // Cyan claro cuando está activo, blanco cuando está inactivo
+              fontSize: "1rem",
+              display: "inline-block",
+              maxWidth: "100%"
             }
           }, [_vm._v("\n            " + _vm._s(grupo.title) + " ")])], 1)];
         },
@@ -2005,11 +2011,13 @@ var render = function render() {
       },
       expression: "_rightDrawer"
     }
-  }, [_c("v-list", [_c("v-list-item", [_c("v-list-item-title", [_vm._v("CONFIGURACION")])], 1), _vm._v(" "), _c("v-divider", {
+  }, [_c("v-list", [_c("v-list-item", [_c("v-list-item-title", [_c("v-icon", {
+    attrs: {
+      left: ""
+    }
+  }, [_vm._v("mdi-cog")]), _vm._v("CONFIGURACIÓN")], 1)], 1), _vm._v(" "), _c("v-divider", {
     staticClass: "ma-0"
   }), _vm._v(" "), _c("ZoomPicker"), _vm._v(" "), _c("v-divider", {
-    staticClass: "ma-0"
-  }), _vm._v(" "), _c("v-divider", {
     staticClass: "ma-0"
   }), _vm._v(" "), _c("ModoTema"), _vm._v(" "), _c("v-divider", {
     staticClass: "ma-0"
@@ -2130,6 +2138,25 @@ render._withStripped = true;
 
 /***/ }),
 
+/***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/Tools/ModoTema.vue?vue&type=style&index=0&id=740dbd11&scoped=true&lang=css&":
+/*!********************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/Tools/ModoTema.vue?vue&type=style&index=0&id=740dbd11&scoped=true&lang=css& ***!
+  \********************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+exports = module.exports = __webpack_require__(/*! ../../../../node_modules/css-loader/lib/css-base.js */ "./node_modules/css-loader/lib/css-base.js")(false);
+// imports
+
+
+// module
+exports.push([module.i, "\n.custom-checkbox[data-v-740dbd11] .v-label {\n    margin-bottom: 0 !important;\n}\n", ""]);
+
+// exports
+
+
+/***/ }),
+
 /***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/layouts/Clock.vue?vue&type=style&index=0&id=6693475a&scoped=true&lang=css&":
 /*!********************************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/layouts/Clock.vue?vue&type=style&index=0&id=6693475a&scoped=true&lang=css& ***!
@@ -2161,7 +2188,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\n.drawer-open[data-v-533aa8e0] {\r\n    margin-left: 9px; /* Margen cuando la barra lateral está abierta */\n}\n.drawer-closed[data-v-533aa8e0] {\r\n    margin-left: 0; /* Sin margen cuando la barra lateral está cerrada */\n}\n.custom-app-bar[data-v-533aa8e0] {\r\n  position: absolute;\r\n  background-size: cover;\r\n  background-position: top;\n}\n.custom-app-bar[data-v-533aa8e0]::before {\r\n  content: '';\r\n  position: absolute;\r\n  top: 0;\r\n  left: 0;\r\n  right: 0;\r\n  bottom: 0;\r\n  /* background-image: url('/img/navidad.webp'); */\r\n  background-size: cover;\r\n  background-position: top;\r\n  opacity: 0.8; /* Opacidad de la imagen (0 es completamente transparente, 1 es completamente opaco) */\r\n  z-index: -1; /* Asegura que la imagen esté detrás del contenido */\n}\n.v-enter-active[data-v-533aa8e0],\r\n.v-leave-active[data-v-533aa8e0] {\r\n    transition: opacity 0.3s;\n}\n.v-enter[data-v-533aa8e0],\r\n.v-leave-to[data-v-533aa8e0]\r\n\r\n/* .fade-leave-active below version 2.1.8 */\r\n    {\r\n    opacity: 0;\n}\n#footer-wrapper *[data-v-533aa8e0] {\r\n    display: none;\n}\n#footer-wrapper:hover *[data-v-533aa8e0] {\r\n    display: block;\n}\n.footer[data-v-533aa8e0] {\r\n    position: fixed; /* Mantiene el footer fijo en la parte inferior */\r\n    bottom: 0; /* Ancla el footer al fondo */\r\n    left: 0; /* Alinea el footer con el borde izquierdo */\r\n    width: 100%; /* Asegura que el footer ocupe todo el ancho */\r\n    background-color: #f9f9f9; /* Color de fondo del footer */\r\n    border-top: 1px solid #ddd; /* Borde superior opcional */\r\n    z-index: 10; /* Asegura que el footer esté detrás del contenido principal y el menú */\r\n    padding: 1rem; /* Opcional: Añade relleno para una mejor apariencia */\r\n    padding: 0.2rem; /* Reduce el relleno para hacer el footer más delgado */\r\n    height: 35px; /* Ajusta la altura para hacerlo más delgado */\r\n    line-height: 4px; /* Ajusta el alineamiento del texto dentro del footer */\n}\n.footer-image[data-v-533aa8e0] {\r\n    margin-top: -1rem; /* Ajusta este valor para mover las imágenes más arriba */\n}\r\n\r\n /*  .v-navigation-drawer {\r\n    z-index: 20;\r\n    position: absolute;\r\n\r\n}*/\r\n", ""]);
+exports.push([module.i, "\r\n/* .drawer-open {\r\n    margin-left: 9px; /* Margen cuando la barra lateral está abierta \r\n} */\n.drawer-closed[data-v-533aa8e0] {\r\n    margin-left: 0; /* Sin margen cuando la barra lateral está cerrada */\n}\n.custom-app-bar[data-v-533aa8e0] {\r\n  position: absolute;\r\n  background-size: cover;\r\n  background-position: top;\n}\n.custom-app-bar[data-v-533aa8e0]::before {\r\n  content: '';\r\n  position: absolute;\r\n  top: 0;\r\n  left: 0;\r\n  right: 0;\r\n  bottom: 0;\r\n  /* background-image: url('/img/navidad.webp'); */\r\n  background-size: cover;\r\n  background-position: top;\r\n  opacity: 0.8; /* Opacidad de la imagen (0 es completamente transparente, 1 es completamente opaco) */\r\n  z-index: -1; /* Asegura que la imagen esté detrás del contenido */\n}\n.v-enter-active[data-v-533aa8e0],\r\n.v-leave-active[data-v-533aa8e0] {\r\n    transition: opacity 0.3s;\n}\n.v-enter[data-v-533aa8e0],\r\n.v-leave-to[data-v-533aa8e0]\r\n\r\n/* .fade-leave-active below version 2.1.8 */\r\n    {\r\n    opacity: 0;\n}\n#footer-wrapper *[data-v-533aa8e0] {\r\n    display: none;\n}\n#footer-wrapper:hover *[data-v-533aa8e0] {\r\n    display: block;\n}\n.footer[data-v-533aa8e0] {\r\n    position: fixed; /* Mantiene el footer fijo en la parte inferior */\r\n    bottom: 0; /* Ancla el footer al fondo */\r\n    left: 0; /* Alinea el footer con el borde izquierdo */\r\n    width: 100%; /* Asegura que el footer ocupe todo el ancho */\r\n    background-color: #f9f9f9; /* Color de fondo del footer */\r\n    border-top: 1px solid #ddd; /* Borde superior opcional */\r\n    z-index: 10; /* Asegura que el footer esté detrás del contenido principal y el menú */\r\n    padding: 1rem; /* Opcional: Añade relleno para una mejor apariencia */\r\n    padding: 0.2rem; /* Reduce el relleno para hacer el footer más delgado */\r\n    height: 35px; /* Ajusta la altura para hacerlo más delgado */\r\n    line-height: 4px; /* Ajusta el alineamiento del texto dentro del footer */\n}\n.footer-image[data-v-533aa8e0] {\r\n    margin-top: -1rem; /* Ajusta este valor para mover las imágenes más arriba */\n}\r\n\r\n /*  .v-navigation-drawer {\r\n    z-index: 20;\r\n    position: absolute;\r\n\r\n}*/\r\n", ""]);
 
 // exports
 
@@ -2222,6 +2249,36 @@ exports.push([module.i, "\n.snow-container[data-v-a5b554ae] {\n  position: absol
 
 // exports
 
+
+/***/ }),
+
+/***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/Tools/ModoTema.vue?vue&type=style&index=0&id=740dbd11&scoped=true&lang=css&":
+/*!************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/Tools/ModoTema.vue?vue&type=style&index=0&id=740dbd11&scoped=true&lang=css& ***!
+  \************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+
+var content = __webpack_require__(/*! !../../../../node_modules/css-loader??ref--6-1!../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../node_modules/postcss-loader/src??ref--6-2!../../../../node_modules/vue-loader/lib??vue-loader-options!./ModoTema.vue?vue&type=style&index=0&id=740dbd11&scoped=true&lang=css& */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/Tools/ModoTema.vue?vue&type=style&index=0&id=740dbd11&scoped=true&lang=css&");
+
+if(typeof content === 'string') content = [[module.i, content, '']];
+
+var transform;
+var insertInto;
+
+
+
+var options = {"hmr":true}
+
+options.transform = transform
+options.insertInto = undefined;
+
+var update = __webpack_require__(/*! ../../../../node_modules/style-loader/lib/addStyles.js */ "./node_modules/style-loader/lib/addStyles.js")(content, options);
+
+if(content.locals) module.exports = content.locals;
+
+if(false) {}
 
 /***/ }),
 
@@ -2522,9 +2579,11 @@ __webpack_require__.r(__webpack_exports__);
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _ModoTema_vue_vue_type_template_id_740dbd11___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./ModoTema.vue?vue&type=template&id=740dbd11& */ "./resources/js/components/Tools/ModoTema.vue?vue&type=template&id=740dbd11&");
+/* harmony import */ var _ModoTema_vue_vue_type_template_id_740dbd11_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./ModoTema.vue?vue&type=template&id=740dbd11&scoped=true& */ "./resources/js/components/Tools/ModoTema.vue?vue&type=template&id=740dbd11&scoped=true&");
 /* harmony import */ var _ModoTema_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./ModoTema.vue?vue&type=script&lang=js& */ "./resources/js/components/Tools/ModoTema.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+/* empty/unused harmony star reexport *//* harmony import */ var _ModoTema_vue_vue_type_style_index_0_id_740dbd11_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./ModoTema.vue?vue&type=style&index=0&id=740dbd11&scoped=true&lang=css& */ "./resources/js/components/Tools/ModoTema.vue?vue&type=style&index=0&id=740dbd11&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
 
 
 
@@ -2532,13 +2591,13 @@ __webpack_require__.r(__webpack_exports__);
 
 /* normalize component */
 
-var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
   _ModoTema_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
-  _ModoTema_vue_vue_type_template_id_740dbd11___WEBPACK_IMPORTED_MODULE_0__["render"],
-  _ModoTema_vue_vue_type_template_id_740dbd11___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  _ModoTema_vue_vue_type_template_id_740dbd11_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _ModoTema_vue_vue_type_template_id_740dbd11_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
   false,
   null,
-  null,
+  "740dbd11",
   null
   
 )
@@ -2564,19 +2623,35 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
-/***/ "./resources/js/components/Tools/ModoTema.vue?vue&type=template&id=740dbd11&":
-/*!***********************************************************************************!*\
-  !*** ./resources/js/components/Tools/ModoTema.vue?vue&type=template&id=740dbd11& ***!
-  \***********************************************************************************/
+/***/ "./resources/js/components/Tools/ModoTema.vue?vue&type=style&index=0&id=740dbd11&scoped=true&lang=css&":
+/*!*************************************************************************************************************!*\
+  !*** ./resources/js/components/Tools/ModoTema.vue?vue&type=style&index=0&id=740dbd11&scoped=true&lang=css& ***!
+  \*************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_ModoTema_vue_vue_type_style_index_0_id_740dbd11_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/style-loader!../../../../node_modules/css-loader??ref--6-1!../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../node_modules/postcss-loader/src??ref--6-2!../../../../node_modules/vue-loader/lib??vue-loader-options!./ModoTema.vue?vue&type=style&index=0&id=740dbd11&scoped=true&lang=css& */ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/Tools/ModoTema.vue?vue&type=style&index=0&id=740dbd11&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_ModoTema_vue_vue_type_style_index_0_id_740dbd11_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_ModoTema_vue_vue_type_style_index_0_id_740dbd11_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_ModoTema_vue_vue_type_style_index_0_id_740dbd11_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_ModoTema_vue_vue_type_style_index_0_id_740dbd11_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+
+
+/***/ }),
+
+/***/ "./resources/js/components/Tools/ModoTema.vue?vue&type=template&id=740dbd11&scoped=true&":
+/*!***********************************************************************************************!*\
+  !*** ./resources/js/components/Tools/ModoTema.vue?vue&type=template&id=740dbd11&scoped=true& ***!
+  \***********************************************************************************************/
 /*! exports provided: render, staticRenderFns */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_ModoTema_vue_vue_type_template_id_740dbd11___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/babel-loader/lib??ref--4-0!../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../node_modules/vue-loader/lib??vue-loader-options!./ModoTema.vue?vue&type=template&id=740dbd11& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/Tools/ModoTema.vue?vue&type=template&id=740dbd11&");
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_ModoTema_vue_vue_type_template_id_740dbd11___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_ModoTema_vue_vue_type_template_id_740dbd11_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/babel-loader/lib??ref--4-0!../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../node_modules/vue-loader/lib??vue-loader-options!./ModoTema.vue?vue&type=template&id=740dbd11&scoped=true& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/Tools/ModoTema.vue?vue&type=template&id=740dbd11&scoped=true&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_ModoTema_vue_vue_type_template_id_740dbd11_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"]; });
 
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_ModoTema_vue_vue_type_template_id_740dbd11___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_ModoTema_vue_vue_type_template_id_740dbd11_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
 
 
 

@@ -12,6 +12,7 @@ use App\SIGH\Models\Maestra\TipoServicio;
 use Modules\CentroQuirurgico\Models\HojaGrafica;
 use Modules\CentroQuirurgico\Models\Programacion;
 use Modules\CentroQuirurgico\Models\RecetaGeneral;
+use Modules\CentroQuirurgico\Models\ReporteCirujano;
 use Modules\CentroQuirurgico\Models\ReporteAnestesiologo;
 use Modules\CentroQuirurgico\Models\AnestesiologoProfesional;
 use Modules\CentroQuirurgico\Http\Resources\ProgramacionResource;
@@ -50,7 +51,11 @@ class ReporteAnestesiologoController extends Controller
             return new ReporteAnestesiologoResource($anestesiologo);
         } catch (\Exception $e) {
             DB::rollBack();
-            return response()->json($e->getMessage(), 500);
+            return response()->json([
+                'error' => true,
+                'message' => $e->getMessage()
+            ], 400); // Puedes usar 400 (Bad Request) o 422
+            //  return response()->json($e->getMessage(), 500);
         }
     }
 
@@ -113,6 +118,7 @@ class ReporteAnestesiologoController extends Controller
             'enfermeras',
             'tecnicos',
             'notasQuirurgicas',
+            'programacion.reporteCirujano',
         );
         // $reporteAnestesiologo->load('programacion.reporteCirujano.reporteCirujanoDiagnosticos', 'anestesiologoProcedimientos', 'tipoAnestesia', 'cirujanos', 'anestesiologos', 'enfermeras', 'tecnicos', 'notasQuirurgicas');
         $view = view('centroquirurgico::reports.reporte-anestesiologo', compact('reporteAnestesiologo'))->render();
@@ -161,11 +167,8 @@ class ReporteAnestesiologoController extends Controller
             ->value('IdRecetaGeneral');
 
         // if (!$recetaGeneralId) {
-        //     return response()->json(['error' => 'No hay registro de monitoreo (Signos vitales y Medicamentos).'], 404);
+        //     return response()->json(['mensaje' => 'No hay registro de monitoreo (Signos vitales y Medicamentos).'], 404);
         // }
-        if (!$recetaGeneralId) {
-            return response()->json(['mensaje' => 'No hay registro de monitoreo (Signos vitales y Medicamentos).'], 404);
-        }
 
         // Cargar el modelo RecetaGeneral usando Route Model Binding
         $recetaData = RecetaGeneral::with('cabecerasReceta.detalles.detallesDosis', 'cabecerasReceta.detalles.detallesDosis.item')
@@ -200,7 +203,7 @@ class ReporteAnestesiologoController extends Controller
         $pdf = SnappyPdf::loadHTML(implode('<div style="page-break-after: always;"></div>', $views));
         $pdf->setOption('page-size', 'A4');
         $pdf->setOption('margin-top', '8mm');
-        $pdf->setOption('margin-left', '8mm');
+        $pdf->setOption('margin-left', '7mm');
         $pdf->setOption('margin-right', '8mm');
         $pdf->setOption('margin-bottom', '0mm');
         $pdf->setOption('footer-html', '<div></div>');
@@ -230,6 +233,8 @@ class ReporteAnestesiologoController extends Controller
         DB::beginTransaction();
         try {
             $reporteAnestesiologo = ReporteAnestesiologo::where('IdReporteAnestesiologo', $request->IdReporteAnestesiologo)->first();
+            $reporteAnestesiologo->saveDiagnosticos($request->Diagnosticos);
+            $reporteAnestesiologo->saveProcedimientos($request->Procedimientos);
             $reporteAnestesiologo->IdTipoAnestesiaAplicada = $request->IdTipoAnestesiaAplicada;
             $reporteAnestesiologo->Induccion = $request->Induccion;
             $reporteAnestesiologo->Mantenimiento = $request->Mantenimiento;
@@ -301,5 +306,18 @@ class ReporteAnestesiologoController extends Controller
             DB::rollBack();
             return response()->json(['error' => $e->getMessage()], 500);
         }
+    }
+    public function ultimafecha()
+    {
+        $ReporteCirujano = ReporteCirujano::orderBy('IdReporteCirujano', 'desc')->first();
+        if ($ReporteCirujano) {
+            return response()->json([
+                'msje' => "Registro actualizado",
+                'data' =>  $ReporteCirujano,
+            ]);
+        }
+        return response()->json([
+            'msje' => 'No se encontró el registro',
+        ]);
     }
 }

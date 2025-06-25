@@ -20,6 +20,7 @@ use Modules\Enfermeria\Models\NocResultado;
 use Modules\Enfermeria\Models\NicIntervencion;
 use App\SIGH\Models\Maestra\CondicionOcupacion;
 use App\SIGH\Models\Maestra\DocIdentidad;
+use App\SIGH\Models\Maestra\GradoInstruccion;
 use Modules\Enfermeria\Models\NandaDiagnostico;
 use Modules\Enfermeria\Models\BalanceHidricoParametro;
 use Modules\Enfermeria\Models\CampoSubEscala;
@@ -27,6 +28,10 @@ use Modules\Enfermeria\Models\EscalaCrud;
 use Modules\Enfermeria\Models\SubEscala;
 use Modules\Enfermeria\Models\Turno;
 use Modules\Enfermeria\Models\ValorCampo;
+use Modules\Obstetricia\Models\Extremidades;
+use Modules\Obstetricia\Models\GradoEncajamiento;
+use Modules\Obstetricia\Models\Liquido;
+use Modules\Obstetricia\Models\Olor;
 
 class CommonController extends Controller
 {
@@ -68,7 +73,7 @@ class CommonController extends Controller
         return response()->json($data);
 
 
-        $data['NandaDominios'] = NandaDominio::all()->map(function($item) {
+        $data['NandaDominios'] = NandaDominio::all()->map(function ($item) {
             return [
                 $item->IdDominio,
                 $item->Nombre,
@@ -76,7 +81,7 @@ class CommonController extends Controller
             ];
         });
 
-        $data['NandaClases'] = NandaClase::all()->map(function($item) {
+        $data['NandaClases'] = NandaClase::all()->map(function ($item) {
             return [
                 $item->IdClase,
                 $item->IdDominio,
@@ -85,7 +90,7 @@ class CommonController extends Controller
             ];
         });
 
-        $data['NandaDiagnosticos'] = NandaDiagnostico::all()->map(function($item) {
+        $data['NandaDiagnosticos'] = NandaDiagnostico::all()->map(function ($item) {
             return [
                 $item->IdDiagnostico,
                 $item->IdClase,
@@ -94,7 +99,7 @@ class CommonController extends Controller
             ];
         });
 
-        $data['NocDominios'] = NocDominio::all()->map(function($item) {
+        $data['NocDominios'] = NocDominio::all()->map(function ($item) {
             return [
                 $item->IdDominio,
                 $item->Nombre,
@@ -102,7 +107,7 @@ class CommonController extends Controller
             ];
         });
 
-        $data['NocClases'] = NocClase::all()->map(function($item) {
+        $data['NocClases'] = NocClase::all()->map(function ($item) {
             return [
                 $item->IdClase,
                 $item->IdDominio,
@@ -112,7 +117,7 @@ class CommonController extends Controller
             ];
         });
 
-        $data['NocResultados'] = NocResultado::all()->map(function($item) {
+        $data['NocResultados'] = NocResultado::all()->map(function ($item) {
             return [
                 $item->IdResultado,
                 $item->IdClase,
@@ -121,7 +126,7 @@ class CommonController extends Controller
             ];
         });
 
-        $data['NicCampos'] = NicCampo::all()->map(function($item) {
+        $data['NicCampos'] = NicCampo::all()->map(function ($item) {
             return [
                 $item->IdCampo,
                 $item->Nombre,
@@ -129,7 +134,7 @@ class CommonController extends Controller
             ];
         });
 
-        $data['NicClases'] = NicClase::all()->map(function($item) {
+        $data['NicClases'] = NicClase::all()->map(function ($item) {
             return [
                 $item->IdClase,
                 $item->IdCampo,
@@ -139,7 +144,7 @@ class CommonController extends Controller
             ];
         });
 
-        $data['NicIntervenciones'] = NicIntervencion::all()->map(function($item) {
+        $data['NicIntervenciones'] = NicIntervencion::all()->map(function ($item) {
             return [
                 $item->IdIntervencion,
                 $item->IdClase,
@@ -168,12 +173,12 @@ class CommonController extends Controller
     {
         $parametros = [];
         $bhParametros = BalanceHidricoParametro::where('Tipo', BalanceHidricoParametro::EGRESO)->get();
-        $addParam = function($codigo, $editable=null) use ($bhParametros, &$parametros) {
+        $addParam = function ($codigo, $editable = null) use ($bhParametros, &$parametros) {
             $item = $bhParametros->where('Codigo', $codigo)->first();
             $parametros[] = [
                 'Codigo' => $item->Codigo,
                 'Descripcion' => $item->Nombre,
-                'Editable' => $editable===null? $item->Editable: $editable,
+                'Editable' => $editable === null ? $item->Editable : $editable,
             ];
         };
 
@@ -198,45 +203,73 @@ class CommonController extends Controller
         return response()->json(['data' => $data]);
     }
 
-    public function getMetaRecienNacidosForm(){
+    public function getMetaRecienNacidosForm()
+    {
         $data['TipoCondicionRN'] = TipoCondicionRecienNacido::DisplaySelect();
         $data['TiposSexo'] = TipoSexo::DisplaySelect();
-        $data['TiposDocIdentidad'] = DocIdentidad::whereIn('IdDocIdentidad',[5,7])->DisplaySelect();
+        $data['TiposDocIdentidad'] = DocIdentidad::whereIn('IdDocIdentidad', [5, 7])->DisplaySelect();
         return response()->json($data);
     }
-    public function getMetaEscalas(){
+    public function getMetaEscalas()
+    {
         $data['escalasList'] = EscalaCrud::DisplaySelect();
         return response()->json($data);
     }
-    public function getMetaSubEscalas(){
+    public function getMetaSubEscalas()
+    {
         $data['subescalasList'] = SubEscala::DisplaySelect();
         return response()->json($data);
     }
-    public function getMetaCampos(){
+    public function getMetaCampos()
+    {
         $data['subescalaList'] = SubEscala::DisplaySelect();
         $subescalaSeleccionado = $this->form->Idsubescala ?? null;  // Asumimos que el tipo de área viene de la solicitud
         $data['camposList'] = CampoSubEscala::displaySelect($subescalaSeleccionado);
 
         return response()->json($data);
     }
-    public function getMetaValoresCampo(){
+    public function getMetaValoresCampo()
+    {
         $data['valoresCampoList'] = ValorCampo::DisplaySelect();
         return response()->json($data);
     }
 
-    public function getMetaSubEscalasForm(Request $request) {
+    public function getMetaSubEscalasForm(Request $request)
+    {
         $escalaId = $request->input('escalaId'); // Obtener el ID de la escala desde la solicitud
         $data['subescalasList'] = SubEscala::where('IdEscala', $escalaId)->get(); // Filtrar por IdEscala
         return response()->json($data);
     }
-    public function getMetaCamposForm(Request $request) {
+    public function getMetaCamposForm(Request $request)
+    {
         $subescalaId = $request->input('subescalaId'); // Obtener el ID de la subescala desde la solicitud
         $data['camposList'] = CampoSubEscala::where('IdSubescala', $subescalaId)->get(); // Filtrar por IdSubescala
         return response()->json($data);
     }
-    public function getMetaValoresCampoForm(Request $request) {
+    public function getMetaValoresCampoForm(Request $request)
+    {
         $campoId = $request->input('campoId'); // Obtener el ID del campo desde la solicitud
         $data['valoresCampoList'] = ValorCampo::where('IdCampo', $campoId)->get(); // Filtrar por IdCampo
         return response()->json($data);
+    }
+    private function getMetaGradoEncajamientoForm(Request $request)
+    {
+        $meta['gradosEncajamiento'] = GradoEncajamiento::displaySelect();
+        return response()->json($meta);
+    }
+    private function getMetaLiquidoForm(Request $request)
+    {
+        $meta['liquido'] = Liquido::displaySelect();
+        return response()->json($meta);
+    }
+    private function getMetaOlorForm(Request $request)
+    {
+        $meta['olor'] = Olor::displaySelect();
+        return response()->json($meta);
+    }
+      private function getMetaExtremidadesForm(Request $request)
+    {
+        $meta['extremidades'] = Extremidades::displaySelect();
+        return response()->json($meta);
     }
 }

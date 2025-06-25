@@ -13,6 +13,10 @@ Route::prefix('obstetricia')->group(function() {
    // Route::get('print/{solicitud}', 'AtencionController@print');
   //  Route::get('reportes-anestesiologicos/{reporteAnestesiologo}/reporte', [AtencionController::class, 'report']);
     Route::get('atenciones/{reporteConsentimiento}/report', 'AtencionController@report');
+    Route::get('atenciones/{reporteConsentimientoDocencia}/reportDocencia', 'AtencionController@reportDocencia');
+    Route::get('atenciones/{reporteConsentimientoParto}/reportParto', 'AtencionController@reportParto');
+    Route::get('atenciones/{reporteConsentimientoImplantes}/reportImplantes', 'AtencionController@reportImplantes');
+    Route::get('atenciones/{reportePartoEutocico}/reportPartoEutocico', 'AtencionController@reportPartoEutocico');
 
 
     Route::apiResource('atenciones', 'AtencionController')->only(['index', 'show'])->parameters(['atenciones' => 'atencion']);
@@ -25,6 +29,9 @@ Route::prefix('obstetricia')->group(function() {
     Route::apiResource('notas-enfermeria', 'NotaEnfermeriaController')->parameters([
         'notas-enfermeria' => 'notaEnfermeria'
     ]);
+    // Route::apiResource('notas-obstetricia', 'NotaEnfermeriaController')->parameters([
+    //     'notas-obstetricia' => 'notaobstetricia'
+    // ]);
 
     Route::get('/index', 'CamasController@index');
     Route::get('/show/{id}', 'CamasController@show');
@@ -41,6 +48,7 @@ Route::prefix('obstetricia')->group(function() {
     // Route::get('notas-enfermeria/cerrar-nota/{id}/{fecha}/{hora}/{idmedico}', 'NotaEnfermeriaController@cerrarestadonota');
     Route::post('notas-enfermeria/cerrar-nota/', 'NotaEnfermeriaController@cerrarestadonota');
     Route::post('saveanamnesis', 'NotaEnfermeriaController@saveAnamnesis');
+    Route::post('saveobjetivos', 'NotaEnfermeriaController@saveObjetivos');
     Route::get('fechaapertura/{idAtencion}', 'NotaEnfermeriaController@obtenerNotaEnfermeria');
     // Route::get('obtenerultimafecha_apertura', 'NotaEnfermeriaController@obtenerultimafecha_apertura');
     Route::get('obtenerultimafecha_apertura/{idAtencion}', 'NotaEnfermeriaController@obtenerultimafecha_apertura');

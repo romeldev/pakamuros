@@ -2,23 +2,22 @@
 
 namespace Modules\Topico\Http\Resources;
 
+use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Maestra\TipoServicio;
 use Illuminate\Http\Resources\Json\JsonResource;
-use Modules\Emergencia\Http\Resources\AtencionDiagnosticoResource;
-use Modules\Emergencia\Http\Resources\EstanciaResource;
+use Modules\ConsultaExterna\Http\Resources\EgresoResource;
+use Modules\ConsultaExterna\Http\Resources\AtencionDiagnosticoResource;
+use Modules\ConsultaExterna\Http\Resources\AtencionFuaResource;
+use Modules\ConsultaExterna\Http\Resources\AtencionHistoriaCeResource;
+use Modules\ConsultaExterna\Http\Resources\AtencionProcedimientoResource;
+use Modules\ConsultaExterna\Http\Resources\ConsultaResource;
 use Modules\Emergencia\Http\Resources\PacienteShowResource;
+use Modules\His\Http\Resources\OtraActividadResource;
 
 class AtencionShowResource extends JsonResource
 {
-    /**
-     * Transform the resource into an array.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return array
-     */
     public function toArray($request)
     {
-        // $emerHosp = $this->EmerHosp ? ($this->IdTipoServicio == TipoServicio::EMERGENCIA ? $this->EmerHosp->AtencionH : $this->EmerHosp->AtencionE) : null;
         return [
             'IdAtencion' => $this->IdAtencion,
             'IdPaciente' => $this->IdPaciente,
@@ -28,7 +27,9 @@ class AtencionShowResource extends JsonResource
             'IdServicioIngreso' => $this->IdServicioIngreso,
             'IdEstado' => $this->idEstadoAtencion,
             'IdEstadoCuenta' => $this->Cuenta->IdEstado,
+            'IdPuntoCargaSI' => $this->ServicioIngreso->PuntoCarga->IdPuntoCarga,
             'FechaHoraIngreso' => $this->FechaHoraIngreso,
+            'FechaHoraEgreso' => $this->FechaHoraEgreso,
             'IdMedicoIngreso' => $this->IdMedicoIngreso,
             'Edad' => $this->Edad,
             'IdTipoEdad' => $this->IdTipoEdad,
@@ -47,78 +48,40 @@ class AtencionShowResource extends JsonResource
             'IdSiaSis' => $this->DatosAdicionales->IdSiaSis,
             'CodigoEstablAdscripcion' => null,
 
-            // REFERENCIA
-            'IdTipoReferenciaOrigen' => $this->DatosAdicionales->IdTipoReferenciaOrigen,
-            'NroReferenciaOrigen' => $this->DatosAdicionales->NroReferenciaOrigen,
-            'IdEstablecimientoOrigen' => $this->DatosAdicionales->IdEstablecimientoOrigen,
-
             // Control
             'IdEspecialidad' => $this->IdEspecialidadMedico,
-            'EsObservacionEmergencia' => $this->ServicioIngreso->EsObservacionEmergencia,
-
-            // Causas externas de morvilidad
-            'IdCausaExternaMorbilidad' => $this->AtencionEmergencia->IdCausaExternaMorbilidad,
-            'IdLugarEvento' => $this->AtencionEmergencia->IdLugarEvento,
-            'IdTipoEvento' => $this->AtencionEmergencia->IdTipoEvento,
-            'IdSeguridad' => $this->AtencionEmergencia->IdSeguridad,
-            'IdRelacionAgresorVictima' => $this->AtencionEmergencia->IdRelacionAgresorVictima,
-            'IdClaseAccidente' => $this->AtencionEmergencia->IdClaseAccidente,
-            'IdTipoVehiculo' => $this->AtencionEmergencia->IdTipoVehiculo,
-            'IdTipoTransporte' => $this->AtencionEmergencia->IdTipoTransporte,
-            'IdUbicacionLesionado' => $this->AtencionEmergencia->IdUbicacionLesionado,
-            'IdPosicionLesionadoALAB' => $this->AtencionEmergencia->IdPosicionLesionadoALAB,
-            'IdGrupoOcupacionalALAB' => $this->AtencionEmergencia->IdGrupoOcupacionalALAB,
-            'IdTipoAgenteAGAN' => $this->AtencionEmergencia->IdTipoAgenteAGAN,
-
-            'CausaExternaMorbilidad' => $this->AtencionEmergencia->CausaExternaMorbilidad->Descripcion,
 
             // RELACIONES
             'TipoServicio' => $this->TipoServicio->Descripcion,
             'Origen' => $this->origen->Descripcion,
             'ServicioIngreso' => $this->ServicioIngreso->Nombre,
             'MedicoIngreso' => needle($this->medicoIngreso->empleado)->ApellidosNombres,
-            'Gravedad' => $this->gravedad->Descripcion,
-            'EstablecimientoOrigen' => $this->DatosAdicionales->EstablecimientoOrigen->Nombre,
             'FuenteFinanciamiento' => $this->fuenteFinanciamiento->Descripcion,
             'TipoFinanciamiento' => $this->tipoFinanciamiento->Descripcion,
-            'TipoReferenciaOrigen' => $this->DatosAdicionales->TipoReferenciaOrigen->Descripcion,
             'CodigoAsegurado' => $this->DatosAdicionales->SisFiliacion->CodigoAsegurado,
-
+            'IdFua' => $this->Fua->IdFua?? null,
+            'RegistraCondicionMaterna' => $this->ServicioIngreso->RegistraCondicionMaterna,
+            'IdEstadoFua' => $this->Fua->IdEstado?? null,
             'EstadoCuenta' => $this->Cuenta->Estado->Descripcion,
             'EstadoCuentaColor' => $this->Cuenta->Estado->Color,
-
-            'Estancias' => EstanciaResource::collection($this->Estancias->sortByDesc('Secuencia')),
+            'Fua' => new AtencionFuaResource($this->Fua),
 
             'Paciente' => new PacienteShowResource($this->Paciente),
-
+            'IdTipoCondicionAlEstab' => $this->IdTipoCondicionALEstab? : Paciente::calCondEstab($this->IdPaciente, $this->FechaHoraIngreso, $this->IdAtencion),
+            'IdTipoCondicionAlServicio' => $this->IdTipoCondicionAlServicio ? : Paciente::calCondServ($this->IdPaciente, $this->FechaHoraIngreso, $this->IdAtencion, $this->IdServicioIngreso),
+            'Egreso' => new EgresoResource($this),
+            'Motivo' => $this->topicoMotivo->Motivo ?? null,
             'Diagnosticos' => AtencionDiagnosticoResource::collection($this->AtencionDiagnosticos),
+            'Procedimientos' => AtencionProcedimientoResource::collection($this->Procedimientos),
 
-            'Evoluciones' => $this->Evoluciones->map(function ($evolucion) {
-                return [
-                    'IdEvolucion' => $evolucion->IdEvolucion,
-                    'IdServicio' => $evolucion->IdServicio,
-                    'IdMedico' => $evolucion->IdMedico,
-                    'Fecha' => $evolucion->Fecha,
-                    'SecuenciaEstancia' => $evolucion->SecuenciaEstancia,
-                    'Medico' => $evolucion->Medico->Empleado->ApellidosNombres,
-                    'Prescripcion' => $evolucion->Prescripcion,
-                ];
-            })->sortByDesc('IdEvolucion')->values()->all(),
+            //OTRAS ACTIVIDADES HIS
+            'OtrasActividades' => OtraActividadResource::collection($this->OtrasActividades),
+            'HisProgramas'=> $this->ServicioIngreso->HisProgramas,
 
-            'EstanciaActual' => [
-                'Secuencia' => $this->EstanciaActual->Secuencia,
-                'IdServicio' => $this->EstanciaActual->IdServicio,
-                'IdCama' => $this->EstanciaActual->IdCama,
-                'LlegoAlServicio' => $this->EstanciaActual->LlegoAlServicio,
-                'Servicio' => $this->EstanciaActual->Servicio->Nombre,
-                'IdEstancia' => $this->EstanciaActual->IdEstanciaHospitalaria,
-            ],
-
-            // 'EmerHosp' => $emerHosp ? [
-            //     'Atencion' => $emerHosp->only(['IdAtencion','IdPaciente','FechaHoraIngreso','FechaHoraEgreso']),
-            //     'Estancias' => EstanciaResource::collection($emerHosp->Estancias->sortByDesc('Secuencia')),
-            //     //'Evoluciones' => EvolucionInfoResource::collection($emerHosp->Evoluciones)->sortByDesc('IdEvolucion')->values()->toArray(),
-            // ] : null
+            //para firma
+            'IdReporteTopico' => $this->ReporteTopico->Firmado? $this->ReporteTopico->IdDoc: null,
+            'ReporteTopico' => new ReporteTopicoResource($this),
+            'Consulta' => new ConsultaResource($this),
         ];
     }
 }

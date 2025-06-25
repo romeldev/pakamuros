@@ -154,7 +154,7 @@
                 <v-col cols="12" sm="2" md="2">
                     <v-select dense outlined
                         v-model="itemsPerPage"
-                        :items="[10, 25, 50, 100, 500]"
+                        :items="[10, 25, 50, 100]"
                         label="Ítems por página"
                         hide-details="auto"
                         @change="getData()"
@@ -187,7 +187,7 @@ export default {
 
             form: new Form({
                 // Fecha: this.$moment().format('YYYY-MM-DD'),
-                Fecha: null,
+                Fecha: this.$moment().format('YYYY-MM-DD'),
                 BuscarPor: 'NroCuenta',
                 BuscarTexto: null,
                 IdServicio: null,

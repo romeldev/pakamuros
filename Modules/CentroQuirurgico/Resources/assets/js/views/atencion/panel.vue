@@ -6,18 +6,14 @@
                     <v-btn icon small class="mr-2" dark title="Volver" @click="$router.go(-1)">
                         <v-icon>mdi-arrow-left-bold</v-icon>
                     </v-btn>
-
                     <v-chip class="custom-chip mr-3" small label title="cuenta" elevation="15">
                         <v-icon left>
                             mdi-cash
                         </v-icon>
                         <b>{{ atencion.IdCuenta }}</b>
                     </v-chip>
-
                     <span class="mr-3">{{ paciente.ApellidosNombres }}</span>
-
                     <span class="mr-3">({{ atencion.FuenteFinanciamiento }})</span>
-
                     <!-- <span>({{ atencion.ServicioIngreso }})</span> -->
                     <span>({{ atencion.ServicioEgreso }})</span>
                     <!-- <v-alert v-if="!atencion.Recibido" type="error" dense outlined border="left" class="my-2">
@@ -25,12 +21,9 @@
                         enfermería.
                     </v-alert> -->
                     <v-spacer></v-spacer>
-                    <v-chip v-if="!atencion.Recibido"  class="custom-chip mr-3 blinking-chip" label color="warning" text-color="black">
+                    <!-- <v-chip v-if="!atencion.Recibido"  class="custom-chip mr-3 blinking-chip" label color="warning" text-color="black">
                         ⚠️ <span class="big-text">¡Debe recibir al paciente!</span>
-                    </v-chip>
-
-
-
+                    </v-chip> -->
                     <v-spacer></v-spacer>
                     <v-btn icon small class="white--text" dark @click="navigateTo('emer.atencion.derivacion')">
                         <v-icon>mdi-swap-horizontal</v-icon>
@@ -38,63 +31,41 @@
                     <v-btn icon small class="white--text" dark @click="navigateTo('emer.atencion.egreso')">
                         <v-icon>mdi-door-open</v-icon>
                     </v-btn>
+                    
 
                 </v-col>
             </v-row>
         </v-card-subtitle>
-        <!-- 
-        <v-btn v-if="!$vuetify.breakpoint.smAndDown" :key="`btn-${key}`" @click="navigateTo(menu.path)">
-                    <span v-if="!$vuetify.breakpoint.smAndDown">{{ menu.text }}</span>
-                    <v-icon>{{ menu.icon }}</v-icon>
-                </v-btn> -->
-
         <!-- <v-bottom-navigation dense v-model="btnNav" color="cqx">
-            <template v-for="(menu, key) in menus">
-                <v-btn v-if="!$vuetify.breakpoint.smAndDown" :key="`btn-${key}`"
-                    :disabled="!is_recibido && ['cqx.atencion.anestesiologo', 'cqx.atencion.cirujano', 'cqx.atencion.enfermeria'].includes(menu.path)"
-                    @click="navigateTo(menu.path)">
-                    <span v-if="!$vuetify.breakpoint.smAndDown">{{ menu.text }}</span>
-                    <v-icon>{{ menu.icon }}</v-icon>
-                </v-btn>
-            </template>
-        </v-bottom-navigation> -->
-
-        <v-bottom-navigation dense v-model="btnNav" color="cqx">
             <template v-for="(menu, key) in menus">
                 <v-btn :key="`btn-${key}`"
                     :disabled="!is_recibido && ['cqx.atencion.anestesiologo', 'cqx.atencion.cirujano', 'cqx.atencion.enfermeria'].includes(menu.path)"
                     @click="navigateTo(menu.path)">
                     <v-icon>{{ menu.icon }}</v-icon>
-                    <!-- Solo mostrar texto si no estamos en pantallas pequeñas -->
+                    <span v-if="!$vuetify.breakpoint.smAndDown">{{ menu.text }}</span>
+                </v-btn>
+            </template>
+</v-bottom-navigation> -->
+        <v-bottom-navigation dense v-model="btnNav" color="cqx">
+            <template v-for="(menu, key) in menus">
+                <v-btn :key="`btn-${key}`"
+                    @click="navigateTo(menu.path)">
+                    <v-icon>{{ menu.icon }}</v-icon>
                     <span v-if="!$vuetify.breakpoint.smAndDown">{{ menu.text }}</span>
                 </v-btn>
             </template>
         </v-bottom-navigation>
-
         <v-card-text class="pt-3 px-3">
             <router-view />
         </v-card-text>
-
     </v-card>
 </template>
-
 <script>
+
 import { mapState } from 'vuex'
-//import Historial from '../../../../../../ConsultaExterna/Resources/assets/js/components/Consulta/Historial.vue';
-//import SignoVital from '../../components/ReporteAnestesiologo/SignoVitalForm.vue'
 import Recetas from '../../../../../../ConsultaExterna/Resources/assets/js/components/Receta/RecetaForm.vue';
-//import Estancia from  '../atencion/derivacion.vue'
-//import Laboratorio from  '../../components/Laboratorio/LaboratorioList.vue'
-//import Laboratorio from  '../../../../../../Emergencia/Resources/assets/js/components/Panel/'
-
-
-
-
-
 export default {
-
     components: {
-
         //   SignoVital,
         //  Estancia
         // Laboratorio
@@ -122,8 +93,6 @@ export default {
 
     mounted() {
         const id = this.$route.params.id;
-
-
         const menuIndex = this.menus.findIndex((menu) => menu.path === this.$router.currentRoute.name)
         this.btnNav = menuIndex || 0
         this.estanciasX = structuredClone(this.estancias)
@@ -152,7 +121,7 @@ export default {
 
             try {
                 await this.$store.dispatch('cqx/atencion/fetchData', IdAtencion);
-               // console.log("atencionpanel:", this.atencion);
+                // console.log("atencionpanel:", this.atencion);
 
                 this.IdCuenta = IdAtencion;
                 this.is_recibido = this.atencion.Recibido
@@ -171,18 +140,13 @@ export default {
                 this.$router.replace({ name: path })
             }
         },
-
-
-
     },
-
     computed: {
         ...mapState({
             atencion: (state) => state.cqx.atencion.data,
             paciente: (state) => state.cqx.atencion.data.Paciente || {},
             emerHosp: (state) => state.enfermeria.atencion.atencion.EmerHosp,
         }),
-
         tieneAlta() {
             return false
         },
@@ -194,7 +158,6 @@ export default {
             return (this.estanciasX || []).filter(estancia => estancia.TieneSignos > 0);
         }
     },
-
     watch: {
         '$route.params.id': {
             immediate: true,
@@ -241,21 +204,23 @@ export default {
     transform: translateY(-3px);
     box-shadow:
         0px 6px 12px rgba(187, 11, 11, 0.5),
-       
+
         inset 0px 2px 5px rgba(233, 71, 71, 0.3);
 }
+
 .blinking-chip {
-  animation: blink 1s infinite;
+    animation: blink 1s infinite;
 }
 
 @keyframes blink {
-  50% {
-    opacity: 0.5;
-  }
+    50% {
+        opacity: 0.5;
+    }
 }
 
 .big-text {
-  font-size: 1.1rem; /* Puedes subir a 1.3rem o más si quieres */
-  font-weight: bold;
+    font-size: 1.1rem;
+    /* Puedes subir a 1.3rem o más si quieres */
+    font-weight: bold;
 }
 </style>

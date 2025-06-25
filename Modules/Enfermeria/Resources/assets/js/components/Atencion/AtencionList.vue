@@ -93,9 +93,9 @@
                             <v-chip x-small dark v-else color="warning">Pediátrico</v-chip>
                         </template>
                         <template v-slot:[`item.actions`]="{ item }">
-                            <v-btn x-small rounded outlined color="info"
+                            <v-btn title="Atender" color="info" icon
                                 @click="$router.push({ name: 'enfermeria.atencion.index', params: { id: item.IdAtencion } })">
-                                Atención
+                                <v-icon>mdi-arrow-right-drop-circle</v-icon>
                             </v-btn>
 
                             <v-menu offset-y>
@@ -105,55 +105,31 @@
                                     </v-btn>
                                 </template>
                                 <v-list dense>
-                                    <v-list-item @click="$refs.Nacimientos.open( item )"> <!-- v-if="$canItem('EstadoCuenta', 'Modificar')" -->
+                                    <!-- <v-list-item @click="$refs.Nacimientos.open( item )"> <!-- v-if="$canItem('EstadoCuenta', 'Modificar')" -->
                                         <v-list-item-title>
                                             <v-icon small left>mdi-baby</v-icon>
                                             Nacimientos
                                         </v-list-item-title>
-                                    </v-list-item>
-                                    <v-list-item @click="generatePapeleta(item)" :disabled="!item.TieneAlta"> <!-- v-if="item.TieneAlta" Opcion -->
+                                    </v-list-item> -->
+                                    <!-- <v-list-item @click="generatePapeleta(item)" :disabled="!item.TieneAlta"> 
                                         <v-list-item-title class="success--text">
                                             <v-icon small class="success--text" left>mdi-file-document-arrow-right-outline</v-icon>
                                             Papeleta
                                         </v-list-item-title>
-                                    </v-list-item>
-                                    <v-list-item @click="generateHistoria(item)" :disabled="!item.TieneAlta">
+                                    </v-list-item> -->
+                                    <!-- <v-list-item @click="generateHistoria(item)" :disabled="!item.TieneAlta">
                                         <v-list-item-title class="error--text">
                                             <v-icon small class="error--text" left>mdi-file-account-outline</v-icon>
                                             Historia
                                         </v-list-item-title>
-                                    </v-list-item>
-                                    <v-list-item @click="generateEpicrisis(item)" :disabled="!item.TieneAlta">
+                                    </v-list-item> -->
+                                    <!-- <v-list-item @click="generateEpicrisis(item)" :disabled="!item.TieneAlta">
                                         <v-list-item-title class="warning--text">
                                             <v-icon small class="warning--text" left>mdi-file-replace-outline</v-icon>
                                             Epicrisis
                                         </v-list-item-title>
-                                    </v-list-item>
-                                    <v-list-item :disabled="item.TieneAlta">
-                                        <v-list-item-title v-if="item.Estancias.length < 2" @click="generateBrazalete(item)" class="cyan--text">
-                                            <v-icon small class="cyan--text" left>mdi-printer</v-icon>
-                                            Brazalate
-                                        </v-list-item-title>
-                                        <v-menu bottom offset-x open-on-hover v-else>
-                                            <template v-slot:activator="{ on, attrs }">
-                                                <v-list-item v-bind="attrs" v-on="on" class="pl-0" :disabled="item.TieneAlta">
-                                                    <v-list-item-title class="cyan--text">
-                                                        <v-icon small class="cyan--text" left>mdi-watch</v-icon>
-                                                        Brazalate
-                                                    </v-list-item-title>
-                                                </v-list-item>
-                                            </template>
-                                            <v-list dense>
-                                                <v-list-item v-for="(row, index) in item.Estancias" :key="index"
-                                                    @click="generateBrazalete(item, row.IdEstancia)">
-                                                    <v-list-item-title class="primary--text">
-                                                        <v-icon small left class="primary--text">mdi-printer</v-icon>
-                                                        {{ row.Servicio }}
-                                                    </v-list-item-title>
-                                                </v-list-item>
-                                            </v-list>
-                                        </v-menu>
-                                    </v-list-item>
+                                    </v-list-item> -->
+                      
                                 </v-list>
                             </v-menu>
 
@@ -194,7 +170,7 @@ export default {
 
             form: new Form({
                 // Fecha: this.$moment().format('YYYY-MM-DD'),
-                Fecha: null,
+                Fecha: this.$moment().format('YYYY-MM-DD'),
                 BuscarPor: 'NroCuenta',
                 SoloSinEgreso: '1',
                 BuscarTexto: null,
@@ -215,12 +191,12 @@ export default {
                 { text: 'N° Cuenta', value: 'IdCuentaAtencion', align: 'center' },
                 { text: 'Fecha Ingreso', value: 'FechaHoraIngreso', align: 'center' },
                 { text: 'Paciente', value: 'Paciente' },
-                { text: 'Fecha Nacimiento', value: 'FechaNac', align: 'center' },
-                { text: 'Tipo Paciente', value: 'TipoPaciente', align: 'center' },
+                // { text: 'Fecha Nacimiento', value: 'FechaNac', align: 'center' },
+                // { text: 'Tipo Paciente', value: 'TipoPaciente', align: 'center' },
                 { text: 'N° Archivo', value: 'NroHistoriaClinica', align: 'center' },
                 { text: 'N° Historia Clínica', value: 'NroDocumento', align: 'center' },
                 { text: 'Consultorio Actual', value: 'ServicioActual' },
-                { text: 'Llegó al Consultorio', value: 'LlegoAlServicio', align: 'center' },
+                { text: 'Atendido', value: 'LlegoAlServicio', align: 'center' },
                 // { text: 'Pago Consulta', value: 'text' },
                 // { text: 'Tipo Numeracion', value: 'TipoNumeracion' },
                 // { text: 'F.Egreso Adm', value: 'FechaEgresoAdministrativo' },

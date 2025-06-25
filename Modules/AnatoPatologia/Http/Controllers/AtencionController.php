@@ -15,66 +15,31 @@ class AtencionController extends Controller
     {
         $query = Atencion::with([
             'FuenteFinanciamiento',
-            // 'ServicioEgreso',
-            // 'Paciente.TipoNumeracion',
-            // 'Estancias.Servicio',
-            // 'Cuenta.Estado',
-            // 'Cuenta.UsuarioCrea',
-
         ])
-        // ->whereHas('FuenteFinanciamiento', function ($query) {
-        //     $query->where('IdFuenteFinanciamiento', 1); // Filtra las atenciones con FuenteFinanciamiento = 1
-        // })
         ->whereHas('cuenta', function ($query) {
             $query->whereHas('estado', function ($query) {
                 $query->where('IdEstado', '<>', 9);
             });
         })
-        // ->where(function ($query) {
-        //     $query->whereHas('recetas', function ($query) {
-        //         $query->where('IdPuntoCarga', 3); // Filtra recetas con IdPuntoCarga = 3
-        //     })
-        //     ->orWhereHas('servicioIngreso', function ($query) {
-        //         $query->where('IdServicio', 324); // Filtra atenciones con IdServicioIngreso = 324
-        //     });
-        // })
-        ->where(function ($query) {
-            $query->whereHas('solicitudesAnato') // 🔥 Si tiene solicitudes asociadas
-                  ->orWhereHas('servicioIngreso', function ($q) {
-                      $q->where('IdServicio', 324); // 🔥 O si su servicio ingreso es 324
-                  });
+        ->where(function ($q) {
+            $q->where('GeneraSolicitudAP', 1)
+            ->orWhereHas('servicioIngreso', function ($q) {
+                $q->where('EsAnatomiaPatologica', 1); // 🔥 Si su servicio ingreso es 324
+            });
         })
-        // ->where(function ($query) {
-        //     $query->whereHas('recetas', function ($query) {
-        //         $query->where('IdPuntoCarga', 3);
-        //     }, '>=', 2); // ✅ Filtra atenciones con 2 o más recetas con IdPuntoCarga = 3
-            // ->orWhereHas('servicioIngreso', function ($query) {
-            //     $query->where('IdServicio', 324);
-            // });
-        // })
-        // ->whereHas('recetas', function ($query) {
-        //     $query->where('IdPuntoCarga', 3); // Filtra solo las Atenciones con IdPuntoCarga = 3
-        // })
         ->when($request->IdTipoServicio, function($query) use($request) {
             $query->where('IdTipoServicio', $request->IdTipoServicio);
         }, function($query){
             $query->whereIn('IdTipoServicio', [TipoServicio::EMERGENCIA, TipoServicio::EMERGENCIA_OBS, TipoServicio::HOSPITALIZACION, TipoServicio::CONSULTA_EXTERNA]);
         })
-        //->where('IdTipoServicio', [2, 4]) //emergencia
         ->where('EsPacienteExterno', '<>', 1);
 
         $query->when($request->Fecha, function($query) use($request){
             return $query->whereDate('FechaIngreso', $request->Fecha);
         });
-        // $query->when($request->SoloSinEgreso==='1', function($q) {
-        //     $q->where('FechaEgreso');
-        // });
 
         $query->when($request->SoloSinEgreso === '1', function ($q) {
             $q->whereNull('FechaEgreso');
-        })
-        ->when($request->SoloSinEgreso === '0', function ($q) {
-            $q->whereNotNull('FechaEgreso');
         });
 
         $query->when($request->IdServicio, function($query) use($request){
@@ -117,25 +82,6 @@ class AtencionController extends Controller
 
     public function show(Atencion $atencion)
     {
-        // $atencion->load([
-        //     'Estancias',
-        //     'Estancias.Servicio',
-        //     'Estancias.Diagnostico',
-        //     'Estancias.MedicoRecibe.Empleado',
-        //     'Estancias.MedicoEnvia.Empleado',
-        //     'Estancias.Cama',
-        //     'Estancias.Cama.ServicioPropietario',
-        //     'Estancias.Cama.ServicioUbicacionActual',
-        //     'Estancias.Cama.TipoCama',
-        //     'Estancias.Cama.EstadoCama',
-
-        //     'AtencionDiagnosticos',
-        //     'AtencionDiagnosticos.Diagnostico',
-        //     'AtencionDiagnosticos.SubClasificacionDx',
-        //     'AtencionDiagnosticos.OrdenDx',
-
-        //     'Evoluciones.Medico.Empleado',
-        // ]);
         return new AtencionShowResource($atencion);
     }
 

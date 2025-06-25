@@ -2,18 +2,16 @@
     <v-card outlined>
         <v-card-subtitle class="d-flex py-2">
             <v-icon size="20" left>{{icon}}</v-icon>
-            {{ title }}
-            <v-spacer></v-spacer>
+            <b class="mt-1">{{ title }}</b>
+            
 
             <v-menu offset-y v-if="!readMode">
                 <template v-slot:activator="{ attrs, on }">
-                    <v-btn x-small color="primary"
+                    <v-btn small icon class="ml-1"
                         v-bind="attrs"
                         v-on="on"
-                        rounded
                     >
-                        <v-icon left>mdi-plus</v-icon>
-                        Nuevo
+                        <v-icon color="primary">mdi-plus</v-icon>
                     </v-btn>
                 </template>
 
@@ -28,11 +26,12 @@
                     </v-list-item>
                 </v-list>
             </v-menu>
-            <v-btn rounded class="ml-3 info" x-small
+            <v-spacer></v-spacer>
+            <v-btn class="ml-1 mt-1 error" x-small
                 @click="$refs.solicitudHistory.open()"
                 v-if="existeHistorial"
             >
-                <v-icon small left>mdi-timeline</v-icon> Historial
+                <v-icon small>mdi-timeline</v-icon>&nbsp;Historial
             </v-btn>
         </v-card-subtitle>
 
@@ -93,18 +92,22 @@
                                  <v-icon small>mdi-cog</v-icon>
                             </v-btn>
                         </template>
-                        <v-list>
+                        <v-list dense>
                             <v-list-item @click="clickCrud('show', item, index )">
+                                <v-icon small left>mdi-eye</v-icon>
                                 <v-list-item-title>Ver</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('edit', item, index )" v-if="!readMode" :disabled="item.IdEstado!=1">
-                                <v-list-item-title>Editar</v-list-item-title>
+                                <v-icon class="success--text" small left>mdi-pencil</v-icon>
+                                <v-list-item-title class="success--text">Editar</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="generaTicket(item)">
-                                <v-list-item-title>Ticket</v-list-item-title>
+                                <v-icon class="primary--text" small left>mdi-printer</v-icon>
+                                <v-list-item-title class="primary--text">Ticket</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('delete', item, index )" v-if="!readMode" :disabled="item.IdEstado!=1">
-                                <v-list-item-title>Eliminar</v-list-item-title>
+                                <v-icon class="error--text" small left>mdi-delete</v-icon>
+                                <v-list-item-title class="error--text">Eliminar</v-list-item-title>
                             </v-list-item>
                         </v-list>
                     </v-menu>
@@ -145,7 +148,7 @@ export default {
     data() {
         return {
             icon: 'mdi-ab-testing',
-            title: 'SOLICITUDES MEDICAS',
+            title: 'SOLICITUDES MÉDICAS',
             apiResource: '/common/receta-servs',
 
             form: new Form({
@@ -153,12 +156,12 @@ export default {
             }),
 
             headers: [
-                { text: '', value: 'data-table-expand' },
-                { text: 'Codigo', value: 'IdReceta' },
-                { text: 'Fecha', value: 'Fecha' },
+                { text: '', value: 'data-table-expand', align: 'center'  },
+                { text: 'Código', value: 'IdReceta', align: 'center'  },
+                { text: 'Fecha Registro', value: 'Fecha', align: 'center'  },
                 { text: 'Estado', value: 'Estado', align: 'center' },
-                { text: 'Punto', value: 'PuntoCarga' },
-                { text: '', value: 'actions', width: 100, align: 'center' },
+                { text: 'Punto Carga', value: 'PuntoCarga' },
+                { text: 'Acciones', value: 'actions', width: 100, align: 'center' },
             ],
         }
     },

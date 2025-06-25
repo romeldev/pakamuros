@@ -13,10 +13,10 @@
   
             <v-data-table dense :headers="headers" :items="items" disable-filtering disable-sort disable-pagination
                 hide-default-footer>
-                <template v-slot:[`item.Observaciones`]="{ item, index }">
-                    <input v-model="item.Observaciones" type="text" :class="{
+                <template v-slot:[`item.ObservacionesMedicamentos`]="{ item, index }">
+                    <input v-model="item.ObservacionesMedicamentos" type="text" :class="{
                         'input-cell': true,
-                        'input-invalid': form.errors.has(`${formKey}.${index}.Observaciones`)
+                        'input-invalid': form.errors.has(`${formKey}.${index}.ObservacionesMedicamentos`)
                     }" :readonly="readonly" />
                 </template>
                 <template v-slot:[`item.actions`]="{ item }">
@@ -77,7 +77,7 @@ export default {
                 { text: "ID RECETA", value: "IdReceta" },
                 { text: "Descripción", value: "Contenido", width: 700 }, 
                 { text: 'CANTIDAD USADA', value: 'CantidadUsada', width: 50 },
-                { text: 'OBSERVACIONES', value: 'Observaciones', width: 150 },
+                { text: 'OBSERVACIONES', value: 'ObservacionesMedicamentos', width: 150 },
                 { text: '', value: 'actions', width: 50 }
             ],
         }
@@ -115,7 +115,7 @@ export default {
                         Nombre: item.Nombre,
                         Contenido: detalle.Nombre,
                         CantidadUsada: detalle.Cantidad,
-                        Observaciones: '',
+                        ObservacionesMedicamentos: '',
                     });
                 });
             } else {

@@ -118,7 +118,7 @@ export default {
     props: {
         readonly: { type: Boolean },
         IdAtencion: { type: Number },
-        // items: { type: Array, default: () => [] },
+        items: { type: Array, default: () => [] },
         IdClasificacionDx: { type: Number },
         SubClasificacionesDx: { type: Array, default: () => [] },
         HisProgramas: { type: Boolean },
@@ -133,7 +133,7 @@ export default {
             form: new Form({
 
             }),
-            items: [],
+            // items: [],
             /*headers: [
                 { text: 'Codigo', value: 'Codigo', align: 'center', width: 100 },
                 { text: 'Codigo SIS', value: 'CodigoSis', align: 'center', width: 100 },
@@ -192,7 +192,7 @@ export default {
     },
 
     mounted() {
-        this.getData();
+        // this.getData();
     },
     created() {
         // Escuchar el evento 'solicitud-procesada' de Solicitudes a Procesamientos
@@ -232,15 +232,15 @@ export default {
             //console.log('action:'+action);
             if(action=='edit'){
                 const index = this.items.findIndex(x => x.IdAtencionDiagnostico==item.IdAtencionDiagnostico)
-                // this.items.splice(index, 1, item)
-                this.getData()
+                this.items.splice(index, 1, item)
+                // this.getData()
             } else if(action=='delete'){
                 const index = this.items.findIndex(x => x.IdAtencionDiagnostico==item.IdAtencionDiagnostico)
-                // this.items.splice(index, 1)
-                this.getData()
+                this.items.splice(index, 1)
+                // this.getData()
             }else{
-                // this.items.push(item)
-                this.getData()
+                this.items.push(item)
+                // this.getData()
             }
         },
 

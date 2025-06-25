@@ -43,7 +43,7 @@ export default {
 
     props: {
         showBtnClose: { type: Boolean, default: false },
-        placeholder: { type: String, default: 'Buscar diagnostico' },
+        placeholder: { type: String, default: 'Buscar diagnóstico' },
     },
     data() {
         return {

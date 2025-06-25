@@ -3,31 +3,32 @@
         v-model="dialog"
         scrollable width="800"
         persistent
+        :fullscreen="$vuetify.breakpoint.smAndDown"
     >
         <v-card :loading="loadingMeta">
-            
             <v-card-title>
                 <v-icon left>{{ icon }}</v-icon>
                 <span>{{ title }}</span>
                 <v-spacer></v-spacer>
-                <v-btn icon @click="dialog=false">
+                <v-btn fab dark x-small color="error" @click="dialog=false">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-            <v-card-text>
-                <v-row class="mt-2">
+            <v-divider class="ma-0"></v-divider>
+            <v-card-text class="pt-3">
+                <v-row dense>
                     <v-col cols="12">
                         <v-text-field dense outlined
                             :label="`Servicio de origen ${form.CodigoUpssOrigen? `(${form.CodigoUpssOrigen})`: ''}`"
                             v-model="form.UpssOrigenDescripcion"
-                            hide-details="auto"
+                            hide-details="auto" clearable
                             :error="form.errors.has('CodigoUpssOrigen')"
                             :error-messages="form.errors.get('CodigoUpssOrigen')"
                             :append-icon="'mdi-magnify'"
                             @click:append="openBuscarServicios('Origen')"
                         ></v-text-field>
                     </v-col>
-                    <v-col cols="5">
+                    <v-col cols="12" sm="5">
                         <v-text-field dense outlined clearable
                             type="date"
                             label="Fecha Inicio"
@@ -38,7 +39,7 @@
                         >
                         </v-text-field>
                     </v-col>
-                    <v-col cols="5">
+                    <v-col cols="10" sm="5">
                         <v-text-field dense outlined clearable
                             type="date"
                             label="Fecha Fin"
@@ -49,15 +50,11 @@
                         >
                         </v-text-field>
                     </v-col>
-                    <v-col>
-                        <v-btn fab x-small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
+                    <v-col cols="2" sm="1" md="1">
+                        <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
                     </v-col>
-                    
-
-                </v-row>
-                <v-row>
                     <v-col cols="12">
-                        <v-data-table class="mt-2 elevation-2 rounded" :loading="loading" disable-sort disable-filtering dense
+                        <v-data-table class="mb-2 elevation-2 rounded" :loading="loading" disable-sort disable-filtering dense
                             hide-default-footer
                             :headers="headers"
                             :items="items"
@@ -68,7 +65,7 @@
                         <v-select dense outlined
                             v-model="paginate.porPagina"
                             :items="[3, 10, 25, 50, 100]"
-                            label="Por página"
+                            label="Ítems por página"
                             hide-details="auto"
                             @change="getData()"
                         ></v-select>
@@ -121,11 +118,11 @@ export default {
             items: [],
 
             headers: [
-                { text: 'Id Referencia', value: 'IdReferencia' },
-                { text: 'N° Referencia', value: 'Numero' },
+                { text: 'ID Referencia', value: 'IdReferencia', align: 'center' },
+                { text: 'N° Referencia', value: 'Numero', align: 'center' },
                 { text: 'Upss Origen', value: 'UpsOrigen' },
-                { text: 'Estado', value: 'Estado' },
-                { text: 'Fecha Observado', value: 'FechaObservacion' },
+                { text: 'Estado', value: 'Estado', align: 'center' },
+                { text: 'Fecha Observado', value: 'FechaObservacion', align: 'center' },
                 { text: 'Observación', value: 'Observacion' },
                 
             ],
