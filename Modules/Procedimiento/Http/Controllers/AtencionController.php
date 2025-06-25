@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Imagenologia\Http\Controllers;
+namespace Modules\Procedimiento\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -12,10 +12,10 @@ use Modules\ConsultaExterna\Http\Resources\AtencionResource;
 use Modules\ConsultaExterna\Http\Requests\AnularEgresoRequest;
 use Modules\ConsultaExterna\Http\Resources\AtencionConsultaResource;
 use Modules\ConsultaExterna\Models\TiempoAtencion;
-use Modules\Imagenologia\Http\Resources\AtencionProcedimientoDatosAdicionalesResource;
-use Modules\Imagenologia\Http\Resources\AtencionShowResource;
-use Modules\Imagenologia\Http\Resources\EgresoResource;
-use Modules\Imagenologia\Models\AtencionImagenologia;
+use Modules\Procedimiento\Http\Resources\AtencionShowResource;
+use Modules\Procedimiento\Http\Resources\EgresoResource;
+use Modules\Procedimiento\Http\Resources\SolicitudProcedimientoResource;
+use Modules\Procedimiento\Models\AtencionProcedimiento;
 
 class AtencionController extends Controller
 {
@@ -24,7 +24,7 @@ class AtencionController extends Controller
         $empleado = Empleado::find(auth()->id());
         $IdMedico = $empleado->Medico->IdMedico ?? 0;
 
-        $query = AtencionImagenologia::with([
+        $query = AtencionProcedimiento::with([
             'FuenteFinanciamiento',
             'ServicioIngreso',
             'Paciente.TipoNumeracion',
@@ -100,7 +100,7 @@ class AtencionController extends Controller
         return $ce ? true : false;
     }
 
-    public function show(AtencionImagenologia $atencion)
+    public function show(AtencionProcedimiento $atencion)
     {
         $atencion->load([
 
@@ -134,13 +134,13 @@ class AtencionController extends Controller
         return new AtencionShowResource($atencion);
     }
 
-    public function getConsulta(AtencionImagenologia $atencion)
+    public function getConsulta(AtencionProcedimiento $atencion)
     {
         return new AtencionConsultaResource($atencion);
     }
 
 
-    public function saveEgreso(EgresoRequest $request, AtencionImagenologia $atencion)
+    public function saveEgreso(EgresoRequest $request, AtencionProcedimiento $atencion)
     {
         DB::connection('sigh')->beginTransaction();
         try {
@@ -157,7 +157,7 @@ class AtencionController extends Controller
         }
     }
 
-    public function deleteEgreso(AnularEgresoRequest $request, AtencionImagenologia $atencion)
+    public function deleteEgreso(AnularEgresoRequest $request, AtencionProcedimiento $atencion)
     {
         DB::connection('sigh')->beginTransaction();
         try {
@@ -170,13 +170,13 @@ class AtencionController extends Controller
         }
     }
 
-    public function saveDatosAdicionales(Request $request, AtencionImagenologia $atencion)
+    public function saveDatosAdicionales(Request $request, AtencionProcedimiento $atencion)
     {
         DB::beginTransaction();
         try {
             $atencion->saveProcedimientosDatosAdicionales($request);
             DB::commit();
-            return new AtencionProcedimientoDatosAdicionalesResource($atencion->AtencionProcedimientoDatosAdicionales);
+            return new SolicitudProcedimientoResource($atencion->SolicitudProcedimiento);
         } catch (\Exception $e) {
             DB::rollBack();
             return response()->json($e->getMessage(), 500);

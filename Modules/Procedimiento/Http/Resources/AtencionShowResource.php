@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Imagenologia\Http\Resources;
+namespace Modules\Procedimiento\Http\Resources;
 
 use App\SIGH\Models\Common\Paciente;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -8,7 +8,6 @@ use Modules\Common\Http\Resources\RecetaFarmResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionContrareferenciaResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionDiagnosticoResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionFuaResource;
-use Modules\ConsultaExterna\Http\Resources\AtencionHistoriaCeResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionProcedimientoResource;
 use Modules\ConsultaExterna\Http\Resources\EgresoResource;
 use Modules\ConsultaExterna\Http\Resources\TriajeCeResource;
@@ -123,7 +122,7 @@ class AtencionShowResource extends JsonResource
             'NroReferenciaOrigen' => $this->DatosAdicionales->NroReferenciaOrigen,
 
             'AtencionSolicitud' => new AtencionSolicitudResource($this->AtencionSolicitud),
-            'DatosAdicionales' => new AtencionProcedimientoDatosAdicionalesResource($this->AtencionProcedimientoDatosAdicionales),
+            'SolicitudProcedimiento' => new SolicitudProcedimientoResource($this->SolicitudProcedimiento),
             'DocInformeProcedimiento' => new DocResource($this->DocInformeProcedimiento)
         ];
     }

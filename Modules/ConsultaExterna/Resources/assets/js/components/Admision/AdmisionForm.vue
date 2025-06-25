@@ -1299,29 +1299,5 @@ export default {
 </script>
 
 <style scoped>
-.input-cell {
-
-    width: 100% !important;
-    outline: 0 !important;
-
-    text-align-last:center !important;
-    background-color: #f1f1f1;
-}
-.input-cell:focus {
-        border: solid;
-        border-width: 1px !important;
-        border-color: #2B81D6 !important
-}
-
-.input-invalid {
-    border: solid;
-    border-width: 1px !important;
-    border-color: red !important
-}
-
-.custom-label >>> .v-label {
-    margin-bottom: 0 !important;
-}
-
 </style>
 

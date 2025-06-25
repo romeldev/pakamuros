@@ -170,9 +170,9 @@ export default {
                         Color: item.Estado.Color,
                     },
                 }
-                this.$store.commit('imagenologia/atencion/SET_FUA', data)
+                this.$store.commit('procedimiento/atencion/SET_FUA', data)
             }else if(action === 'delete') {
-                this.$store.commit('imagenologia/atencion/SET_FUA', {})
+                this.$store.commit('procedimiento/atencion/SET_FUA', {})
             }
         },
 

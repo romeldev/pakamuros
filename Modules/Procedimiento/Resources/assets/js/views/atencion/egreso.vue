@@ -85,13 +85,13 @@ export default {
     computed: {
         ...mapState({
             servicios: (state) => state.repo.maestras.servicios,
-            atencion: (state) => state.imagenologia.atencion.atencion,
-            diagnosticos: (state) => state.imagenologia.atencion.diagnosticos,
-            contrareferencia: (state) => state.imagenologia.atencion.contrareferencia,
-            referencia: (state) => state.imagenologia.atencion.referencia || {},
-            fua: (state) => state.imagenologia.atencion.fua,
-            egreso: (state) => state.imagenologia.atencion.atencion.Egreso,
-            docInformeProcedimiento: (state) => state.imagenologia.atencion.docInformeProcedimiento,
+            atencion: (state) => state.procedimiento.atencion.atencion,
+            diagnosticos: (state) => state.procedimiento.atencion.diagnosticos,
+            contrareferencia: (state) => state.procedimiento.atencion.contrareferencia,
+            referencia: (state) => state.procedimiento.atencion.referencia || {},
+            fua: (state) => state.procedimiento.atencion.fua,
+            egreso: (state) => state.procedimiento.atencion.atencion.Egreso,
+            docInformeProcedimiento: (state) => state.procedimiento.atencion.docInformeProcedimiento,
         }),
 
         _esSis() {

@@ -2,12 +2,12 @@
     <v-card outlined :loading="loading">
         <v-card-subtitle class="d-flex py-2">
             <b>ATENCIÓN VINCULADA</b>
-            <v-btn color="info" x-small
+            <!--v-btn color="info" x-small
                 @click="buscarReceta('ver')"
                 v-if="disabled && form.IdRecetaV"
             >
                 <v-icon small>mdi-table-eye</v-icon>
-            </v-btn>
+            </v-btn-->
 
             <v-spacer></v-spacer>
         </v-card-subtitle>
@@ -46,7 +46,7 @@
                                 @keyup.enter="buscarReceta('validar')"
                             >
                                 <template #append>
-                                    <v-icon @click="buscarReceta('validar')" v-if="!tieneProcedimientos" :disabled="disabled">mdi-magnify</v-icon>
+                                    <v-icon @click="buscarReceta('validar')" v-if="!tieneProcedimientos && !form.OrdenExterna" :disabled="disabled">mdi-magnify</v-icon>
                                     <v-icon @click="resetReceta()" v-if="tieneProcedimientos && !disabled">mdi-delete-empty-outline</v-icon>
                                 </template>
                             </v-text-field>
@@ -95,7 +95,8 @@
                                 :IdFuenteFinanciamiento="form.IdFuenteFinanciamiento"
                                 @change="changeDiagnostico"
                                 return-object
-                                :disabled="disabled"
+                                :readonly="disabled"
+
                             />
                             <error-message class="ml-2" :message="this.form.errors.get('Diagnosticos')"></error-message>
                         </v-col>
@@ -152,7 +153,7 @@
                                 :IdServicioIngreso="form.IdServicioIngreso"
                                 @change="changeProcedimiento"
                                 return-object
-                                :disabled="disabled"
+                                :readonly="disabled"
                             />
                             <error-message class="ml-2" :message="this.form.errors.get('Procedimientos')"></error-message>
                         </v-col>
@@ -220,6 +221,7 @@
 import SelectProcedimiento from '@moduleCE/components/Procedimiento/SelectProcedimiento.vue'
 import SelectDx from '@moduleCommon/components/Select/SelectDx.vue'
 import RecetaVinculada from './RecetaVinculada.vue'
+import { readonly } from 'vue'
 
 export default {
     props: {
@@ -373,7 +375,10 @@ export default {
                 const {data} = await this.form.get(`/externa/receta-vinculada`, {params})
                 this.form.Diagnosticos.push(...data.Diagnosticos || [])
                 this.form.Procedimientos.push(...data.Procedimientos || [])
-                if(data.Procedimientos.length > 0) this.$toast('success', 'Orden extraida')
+                if(data.Procedimientos.length > 0){
+                    this.tab = 2
+                    this.$toast('success', 'Orden extraida')
+                } 
                 else this.$toast('info', 'Orden sin resultados')
 
             } catch (error) {
@@ -402,6 +407,28 @@ export default {
 }
 </script>
 
-<style>
+<style scoped>
+    .input-cell {
 
+        width: 100% !important;
+        outline: 0 !important;
+
+        text-align-last:center !important;
+        background-color: #f1f1f1;
+    }
+    .input-cell:focus {
+            border: solid;
+            border-width: 1px !important;
+            border-color: #2B81D6 !important
+    }
+
+    .input-invalid {
+        border: solid;
+        border-width: 1px !important;
+        border-color: red !important
+    }
+
+    .custom-label >>> .v-label {
+        margin-bottom: 0 !important;
+    }
 </style>

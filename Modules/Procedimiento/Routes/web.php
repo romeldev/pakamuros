@@ -12,5 +12,11 @@
 */
 
 Route::prefix('procedimiento')->group(function() {
-    Route::get('/', 'ProcedimientoController@index');
+    
+    Route::apiResource('atenciones', 'AtencionController')->only(['index', 'show'])->parameters(['atenciones' => 'atencion']);
+    Route::delete('atenciones/{atencion}/egreso', 'AtencionController@deleteEgreso');
+    Route::put('atenciones/{atencion}/egreso', 'AtencionController@saveEgreso');
+
+    Route::post('atenciones/{atencion}/datos-adicionales', 'AtencionController@saveDatosAdicionales');
+    
 });

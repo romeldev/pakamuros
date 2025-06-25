@@ -180,10 +180,10 @@ export default {
     data() {
         return {
             icon: 'mdi-clipboard-file-outline',
-            title: 'ATENCIONES - IMAGENOLOGÍA',
+            title: 'ATENCIONES - PROCEDIMIENTOS',
             loading: false,
 
-            apiResource: '/imagenologia/atenciones',
+            apiResource: '/procedimiento/atenciones',
 
             form: new Form({
                 Fecha: null,
@@ -260,7 +260,7 @@ export default {
 
             // this.itemPlaying = item.IdAtencion
             //this.$store.commit('externa/atencion/SET_RIA', 1);
-            const x = await this.$router.push({name: 'img.atencion.index', params: {id: item.IdAtencion}})
+            const x = await this.$router.push({name: 'procedimiento.atencion.index', params: {id: item.IdAtencion}})
         },
 
         /*clickCrud(action='create', item=null, index=null){

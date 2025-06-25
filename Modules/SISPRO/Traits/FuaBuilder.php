@@ -174,6 +174,7 @@ trait FuaBuilder
 
         // Diagnosticos
         $fuaDiagnosticos = $this->calDiagnosticos()->map(function($detalle, $index){
+            dd($detalle);
             // $diagnostico = Diagnostico::firstWhere('Codigo', $detalle->Diagnostico->CodigoSis);
             $x = new FuaDiagnostico([
                 'NumeroDx' => $index+1,

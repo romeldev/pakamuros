@@ -52,7 +52,7 @@ export default {
 
     data(){
         return {
-            apiUrl: '/imagenologia/atenciones',
+            apiUrl: '/procedimiento/atenciones',
             form: new Form({
                 DescripcionMotivo: null
             }),
@@ -68,9 +68,9 @@ export default {
 
     computed: {
         ...mapState({
-            atencion: (state) => state.imagenologia.atencion.atencion,
-            diagnosticos: (state) => state.imagenologia.atencion.diagnosticos,
-            datosAdicionales: (state) => state.imagenologia.atencion.datosAdicionales,
+            atencion: (state) => state.procedimiento.atencion.atencion,
+            diagnosticos: (state) => state.procedimiento.atencion.diagnosticos,
+            datosAdicionales: (state) => state.procedimiento.atencion.datosAdicionales,
         }),
     },
 
@@ -80,7 +80,7 @@ export default {
             try {
                 this.saving = true
                 const {data} = await this.form.post(`${this.apiUrl}/${this.atencion.IdAtencion}/datos-adicionales`)           
-                this.$store.commit('imagenologia/atencion/SET_DATOS_ADICIONALES', data.data)
+                this.$store.commit('procedimiento/atencion/SET_DATOS_ADICIONALES', data.data)
                 this.$toast('success', 'Datos registrados!')    
             } catch (error) {
                 this.$toast('error', error.message)

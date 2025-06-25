@@ -242,8 +242,8 @@ export default {
             destinosAtencion: (state) => state.repo.maestras.destinosAtencion,
             servicios: (state) => state.repo.maestras.servicios,
             condicionesAlta: (state) => state.repo.maestras.condicionesAlta,
-            atencion: (state) => state.imagenologia.atencion.atencion,
-            docInformeProcedimiento: (state) => state.imagenologia.atencion.docInformeProcedimiento,
+            atencion: (state) => state.procedimiento.atencion.atencion,
+            docInformeProcedimiento: (state) => state.procedimiento.atencion.docInformeProcedimiento,
         }),
 
         _destinos() {
@@ -273,8 +273,8 @@ export default {
         async onSave() {
             try {
                 this.saving = true
-                const { data } = await this.form.put(`/imagenologia/atenciones/${this.Atencion.IdAtencion}/egreso`)
-                this.$store.commit('imagenologia/atencion/SET_EGRESO', data.data)
+                const { data } = await this.form.put(`/procedimiento/atenciones/${this.Atencion.IdAtencion}/egreso`)
+                this.$store.commit('procedimiento/atencion/SET_EGRESO', data.data)
                 this.$toast('success', 'Datos del egreso guardados!')
                 this.$emit('submited', {action: 'create' })
             } catch (error) {
@@ -290,11 +290,11 @@ export default {
         async onDelete() {
             try {
                 this.deleting = true
-                const { data } = await this.form.delete(`/imagenologia/atenciones/${this.Atencion.IdAtencion}/egreso`)
+                const { data } = await this.form.delete(`/procedimiento/atenciones/${this.Atencion.IdAtencion}/egreso`)
                 // JSON.parse(JSON.stringify(this.form.originalData))
-                this.$store.commit('imagenologia/atencion/SET_EGRESO', data.data)
+                this.$store.commit('procedimiento/atencion/SET_EGRESO', data.data)
                 this.$toast('info', 'Egreso Revertido!')
-                this.$store.commit('imagenologia/atencion/SET_DOC_INFORME_PROCEDIMIENTO', {})
+                this.$store.commit('procedimiento/atencion/SET_DOC_INFORME_PROCEDIMIENTO', {})
                 this.$emit('submited', {action: 'delete' })
             } catch (error) {
                 if (error.response?.status === 422) {

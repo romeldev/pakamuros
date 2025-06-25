@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Imagenologia\Models;
+namespace Modules\Procedimiento\Models;
 
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\AtencionDiagnostico;
@@ -9,7 +9,7 @@ use Carbon\Carbon;
 use Modules\Firma\Models\Doc;
 use Modules\Reporte\Traits\ReporteInformeProcedimiento;
 
-class AtencionImagenologia extends Atencion {
+class AtencionProcedimiento extends Atencion {
 
     use ReporteInformeProcedimiento;
     protected static function booted()
@@ -36,9 +36,9 @@ class AtencionImagenologia extends Atencion {
         return $this->hasMany(AtencionDiagnostico::class, 'IdAtencion', 'IdAtencion')->where('IdClasificacionDx', ClasificacionDx::EGRESO);
     }
 
-    public function AtencionProcedimientoDatosAdicionales()
+    public function SolicitudProcedimiento()
     {
-        return $this->hasOne(AtencionProcedimientosDatosAdicionales::class, 'IdAtencion', 'IdAtencion')->withDefault();
+        return $this->hasMany(AtencionProcedimientosDatosAdicionales::class, 'IdAtencion', 'IdAtencion')->withDefault();
     }
 
     public function docInformeProcedimiento()

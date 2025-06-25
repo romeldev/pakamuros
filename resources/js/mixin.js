@@ -17,7 +17,7 @@ const mixin = {
             evolucionesEm: state => state.emergencia.atencion.evoluciones || [],
 
             atencionTopico: state => state.topico.atencion.atencion,
-            atencionImg: state => state.imagenologia.atencion.atencion,
+            atencionImg: state => state.procedimiento.atencion.atencion,
 
         }),
 

@@ -130,7 +130,7 @@ export default {
             this.signing = false
             const data = JSON.parse(JSON.stringify(this.InformeProcedimiento))
             data.IsSigned = true
-            this.$store.commit('imagenologia/atencion/SET_DOC_INFORME_PROCEDIMIENTO', data)
+            this.$store.commit('procedimiento/atencion/SET_DOC_INFORME_PROCEDIMIENTO', data)
             this.$refs.FirmaDigital.close()
         },
     }

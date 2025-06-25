@@ -33,8 +33,7 @@ import printer from './printer';
 import system from './system';
 import epidemio from '@moduleEpi/store';
 import hl7 from '@moduleHL7/store';
-//import imagenologia from '@moduleImagenologia/store/index';
-import imagenologia from '../../../../Modules/Imagenologia/Resources/assets/store/index';
+import procedimiento from '@moduleProcedimiento/store/index';
 
 const dataState = new createPersistedState({
     paths: [
@@ -92,7 +91,7 @@ export default new Vuex.Store({
         labv1,
         epidemio,
         hl7,
-        imagenologia
+        procedimiento
     },
     plugins: [dataState],
 });

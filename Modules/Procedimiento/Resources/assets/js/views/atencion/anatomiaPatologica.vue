@@ -24,7 +24,7 @@ export default {
 
     data(){
         return {
-            apiUrl: '/imagenologia/atenciones',
+            apiUrl: '/procedimiento/atenciones',
             form: new Form({
                 DescripcionMotivo: null
             }),
@@ -36,9 +36,9 @@ export default {
 
     computed: {
         ...mapState({
-            atencion: (state) => state.imagenologia.atencion.atencion,
+            atencion: (state) => state.procedimiento.atencion.atencion,
             //diagnosticos: (state) => state.imagenologia.atencion.diagnosticos,
-            paciente: (state) => state.imagenologia.atencion.paciente,
+            paciente: (state) => state.procedimiento.atencion.paciente,
         }),
     },
 

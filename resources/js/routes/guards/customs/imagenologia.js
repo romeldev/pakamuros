@@ -4,9 +4,4 @@ export default [
         clave: "OrdenesPatologia",
         guard: "CAN",
     },
-    {
-        to: { name: "img.atencion.%" },
-        guard: "CAN",
-        clave: "AtencionesCE",
-    }
 ]

@@ -222,7 +222,7 @@ export default {
 
             commit('SET_ID_ATENCION', IdAtencion)
 
-            var url = `/imagenologia/atenciones/${IdAtencion}`
+            var url = `/procedimiento/atenciones/${IdAtencion}`
             if(state.ria) url += '?ria=1'
 
             return dispatch('fetch', {

@@ -22,8 +22,8 @@ export default {
 
     computed: {
         ...mapState({
-            atencion: (state) => state.imagenologia.atencion.atencion,
-            docInformeProcedimiento: (state) => state.imagenologia.atencion.docInformeProcedimiento,
+            atencion: (state) => state.procedimiento.atencion.atencion,
+            docInformeProcedimiento: (state) => state.procedimiento.atencion.docInformeProcedimiento,
         }),
 
         _isSigned() {

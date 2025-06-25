@@ -1,10 +1,9 @@
 <?php
 
-namespace Modules\Imagenologia\Http\Resources;
+namespace Modules\Procedimiento\Http\Resources;
 
 use App\SIGH\Models\Maestra\TipoReferencia;
 use Illuminate\Http\Resources\Json\JsonResource;
-use Modules\His\Http\Resources\DocResource;
 
 class EgresoResource extends JsonResource
 {

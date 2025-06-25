@@ -1,10 +1,10 @@
 <?php
 
-namespace Modules\Imagenologia\Http\Resources;
+namespace Modules\Procedimiento\Http\Resources;
 
 use Illuminate\Http\Resources\Json\JsonResource;
 
-class AtencionProcedimientoDatosAdicionalesResource extends JsonResource
+class SolicitudProcedimientoResource extends JsonResource
 {
 
     public function toArray($request)

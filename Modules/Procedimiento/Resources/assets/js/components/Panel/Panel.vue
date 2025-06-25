@@ -107,12 +107,12 @@ export default {
             group: null,
 
             menus: [
-                { text: 'Filiación', path: 'img.atencion.filiacion', icon: 'mdi-card-account-details-outline' },
-                { text: 'Motivo', path: 'img.atencion.motivo', icon: 'mdi-account-file-text-outline' },
-                { text: 'Procedimientos', path: 'img.atencion.procedimientos', icon: 'mdi-hammer-screwdriver' },
-                { text: 'Resultado', path: 'img.atencion.resultado', icon: 'mdi-file-document-outline' },
-                { text: 'Anatomía Patológica', path: 'img.atencion.anatomiaPatologica', icon: 'mdi-microscope' },
-                { text: 'Egreso', path: 'img.atencion.egreso', icon: 'mdi-door-open' },
+                { text: 'Filiación', path: 'procedimiento.atencion.filiacion', icon: 'mdi-card-account-details-outline' },
+                { text: 'Motivo', path: 'procedimiento.atencion.motivo', icon: 'mdi-account-file-text-outline' },
+                { text: 'Procedimientos', path: 'procedimiento.atencion.procedimientos', icon: 'mdi-hammer-screwdriver' },
+                { text: 'Resultado', path: 'procedimiento.atencion.resultado', icon: 'mdi-file-document-outline' },
+                { text: 'Anatomía Patológica', path: 'procedimiento.atencion.anatomiaPatologica', icon: 'mdi-microscope' },
+                { text: 'Egreso', path: 'procedimiento.atencion.egreso', icon: 'mdi-door-open' },
             ],
         }
     },
@@ -135,9 +135,9 @@ export default {
 
     computed: {
         ...mapState({
-            canNavCe: (state) => state.imagenologia.atencion.canNavCe,
-            atencion: (state) => state.imagenologia.atencion.atencion,
-            paciente: (state) => state.imagenologia.atencion.paciente,
+            canNavCe: (state) => state.procedimiento.atencion.canNavCe,
+            atencion: (state) => state.procedimiento.atencion.atencion,
+            paciente: (state) => state.procedimiento.atencion.paciente,
             atencionFechaExacta: (state) => state.system.config.AtencionCeFechaExacta=='1',
         }),
 

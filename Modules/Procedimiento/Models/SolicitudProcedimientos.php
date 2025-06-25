@@ -1,18 +1,19 @@
 <?php
 
-namespace Modules\Imagenologia\Models;
+namespace Modules\Procedimiento\Models;
 
 use App\Models\ModelBase;
 
 class AtencionProcedimientosDatosAdicionales extends ModelBase {
 
-    protected $table = 'SISJAEN.dbo.AtencionesProcedimientosDatosAdicionales';
+    protected $table = 'SISJAEN.dbo.SolicitudProcedimientos';
 
-    protected $primaryKey = 'IdAtencion';
+    protected $primaryKey = 'IdSolicitudProcedimento';
     public $timestamps = false;
 
 
     protected $fillable = [
+        'IdAtencion',
         'DescripcionMotivo',
         'DescripcionProcedimiento',
         'DescripcionResultado',
