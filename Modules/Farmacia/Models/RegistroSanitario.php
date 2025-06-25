@@ -58,10 +58,10 @@ class RegistroSanitario extends ModelSIGH
     public static function findOrFetch(string $registro)
     {
         // Primero se busca en la BD por el campo "RegistroSanitario"
-        // $registroSanitario = self::where('RegistroSanitario', $registro)->first();
-        // if ($registroSanitario) {
-        //     return $registroSanitario;
-        // }
+        $registroSanitario = self::where('RegistroSanitario', $registro)->first();
+        if ($registroSanitario) {
+            return $registroSanitario;
+        }
 
         try {
             // Definir la URL de la API; se asume que la URL base está en la configuración
