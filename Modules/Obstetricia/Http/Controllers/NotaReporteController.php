@@ -24,8 +24,8 @@ class NotaReporteController extends Controller
     public function pdf($id)
     {
         $notaenfermeria = NotaEnfermeria::where('IdNota', $id)
-            ->select('EnfNotas.*', 'e.ApellidoPaterno', 'e.ApellidoMaterno', 'e.Nombres')
-            ->join('SIGH.dbo.Empleados as e', 'e.IdEmpleado', '=', 'EnfNotas.IdResponsable')
+            ->select('ObsNotas.*', 'e.ApellidoPaterno', 'e.ApellidoMaterno', 'e.Nombres')
+            ->join('SIGH.dbo.Empleados as e', 'e.IdEmpleado', '=', 'ObsNotas.IdResponsable')
             ->with(['notasEvaluacion', 'notasIntervencion', 'notasDiagnosticos', 'notasPlanes'])
             ->first();
         // dd($notaenfermeria);
@@ -92,8 +92,8 @@ class NotaReporteController extends Controller
     public function pdfVistaPrevia($id)
     {
         $notaenfermeria = NotaEnfermeria::where('IdNota', $id)
-            ->select('EnfNotas.*', 'e.ApellidoPaterno', 'e.ApellidoMaterno', 'e.Nombres')
-            ->join('SIGH.dbo.Empleados as e', 'e.IdEmpleado', '=', 'EnfNotas.IdResponsable')
+            ->select('ObsNotas.*', 'e.ApellidoPaterno', 'e.ApellidoMaterno', 'e.Nombres')
+            ->join('SIGH.dbo.Empleados as e', 'e.IdEmpleado', '=', 'ObsNotas.IdResponsable')
             ->with(['notasEvaluacion', 'notasIntervencion', 'notasDiagnosticos', 'notasPlanes'])
             ->first();
        

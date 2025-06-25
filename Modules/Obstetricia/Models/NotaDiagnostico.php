@@ -10,7 +10,7 @@ use App\SIGH\Models\Common\Evolucion;
 
 class NotaDiagnostico extends ModelBase {
 
-    protected $table = 'EnfNotasDiagnosticos';
+    protected $table = 'ObsNotasDiagnosticos';
 
     protected $primaryKey = 'IdNotaDiagnostico';
 

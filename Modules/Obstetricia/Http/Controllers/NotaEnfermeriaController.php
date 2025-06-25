@@ -215,7 +215,7 @@ class NotaEnfermeriaController extends Controller
 
     public function eliminarnota(NotaEnfermeria $NotaEnfermeria, $id)
     {
-        DB::table('EnfNotas')->where('IdNota', $id)->delete();
+        DB::table('ObsNotas')->where('IdNota', $id)->delete();
         return response()->json(['success' => true, 'message' => "Nota eliminada correctamente"]);
     }
 

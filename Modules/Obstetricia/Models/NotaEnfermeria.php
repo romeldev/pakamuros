@@ -62,7 +62,6 @@ class NotaEnfermeria extends ModelBase
     public function estancias()
     {
         return $this->hasMany(Estancia::class, 'IdAtencion', 'IdAtencion');
-   
     }
     public function estancia()
     {
@@ -89,14 +88,31 @@ class NotaEnfermeria extends ModelBase
         return $this->hasOne(SignoVital::class, 'IdSignoVital', 'IdSignoVital');
     }
 
- 
-        public function anamnesis()
+
+    public function anamnesis()
     {
         return $this->hasOne(Anamnesis::class, 'IdNota', 'IdNota');
     }
-   
-  
-  
+      public function notasPlanes()
+    {
+        return $this->hasMany(NotaPlan::class, 'IdNota', 'IdNota');
+    }
+    public function notasEvaluacion()
+    {
+        return $this->hasMany(NotaEvaluacion::class, 'IdNota', 'IdNota');
+    }
+     public function notasIntervencion()
+    {
+        return $this->hasMany(NotaIntervencion::class, 'IdNota', 'IdNota');
+    }
+    public function notasDiagnosticos()
+    {
+        return $this->hasMany(NotaDiagnostico::class, 'IdNota', 'IdNota');
+    }
+    
+
+
+
     public function saveData($request)
     {
 
@@ -113,7 +129,7 @@ class NotaEnfermeria extends ModelBase
         $signoVital = SignoVital::where('IdAtencion', $request->IdAtencion)
             ->orderBy('IdSignoVital', 'desc')
             ->first();
-         // if (!$signoVital) {
+        // if (!$signoVital) {
         //     throw new \Exception("No se encontró el registro de signos vitales para la atención proporcionada", 1);
         // }
         $idSignoVital = isset($signoVital) ? $signoVital->IdSignoVital : null;
@@ -127,7 +143,7 @@ class NotaEnfermeria extends ModelBase
         $nota->IdServicio = $idServicio;
         // $nota->IdServicio = $request->IdServicio;
         $nota->SecEstancia = $secuencia;
-         $nota->IdSignoVital = $idSignoVital;
+        $nota->IdSignoVital = $idSignoVital;
         $nota->IdResponsable = auth()->id();
         // $nota->FechaApertura = $fechahoraapertura;
         // $nota->FechaApertura = $fechahoraapertura ? Carbon::create($fechahoraapertura)->format('d/m/Y H:i:s') : null;

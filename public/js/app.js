@@ -393880,12 +393880,134 @@ var render = function render() {
           attrs: {
             dense: ""
           }
+        }, [_c("v-list-item", {
+          on: {
+            click: function click($event) {
+              return _vm.$refs.Nacimientos.open(item);
+            }
+          }
         }, [_c("v-list-item-title", [_c("v-icon", {
           attrs: {
             small: "",
             left: ""
           }
-        }, [_vm._v("mdi-baby")]), _vm._v("\n                                        Nacimientos\n                                    ")], 1), _vm._v(" "), _vm._v(" -->\n                                ")], 1)], 1)];
+        }, [_vm._v("mdi-baby")]), _vm._v("\n                                        Nacimientos\n                                    ")], 1)], 1), _vm._v(" "), _c("v-list-item", {
+          attrs: {
+            disabled: !item.TieneAlta
+          },
+          on: {
+            click: function click($event) {
+              return _vm.generatePapeleta(item);
+            }
+          }
+        }, [_c("v-list-item-title", {
+          staticClass: "success--text"
+        }, [_c("v-icon", {
+          staticClass: "success--text",
+          attrs: {
+            small: "",
+            left: ""
+          }
+        }, [_vm._v("mdi-file-document-arrow-right-outline")]), _vm._v("\n                                        Papeleta\n                                    ")], 1)], 1), _vm._v(" "), _c("v-list-item", {
+          attrs: {
+            disabled: !item.TieneAlta
+          },
+          on: {
+            click: function click($event) {
+              return _vm.generateHistoria(item);
+            }
+          }
+        }, [_c("v-list-item-title", {
+          staticClass: "error--text"
+        }, [_c("v-icon", {
+          staticClass: "error--text",
+          attrs: {
+            small: "",
+            left: ""
+          }
+        }, [_vm._v("mdi-file-account-outline")]), _vm._v("\n                                        Historia\n                                    ")], 1)], 1), _vm._v(" "), _c("v-list-item", {
+          attrs: {
+            disabled: !item.TieneAlta
+          },
+          on: {
+            click: function click($event) {
+              return _vm.generateEpicrisis(item);
+            }
+          }
+        }, [_c("v-list-item-title", {
+          staticClass: "warning--text"
+        }, [_c("v-icon", {
+          staticClass: "warning--text",
+          attrs: {
+            small: "",
+            left: ""
+          }
+        }, [_vm._v("mdi-file-replace-outline")]), _vm._v("\n                                        Epicrisis\n                                    ")], 1)], 1), _vm._v(" "), _c("v-list-item", {
+          attrs: {
+            disabled: item.TieneAlta
+          }
+        }, [item.Estancias.length < 2 ? _c("v-list-item-title", {
+          staticClass: "cyan--text",
+          on: {
+            click: function click($event) {
+              return _vm.generateBrazalete(item);
+            }
+          }
+        }, [_c("v-icon", {
+          staticClass: "cyan--text",
+          attrs: {
+            small: "",
+            left: ""
+          }
+        }, [_vm._v("mdi-printer")]), _vm._v("\n                                        Brazalate\n                                    ")], 1) : _c("v-menu", {
+          attrs: {
+            bottom: "",
+            "offset-x": "",
+            "open-on-hover": ""
+          },
+          scopedSlots: _vm._u([{
+            key: "activator",
+            fn: function fn(_ref7) {
+              var on = _ref7.on,
+                attrs = _ref7.attrs;
+              return [_c("v-list-item", _vm._g(_vm._b({
+                staticClass: "pl-0",
+                attrs: {
+                  disabled: item.TieneAlta
+                }
+              }, "v-list-item", attrs, false), on), [_c("v-list-item-title", {
+                staticClass: "cyan--text"
+              }, [_c("v-icon", {
+                staticClass: "cyan--text",
+                attrs: {
+                  small: "",
+                  left: ""
+                }
+              }, [_vm._v("mdi-watch")]), _vm._v("\n                                                    Brazalate\n                                                ")], 1)], 1)];
+            }
+          }], null, true)
+        }, [_vm._v(" "), _c("v-list", {
+          attrs: {
+            dense: ""
+          }
+        }, _vm._l(item.Estancias, function (row, index) {
+          return _c("v-list-item", {
+            key: index,
+            on: {
+              click: function click($event) {
+                return _vm.generateBrazalete(item, row.IdEstancia);
+              }
+            }
+          }, [_c("v-list-item-title", {
+            staticClass: "primary--text"
+          }, [_c("v-icon", {
+            staticClass: "primary--text",
+            attrs: {
+              small: "",
+              left: ""
+            }
+          }, [_vm._v("mdi-printer")]), _vm._v("\n                                                    " + _vm._s(row.Servicio) + "\n                                                ")], 1)], 1);
+        }), 1)], 1)], 1)], 1)], 1)];
       }
     }], null, true)
   })], 1), _vm._v(" "), _c("v-col", {

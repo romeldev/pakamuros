@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateEnfNotasDiagnosticosTable extends Migration
+class CreateObsNotasDiagnosticosTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,11 +13,11 @@ class CreateEnfNotasDiagnosticosTable extends Migration
      */
     public function up()
     {
-        Schema::create('EnfNotasDiagnosticos', function (Blueprint $table) {
+        Schema::create('ObsNotasDiagnosticos', function (Blueprint $table) {
             $table->id('IdNotaDiagnostico');
-            $table->foreignId('IdNota')->constrained('EnfNotas', 'IdNota')->onDelete('cascade');
-            $table->datetime('FechaRegistro');
-            $table->text('Descripcion');
+            $table->foreignId('IdNota')->nullable();
+            $table->datetime('FechaRegistro')->nullable();
+            $table->text('Descripcion')->nullable();
         });
     }
 
@@ -28,6 +28,6 @@ class CreateEnfNotasDiagnosticosTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('EnfNotasDiagnosticos');
+        Schema::dropIfExists('ObsNotasDiagnosticos');
     }
 }
