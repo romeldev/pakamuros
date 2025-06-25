@@ -195,6 +195,8 @@ export default {
         IdAtencion: { type: Number },
         Atencion: { type: Object },
         readMode: { type: Boolean, default: false },
+        IdEvolucion: { type: Number, default: null },
+        evoluciones: { type: Array, default: () => [] },
     },
     data() {
         return {
@@ -230,6 +232,14 @@ export default {
     },
     mounted() {
         this.getData()
+    },
+    watch: {
+        IdEvolucion(newVal, oldVal) {
+            this.getData();
+        },
+        IdAtencion(newVal, oldVal) {
+            this.getData();
+        }
     },
     created() {
         // Escuchar el evento 'informe-revertido' de Procesamientos a Solicitudes
@@ -387,6 +397,7 @@ export default {
                     // itemsPerPage: this.itemsPerPage,
                     // page: this.page,
                     IdAtencion: this.IdAtencion,
+                    IdEvolucion: this.IdEvolucion !== null ? this.IdEvolucion : null,
                     IdSolicitud: this.$route.query.IdSolicitud ?? null,
                 }
                 const {data} = await axios.get(`${this.apiResource}`, {params})

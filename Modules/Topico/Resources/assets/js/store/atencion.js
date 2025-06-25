@@ -15,6 +15,9 @@ export default {
         paciente: {},
         pacienteLoaded: false,
 
+        consulta: {},
+        consultaLoaded: false,
+        
         diagnosticos: [],
         diagnosticosLoaded: false,
 
@@ -37,6 +40,9 @@ export default {
 
         fua: {},
         fuaLoaded: false,
+
+        his: {},
+        hisLoaded: false,
 
         reporteTopico: {},
         reporteTopicoLoaded: false,
@@ -82,6 +88,12 @@ export default {
                 Motivo: value 
             }
         },
+        
+        SET_CONSULTA: (state, value) => {
+            state.consulta = value
+            state.consultaLoaded = true
+        },
+
         SET_INFORME_TOPICO: (state, value={}) => {
             state.reporteTopico = value
             state.reporteTopicoLoaded = true
@@ -130,6 +142,11 @@ export default {
             state.fuaLoaded = true
         },
 
+        SET_HIS: (state, value={}) => {
+            state.his = value
+            state.hisLoaded = true
+        },
+
         SET_RIA: (state, value) =>  state.ria = value,
 
         RESET_STATE: (state) => {
@@ -142,6 +159,9 @@ export default {
 
             state.paciente = {}
             state.pacienteLoaded = false
+            
+            state.consulta = {}
+            state.consultaLoaded = false
 
             state.recetasFarm = []
             state.recetasFarmLoaded = false
@@ -162,6 +182,9 @@ export default {
 
             state.fua = {}
             state.fuaLoaded = false
+
+            state.his = {}
+            state.hisLoaded = false
 
             state.reporteTopico = {}
             state.reporteTopicoLoaded = false
@@ -198,7 +221,8 @@ export default {
                 url: url,
                 method: 'GET',
             }).then( data => {
-                commit('SET_MOTIVO', data.Motivo)
+                // commit('SET_MOTIVO', data.Motivo)
+                commit('SET_CONSULTA', data.Consulta)
                 commit('SET_PACIENTE', data.Paciente)
                 commit('SET_DIAGNOSTICOS', data.Diagnosticos)
 
@@ -214,6 +238,9 @@ export default {
 
                 commit('SET_FUA', data.Fua)
                 delete data.Fua
+
+                commit('SET_HIS', data.His)
+                delete data.His
 
                 commit('SET_ATENCION', data)
 
@@ -237,12 +264,23 @@ export default {
                 commit('SET_RECETAS_SERV', data)
             })
         },
+        fetchSoloDiagnosticos({ commit, state, dispatch }) {
+            return dispatch('fetch', {
+                url: `/topico/atenciones/${state.IdAtencion}`,
+                method: 'GET',
+            }).then(data => {
+                // Actualiza solo los diagnósticos
+                commit('SET_DIAGNOSTICOS', data.Diagnosticos);
+                // Devuelve solo los diagnósticos para uso posterior
+                return data.Diagnosticos; 
+            });
+        },
         fetchConsulta({ state, dispatch, commit }) {
             return dispatch('fetch', {
                 url: `/topico/atenciones/${state.IdAtencion}/consulta`,
                 method: 'GET',
             }).then( data => {
-                commit('SET_MOTIVO', data)
+                commit('SET_CONSULTA', data)
             })
         },
         // GET DE DATOS
@@ -271,8 +309,8 @@ export default {
         },
 
         getConsulta({dispatch, state}) {
-            if(state.motivoLoaded) {
-                return state.motivo
+            if(state.consultaLoaded) {
+                return state.consulta
             }else {
                 return dispatch('fetchConsulta')
             }

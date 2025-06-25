@@ -8,8 +8,10 @@ use Illuminate\Http\Resources\Json\JsonResource;
 use Modules\ConsultaExterna\Http\Resources\EgresoResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionDiagnosticoResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionFuaResource;
+use Modules\ConsultaExterna\Http\Resources\AtencionHisResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionHistoriaCeResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionProcedimientoResource;
+use Modules\ConsultaExterna\Http\Resources\ConsultaResource;
 use Modules\Emergencia\Http\Resources\PacienteShowResource;
 use Modules\His\Http\Resources\OtraActividadResource;
 
@@ -59,6 +61,7 @@ class AtencionShowResource extends JsonResource
             'TipoFinanciamiento' => $this->tipoFinanciamiento->Descripcion,
             'CodigoAsegurado' => $this->DatosAdicionales->SisFiliacion->CodigoAsegurado,
             'IdFua' => $this->Fua->IdFua?? null,
+            'RegistraCondicionMaterna' => $this->ServicioIngreso->RegistraCondicionMaterna,
             'IdEstadoFua' => $this->Fua->IdEstado?? null,
             'EstadoCuenta' => $this->Cuenta->Estado->Descripcion,
             'EstadoCuentaColor' => $this->Cuenta->Estado->Color,
@@ -79,7 +82,8 @@ class AtencionShowResource extends JsonResource
             //para firma
             'IdReporteTopico' => $this->ReporteTopico->Firmado? $this->ReporteTopico->IdDoc: null,
             'ReporteTopico' => new ReporteTopicoResource($this),
-
+            'Consulta' => new ConsultaResource($this),
+            'His' => new AtencionHisResource($this->HisAtencion),
         ];
     }
 }

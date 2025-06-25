@@ -682,14 +682,19 @@ class Admision extends Atencion
 
     public function citarRefcon($request){
 
-        if($request->IdOrigenAtencion ==OrigenAtencion::CONSULTA_EXTERNA_REFERENCIA  && $request->IdTipoReferenciaOrigen == TipoReferencia::MINSA && $request->IdReferenciaOrigen){
-            //if($request->IdEstadoReferencia == Estado::ACEPTADO){
-                if(!isset($this->DatosAdicionales->CitaRefcon->IdRecibirCita)){ // si no fue enviada
-                    try {
-                        $res = (new RecibirCita())->enviarByAtencion($this);
-                    } catch (\Exception $e) {}
-                }   
-            //}
-        }
+        if(!$this->ServicioIngreso->GeneraCitaRefcon) return;
+
+        if($request->IdOrigenAtencion == OrigenAtencion::CONSULTA_EXTERNA_REFERENCIA  && $request->IdTipoReferenciaOrigen == TipoReferencia::MINSA && $request->IdReferenciaOrigen){
+
+            if($request->IdEstadoReferencia != Estado::ACEPTADO) return ;
+
+            if(isset($this->DatosAdicionales->CitaRefcon->IdRecibirCita)) return;  // ya fue enviada
+            
+            try {
+                $res = (new RecibirCita())->enviarByAtencion($this);
+            } catch (\Exception $e) {}
+              
+        }        
+        
     }
 }

@@ -715,3 +715,18 @@ function maxTextLen(array $texts) {
     }
     return $max;
 }
+
+function digemid_scrap($registro_sanitario)
+{
+
+    $bin = base_path('bin/digemid/digemid');
+    $host = Parametro::findKey('FARMACIA.ApiScrapingDigemid');
+
+    $comando = "{$bin} --numero=$registro_sanitario --host=$host";
+
+    exec($comando, $salida, $resultado);
+
+    $res = $resultado === 0 && isset($salida[0]) ? json_decode($salida[0]) : null;
+
+    return $res;
+}

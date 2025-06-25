@@ -21,7 +21,7 @@
             <!--td class="border-bottom">{{ cita.NroHistoria }}</td-->
             <td class="border-bottom">
                 {{ cita.IdCuenta }}
-                <template v-if="cita.EsOrigenReferencia">
+                <template v-if="cita.GeneraCitaRefcon && cita.EsOrigenReferencia">
                     <v-icon small color="warning" v-if="cita.CitadoRefcon">mdi-alpha-r-circle-outline</v-icon>
                     <v-btn @click="citarRefcon(cita)" 
                         color="primary" dark icon small
@@ -83,7 +83,7 @@ export default {
             try {
                 this.sending.push(cita.IdCita)
                 const {data} = await axios.get(`/refcon/integracion/recibir-cita/${cita.IdAtencion}`)
-                if(!data.success){
+                if(data.success){
                     this.citaSelected = cita
                     this.$toast('success', 'Citado en Refcon')
                     const cita2 = this.citas.find(item => item.IdCita == cita.IdCita)               

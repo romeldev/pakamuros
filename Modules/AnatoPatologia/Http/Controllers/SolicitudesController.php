@@ -23,20 +23,28 @@ class SolicitudesController extends Controller
 {
     public function index(Request $request)
     {
-        $data = Solicitudes::query()
-            // ->where('Estado', 0)
-            ->when($request->IdSolicitud, function ($query) use ($request) {
-                return $query->where('IdSolicitud', $request->IdSolicitud);
-            })
-            ->when(!$request->IdSolicitud && $request->IdAtencion, function ($query) use ($request) {
-                return $query->where('IdAtencion', $request->IdAtencion);
-            })
-            ->orderBy('Estado', 'asc')
-            ->paginate($request->itemsPerPage ?? 10);
+        $query = Solicitudes::query();
+
+        if ($request->IdSolicitud) {
+            $query->where('IdSolicitud', $request->IdSolicitud);
+        } else {
+            if ($request->has('IdEvolucion') && $request->IdEvolucion !== null) {
+                $query->where('IdAtencion', $request->IdAtencion)
+                    ->where(function ($q) use ($request) {
+                        $q->where('IdEvolucion', $request->IdEvolucion)
+                            ->orWhereNull('IdEvolucion');
+                    });
+            } else {
+                $query->where('IdAtencion', $request->IdAtencion);
+            }
+        }
+
+        $query->orderBy('Estado', 'asc');
+
+        $data = $query->paginate($request->itemsPerPage ?? 10);
 
         return SolicitudesResource::collection($data);
     }
-
 
     public function store(SolicitudesRequest $request)
     {
@@ -51,6 +59,7 @@ class SolicitudesController extends Controller
             $solicitud->IdBiopsiaPieza = $request->IdBiopsiaPieza;
             $solicitud->IdProcedimiento = $request->IdProcedimiento;
             $solicitud->IdDiagnostico = $request->IdDiagnostico;
+            $solicitud->IdEvolucion = $request->IdEvolucion;
             $solicitud->Cantidad = $request->Cantidad;
             $solicitud->Estado = $request->Estado;
             $solicitud->FechaRegistro = now()->format('Y-m-d H:i');
@@ -147,6 +156,7 @@ class SolicitudesController extends Controller
             $solicitude->IdBiopsiaPieza = $request->IdBiopsiaPieza;
             $solicitude->IdDiagnostico = $request->IdDiagnostico;
             $solicitude->Cantidad = $request->Cantidad;
+            $solicitude->IdEvolucion = $request->IdEvolucion;
             $solicitude->Estado = $request->Estado;
             $solicitude->save();
 

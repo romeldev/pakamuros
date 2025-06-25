@@ -1038,6 +1038,18 @@ export default {
             ],
             IdClasificacionDx: 1,
             RupturaAdscripcion: 0,
+            ID_ORIGEN_REFERENCIA_CE: 12
+        }
+    },
+
+    watch:{
+        'form.IdOrigenAtencion': {
+            handler: 'watcherReferencia'
+        },
+
+        'form.Filiacion': {
+            handler: 'watcherReferencia',
+            deep: true
         }
     },
 
@@ -1089,12 +1101,23 @@ export default {
         },
 
         esReferencia(){
-            let origen = this.origenesAtencion.find(origen => origen.IdOrigenAtencion == this.form.IdOrigenAtencion)
-            return origen?.Codigo == 'R'
+            return this.form.IdOrigenAtencion == this.ID_ORIGEN_REFERENCIA_CE
         }
     },
 
     methods: {
+
+        watcherReferencia(){
+            if(this.form.IdFuenteFinanciamiento == 3){
+                if(!this.esDeNuestroEstab){
+                    if(this.RupturaAdscripcion == 1) this.form.IdOrigenAtencion = 10 // Casa
+                    else{
+                        this.form.IdTipoReferenciaOrigen = 1
+                        this.form.IdOrigenAtencion = this.ID_ORIGEN_REFERENCIA_CE
+                    }
+                }
+            }
+        },
 
         async handleBeforeUnload(event) {
             if(this.estadoCupo && this.itemAux) await this.ocuparLiberarCupo(this.itemAux,'cerrar')
@@ -1402,11 +1425,6 @@ export default {
                 this.form.IdFuenteFinanciamiento = 3
                 this.form.IdTipoFinanciamiento = 2
 
-                if(this.form.Filiacion.CodigoEstab!==this._codigoEstab) {
-                    this.form.IdTipoReferenciaOrigen = 1
-                    if(this.RupturaAdscripcion == 1) this.form.IdOrigenAtencion = 10 // Casa
-                    else this.form.IdOrigenAtencion = 12 // Referencia
-                }
             }          
             console.log('esreferencia::'+this.esReferencia);
             

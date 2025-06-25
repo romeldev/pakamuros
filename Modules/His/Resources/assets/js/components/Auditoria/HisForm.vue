@@ -46,16 +46,15 @@
                                     label="Servicio"
                                     v-model="form.IdServicio"
                                     hide-details="auto"
-                                    :error="form.errors.has('CodigoPrestacion')"
-                                    :error-messages="form.errors.get('CodigoPrestacion')"
-                                    :loading="loadingCodigosPrestacionales"
-                                    :readonly="readonly"
+                                    :error="form.errors.has('IdServicio')"
+                                    :error-messages="form.errors.get('IdServicio')"
+                                    readonly
                                 ></v-select>
                             </v-col>
 
                             <v-col cols="12" sm="4" md="3">
                                 <v-select dense outlined
-                                    :items="meta.hisEstados"
+                                    :items="_estados"
                                     label="ESTADO"
                                     v-model="form.IdEstado"
                                     hide-details="auto"
@@ -167,12 +166,12 @@
                     :disabled="loading"
                 >Eliminar envío a HISMINSA</v-btn>
 
-                <!--v-btn color="primary"
-                    @click="deleteSend()"
+                <v-btn color="primary"
+                    @click="onSubmit()"
                     :loading="saving"
                     v-if="action === 'update-send'"
                     :disabled="loading"
-                >Modificar envío a HISMINSA</v-btn-->
+                >Actualizar envío a HISMINSA</v-btn>
             </v-card-actions>
         </v-card>
 
@@ -282,7 +281,7 @@ export default {
                 Observacion: null,
                 
                 Establecimiento: null,
-                ItemsDelete: [],
+                Accion: null,
 
             }),
 
@@ -304,9 +303,6 @@ export default {
             loadedMeda: false,
 
             action: 'create',
-
-            loadingCodigosPrestacionales: false,
-            codigosPrestacionales: [],
         }
     },
     mounted(){
@@ -323,9 +319,23 @@ export default {
             let estado = this.form.IdEstado == 3 || this.form.IdCitaMinsa
             if(this.action == 'edit'){
                 return estado
-            }else 
+            }else if(this.action == 'update-send'){
+                return false
+            }
+            else 
                 return ['show', 'delete','delete-actividad'].includes(this.action)
         },
+
+        auditorModificar(){
+            return this.$canItem('HisAuditor', 'Modificar')
+        },
+
+        _estados(){
+            if(!this.auditorModificar && this.action == 'edit'){
+                return this.meta.hisEstados.filter(item => ['Abierto','Subsanado','Observado'].includes(item.text.trim()))
+            }
+            return this.meta.hisEstados
+        }
 
     },
 
@@ -359,7 +369,6 @@ export default {
             this.item = null
             this.index = null
             this.dialog = false
-            this.codigosPrestacionales = []
         },
 
         async buildItem(IdAtencion){
@@ -408,7 +417,9 @@ export default {
                 this.saving = true
                 this.form.clear()
 
-                const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
+                if(this.action === 'update-send') this.form.Accion = '2' // actualizar el envio en hisminsa
+
+                const method = (this.action == 'edit' ||  this.action == 'update-send') ? 'PUT' : (this.action=='delete'? 'DELETE': 'POST')
                 const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.Id}`
                 const { data } = await this.form.submit(method, url)
                 // return
@@ -418,6 +429,14 @@ export default {
                 }else if( this.action== 'edit'){
                     this.$toast('success', 'His Actualizado!')
                     this.$emit('submited', {action: this.action, item: data.data })
+                }else if( this.action== 'update-send'){
+                    if(data?.success != null){ // no se hizo el update en his minsa
+                        this.$toast("info", data.message)
+                        return
+                    }else {
+                        this.$toast('success', 'Envío His Actualizado!')
+                        this.$emit('submited', {action: this.action, item: data.data })
+                    }  
                 }else if( this.action== 'delete'){
                     if(data.success){
                         this.$toast('success', data.message)
