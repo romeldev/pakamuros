@@ -112,7 +112,7 @@
         </v-col>
         <!-- CodigoColegio -->
         <v-col cols="12" v-if="!reriredTutor">
-            <v-select dense outlined
+            <v-autocomplete dense outlined
                 :items="meta.colegios"
                 :label="`Colegio ${form[formKey].CodigoColegio? '('+form[formKey].CodigoColegio+')': '' }`"
                 v-model="form[formKey].CodigoColegio"
@@ -121,7 +121,7 @@
                 :error-messages="form.errors.get(`${formKey}.CodigoColegio`)"
                 :readonly="readonly"
                 :clearable="clearable"
-            ></v-select>
+            ></v-autocomplete>
         </v-col>
         <!-- CodigoSexo -->
         <v-col cols="12" sm="6" md="6">

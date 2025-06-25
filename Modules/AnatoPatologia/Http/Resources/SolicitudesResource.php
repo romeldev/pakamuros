@@ -14,6 +14,7 @@ class SolicitudesResource extends JsonResource
      */
     public function toArray($request)
     {
+        $cantidadSoli = $this->atencionAnato->servicioIngreso->EsAnatomiaPatologica ?? null;
         return [
 
             'IdSolicitud' => $this->IdSolicitud,
@@ -24,12 +25,14 @@ class SolicitudesResource extends JsonResource
             'IdUsuario' => $this->IdUsuario,
             'IdDiagnostico' => $this->IdDiagnostico ?? null,
             'Cantidad' => $this->Cantidad,
+            'CantidadSoli' => $cantidadSoli,
             'CodigoMuestra' => $this->CodigoMuestra,
             'Correlativo' => $this->Correlativo ?? null,
             'Estado' => $this->Estado,
             'nombrePaciente' => $this->atencionAnato->paciente->ApellidosNombres,
             'nombreSolicitud' => $this->solicitudAnato->Descripcion ?? null,
             'IdAtencion' => $this->IdAtencion ?? null,
+            'IdEvolucion' => $this->IdEvolucion ?? null,
 
             'IdInforme' => $this->informe->IdInforme ?? null,
 

@@ -398,7 +398,7 @@ if (!function_exists('removeAccents')) {
 function strLimit($text, $limit = null, $completeWith = '')
 {
     if ($limit) {
-        return strlen($text) > $limit ? substr($text, 0, $limit) . $completeWith : $text;
+        return strlen($text) > $limit ? mb_substr($text, 0, $limit) . $completeWith : $text;
     }
 }
 
@@ -684,4 +684,3 @@ function digemid_scrap($registro_sanitario)
 
     return $res;
 }
-

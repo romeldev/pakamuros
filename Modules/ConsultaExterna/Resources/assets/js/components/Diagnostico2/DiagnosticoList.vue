@@ -33,6 +33,10 @@
                         <v-chip x-small class="info" >{{ item.CodigoSis }}</v-chip>
                     </template>
 
+                    <template v-slot:[`item.CodigoHis`]="{ item }" >
+                        <v-chip x-small color="indigo" text-color="white">{{ item.CodigoHis }}</v-chip>
+                    </template>
+
                     <template v-slot:[`item.HisLab`]="{ item }" >
                         {{ (item.HisLab.Codigo == LAB_NUMERIC && item.HisLab.Estado == '1')  ? item.LabNumeric : item.HisLab.Valor}}
                     </template>
@@ -173,6 +177,7 @@ export default {
             const headers = [
                 { text: 'Código CIE10', value: 'Codigo', align: 'center', width: 120 },
                 { text: 'Código SIS', value: 'CodigoSis', align: 'center', width: 100 },
+                { text: 'Código HIS', value: 'CodigoHis', align: 'center', width: 100 },
                 { text: 'Descripción', value: 'Diagnostico' },
                 { text: 'Tipo Dx', value: 'IdSubClasificacionDx', width: 120, align: 'center' },
             ];

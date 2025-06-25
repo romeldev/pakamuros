@@ -13,7 +13,7 @@
                         {{  title  }}
                         <div style="width: 200px" class="ml-2 mt-n1 mb-n1">
                             <v-text-field outlined dense rounded
-                                label="N° Cuenta"
+                                label="N° Cuenta" maxlength="8"
                                 v-model="form.IdCuenta"
                                 hide-details="auto"
                                 :error="form.errors.has(`IdCuenta`)"
@@ -570,15 +570,15 @@ export default {
                 this.form.clear()
                 const {data} = await axios.post(`${this.apiResource}/${id}/send`)
                 const envio = data.send
-                if(data.contrareferencia.IsSent) {
-                    this.$toast('success', 'Contrareferencia enviada!')
+                if(data.referencia.IsSent) {
+                    this.$toast('success', 'Referencia enviada!')
                 }else {
-                    const error = this.getErrors(envio.data ?? 'Ocurrio en el envio de la contrareferencia!')
+                    const error = this.getErrors(envio.data ?? 'Ocurrio un error en el envío de la referencia!')
                     this.$toast('warning', envio.message+'<br>'+error)
                     //this.$toast('warning', 'Ocurrio en el envio de la contrareferencia!')
                 }
 
-                this.$emit('submited', { action: 'send', item: data.contrareferencia })
+                this.$emit('submited', { action: 'send', item: data.referencia })
                 this.close();
             } catch (error) {
                 this.$toast('error', error.message)
@@ -595,7 +595,7 @@ export default {
                 token: {
                     meta: {
                         docs: [
-                            { TipoReporte: 'CONTRAREFERENCIA', IdReporte: id, Source: `${originUrl}/reporte/hoja-contrareferencia/${id}` },
+                            { TipoReporte: 'REFERENCIA', IdReporte: id, Source: `${originUrl}/reporte/hoja-referencia/${id}` },
                         ]
                     },
                     param: {

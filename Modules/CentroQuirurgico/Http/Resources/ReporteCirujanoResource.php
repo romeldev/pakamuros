@@ -17,6 +17,7 @@ class ReporteCirujanoResource extends JsonResource
         return [
             'IdReporteCirujano' => $this->IdReporteCirujano,
             'IdProgramacion' => $this->IdProgramacion,
+            'IdAtencion' =>  $this->Programacion->IdAtencion,
             'HallazgosQuirurgicos' => $this->HallazgosQuirurgicos,
             'ProcedimientoQuirurgico' => $this->ProcedimientoQuirurgico,
             'IdTipoRecuentoGasa' => $this->IdTipoRecuentoGasa,
@@ -107,6 +108,33 @@ class ReporteCirujanoResource extends JsonResource
                     'Observacion' => $item->Observacion,
                 ];
             }),
+            
+            'DiagnosticosAnestesiologos'=> $this->programacion && $this->programacion->reporteAnestesiologo
+            ? $this->programacion->reporteAnestesiologo->flatMap(function ($reporte) {
+                return $reporte->anestesiologoDiagnosticos->map(function ($cirujano) {
+                    return [
+                        'IdDiagnostico' => $cirujano->IdDiagnostico,
+                        'Codigo' => $cirujano->Diagnostico->Codigo,
+                        'Descripcion' => $cirujano->Diagnostico->Descripcion,
+                       
+                    ];
+                });
+            })->values()->toArray()
+            : [], 
+            'ProcedimientosAnestesiologos'=> $this->programacion && $this->programacion->reporteAnestesiologo
+            ? $this->programacion->reporteAnestesiologo->flatMap(function ($reporte) {
+                return $reporte->anestesiologoProcedimientos->map(function ($cirujano) {
+                    return [
+                    'IdProducto' => $cirujano->IdProducto,
+                    'Codigo' => $cirujano->Procedimiento->Codigo,
+                    'Nombre' => $cirujano->Procedimiento->Nombre,
+                    'IdDiagnostico' => $cirujano->IdDiagnostico,
+                    'Tipo' => $cirujano->Tipo,
+                       
+                    ];
+                });
+            })->values()->toArray()
+            : [],
 
         //    'IdDocumento' => $this->Documento->IdDocumento,
          //   'TieneFirmas' => $this->Documento->TieneFirmas,

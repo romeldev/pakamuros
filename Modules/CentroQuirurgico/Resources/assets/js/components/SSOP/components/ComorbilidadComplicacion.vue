@@ -98,7 +98,9 @@
                 </v-col>
             </v-row>
         </v-card-text>
-        <ComplicacionForm ref="complicacionForm" @event:success="fetchMeta()"></ComplicacionForm>
+        <ComplicacionForm ref="complicacionForm" @event:success="fetchMeta()"
+            @complicacion-creada="cargarComplicaciones">
+        </ComplicacionForm>
     </v-card>
 </template>
 
@@ -144,6 +146,16 @@ export default {
         }
     },
     methods: {
+        async cargarComplicaciones(nuevaComplicacion) {
+            // Verifica si ya está en el array por ID
+            const existe = this.meta.complicaciones.some(item => item.value === nuevaComplicacion.id);
+            if (!existe) {
+                this.meta.complicaciones.push({
+                    value: nuevaComplicacion.id,
+                    text: nuevaComplicacion.tipo_complicacion.descripcion + ' - ' + nuevaComplicacion.descripcion
+                });
+            }
+        },
         async addDiagnostico() {
             if (this.form.Comorbilidades.find((x) => x.CodigoCIE10 == null)) return;
             let total = this.form.Comorbilidades.length;

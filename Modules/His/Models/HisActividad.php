@@ -12,8 +12,8 @@ class HisActividad extends ModelSIGH
 
     protected $fillable = [
         "Tabla",
-        "IdTipoActividad",
         "Codigo",
+        "CodigoHis",
         "Descripcion",
     ];
 
@@ -24,16 +24,15 @@ class HisActividad extends ModelSIGH
     {
         return $builder->get()->transform(function ($item) {
             return [
-                'value' => $item->Codigo,
+                'value' => $item->CodigoHis,
                 'text'  => $item->Descripcion,
-                'IdTipoActividad' => $item->IdTipoActividad
             ];
         });
     }
 
-    public function tipoActividad()
+    public function actividadHis()
     {
-        return $this->belongsTo(HisTipoActividad::class, 'IdTipoActividad', 'Id');
+        return $this->hasOne(ActividadHis::class, 'Codigo', 'CodigoHis');
     }
 
 }

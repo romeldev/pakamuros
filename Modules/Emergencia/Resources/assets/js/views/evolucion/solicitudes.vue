@@ -27,6 +27,8 @@
                 :Atencion="atencion"
                 :Paciente="paciente"
                 :readMode="!evoEmEditable"
+                :IdEvolucion="evolucion.IdEvolucion"
+                :evoluciones="evoluciones"
             />
         </v-col>
     </v-row>

@@ -119,6 +119,7 @@ export default {
                 { text: 'Descripción', value: 'Descripcion' },
                 { text: 'Habilitado', value: 'EsActivo', width: 120, align: 'center' },
                 { text: 'Código SIS', value: 'CodigoSis', width: 120, align: 'center' },
+                { text: 'Código HIS', value: 'CodigoHis', width: 120, align: 'center' },
                 { text: 'F. Vigencia', value: 'FechaInicioVigencia', width: 120, align: 'center' },
                 { text: 'Acciones', value: 'actions', width: 80, align: 'center' },
             ],

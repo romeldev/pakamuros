@@ -20,7 +20,7 @@ class RecibirReferenciaPaciente extends ModelBase {
     const NO = 'N';
 
     protected $fillable = [
-        'IdCuenta',
+        'IdAtencion',
         'CodigoRenipressDestino',
         'CondicionPaciente',
         'FechaCita',
@@ -32,9 +32,10 @@ class RecibirReferenciaPaciente extends ModelBase {
     ];
 
     protected $casts = [
-        'IdCuenta' => 'integer',
+        'IdAtencion' => 'integer',
         'FechaCita' => 'date',
-        'FechaRegistro' => 'datetime'
+        'FechaRegistro' => 'datetime',
+        'IdReferencia' => 'integer',
         
     ];
 
@@ -62,7 +63,7 @@ class RecibirReferenciaPaciente extends ModelBase {
 
     public function saveData($request){
 
-        $this->IdCuenta = $request->IdCuenta;
+        $this->IdAtencion = $request->IdAtencion;
         $this->CodigoRenipressDestino = $request->CodigoRenipressDestino;
         $this->CondicionPaciente = $request->Condicion;
         $this->IdReferencia = $request->IdReferencia;

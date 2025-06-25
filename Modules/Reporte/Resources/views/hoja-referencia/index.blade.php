@@ -125,9 +125,9 @@
             <td colspan="2" class="text-center text-bold">{{ $referencia->Numero }}</td>
         </tr>
         <tr>
-            <td class="text-center">{{ $referencia->FechaRegistro->format('Y') }}</td>
-            <td class="text-center">{{ $referencia->FechaRegistro->format('m') }}</td>
             <td class="text-center">{{ $referencia->FechaRegistro->format('d') }}</td>
+            <td class="text-center">{{ $referencia->FechaRegistro->format('m') }}</td>
+            <td class="text-center">{{ $referencia->FechaRegistro->format('Y') }}</td>
 
             <td colspan="3" class="text-center text-bold">CODIGO DEL ASEGURADO</td>
             <td colspan="2" class="text-center">{{ $cita->NroSeguro }}</td>
