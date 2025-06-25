@@ -186,7 +186,7 @@ class ContrareferenciaBuilder
 
         $data = $detalles->map(function($detalle, $key) use($diagnosticos) {
 
-            $codigoDx = trim($detalle->Diagnostico->codigoCIEsinPto);
+            $codigoDx = trim($detalle->Diagnostico->CodigoHis);
             $solicitudDx = $diagnosticos->where('Codigo', $codigoDx)->first();
             $numeroDx = $solicitudDx? $solicitudDx->NumeroDx : null;
 
