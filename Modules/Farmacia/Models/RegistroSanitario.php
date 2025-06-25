@@ -58,24 +58,25 @@ class RegistroSanitario extends ModelSIGH
     public static function findOrFetch(string $registro)
     {
         // Primero se busca en la BD por el campo "RegistroSanitario"
-        $registroSanitario = self::where('RegistroSanitario', $registro)->first();
-        if ($registroSanitario) {
-            return $registroSanitario;
-        }
+        // $registroSanitario = self::where('RegistroSanitario', $registro)->first();
+        // if ($registroSanitario) {
+        //     return $registroSanitario;
+        // }
 
         try {
             // Definir la URL de la API; se asume que la URL base está en la configuración
             $urlBase = Parametro::findKey('FARMACIA.ApiScrapingDigemid');
-            // $urlBase = config('printserver.url', 'https://www.digemid.minsa.gob.pe');
-            $url = $urlBase . '/scraper/digemid/find/' . $registro;
-
-            $res = Http::get($url);
-            $json = $res->json();
-
-            if ($res->status() !== 200) {
-                throw new \Exception($json['message'], 1);
-            };
-
+            // $url = $urlBase . '/scraper/digemid/find/' . $registro;
+            // $res = Http::get($url);
+            // $json = $res->json();
+            // if ($res->status() !== 200) {
+            //     throw new \Exception($json['message'], 1);
+            // };
+            $resp = digemid_scrap($registro);
+            if (!$resp->success) {
+                throw new \Exception($resp->error, 1);
+            }
+            $json = json_decode($resp->output, true);
             // Verificar que la respuesta sea un array con al menos un elemento
             if (is_array($json) && count($json) > 0) {
                 // Tomar el primer registro de la respuesta
