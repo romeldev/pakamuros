@@ -80,9 +80,17 @@ class RepositoryService
 
             // Extract custodian information
             $custodiamReference = $resource['custodian']['reference'] ?? null;
-            if($custodiamReference) {
+
+
+
+            if($custodiamReference && strpos($custodiamReference, 'Organization/') === 0) {
+                $organization = $this->getCustodian($custodiamReference);
+                $doc['custodian_name'] = $organization['name'] ?? null;
+                $doc['custodian_ipress'] = $organization['identifier'] ?? null;
+            }else {
+
                 $custodiamReferenceId = str_replace('#', '', $custodiamReference);
-                $organization = collect($resource['contained'])->where('id', $custodiamReferenceId)->first();
+                $organization = collect($resource['contained']??[])->where('id', $custodiamReferenceId)->first();
                 $doc['custodian_name'] = $organization['name'] ?? null;
                 if($organization) {
                     $ipress = collect($organization['identifier'] ?? [])->where('system', 'https://www.gob.pe/minsa/RENHICE/fhir/CodeSystem/RENIPRESS')->first();
@@ -90,10 +98,27 @@ class RepositoryService
                 }
             }
 
+
+            // urn:sivsa:sid:documentreference:cita
+            $identifierSystem = $resource['identifier'][0]['system'] ?? '';
+
+            if(strpos($identifierSystem, 'urn:sivsa:sid:documentreference') === 0){
+                $organization = $this->getCustodian('Organization/29');
+                $doc['custodian_name'] = $organization['name'] ?? null;
+                $doc['custodian_ipress'] = $organization['identifier'] ?? null;
+            }
+
+
             // fecha de inicio y fin
             $period = $resource['context']['period'] ?? [];
-            $doc['period_start'] = $period['start'] ?? null;
-            $doc['period_end'] = $period['end'] ?? null;
+
+            if(count($period)){
+                $doc['period_start'] = $period['start'] ?? null;
+                $doc['period_end'] = $period['end'] ?? null;
+            }{
+                $doc['period_start'] = $resource['meta']['lastUpdated'] ?? null;
+                $doc['period_end'] = $resource['meta']['lastUpdated'] ?? null;
+            }
 
 
             // servicio de atencion
@@ -188,4 +213,26 @@ class RepositoryService
             'medications' => $medications,
         ];
     }
+
+    
+
+    public function getCustodian(string $pathId)
+    {
+        $res = $this->fhirServerService->client()->get("/{$pathId}");
+
+        if (!$res->ok()) {
+            throw new \Exception("Error fetching organization: " . $res->body());
+        }
+
+        $organization = $res->json();
+
+        return [
+            'id' => $organization['id'] ?? null,
+            'name' => $organization['name'] ?? null,
+            'type' => collect($organization['type'] ?? [])->pluck('text')->first(),
+            'identifier' => collect($organization['identifier'] ?? [])->pluck('value')->first(),
+        ];
+    }
+    
+    
 }
