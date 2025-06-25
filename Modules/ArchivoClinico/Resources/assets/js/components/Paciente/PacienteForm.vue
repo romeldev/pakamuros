@@ -212,6 +212,7 @@
                                                     :error-messages="form.errors.get('FechaNacimiento')"
                                                     :clearable="clearable"
                                                     :readonly="readonly"
+                                                    :max="today" 
                                                 ></v-text-field>
                                             </v-col>
 
@@ -531,6 +532,7 @@ export default {
             dialog: false,
             saving: false,
             loading: false,
+            today: new Date().toISOString().substr(0, 10), // Formato YYYY-MM-DD
 
             form: new Form({
                 IdPaciente: null,

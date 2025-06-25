@@ -12,7 +12,7 @@ class CreateEnfEscalaAtencionTable extends Migration
      * @return void
      */
     public function up()
-    {
+    {   if (!Schema::hasTable('EnfEscalaAtencion')) {
         Schema::create('EnfEscalaAtencion', function (Blueprint $table) {
 
             $table->bigIncrements('IdEscalaAtencion'); //PK
@@ -24,6 +24,7 @@ class CreateEnfEscalaAtencionTable extends Migration
 
             $table->foreign('IdEscala')->references('Id')->on('EnfEscala')->onDelete('set null');
         });
+        }
     }
 
     /**

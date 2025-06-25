@@ -115,10 +115,16 @@ class Repo extends ModelBase {
     public static function escalas()
     {
         // Obtener todas las escalas
-        $data['escalasList'] = EscalaCrud::all()->map(function ($item) {
+        $data['escalasList'] = EscalaCrud::with(['tipoEdadMenor', 'tipoEdadMayor'])->get()->map(function ($item) {
             return [
                 'Id' => $item->Id,
                 'Descripcion' => $item->Descripcion,
+                'Menor' => $item->Menor,
+                'Mayor' => $item->Mayor,
+                'IdEdadMenor' => $item->IdEdadMenor,
+                'IdEdadMayor' => $item->IdEdadMayor,
+                'UnidadMenor' => $item->tipoEdadMenor->Descripcion ?? null,
+                'UnidadMayor' => $item->tipoEdadMayor->Descripcion ?? null,
             ];
         });
 

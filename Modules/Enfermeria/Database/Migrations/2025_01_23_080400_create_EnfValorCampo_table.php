@@ -13,7 +13,7 @@ class CreateEnfValorCampoTable extends Migration
      * @return void
      */
     public function up()
-    {
+    {   if (!Schema::hasTable('EnfValorCampo')) {
         Schema::create('EnfValorCampo', function (Blueprint $table) {
             $table->id('IdValorCampo');
             $table->string('Descripcion');
@@ -586,6 +586,7 @@ class CreateEnfValorCampoTable extends Migration
             ['IdCampo' => 98, 'Descripcion' => 'INTERVENCIONES ESPECÍFICAS FUERA DE LA UCI', 'Valor' => 5],
 
         ]);
+        }
     }
 
     public function down()
