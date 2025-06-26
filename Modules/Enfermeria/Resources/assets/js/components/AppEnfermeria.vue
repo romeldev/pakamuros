@@ -10,7 +10,7 @@
                             <v-btn icon small class="mr-2" dark title="Volver a ATENCIONES" @click="$router.push('/spa/enfermeria/atenciones')">
                                 <v-icon>mdi-arrow-left-bold</v-icon>
                             </v-btn>
-                            <v-chip small label color="#b3eaf0" class="font-weight-bold" style="color: #6E7B8B;">
+                            <v-chip small label color="white" class="font-weight-bold">
                                 <v-icon left>mdi-cash</v-icon>{{ atencion.IdCuenta }}
                             </v-chip>
                         </div>
@@ -28,7 +28,7 @@
                         <v-btn icon small class="mr-2" dark title="Volver a ATENCIONES" @click="$router.push('/spa/enfermeria/atenciones')">
                             <v-icon>mdi-arrow-left-bold</v-icon>
                         </v-btn>
-                        <v-chip small label color="#b3eaf0" class="font-weight-bold mr-2" style="color: #6E7B8B;">
+                        <v-chip small label color="white" class="font-weight-bold mr-2">
                             <v-icon left>mdi-cash</v-icon>{{ atencion.IdCuenta }}
                         </v-chip>
                         <v-spacer></v-spacer>
@@ -44,7 +44,7 @@
                         <v-btn icon small class="mr-2" dark title="Volver a ATENCIONES" @click="$router.push('/spa/enfermeria/atenciones')">
                             <v-icon>mdi-arrow-left-bold</v-icon>
                         </v-btn>
-                        <v-chip small label color="#b3eaf0" class="font-weight-bold mr-2" style="color: #6E7B8B;">
+                        <v-chip small label color="white" class="font-weight-bold mr-2">
                             <v-icon left>mdi-cash</v-icon>{{ atencion.IdCuenta }}
                         </v-chip>
                         <paciente-info :paciente="paciente" :descripcion="descripcionPaciente" />
@@ -89,20 +89,32 @@ export default {
             template: `
                 <div class="d-flex align-center">
                     <template v-for="(menu, key) in menus">
-                        <v-btn class="ma-0"
-                            :key="key" fab dark
-                            icon small
-                            :title="menu.text"
-                            :to="{ name: menu.path }"
-                        >
-                            <v-icon>{{ menu.icon }}</v-icon>
-                        </v-btn>
+                        <v-tooltip bottom :key="key">
+                            <template v-slot:activator="{ on, attrs }">
+                                <v-btn class="ma-0"
+                                    fab dark
+                                    icon small
+                                    v-bind="attrs"
+                                    v-on="on"
+                                    :to="{ name: menu.path }"
+                                >
+                                    <v-icon>{{ menu.icon }}</v-icon>
+                                </v-btn>
+                            </template>
+                            <span>{{ menu.text }}</span>
+                        </v-tooltip>
                     </template>
-                    <v-btn icon title="Ir a la atención médica"  @click="$emit('goAtencionMed')">
-                        <v-avatar size="32">
-                            <img src="/img/icon/doctor.png">
-                        </v-avatar>
-                    </v-btn>
+                    
+                    <v-tooltip bottom>
+                        <template v-slot:activator="{ on, attrs }">
+                            <v-btn icon v-bind="attrs" v-on="on" @click="$emit('goAtencionMed')">
+                                <v-avatar size="32">
+                                    <img src="/img/icon/doctor.png">
+                                </v-avatar>
+                            </v-btn>
+                        </template>
+                        <span>Ir a la atención médica</span>
+                    </v-tooltip>
                 </div>
             `
         },
@@ -141,9 +153,9 @@ export default {
         descripcionPaciente() {
             let descripcion = '';
             if (this.paciente.ApellidosNombres) descripcion += this.paciente.ApellidosNombres;
-            if (this.paciente.FechaNacimiento) descripcion += ` - ${this.paciente.edadEscalaTexto}`;
+            if (this.paciente.FechaNacimiento) descripcion += ` (${this.paciente.edadEscalaTexto} - ${this.atencion.TipoFinanciamiento}) `;
 
-            if(this.estancia.Secuencia>=0) descripcion += ` (${this.estancia.Servicio})`
+            if(this.estancia.Secuencia>=0) descripcion += `(${this.estancia.Servicio})`
 
             return descripcion
         },
