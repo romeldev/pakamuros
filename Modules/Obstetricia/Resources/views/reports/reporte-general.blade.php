@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
-  
+
 
 <head>
     <meta charset="UTF-8">
@@ -24,9 +24,8 @@
             font-weight: bold;
             margin-top: 20px;
         }
-         .section-contenido {
-           
-        }
+
+        .section-contenido {}
 
         .firma {
             margin-top: 40px;
@@ -58,15 +57,13 @@
             text-align: justify;
         }
     </style>
-     {!! cssInLine('css/oficio.css') !!}
+    {!! cssInLine('css/oficio.css') !!}
 </head>
 @php
     $datos = $reporteConsentimiento;
     $paciente = $datos->Paciente;
     $establecimiento = establecimiento();
-    $callbackFn = function ($item) {
-        return '(' . ($item->Codigo ?? $item->CodigoCIE10) . ') ' . $item->Descripcion;
-    };
+
     // dd($solicitud);
 @endphp
 
@@ -144,30 +141,36 @@
     </p>
 
     <table style="border: none; border-collapse: collapse; width: 100%; margin-top:320px">
-    <tr>
-        <td colspan="4" style="text-align: center; vertical-align: bottom; height: 70px; border: none;">
-            <div style="border-top: 2px solid black; width: 50%; margin: 0 auto;"></div>
-            <span style="display: block; margin-top: 5px; font-weight: bold;">FIRMA DEL PACIENTE/REPRESENTANTE</span>
-        </td>
-        <td colspan="4" style="text-align: center; vertical-align: bottom; height: 70px; border: none;">
-            <div style="border-top: 2px solid black; width: 50%; margin: 0 auto;"></div>
-            <span style="display: block; margin-top: 5px; font-weight: bold;">FIRMA DEL MÉDICO</span>
-        </td>
-    </tr>
-    <tr>
-        <td colspan="4" style="text-align: center; border: none;">
-            <span style="display: block; margin-top: 5px; font-weight: bold;">DNI: {{ $datos->Paciente->NroDocumento }}</span>
-        </td>
-        <td colspan="4" style="border: none;"></td>
-    </tr>
+        <tr>
+            <td colspan="4" style="text-align: center; vertical-align: bottom; height: 70px; border: none;">
+                <div style="border-top: 2px solid black; width: 50%; margin: 0 auto;"></div>
+                <span style="display: block; margin-top: 5px; font-size: 13px;">Firma paciente o representante</span>
+            </td>
+            <td colspan="4" style="text-align: center; vertical-align: bottom; height: 70px; border: none;">
+                <div style="border-top: 2px solid black; width: 50%; margin: 0 auto;"></div>
+                <div style="display: flex; justify-content: center; align-items: center; height: 30px;">
+                    <span style="text-align: center; line-height: 1.2; font-size: 13px;">
+                        Firma y sello del profesional de la salud<br>que informa
+                    </span>
+                </div>
+            </td>
 
-    <tr>
-        <td colspan="4" style="text-align: center; border: none; padding-top: 20px;">
-            <div class="huella"  style="margin-left: 5px;">HUELLA</div>
-        </td>
-        <td colspan="4" style="border: none;"></td>
-    </tr>
-</table>
+        </tr>
+        <tr>
+            <td colspan="4" style="text-align: center; border: none;">
+                <span style="display: block; margin-top: 5px; font-size: 13px;">DNI:
+                    {{ $datos->Paciente->NroDocumento }}</span>
+            </td>
+            <td colspan="4" style="border: none;"></td>
+        </tr>
+
+        <tr>
+            <td colspan="4" style="text-align: center; border: none; padding-top: 20px;">
+                <div class="huella" style="margin-left: 5px; ">HUELLA</div>
+            </td>
+            <td colspan="4" style="border: none;"></td>
+        </tr>
+    </table>
 
 </body>
 

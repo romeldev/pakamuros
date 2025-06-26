@@ -467114,18 +467114,6 @@ var render = function render() {
     }
   }, [_c("v-text-field", {
     attrs: {
-      label: "F.C.F:",
-      outlined: "",
-      dense: "",
-      "hide-details": ""
-    }
-  })], 1), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "6",
-      md: "4"
-    }
-  }, [_c("v-text-field", {
-    attrs: {
       dense: "",
       outlined: "",
       label: "F.C.F:",

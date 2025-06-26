@@ -147,10 +147,11 @@ class AtencionController extends Controller
         if ($request->format == 'html') return $view;
         $pdf = \App::make('snappy.pdf.wrapper');
         $pdf->setOption('margin-top', '30mm');
-        $pdf->setOption('margin-left', '15mm');
-        $pdf->setOption('margin-right', '15mm');
+        $pdf->setOption('margin-left', '5mm');
+        $pdf->setOption('margin-right', '5mm');
         $pdf->setOption('margin-bottom', '30mm');
-        //$pdf->setOption('footer-left', $reporteConsentimiento->programacion->atencion->MedicoEgreso->Empleado->ApellidosNombres);
+        $pdf->setOption('footer-right', '');
+        $pdf->setOption('footer-line', false);
         $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
         $pdf->loadHTML($view);
         return $pdf->inline();
@@ -171,7 +172,7 @@ class AtencionController extends Controller
         $pdf->loadHTML($view);
         return $pdf->inline();
     }
-        public function reportParto(Request $request, Atencion $reporteConsentimientoParto)
+    public function reportParto(Request $request, Atencion $reporteConsentimientoParto)
     {
 
         // $reporteConsentimientoParto->load('programacion.reporteCirujano.reporteCirujanoDiagnosticos', 'anestesiologoProcedimientos', 'tipoAnestesia', 'cirujanos', 'anestesiologos', 'enfermeras', 'tecnicos', 'notasQuirurgicas');
@@ -203,7 +204,7 @@ class AtencionController extends Controller
         $pdf->loadHTML($view);
         return $pdf->inline();
     }
-      public function reportPartoEutocico(Request $request, Atencion $reportePartoEutocico)
+    public function reportPartoEutocico(Request $request, Atencion $reportePartoEutocico)
     {
 
         // $reporteConsentimientoParto->load('programacion.reporteCirujano.reporteCirujanoDiagnosticos', 'anestesiologoProcedimientos', 'tipoAnestesia', 'cirujanos', 'anestesiologos', 'enfermeras', 'tecnicos', 'notasQuirurgicas');

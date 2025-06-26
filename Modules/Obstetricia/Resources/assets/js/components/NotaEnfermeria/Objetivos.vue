@@ -111,9 +111,7 @@
                                                             :error-messages="form.errors.get('SPP')"
                                                             suffix=""></v-text-field>
                                                     </v-col>
-                                                    <v-col cols="6" md="4">
-                                                        <v-text-field label="F.C.F:" outlined dense hide-details />
-                                                    </v-col>
+                                                  
                                                     <v-col cols="6" md="4">
                                                         <v-text-field dense outlined label="F.C.F:" v-model="form.FCF"
                                                             hide-details="auto" :error="form.errors.has('FCF')"
