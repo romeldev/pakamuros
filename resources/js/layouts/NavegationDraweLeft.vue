@@ -1,5 +1,5 @@
 <template>
-  <v-navigation-drawer style="height: calc(100%) !important;  width: 265px; background-color: #124A71; " v-model="drawerLeft"
+  <v-navigation-drawer style="height: calc(100%) !important; background-color: #124A71; " v-model="drawerLeft"
     :mini-variant="miniVariant" :clipped="clipped" fixed app class="drawer">
     <div v-if="isDateExceeded">
         <Tema :snowflakeCount= "30" />
@@ -38,10 +38,9 @@
           <VueIcon :icon="grupo.icon" style="margin: 4px; margin-right: -20px; color: #fff;  font-size: 1.50rem;"></VueIcon> <!-- iconos de cada modulo -->
         </template>
         <template v-slot:activator>
-          <v-list-item-content style="margin-left: -10px; margin-right: -20px;">
-            <v-list-item-title :style="{ marginRight: '-10px',
-              color: isActiveGroup(grupo) ? '#fff' : '#fff', fontFamily: 'Roboto, sans-serif', fontSize: '1rem' // Cyan claro cuando está activo, blanco cuando está inactivo
-            }" class="v-list-item-title">
+          <v-list-item-content style="margin-left: -10px; margin-right: -40px; padding-right: 10px !important;">
+            <v-list-item-title :style="{ color: isActiveGroup(grupo) ? '#fff' : '#fff', fontFamily: 'Roboto, sans-serif', 
+            fontSize: '1rem', display: 'inline-block', maxWidth: '100%'}" class="v-list-item-title">
               {{ grupo.title }} <!--Tutilo del modulo-->
             </v-list-item-title>
           </v-list-item-content>

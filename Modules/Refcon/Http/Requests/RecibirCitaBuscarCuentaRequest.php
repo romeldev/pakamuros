@@ -2,13 +2,13 @@
 
 namespace Modules\Refcon\Http\Requests;
 
+use App\SIGH\Models\Common\Atencion;
 use Illuminate\Foundation\Http\FormRequest;
 use Modules\Refcon\Models\RecibirCita;
 
 class RecibirCitaBuscarCuentaRequest extends FormRequest
 {   
     
-    public $cita;
     /**
      * Determina si el usuario tiene autorización
      * @return bool
@@ -26,7 +26,7 @@ class RecibirCitaBuscarCuentaRequest extends FormRequest
     {   
         
         $rules = [
-            'IdCuenta' => 'required|integer|exists:sigh.Atenciones,IdCuentaAtencion',
+            'IdCuenta' => 'required|integer',
         ];
 
         return $rules;
@@ -36,10 +36,16 @@ class RecibirCitaBuscarCuentaRequest extends FormRequest
     {
         if( !$validator->fails() ) {
             $validator->after(function ($validator) {
-                
-                $this->cita = RecibirCita::where('IdCuenta',$this->IdCuenta)->first();
-                if($this->cita) {
-                    $validator->errors()->add('IdCuenta', 'La cuenta ya fue registrada');
+
+                $atencion = Atencion::where('IdCuentaAtencion',$this->IdCuenta)->first();
+
+                if(!$atencion){
+                    $validator->errors()->add('IdCuenta', 'La cuenta no existe');
+                    return;
+                } 
+
+                if(isset($atencion->DatosAdicionales->CitaRefcon->IdRecibirCita)) {
+                    $validator->errors()->add('IdCuenta', 'El IdReferencia de la cuenta ya fue envia a refcon');
                 }
 
             });

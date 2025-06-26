@@ -13,25 +13,13 @@
             </v-card-title>
             <v-card-text class="pt-1">
                 <v-row>
-                    <!--v-col cols="12">
-                        <v-select dense outlined
-                                label="Tipo Actividad"
-                                :items="meta.TiposActividad"
-                                v-model="form.IdTipoActividad"
-                                hide-details="auto"
-                                :error="form.errors.has('IdTipoActividad')"
-                                :error-messages="form.errors.get('IdTipoActividad')"
-                                :readonly="readonly"
-                        ></v-select>
-                    </v-col-->
-                    <!-- IdDiagnostico  -->
+                    <!-- actividad  -->
                     <v-col cols="12">
                         <SelectActividad
                             :error="form.errors.has('IdDiagnostico')"
                             :error-messages="form.errors.get('IdDiagnostico')"
                             ref="SelectActividad"
                             :disabled="action != 'create'"
-                            :IdTipoActividad="form.IdTipoActividad"
                             @change="changeDiagnostico"
                             return-object
                         />
@@ -106,7 +94,6 @@ export default {
 
             form: new Form({
                 IdHis: null,
-                IdTipoActividad: null,
                 Codigo: null,
                 TipoDx: null,
                 Descripcion: null,
@@ -149,18 +136,17 @@ export default {
     methods: {
 
         changeDiagnostico(data) {
-
             if(data) {
                 this.form.Codigo = data.Codigo
                 this.form.Descripcion = data.Nombre
-                this.form.TipoItem = data.Tipo.Tipo
+                this.form.TipoItem = data.TipoItem
                 this.form.TipoAct = data.TipoAct 
             }else {
                 this.form.Codigo = null
                 this.form.Descripcion = null
                 this.form.TipoItem = null
                 this.form.TipoAct = null
-            }
+            } 
         },
 
         open({action='create', item=null}){

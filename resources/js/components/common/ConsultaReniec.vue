@@ -51,7 +51,7 @@
                                     <div><strong class="color">Apellido Materno:</strong> {{ data.ApellidoMaterno | capitalize }}</div>
                                     <div><strong class="color"> Nombres:</strong> {{ data.Nombres | capitalize }}
                                     </div>
-                                    <div><strong class="color">Sexo:</strong> {{ data.Sexo == '1' ? 'Masculino' : (data.Sexo == '1' ? 'Femenino': '') }}</div>
+                                    <div><strong class="color">Sexo:</strong> {{ data.Sexo == '1' ? 'Masculino' : (data.Sexo == '2' ? 'Femenino': '') }}</div>
                                     <div><strong class="color">Fecha Nacimiento:</strong> {{ data.FechaNacimiento ? $moment(data.FechaNacimiento).format('YYYY-MM-DD') : '' }}
                                     </div>
                                     <div v-if="data.EstadoCivil == '1' | data.EstadoCivil == '2'"><strong

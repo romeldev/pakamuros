@@ -19,6 +19,7 @@ class BuscarDiagnosticoResource extends JsonResource
             'Codigo' => $this->Codigo,
             'CodigoSinPto' => trim($this->codigoCIEsinPto),
             'CodigoSis' => $this->CodigoSis,
+            'CodigoHis' => $this->CodigoHis,
             'Descripcion' => $this->Descripcion,
         ];
     }

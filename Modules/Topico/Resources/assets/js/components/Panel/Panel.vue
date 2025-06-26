@@ -1,20 +1,18 @@
 
 <template>
-    <v-card flat class="elevation-0 overflow-hidden" style="height: calc(100vh - 76px)" tile>
-    <!-- <v-card outlined flat class="mx-auto"> -->
-        <!-- <v-system-bar color="deep-purple darken-3"></v-system-bar> -->
-        <v-app-bar
-            color="topico accent-0"
-            dark
-        >
-            <v-btn icon small class="mr-2" dark title="Volver a ATENCIONES" @click="$router.push('/spa/topico/atenciones')">
+    <v-card flat class="elevation-0 overflow-hidden" tile>
+        <v-card-subtitle class="topico white--text" dark>
+            <!-- Layout unificado -->
+            <v-row no-gutters>
+                <v-col cols="12">
+            <v-btn icon small class="mr-1" dark title="Volver a ATENCIONES" @click="$router.push('/spa/topico/atenciones')">
                 <v-icon>mdi-arrow-left-bold</v-icon>
             </v-btn>
 
             <!-- <v-toolbar-title>ENFERMERIA</v-toolbar-title> -->
 
-            <v-chip small label color="#9c816d" class="font-weight-bold; mr-2" style="color: white; font-weight: bold;">{{ atencion.IdCuenta }}</v-chip>
-
+            <v-chip small label color="#9c816d" class="font-weight-bold; mr-2" style="color: white; font-weight: bold;"><v-icon left>mdi-cash</v-icon>{{ atencion.IdCuenta }}</v-chip>
+            <template v-if="$vuetify.breakpoint.smAndUp">
             <v-avatar color="white" size="28" title="Masculino" v-if="paciente.IdTipoSexo==1">
                         <v-icon dark color="blue">
                             <!-- mdi-gender-male -->
@@ -27,7 +25,7 @@
                             mdi-face-woman
                         </v-icon>
                     </v-avatar>
-            <span class="ml-2 font-weight-bold">{{ apellidosNombres }} - {{ atencion.EdadText }} ({{atencion.TipoFinanciamiento }}) ({{atencion.ServicioIngreso }}) </span>
+            <span class="ml-2 font-weight-bold">{{ apellidosNombres }} ({{ paciente.edadEscalaTexto }} - {{atencion.TipoFinanciamiento }}) ({{atencion.ServicioIngreso }}) </span>
 
             <v-spacer></v-spacer>
 
@@ -38,11 +36,29 @@
                     <img src="/img/icon/doctor.png">
                 </v-avatar>
             </v-btn> -->
-        </v-app-bar>
+            </template>
+            </v-col>
+            <v-col cols="12" v-if="$vuetify.breakpoint.xsOnly">
+                    <v-avatar color="white" size="28" title="Masculino" v-if="paciente.IdTipoSexo==1">
+                                <v-icon dark color="blue">
+                                    <!-- mdi-gender-male -->
+                                    mdi-face-man
+                                </v-icon>
+                            </v-avatar>
+                            <v-avatar color="white" size="28" title="Femenino" v-else>
+                                <v-icon dark color="pink">
+                                    <!-- mdi-gender-female -->
+                                    mdi-face-woman
+                                </v-icon>
+                            </v-avatar>
+                    <span class="font-weight-bold">{{ apellidosNombres }} ({{ paciente.edadEscalaTexto }} - {{atencion.TipoFinanciamiento }}) ({{atencion.ServicioIngreso }}) </span>
+            </v-col>
+            </v-row>
+        </v-card-subtitle>
         <v-bottom-navigation v-model="group" color="primary" dense>
             <template v-for="(menu, key) in menus">
                 <v-btn v-if="!$vuetify.breakpoint.xsOnly" :key="`btn-${key}`"
-                    @click="goTo(menu.path)">
+                    @click="goTo(menu.path)" :disabled="canNavTopico==false">
                     <span>{{ menu.text }}</span>
                     <v-icon>{{ menu.icon }}</v-icon>
                 </v-btn>
@@ -51,7 +67,7 @@
                     <template v-slot:activator="{ on, attrs }">
                         <v-btn style="min-width: 40px;"
                             v-bind="attrs"
-                            v-on="on"
+                            v-on="on" :disabled="canNavTopico==false"
                             @click="goTo(menu.path)">
                             <v-icon>{{ menu.icon }}</v-icon>
                         </v-btn>
@@ -86,7 +102,7 @@ export default {
 
     computed: {
         ...mapState({
-            canNavCe: (state) => state.topico.atencion.canNavCe,
+            canNavTopico: (state) => state.topico.atencion.canNavTopico,
             atencion: (state) => state.topico.atencion.atencion,
             paciente: (state) => state.topico.atencion.paciente,
             atencionFechaExacta: (state) => state.system.config.AtencionCeFechaExacta=='1',
@@ -147,10 +163,6 @@ export default {
                 this.group = this.menus.indexOf(activeMenu);
             }
         },
-
-        // goAtencionMed() {
-        //     window.open(`/spa/emergencia/atencion/${this.atencion.IdAtencion}`, '_blank')
-        // },
     },
 }
 </script>

@@ -37,6 +37,7 @@ class DiabetesShowResource extends JsonResource
             'FechaHoraIngreso' => $atencion->FechaHoraIngreso,
             'EstadoCuenta' => $atencion->Cuenta->Estado->Descripcion,
             'EdadText' => $atencion->EdadText,
+            'edadEscalaTexto' => $atencion->paciente->edadEscalaTexto,
             'EstadoCuentaColor' => $atencion->Cuenta->Estado->Color,
             'IdFuenteFinanciamiento' =>  $atencion->idFuenteFinanciamiento,
             'FuenteFinanciamiento' => $atencion->FuenteFinanciamiento->Descripcion,

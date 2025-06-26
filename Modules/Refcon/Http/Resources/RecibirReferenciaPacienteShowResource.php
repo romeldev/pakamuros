@@ -13,6 +13,7 @@ class RecibirReferenciaPacienteShowResource extends JsonResource
 
         return [
             'IdCuenta' => $this->IdCuenta,
+            'IdAtencion' => $this->IdAtencion,
             'NroReferencia' => $this->DatosAdicionales->NroReferenciaOrigen,
             'IdReferencia' => $this->DatosAdicionales->IdReferenciaOrigen,
             'CodigoRenipressDestino' => ltrim(param('DATOS_GENERALES.COD_RENIPRESS'),'0'),

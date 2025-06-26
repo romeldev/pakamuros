@@ -6,7 +6,7 @@ export default {
     items: [
         {
             icon: "mdi-file-document",
-            title: "Reporte caja diario",
+            title: "Reporte Diario",
             to: {
                 name: "caja-reporte",
             },
@@ -15,7 +15,7 @@ export default {
         },
         {
             icon: "mdi-file-document",
-            title: "Reporte detallado",
+            title: "Reporte Detallado",
             to: {
                 name: "caja.comprobante.detalle",
             },

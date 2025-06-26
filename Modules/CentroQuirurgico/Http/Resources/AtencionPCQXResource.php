@@ -159,6 +159,7 @@ class AtencionPCQXResource extends JsonResource
               
                 'ProgramacionCqx' => $previa->programacionCqx ? [
                     'IdProgramacion' => $previa->programacionCqx->IdProgramacion,
+                    'IdAtencion' => $previa->programacionCqx->IdAtencion,
                     'Diagnosticos' => $previa->programacionCqx->ProgramacionDiagnosticos->map(function ($programacionDiagnostico) {
                         return [
                             'Codigo' => $programacionDiagnostico->Diagnostico->Codigo,

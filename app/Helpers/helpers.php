@@ -398,7 +398,7 @@ if (!function_exists('removeAccents')) {
 function strLimit($text, $limit = null, $completeWith = '')
 {
     if ($limit) {
-        return strlen($text) > $limit ? substr($text, 0, $limit) . $completeWith : $text;
+        return strlen($text) > $limit ? mb_substr($text, 0, $limit) . $completeWith : $text;
     }
 }
 
@@ -676,7 +676,7 @@ function digemid_scrap($registro_sanitario)
     $bin = base_path('bin/digemid/digemid');
     $host = Parametro::findKey('FARMACIA.ApiScrapingDigemid');
 
-    $comando = "{$bin} --numero=$registro_sanitario --host=$host";
+    $comando = "{$bin} --numero=$registro_sanitario -h=$host";
 
     exec($comando, $salida, $resultado);
 
@@ -684,4 +684,3 @@ function digemid_scrap($registro_sanitario)
 
     return $res;
 }
-

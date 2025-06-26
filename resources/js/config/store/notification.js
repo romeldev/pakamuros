@@ -100,7 +100,14 @@ export const notification = {
                 message: message,
                 icon: "warning",
             });
-        }
+        },
+        DIALOG_CONFIRM(_, payload) {
+            const dialog = Vue.prototype.$getConfirmDialog?.();
+            if (dialog && typeof dialog.show === 'function') {
+                dialog.show(payload);
+            }
+        },
+
     },
     mutations: {
         SET_NOTIFICATIONS(state, value) {

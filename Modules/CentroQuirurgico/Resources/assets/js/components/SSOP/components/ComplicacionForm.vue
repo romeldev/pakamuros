@@ -69,6 +69,7 @@ export default {
                 if (this.action === 'delete' && !confirm("¿Está seguro de eliminar este registro?")) return;
                 let { data } = await this.form.req(this.apiUrl, this.action);
                 this.$emit("event:success", data);
+                this.$emit("complicacion-creada", data); //  LINEA NUEVA
                 this.$toast('success', "Operación realizada con éxito");
                 this.closeForm();
             } catch (error) {

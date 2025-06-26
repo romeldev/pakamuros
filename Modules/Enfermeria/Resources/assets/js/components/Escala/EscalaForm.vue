@@ -45,6 +45,69 @@
                   >
                   </v-text-field>
             </v-col>
+            <v-col cols="12">
+                            <v-card>
+                                <v-card-subtitle class="d-flex py-2">
+                                    <v-icon left :size="20">mdi-numeric</v-icon>
+                                    RANGO DE EDAD
+                                </v-card-subtitle>
+                                <v-divider class="ma-0"></v-divider>
+                                <v-card-text>
+                                    <v-row dense>
+                                        <v-col cols="12">
+                                            <v-text-field dense outlined
+                                                label="Edad Mínima"
+                                                v-model="form.Menor"
+                                                hide-details="auto"
+                                                :error="form.errors.has('Menor')"
+                                                :error-messages="form.errors.get('Menor')"
+                                                :readonly="readonly"
+                                                :clearable="clearable"
+                                            >
+                                              <template slot="append-outer">
+                                                        <v-select dense outlined 
+                                                          hide-details="auto" class="input-prepend"
+                                                          v-model="form.IdEdadMenor"
+                                                          :items="meta.tipoEdades"
+                                                          item-text="text"
+                                                          item-value="value"
+                                                          :readonly="readonly"
+                                                          style="transform: translateY(-8px);"
+                                                          :error="form.errors.has('IdEdadMenor')"
+                                                          :error-messages="form.errors.get('IdEdadMenor')"
+                                                        ></v-select>
+                                              </template>
+                                            </v-text-field>
+                                        </v-col>
+                                        <v-col cols="12">
+                                            <v-text-field dense outlined
+                                                label="Edad Máxima"
+                                                v-model="form.Mayor"
+                                                hide-details="auto"
+                                                :error="form.errors.has('Mayor')"
+                                                :error-messages="form.errors.get('Mayor')"
+                                                :readonly="readonly"
+                                                :clearable="clearable"
+                                            >
+                                              <template slot="append-outer">
+                                                        <v-select dense outlined 
+                                                          hide-details="auto"
+                                                          v-model="form.IdEdadMayor"
+                                                          :items="meta.tipoEdades"
+                                                          item-text="text"
+                                                          item-value="value"
+                                                          style="transform: translateY(-8px);"
+                                                          :readonly="readonly"
+                                                          :error="form.errors.has('IdEdadMayor')"
+                                                          :error-messages="form.errors.get('IdEdadMayor')"
+                                                        ></v-select>
+                                              </template>
+                                            </v-text-field>
+                                        </v-col>
+                                    </v-row>
+                                </v-card-text>
+                            </v-card>
+                        </v-col>
           </v-row>
 
         </v-card-text>
@@ -96,9 +159,16 @@ export default {
             Id: null,
             Codigo: null,
             Descripcion: null,
+            Mayor: null,
+            Menor: null,
+            IdEdadMenor: null,
+            IdEdadMayor: null,
         }),
         action: null,
-        };
+        meta: {
+          tipoEdades: []
+        }
+      };
     },
     computed: {
         readonly() {
@@ -115,6 +185,8 @@ export default {
       this.form.reset();
       this.dialog = true;
       this.action = action;
+
+      if(!this.loadedMeta) await this.getMeta()
 
       if(action!='create'){
         try{
@@ -179,7 +251,21 @@ export default {
         this.saving = false;
       }
     },
-
+    async getMeta() {
+            try {
+                this.loadingMeta = true;
+                const params = {
+                    service: 'getMetaEscalasEdades',
+                }
+                const {data} = await this.form.get('/enfermeria/common', {params})
+                this.meta = data
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', error.message)
+            } finally {
+                this.loadingMeta = false;
+            }
+        },
     closeForm(){
             this.form.clear()
             this.form.reset()
@@ -193,5 +279,8 @@ export default {
 };
 </script>
 
-<style>
+<style scoped>
+  .custom-checkbox >>> .v-label {
+      margin-bottom: 0 !important;
+  }
 </style>

@@ -44,6 +44,8 @@ class AtencionInfoResource extends JsonResource
             'CodigoPrestacion' => $this->DatosAdicionales->FuaCodigoPrestacion,
             'IdSiaSis' => $this->DatosAdicionales->IdSiaSis,
             'CodigoEstablAdscripcion' => null,
+            
+            'EsAnatomiaPatologica' => $this->servicioIngreso->EsAnatomiaPatologica ?? null,
 
             // REFERENCIA
             'IdTipoReferenciaOrigen' => $this->DatosAdicionales->IdTipoReferenciaOrigen,

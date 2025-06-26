@@ -18,7 +18,12 @@ class EscalaCrudResource extends JsonResource
             'Id' => $this->Id,
             'Codigo' => $this->Codigo,
             'Descripcion' => $this->Descripcion,
-
+            'Menor' => $this->Menor,
+            'Mayor' => $this->Mayor,
+            'IdEdadMenor' => $this->IdEdadMenor,
+            'IdEdadMayor' => $this->IdEdadMayor,
+            'EdadMenor' => $this->Menor . ' ' . ($this->tipoEdadMenor->Descripcion ?? ''),
+            'EdadMayor' => $this->Mayor . ' ' . ($this->tipoEdadMayor->Descripcion ?? ''),
         ];
 
 

@@ -13,7 +13,7 @@ class CreateEnfSubEscalaTable extends Migration
      * @return void
      */
     public function up()
-    {
+    {   if (!Schema::hasTable('EnfSubEscala')) {
         Schema::create('EnfSubEscala', function (Blueprint $table) {
             $table->id('IdSubescala');
             $table->string('Descripcion');
@@ -54,6 +54,7 @@ class CreateEnfSubEscalaTable extends Migration
             ['Descripcion' => 'Escala TISS-28', 'IdEscala' => 18], //20
 
         ]);
+        }
     }
 
     public function down()
