@@ -12,7 +12,7 @@ class CreateEnfEscalaCampoDetalleTable extends Migration
      * @return void
      */
     public function up()
-    {
+    {   if (!Schema::hasTable('EnfEscalaCampoDetalle')) {
         Schema::create('EnfEscalaCampoDetalle', function (Blueprint $table) {
 
             $table->id('IdEscalaCampoDetalle'); //PK
@@ -25,6 +25,7 @@ class CreateEnfEscalaCampoDetalleTable extends Migration
             $table->foreign('IdCampo')->references('IdCampo')->on('EnfCampoSubEscala')->onDelete('set null');
             $table->foreign('IdValorCampo')->references('IdValorCampo')->on('EnfValorCampo')->onDelete('set null');
         });
+        }
     }
 
     /**

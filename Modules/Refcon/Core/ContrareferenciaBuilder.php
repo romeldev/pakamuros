@@ -169,7 +169,7 @@ class ContrareferenciaBuilder
         $data = $atencionDiagnosticos->map(function($item, $key){
             $tipoDx = TipoDx::find($item->SubClasificacionDx->Codigo);
             return new SolicitudDiagnostico([
-                'Codigo' => trim($item->Diagnostico->codigoCIEsinPto),
+                'Codigo' => trim($item->Diagnostico->CodigoHis),
                 'NumeroDx' => $key+1,
                 'CodigoTipoDx' => $tipoDx? $tipoDx->Codigo : null,
             ]);
@@ -186,7 +186,7 @@ class ContrareferenciaBuilder
 
         $data = $detalles->map(function($detalle, $key) use($diagnosticos) {
 
-            $codigoDx = trim($detalle->Diagnostico->codigoCIEsinPto);
+            $codigoDx = trim($detalle->Diagnostico->CodigoHis);
             $solicitudDx = $diagnosticos->where('Codigo', $codigoDx)->first();
             $numeroDx = $solicitudDx? $solicitudDx->NumeroDx : null;
 

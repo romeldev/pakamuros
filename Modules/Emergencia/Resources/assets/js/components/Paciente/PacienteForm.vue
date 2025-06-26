@@ -189,7 +189,7 @@
                                                     type="date" outlined
                                                     label="Fecha Nacimiento"
                                                     v-model="form.FechaNacimiento"
-                                                    hide-details="auto"
+                                                    hide-details="auto" :max="today" 
                                                     :error="form.errors.has('FechaNacimiento')"
                                                     :error-messages="form.errors.get('FechaNacimiento')"
                                                     :readonly="readonly"
@@ -424,6 +424,7 @@ export default {
             dialog: false,
             saving: false,
             loading: false,
+            today: new Date().toISOString().substr(0, 10), // Formato YYYY-MM-DD
 
             form: new Form({
                 IdPaciente: null,

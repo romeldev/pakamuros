@@ -161,7 +161,7 @@
                                     <!-- FechaNacimiento -->
                                     <v-col cols="12" sm="6">
                                         <v-text-field dense outlined
-                                            type="date"
+                                            type="date" :max="today" 
                                             label="F. Nacimiento"
                                             v-model="form.FechaNacimiento"
                                             hide-details="auto"
@@ -339,6 +339,7 @@ export default {
             dialog: false,
             saving: false,
             loading: false,
+            today: new Date().toISOString().substr(0, 10), // Formato YYYY-MM-DD
 
             form: new Form({
                 IdIngreso: null,

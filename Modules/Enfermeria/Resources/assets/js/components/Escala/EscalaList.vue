@@ -32,7 +32,9 @@
                 <v-col class="mt-2 mb-2" cols="12">
                     <v-data-table :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering
                         hide-default-footer :items-per-page="itemsPerPage" density="compact" class="elevation-2 rounded">
-
+                        <template v-slot:[`item.Codigo`]="{ item }" >
+                            <v-chip x-small class="success" >{{ item.Codigo }}</v-chip>
+                        </template>
                         <template v-slot:[`item.actions`]="{ item }">
                             <v-menu offset-y>
                                 <template v-slot:activator="{ on, attrs }">
@@ -93,16 +95,18 @@ export default {
 
 
             headers: [
-                { text: "ID", value: "Id", width: 40, align: "center" },
-                { text: "Código", value: "Codigo", width: 100, align: "center" },
-                { text: "Descripción", value: "Descripcion", align: "center" },
+                { text: "ID", value: "Id", width: 60, align: "center" },
+                { text: "Código", value: "Codigo", width: 120, align: "center" },
+                { text: "Descripción", value: "Descripcion", align: "left" },
+                { text: "Edad Mínima", value: "EdadMenor", align: "center" },
+                { text: "Edad Máxima", value: "EdadMayor", align: "center" },
                 { text: "Acciones", value: "actions", width: 100, align: "center" },
             ],
 
             items: [],
             page: 1,
             pageCount: 0,
-            itemsPerPage: 10,
+            itemsPerPage: 25,
             pageOptions: [10, 25, 50, 100],
         };
     },

@@ -1,7 +1,7 @@
 <template>
     <div>
         <v-btn icon class="hover-underline" @click="open()" title="HISTORIAL DE REPORTE CIRUGIA">
-            <v-icon size="32" color="#f0f8ff">mdi-knife</v-icon>
+            <v-icon size="26" color="#f0f8ff">mdi-knife</v-icon>
             <!--v-icon left>mdi-history</v-icon-->
         </v-btn>
         <v-dialog v-model="dialog" scrollable width="900" persistent :fullscreen="$vuetify.breakpoint.smAndDown">
