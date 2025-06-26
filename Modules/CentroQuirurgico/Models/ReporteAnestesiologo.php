@@ -125,7 +125,7 @@ class ReporteAnestesiologo extends ModelBase
     {
         return $this->profesionales()
             ->where('Tipo', AnestesiologoProfesional::TIPO_ANESTESIOLOGO)
-            ->withPivot('Rol'); // Esto te permitirá acceder al campo 'Rol' en el pivote
+            ->withPivot('Rol', 'IdAnestesiologoProfesional'); // Esto te permitirá acceder al campo 'Rol' en el pivote
     }
     public function enfermeras()
     {

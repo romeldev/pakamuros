@@ -91,19 +91,9 @@ class ReporteAnestesiologoResource extends JsonResource
             'Anestesiologos' => $this->Anestesiologos->map(function ($anestesio) {
                 return [
                     'ApellidosNombres' => $anestesio->ApellidosNombres,
-                    'Rol' => $anestesio->pivot->Rol,  // Accediendo al campo 'Rol' desde el pivote
-                        // 'Enfermeras' => $this->Enfermeras->map(function($enfermero) {
-            //     return [
-            //         'ApellidoPaterno' => $enfermero->ApellidoPaterno,
-            //         //'Rol' => $tecnico->Rol ?? 'tecnico',  // Agregar rol si lo deseas
-            //     ];
-            // })->toArray(),
-            // 'Tecnicos' => $this->Tecnicos->map(function($tecnico) {
-            //     return [
-            //         'ApellidoPaterno' => $tecnico->ApellidoPaterno,
-            //         //'Rol' => $tecnico->Rol ?? 'tecnico',  // Agregar rol si lo deseas
-            //     ];
-            // })->toArray(),      'IdEmpleado' => $anestesio-> IdEmpleado, 
+                    'Rol' => $anestesio->pivot->Rol,  
+                    'IdAnestesiologoProfesional' => $anestesio->pivot->IdAnestesiologoProfesional,
+        
                 ];
             })->toArray(),
   

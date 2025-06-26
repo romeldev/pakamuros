@@ -320,4 +320,12 @@ class ReporteAnestesiologoController extends Controller
             'msje' => 'No se encontró el registro',
         ]);
     }
+    public function eliminaranestesiologo(Request $request)
+    {
+        $cirujano = AnestesiologoProfesional::findOrFail($request->id);
+        $cirujano->delete();
+
+        return response()->json(['message' => 'Eliminado correctamente']);
+    }
+ 
 }

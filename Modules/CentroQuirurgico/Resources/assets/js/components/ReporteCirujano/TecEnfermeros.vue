@@ -4,49 +4,34 @@
             <span class="font-weight-bold mr-3">
                 {{ title }}
             </span>
- 
-             <BuscarEnfermeroDialog 
-               ref="BuscarEnfermeroDialog" 
-               @select="handleBuscarEnfermero"
-               :close-after-select="false" 
-               v-if="!readonly" />  
+
+            <BuscarEnfermeroDialog ref="BuscarEnfermeroDialog" @select="handleBuscarEnfermero"
+                :close-after-select="false" v-if="!readonly" />
         </v-card-subtitle>
         <v-card-text class="pa-0">
             <div style="height: 100px; overflow-y: auto;">
-            <v-data-table 
-               dense 
-               :headers="headers" 
-               :items="items" 
-               disable-filtering 
-               disable-sort 
-               disable-pagination
-               hide-default-footer>
-                <template v-slot:[`item.actions`]="{ item }">
-                    <v-btn icon small @click="removeItem(item)" v-if="!readonly">
-                        <v-icon small>mdi-delete</v-icon>
-                    </v-btn>
-                </template>
-                <template v-slot:[`item.Rol`]="{ item, index }" >
-                    <select v-model="item.Rol"
-                        :class="{
+                <v-data-table dense :headers="headers" :items="items" disable-filtering disable-sort disable-pagination
+                    hide-default-footer>
+                    <template v-slot:[`item.actions`]="{ item }">
+                        <v-btn icon small @click="removeItem(item)" v-if="!readonly">
+                            <v-icon small>mdi-delete</v-icon>
+                        </v-btn>
+                    </template>
+                    <template v-slot:[`item.Rol`]="{ item, index }">
+                        <select v-model="item.Rol" :class="{
                             'input-cell': true,
                             'input-invalid': form.errors.has(`${formKey}.${index}.Rol`)
-                        }"
-                        :readonly="readonly"
-                    >
-                        <option v-for="(item, key) in tiposR"
-                            :key="key"
-                            :value="item.value"
-                        >
-                            {{ item.text }}
-                        </option>
-                    </select>
-                </template>
-                <!-- Cirujanos -->
-                <!-- <template v-slot:[`item.ApellidoPaterno`]="{ item }">
+                        }" :readonly="readonly">
+                            <option v-for="(item, key) in tiposR" :key="key" :value="item.value">
+                                {{ item.text }}
+                            </option>
+                        </select>
+                    </template>
+                    <!-- Cirujanos -->
+                    <!-- <template v-slot:[`item.ApellidoPaterno`]="{ item }">
                     {{ item.ApellidoPaterno }}
                 </template> -->
-            </v-data-table>
+                </v-data-table>
             </div>
         </v-card-text>
     </v-card>
@@ -87,19 +72,18 @@ export default {
         return {
 
             headers: [
-                { text: 'Nombres', value: 'ApellidoPaterno', width: 100 },
-                //{ text: 'Nombres', value: 'ApellidosNombres', width: 100 },
-              //  { text: 'Nombres', value: 'ApellidosNombres', width: 100 },
-                { text: 'Rol', value: 'Rol', width: 50 },
-                { text: 'Acciones', value: 'actions', width: 50 }
+                // { text: 'Nombres', value: 'ApellidoPaterno', width: 100 },
+                { text: 'Nombres', value: 'ApellidosNombres' },
+                { text: 'Rol', value: 'Rol' },
+                { text: 'Acciones', value: 'actions' }
             ],
             tiposR: [
                 { text: 'Circulante', value: 'Circulante' },
                 { text: 'Instrumentista', value: 'Instrumentista' },
-             
+
             ]
 
-           
+
         }
     },
 
@@ -117,40 +101,56 @@ export default {
         addItem(item) {
             const foundItem = this.items.find(i => i.IdEmpleado === item.IdEmpleado)
 
-            if(foundItem) {
-                this.$toast('warning', `El diagnóstico ${item.ApellidoPaterno} ya ha sido agregado`)
+            if (foundItem) {
+                this.$toast('warning', `El diagnóstico ${item.ApellidosNombres} ya ha sido agregado`)
                 return
             }
-       
+
 
             this.items.push({
                 IdEmpleado: item.IdEmpleado,
-               // ApellidosNombres: item.ApellidosNombres,
-                ApellidoPaterno: item.ApellidoPaterno,
-                ApellidosNombres: item.text,
+                // ApellidosNombres: item.ApellidosNombres,
+                //  ApellidoPaterno: item.ApellidoPaterno,
+                ApellidosNombres: item.ApellidosNombres,
 
-                
+
             })
         },
-        removeItem(item) {
-            // valida que el diagnostico no se este usando en las cirugias
-          
-            const index = this.items.findIndex(x => x.IdEmpleado === item.IdEmpleado)
-            this.items.splice(index, 1)
-        },
+        async removeItem(item) {
+            console.log('🔍 Item recibido para eliminar:', item)
+            try {
+                // Llamada al backend usando POST para eliminar
+                await axios.post('/cqx/eliminar-cirujano', {
+                    id: item.IdCirujanoProfesional
+                })
+                // Eliminar visualmente de la lista
+                const index = this.items.findIndex(x =>
+                    Number(x.IdCirujanoProfesional) === Number(item.IdCirujanoProfesional)
+                )
+                if (index !== -1) {
+                    this.items.splice(index, 1)
+                    this.$toast('success', 'Técnico(a) eliminado correctamente')
+
+                }
+            } catch (error) {
+                console.error('Error al eliminar del backend:', error)
+                this.$toast('error', 'No se pudo eliminar el Técnico(a)')
+            }
+        }
 
 
-  
+
     }
 }
 </script>
 
 <style scoped>
-    .input-cell {
-        /* width: 100% !important; */
+.input-cell {
+    /* width: 100% !important; */
 
-        background-color: #D7D7D7 !important;
-    }
-
-
+    width: 100% !important;
+    outline: 0 !important;
+    text-align-last: center !important;
+    background-color: #D7D7D7 !important;
+}
 </style>

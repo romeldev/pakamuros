@@ -16,9 +16,11 @@ class EmpleadoResource extends JsonResource
     {
         return [
             'IdEmpleado' => $this->IdEmpleado,
+          //  'IdCirujanoProfesional' => $this->IdCirujanoProfesional,
             'ApellidoPaterno' => $this->ApellidoPaterno,
             'ApellidoMaterno' => $this->ApellidoMaterno,
             'Nombres' => $this->Nombres,
+              'ApellidosNombres' => trim("{$this->ApellidoPaterno} {$this->ApellidoMaterno}, {$this->Nombres}"),
            
         ];
     }

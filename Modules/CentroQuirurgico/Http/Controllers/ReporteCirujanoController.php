@@ -311,7 +311,7 @@ class ReporteCirujanoController extends Controller
         $atenciones = Atencion::where('IdPaciente', $atencion->IdPaciente)
             ->whereIn('IdTipoServicio', [TipoServicio::CONSULTA_EXTERNA, TipoServicio::EMERGENCIA, TipoServicio::HOSPITALIZACION])
             ->where('IdCuentaAtencion', '<>', $atencion->IdCuentaAtencion)
-          //  ->where('idEstadoAtencion', '<>', EstadoAtencion::ANULADO)
+            //  ->where('idEstadoAtencion', '<>', EstadoAtencion::ANULADO)
             //->whereDate('FechaIngreso', '<', $atencion->FechaIngreso->format('Y-m-d'))
             ->orderBy('FechaIngreso', 'desc')
             ->orderBy('HoraIngreso', 'desc')
@@ -323,4 +323,12 @@ class ReporteCirujanoController extends Controller
             ->get();
         return ReporteCirujanoResource::collection($atenciones);
     }
+    public function eliminarcirujano(Request $request)
+    {
+        $cirujano = CirujanoProfesional::findOrFail($request->id);
+        $cirujano->delete();
+
+        return response()->json(['message' => 'Eliminado correctamente']);
+    }
+
 }

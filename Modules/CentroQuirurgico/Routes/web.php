@@ -137,7 +137,9 @@ Route::prefix('cqx')->group(function () {
     Route::post('guardar-profesionalescirujanos', 'ReporteCirujanoController@profesionales');
     Route::post('guardar-datoscirujano', 'ReporteCirujanoController@datosCirujano');
     Route::post('guardar-fechas-cirujano', 'ReporteCirujanoController@guardarfechas');
-     Route::get('historial-reporte/{atencion}/historial', 'ReporteCirujanoController@historial');
+    Route::get('historial-reporte/{atencion}/historial', 'ReporteCirujanoController@historial');
+    Route::post('eliminar-cirujano', 'ReporteCirujanoController@eliminarcirujano');
+
 
 
 
@@ -155,6 +157,8 @@ Route::prefix('cqx')->group(function () {
     Route::post('guardar-datos', 'ReporteAnestesiologoController@datos');
     Route::post('eliminar-profesional', 'ReporteAnestesiologoController@eliminarProfesional');
     Route::get('ultima-fecha-anestesiologo', 'ReporteAnestesiologoController@ultimafecha');
+    Route::post('eliminar-anestesiologo', 'ReporteAnestesiologoController@eliminaranestesiologo');
+
 
 
     Route::put('reporte-anestesiologo/{reporteAnestesiologo}', 'ReporteAnestesiologoController@update');

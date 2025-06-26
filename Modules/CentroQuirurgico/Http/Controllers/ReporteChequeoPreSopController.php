@@ -208,13 +208,28 @@ class ReporteChequeoPreSopController extends Controller
             ->paginate($request->itemsPerPage ?? 10);
         return RecetaFarmResource::collection($data);
     }
+    // public function enfermeros(Request $request)
+    // {
+    //     $data = Empleado::query()
+    //         ->where('IdTipoEmpleado', 19) // Filtrar solo enfermeros
+    //         ->when($request->search, function ($q, $value) {
+    //             $q->where('Nombres', 'like', "%{$value}%")
+    //                 ->orWhere('ApellidoPaterno', 'like', "%{$value}%");
+    //         })
+    //         ->paginate($request->itemsPerPage ?? 10);
+
+    //     return EmpleadoResource::collection($data);
+    // }
     public function enfermeros(Request $request)
     {
         $data = Empleado::query()
-            ->where('IdTipoEmpleado', 19) // Filtrar solo enfermeros
+            ->where('IdTipoEmpleado', 19) // Solo enfermeros
             ->when($request->search, function ($q, $value) {
-                $q->where('Nombres', 'like', "%{$value}%")
-                    ->orWhere('ApellidoPaterno', 'like', "%{$value}%");
+                $q->where(function ($query) use ($value) {
+                    $query->where('Nombres', 'like', "%{$value}%")
+                        ->orWhere('ApellidoPaterno', 'like', "%{$value}%")
+                        ->orWhere('ApellidoMaterno', 'like', "%{$value}%");
+                });
             })
             ->paginate($request->itemsPerPage ?? 10);
 

@@ -102,9 +102,10 @@ export default {
             itemsPerPage: 10,
 
             headers: [
-                { text: 'Nombres', value: 'Nombres' },
-                { text: 'ApellidoPaterno', value: 'ApellidoPaterno' },
-                { text: 'ApellidoMaterno', value: 'ApellidoMaterno' },
+               // { text: 'Nombres', value: 'Nombres' },
+               // { text: 'ApellidoPaterno', value: 'ApellidoPaterno' },
+               // { text: 'ApellidoMaterno', value: 'ApellidoMaterno' },
+                   { text: 'Nombres', value: 'ApellidosNombres', width: 100 },
                // { text: 'Descripción', value: 'Nombre' },
             ],
         }

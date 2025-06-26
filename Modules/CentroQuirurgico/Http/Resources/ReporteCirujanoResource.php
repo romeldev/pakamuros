@@ -41,20 +41,25 @@ class ReporteCirujanoResource extends JsonResource
                     'ApellidosNombres' => $cirujano->ApellidosNombres,
                     'Rol' => $cirujano->pivot->Rol,  // Accediendo al campo 'Rol' desde el pivote
                     'IdEmpleado' => $cirujano-> IdEmpleado, 
+                    'IdCirujanoProfesional' => $cirujano->pivot->IdCirujanoProfesional,
                 ];
             })->toArray(),
             'Enfermeras' => $this->Enfermeras->map(function ($enfermera) {
                 return [
-                    'ApellidoPaterno' => $enfermera->ApellidoPaterno,
+                    //'ApellidoPaterno' => $enfermera->ApellidoPaterno,
+                    'ApellidosNombres' => $enfermera->ApellidosNombres,
                     'Rol' => $enfermera->pivot->Rol,  // Accediendo al campo 'Rol' desde el pivote
                     'IdEmpleado' => $enfermera-> IdEmpleado, 
+                    'IdCirujanoProfesional' => $enfermera->pivot->IdCirujanoProfesional,
                 ];
             })->toArray(),
             'Tecnicos' => $this->Tecnicos->map(function ($tecnico) {
                 return [
-                    'ApellidoPaterno' => $tecnico->ApellidoPaterno,
+                   // 'ApellidoPaterno' => $tecnico->ApellidoPaterno,
+                    'ApellidosNombres' => $tecnico->ApellidosNombres,
                     'Rol' => $tecnico->pivot->Rol,  // Accediendo al campo 'Rol' desde el pivote
                     'IdEmpleado' => $tecnico-> IdEmpleado, 
+
                 ];
             })->toArray(),
 

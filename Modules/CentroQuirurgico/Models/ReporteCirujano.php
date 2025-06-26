@@ -109,13 +109,13 @@ class ReporteCirujano extends ModelBase
     {
         return $this->profesionales()
             ->where('Tipo', CirujanoProfesional::TIPO_CIRUJANO)
-            ->withPivot('Rol'); // Esto te permitirá acceder al campo 'Rol' en el pivote
+            ->withPivot('Rol', 'IdCirujanoProfesional'); // Esto te permitirá acceder al campo 'Rol' en el pivote
     }
     public function enfermeras()
     {
         return $this->profesionales()
             ->where('Tipo', EnfermeraProfesional::TIPO_ENFERMERA)
-            ->withPivot('Rol'); // Esto te permitirá acceder al campo 'Rol' en el pivote
+            ->withPivot('Rol', 'IdCirujanoProfesional'); // Esto te permitirá acceder al campo 'Rol' en el pivote
     }
     public function tecnicos()
     {
