@@ -65,7 +65,7 @@ class RegistroSanitario extends ModelSIGH
 
         try {
             // Definir la URL de la API; se asume que la URL base está en la configuración
-            $urlBase = Parametro::findKey('FARMACIA.ApiScrapingDigemid');
+            // $urlBase = Parametro::findKey('FARMACIA.ApiScrapingDigemid');
             // $url = $urlBase . '/scraper/digemid/find/' . $registro;
             // $res = Http::get($url);
             // $json = $res->json();
