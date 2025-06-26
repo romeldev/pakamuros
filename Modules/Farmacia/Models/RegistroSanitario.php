@@ -65,16 +65,22 @@ class RegistroSanitario extends ModelSIGH
 
         try {
             // Definir la URL de la API; se asume que la URL base está en la configuración
-            $urlBase = Parametro::findKey('FARMACIA.ApiScrapingDigemid');
-            // $urlBase = config('printserver.url', 'https://www.digemid.minsa.gob.pe');
-            $url = $urlBase . '/scraper/digemid/find/' . $registro;
+            // $urlBase = Parametro::findKey('FARMACIA.ApiScrapingDigemid');
+            // $url = $urlBase . '/scraper/digemid/find/' . $registro;
+            // $res = Http::get($url);
+            // $json = $res->json();
+            // if ($res->status() !== 200) {
+            //     throw new \Exception($json['message'], 1);
+            // };
 
-            $res = Http::get($url);
-            $json = $res->json();
-
-            if ($res->status() !== 200) {
-                throw new \Exception($json['message'], 1);
-            };
+            $resp = digemid_scrap($registro);
+            if (!$resp) {
+                throw new \Exception('Error al realizar la petición a la API de Digemid', 1);
+            }
+            if (!$resp->success) {
+                throw new \Exception($resp->error, 1);
+            }
+            $json = json_decode($resp->output, true);
 
             // Verificar que la respuesta sea un array con al menos un elemento
             if (is_array($json) && count($json) > 0) {
