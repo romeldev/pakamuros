@@ -222,7 +222,7 @@
                                                 ></v-autocomplete>
                                             </v-col>
                                             <!-- Edad -->
-                                            <v-col cols="12" sm="6" md="4">
+                                            <v-col cols="6" sm="6" md="4">
                                                 <v-text-field dense
                                                     type="number" min="0"
                                                     label="Edad" outlined
@@ -235,7 +235,7 @@
                                             </v-col>
 
                                             <!-- IdTipoEdad -->
-                                            <v-col cols="12" sm="6" md="4">
+                                            <v-col cols="6" sm="6" md="4">
                                                 <v-select dense
                                                     :items="meta.edades"
                                                     label="Tiempo Edad" outlined
@@ -259,31 +259,24 @@
                                                     :clearable="clearable"
                                                 ></v-text-field>
                                             </v-col>
-
+                                            <v-col cols="6" sm="6" md="4">
+                                                <v-checkbox class="custom-checkbox"
+                                                    hide-details="auto" dense
+                                                    v-model="form.TieneTelefono"
+                                                    label="Tiene Teléfono"
+                                                ></v-checkbox>
+                                            </v-col>
                                             <!-- Telefono -->
-                                            <v-col cols="12" sm="6" md="4">
+                                            <v-col cols="6" sm="6" md="4">
                                                 <v-text-field dense
                                                     type="tel" outlined
-                                                    label="Telefono"
+                                                    label="Teléfono"
                                                     v-model="form.Telefono"
                                                     hide-details="auto"
                                                     :error="form.errors.has('Telefono')"
                                                     :error-messages="form.errors.get('Telefono')"
                                                     @keypress="onlyNumber($event)"
-                                                    :readonly="readonly"
-                                                    :clearable="clearable"
-                                                ></v-text-field>
-                                            </v-col>
-                                            <!-- Email -->
-                                            <v-col cols="12" sm="6" md="8">
-                                                <v-text-field dense
-                                                    type="Email" outlined
-                                                    label="Correo"
-                                                    v-model="form.Email"
-                                                    hide-details="auto"
-                                                    :error="form.errors.has('Email')"
-                                                    :error-messages="form.errors.get('Email')"
-                                                    :readonly="readonly"
+                                                    :readonly="readonly || !tieneTelefono"
                                                     :clearable="clearable"
                                                 ></v-text-field>
                                             </v-col>
@@ -300,6 +293,19 @@
                                                     :clearable="clearable"
                                                 ></v-select>
                                             </v-col>
+                                            <!-- Email -->
+                                            <v-col cols="12" sm="6" md="8">
+                                                <v-text-field dense
+                                                    type="Email" outlined
+                                                    label="Correo"
+                                                    v-model="form.Email"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('Email')"
+                                                    :error-messages="form.errors.get('Email')"
+                                                    :readonly="readonly"
+                                                    :clearable="clearable"
+                                                ></v-text-field>
+                                            </v-col>
                                             <!-- IdGradoInstruccion -->
                                             <v-col cols="12" sm="6" md="4">
                                                 <v-select dense outlined
@@ -315,10 +321,10 @@
                                             </v-col>
 
                                             <!-- IdTipoOcupacion -->
-                                            <v-col cols="12" sm="6" md="4">
+                                            <v-col cols="12" sm="6" md="6">
                                                 <v-autocomplete dense outlined
                                                     :items="meta.ocupaciones"
-                                                    label="Ocupacion"
+                                                    label="Ocupación"
                                                     v-model="form.IdTipoOcupacion"
                                                     hide-details="auto"
                                                     :error="form.errors.has('IdTipoOcupacion')"
@@ -329,7 +335,7 @@
                                             </v-col>
 
                                             <!-- IdProcedencia -->
-                                            <v-col cols="12" sm="6" md="4">
+                                            <v-col cols="12" sm="6" md="6">
                                                 <v-select dense outlined
                                                     :items="meta.procedencias"
                                                     label="Procedencia"
@@ -443,6 +449,7 @@ export default {
                 IdEstadoCivil: null,
                 IdGradoInstruccion: null,
                 Telefono: null,
+                TieneTelefono: true,
                 IdProcedencia: null,
                 IdTipoOcupacion: null,
                 Email: null,
@@ -534,6 +541,13 @@ export default {
                 this.calEdad(value)
             }
         },
+        'form.TieneTelefono':{
+            handler(value){
+                if (!value) {
+                    this.form.Telefono = null
+                }
+            }
+        }
     },
 
     computed: {
@@ -550,6 +564,9 @@ export default {
         clearable() {
             return ['create', 'edit'].includes(this.action)
         },
+        tieneTelefono(){
+            return this.form.TieneTelefono === true
+        }
     },
 
     mounted() {
@@ -762,6 +779,11 @@ export default {
 }
 </script>
 
-<style>
-
+<style scoped>
+    .custom-checkbox >>> .v-label {
+        margin: 0px !important;
+    }
+    .custom-checkbox{
+        margin: 0px !important;
+    }
 </style>
