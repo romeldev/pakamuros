@@ -13,7 +13,7 @@ class CreateEnfRangoSubEscalaTable extends Migration
      * @return void
      */
     public function up()
-    {
+    {   if (!Schema::hasTable('EnfRangoSubEscala')) {
         Schema::create('EnfRangoSubEscala', function (Blueprint $table) {
             $table->id('IdRango');
             $table->string('Descripcion');
@@ -78,6 +78,7 @@ class CreateEnfRangoSubEscalaTable extends Migration
                 'Mayor' => $rango[3],
                 'Color' => $rango[4],
             ]);
+        }
         }
     }
 

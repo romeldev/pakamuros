@@ -2,8 +2,8 @@
     <v-card tile class="elevation-0">
         <v-card-subtitle class="purple white--text" dark>
             <v-row no-gutters>
-                <v-col cols="auto" class="d-flex">
-                    <v-btn icon small class="mr-2 ml-n3" dark title="Volver" @click="back()">
+                <v-col cols="12" class="d-flex align-center justify-center">
+                    <v-btn icon small class="mr-2" dark title="Volver" @click="back()">
                         <v-icon>mdi-arrow-left-bold</v-icon>
                     </v-btn>
 
@@ -13,7 +13,7 @@
                         </v-icon>
                         <b>{{ registro.Atencion.IdCuenta }}</b>
                     </v-chip>
-
+                    <template v-if="$vuetify.breakpoint.smAndUp">
                     <v-avatar color="white" size="28" title="Masculino" v-if="registro.Seguimiento.IdSexo == 1">
                         <v-icon dark color="blue">
                             <!-- mdi-gender-male -->
@@ -26,9 +26,10 @@
                             mdi-face-woman
                         </v-icon>
                     </v-avatar>
-                    <span class="ml-2">{{ `${registro.Seguimiento.ApellidosNombres} - ${registro.Atencion.EdadText}`
-                        }} ({{ registro.Atencion.TipoFinanciamiento }}) ({{ registro.Atencion.ServicioIngreso }})</span>
-
+                    <span class="ml-2">{{ `${registro.Seguimiento.ApellidosNombres} 
+                        (${registro.Atencion.edadEscalaTexto} - ${registro.Atencion.TipoFinanciamiento })` }}
+                        ({{ registro.Atencion.ServicioIngreso }})</span>
+                    </template>
                     <v-spacer></v-spacer>
 
                     <!-- <Historial ref="Historial" />
@@ -36,6 +37,23 @@
                         <v-icon left>mdi-history</v-icon>
                         Historial
                     </v-btn> -->
+                </v-col>
+                <v-col cols="12" v-if="$vuetify.breakpoint.xsOnly">
+                    <v-avatar color="white" size="28" title="Masculino" v-if="registro.Seguimiento.IdSexo == 1">
+                        <v-icon dark color="blue">
+                            <!-- mdi-gender-male -->
+                            mdi-face-man
+                        </v-icon>
+                    </v-avatar>
+                    <v-avatar color="white" size="28" title="Femenino" v-else>
+                        <v-icon dark color="pink">
+                            <!-- mdi-gender-female -->
+                            mdi-face-woman
+                        </v-icon>
+                    </v-avatar>
+                    <span class="ml-2">{{ `${registro.Seguimiento.ApellidosNombres} 
+                        (${registro.Atencion.edadEscalaTexto} - ${registro.Atencion.TipoFinanciamiento })` }}
+                        ({{ registro.Atencion.ServicioIngreso }})</span>
                 </v-col>
             </v-row>
         </v-card-subtitle>

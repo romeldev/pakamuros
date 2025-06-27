@@ -12,7 +12,7 @@ class CreateEnfEscalaAtencionDetalleTable extends Migration
      * @return void
      */
     public function up() //falta migrar este archivo
-    {
+    {   if (!Schema::hasTable('EnfEscalaAtencionDetalle')) {
         Schema::create('EnfEscalaAtencionDetalle', function (Blueprint $table) {
 
             $table->id('IdEscalaAtencionDetalle'); //PK
@@ -25,6 +25,7 @@ class CreateEnfEscalaAtencionDetalleTable extends Migration
             $table->foreign('IdEscalaAtencion')->references('IdEscalaAtencion')->on('EnfEscalaAtencion')->onDelete('set null');
             $table->foreign('IdSubescala')->references('IdSubescala')->on('EnfSubEscala')->onDelete('set null');
         });
+        }
     }
 
     /**

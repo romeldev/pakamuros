@@ -1,21 +1,31 @@
 
 <template>
     <v-card flat class="elevation-0 overflow-hidden" style="height: calc(100vh - 76px)" tile>
-    <!-- <v-card outlined flat class="mx-auto"> -->
-        <!-- <v-system-bar color="deep-purple darken-3"></v-system-bar> -->
-        <v-app-bar tile flat
-            color="anatoPato accent-0"
-            dark
-        >
+        <v-card-subtitle class="anatoPato white--text" dark>
+            <!-- Layout unificado -->
+            <v-row no-gutters>
+                <v-col cols="12" class="d-flex align-center justify-center">
             <v-btn icon small class="mr-2" dark title="Volver a ATENCIONES" @click="$router.push('/spa/anatopatologia/atenciones')">
                 <v-icon>mdi-arrow-left-bold</v-icon>
             </v-btn>
 
             <!-- <v-toolbar-title>ENFERMERIA</v-toolbar-title> -->
-
-            <v-chip small label color="#693ba2" class="font-weight-bold;" style="color: white; font-weight: bold;"><v-icon left>mdi-cash</v-icon>{{ atencion.IdCuenta }}</v-chip>
-
-            <span class="ml-3 font-weight-bold">{{ descripcionPaciente }}</span>
+            <v-chip small label color="#693ba2" class="font-weight-bold mr-2" style="color: white; font-weight: bold;"><v-icon left>mdi-cash</v-icon>{{ atencion.IdCuenta }}</v-chip>
+            <template v-if="isScreenWide">
+            <v-avatar color="white" size="28" title="Masculino" v-if="paciente.IdTipoSexo==1">
+                        <v-icon dark color="blue">
+                            <!-- mdi-gender-male -->
+                            mdi-face-man
+                        </v-icon>
+                    </v-avatar>
+                    <v-avatar color="white" size="28" title="Femenino" v-else>
+                        <v-icon dark color="pink">
+                            <!-- mdi-gender-female -->
+                            mdi-face-woman
+                        </v-icon>
+                    </v-avatar>
+            <span class="ml-1 font-weight-bold">{{ descripcionPaciente }}</span>
+            </template>
 
             <v-spacer></v-spacer>
 
@@ -27,7 +37,24 @@
                 </v-avatar>
             </v-btn> -->
             <HistorialAnato :IdAtencion="atencion.IdAtencion" :paciente="paciente" :Atencion="atencion" ref="HistorialAnato" />
-        </v-app-bar>
+                </v-col>
+                <v-col cols="12" v-if="!isScreenWide">
+            <v-avatar color="white" size="28" title="Masculino" v-if="paciente.IdTipoSexo==1">
+                        <v-icon dark color="blue">
+                            <!-- mdi-gender-male -->
+                            mdi-face-man
+                        </v-icon>
+                    </v-avatar>
+                    <v-avatar color="white" size="28" title="Femenino" v-else>
+                        <v-icon dark color="pink">
+                            <!-- mdi-gender-female -->
+                            mdi-face-woman
+                        </v-icon>
+                    </v-avatar>
+            <span class="ml-1 font-weight-bold">{{ descripcionPaciente }}</span>
+                </v-col>
+        </v-row>
+        </v-card-subtitle>
         <v-card-text style="overflow-y: auto; height: calc(100% - 24px);">
             <router-view />
         </v-card-text>
@@ -63,6 +90,9 @@ export default {
             atencion: (state) => state.anatopatologia.atencion.atencion,
             paciente: (state) => state.anatopatologia.atencion.paciente,
         }),
+        isScreenWide() {
+            return this.$vuetify.breakpoint.width >= 750;
+        },
 
         ...mapGetters({
             estancia: 'anatopatologia/atencion/GET_ESTANCIA_ACTUAL',
@@ -72,13 +102,13 @@ export default {
         descripcionPaciente() {
             let descripcion = '';
             if (this.paciente.ApellidosNombres) descripcion += this.paciente.ApellidosNombres;
-            if (this.paciente.FechaNacimiento) descripcion += ` (${this.edadEnAnios(this.paciente.FechaNacimiento)})`;
+            if (this.paciente.FechaNacimiento) descripcion += ` (${this.paciente.edadEscalaTexto} - ${this.atencion.TipoFinanciamiento})`;
 
             if(this.estancia.Secuencia>=0){
-                descripcion += ` - ${this.estancia.Servicio}`
+                descripcion += ` (${this.estancia.Servicio})`
             }else if (this.atencion && this.atencion.ServicioIngreso) {
                 // Si no hay estancia, usamos el servicio de ingreso de la atención
-                descripcion += ` - ${this.atencion.ServicioIngreso}`;
+                descripcion += ` (${this.atencion.ServicioIngreso})`;
             }
             return descripcion
         },
