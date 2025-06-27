@@ -47,10 +47,10 @@ export default {
  
     computed: {
         ...mapState({
-            atencion: (state) => state.procedimiento.atencion.atencion,
-            paciente: (state) => state.procedimiento.atencion.atencion.Paciente,
-            diagnosticos: (state) => state.procedimiento.atencion.diagnosticos,
-            docInformeProcedimiento: (state) => state.procedimiento.atencion.docInformeProcedimiento,
+            atencion: (state) => state.procedimiento.orden.atencion,
+            paciente: (state) => state.procedimiento.orden.atencion.Paciente,
+            diagnosticos: (state) => state.procedimiento.orden.atencion.diagnosticos,
+            docInformeProcedimiento: (state) => state.procedimiento.orden.docInformeProcedimiento,
         }),
     },
 

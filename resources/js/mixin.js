@@ -17,7 +17,8 @@ const mixin = {
             evolucionesEm: state => state.emergencia.atencion.evoluciones || [],
 
             atencionTopico: state => state.topico.atencion.atencion,
-            atencionImg: state => state.procedimiento.atencion.atencion,
+            atencionProc: state => state.procedimiento.orden.atencion,
+            ordenProc: state => state.procedimiento.orden.orden,
 
         }),
 
@@ -29,8 +30,9 @@ const mixin = {
             return this.validarAteCeEditable(this.atencionTopico)
         },
 
-        ateImgEditable() {
-            return this.validarAteCeEditable(this.atencionImg)
+        ateProcEditable() {
+            if(this.ordenProc.IdTipoAtencion == 1) return this.validarAteCeEditable(this.atencionProc)
+            else true
         },
 
         pacienteEsGestante() {

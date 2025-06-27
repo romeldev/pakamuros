@@ -12,7 +12,6 @@ use Modules\ConsultaExterna\Http\Resources\AtencionProcedimientoResource;
 use Modules\ConsultaExterna\Http\Resources\EgresoResource;
 use Modules\ConsultaExterna\Http\Resources\TriajeCeResource;
 use Modules\Emergencia\Http\Resources\PacienteShowResource;
-use Modules\His\Http\Resources\DocResource;
 
 class AtencionShowResource extends JsonResource
 {
@@ -122,8 +121,8 @@ class AtencionShowResource extends JsonResource
             'NroReferenciaOrigen' => $this->DatosAdicionales->NroReferenciaOrigen,
 
             'AtencionSolicitud' => new AtencionSolicitudResource($this->AtencionSolicitud),
-            'SolicitudProcedimiento' => new SolicitudProcedimientoResource($this->SolicitudProcedimiento),
-            'DocInformeProcedimiento' => new DocResource($this->DocInformeProcedimiento)
+            //'SolicitudProcedimiento' => new SolicitudProcedimientoResource($this->SolicitudProcedimiento),
+            
         ];
     }
 

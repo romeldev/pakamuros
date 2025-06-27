@@ -6,12 +6,9 @@ use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\AtencionDiagnostico;
 use App\SIGH\Models\Maestra\ClasificacionDx;
 use Carbon\Carbon;
-use Modules\Firma\Models\Doc;
-use Modules\Reporte\Traits\ReporteInformeProcedimiento;
 
 class AtencionProcedimiento extends Atencion {
 
-    use ReporteInformeProcedimiento;
     protected static function booted()
     {
         static::addGlobalScope('Imagenologia', function ($query) {
@@ -34,28 +31,6 @@ class AtencionProcedimiento extends Atencion {
     public function DiagnosticosEgresoImg()
     {
         return $this->hasMany(AtencionDiagnostico::class, 'IdAtencion', 'IdAtencion')->where('IdClasificacionDx', ClasificacionDx::EGRESO);
-    }
-
-    public function SolicitudProcedimiento()
-    {
-        return $this->hasMany(AtencionProcedimientosDatosAdicionales::class, 'IdAtencion', 'IdAtencion')->withDefault();
-    }
-
-    public function docInformeProcedimiento()
-    {
-        return $this->hasOne(Doc::class, 'IdReporte', 'IdAtencion')
-            ->where('TipoReporte', Doc::INFORME_PROCEDIMIENTO)
-            ->withDefault(['TipoReporte' => Doc::INFORME_PROCEDIMIENTO]);
-    }
-
-
-    public function saveProcedimientosDatosAdicionales($request){
-        $this->AtencionProcedimientoDatosAdicionales->fill($request->only([
-            'DescripcionMotivo',
-            'DescripcionProcedimiento',
-            'DescripcionResultado',
-            'Recomendaciones'
-        ]))->save();
     }
 
     public function deleteEgresoImagenologia()

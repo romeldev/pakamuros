@@ -13,10 +13,11 @@
 
 Route::prefix('procedimiento')->group(function() {
     
-    Route::apiResource('atenciones', 'AtencionController')->only(['index', 'show'])->parameters(['atenciones' => 'atencion']);
+    //Route::apiResource('atenciones', 'AtencionController')->only(['index', 'show'])->parameters(['atenciones' => 'atencion']);
+    Route::apiResource('ordenes', 'OrdenProcedimientoController')->only(['index', 'show'])->parameters(['ordenes' => 'orden']);
     Route::delete('atenciones/{atencion}/egreso', 'AtencionController@deleteEgreso');
     Route::put('atenciones/{atencion}/egreso', 'AtencionController@saveEgreso');
 
-    Route::post('atenciones/{atencion}/datos-adicionales', 'AtencionController@saveDatosAdicionales');
+    Route::post('ordenes/{orden}/datos-orden', 'OrdenProcedimientoController@saveDatosOrden');
     
 });

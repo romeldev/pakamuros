@@ -3,13 +3,10 @@ export default {
 
     state: {
         IdAtencion: null,
-        atencion: {
-            Paciente: {},
-            Egreso: {},
-            Antecedentes: {},
-            ExamenFisico: {},
-            Anamnesis: {},
-        },
+        orden: {},
+        ordenLoaded: false,
+
+        atencion: {},
         atencionLoaded: false,
 
         paciente: {},
@@ -24,8 +21,8 @@ export default {
         diagnosticosEgreso: [],
         diagnosticosEgresoLoaded: false,
 
-        datosAdicionales: [],
-        datosAdicionalesLoaded: false,
+        datosOrden: [],
+        datosOrdenLoaded: false,
 
         recetasFarm: [],
         recetasFarmLoaded: false,
@@ -72,7 +69,12 @@ export default {
 
         SET_ATENCION: (state, value) => {
             state.atencion = value
-            state.atencionLoaded = true
+            state.atncionLoaded = true
+        },
+
+        SET_ORDEN: (state, value) => {
+            state.orden = value
+            state.ordenLoaded = true
         },
 
         SET_PACIENTE: (state, value) => {
@@ -109,8 +111,8 @@ export default {
             state.atencion.Egreso = value
         },
 
-        SET_DATOS_ADICIONALES: (state, value) => {
-            state.datosAdicionales = value
+        SET_DATOS_ORDEN: (state, value) => {
+            state.datosOrden = value
         },
 
         SET_ANTECEDENTES: (state, value) => {
@@ -158,8 +160,11 @@ export default {
 
         RESET_STATE: (state) => {
             state.IdAtencion = null
-            state.atencion = { paciente: {} }
-            state.atencionLoaded = false
+            state.orden = {}
+            state.ordenLoaded = false
+
+            state.atencion = {}
+            state.atencion = false
 
             state.diagnosticos = [],
             state.diagnosticosLoaded = false
@@ -173,8 +178,8 @@ export default {
             state.recetasFarm = []
             state.recetasFarmLoaded = false
 
-            state.datosAdicionales =  {},
-            state.datosAdicionalesLoaded = false,
+            state.datosOrden =  {},
+            state.datosOrdenLoaded = false,
 
             state.consulta = {}
             state.consultaLoaded = false
@@ -218,37 +223,39 @@ export default {
             commit('RESET_STATE')
         },
 
-        fetchAtencion({ dispatch, commit, state }, IdAtencion) {
+        fetchAtencion({ dispatch, commit, state }, IdOrden) {
 
-            commit('SET_ID_ATENCION', IdAtencion)
+            //commit('SET_ID_ATENCION', IdAtencion)
 
-            var url = `/procedimiento/atenciones/${IdAtencion}`
-            if(state.ria) url += '?ria=1'
+            var url = `/procedimiento/ordenes/${IdOrden}`
+            //if(state.ria) url += '?ria=1'
 
             return dispatch('fetch', {
                 url: url,
                 method: 'GET',
             }).then( data => {
-                commit('SET_CONSULTA', data.Consulta)
-                commit('SET_PACIENTE', data.Paciente)
-                commit('SET_DIAGNOSTICOS', data.Diagnosticos)
-                commit('SET_DIAGNOSTICOSEGRESO', data.DiagnosticosEgreso)
+                //commit('SET_CONSULTA', data.Consulta)
+                commit('SET_PACIENTE', data.Atencion.Paciente)
+                commit('SET_DIAGNOSTICOS', data.Atencion.Diagnosticos)
+                commit('SET_DIAGNOSTICOSEGRESO', data.Atencion.DiagnosticosEgreso)
 
-                commit('SET_DATOS_ADICIONALES', data.DatosAdicionales)
+                commit('SET_DATOS_ORDEN', data.DatosOrden)
 
-                commit('SET_PROCEDIMIENTOS', data.Procedimientos)
-                commit('SET_RECETAS_FARM', data.RecetasFarm)
+                commit('SET_PROCEDIMIENTOS', data.Atencion.Procedimientos)
+                commit('SET_RECETAS_FARM', data.Atencion.RecetasFarm)
 
-                commit('SET_CONTRAREFERENCIA', data.Contrareferencia)
-                delete data.Contrareferencia
+                commit('SET_CONTRAREFERENCIA', data.Atencion.Contrareferencia)
+                delete data.Atencion.Contrareferencia
 
-                commit('SET_FUA', data.Fua)
-                delete data.Fua
+                commit('SET_FUA', data.Atencion.Fua)
+                delete data.Atencion.Fua
 
                 commit('SET_DOC_INFORME_PROCEDIMIENTO', data.DocInformeProcedimiento)
-                delete data.DocInformeProcedimiento
+                delete data.Atencion.DocInformeProcedimiento
 
-                commit('SET_ATENCION', data)
+                commit('SET_ATENCION', data.Atencion)
+
+                commit('SET_ORDEN', data)
 
             })
         },

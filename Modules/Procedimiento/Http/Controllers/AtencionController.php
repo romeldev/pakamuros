@@ -116,7 +116,7 @@ class AtencionController extends Controller
 
             'Procedimientos.Producto',
             'Procedimientos.Diagnostico',
-            'AtencionProcedimientoDatosAdicionales',
+            //'SolicitudProcedimiento',
 
             'RecetasFarm',
             'RecetasFarm.Estado',

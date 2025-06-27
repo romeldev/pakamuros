@@ -107,12 +107,12 @@ export default {
             group: null,
 
             menus: [
-                { text: 'Filiación', path: 'procedimiento.atencion.filiacion', icon: 'mdi-card-account-details-outline' },
-                { text: 'Motivo', path: 'procedimiento.atencion.motivo', icon: 'mdi-account-file-text-outline' },
-                { text: 'Procedimientos', path: 'procedimiento.atencion.procedimientos', icon: 'mdi-hammer-screwdriver' },
-                { text: 'Resultado', path: 'procedimiento.atencion.resultado', icon: 'mdi-file-document-outline' },
-                { text: 'Anatomía Patológica', path: 'procedimiento.atencion.anatomiaPatologica', icon: 'mdi-microscope' },
-                { text: 'Egreso', path: 'procedimiento.atencion.egreso', icon: 'mdi-door-open' },
+                { text: 'Filiación', path: 'procedimiento.orden.filiacion', icon: 'mdi-card-account-details-outline' },
+                { text: 'Motivo', path: 'procedimiento.orden.motivo', icon: 'mdi-account-file-text-outline' },
+                { text: 'Procedimientos', path: 'procedimiento.orden.procedimientos', icon: 'mdi-hammer-screwdriver' },
+                { text: 'Resultado', path: 'procedimiento.orden.resultado', icon: 'mdi-file-document-outline' },
+                { text: 'Anatomía Patológica', path: 'procedimiento.orden.anatomiaPatologica', icon: 'mdi-microscope' },
+                { text: 'Egreso', path: 'procedimiento.orden.egreso', icon: 'mdi-door-open' },
             ],
         }
     },
@@ -123,6 +123,8 @@ export default {
     },
     methods: {
         navigateTo(path) {
+            console.log('path=>>>'+path)
+            
             // Obtén la ruta actual
             const currentRoute = this.$router.currentRoute
             // Comprueba si la ruta a la que intentas navegar es diferente de la ruta actual
@@ -135,9 +137,9 @@ export default {
 
     computed: {
         ...mapState({
-            canNavCe: (state) => state.procedimiento.atencion.canNavCe,
-            atencion: (state) => state.procedimiento.atencion.atencion,
-            paciente: (state) => state.procedimiento.atencion.paciente,
+            canNavCe: (state) => state.procedimiento.orden.canNavCe,
+            atencion: (state) => state.procedimiento.orden.atencion,
+            paciente: (state) => state.procedimiento.orden.paciente,
             atencionFechaExacta: (state) => state.system.config.AtencionCeFechaExacta=='1',
         }),
 

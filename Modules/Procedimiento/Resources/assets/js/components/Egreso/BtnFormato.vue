@@ -22,8 +22,9 @@ export default {
 
     computed: {
         ...mapState({
-            atencion: (state) => state.procedimiento.atencion.atencion,
-            docInformeProcedimiento: (state) => state.procedimiento.atencion.docInformeProcedimiento,
+            orden: (state) => state.procedimiento.orden.orden,
+            atencion: (state) => state.procedimiento.orden.atencion,
+            docInformeProcedimiento: (state) => state.procedimiento.orden.docInformeProcedimiento,
         }),
 
         _isSigned() {
@@ -33,7 +34,7 @@ export default {
 
     methods: {
         goReport() {
-            window.open(`/reporte/informe-procedimiento/${this.atencion.IdAtencion}`, '_blank')
+            window.open(`/reporte/informe-procedimiento/${this.orden.IdOrden}`, '_blank')
         },
     }
 }

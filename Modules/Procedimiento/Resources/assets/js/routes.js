@@ -7,42 +7,42 @@ export default [
 
     // ANTENCION
     {
-        path: "/spa/procedimiento/atencion/:id",
+        path: "/spa/procedimiento/orden/:id",
         component: require('@moduleProcedimiento/views/atencion/index').default,
         children: [
             {
                 path: "",
                 redirect: "filiacion",
-                name: "procedimiento.atencion.index",
+                name: "procedimiento.orden.index",
             },
             {
                 path: "filiacion",
-                name: "procedimiento.atencion.filiacion",
+                name: "procedimiento.orden.filiacion",
                 component: require('@moduleProcedimiento/views/atencion/filiacion').default,
             },
             {
                 path: "procedimientos",
-                name: "procedimiento.atencion.procedimientos",
+                name: "procedimiento.orden.procedimientos",
                 component: require('@moduleProcedimiento/views/atencion/procedimientos').default,
             },
             {
                 path: "motivo",
-                name: "procedimiento.atencion.motivo",
+                name: "procedimiento.orden.motivo",
                 component: require('@moduleProcedimiento/views/atencion/motivo').default,
             },
             {
                 path: "resultado",
-                name: "procedimiento.atencion.resultado",
+                name: "procedimiento.orden.resultado",
                 component: require('@moduleProcedimiento/views/atencion/resultado').default,
             },
             {
                 path: "anatomia-patologica",
-                name: "procedimiento.atencion.anatomiaPatologica",
+                name: "procedimiento.orden.anatomiaPatologica",
                 component: require('@moduleProcedimiento/views/atencion/anatomiaPatologica').default,
             },
             {
                 path: "egreso",
-                name: "procedimiento.atencion.egreso",
+                name: "procedimiento.orden.egreso",
                 component: require('@moduleProcedimiento/views/atencion/egreso').default,
             },
 

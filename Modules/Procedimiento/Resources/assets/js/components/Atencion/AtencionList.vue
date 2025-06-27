@@ -91,7 +91,6 @@
                     >
                         <template v-slot:[`item.IdCuentaAtencion`]="{ item }" >
                             {{ item.IdCuentaAtencion }}
-                            <v-icon color="firma" v-if="item.Firma.EstaFirmado">mdi-seal-variant</v-icon>
                         </template>
                         <template v-slot:[`item.FechaHoraIngreso`]="{ item }" >
                             {{ item.FechaHoraIngreso | moment('DD/MM/YYYY HH:mm') }}
@@ -183,7 +182,7 @@ export default {
             title: 'ATENCIONES - PROCEDIMIENTOS',
             loading: false,
 
-            apiResource: '/procedimiento/atenciones',
+            apiResource: '/procedimiento/ordenes',
 
             form: new Form({
                 Fecha: null,
@@ -203,15 +202,15 @@ export default {
             headers: [
                 // { text: 'ID', value: 'IdAtencion' },
                 { text: 'N° Cuenta', value: 'IdCuentaAtencion', align: 'center' },
-                { text: 'Fecha Ingreso', value: 'FechaHoraIngreso', align: 'center' },
+                { text: 'Fecha Ingreso', value: 'Fecha', align: 'center' },
                 { text: 'Paciente', value: 'Paciente' },
                 { text: 'N° Archivo', value: 'NroHistoriaClinica', align: 'center' },
                 { text: 'N° Historia Clínica', value: 'NroDocumento', align: 'center' },
                 // { text: 'C.Estado', value: 'EstadoCuenta', align: 'center' },
                 { text: 'Estado Atención', value: 'Estado', align: 'center' },
                 { text: 'Financiamiento', value: 'Plan', align: 'center' },
-                { text: 'Consultorio', value: 'ServicioIngreso' },
-                { text: 'Profesional de la Salud', value: 'MedicoIngreso' },
+                { text: 'Consultorio', value: 'ServicioAtiende' },
+                { text: 'Profesional de la Salud', value: 'MedicoAtiende' },
                 { text: 'Atendido', value: 'TieneAlta', align: 'center' },
                 { text: 'Triaje', value: 'FechaTriaje', align: 'center' },
                 { text: 'Acciones', value: 'actions', align: 'center' },
@@ -260,7 +259,7 @@ export default {
 
             // this.itemPlaying = item.IdAtencion
             //this.$store.commit('externa/atencion/SET_RIA', 1);
-            const x = await this.$router.push({name: 'procedimiento.atencion.index', params: {id: item.IdAtencion}})
+            const x = await this.$router.push({name: 'procedimiento.orden.index', params: {id: item.IdOrden}})
         },
 
         /*clickCrud(action='create', item=null, index=null){

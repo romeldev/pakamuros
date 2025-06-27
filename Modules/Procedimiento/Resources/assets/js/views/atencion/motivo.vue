@@ -2,7 +2,7 @@
     <v-row>
         <v-col cols="12" sm="8">
             <Diagnosticos
-                :readonly="!ateImgEditable"
+                :readonly="!ateProcEditable"
                 :IdAtencion="atencion.IdAtencion"
                 :IdClasificacionDx="1"
                 :items="diagnosticos"
@@ -13,7 +13,7 @@
 
         <v-col cols="12" sm="4">
             <v-textarea 
-                :clearable="ateImgEditable"
+                :clearable="ateProcEditable"
                 v-model="form.DescripcionMotivo"
                 filled
                 auto-grow
@@ -24,12 +24,12 @@
                 append-icon="mdi-comment"
                 shaped
                 hide-details="auto"
-                :readonly="!ateImgEditable"
+                :readonly="!ateProcEditable"
                 ></v-textarea>
             <div class="text-right mt-2">
                 <v-btn color="primary" dark small
                     :loading="saving"
-                    :disabled="!ateImgEditable"
+                    :disabled="!ateProcEditable"
                     @click="saveDatos()"
                     >
                     Guardar
@@ -52,7 +52,7 @@ export default {
 
     data(){
         return {
-            apiUrl: '/procedimiento/atenciones',
+            apiUrl: '/procedimiento/ordenes',
             form: new Form({
                 DescripcionMotivo: null
             }),
@@ -63,14 +63,17 @@ export default {
     },
 
     mounted(){
-        this.form.fill(this.datosAdicionales)        
+        console.log('atencion=>>'+JSON.stringify(this.orden))
+        
+        this.form.fill(this.datosOrden)        
     },
 
     computed: {
         ...mapState({
-            atencion: (state) => state.procedimiento.atencion.atencion,
-            diagnosticos: (state) => state.procedimiento.atencion.diagnosticos,
-            datosAdicionales: (state) => state.procedimiento.atencion.datosAdicionales,
+            orden: (state) => state.procedimiento.orden.orden,
+            atencion: (state) => state.procedimiento.orden.atencion,
+            diagnosticos: (state) => state.procedimiento.orden.diagnosticos,
+            datosOrden: (state) => state.procedimiento.orden.datosOrden,
         }),
     },
 
@@ -79,8 +82,8 @@ export default {
         async saveDatos(){
             try {
                 this.saving = true
-                const {data} = await this.form.post(`${this.apiUrl}/${this.atencion.IdAtencion}/datos-adicionales`)           
-                this.$store.commit('procedimiento/atencion/SET_DATOS_ADICIONALES', data.data)
+                const {data} = await this.form.post(`${this.apiUrl}/${this.orden.IdOrden}/datos-orden`)           
+                this.$store.commit('procedimiento/orden/SET_DATOS_ORDEN', data.data)
                 this.$toast('success', 'Datos registrados!')    
             } catch (error) {
                 this.$toast('error', error.message)

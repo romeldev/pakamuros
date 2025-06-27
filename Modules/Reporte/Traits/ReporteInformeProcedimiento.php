@@ -7,7 +7,7 @@ trait ReporteInformeProcedimiento
 {
     public function reporteInformeProcedimiento()
     {
-        return $this->hasOne(Doc::class, 'IdReporte', 'IdAtencion')
+        return $this->hasOne(Doc::class, 'IdReporte', 'IdOrden')
             ->where('TipoReporte', Doc::INFORME_PROCEDIMIENTO)
             ->withDefault(['TipoReporte' => Doc::INFORME_PROCEDIMIENTO]);
     }
@@ -33,8 +33,8 @@ trait ReporteInformeProcedimiento
             return $this->reporteInformeProcedimiento->inline();
         }
 
-        $atencion = $this;
-        $atencion->load([
+        $orden = $this;
+        $orden->AtencionProcedimiento->load([
 
             'DiagnosticosIngresoImg',
             'DiagnosticosIngresoImg.Diagnostico',
@@ -62,7 +62,7 @@ trait ReporteInformeProcedimiento
 
         $pdf = \App::make('snappy.pdf.wrapper');
 
-        $html = view('reporte::informe-procedimiento.index', compact('atencion'))->render();
+        $html = view('reporte::informe-procedimiento.index', compact('orden'))->render();
         $htmlHeader = view('reporte::informe-procedimiento.header')->render();
         // $htmlFooter = view('reporte::historia-ce.footer', compact('atencion'))->render();
 

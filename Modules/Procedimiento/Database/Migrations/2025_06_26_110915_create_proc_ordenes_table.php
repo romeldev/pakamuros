@@ -1,0 +1,43 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+class CreateProcOrdenesTable extends Migration
+{
+
+    public function up()
+    {
+        Schema::create('ProcOrdenes', function (Blueprint $table) {
+            
+            $table->id('IdOrden');
+            $table->foreignId('IdAtencion')->index();
+            $table->foreignId('IdTipoServicio')->index();
+            $table->foreignId('IdServicioSolicita')->index();
+            $table->foreignId('IdMedicoSolicita')->index();
+            $table->foreignId('IdPaciente')->index();
+            $table->string('NroDocumento',12);
+            $table->string('ApellidoPaterno',40);
+            $table->string('ApellidoMaterno',40);
+            $table->string('Nombres',100);
+            $table->foreignId('IdReceta')->nullable();
+            $table->foreignId('IdEvolucion')->nullable();
+            $table->foreignId('IdServicioAtiende')->index();
+            $table->foreignId('IdMedicoAtiende')->index();
+            $table->text('DescripcionMotivo')->nullable();
+            $table->text('DescripcionProcedimiento')->nullable();
+            $table->text('DescripcionResultado')->nullable();
+            $table->text('Recomendaciones')->nullable();
+            $table->datetime('FechaRegistro');
+            $table->foreignId('IdUsuario');
+
+        });
+    }
+
+
+    public function down()
+    {
+        Schema::dropIfExists('ProcOrdenes');
+    }
+}
