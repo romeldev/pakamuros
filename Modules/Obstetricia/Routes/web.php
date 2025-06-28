@@ -17,6 +17,7 @@ Route::prefix('obstetricia')->group(function() {
     Route::get('atenciones/{reporteConsentimientoParto}/reportParto', 'AtencionController@reportParto');
     Route::get('atenciones/{reporteConsentimientoImplantes}/reportImplantes', 'AtencionController@reportImplantes');
     Route::get('atenciones/{reportePartoEutocico}/reportPartoEutocico', 'AtencionController@reportPartoEutocico');
+    Route::get('atenciones/{reportePruebaElisa}/reportPruebaElisa', 'AtencionController@reportPruebaElisa');
 
 
     Route::apiResource('atenciones', 'AtencionController')->only(['index', 'show'])->parameters(['atenciones' => 'atencion']);

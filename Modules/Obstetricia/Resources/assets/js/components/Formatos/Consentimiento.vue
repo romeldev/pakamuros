@@ -79,7 +79,13 @@
                                     <v-list-item @click="goReportPartoEutocico(item)">
                                         <v-list-item-title class="success--text">
                                             <v-icon left x-small color="success"> mdi-printer </v-icon>
-                                            GENERAR CONSENTIMIENTO Y SOLICITUD INSERCION DE IMPLANTES
+                                            GENERAR CONSENTIMIENTO PARA PARTO EUTOCICO
+                                        </v-list-item-title>
+                                    </v-list-item>
+                                    <v-list-item @click="goReportPruebaElisa(item)">
+                                        <v-list-item-title class="success--text">
+                                            <v-icon left x-small color="success"> mdi-printer </v-icon>
+                                            GENERAR CONSENTIMIENTO PRUEBAS DE ELISA
                                         </v-list-item-title>
                                     </v-list-item>
                                 </v-list>
@@ -244,6 +250,15 @@ export default {
             }
 
             const url = `${this.apiResource}/${item.IdAtencion}/reportPartoEutocico`;
+            window.open(url, '_blank');
+        },
+        goReportPruebaElisa(item) {
+            if (!item || !item.IdAtencion) {
+                alert('ID del reporte no disponible');
+                return;
+            }
+
+            const url = `${this.apiResource}/${item.IdAtencion}/reportPruebaElisa`;
             window.open(url, '_blank');
         },
 

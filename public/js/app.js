@@ -240859,6 +240859,14 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       var url = "".concat(this.apiResource, "/").concat(item.IdAtencion, "/reportPartoEutocico");
       window.open(url, '_blank');
     },
+    goReportPruebaElisa: function goReportPruebaElisa(item) {
+      if (!item || !item.IdAtencion) {
+        alert('ID del reporte no disponible');
+        return;
+      }
+      var url = "".concat(this.apiResource, "/").concat(item.IdAtencion, "/reportPruebaElisa");
+      window.open(url, '_blank');
+    },
     printHistoria: function printHistoria(IdAtencion) {
       // window.open(`/externa/atenciones/${IdAtencion}/hoja-atencion`, '_blank')
       window.open("/externa/reportes/".concat(IdAtencion, "/formato"), '_blank');
@@ -464301,7 +464309,21 @@ var render = function render() {
             "x-small": "",
             color: "success"
           }
-        }, [_vm._v(" mdi-printer ")]), _vm._v("\n                                        GENERAR CONSENTIMIENTO Y SOLICITUD INSERCION DE IMPLANTES\n                                    ")], 1)], 1)], 1)], 1)];
+        }, [_vm._v(" mdi-printer ")]), _vm._v("\n                                        GENERAR CONSENTIMIENTO PARA PARTO EUTOCICO\n                                    ")], 1)], 1), _vm._v(" "), _c("v-list-item", {
+          on: {
+            click: function click($event) {
+              return _vm.goReportPruebaElisa(item);
+            }
+          }
+        }, [_c("v-list-item-title", {
+          staticClass: "success--text"
+        }, [_c("v-icon", {
+          attrs: {
+            left: "",
+            "x-small": "",
+            color: "success"
+          }
+        }, [_vm._v(" mdi-printer ")]), _vm._v("\n                                        GENERAR CONSENTIMIENTO PRUEBAS DE ELISA\n                                    ")], 1)], 1)], 1)], 1)];
       }
     }], null, true)
   }), _vm._v(" "), _c("v-col", {

@@ -220,6 +220,22 @@ class AtencionController extends Controller
         $pdf->loadHTML($view);
         return $pdf->inline();
     }
+    public function reportPruebaElisa(Request $request, Atencion $reportePruebaElisa)
+    {
+
+        // $reporteConsentimientoParto->load('programacion.reporteCirujano.reporteCirujanoDiagnosticos', 'anestesiologoProcedimientos', 'tipoAnestesia', 'cirujanos', 'anestesiologos', 'enfermeras', 'tecnicos', 'notasQuirurgicas');
+        $view = view('obstetricia::reports.reporte-consentimiento-prueba-elisa', compact('reportePruebaElisa'))->render();
+        if ($request->format == 'html') return $view;
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '30mm');
+        $pdf->setOption('margin-left', '5mm');
+        $pdf->setOption('margin-right', '5mm');
+        $pdf->setOption('margin-bottom', '30mm');
+        //$pdf->setOption('footer-left', $reporteConsentimientoParto->programacion->atencion->MedicoEgreso->Empleado->ApellidosNombres);
+        $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
+        $pdf->loadHTML($view);
+        return $pdf->inline();
+    }
 
 
 
