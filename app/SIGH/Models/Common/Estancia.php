@@ -2,11 +2,13 @@
 
 namespace App\SIGH\Models\Common;
 
-use App\Models\ModelSIGH;
-use App\SIGH\Models\Facturacion\CatalogoServicio;
-use Awobaz\Compoships\Compoships;
 use Carbon\Carbon;
+use App\Models\ModelSIGH;
+use Awobaz\Compoships\Compoships;
+use Illuminate\Support\Facades\DB;
+use App\SIGH\Models\Common\Atencion;
 use Modules\Enfermeria\Models\SignoVital;
+use App\SIGH\Models\Facturacion\CatalogoServicio;
 
 class Estancia extends ModelSIGH {
 
@@ -230,7 +232,9 @@ class Estancia extends ModelSIGH {
         $isNew = !$this->IdEstancia;
 
         if($isNew) {
-            $this->IdAtencion = $request->IdAtencion;
+            $cuenta=$this->buscarCuentaHospitalizacion($request->IdAtencion); 
+            $IdAtencion = (is_null($cuenta['IdAtencionConvertido'])) ? $cuenta['IdAtencion'] : $cuenta['IdAtencionConvertido'] ;
+            $this->IdAtencion = $IdAtencion;
             $this->Secuencia = $this->Atencion->estancias()->max('Secuencia') + 1;
         }
 
@@ -243,12 +247,75 @@ class Estancia extends ModelSIGH {
         $this->IdUsuarioAuditoria = auth()->id();
         $this->save();
 
-
-        // TODO: cerrar estancia anterior (DESOCUPACION)
-
-        // Actualizar servicioEgreso en la atencion (Nota: actualizar al momento de ocupar/recibir la estancia)
-        // Liberar cama en la estancia anterior (Nota: liberar la cama al mometo de ocupar/recibir la estancia)
         return $this;
+    }
+
+
+
+
+
+
+
+
+
+
+
+    public function buscarCuentaHospitalizacion($idAtencion)
+    { 
+        $atencionConsulta = $this->obtenerAtencion($idAtencion);
+
+        if (!$atencionConsulta) {
+            throw new \Exception('Atención no encontrada');
+        }
+
+        if ($atencionConsulta->IdTipoServicio === 3) {
+            return [
+                'IdAtencion' => $atencionConsulta->IdAtencion,
+                'IdAtencionConvertido' => null,
+                'LlegoAlServicio' => $atencionConsulta->estanciaFinal->LlegoAlServicio,
+            ];
+        } 
+
+        $hospitalizacion = DB::connection('sigh')->select("
+            SELECT 
+                a1.IdTipoServicio as tipo_servicio,
+                a1.IdAtencion AS id_consulta,
+                a1.IdPaciente,
+                a1.FechaIngreso AS fecha_consulta,
+                a2.IdAtencion AS id_hospitalizacion,
+                a2.FechaIngreso AS fecha_hospitalizacion,
+                a2.IdTipoServicio AS TIPO_SERVICIO_HOSPI
+            FROM 
+                atenciones a1
+            LEFT JOIN 
+                atenciones a2 
+                ON a1.IdPaciente = a2.IdPaciente 
+                AND a2.IdTipoServicio = 3
+            WHERE 
+                a1.IdTipoServicio IN (1,2) 
+                AND a1.IdAtencion = ?
+            ORDER BY 
+                a2.IdAtencion DESC
+        ", [$idAtencion]);
+
+        $id_hospitalizacion = ($hospitalizacion) ? $hospitalizacion[0]->id_hospitalizacion : null;
+
+        if (!$id_hospitalizacion) {
+            throw new \Exception('Esta atención no cuenta con hospitalizaciones');
+        }
+
+        $atencionConsultaHospitalizacion = $this->obtenerAtencion($id_hospitalizacion); 
+
+        return [
+            'IdAtencion' => $idAtencion,
+            'IdAtencionConvertido' => $hospitalizacion[0]->id_hospitalizacion,
+            'LlegoAlServicio' => $atencionConsultaHospitalizacion->estanciaFinal->LlegoAlServicio,
+        ];
+    }
+
+    public function obtenerAtencion($idAtencion)
+    {
+        return Atencion::with('estanciaFinal')->where('IdAtencion', $idAtencion)->first();
     }
 
     public function deleteData()

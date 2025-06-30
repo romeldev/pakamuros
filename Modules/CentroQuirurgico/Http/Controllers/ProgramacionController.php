@@ -280,49 +280,30 @@ class ProgramacionController extends Controller
 
     // public function buscarCuentaHospitalizacion($idAtencion)
     // {
-    //    //dd("hola");
-    //     // Encuentra la atención por su IdAtencion
-    //     $atencionConsulta = Atencion::where('IdAtencion', $idAtencion)->first();
-    //     // Verifica si la atención existe
-    //     if (!$atencionConsulta) {
-    //         return response()->json(['error' => 'Atención no encontrada'], 404);
-    //     }
-    //     // Realiza la consulta para buscar una hospitalización dentro de las 12 horas
-    //     $hospitalizacion = Atencion::where('IdPaciente', $atencionConsulta->IdPaciente)
-    //         ->where('IdTipoServicio', 3) 
-    //         ->orderBy('FechaIngreso','desc')
-    //         ->first();
-    //         // return new AtencionPCQXResource($hospitalizacion);
-    //      return response()->json([
-    //         'IdAtencionFinal' => $hospitalizacion ? $hospitalizacion->IdAtencion : $atencionConsulta->IdAtencion,
-    //     ]);
-
-    // }
-    // public function buscarCuentaHospitalizacion($idAtencion)
-    // {
     //     // Buscar atención base
     //     $atencionConsulta = Atencion::where('IdAtencion', $idAtencion)->first();
-    
     //     if (!$atencionConsulta) {
     //         return response()->json(['error' => 'Atención no encontrada'], 404);
     //     }
-    
+    //     if ($atencionConsulta->IdTipoServicio ===3) {
+    //         return response()->json([
+    //             'IdAtencionFinal' => $atencionConsulta->IdAtencion,
+    //             'LlegoAlServicio' => null,
+    //         ]);
+    //     }
     //     // Buscar la hospitalización más reciente del paciente
     //     $hospitalizacion = Atencion::where('IdPaciente', $atencionConsulta->IdPaciente)
     //         ->where('IdTipoServicio', 3)
     //         ->orderBy('FechaIngreso', 'desc')
     //         ->first();
-    
     //     if (!$hospitalizacion) {
     //         return response()->json([
     //             'IdAtencionFinal' => $atencionConsulta->IdAtencion,
     //             'LlegoAlServicio' => null,
     //         ]);
     //     }
-    
     //     // Usar la relación estanciaFinal para obtener solo la última
     //     $estanciaFinal = $hospitalizacion->estanciaFinal;
-    
     //     return response()->json([
     //         'IdAtencionFinal' => $hospitalizacion->IdAtencion,
     //         'LlegoAlServicio' => $estanciaFinal ? (bool) $estanciaFinal->LlegoAlServicio : false,
@@ -330,34 +311,68 @@ class ProgramacionController extends Controller
     // }
     public function buscarCuentaHospitalizacion($idAtencion)
     {
-        // Buscar atención base
-        $atencionConsulta = Atencion::where('IdAtencion', $idAtencion)->first();
+        // Buscar atención base       
+        $atencionConsulta = $this->obtenerAtencion($idAtencion);
         if (!$atencionConsulta) {
             return response()->json(['error' => 'Atención no encontrada'], 404);
         }
-        if ($atencionConsulta->IdTipoServicio ===3) {
+        if ($atencionConsulta->IdTipoServicio === 3) {
             return response()->json([
-                'IdAtencionFinal' => $atencionConsulta->IdAtencion,
-                'LlegoAlServicio' => null,
+                'IdAtencion' => $atencionConsulta->IdAtencion,
+                'IdAtencionConvertido' => null,
+                'LlegoAlServicio' => $atencionConsulta->estanciaFinal->LlegoAlServicio,
             ]);
         }
-        // Buscar la hospitalización más reciente del paciente
-        $hospitalizacion = Atencion::where('IdPaciente', $atencionConsulta->IdPaciente)
-            ->where('IdTipoServicio', 3)
-            ->orderBy('FechaIngreso', 'desc')
-            ->first();
-        if (!$hospitalizacion) {
-            return response()->json([
-                'IdAtencionFinal' => $atencionConsulta->IdAtencion,
-                'LlegoAlServicio' => null,
-            ]);
+        $hospitalizacion = DB::connection('sigh')->select("
+            SELECT 
+                a1.IdTipoServicio as tipo_servicio,
+                a1.IdAtencion AS id_consulta,
+                a1.IdPaciente,
+                a1.FechaIngreso AS fecha_consulta,
+                a2.IdAtencion AS id_hospitalizacion,
+                a2.FechaIngreso AS fecha_hospitalizacion,
+                a2.IdTipoServicio AS TIPO_SERVICIO_HOSPI
+            FROM 
+                atenciones a1
+            LEFT JOIN 
+                atenciones a2 
+                ON a1.IdPaciente = a2.IdPaciente 
+                AND a2.IdTipoServicio = 3
+            WHERE 
+                a1.IdTipoServicio IN (1,2) 
+                AND a1.IdAtencion = ?
+            ORDER BY 
+                a2.IdAtencion DESC
+        ", [$idAtencion]);
+
+        $id_hospitalizacion = ($hospitalizacion) ? $hospitalizacion[0]->id_hospitalizacion : null;
+
+        if (!$id_hospitalizacion) {
+            return response()->json(['error' => 'Esta atención no cuenta con hospitalizaciones'], 404);
         }
-        // Usar la relación estanciaFinal para obtener solo la última
-        $estanciaFinal = $hospitalizacion->estanciaFinal;
+        $atencionConsultaHospitalizacion = $this->obtenerAtencion($id_hospitalizacion);
+        $valores = [
+            'IdAtencion' => $idAtencion,
+            'IdAtencionConvertido' => $hospitalizacion[0]->id_hospitalizacion,
+            'LlegoAlServicio' => $atencionConsultaHospitalizacion->estanciaFinal->LlegoAlServicio,
+        ];
+        //dd( $valores);
         return response()->json([
-            'IdAtencionFinal' => $hospitalizacion->IdAtencion,
-            'LlegoAlServicio' => $estanciaFinal ? (bool) $estanciaFinal->LlegoAlServicio : false,
+            'IdAtencion' => $idAtencion,
+            'IdAtencionConvertido' => $hospitalizacion[0]->id_hospitalizacion,
+            'LlegoAlServicio' => $atencionConsultaHospitalizacion->estanciaFinal->LlegoAlServicio,
         ]);
     }
-    
+
+    public function obtenerAtencion($idAtencion)
+    {
+
+        $atencionConsulta = Atencion::with('estanciaFinal')->where('IdAtencion', $idAtencion)->first();
+
+        if (!$atencionConsulta) {
+            return response()->json(['error' => 'Atención no encontrada'], 404);
+        }
+
+        return $atencionConsulta;
+    }
 }

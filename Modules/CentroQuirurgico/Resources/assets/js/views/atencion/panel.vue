@@ -31,7 +31,7 @@
                     <v-btn icon small class="white--text" dark @click="navigateTo('emer.atencion.egreso')">
                         <v-icon>mdi-door-open</v-icon>
                     </v-btn>
-                    
+
 
                 </v-col>
             </v-row>
@@ -48,8 +48,7 @@
 </v-bottom-navigation> -->
         <v-bottom-navigation dense v-model="btnNav" color="cqx">
             <template v-for="(menu, key) in menus">
-                <v-btn :key="`btn-${key}`"
-                    @click="navigateTo(menu.path)">
+                <v-btn :key="`btn-${key}`" @click="navigateTo(menu.path)">
                     <v-icon>{{ menu.icon }}</v-icon>
                     <span v-if="!$vuetify.breakpoint.smAndDown">{{ menu.text }}</span>
                 </v-btn>
@@ -65,6 +64,7 @@
 import { mapState } from 'vuex'
 import Recetas from '../../../../../../ConsultaExterna/Resources/assets/js/components/Receta/RecetaForm.vue';
 export default {
+   
     components: {
         //   SignoVital,
         //  Estancia
@@ -92,28 +92,14 @@ export default {
     },
 
     mounted() {
-        const id = this.$route.params.id;
+        // const id = this.$route.params.IdAtencion;
+     
         const menuIndex = this.menus.findIndex((menu) => menu.path === this.$router.currentRoute.name)
         this.btnNav = menuIndex || 0
         this.estanciasX = structuredClone(this.estancias)
     },
 
     methods: {
-        // async cargarAtencion() {
-        //     const IdAtencion = this.$route.params.id;
-
-        //     if (!IdAtencion) return;
-
-        //     try {
-        //         await this.$store.dispatch('cqx/atencion/fetchData', IdAtencion);
-        //         console.log("atencionpanel:", this.atencion);
-
-        //         this.IdCuenta = IdAtencion;
-
-        //     } catch (error) {
-        //         console.error('❌ Error al cargar atención:', error.message);
-        //     }
-        // },
         async cargarAtencion() {
             const IdAtencion = this.$route.params.id;
 

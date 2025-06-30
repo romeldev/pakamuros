@@ -230,106 +230,47 @@ export default {
             }
             return lines.join('<br>')
         },
-        // async goAtencion(item) {
-
-        //     console.log("item",item)
-
-
-        //         try {
-        //             const { data } = await axios.get(`/cqx/programaciones/buscar/hospitalizaciones/${item.IdAtencion}`);
-
-        //             console.log("datanavegacion", data);
-
-        //             if (data && data.IdAtencionFinal) {
-        //                 this.$router.push({
-        //                     name: 'cqx.atencion.index',
-        //                     params: { id: data.IdAtencionFinal },
-        //                 });
-        //             } else {
-        //                 throw new Error('No se encontró IdAtencionFinal en la respuesta');
-        //             }
-
-        //         } catch (error) {
-        //             console.error('Error al buscar cuenta de hospitalización', error);
-        //         }
-
-        // },
-        // async goAtencion(item) {
-        //     console.log("item", item);
-
-        //     try {
-        //         const { data } = await axios.get(`/cqx/programaciones/buscar/hospitalizaciones/${item.IdAtencion}`);
-        //         console.log("datanavegacion", data);
-
-        //         // Validación 1: LlegoAlServicio debe ser true
-        //         if (!data.LlegoAlServicio) {
-        //             Swal.fire({
-        //                 icon: 'warning',
-        //                 title: 'Paciente sin recibir',
-        //                 text: 'No es posible ingresar porque el paciente aún no ha sido recibido.',
-        //                 confirmButtonText: 'Cerrar',
-        //             });
-        //             return;
-        //         }
-
-        //         // Si llegó al servicio y hay una cuenta de hospitalización válida, redirige
-        //         if (data && data.IdAtencionFinal) {
-        //             this.$router.push({
-        //                 name: 'cqx.atencion.index',
-        //                 params: { id: data.IdAtencionFinal },
-        //             });
-        //         } else {
-        //             throw new Error('No se encontró IdAtencionFinal en la respuesta');
-        //         }
-
-        //     } catch (error) {
-        //         console.error('Error al buscar cuenta de hospitalización', error);
-        //         Swal.fire({
-        //             icon: 'error',
-        //             title: 'Error',
-        //             text: 'Ocurrió un error al buscar la hospitalización.',
-        //             confirmButtonText: 'Aceptar',
-        //         });
-        //     }
-        // },
         async goAtencion(item) {
             //  console.log("item", item);
 
             try {
                 const { data } = await axios.get(`/cqx/programaciones/buscar/hospitalizaciones/${item.IdAtencion}`);
                 console.log("datanavegacion", data);
-              
-                if (data?.LlegoAlServicio) {
-                    // ✅ Si llegó al servicio, redirige
-                    if (!data.IdAtencionFinal || data.IdAtencionFinal === item.IdAtencion) {
-                        Swal.fire({
-                            icon: 'warning',
-                            title: 'Sin hospitalización',
-                            text: 'Esta atención no tiene una cuenta de hospitalización asociada.',
-                            confirmButtonText: 'Aceptar',
-                        });
-                        return
-                    } 
+
+
+                let IdAtencion = data.IdAtencion
+                let IdAtencionConvertido = data.IdAtencionConvertido
+                let LlegoAlServicio = data.LlegoAlServicio
+                let IdValidado = IdAtencionConvertido === null ? IdAtencion : IdAtencionConvertido
+
+                if (LlegoAlServicio) {
                     this.$router.push({
                         name: 'cqx.atencion.index',
-                        params: { id: data.IdAtencionFinal },
+                        params: {
+                            id: IdAtencion,
+                        }
                     });
                 } else {
-                     
-                     Swal.fire({
-                            icon: 'warning',
-                            title: 'Paciente sin recibir',
-                            text: 'No es posible ingresar porque el paciente aún no ha sido recibido.',
-                            confirmButtonText: 'Cerrar',
-                        });
+
+                    Swal.fire({
+                        icon: 'warning',
+                        title: 'Paciente sin recibir',
+                        text: 'No es posible ingresar porque el paciente aún no ha sido recibido.',
+                        confirmButtonText: 'Cerrar',
+                    });
+
                 }
+
+
 
             } catch (error) {
                 console.error('Error al buscar cuenta de hospitalización', error);
+                const mensaje = error.response?.data?.error || 'Ocurrió un error al buscar la hospitalización.';
+
                 Swal.fire({
                     icon: 'error',
                     title: 'Error',
-                    text: 'Ocurrió un error al buscar la hospitalización.',
+                    text: mensaje,
                     confirmButtonText: 'Aceptar',
                 });
             }

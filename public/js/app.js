@@ -125444,61 +125444,10 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
       }
       return lines.join('<br>');
     },
-    // async goAtencion(item) {
-    //     console.log("item",item)
-    //         try {
-    //             const { data } = await axios.get(`/cqx/programaciones/buscar/hospitalizaciones/${item.IdAtencion}`);
-    //             console.log("datanavegacion", data);
-    //             if (data && data.IdAtencionFinal) {
-    //                 this.$router.push({
-    //                     name: 'cqx.atencion.index',
-    //                     params: { id: data.IdAtencionFinal },
-    //                 });
-    //             } else {
-    //                 throw new Error('No se encontró IdAtencionFinal en la respuesta');
-    //             }
-    //         } catch (error) {
-    //             console.error('Error al buscar cuenta de hospitalización', error);
-    //         }
-    // },
-    // async goAtencion(item) {
-    //     console.log("item", item);
-    //     try {
-    //         const { data } = await axios.get(`/cqx/programaciones/buscar/hospitalizaciones/${item.IdAtencion}`);
-    //         console.log("datanavegacion", data);
-    //         // Validación 1: LlegoAlServicio debe ser true
-    //         if (!data.LlegoAlServicio) {
-    //             Swal.fire({
-    //                 icon: 'warning',
-    //                 title: 'Paciente sin recibir',
-    //                 text: 'No es posible ingresar porque el paciente aún no ha sido recibido.',
-    //                 confirmButtonText: 'Cerrar',
-    //             });
-    //             return;
-    //         }
-    //         // Si llegó al servicio y hay una cuenta de hospitalización válida, redirige
-    //         if (data && data.IdAtencionFinal) {
-    //             this.$router.push({
-    //                 name: 'cqx.atencion.index',
-    //                 params: { id: data.IdAtencionFinal },
-    //             });
-    //         } else {
-    //             throw new Error('No se encontró IdAtencionFinal en la respuesta');
-    //         }
-    //     } catch (error) {
-    //         console.error('Error al buscar cuenta de hospitalización', error);
-    //         Swal.fire({
-    //             icon: 'error',
-    //             title: 'Error',
-    //             text: 'Ocurrió un error al buscar la hospitalización.',
-    //             confirmButtonText: 'Aceptar',
-    //         });
-    //     }
-    // },
     goAtencion: function goAtencion(item) {
       var _this = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
-        var _yield$axios$get, data;
+        var _yield$axios$get, data, IdAtencion, IdAtencionConvertido, LlegoAlServicio, IdValidado, _error$response, mensaje;
         return _regeneratorRuntime().wrap(function _callee$(_context) {
           while (1) switch (_context.prev = _context.next) {
             case 0:
@@ -125509,55 +125458,43 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
               _yield$axios$get = _context.sent;
               data = _yield$axios$get.data;
               console.log("datanavegacion", data);
-              if (!(data !== null && data !== void 0 && data.LlegoAlServicio)) {
-                _context.next = 13;
-                break;
+              IdAtencion = data.IdAtencion;
+              IdAtencionConvertido = data.IdAtencionConvertido;
+              LlegoAlServicio = data.LlegoAlServicio;
+              IdValidado = IdAtencionConvertido === null ? IdAtencion : IdAtencionConvertido;
+              if (LlegoAlServicio) {
+                _this.$router.push({
+                  name: 'cqx.atencion.index',
+                  params: {
+                    id: IdAtencion
+                  }
+                });
+              } else {
+                Swal.fire({
+                  icon: 'warning',
+                  title: 'Paciente sin recibir',
+                  text: 'No es posible ingresar porque el paciente aún no ha sido recibido.',
+                  confirmButtonText: 'Cerrar'
+                });
               }
-              if (!(!data.IdAtencionFinal || data.IdAtencionFinal === item.IdAtencion)) {
-                _context.next = 10;
-                break;
-              }
-              Swal.fire({
-                icon: 'warning',
-                title: 'Sin hospitalización',
-                text: 'Esta atención no tiene una cuenta de hospitalización asociada.',
-                confirmButtonText: 'Aceptar'
-              });
-              return _context.abrupt("return");
-            case 10:
-              _this.$router.push({
-                name: 'cqx.atencion.index',
-                params: {
-                  id: data.IdAtencionFinal
-                }
-              });
-              _context.next = 14;
+              _context.next = 18;
               break;
             case 13:
-              Swal.fire({
-                icon: 'warning',
-                title: 'Paciente sin recibir',
-                text: 'No es posible ingresar porque el paciente aún no ha sido recibido.',
-                confirmButtonText: 'Cerrar'
-              });
-            case 14:
-              _context.next = 20;
-              break;
-            case 16:
-              _context.prev = 16;
+              _context.prev = 13;
               _context.t0 = _context["catch"](0);
               console.error('Error al buscar cuenta de hospitalización', _context.t0);
+              mensaje = ((_error$response = _context.t0.response) === null || _error$response === void 0 || (_error$response = _error$response.data) === null || _error$response === void 0 ? void 0 : _error$response.error) || 'Ocurrió un error al buscar la hospitalización.';
               Swal.fire({
                 icon: 'error',
                 title: 'Error',
-                text: 'Ocurrió un error al buscar la hospitalización.',
+                text: mensaje,
                 confirmButtonText: 'Aceptar'
               });
-            case 20:
+            case 18:
             case "end":
               return _context.stop();
           }
-        }, _callee, null, [[0, 16]]);
+        }, _callee, null, [[0, 13]]);
       }))();
     },
     clickCrud: function clickCrud() {
@@ -138435,7 +138372,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   },
   mounted: function mounted() {
     var _this = this;
-    var id = this.$route.params.id;
+    // const id = this.$route.params.IdAtencion;
+
     var menuIndex = this.menus.findIndex(function (menu) {
       return menu.path === _this.$router.currentRoute.name;
     });
@@ -138443,17 +138381,6 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     this.estanciasX = structuredClone(this.estancias);
   },
   methods: {
-    // async cargarAtencion() {
-    //     const IdAtencion = this.$route.params.id;
-    //     if (!IdAtencion) return;
-    //     try {
-    //         await this.$store.dispatch('cqx/atencion/fetchData', IdAtencion);
-    //         console.log("atencionpanel:", this.atencion);
-    //         this.IdCuenta = IdAtencion;
-    //     } catch (error) {
-    //         console.error('❌ Error al cargar atención:', error.message);
-    //     }
-    // },
     cargarAtencion: function cargarAtencion() {
       var _this2 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
