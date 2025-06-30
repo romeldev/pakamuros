@@ -11,16 +11,19 @@
             </v-card-title>
             <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text class="pt-3">
-                <v-row>
+                <v-row dense>
                     <!-- DATOS HISTORIA -->
                     <v-col cols="12" sm="8">
                         <v-card outlined>
-                            <v-card-subtitle class="mb-3">DATOS HISTORIA</v-card-subtitle>
+                            <v-card-subtitle class="pt-2 pb-2 d-flex white--text" dark style="background-color: #144c6f">
+                                DATOS HISTORIA
+                            </v-card-subtitle>
+                            <v-divider class="ma-0"></v-divider>
                             <v-card-text>
                                 <v-row>
                                     <!-- IdDocIdentidad -->
                                     <v-col cols="12" sm="6">
-                                        <v-select dense
+                                        <v-autocomplete dense outlined
                                             :items="meta.documentos"
                                             label="Tipo Documento"
                                             v-model="form.IdDocIdentidad"
@@ -29,11 +32,11 @@
                                             :error-messages="form.errors.get('IdDocIdentidad')"
                                             :clearable="clearable"
                                             :readonly="readonly"
-                                        ></v-select>
+                                        ></v-autocomplete>
                                     </v-col>
                                     <!-- NroDocumento -->
                                     <v-col cols="12" sm="6">
-                                        <v-text-field dense
+                                        <v-text-field dense outlined
                                             label="N° Documento"
                                             v-model="form.NroDocumento"
                                             hide-details="auto"
@@ -64,7 +67,7 @@
                                     <!-- NroHistoriaClinica -->
                                     <v-col cols="12" sm="6">
                                         <v-text-field dense
-                                            label="Número"
+                                            label="Número" outlined
                                             v-model="form.NroHistoriaClinica"
                                             hide-details="auto"
                                             :error="form.errors.has('NroHistoriaClinica')"
@@ -76,7 +79,7 @@
                                     <!-- FechaCreacion -->
                                     <v-col cols="12" sm="6">
                                         <v-text-field dense
-                                            type="date"
+                                            type="date" outlined
                                             label="Fecha creación"
                                             v-model="form.FechaCreacion"
                                             hide-details="auto"
@@ -110,11 +113,10 @@
 
 
                     <!-- DATOS PACIENTE -->
-                    <v-col cols="12">
+                    <v-col cols="12" class="mt-2">
                         <v-card outlined>
-                            <v-card-subtitle class="d-flex">
+                            <v-card-subtitle class="pt-2 pb-2 d-flex white--text" dark style="background-color: #144c6f">
                                 DATOS PACIENTE
-
                                 <v-spacer></v-spacer>
                                 <v-btn x-small class="info"
                                     v-if="form.IdDocIdentidad==1 && form.IdPaciente"
@@ -122,13 +124,14 @@
                                     :loading="updatingReniec"
                                 >Actualizar desde RENIEC</v-btn>
                             </v-card-subtitle>
+                            <v-divider class="ma-0"></v-divider>
                             <v-card-text>
                                 <v-row>
                                     <v-col cols="12" sm="6">
                                         <v-row>
                                             <!-- ApellidoPaterno -->
                                             <v-col cols="12" sm="6">
-                                                <v-text-field dense
+                                                <v-text-field dense outlined
                                                     label="Apellido Paterno"
                                                     v-model="form.ApellidoPaterno"
                                                     hide-details="auto"
@@ -140,7 +143,7 @@
                                             </v-col>
                                             <!-- ApellidoMaterno -->
                                             <v-col cols="12" sm="6">
-                                                <v-text-field dense
+                                                <v-text-field dense outlined
                                                     label="Apellido Materno"
                                                     v-model="form.ApellidoMaterno"
                                                     hide-details="auto"
@@ -152,7 +155,7 @@
                                             </v-col>
                                             <!-- PrimerNombre -->
                                             <v-col cols="12" sm="6">
-                                                <v-text-field dense
+                                                <v-text-field dense outlined
                                                     label="Primer Nombre"
                                                     v-model="form.PrimerNombre"
                                                     hide-details="auto"
@@ -164,7 +167,7 @@
                                             </v-col>
                                             <!-- SegundoNombre -->
                                             <v-col cols="12" sm="6">
-                                                <v-text-field dense
+                                                <v-text-field dense outlined
                                                     label="Segundo Nombre"
                                                     v-model="form.SegundoNombre"
                                                     hide-details="auto"
@@ -176,7 +179,7 @@
                                             </v-col>
                                             <!-- TercerNombre -->
                                             <v-col cols="12" sm="6">
-                                                <v-text-field dense
+                                                <v-text-field dense outlined
                                                     label="Tercer Nombre"
                                                     v-model="form.TercerNombre"
                                                     hide-details="auto"
@@ -191,7 +194,7 @@
                                             <v-col cols="12" sm="6">
                                                 <v-select dense
                                                     :items="meta.sexos"
-                                                    label="Sexo"
+                                                    label="Sexo" outlined
                                                     v-model="form.IdTipoSexo"
                                                     hide-details="auto"
                                                     :error="form.errors.has('IdTipoSexo')"
@@ -204,7 +207,7 @@
                                             <!-- FechaNacimiento -->
                                             <v-col cols="12">
                                                 <v-text-field dense
-                                                    type="date"
+                                                    type="date" outlined
                                                     label="Fecha Nacimiento"
                                                     v-model="form.FechaNacimiento"
                                                     hide-details="auto"
@@ -220,7 +223,7 @@
                                             <v-col cols="12">
                                                 <v-autocomplete dense
                                                     :items="meta.etnias"
-                                                    label="Etnia"
+                                                    label="Etnia" outlined
                                                     v-model="form.IdEtnia"
                                                     hide-details="auto"
                                                     :error="form.errors.has('IdEtnia')"
@@ -235,7 +238,7 @@
                                                     :items="meta.idiomas"
                                                     label="Idioma Materno"
                                                     v-model="form.IdIdioma"
-                                                    hide-details="auto"
+                                                    hide-details="auto" outlined
                                                     :error="form.errors.has('IdIdioma')"
                                                     :error-messages="form.errors.get('IdIdioma')"
                                                     :clearable="clearable"
@@ -245,7 +248,7 @@
                                             <!-- NroOrdenHijo -->
                                             <v-col cols="12" sm="6">
                                                 <v-text-field dense
-                                                    type="number"
+                                                    type="number" outlined
                                                     label="Número Hijo"
                                                     v-model="form.NroOrdenHijo"
                                                     hide-details="auto"
@@ -261,7 +264,7 @@
                                             <v-col cols="12" sm="6">
                                                 <v-text-field dense
                                                     type="number" min="0"
-                                                    label="Edad"
+                                                    label="Edad" outlined
                                                     v-model="form.Edad"
                                                     hide-details="auto"
                                                     :error="form.errors.has('Edad')"
@@ -272,7 +275,7 @@
 
                                             <!-- IdTipoEdad -->
                                             <v-col cols="12" sm="6">
-                                                <v-select dense
+                                                <v-select dense outlined
                                                     :items="meta.edades"
                                                     label="Tipo Edad"
                                                     v-model="form.IdTipoEdad"
@@ -286,7 +289,7 @@
 
                                             <!-- GrupoSanguineo -->
                                             <v-col cols="12" sm="6">
-                                                <v-text-field dense
+                                                <v-text-field dense outlined
                                                     label="Grupo sanguíneo"
                                                     v-model="form.GrupoSanguineo"
                                                     hide-details="auto"
@@ -301,7 +304,7 @@
                                                 <v-text-field dense
                                                     label="Factor Rh"
                                                     v-model="form.FactorRh"
-                                                    hide-details="auto"
+                                                    hide-details="auto" outlined
                                                     :error="form.errors.has('FactorRh')"
                                                     :error-messages="form.errors.get('FactorRh')"
                                                     :clearable="clearable"
@@ -314,7 +317,7 @@
                                         <v-row>
                                             <!-- IdEstadoCivil -->
                                             <v-col cols="12">
-                                                <v-select dense
+                                                <v-autocomplete dense outlined
                                                     :items="meta.civiles"
                                                     label="Estado Civil"
                                                     v-model="form.IdEstadoCivil"
@@ -323,11 +326,11 @@
                                                     :error-messages="form.errors.get('IdEstadoCivil')"
                                                     :clearable="clearable"
                                                     :readonly="readonly"
-                                                ></v-select>
+                                                ></v-autocomplete>
                                             </v-col>
                                             <!-- IdGradoInstruccion -->
                                             <v-col cols="12">
-                                                <v-select dense
+                                                <v-autocomplete dense outlined
                                                     :items="meta.instrucciones"
                                                     label="Grado de Instrucción"
                                                     v-model="form.IdGradoInstruccion"
@@ -336,7 +339,7 @@
                                                     :error-messages="form.errors.get('IdGradoInstruccion')"
                                                     :clearable="clearable"
                                                     :readonly="readonly"
-                                                ></v-select>
+                                                ></v-autocomplete>
                                             </v-col>
 
                                             <!-- Telefono -->
@@ -349,7 +352,7 @@
                                             </v-col>
                                             <v-col cols="6">
                                                 <v-text-field dense
-                                                    type="tel"
+                                                    type="tel" outlined
                                                     label="Teléfono"
                                                     v-model="form.Telefono"
                                                     hide-details="auto"
@@ -363,7 +366,7 @@
                                             <!-- Email -->
                                             <v-col cols="12">
                                                 <v-text-field dense
-                                                    type="Email"
+                                                    type="Email" outlined
                                                     label="Correo"
                                                     v-model="form.Email"
                                                     hide-details="auto"
@@ -376,7 +379,7 @@
 
                                             <!-- IdProcedencia -->
                                             <v-col cols="12">
-                                                <v-select dense
+                                                <v-select dense outlined
                                                     :items="meta.procedencias"
                                                     label="Procedencia"
                                                     v-model="form.IdProcedencia"
@@ -391,7 +394,7 @@
                                             <v-col cols="12">
                                                 <v-autocomplete dense
                                                     :items="meta.ocupaciones"
-                                                    label="Ocupación"
+                                                    label="Ocupación" outlined
                                                     v-model="form.IdTipoOcupacion"
                                                     hide-details="auto"
                                                     :error="form.errors.has('IdTipoOcupacion')"
@@ -403,7 +406,7 @@
                                             <!-- Religion -->
                                             <v-col cols="12">
                                                 <v-text-field dense
-                                                    label="Religión"
+                                                    label="Religión" outlined
                                                     v-model="form.Religion"
                                                     hide-details="auto"
                                                     :error="form.errors.has('Religion')"
@@ -414,7 +417,7 @@
                                             </v-col>
                                             <v-col cols="12" v-if="this.form.IdTipoSexo == 2">
                                                 <v-text-field dense readonly
-                                                    label="¿Es Gestante?"
+                                                    label="¿Es Gestante?" outlined
                                                     v-model="form.CondicionMaterna"
                                                     hide-details="auto"
                                                     :error="form.errors.has('CondicionMaterna')"
@@ -431,7 +434,7 @@
                                             </v-col>
                                             <v-col cols="12" v-if="this.form.IdTipoSexo != 2">
                                                 <v-textarea dense rows="1"
-                                                    label="Observación"
+                                                    label="Observación" outlined
                                                     v-model="form.Observacion"
                                                     hide-details="auto"
                                                     :error="form.errors.has('Observacion')"
@@ -449,7 +452,7 @@
                                             <!-- Observacion -->
                                             <v-col cols="12" v-if="this.form.IdTipoSexo == 2">
                                                 <v-textarea dense rows="1"
-                                                    label="Observación"
+                                                    label="Observación" outlined
                                                     v-model="form.Observacion"
                                                     hide-details="auto"
                                                     :error="form.errors.has('Observacion')"

@@ -198,7 +198,7 @@ export default {
             loading: false,
             headers: [
                 { text: 'ID', value: 'IdCama', width: 80, align: 'center' },
-                { text: 'Código', value: 'Codigo', align: 'center' },
+                { text: 'Numeración', value: 'Codigo', align: 'center' },
                 { text: 'Paciente', value: 'pacienteCama' },
                 { text: 'Tipo Cama', value: 'TipoCama', align: 'center' },
                 { text: 'Servicio Origen', value: 'ServProp' },

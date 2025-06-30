@@ -15,7 +15,8 @@
                     <!-- DATOS HISTORIA -->
                     <v-col cols="12">
                         <v-card outlined>
-                            <v-card-subtitle class="d-flex py-2">DATOS HISTORIA</v-card-subtitle>
+                            <v-card-subtitle class="pt-2 pb-2 d-flex white--text" dark style="background-color: #144c6f">
+                                DATOS HISTORIA</v-card-subtitle>
                             <v-divider class="ma-0"></v-divider>
                             <v-card-text>
                                 <v-row dense>
@@ -102,7 +103,8 @@
                     <!-- DATOS PACIENTE -->
                     <v-col cols="12">
                         <v-card outlined>
-                            <v-card-subtitle class="d-flex py-2">DATOS PACIENTE</v-card-subtitle>
+                            <v-card-subtitle class="pt-2 pb-2 d-flex white--text" dark style="background-color: #144c6f">
+                                DATOS PACIENTE</v-card-subtitle>
                             <v-divider class="ma-0"></v-divider>
                             <v-card-text>
                                         <v-row dense>

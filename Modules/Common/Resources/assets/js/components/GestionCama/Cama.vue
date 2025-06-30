@@ -1,10 +1,10 @@
 <template>
     <v-card outlined :color="cama.Color || ''">
         <v-card-subtitle class="d-flex py-2">
-            <span class="font-weight-bold text-uppercase">{{ `${cama.Tipo} ${cama.Codigo}` }}</span>
+            <span :class="{ 'white--text': cama.EsAislado }" class="font-weight-bold text-uppercase">{{ `${cama.Tipo} ${cama.Codigo}` }}</span>
             <v-tooltip top  v-if="esPrestamo">
                 <template v-slot:activator="{ on, attrs }">
-                    <v-chip x-small v-bind="attrs" v-on="on" class="ml-1" style="margin-top: 1px;" >
+                    <v-chip x-small v-bind="attrs" v-on="on" class="ml-1" style="margin-top: 2px;">
                         Préstamo
                     </v-chip>
                 </template>
@@ -46,7 +46,7 @@
 
         </v-card-subtitle>
         <v-card-text>
-            <div class="text-truncate">
+            <div class="text-truncate mb-1" :class="{ 'white--text': cama.EsAislado }">
                 <span v-if="cama.IdPaciente">
                     <v-avatar color="white" size="28" title="Masculino" v-if="cama.Paciente.IdTipoSexo==1">
                         <v-icon dark color="blue">
@@ -68,7 +68,7 @@
                     </v-avatar>
                 </span>
             </div>
-            <div class="font-weight-bold">
+            <div class="font-weight-bold" :class="{ 'white--text': cama.EsAislado }">
                 HC: {{ cama.Paciente.NumeroHistoria }}
                 
                 <span class="ml-3" v-if="cama.IdCuenta">

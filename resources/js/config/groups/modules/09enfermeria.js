@@ -12,6 +12,14 @@ export default {
         //     clave: "GestionCama",
         // },
         {
+            icon: "mdi-bed-clock",
+            // icon: "mdi-checkbox-blank-circle-outline",
+            // icon: "mdi-check-bold",
+            title: "Préstamo Camas",
+            to: { name: "common.camasprestamo" },
+            clave: "GestionCama",
+        },
+        {
             icon: "mdi-timer",
             title: "Turnos",
             to: { name: "enfermeria.turnos" },

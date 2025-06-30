@@ -29,11 +29,14 @@ class CamaResource extends JsonResource
             'EquipoMulti' => $this->EquipoMulti,
             'MonitorFetal' => $this->MonitorFetal,
             'BombaInfusion' => $this->BombaInfusion,
+            'EsAislado' => $this->EsAislado,
             'IdCamasConOxigeno' => $this->IdCamasConOxigeno,
             'IdCamasConVentilador' => $this->IdCamasConVentilador,
 
             'Estado' => $this->EstadoCama->Descripcion,
-            'Color' => $this->EstadoCama->Color,
+            'Color' => $this->EsAislado 
+            ? '#d92121' // Color ámbar para cama aislada
+            : optional($this->EstadoCama)->Color, // Color según estado normal
             'Tipo' => $this->TipoCama->Descripcion,
 
             'IdPaciente' => $this->IdPaciente,

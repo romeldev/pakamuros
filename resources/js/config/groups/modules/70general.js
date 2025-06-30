@@ -64,7 +64,7 @@ export default {
             icon: "mdi-bunk-bed",
             title: "Tipo de Cama",
             to: { name: "common.tipocama" },
-            clave: "CamasHospitalizacion",
+            clave: "Especialidades",
         },
         {
             icon: "mdi-bed",
@@ -72,15 +72,7 @@ export default {
             // icon: "mdi-check-bold",
             title: "Gestión Camas",
             to: { name: "common.camas" },
-            clave: "CamasHospitalizacion",
-        },
-        {
-            icon: "mdi-bed-clock",
-            // icon: "mdi-checkbox-blank-circle-outline",
-            // icon: "mdi-check-bold",
-            title: "Préstamo Camas",
-            to: { name: "common.camasprestamo" },
-            clave: "CamasHospitalizacion",
+            clave: "Especialidades",
         },
         {
             icon: "mdi-format-paragraph",

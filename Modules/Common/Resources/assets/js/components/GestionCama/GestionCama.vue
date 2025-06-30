@@ -1,7 +1,7 @@
 <template>
     <v-dialog
         v-model="dialog"
-        scrollable width="900"
+        scrollable width="950"
         persistent
         :fullscreen="$vuetify.breakpoint.smAndDown"
     >
@@ -100,8 +100,8 @@
                                     <h5><b>{{ servicio.Nombre }} ({{ servicio.Camas.length }} camas)</b></h5>
                                     </v-expansion-panel-header>
                                     <v-expansion-panel-content>
-                                        <div class="pr-3 pb-3" style="max-height: 470px; overflow-y: auto;">
-                                        <v-row>
+                                        <div class="pr-2 pb-2" style="max-height: 480px; overflow-y: auto;">
+                                        <v-row dense>
                                             <v-col cols="12" sm="6" md="4" v-for="(cama, j) in servicio.Camas" :key="j">
                                             <Cama 
                                                 :cama="cama"

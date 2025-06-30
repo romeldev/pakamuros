@@ -1,20 +1,17 @@
 <template>
-    <v-card outlined>
+    <v-card class="elevation-0">
         <v-card-title>
-            <v-row>
-                <v-col cols="12" class="d-flex">
-                    <v-icon left>{{ icon }}</v-icon>{{ title }}
-                    <v-spacer></v-spacer>
-                    <v-btn color="primary" small rounded @click="clickCrud()">
-                        <v-icon left>mdi-plus</v-icon>
-                        Nuevo
-                    </v-btn>
-                </v-col>
-            </v-row>
+            <v-icon left>{{ icon }}</v-icon>
+            <b>{{ title }}</b>
+            <v-btn small icon color="primary" class="ml-1"
+                @click="clickCrud()">
+                <v-icon>mdi-plus</v-icon>
+            </v-btn>
         </v-card-title>
-        <v-card-text class="px-0 py-0">
-            <v-row class="pa-3">
-                <v-col cols="12" sm="8" md="5">
+        <v-divider class="ma-0 mb-2"></v-divider>
+        <v-card-text>
+            <v-row dense>
+                <v-col cols="10" sm="8" md="5">
                     <v-text-field dense outlined
                         type="search" clearable
                         label="Buscar filtro"
@@ -26,7 +23,7 @@
                         class="input-prepend"
                     >
                         <template #prepend>
-                            <div style="width: 200px;">
+                            <div style="width: 180px;">
                                 <v-select dense outlined
                                     :items="filtros"
                                     label="Filtro"
@@ -48,39 +45,53 @@
                         <v-icon>mdi-magnify</v-icon>
                     </v-btn>
                 </v-col>
-
-            </v-row>
-            <v-data-table :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering
-                hide-default-footer :items-per-page="itemsPerPage" mobile-breakpoint="0" density="compact">
-                <template v-slot:[`item.actions`]="{ item }">
-                    <v-menu offset-y>
-                        <template v-slot:activator="{ on, attrs }">
-                            <v-btn icon small v-bind="attrs" v-on="on">
-                                <v-icon small>mdi-cog</v-icon>
-                            </v-btn>
+                <v-col cols="12">
+                    <v-data-table :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering
+                        hide-default-footer :items-per-page="itemsPerPage" density="compact" class="mt-2 mb-2 elevation-2 rounded">
+                        <template v-slot:[`item.actions`]="{ item }">
+                            <v-menu offset-y>
+                                <template v-slot:activator="{ on, attrs }">
+                                    <v-btn icon small v-bind="attrs" v-on="on">
+                                        <v-icon small>mdi-cog</v-icon>
+                                    </v-btn>
+                                </template>
+                                <v-list dense>
+                                    <v-list-item @click="clickCrud('show', item, index)">
+                                        <v-icon small left>mdi-eye</v-icon>
+                                        <v-list-item-title>Ver</v-list-item-title>
+                                    </v-list-item>
+                                    <v-list-item @click="clickCrud('edit', item, index)">
+                                        <v-icon class="success--text" small left>mdi-pencil</v-icon>
+                                        <v-list-item-title class="success--text">Editar</v-list-item-title>
+                                    </v-list-item>
+                                    <v-list-item @click="clickCrud('delete', item, index)">
+                                        <v-icon class="error--text" small left>mdi-delete</v-icon>
+                                        <v-list-item-title class="error--text">Eliminar</v-list-item-title>
+                                    </v-list-item>
+                                </v-list>
+                            </v-menu>
                         </template>
-                        <v-list dense>
-                            <v-list-item @click="clickCrud('edit', item)">
-                                <v-list-item-title>Editar</v-list-item-title>
-                            </v-list-item>
-                            <v-list-item @click="clickCrud('delete', item)">
-                                <v-list-item-title class="error--text">Eliminar</v-list-item-title>
-                            </v-list-item>
-                        </v-list>
-                    </v-menu>
-
-                </template>
-
-            </v-data-table>
+                    </v-data-table>
+                </v-col>
+                <v-col cols="12" sm="2" md="2">
+                    <v-select dense outlined
+                        v-model="itemsPerPage"
+                        :items="[10, 15, 30, 100]"
+                        label="Ítems por página"
+                        hide-details="auto"
+                        @change="getData()"
+                    ></v-select>
+                </v-col>
+                <v-col cols="12" sm="10" md="10">
+                    <v-pagination class="mx-auto"
+                        v-model="page"
+                        :length="pageCount"
+                        total-visible="7"
+                        @input="getData(false)"
+                    ></v-pagination>
+                </v-col>
+            </v-row>
         </v-card-text>
-        <v-card-actions>
-            <div style="width: 180px">
-                <v-select dense outlined v-model="itemsPerPage" :items="[10, 25, 50, 100]" label="Registros por pagina"
-                    hide-details="auto" @change="getData()"></v-select>
-            </div>
-            <v-pagination class="mx-auto" v-model="page" :length="pageCount" total-visible="10"
-                @input="getData(false)"></v-pagination>
-        </v-card-actions>
     </v-card>
 </template>
 <script>
@@ -88,7 +99,7 @@ export default {
     data() {
         return {
             icon: "mdi-account-box",
-            title: "Gestión Archivero",
+            title: "GESTIÓN ARCHIVERO",
             loading: false,
             form: new Form({
                 BuscarPor: 'NroDocumento',
@@ -99,11 +110,11 @@ export default {
                 { text: 'Apellidos y Nombres', value: 'ApellidosNombres' },
             ],
             headers: [
-                { text: "Nro Documento", value: "empleado.DNI" },
+                { text: "N° Documento", value: "empleado.DNI", align: "center" },
                 { text: "Apellido Paterno", value: "empleado.ApellidoPaterno" },
                 { text: "Apellido Materno", value: "empleado.ApellidoMaterno" },
                 { text: "Nombres", value: "empleado.Nombres" },
-                { text: "Operaciones", value: "actions", width: 100, align: "center" },
+                { text: "Acciones", value: "actions", width: 100, align: "center" },
             ],
 
             items: [],

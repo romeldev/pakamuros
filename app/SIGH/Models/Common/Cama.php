@@ -57,6 +57,7 @@ class Cama extends ModelSIGH {
         'BombaInfusion' => 'boolean',
         'IdCamasConOxigeno' => 'integer',
         'IdCamasConVentilador' => 'integer',
+        'EsAislado' => 'boolean',
     ];
     
 

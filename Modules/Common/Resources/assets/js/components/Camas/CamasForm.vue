@@ -21,7 +21,7 @@
                     <v-col cols="4" sm="2" md="2">
                         <v-text-field
                             dense outlined
-                            label="Código"
+                            label="Numeración"
                             v-model="form.Codigo"
                             hide-details="auto"
                             :error="form.errors.has('Codigo')"

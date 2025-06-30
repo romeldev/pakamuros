@@ -11,118 +11,122 @@
         <v-icon left v-if="icon">{{ icon }}</v-icon>
         {{ title }}
         <v-spacer></v-spacer>
-        <v-btn icon @click="close()">
+        <v-btn dark fab x-small color="error" @click="close()">
           <v-icon>mdi-close</v-icon>
         </v-btn>
       </v-card-title>
-      <v-card-text class="pt-3" ref="form">        
-        <v-row>
-          <v-col class="d-flex" cols="12" md="12">          
-            <fieldset class="border">
-              <legend class="w-auto">
-                  <label class="text-subtitle-2">Asigancion de Servicios</label>
-              </legend>
-              <v-row>
-                <v-col class="d-flex" cols="12" md="12">        
-                  <v-autocomplete dense clearable outlined
-                    placeholder="Archivero ( Apellidos y Nombres )"
-                    :items = "empleados"
-                    v-model="form.IdEmpleado"
-                    label="Archivero"
-                    @keyup.enter="handleInput($event)"
-                    hide-details="auto"
-                    :error="form.errors.has('IdEmpleado')"
-                    :disabled="action!='create'"
-                    @change="selectEmpleado()"
+      <v-divider class="ma-0 mb-2"></v-divider>
+      <v-card-text class="pt-3" ref="form">
+        <v-row dense>
+          <v-col cols="12">
+            <v-card outlined>
+              <v-card-subtitle class="pt-2 pb-2 d-flex">
+                <b>Asignación de Servicios</b>
+              </v-card-subtitle>
+              <v-divider class="ma-0"></v-divider>
+              <v-card-text>
+                <v-row dense>
+                  <v-col cols="12">        
+                    <v-autocomplete dense outlined
+                      :items = "empleados"
+                      v-model="form.IdEmpleado"
+                      label="Archivero (Apellidos y Nombres)"
+                      @keyup.enter="handleInput($event)"
+                      hide-details="auto"
+                      :error="form.errors.has('IdEmpleado')"
+                      :readonly="readonly"
+                      :clearable="clearable"
+                      @change="selectEmpleado()"
+                      ></v-autocomplete>
+                  </v-col>
+
+                  <v-col cols="8" sm="10">
+                    <v-autocomplete dense outlined
+                      :items = "meta.tipoServicioOptions"
+                      v-model="form.IdTipoServicio"
+                      label="Tipo Servicio"
+                      hide-details="auto"
+                      :readonly="readonly"
+                      :clearable="clearable"
+                      :error="form.errors.has('IdTipoServicio')"
+                      :disabled="form.check || action=='delete'"
                     ></v-autocomplete>
-                </v-col>
+                  </v-col>
 
-                <v-col class="d-flex pt-0" cols="10" md="10">
-                  <v-select dense clearable outlined
-                    placeholder="Tipo Servicio"
-                    :items = "meta.tipoServicioOptions"
-                    v-model="form.IdTipoServicio"
-                    label="Tipo Servicio"
-                    hide-details="auto"
-                    :error="form.errors.has('IdTipoServicio')"
-                    :disabled="form.check || action=='delete'"
-                  ></v-select>
-                </v-col>
+                  <v-col cols="auto">
+                    <v-checkbox
+                      v-model="form.check"
+                      label="Todos" class="custom-checkbox mt-1"
+                      hide-details="auto"
+                      :readonly="readonly"
+                    ></v-checkbox>      
+                  </v-col>
 
-                <v-col class="d-flex pt-0" cols="2" md="2">
-                  <v-checkbox
-                    v-model="form.check"
-                    label="Todos"
-                    hide-details="auto"
-                  ></v-checkbox>      
-                </v-col>
+                  <v-col cols="10">        
+                    <v-autocomplete dense outlined
+                      label="Servicios"
+                      v-model="form.IdServicio"
+                      :items = "_servicios"
+                      multiple
+                      chips
+                      deletable-chips
+                      hide-details="auto"
+                      :readonly="readonly"
+                      :clearable="clearable"
+                      :error="form.errors.has('IdServicio')"
+                      :disabled="form.check || action=='delete'"
+                    ></v-autocomplete>
+                  </v-col>
 
-                <v-col class="d-flex pt-0 mb-2" cols="10" md="10">        
-                  <v-autocomplete dense clearable outlined
-                    label="Servicios"
-                    v-model="form.IdServicio"
-                    :items = "_servicios"
-                    multiple
-                    chips
-                    deletable-chips
-                    hide-details="auto"
-                    :error="form.errors.has('IdServicio')"
-                    :disabled="form.check || action=='delete'"
-                  ></v-autocomplete>
-                </v-col>
+                  <v-col cols="auto">
+                    <v-btn style="width: 28px; height: 28px;" fab dark color="primary" class="ml-1 mt-1"  
+                      @click="addServicio()" 
+                      :disabled="_servicios.length == 0 || readonly"
+                      :loading="saving"
+                    >
+                      <v-icon size="20"> mdi-plus </v-icon>
+                    </v-btn>      
+                  </v-col>
 
-                <v-col class="d-flex" cols="10" md="2">
-                  <v-btn small color="secondary" dark  
-                    @click="addServicio()" 
-                    :disabled="_servicios.length == 0 || action=='delete'"
-                    :loading="saving"
-                  >
-                    +
-                  </v-btn>      
-                </v-col>
-
-              </v-row>
-            </fieldset>
+                </v-row>
+              </v-card-text>
+            </v-card>
           </v-col>
-        </v-row>
-        <template>     
-          <v-text-field class="mt-4"
-            v-model="form.NombreServicio"
-            label="Busqueda por Servicio"
-            placeholder="Busqueda por Servicio"
-            hide-details="auto"
-            dense
-            outlined 
-            append-icon="mdi-magnify"
-            @keyup.enter="getData()"
-          >
-          </v-text-field>
-
-          <v-data-table class="mt-2" 
-            :headers="headers" 
-            :items="items" 
-            :loading="loading" 
-            disable-sort disable-filtering
-            hide-default-footer :items-per-page="itemsPerPage" mobile-breakpoint="0" dense density="compact">
-              <template v-if="action !='delete'" v-slot:[`item.actions`]="{ item }">
-                <v-btn  color="transparent" dark x-small @click="deleteServicio(item.IdArchivero,item.IdServicio)">
-                  <v-icon color="red"> mdi-delete </v-icon>
-                </v-btn>
-              </template>
-          </v-data-table>
-
-          <v-card-actions  v-if="items.length>0">
-            <div style="width: 180px">
-                <v-select dense outlined v-model="itemsPerPage" :items="[10, 25, 50, 100]" label="Registros por pagina"
+          <v-col cols="12" v-if="clearable">
+            <v-text-field
+              v-model="form.NombreServicio"
+              label="Búsqueda por Servicio"
+              hide-details="auto"
+              dense outlined 
+              append-icon="mdi-magnify"
+              @keyup.enter="getData()"
+            >
+            </v-text-field>
+          </v-col>
+          <v-col cols="12">
+            <v-data-table class="mt-2 mb-2 elevation-2 rounded" 
+              :headers="headers" 
+              :items="items" 
+              :loading="loading" 
+              disable-sort disable-filtering
+              hide-default-footer :items-per-page="itemsPerPage" dense density="compact">
+                <template v-slot:[`item.actions`]="{ item }">
+                  <v-btn :disabled="readonly" fab x-small text @click="deleteServicio(item.IdArchivero,item.IdServicio)">
+                    <v-icon color="error"> mdi-delete </v-icon>
+                  </v-btn>
+                </template>
+            </v-data-table>
+          </v-col>
+          <v-col cols="12" sm="2" md="2">
+            <v-select dense outlined v-model="itemsPerPage" :items="[10, 25, 50, 100]" label="Ítems por página"
                     hide-details="auto" @change="getData()"></v-select>
-            </div>
-            <v-pagination class="mx-auto" v-model="page" :length="pageCount" total-visible="10"
+          </v-col>
+          <v-col cols="12" sm="10" md="10">
+            <v-pagination class="mx-auto" v-model="page" :length="pageCount" total-visible="7"
                 @input="getData(false)">
             </v-pagination>
-          </v-card-actions>
-
-        </template>
-        
+          </v-col>
+        </v-row>        
       </v-card-text>
       <v-card-actions>
         <v-spacer></v-spacer>
@@ -146,7 +150,7 @@ export default {
     return {
       apiResource: '/archivoclinico/archivero-hc',
       icon: "mdi-account-box",
-      title: "Registro - Archivero",
+      title: "REGISTRO - ARCHIVERO",
       dialog: false,
       saving: false,
       loading: false,
@@ -171,7 +175,7 @@ export default {
       headers: [
         /*{ text: "ID", value: "IdArchivero" },*/
         { text: "Servicio", value: "servicioNombre"},
-        { text: "Operación", value: "actions", width: 100, align: "center" },
+        { text: "Acciones", value: "actions", width: 100, align: "center" },
       ],
       page: 1,
       pageCount: 0,
@@ -184,6 +188,12 @@ export default {
     };
   },
   computed: {
+        readonly() {
+            return !['create', 'edit'].includes(this.action)
+        },
+        clearable() {
+            return ['create', 'edit'].includes(this.action) && !this.identidadConsultada
+        },
     _servicios(){
       return this.meta.servicioOptions.filter(x =>
         (!this.form.IdTipoServicio || x.IdTipoServicio == this.form.IdTipoServicio) &&
@@ -425,4 +435,9 @@ export default {
 </script>
 
 <style scoped>
+    .custom-checkbox >>> .v-label {
+        /* padding-bottom: 0 !important; */
+
+        margin-bottom: 0px !important;
+    }
 </style>
