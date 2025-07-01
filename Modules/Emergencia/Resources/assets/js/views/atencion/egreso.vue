@@ -278,7 +278,7 @@ export default {
             //evoluciones: state => state.emergencia.atencion.evoluciones || [],
             alta: state => state.emergencia.atencion.alta,
             estanciaActual: state => state.emergencia.atencion.estanciaActual,
-            estanciasEmerH: state => state.emergencia.atencion.emerHospi.Estancias
+            estanciasEmerH: state => state.emergencia.atencion.emerHospi?.Estancias
         }),
 
         ...mapGetters({
