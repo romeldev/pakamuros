@@ -4,6 +4,7 @@ namespace Modules\Procedimiento\Http\Resources;
 
 use Illuminate\Http\Resources\Json\JsonResource;
 use Modules\His\Http\Resources\DocResource;
+use Modules\Common\Http\Resources\RecetaFarmResource;
 
 class OrdenShowResource extends JsonResource
 {
@@ -28,6 +29,12 @@ class OrdenShowResource extends JsonResource
             'Recomendaciones' => $this->Recomendaciones,
             'DatosOrden' => new DatosOrdenResource($this),
             'DocInformeProcedimiento' => new DocResource($this->DocInformeProcedimiento),
+
+            'Diagnosticos' => AtencionDiagnosticoResource::collection( $this->IdTipoServicio == 1 ? $this->AtencionProcedimiento->DiagnosticosIngresoProc :  $this->DiagnosticosIngresoProc ),
+            'DiagnosticosEgreso' => AtencionDiagnosticoResource::collection( $this->IdTipoServicio == 1 ? $this->AtencionProcedimiento->DiagnosticosEgresoProc : $this->DiagnosticosEgresoProc),
+            'RecetasFarm' =>  RecetaFarmResource::collection($this->IdTipoServicio == 1 ?  $this->AtencionProcedimiento->RecetasFarm : $this->RecetasFarm),
+            'Procedimientos' => AtencionProcedimientoResource::collection($this->IdTipoServicio == 1 ? $this->AtencionProcedimiento->Procedimientos : $this->Procedimientos),
+
             'Atencion' => new AtencionShowResource($this->AtencionProcedimiento)
 
         ];

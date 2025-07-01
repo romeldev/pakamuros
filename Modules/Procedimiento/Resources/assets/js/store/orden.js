@@ -236,13 +236,13 @@ export default {
             }).then( data => {
                 //commit('SET_CONSULTA', data.Consulta)
                 commit('SET_PACIENTE', data.Atencion.Paciente)
-                commit('SET_DIAGNOSTICOS', data.Atencion.Diagnosticos)
-                commit('SET_DIAGNOSTICOSEGRESO', data.Atencion.DiagnosticosEgreso)
+                commit('SET_DIAGNOSTICOS', data.Diagnosticos)
+                commit('SET_DIAGNOSTICOSEGRESO', data.DiagnosticosEgreso)
 
                 commit('SET_DATOS_ORDEN', data.DatosOrden)
 
-                commit('SET_PROCEDIMIENTOS', data.Atencion.Procedimientos)
-                commit('SET_RECETAS_FARM', data.Atencion.RecetasFarm)
+                commit('SET_PROCEDIMIENTOS', data.Procedimientos)
+                commit('SET_RECETAS_FARM', data.RecetasFarm)
 
                 commit('SET_CONTRAREFERENCIA', data.Atencion.Contrareferencia)
                 delete data.Atencion.Contrareferencia

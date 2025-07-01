@@ -110,12 +110,10 @@ class OrdenProcedimientoController extends Controller
             'DiagnosticosIngresoProc',
             'DiagnosticosIngresoProc.Diagnostico',
             'DiagnosticosIngresoProc.SubClasificacionDx',
-            'DiagnosticosIngresoProc.OrdenDx',
 
             'DiagnosticosEgresoProc',
             'DiagnosticosEgresoProc.Diagnostico',
             'DiagnosticosEgresoProc.SubClasificacionDx',
-            'DiagnosticosEgresoProc.OrdenDx',
 
             'Procedimientos.Producto',
             'Procedimientos.Diagnostico',
@@ -131,6 +129,7 @@ class OrdenProcedimientoController extends Controller
             $orden->AtencionProcedimiento->load($relaciones);
         } else {
             $orden->load($relaciones);
+            
         }
         
 

@@ -4,11 +4,8 @@ namespace Modules\Procedimiento\Http\Resources;
 
 use App\SIGH\Models\Common\Paciente;
 use Illuminate\Http\Resources\Json\JsonResource;
-use Modules\Common\Http\Resources\RecetaFarmResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionContrareferenciaResource;
-use Modules\ConsultaExterna\Http\Resources\AtencionDiagnosticoResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionFuaResource;
-use Modules\ConsultaExterna\Http\Resources\AtencionProcedimientoResource;
 use Modules\ConsultaExterna\Http\Resources\EgresoResource;
 use Modules\ConsultaExterna\Http\Resources\TriajeCeResource;
 use Modules\Emergencia\Http\Resources\PacienteShowResource;
@@ -41,8 +38,7 @@ class AtencionShowResource extends JsonResource
             'IdTipoEdad' => $this->IdTipoEdad,
             'IdCamaIngreso' => $this->IdCamaIngreso,
             'IdTipoGravedad' => $this->IdTipoGravedad,
-            //'RecienNacido' => $this->DatosAdicionales->RecienNacido,
-            //'NombreAcompaniante' => $this->DatosAdicionales->NombreAcompaniante,
+
             'EdadText' => $this->EdadText,
 
             // FINANCIAMIENTO
@@ -91,23 +87,17 @@ class AtencionShowResource extends JsonResource
 
             'Paciente' => new PacienteShowResource($this->Paciente),
 
-            'Diagnosticos' => AtencionDiagnosticoResource::collection($this->DiagnosticosIngresoImg),
-            'DiagnosticosEgreso' => AtencionDiagnosticoResource::collection($this->DiagnosticosEgresoImg),
-            'RecetasFarm' =>  RecetaFarmResource::collection($this->RecetasFarm),
+            
 
             'Egreso' => new EgresoResource($this),
 
             'Triaje' => new TriajeCeResource($this->atencionCe),
 
-            'Procedimientos' => AtencionProcedimientoResource::collection($this->Procedimientos),
+            
 
-            //'Consulta' => new ConsultaResource($this),
 
             'IdFua' => $this->Fua->IdFua?? null,
             'IdEstadoFua' => $this->Fua->IdEstado?? null,
-
-            //ESTANCIA ACTUAL
-            //'EstanciaActual' => $this->EstanciaActual,
 
             'IdTipoCondicionAlEstab' => $this->IdTipoCondicionALEstab? : Paciente::calCondEstab($this->IdPaciente, $this->FechaHoraIngreso, $this->IdAtencion),
             'IdTipoCondicionAlServicio' => $this->IdTipoCondicionAlServicio ? : Paciente::calCondServ($this->IdPaciente, $this->FechaHoraIngreso, $this->IdAtencion, $this->IdServicioIngreso),
@@ -116,12 +106,10 @@ class AtencionShowResource extends JsonResource
 
             'Contrareferencia' => new AtencionContrareferenciaResource($this->Contrareferencia),
             'Fua' => new AtencionFuaResource($this->Fua),
-            //'HistoriaCe' => new AtencionHistoriaCeResource($this),
 
             'NroReferenciaOrigen' => $this->DatosAdicionales->NroReferenciaOrigen,
 
             'AtencionSolicitud' => new AtencionSolicitudResource($this->AtencionSolicitud),
-            //'SolicitudProcedimiento' => new SolicitudProcedimientoResource($this->SolicitudProcedimiento),
             
         ];
     }

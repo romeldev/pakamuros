@@ -3,6 +3,8 @@
 namespace Modules\Procedimiento\Models;
 
 use App\Models\ModelBase;
+use Modules\Facturacion\Models\CatalogoServicio;
+use App\SIGH\Models\Common\Diagnostico;
 
 class OrdenProcedimiento extends ModelBase {
 
@@ -28,6 +30,16 @@ class OrdenProcedimiento extends ModelBase {
         'FechaRegistro' => 'datetime',
         'IdOrden' => 'integer',
     ];
+
+    public function producto()
+    {
+        return $this->belongsTo(CatalogoServicio::class, 'IdProducto', 'IdProducto')->withDefault();
+    }
+
+    public function diagnostico()
+    {
+        return $this->belongsTo(Diagnostico::class, 'IdDiagnostico', 'IdDiagnostico')->withDefault();
+    }
 
 
 

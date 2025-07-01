@@ -7,6 +7,7 @@ use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Diagnostico;
 use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Common\Paciente;
+use App\SIGH\Models\Common\RecetaFarm;
 use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\Maestra\ClasificacionDx;
 use Modules\Facturacion\Models\CatalogoServicio;
@@ -107,12 +108,17 @@ class Orden extends ModelBase {
 
     public function DiagnosticosIngresoProc()
     {
-        return $this->hasMany(OrdenDiagnostico::class, 'IdAtencion', 'IdAtencion')->where('IdClasificacionDx', ClasificacionDx::ATENCION_CONSULTA_EXTERNA);
+        return $this->hasMany(OrdenDiagnostico::class, 'IdOrden', 'IdOrden')->where('IdClasificacionDx', ClasificacionDx::EVOLUCION_MEDICA);
     }
 
     public function DiagnosticosEgresoProc()
     {
-        return $this->hasMany(OrdenDiagnostico::class, 'IdAtencion', 'IdAtencion')->where('IdClasificacionDx', ClasificacionDx::EGRESO);
+        return $this->hasMany(OrdenDiagnostico::class, 'IdOrden', 'IdOrden')->where('IdClasificacionDx', ClasificacionDx::EGRESO);
+    }
+
+    public function recetasFarm()
+    {
+        return $this->hasMany(RecetaFarm::class, 'IdOrdenProcedimiento', 'IdOrden');
     }
 
     /*public function procedimientos()

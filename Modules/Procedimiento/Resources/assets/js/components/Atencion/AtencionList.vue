@@ -265,8 +265,6 @@ export default {
                 return
             }
 
-            // this.itemPlaying = item.IdAtencion
-            //this.$store.commit('externa/atencion/SET_RIA', 1);
             const x = await this.$router.push({name: 'procedimiento.orden.index', params: {id: item.IdOrden}})
         },
 
