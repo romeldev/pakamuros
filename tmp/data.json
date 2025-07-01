@@ -1,40 +1,102 @@
-{
-    "estado": "OK",
-    "data": {
-        "estado": "Finalizado",
-        "proceso": {
-            "codigo": 5,
-            "descripcion": "Aplicación de Regla de Validación",
-            "estado": "Completado"
-        },
-        "carga": {
-            "recepcionada": 2,
-            "consolidada": 2,
-            "produccion": 1,
-            "observada": 1,
-            "observadaDup": 0,
-            "observadaRc": 1,
-            "observadaCat": 0
-        },
-        "observaciones": [
-            {
-                "fua": "00004210-25-00068178",
-                "errores": [
-                    "[coincidencia menor a 78 %] Existe diferencia de datos - AFILIACION: 2-93202943 registrado en el FUA Contra la ficha de afiliación."
-                ]
-            },
-            {
-                "fua": "00004210-25-00068190",
-                "errores": [
-                    "[coincidencia menor a 78 %] Existe diferencia de datos - AFILIACION: 2-93202943 registrado en el FUA Contra la ficha de afiliación."
-                ]
-            },
-            {
-                "fua": "00004210-25-00068178",
-                "errores": [
-                    "[coincidencia menor a 78 %] Existe diferencia de datos - AFILIACION: 2-93202943 registrado en el FUA Contra la ficha de afiliación."
-                ]
-            }
-        ]
-    }
-}
+[
+  {
+    "caPaciente": "1",
+    "apPaternoPaciente": "DIAZ",
+    "noPaciente": "ROMEL HAMMERLIN",
+    "coPaciente": "13975821",
+    "apMaternoPaciente": "RAMOS",
+    "tiDocumentoPaciente": "1",
+    "nuDocumentoPaciente": "72918104",
+    "coContratoPaciente": "20230089630",
+    "esPaciente": "ACTIVO",
+    "tiRegimenPaciente": "1",
+    "tiPlanPaciente": "4",
+    "coProductoPaciente": "1",
+    "coPlanPaciente": "",
+    "nuCarnetPaciente": "",
+    "coVinculoFamPaciente": "1",
+    "apCasadaPaciente": "",
+    "deUbigeoPaciente": "",
+    "feNacePaciente": "19950815",
+    "gePaciente": "1",
+    "coPaisPaciente": "",
+    "feFallecidoPaciente": "",
+    "feIniAfiliaPaciente": "20230805",
+    "feFinAfiliaPaciente": "",
+    "feFinAtencionPaciente": "",
+    "caAseguradora": "",
+    "coAseguradora": "10002",
+    "caTitular": "",
+    "apPaternoTitular": "DIAZ",
+    "noTitular": "ROMEL HAMMERLIN",
+    "coTitular": "",
+    "apMaternoTitular": "RAMOS",
+    "tiDocumentoTitular": "1",
+    "nuDocumentoTitular": "72918104",
+    "coEstablecimientoTitular": "",
+    "feFallecidoTitular": "",
+    "coPaisTitular": "PER",
+    "caContratante": "8",
+    "apPaternoContratante": "",
+    "noContratante": "",
+    "apMaternoContratante": "",
+    "tiDocumentoContratante": "8",
+    "idReContratante": "",
+    "nuDocumentoContratante": "20230089630",
+    "coPaisContratante": "PER",
+    "_noAseguradora": "ESSALUD",
+    "_noProductoPaciente": "SEGURO REGULAR",
+    "_noVinculoFamPaciente": "TITULAR",
+    "_noGePaciente": "MASCULINO"
+  },
+  {
+    "caPaciente": "1",
+    "apPaternoPaciente": "DIAZ",
+    "noPaciente": "ROMEL HAMMERLIN",
+    "coPaciente": "2-72918104",
+    "apMaternoPaciente": "RAMOS",
+    "tiDocumentoPaciente": "1",
+    "nuDocumentoPaciente": "72918104",
+    "coContratoPaciente": "72918104",
+    "esPaciente": "CANCELADO",
+    "tiRegimenPaciente": "3",
+    "tiPlanPaciente": "2",
+    "coProductoPaciente": "05",
+    "coPlanPaciente": "",
+    "nuCarnetPaciente": "",
+    "coVinculoFamPaciente": "1",
+    "apCasadaPaciente": "",
+    "deUbigeoPaciente": "",
+    "feNacePaciente": "19950815",
+    "gePaciente": "1",
+    "coPaisPaciente": "",
+    "feFallecidoPaciente": "",
+    "feIniAfiliaPaciente": "20211213",
+    "feFinAfiliaPaciente": "20240714",
+    "feFinAtencionPaciente": "",
+    "caAseguradora": "",
+    "coAseguradora": "10001",
+    "caTitular": "",
+    "apPaternoTitular": "DIAZ",
+    "noTitular": "ROMEL HAMMERLIN",
+    "coTitular": "",
+    "apMaternoTitular": "RAMOS",
+    "tiDocumentoTitular": "1",
+    "nuDocumentoTitular": "72918104",
+    "coEstablecimientoTitular": "",
+    "feFallecidoTitular": "",
+    "coPaisTitular": "PER",
+    "caContratante": "1",
+    "apPaternoContratante": "",
+    "noContratante": "ROMEL HAMMERLIN",
+    "apMaternoContratante": "",
+    "tiDocumentoContratante": "1",
+    "idReContratante": "",
+    "nuDocumentoContratante": "72918104",
+    "coPaisContratante": "PER",
+    "_noAseguradora": "SIS",
+    "_noProductoPaciente": "SIS PARA TODOS",
+    "_noVinculoFamPaciente": "TITULAR",
+    "_noGePaciente": "MASCULINO"
+  }
+]

@@ -37,5 +37,6 @@
     "Firma": true,
     "AnatoPatologia": true,
     "Log": true,
-    "Topico": true
+    "Topico": true,
+    "Susalud": true
 }

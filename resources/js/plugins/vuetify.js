@@ -34,6 +34,7 @@ export default new Vuetify({
                 // refcon: '#3C6B8E',
                 refcon: '#016F94',
                 firma: '#FCB32C',
+                susalud: '#687580',
             },
             options: {
                 customProperties: true,

@@ -152,4 +152,19 @@ class ListBarItem extends ModelSIGH
             'Clave' => $Clave,
         ])->delete();
     }
+
+    public function scopeKey($query, $value)
+    {
+        $parts = explode('.', $value);
+
+        if (count($parts) !== 2) {
+            throw new \Exception("Error: key must contain both group and item parts separated by a dot.");
+        }
+
+        return $query->where('Clave', $parts[1])
+            ->whereHas('ListBarGrupo', function ($q) use ($parts) {
+                $q->where('Clave', $parts[0]);
+            });
+    }
+
 }
