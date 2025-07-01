@@ -72,7 +72,8 @@ export default {
         },
 
         getByFuncion(descripcion){
-            const value = this.form.FuncionesBiologicas[descripcion]
+            const value = this.form.FuncionesBiologicas?.[descripcion]
+            
             const fn = this.funcionesBiologicas.find(item => item.Value == descripcion)
             const tieneValores = fn.Valores.length > 0
             if(!value) return 
