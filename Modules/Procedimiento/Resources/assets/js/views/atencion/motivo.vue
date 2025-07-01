@@ -43,7 +43,7 @@
 <script>
 
 import { mapState } from 'vuex'
-import Diagnosticos from '@moduleCE/components/Diagnostico2/Index.vue'
+import Diagnosticos from '../../components/Diagnostico/Index.vue'
 
 export default {
     components: {

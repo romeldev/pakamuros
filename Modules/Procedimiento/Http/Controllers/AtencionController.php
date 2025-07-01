@@ -2,20 +2,26 @@
 
 namespace Modules\Procedimiento\Http\Controllers;
 
+use App\SIGH\Models\Common\Receta;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Common\Models\Empleado;
 use App\SIGH\Models\Maestra\TipoServicio;
 use Modules\ConsultaExterna\Http\Requests\EgresoRequest;
-use Modules\ConsultaExterna\Http\Resources\AtencionResource;
 use Modules\ConsultaExterna\Http\Requests\AnularEgresoRequest;
-use Modules\ConsultaExterna\Http\Resources\AtencionConsultaResource;
+use Modules\ConsultaExterna\Http\Resources\AtencionConsultaResource;;
 use Modules\ConsultaExterna\Models\TiempoAtencion;
+use Modules\Procedimiento\Http\Requests\BuscarSolicitudRequest;
+use Modules\Procedimiento\Http\Requests\OrdenProcedimientoRequest;
 use Modules\Procedimiento\Http\Resources\AtencionShowResource;
+use Modules\Procedimiento\Http\Resources\DatosOrdenResource;
 use Modules\Procedimiento\Http\Resources\EgresoResource;
-use Modules\Procedimiento\Http\Resources\SolicitudProcedimientoResource;
+use Modules\Procedimiento\Http\Resources\OrdenProcedimientoResource;
+use Modules\Procedimiento\Http\Resources\OrdenShowResource;
+use Modules\Procedimiento\Http\Resources\SolicitudShowResource;
 use Modules\Procedimiento\Models\AtencionProcedimiento;
+use Modules\Procedimiento\Models\Orden;
 
 class AtencionController extends Controller
 {
@@ -24,7 +30,7 @@ class AtencionController extends Controller
         $empleado = Empleado::find(auth()->id());
         $IdMedico = $empleado->Medico->IdMedico ?? 0;
 
-        $query = AtencionProcedimiento::with([
+        /*$query = Orden::with([
             'FuenteFinanciamiento',
             'ServicioIngreso',
             'Paciente.TipoNumeracion',
@@ -35,12 +41,9 @@ class AtencionController extends Controller
             'AtencionCe',
             'MedicoIngreso.Empleado',
             'Firma',
-        ])
-            ->where('IdTipoServicio', [TipoServicio::CONSULTA_EXTERNA])
-            ->where('EsPacienteExterno', '<>', 1);
-
-        $query->when($request->Fecha, function ($query) use ($request) {
-            return $query->whereDate('FechaIngreso', $request->Fecha);
+        ])*/
+        $query = Orden::when($request->Fecha, function ($query) use ($request) {
+            return $query->whereDate('FechaRegistro', $request->Fecha);
         });
 
         $query->when($request->IdServicio, function ($query) use ($request) {
@@ -71,20 +74,20 @@ class AtencionController extends Controller
         });
 
         if (!$this->esAuditoreCe()) {
-            $query->where('IdMedicoIngreso', $IdMedico);
+            $query->where('IdMedicoAtiende', $IdMedico);
         }
 
         $sort = $request->Orden ? strtolower($request->Orden) : 'desc';
 
         $data = $query
-            ->orderBy('FechaIngreso', $sort)
-            ->orderBy('HoraIngreso', $sort)
+            ->orderBy('FechaRegistro', $sort)
+            //->orderBy('HoraIngreso', $sort)
             ->paginate($request->itemsPerPage ?? 10);
 
 
 
 
-        return AtencionResource::collection($data);
+        return OrdenProcedimientoResource::collection($data);
     }
 
     public function esAuditoreCe()
@@ -100,7 +103,45 @@ class AtencionController extends Controller
         return $ce ? true : false;
     }
 
-    public function show(AtencionProcedimiento $atencion)
+    public function show(Orden $orden)
+    {   
+        $relaciones = [
+
+            'DiagnosticosIngresoProc',
+            'DiagnosticosIngresoProc.Diagnostico',
+            'DiagnosticosIngresoProc.SubClasificacionDx',
+
+            'DiagnosticosEgresoProc',
+            'DiagnosticosEgresoProc.Diagnostico',
+            'DiagnosticosEgresoProc.SubClasificacionDx',
+
+            'Procedimientos.Producto',
+            'Procedimientos.Diagnostico',
+
+            'RecetasFarm',
+            'RecetasFarm.Estado',
+            'RecetasFarm.PuntoCarga',
+            'RecetasFarm.Detalles.Item',
+
+        ];
+
+        if ($orden->IdTipoServicio == TipoServicio::CONSULTA_EXTERNA) {
+            $orden->AtencionProcedimiento->load($relaciones);
+        } else {
+            $orden->load($relaciones);
+            
+        }
+        
+
+        if(request()->ria) {
+            TiempoAtencion::registraInicio(TiempoAtencion::TIPO_RECURSO_ATENCION, $orden->IdAtencion, auth()->id());
+        }
+
+        return new OrdenShowResource($orden);
+
+    }
+
+    public function show2(AtencionProcedimiento $atencion)
     {
         $atencion->load([
 
@@ -170,17 +211,37 @@ class AtencionController extends Controller
         }
     }
 
-    public function saveDatosAdicionales(Request $request, AtencionProcedimiento $atencion)
+    public function saveDatosOrden(Request $request, Orden $orden) // ok
     {
         DB::beginTransaction();
         try {
-            $atencion->saveProcedimientosDatosAdicionales($request);
+            $orden->saveDatosOrden($request);
             DB::commit();
-            return new SolicitudProcedimientoResource($atencion->SolicitudProcedimiento);
+            return new DatosOrdenResource($orden);
         } catch (\Exception $e) {
             DB::rollBack();
             return response()->json($e->getMessage(), 500);
         }
+    }
+
+    public function buscarSolicitud(BuscarSolicitudRequest $request){
+
+        $receta = Receta::with(['Servicio','Medico','Atencion.Paciente','Evolucion.EvolucionDiagnosticos.Diagnostico','Detalles.Producto'])->find($request->IdSolicitud);
+        return new SolicitudShowResource($receta);
+
+    }
+
+    public function store(OrdenProcedimientoRequest $request){
+        DB::beginTransaction();
+        try {
+            $orden = (new Orden())->saveData($request);
+            DB::commit();
+            return new OrdenProcedimientoResource($orden);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+
     }
 
 
