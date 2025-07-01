@@ -2,7 +2,7 @@
     <v-row>
         <v-col cols="12" sm="8">
             <DiagnosticosEgreso
-                :readonly="!ateImgEditable"
+                :readonly="!ateProcEditable"
                 :IdAtencion="atencion.IdAtencion"
                 :IdClasificacionDx="11"
                 :items="diagnosticosEgreso"
@@ -12,7 +12,7 @@
         </v-col>
 
         <v-col cols="12" sm="4">
-            <v-textarea :clearable="ateImgEditable"
+            <v-textarea :clearable="ateProcEditable"
                 v-model="form.DescripcionResultado"
                 filled
                 auto-grow
@@ -28,7 +28,7 @@
                 <v-btn color="primary" dark small
                     :loading="saving"
                     @click="saveDatos()"
-                    :disabled="!ateImgEditable"
+                    :disabled="!ateProcEditable"
                     >
                     Guardar
                 </v-btn>
@@ -51,7 +51,7 @@ export default {
 
     data(){
         return {
-            apiUrl: '/procedimiento/atenciones',
+            apiUrl: '/procedimiento/ordenes',
             form: new Form({
                 DescripcionResultado: null
             }),
@@ -62,14 +62,14 @@ export default {
     },
 
     mounted(){
-        this.form.fill(this.datosAdicionales)        
+        this.form.fill(this.datosOrden)        
     },
 
     computed: {
         ...mapState({
-            atencion: (state) => state.procedimiento.atencion.atencion,
-            diagnosticosEgreso: (state) => state.procedimiento.atencion.diagnosticosEgreso,
-            datosAdicionales: (state) => state.procedimiento.atencion.datosAdicionales,
+            atencion: (state) => state.procedimiento.orden.atencion,
+            diagnosticosEgreso: (state) => state.procedimiento.orden.diagnosticosEgreso,
+            datosOrden: (state) => state.procedimiento.orden.datosOrden,
         }),
     },
 
@@ -78,8 +78,8 @@ export default {
         async saveDatos(){
             try {
                 this.saving = true
-                const {data} = await this.form.post(`${this.apiUrl}/${this.atencion.IdAtencion}/datos-adicionales`)           
-                this.$store.commit('procedimiento/atencion/SET_DATOS_ADICIONALES', data.data)
+                const {data} = await this.form.post(`${this.apiUrl}/${this.orden.IdOrden}/datos-orden`)           
+                this.$store.commit('procedimiento/orden/SET_DATOS_ORDEN', data.data)
                 this.$toast('success', 'Datos registrados!')    
             } catch (error) {
                 this.$toast('error', error.message)

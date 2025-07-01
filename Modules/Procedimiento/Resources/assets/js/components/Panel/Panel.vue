@@ -123,7 +123,6 @@ export default {
     },
     methods: {
         navigateTo(path) {
-            console.log('path=>>>'+path)
             
             // Obtén la ruta actual
             const currentRoute = this.$router.currentRoute

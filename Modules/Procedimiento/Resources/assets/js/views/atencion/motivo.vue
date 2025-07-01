@@ -62,9 +62,7 @@ export default {
 
     },
 
-    mounted(){
-        console.log('atencion=>>'+JSON.stringify(this.orden))
-        
+    mounted(){ 
         this.form.fill(this.datosOrden)        
     },
 

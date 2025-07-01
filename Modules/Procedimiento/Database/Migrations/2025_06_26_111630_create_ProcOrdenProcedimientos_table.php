@@ -16,9 +16,9 @@ class CreateProcOrdenProcedimientosTable extends Migration
             $table->foreignId('IdProducto')->index();
             $table->foreignId('IdDiagnostico')->index();
             $table->integer('CantidadSolicitada');
-            $table->integer('CantidadEjecutada');
+            $table->integer('CantidadEjecutada')->nullable();
             $table->dateTime('FechaRegistro');
-            $table->string('Resultado',50);
+            $table->string('Resultado',50)->nullable();
 
             $table->foreignId('IdResponsable');
 

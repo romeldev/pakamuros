@@ -295,11 +295,11 @@ export default {
 
         // GET DE DATOS
 
-        getAtencion({dispatch, state}, IdAtencion) {
-            if(state.atencionLoaded) {
-                return state.atencion
+        getAtencion({dispatch, state}, IdOrden) {
+            if(state.ordenLoaded) {
+                return state.orden
             }else {
-                return dispatch('fetchAtencion', IdAtencion)
+                return dispatch('fetchAtencion', IdOrden)
             }
         },
 

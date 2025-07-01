@@ -18,7 +18,7 @@
         <!-- DestinoAtencion -->
         <v-col cols="12" sm="12" md="6">
             <DestinoAtencion
-                :readonly="!ateImgEditable"
+                :readonly="!ateProcEditable"
                 :Atencion="atencion"
                 :Egreso="egreso"
                 @submited="handleDestinoAtencion"
@@ -85,13 +85,13 @@ export default {
     computed: {
         ...mapState({
             servicios: (state) => state.repo.maestras.servicios,
-            atencion: (state) => state.procedimiento.atencion.atencion,
-            diagnosticos: (state) => state.procedimiento.atencion.diagnosticos,
-            contrareferencia: (state) => state.procedimiento.atencion.contrareferencia,
-            referencia: (state) => state.procedimiento.atencion.referencia || {},
-            fua: (state) => state.procedimiento.atencion.fua,
-            egreso: (state) => state.procedimiento.atencion.atencion.Egreso,
-            docInformeProcedimiento: (state) => state.procedimiento.atencion.docInformeProcedimiento,
+            atencion: (state) => state.procedimiento.orden.atencion,
+            diagnosticos: (state) => state.procedimiento.orden.diagnosticos,
+            contrareferencia: (state) => state.procedimiento.orden.contrareferencia,
+            referencia: (state) => state.procedimiento.orden.referencia || {},
+            fua: (state) => state.procedimiento.orden.fua,
+            egreso: (state) => state.procedimiento.orden.atencion.Egreso,
+            docInformeProcedimiento: (state) => state.procedimiento.orden.docInformeProcedimiento,
         }),
 
         _esSis() {

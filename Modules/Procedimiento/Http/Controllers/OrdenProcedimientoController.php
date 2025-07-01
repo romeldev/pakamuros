@@ -2,6 +2,7 @@
 
 namespace Modules\Procedimiento\Http\Controllers;
 
+use App\SIGH\Models\Common\Receta;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -11,12 +12,14 @@ use Modules\ConsultaExterna\Http\Requests\EgresoRequest;
 use Modules\ConsultaExterna\Http\Requests\AnularEgresoRequest;
 use Modules\ConsultaExterna\Http\Resources\AtencionConsultaResource;;
 use Modules\ConsultaExterna\Models\TiempoAtencion;
+use Modules\Procedimiento\Http\Requests\BuscarSolicitudRequest;
+use Modules\Procedimiento\Http\Requests\OrdenProcedimientoRequest;
 use Modules\Procedimiento\Http\Resources\AtencionShowResource;
 use Modules\Procedimiento\Http\Resources\DatosOrdenResource;
 use Modules\Procedimiento\Http\Resources\EgresoResource;
 use Modules\Procedimiento\Http\Resources\OrdenProcedimientoResource;
 use Modules\Procedimiento\Http\Resources\OrdenShowResource;
-use Modules\Procedimiento\Http\Resources\SolicitudProcedimientoResource;
+use Modules\Procedimiento\Http\Resources\SolicitudShowResource;
 use Modules\Procedimiento\Models\AtencionProcedimiento;
 use Modules\Procedimiento\Models\Orden;
 
@@ -39,9 +42,7 @@ class OrdenProcedimientoController extends Controller
             'MedicoIngreso.Empleado',
             'Firma',
         ])*/
-        $query = Orden::where('IdTipoServicio', [TipoServicio::CONSULTA_EXTERNA]);
-
-        $query->when($request->Fecha, function ($query) use ($request) {
+        $query = Orden::when($request->Fecha, function ($query) use ($request) {
             return $query->whereDate('FechaRegistro', $request->Fecha);
         });
 
@@ -104,18 +105,17 @@ class OrdenProcedimientoController extends Controller
 
     public function show(Orden $orden)
     {   
+        $relaciones = [
 
-        $orden->AtencionProcedimiento->load([
+            'DiagnosticosIngresoProc',
+            'DiagnosticosIngresoProc.Diagnostico',
+            'DiagnosticosIngresoProc.SubClasificacionDx',
+            'DiagnosticosIngresoProc.OrdenDx',
 
-            'DiagnosticosIngresoImg',
-            'DiagnosticosIngresoImg.Diagnostico',
-            'DiagnosticosIngresoImg.SubClasificacionDx',
-            'DiagnosticosIngresoImg.OrdenDx',
-
-            'DiagnosticosEgresoImg',
-            'DiagnosticosEgresoImg.Diagnostico',
-            'DiagnosticosEgresoImg.SubClasificacionDx',
-            'DiagnosticosEgresoImg.OrdenDx',
+            'DiagnosticosEgresoProc',
+            'DiagnosticosEgresoProc.Diagnostico',
+            'DiagnosticosEgresoProc.SubClasificacionDx',
+            'DiagnosticosEgresoProc.OrdenDx',
 
             'Procedimientos.Producto',
             'Procedimientos.Diagnostico',
@@ -125,7 +125,14 @@ class OrdenProcedimientoController extends Controller
             'RecetasFarm.PuntoCarga',
             'RecetasFarm.Detalles.Item',
 
-        ]);
+        ];
+
+        if ($orden->IdTipoServicio == TipoServicio::CONSULTA_EXTERNA) {
+            $orden->AtencionProcedimiento->load($relaciones);
+        } else {
+            $orden->load($relaciones);
+        }
+        
 
         if(request()->ria) {
             TiempoAtencion::registraInicio(TiempoAtencion::TIPO_RECURSO_ATENCION, $orden->IdAtencion, auth()->id());
@@ -216,6 +223,26 @@ class OrdenProcedimientoController extends Controller
             DB::rollBack();
             return response()->json($e->getMessage(), 500);
         }
+    }
+
+    public function buscarSolicitud(BuscarSolicitudRequest $request){
+
+        $receta = Receta::with(['Servicio','Medico','Atencion.Paciente','Evolucion.EvolucionDiagnosticos.Diagnostico','Detalles.Producto'])->find($request->IdSolicitud);
+        return new SolicitudShowResource($receta);
+
+    }
+
+    public function store(OrdenProcedimientoRequest $request){
+        DB::beginTransaction();
+        try {
+            $orden = (new Orden())->saveData($request);
+            DB::commit();
+            return new OrdenProcedimientoResource($orden);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+
     }
 
 

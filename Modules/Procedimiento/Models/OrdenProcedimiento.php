@@ -24,6 +24,11 @@ class OrdenProcedimiento extends ModelBase {
         'Resultado',
     ];
 
+    protected $casts = [
+        'FechaRegistro' => 'datetime',
+        'IdOrden' => 'integer',
+    ];
+
 
 
 

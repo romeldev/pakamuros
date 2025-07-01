@@ -3,10 +3,11 @@
         <v-card-title>
             <v-icon left>{{icon}}</v-icon>
             <b>{{ title }}</b>
-
-            <!-- <v-btn icon class="ml-3" color="primary" @click="clearFiltro()">
-                <v-icon >mdi-magnify</v-icon>
-            </v-btn> -->
+            <v-btn small icon color="primary" class="ml-1"
+                @click="$refs.OrdenProcedimientoForm.open()"
+            >
+                <v-icon>mdi-plus</v-icon>
+            </v-btn>
             <v-spacer></v-spacer>
         </v-card-title>
         <v-divider class="ma-0"></v-divider>
@@ -169,13 +170,20 @@
                 </v-col>
             </v-row>
         </v-card-text>
+        <OrdenProcedimientoForm  ref="OrdenProcedimientoForm" @submited="updateItem"/>
     </v-card>
 </template>
 
 <script>
 import {mapState} from 'vuex'
+import OrdenProcedimientoForm from './Orden/OrdenProcedimientoForm.vue'
 
 export default {
+
+    components: {
+        OrdenProcedimientoForm
+    },
+
     data() {
         return {
             icon: 'mdi-clipboard-file-outline',
@@ -262,10 +270,6 @@ export default {
             const x = await this.$router.push({name: 'procedimiento.orden.index', params: {id: item.IdOrden}})
         },
 
-        /*clickCrud(action='create', item=null, index=null){
-            this.$emit('click:crud', {action, item, index})
-        },*/
-
         clearFiltro() {
             this.form.clear()
             this.form.reset()
@@ -333,12 +337,11 @@ export default {
         },
 
         updateItem({action, item, index}){
-            console.log(action, item, index)
-            if(action=='edit'){
-                const index = this.items.findIndex(x => x.IdPaciente==item.IdPaciente)
-                this.items.splice(index, 1, item)
-            }else{
-                this.clearFiltro()
+            if(action=='create'){
+                this.items.unshift(item)
+            } else if(action=='delete'){
+                const foundIndex = this.items.findIndex(x => x.IdOrden == item.IdOrden)
+                this.items.splice(foundIndex, 1)
             }
         },
     }
@@ -350,11 +353,7 @@ export default {
         margin-top: 0px !important;
     }
 
-    /* work with scoped */
-    /* /deep/ .v-input__prepend-outer {
-        margin-top: 0px !important;
-    } */
-     @media (min-width: 1264px) {  /* breakpoint lg de Vuetify */
+    @media (min-width: 1264px) {  /* breakpoint lg de Vuetify */
         .custom-width {
             flex: 0 0 12.5%;  /* 1.5/12 = 12.5% */
             max-width: 12.5%;

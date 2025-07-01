@@ -5,7 +5,7 @@
                 :IdAtencion="atencion.IdAtencion"
                 :Atencion="atencion"
                 :Paciente="paciente"
-                :readMode="!ateImgEditable"
+                :readMode="!ateProcEditable"
             />
         </v-col>
     </v-row>
@@ -24,7 +24,7 @@ export default {
 
     data(){
         return {
-            apiUrl: '/procedimiento/atenciones',
+            apiUrl: '/procedimiento/ordenes',
             form: new Form({
                 DescripcionMotivo: null
             }),
@@ -36,27 +36,14 @@ export default {
 
     computed: {
         ...mapState({
-            atencion: (state) => state.procedimiento.atencion.atencion,
+            atencion: (state) => state.procedimiento.orden.atencion,
             //diagnosticos: (state) => state.imagenologia.atencion.diagnosticos,
-            paciente: (state) => state.procedimiento.atencion.paciente,
+            paciente: (state) => state.procedimiento.orden.paciente,
         }),
     },
 
     methods: {
 
-        async saveDatos(){
-            try {
-                this.saving = true
-                const {data} = await this.form.post(`${this.apiUrl}/${this.atencion.IdAtencion}/datos-adicionales`)           
-                this.$store.commit('imagenologia/atencion/SET_DATOS_ADICIONALES', data.data)
-                this.$toast('success', 'Datos registrados!')    
-            } catch (error) {
-                this.$toast('error', error.message)
-            }
-            finally{
-                this.saving = false
-            }
-        }
     }
 }
 </script>

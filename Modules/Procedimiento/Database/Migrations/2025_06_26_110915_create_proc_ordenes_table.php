@@ -15,8 +15,9 @@ class CreateProcOrdenesTable extends Migration
             $table->foreignId('IdAtencion')->index();
             $table->foreignId('IdTipoServicio')->index();
             $table->foreignId('IdServicioSolicita')->index();
-            $table->foreignId('IdMedicoSolicita')->index();
+            $table->foreignId('IdMedicoSolicita');
             $table->foreignId('IdPaciente')->index();
+            $table->foreignId('IdFuenteFinanciamiento');
             $table->string('NroDocumento',12);
             $table->string('ApellidoPaterno',40);
             $table->string('ApellidoMaterno',40);
@@ -24,7 +25,7 @@ class CreateProcOrdenesTable extends Migration
             $table->foreignId('IdReceta')->nullable();
             $table->foreignId('IdEvolucion')->nullable();
             $table->foreignId('IdServicioAtiende')->index();
-            $table->foreignId('IdMedicoAtiende')->index();
+            $table->foreignId('IdMedicoAtiende');
             $table->text('DescripcionMotivo')->nullable();
             $table->text('DescripcionProcedimiento')->nullable();
             $table->text('DescripcionResultado')->nullable();

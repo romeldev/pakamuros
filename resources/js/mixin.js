@@ -31,8 +31,8 @@ const mixin = {
         },
 
         ateProcEditable() {
-            if(this.ordenProc.IdTipoAtencion == 1) return this.validarAteCeEditable(this.atencionProc)
-            else true
+            if(this.ordenProc.IdTipoServicio == 1) return this.validarAteCeEditable(this.atencionProc)
+            else return true
         },
 
         pacienteEsGestante() {
