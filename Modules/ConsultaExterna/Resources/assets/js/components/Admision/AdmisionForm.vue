@@ -1101,8 +1101,7 @@ export default {
         },
 
         esReferencia(){
-            let origen = this.origenesAtencion.find(origen => origen.IdOrigenAtencion == this.form.IdOrigenAtencion)
-            return origen?.Codigo == 'R'
+            return this.form.IdOrigenAtencion == this.ID_ORIGEN_REFERENCIA_CE
         }
     },
 

@@ -16,7 +16,12 @@
                 disable-sort
                 hide-default-footer
             >
+                <template v-slot:[`item.Codigo`]="{ item, index }" >
+                    {{ item.Codigo }}
+                    <error-message class="ml-2" :message="form.errors.get(`Diagnosticos.${index}.Codigo`)"></error-message>
+                </template>    
                 <template v-slot:[`item.CodigoTipoDx`]="{ item, index }" >
+                    
                     <select
                         :disabled="readonly"
                         v-model="item.CodigoTipoDx"
@@ -89,15 +94,15 @@ export default {
         },
 
         handleBuscarDiagnostico({item}) {
-            const itemFound = this.form.Diagnosticos.find(x => x.Codigo === item.CodigoSinPto)
+            const itemFound = this.form.Diagnosticos.find(x => x.Codigo === item.CodigoHis)
 
             if(itemFound) {
-                this.$toast('warning', `El diagnóstico <b>${itemFound.Ciex}</b> ya está agregado.`)
+                this.$toast('warning', `El diagnóstico <b>${itemFound.Codigo}</b> ya está agregado.`)
                 return
             }
 
             this.form.Diagnosticos.push({
-                Codigo: item.CodigoSinPto,
+                Codigo: item.CodigoHis,
                 Descripcion: item.Descripcion,
                 IdTipoDx: null,
             })

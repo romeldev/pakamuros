@@ -37,6 +37,7 @@ class SolicitudesRequest extends FormRequest
             'FechaRegistro' => 'nullable|string',
             'Estado' => 'required|integer',
             'IdUsuario' => 'nullable|integer',
+            'IdEvolucion' => 'nullable|integer',
             'detalles' => 'required|array', // Los detalles deben ser un array
         ];
 

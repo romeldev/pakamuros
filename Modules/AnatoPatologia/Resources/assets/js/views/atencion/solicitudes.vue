@@ -1,113 +1,39 @@
 <template>
 
-    <v-card flat>
-        <div class="text-center">
-            <v-btn-toggle borderless v-model="tab">
-                <!-- Botón filiacion -->
-                <v-tooltip bottom>
+    <v-card flat class="mt-0 mx-0 px-0" style="width: 100%">
+        <div class="full-width-bottom-nav">
+            <v-bottom-navigation v-model="tab" color="primary" class="elevation-2 mx-0 px-0">
+            <template v-for="(item, index) in filteredNavigationItems">
+                <!-- Versión móvil con tooltip -->
+                <v-tooltip v-if="$vuetify.breakpoint.smAndDown" :key="`mobile-${index}`" bottom>
                     <template v-slot:activator="{ on, attrs }">
-                        <v-btn value="filiacion" v-bind="attrs" v-on="on" :color="tab === 'filiacion' ? 'cyan' : ''">
-                            <v-icon :left="!$vuetify.breakpoint.xsOnly && tab === 'filiacion'" :color="tab === 'filiacion' ? 'white' : 'black'">
-                                mdi-account-file-text
-                            </v-icon>
-                            <span class="white--text" v-if="!$vuetify.breakpoint.xsOnly && tab === 'filiacion'">
-                                FILIACIÓN
-                            </span>
+                        <v-btn 
+                            :value="item.value"
+                            v-bind="attrs"
+                            v-on="on"
+                            style="min-width: 40px; max-width: 60px;"
+                            :input-value="tab === item.value"
+                        >
+                            <v-icon>{{ item.icon }}</v-icon>
                         </v-btn>
                     </template>
-                    <span v-if="tab !== 'filiacion' || $vuetify.breakpoint.xsOnly">
-                        FILIACIÓN
-                    </span>
-                </v-tooltip>
-                <!-- Botón Solicitudes -->
-                <v-tooltip bottom>
-                    <template v-slot:activator="{ on, attrs }">
-                        <v-btn value="solicitudes" v-bind="attrs" v-on="on" :color="tab === 'solicitudes' ? 'primary' : ''">
-                            <v-icon :left="!$vuetify.breakpoint.xsOnly && tab === 'solicitudes'" :color="tab === 'solicitudes' ? 'white' : 'black'">
-                                mdi-file-document-arrow-right
-                            </v-icon>
-                            <span class="white--text" v-if="!$vuetify.breakpoint.xsOnly && tab === 'solicitudes'">
-                                SOLICITUDES
-                            </span>
-                        </v-btn>
-                    </template>
-                    <span v-if="tab !== 'solicitudes' || $vuetify.breakpoint.xsOnly">
-                        SOLICITUDES
-                    </span>
+                    <span>{{ item.text }}</span>
                 </v-tooltip>
 
-                <!-- Botón Procesamientos -->
-                <v-tooltip bottom>
-                    <template v-slot:activator="{ on, attrs }">
-                        <v-btn value="procesamientos" v-bind="attrs" v-on="on" :color="tab === 'procesamientos' ? 'warning' : ''">
-                            <v-icon :left="!$vuetify.breakpoint.xsOnly && tab === 'procesamientos'" :color="tab === 'procesamientos' ? 'white' : 'black'">
-                                mdi-content-cut
-                            </v-icon>
-                            <span class="white--text" v-if="!$vuetify.breakpoint.xsOnly && tab === 'procesamientos'">
-                                PROCESAMIENTOS
-                            </span>
-                        </v-btn>
-                    </template>
-                    <span v-if="tab !== 'procesamientos' || $vuetify.breakpoint.xsOnly">
-                        PROCESAMIENTOS
-                    </span>
-                </v-tooltip>
-
-                <!-- Botón Resultados -->
-                <v-tooltip bottom>
-                    <template v-slot:activator="{ on, attrs }">
-                        <v-btn value="resultados" v-bind="attrs" v-on="on" :color="tab === 'resultados' ? 'success' : ''">
-                            <v-icon :left="!$vuetify.breakpoint.xsOnly && tab === 'resultados'" :color="tab === 'resultados' ? 'white' : 'black'">
-                                mdi-file-sign
-                            </v-icon>
-                            <span class="white--text" v-if="!$vuetify.breakpoint.xsOnly && tab === 'resultados'">
-                                RESULTADOS
-                            </span>
-                        </v-btn>
-                    </template>
-                    <span v-if="tab !== 'resultados' || $vuetify.breakpoint.xsOnly">
-                        RESULTADOS
-                    </span>
-                </v-tooltip>
-
-                <template v-if="atencion.ServicioEsAP == 1">
-                <!-- Botón Procedimientos -->
-                <v-tooltip bottom>
-                    <template v-slot:activator="{ on, attrs }">
-                        <v-btn value="procedimientos" v-bind="attrs" v-on="on" :color="tab === 'procedimientos' ? 'indigo' : ''">
-                            <v-icon :left="!$vuetify.breakpoint.xsOnly && tab === 'procedimientos'" :color="tab === 'procedimientos' ? 'white' : 'black'">
-                                mdi-tools
-                            </v-icon>
-                            <span class="white--text" v-if="!$vuetify.breakpoint.xsOnly && tab === 'procedimientos'">
-                                PROCEDIMIENTOS
-                            </span>
-                        </v-btn>
-                    </template>
-                    <span v-if="tab !== 'procedimientos' || $vuetify.breakpoint.xsOnly">
-                        PROCEDIMIENTOS
-                    </span>
-                </v-tooltip>
-
-                <!-- Botón Egreso -->
-                <v-tooltip bottom>
-                    <template v-slot:activator="{ on, attrs }">
-                        <v-btn value="egreso" v-bind="attrs" v-on="on" :color="tab === 'egreso' ? 'red' : ''">
-                            <v-icon :left="!$vuetify.breakpoint.xsOnly && tab === 'egreso'" :color="tab === 'egreso' ? 'white' : 'black'">
-                                mdi-door-open
-                            </v-icon>
-                            <span class="white--text" v-if="!$vuetify.breakpoint.xsOnly && tab === 'egreso'">
-                                EGRESO
-                            </span>
-                        </v-btn>
-                    </template>
-                    <span v-if="tab !== 'egreso' || $vuetify.breakpoint.xsOnly">
-                        EGRESO
-                    </span>
-                </v-tooltip>
-                </template>
-            </v-btn-toggle>
+                <!-- Versión desktop completa -->
+                <v-btn 
+                    v-else style="max-width: 120px;"
+                    :key="`desktop-${index}`"
+                    :value="item.value"
+                    :input-value="tab === item.value"
+                >
+                    <span>{{ item.text }}</span>
+                    <v-icon>{{ item.icon }}</v-icon>
+                </v-btn>
+            </template>
+        </v-bottom-navigation>
         </div>
-        <div class="mt-3">
+        <div class="mt-3 pl-3 pr-3">
             <Filiacion v-if="tab === 'filiacion'"
                 :IdAtencion="atencion.IdAtencion"
                 :Atencion="atencion"
@@ -162,17 +88,68 @@ export default {
     data() {
         return {
             tab: 'filiacion',
+            navigationItems: [
+                {
+                    text: 'Filiación',
+                    icon: 'mdi-account-file-text',
+                    value: 'filiacion'
+                },
+                {
+                    text: 'Solicitudes',
+                    icon: 'mdi-file-document-arrow-right',
+                    value: 'solicitudes'
+                },
+                {
+                    text: 'Procesamientos',
+                    icon: 'mdi-content-cut',
+                    value: 'procesamientos'
+                },
+                {
+                    text: 'Resultados',
+                    icon: 'mdi-file-sign',
+                    value: 'resultados'
+                },
+                {
+                    text: 'Procedimientos',
+                    icon: 'mdi-tools',
+                    value: 'procedimientos',
+                    show: () => this.atencion.ServicioEsAP == 1
+                },
+                {
+                    text: 'Egreso',
+                    icon: 'mdi-door-open',
+                    value: 'egreso',
+                    show: () => this.atencion.ServicioEsAP == 1
+                }
+            ],
             estanciasX : [],
         }
     },
 
     mounted(){
         this.estanciasX = structuredClone(this.estancias)
-    },
+
+        // Eliminar padding del contenedor padre
+        const parent = this.$el.closest('.v-card__text');
+        if (parent) {
+            parent.style.paddingLeft = '0';
+            parent.style.paddingRight = '0';
+        }
+        
+        // Forzar ancho completo
+        this.$nextTick(() => {
+            const nav = this.$el.querySelector('.v-bottom-navigation');
+            if (nav) {
+            nav.style.width = '100vw';
+            nav.style.marginLeft = 'calc(-50vw + 50%)';
+            }
+        });
+        },
 
     computed: {
         ...mapState({
             atencion: (state) => state.anatopatologia.atencion.atencion,
+            esAnato: (state) => state.anatopatologia.atencion.atencion.ServicioEsAP,
             estancia: (state) => state.anatopatologia.atencion.atencion?.EstanciaActual || {},
             estancias: (state) => state.anatopatologia.atencion.atencion.Estancias,
             emerHosp: (state) => state.anatopatologia.atencion.atencion.EmerHosp,
@@ -184,7 +161,15 @@ export default {
                 this.estanciasX.sort((a, b) => b.IdEstancia - a.IdEstancia || b.Secuencia - a.Secuencia)
             }
             return this.estanciasX.filter(estancia => estancia.TieneSignos > 0)
-        }
+        },
+        filteredNavigationItems() {
+            return this.navigationItems.filter(item => {
+                // Si no tiene condición, siempre se muestra
+                if (!item.show) return true;
+                // Si tiene condición, evalúa si debe mostrarse
+                return item.show();
+            });
+        },
     },
     methods: {
         // irAEgreso() {
@@ -199,6 +184,6 @@ export default {
 }
 </script>
 
-<style>
+<style scoped>
 
 </style>

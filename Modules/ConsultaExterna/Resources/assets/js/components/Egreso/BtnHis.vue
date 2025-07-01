@@ -50,11 +50,11 @@
                 <v-list dense class="py-0">
                     <v-list-item @click="open('delete')" v-if="_hasIdHis && !_isSent && _hisAbierto && EsAutor">
                         <v-list-item-title class="error--text">
-                            <v-icon small class="error--text" left>mdi-file</v-icon>
+                            <v-icon small class="error--text" left>mdi-delete</v-icon>
                             Eliminar
                         </v-list-item-title>
                     </v-list-item>
-                    <v-list-item @click="open('edit')" v-if="_hasIdHis && !_isSent && _hisAbierto && EsAutor">
+                    <v-list-item @click="open('edit')" v-if="_hasIdHis && !_isSent && (_hisAbierto || _hisObservado) && EsAutor">
                         <v-list-item-title class="success--text">
                             <v-icon small class="success--text" left>mdi-pencil</v-icon>
                             Editar
@@ -63,7 +63,7 @@
                     <v-list-item @click="open('show')" v-if="_hasIdHis && EsAutor">
                         <v-list-item-title>
                             <v-icon small left>mdi-eye</v-icon>
-                            ver
+                            Ver
                         </v-list-item-title>
                     </v-list-item>
                 </v-list>
@@ -119,8 +119,12 @@ export default {
         },*/
 
         _hisAbierto() {
-            return this.His.Estado.Id === 1
+            return this.His.Estado.Id === 1 
         },
+
+        _hisObservado(){
+            return this.His.Estado.Id === 4
+        }
     },
     
     methods: {

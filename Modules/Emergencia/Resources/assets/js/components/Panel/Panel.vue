@@ -162,7 +162,7 @@ export default {
             return this.menus.find(x => x.path == this.$route.name) || {}
         },
         isScreenWide() {
-            return this.$vuetify.breakpoint.width >= 900;
+            return this.$vuetify.breakpoint.width >= 960;
         },
 
         ...mapState({

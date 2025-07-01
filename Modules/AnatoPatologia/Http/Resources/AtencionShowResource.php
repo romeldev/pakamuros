@@ -2,6 +2,7 @@
 
 namespace Modules\AnatoPatologia\Http\Resources;
 
+use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Maestra\TipoServicio;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionContrareferenciaResource;
@@ -88,6 +89,8 @@ class AtencionShowResource extends JsonResource
             'Contrareferencia' => $EsAnato ? new AtencionContrareferenciaResource($this->Contrareferencia) : null,
             'Referencia' => $EsAnato ? new AtencionReferenciaResource($this->Referencia) : null,
             'Fua' => $EsAnato ? new AtencionFuaResource($this->Fua) : null,
+            'IdTipoCondicionAlEstab' => $this->IdTipoCondicionALEstab? : Paciente::calCondEstab($this->IdPaciente, $this->FechaHoraIngreso, $this->IdAtencion),
+            'IdTipoCondicionAlServicio' => $this->IdTipoCondicionAlServicio ? : Paciente::calCondServ($this->IdPaciente, $this->FechaHoraIngreso, $this->IdAtencion, $this->IdServicioIngreso),
 
             'Evoluciones' => $this->Evoluciones->map(function ($evolucion) {
                 return [
