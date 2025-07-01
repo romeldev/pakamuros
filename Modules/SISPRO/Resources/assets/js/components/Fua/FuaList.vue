@@ -19,7 +19,7 @@
             <v-row dense>
                 <v-col cols="12" sm="6" md="5">
                     <v-text-field dense outlined
-                        type="search"
+                        type="search" clearable
                         label="Buscar filtro"
                         v-model="form.BuscarTexto"
                         hide-details="auto"
