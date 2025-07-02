@@ -22,7 +22,7 @@ use App\SIGH\Models\Maestra\CondicionOcupacion;
 use App\SIGH\Models\Maestra\DocIdentidad;
 use App\SIGH\Models\Maestra\GradoInstruccion;
 use Modules\Enfermeria\Models\NandaDiagnostico;
-use Modules\Enfermeria\Models\BalanceHidricoParametro;
+use Modules\Obstetricia\Models\BalanceHidricoParametro;
 use Modules\Enfermeria\Models\CampoSubEscala;
 use Modules\Enfermeria\Models\EscalaCrud;
 use Modules\Enfermeria\Models\SubEscala;

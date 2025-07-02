@@ -221,37 +221,7 @@ export default {
             return `${year}-${month}-${day}`;
         },
 
-        // async getData() {
-        //     try {
-        //         this.loading = true
-        //         const params = {
-        //             IdAtencion: this.IdAtencion,
-        //             IdEmerHosp: this.Atencion.EmerHosp?.Atencion.IdAtencion
-        //         }
-        //         console.log('IdAtencionn:', this.IdAtencion);
-        //         console.log('IdEmerHosppp:', this.Atencion.EmerHosp?.Atencion.IdAtencion);
 
-        //         const { data } = await this.form.get(this.apiResource, { params })
-        //         this.items = data.data
-        //         this.itemsLoaded = true
-        //         // let countAbierto = 0;
-        //         // let countCerrado = 0;
-        //         // this.items.forEach(item => {
-        //         //     if (item.Estado.toLowerCase() === "abierto") {
-        //         //         countAbierto++;
-        //         //     } else if (item.Estado.toLowerCase() === "cerrado") {
-        //         //         countCerrado++;
-        //         //     }
-        //         // });
-        //         // this.controlestadoabierto = countAbierto
-        //         // this.controlestadocerrado = countCerrado
-        //     } catch (error) {
-        //         console.error(error.message)
-        //         this.$toast('error', error.message)
-        //     } finally {
-        //         this.loading = false
-        //     }
-        // },
         async getData() {
             try {
                 this.loading = true
@@ -318,6 +288,7 @@ export default {
                 this.form.HoraApertura = horaActual;
                 this.form.HoraCierre = horaActual;
                 this.form.IdServicio = item.IdServicio;
+               this.form.IdNota = item.IdNota;
                 this.form.IdResponsablee = item.IdResponsablee;
                 console.log('item', item)
             }
@@ -330,13 +301,14 @@ export default {
             await this.getMeta()
             if (action === 'create') {
                 this.idnota = item.IdNota
+                this.form.IdNota = item.IdNota
                 this.form.IdAtencion = item.IdAtencion
                 this.form.IdSignoVital = item.IdSignoVital
                 this.FechaApertura = item.FechaApertura
                 this.form.IdServicio = item.IdServicio
                 this.form.IdResponsablee = item.IdResponsablee;
                 this.title = 'NOTA DE OBSTETRICIA - ' + this.paciente
-                console.log('item', item)
+              
             }
 
             else if (action === 'cerrarnota') {
@@ -344,7 +316,7 @@ export default {
                 this.idnota = item.IdNota
                 this.FechaApertura = item.FechaCierre
                 this.IdResponsablee = item.IdResponsablee
-                console.log('item---->', item)
+               
                 // this.FechaApertura = item.FechaApertura;  // Fecha de apertura original
                 // this.FechaCierre = item.FechaCierre;  // Fecha de cierre se establece a la hora actual
             }
@@ -449,10 +421,6 @@ export default {
                     const fechaFormulario = moment(this.form.FechaApertura + ' ' + this.form.HoraApertura);
                     const fechaUltima = response.data.FechaCierre ? moment(response.data.FechaCierre) : null;
                     const fechaActual = moment();
-                    console.log("response:", response.data);
-                    console.log("Fecha ultima:", fechaUltima ? fechaUltima.format('YYYY-MM-DD HH:mm:ss') : "No disponible");
-                    console.log("Fecha actual:", fechaActual ? fechaActual.format('YYYY-MM-DD HH:mm:ss') : "No disponible");
-                    console.log("Fecha formulario:", fechaFormulario ? fechaFormulario.format('YYYY-MM-DD HH:mm:ss') : "No disponible");
                     if ((fechaUltima === null || fechaFormulario.isAfter(fechaUltima)) && fechaFormulario.isBefore(fechaActual)) {
                         const { data } = await this.form.submit(method, url);
                         this.$toast('success', 'Nota del paciente registrada!');

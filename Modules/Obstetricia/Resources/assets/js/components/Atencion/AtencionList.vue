@@ -98,20 +98,20 @@
                                 Atención
                             </v-btn>
 
-                            <v-menu offset-y>
+                            <!-- <v-menu offset-y>
                                 <template v-slot:activator="{ on, attrs }">
                                     <v-btn icon small v-bind="attrs" v-on="on">
                                         <v-icon small>mdi-cog</v-icon>
                                     </v-btn>
                                 </template>
                                 <v-list dense>
-                                    <v-list-item @click="$refs.Nacimientos.open( item )"> <!-- v-if="$canItem('EstadoCuenta', 'Modificar')" -->
+                                    <v-list-item @click="$refs.Nacimientos.open( item )"> 
                                         <v-list-item-title>
                                             <v-icon small left>mdi-baby</v-icon>
                                             Nacimientos
                                         </v-list-item-title>
                                     </v-list-item>
-                                    <v-list-item @click="generatePapeleta(item)" :disabled="!item.TieneAlta"> <!-- v-if="item.TieneAlta" Opcion -->
+                                    <v-list-item @click="generatePapeleta(item)" :disabled="!item.TieneAlta"> 
                                         <v-list-item-title class="success--text">
                                             <v-icon small class="success--text" left>mdi-file-document-arrow-right-outline</v-icon>
                                             Papeleta
@@ -155,7 +155,7 @@
                                         </v-menu>
                                     </v-list-item>
                                 </v-list>
-                            </v-menu>
+                            </v-menu> -->
 
                         </template>
                     </v-data-table>

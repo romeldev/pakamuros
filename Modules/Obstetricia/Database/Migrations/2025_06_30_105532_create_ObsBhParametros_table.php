@@ -1,11 +1,11 @@
 <?php
 
-use Illuminate\Database\Migrations\Migration;
-use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
-use Modules\Enfermeria\Models\BalanceHidricoParametro;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Database\Migrations\Migration;
+use Modules\Obstetricia\Models\BalanceHidricoParametro;
 
-class CreateBhParametros extends Migration
+class CreateObsBhParametrosTable extends Migration
 {
     /**
      * Run the migrations.
@@ -14,8 +14,7 @@ class CreateBhParametros extends Migration
      */
     public function up()
     {
-        Schema::create('EnfBhParametros', function (Blueprint $table) {
-
+        Schema::create('ObsBhParametros', function (Blueprint $table) {
             $table->increments('IdParametro');
             $table->string('Nombre');
             $table->string('Codigo',20)->unique();
@@ -79,6 +78,6 @@ class CreateBhParametros extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('EnfBhParametros');
+        Schema::dropIfExists('ObsBhParametros');
     }
 }

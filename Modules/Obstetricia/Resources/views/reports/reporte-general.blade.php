@@ -8,21 +8,26 @@
     <style scoped>
         body {
             font-family: Arial, sans-serif;
-            font-size: 1rem !important;
+            font-size: 14px !important;
             margin: 40px;
             line-height: 1.5;
         }
 
         h2 {
             text-align: center;
-            font-size: 1.2rem;
-            margin-bottom: 20px;
-
+            font-size: 18px;
+            margin-top: -25px;
+            /* ajusta según qué tan pegado quieras */
+            margin-bottom: 0;
+            padding: 0;
+            line-height: 1.2;
         }
+
 
         .section-title {
             font-weight: bold;
-            margin-top: 20px;
+            margin-top: -10px;
+            margin-bottom: 0;
         }
 
         .section-contenido {}
@@ -44,7 +49,7 @@
 
         .huella {
             width: 150px;
-            height: 150px;
+            height: 90px;
             border: 1px solid #000;
             display: inline-block;
             vertical-align: middle;
@@ -55,6 +60,7 @@
 
         .justify-text {
             text-align: justify;
+            margin-top: 0;
         }
     </style>
     {!! cssInLine('css/oficio.css') !!}
@@ -65,6 +71,7 @@
     $establecimiento = establecimiento();
 
     // dd($solicitud);
+
 @endphp
 
 <body>
@@ -73,11 +80,11 @@
         CONSENTIMIENTO DE INFORMACIÓN GENERAL<br>
         <span style="font-weight: normal;">EN PREVENCIÓN DE SEGURIDAD DEL USUARIO EXTERNO</span>
     </h2>
-    <p>Establecimiento de salud <strong class="cqx_csnmt_dotted">{{ $establecimiento->nombre }}</strong> Fecha
+    {{-- <p>Establecimiento de salud <strong class="cqx_csnmt_dotted">{{ $establecimiento->nombre }}</strong> Fecha
         <strong class="cqx_csnmt_dotted">{{ \Illuminate\Support\Carbon::now()->format('d-m-Y') }}</strong>.
-    </p>
+    </p> --}}
 
-    <p>Yo <strong class="cqx_csnmt_dotted">{{ $datos->Paciente->ApellidosNombres }}</strong> identificado con Documento
+    <p>Yo <strong class="cqx_csnmt_dotted">{{ $datos->Paciente->ApellidosNombres }}</strong>, identificado con Documento
         <strong class="cqx_csnmt_dotted">({{ $datos->Paciente->DocIdentidad->Descripcion }})</strong> N° <strong
             class="cqx_csnmt_dotted">{{ $datos->Paciente->NroDocumento }}</strong> domiciliado en
         ({{ $datos->Paciente->DireccionDomicilio }}),
@@ -139,38 +146,28 @@
         contestadas, y entendiendo que en cualquier momento puedo revocar este consentimiento si esa es mi voluntad.
         También podré contactar con el equipo médico para resolver cualquier duda que tenga.
     </p>
-
-    <table style="border: none; border-collapse: collapse; width: 100%; margin-top:320px">
+    <table style="border: none; border-collapse: collapse; width: 100%;">
         <tr>
-            <td colspan="4" style="text-align: center; vertical-align: bottom; height: 70px; border: none;">
-                <div style="border-top: 2px solid black; width: 50%; margin: 0 auto;"></div>
-                <span style="display: block; margin-top: 5px; font-size: 13px;">Firma paciente o representante</span>
-            </td>
-            <td colspan="4" style="text-align: center; vertical-align: bottom; height: 70px; border: none;">
-                <div style="border-top: 2px solid black; width: 50%; margin: 0 auto;"></div>
-                <div style="display: flex; justify-content: center; align-items: center; height: 30px;">
-                    <span style="text-align: center; line-height: 1.2; font-size: 13px;">
-                        Firma y sello del profesional de la salud<br>que informa
-                    </span>
-                </div>
+            <!-- HUELLA -->
+            <td colspan="6" style="text-align: left; border: none; padding-top: 20px;">
+                <div class="huella" style="margin-left: 15px;">Huella</div>
             </td>
 
-        </tr>
-        <tr>
-            <td colspan="4" style="text-align: center; border: none;">
-                <span style="display: block; margin-top: 5px; font-size: 13px;">DNI:
-                    {{ $datos->Paciente->NroDocumento }}</span>
-            </td>
-            <td colspan="4" style="border: none;"></td>
-        </tr>
+            <!-- Firma del Paciente -->
+            <td colspan="6" style="text-align: center; border: none; padding-top: 60px;">
+                <div style="border-top: 1px solid #000; width: 150px; margin: 0 auto;"></div>
+                <p style="margin: 4px 0 2px 0;">Firma del paciente o representante</p>
+                <p style="margin: 0;">Doc. Ident. N°: {{ $datos->Paciente->NroDocumento ?? '__________' }}</p>
 
-        <tr>
-            <td colspan="4" style="text-align: center; border: none; padding-top: 20px;">
-                <div class="huella" style="margin-left: 5px; ">HUELLA</div>
             </td>
-            <td colspan="4" style="border: none;"></td>
+            <td colspan="6" style="text-align: center; border: none; padding-top: 60px;">
+                <div style="border-top: 1px solid #000; width: 220px; margin: 0 auto;"></div>
+                <p style="margin: 4px 0 2px 0;"> Firma y sello del profesional de la salud</p>
+            </td>
+            <!-- Firma del Consejero -->
         </tr>
     </table>
+
 
 </body>
 

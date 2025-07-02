@@ -6,7 +6,7 @@ use App\Models\ModelBase;
 
 class Egreso24Detalle extends ModelBase {
 
-    protected $table = 'EnfEgresos24Detalles';
+    protected $table = 'ObsEgresos24Detalles';
 
     protected $primaryKey = 'IdDetalle';
 

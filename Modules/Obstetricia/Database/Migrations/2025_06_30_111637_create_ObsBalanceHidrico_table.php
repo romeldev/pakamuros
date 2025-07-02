@@ -1,10 +1,10 @@
 <?php
 
-use Illuminate\Database\Migrations\Migration;
-use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Database\Migrations\Migration;
 
-class CreateBalanceHidrico extends Migration
+class CreateObsBalanceHidricoTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,17 +13,16 @@ class CreateBalanceHidrico extends Migration
      */
     public function up()
     {
-        Schema::create('EnfBalanceHidrico', function (Blueprint $table) {
-            $table->bigIncrements('IdBalanceHidrico');
+        Schema::create('ObsBalanceHidrico', function (Blueprint $table) {
+           $table->bigIncrements('IdBalanceHidrico');
             $table->unsignedBigInteger('IdAtencion');
-            $table->integer('Peso');
-            $table->integer('Sc')->nullable();
+            $table->decimal('Peso',5,2);
+            $table->decimal('Sc',5,2)->nullable();
             $table->unsignedBigInteger('IdEstanciaHospitalaria');
             $table->integer('IdUsuarioApertura');
             $table->integer('IdUsuarioCierre')->nullable();
             $table->dateTime('FechaApertura');
             $table->dateTime('FechaCierre')->nullable();
-            
         });
     }
 
@@ -34,6 +33,6 @@ class CreateBalanceHidrico extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('EnfBalanceHidrico');
+        Schema::dropIfExists('ObsBalanceHidrico');
     }
 }

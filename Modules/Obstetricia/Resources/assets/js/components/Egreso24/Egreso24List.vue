@@ -97,7 +97,7 @@ export default {
             icon: 'mdi-water-minus',
             title: 'EGRESOS EN 24 HORAS',
             loading: false,
-            apiResource: `/enfermeria/egresos24`,
+            apiResource: `/obstetricia/egresos24`,
 
             headers: [
                 { text: 'ID', value: 'IdEgreso', align: 'center' },

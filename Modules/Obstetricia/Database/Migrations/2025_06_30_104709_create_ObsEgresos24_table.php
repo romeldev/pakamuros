@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateEnfEgresos24Table extends Migration
+class CreateObsEgresos24Table extends Migration
 {
     /**
      * Run the migrations.
@@ -13,7 +13,7 @@ class CreateEnfEgresos24Table extends Migration
      */
     public function up()
     {
-        Schema::create('EnfEgresos24', function (Blueprint $table) {
+        Schema::create('ObsEgresos24', function (Blueprint $table) {
             $table->id('IdEgreso');
             $table->foreignId('IdAtencion');
             $table->foreignId('IdEstancia')->nullable();
@@ -30,6 +30,6 @@ class CreateEnfEgresos24Table extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('EnfEgresos24');
+        Schema::dropIfExists('ObsEgresos24');
     }
 }

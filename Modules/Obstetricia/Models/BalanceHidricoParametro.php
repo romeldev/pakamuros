@@ -8,7 +8,7 @@ class BalanceHidricoParametro extends ModelBase {
 
     use \Awobaz\Compoships\Compoships;
 
-    protected $table = 'EnfBhParametros';
+    protected $table = 'ObsBhParametros';
 
     protected $primaryKey = 'IdParametro';
 

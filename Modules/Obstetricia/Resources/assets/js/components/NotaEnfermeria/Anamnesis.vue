@@ -137,7 +137,8 @@
                                                     <v-row>
                                                         <v-col cols="12" sm="6" md="4">
                                                             <v-text-field dense outlined label="F.U.P:"
-                                                                v-model="form.Puerpera.FUP" hide-details="auto" type="datetime-local" />
+                                                                v-model="form.Puerpera.FUP" hide-details="auto"
+                                                                type="datetime-local" />
                                                         </v-col>
                                                         <v-col cols="12" sm="6" md="2">
                                                             <v-text-field dense outlined label="G:"
@@ -153,7 +154,7 @@
                                                                 v-model="form.Puerpera.Cesarea" placeholder="000/000"
                                                                 hide-details="auto" />
                                                         </v-col>
-                                                     
+
                                                     </v-row>
                                                     <v-row>
                                                         <v-col cols="12" sm="6" md="2">
@@ -163,7 +164,8 @@
                                                         </v-col>
                                                         <v-col cols="12" sm="6" md="2">
                                                             <v-text-field dense outlined label="RC:"
-                                                                v-model="form.Puerpera.RC" hide-details="auto" suffix="días"/>
+                                                                v-model="form.Puerpera.RC" hide-details="auto"
+                                                                suffix="días" />
                                                         </v-col>
 
 
@@ -188,8 +190,7 @@
                                                                 hide-details="auto"></v-text-field>
                                                         </v-col>
                                                         <v-col cols="12" sm="6" md="6">
-                                                            <v-text-field dense outlined
-                                                                label="DESCRIPCIÓN P.A.P:"
+                                                            <v-text-field dense outlined label="DESCRIPCIÓN P.A.P:"
                                                                 v-model="form.NoGestante.AlergiaMedicamentos"
                                                                 hide-details="auto" />
                                                         </v-col>
@@ -278,8 +279,7 @@
                                                                 hide-details="auto"></v-text-field>
                                                         </v-col>
                                                         <v-col cols="12" sm="6" md="6">
-                                                            <v-text-field dense outlined
-                                                                label="DESCRIPCIÓN P.A.P:"
+                                                            <v-text-field dense outlined label="DESCRIPCIÓN P.A.P:"
                                                                 v-model="form.NoGestante.AlergiaMedicamentos"
                                                                 hide-details="auto" />
                                                         </v-col>
@@ -357,7 +357,8 @@ export default {
             form: {
                 condicionMaterna: '',
 
-                IdNota: '',
+                //IdNota: '',
+                IdNota: this.IdNota || '',
                 Gestante: {
                     FechaUltimaMenstruacion: '',
                     EdadGestacionalSemanas: '',
@@ -420,21 +421,49 @@ export default {
             this.form.Gestante.FechaUltimaMenstruacion = values.fum
         },
 
+        // async onSave() {
+
+
+        //     let data = this.form
+        //     axios.post(`/obstetricia/saveanamnesis`, data)
+        //         .then(response => {
+        //             console.log('responseresponseresponse===>', response);
+
+        //             this.close()
+        //         })
+        //         .catch(error => {
+        //             console.error('Error al eliminar detalle:', error);
+        //         });
+
+        // },
         async onSave() {
+            let data = this.form;
+            console.log('📦 Data que se enviará al backend:', data);
+            try {
+                const response = await axios.post('/obstetricia/saveanamnesis', data);
 
+                // Suponiendo que el backend retorna response.data.idnota
+                const idnota = response.data.idnota;
 
-            let data = this.form
-            axios.post(`/obstetricia/saveanamnesis`, data)
-                .then(response => {
-                    console.log('responseresponseresponse===>', response);
-
-                    this.close()
-                })
-                .catch(error => {
-                    console.error('Error al eliminar detalle:', error);
+                // Emitir al padre con el nuevo ID
+                this.$emit('submited', {
+                    action: 'edit',
+                    item: {
+                        ...this.form,
+                        IdNota: idnota // importante: actualizar el ID
+                    }
                 });
 
+                this.$toast('success', 'Datos guardados correctamente.');
+                this.close();
+
+            } catch (error) {
+                this.$toast.error('Hubo un error al guardar los datos.');
+                console.error(error);
+            }
         },
+
+
         close() {
             this.form.clear()
             this.form.reset()
@@ -447,7 +476,7 @@ export default {
 
     },
     mounted() {
-        console.log('formulario', this.IdNota)
+        this.form.IdNota = this.IdNota || '';
     },
 
     watch: {

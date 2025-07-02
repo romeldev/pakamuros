@@ -11,7 +11,7 @@ class BalanceHidrico extends ModelBase {
 
     use \Awobaz\Compoships\Compoships;
 
-    protected $table = 'EnfBalanceHidrico';
+    protected $table = 'ObsBalanceHidrico';
 
     protected $primaryKey = 'IdBalanceHidrico';
 

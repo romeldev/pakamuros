@@ -150,7 +150,7 @@ export default {
         // },
         clickCrud(action='create', item=null, index=null){
             if(action=='create') {
-                console.log('aaa',item)
+               
                 item = [...this.items].filter(ne => ne.IdAtencion == this.IdAtencion).sort( (a, b) => b.IdNota - a.IdNota)[0] || { IdAtencion: this.IdAtencion ,
                     IdServicio: this.ServicioIngreso
                 }

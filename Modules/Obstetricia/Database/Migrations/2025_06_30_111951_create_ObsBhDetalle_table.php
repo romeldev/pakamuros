@@ -1,10 +1,10 @@
 <?php
 
-use Illuminate\Database\Migrations\Migration;
-use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Database\Migrations\Migration;
 
-class CreateBhDetalle extends Migration
+class CreateObsBhDetalleTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,18 +13,17 @@ class CreateBhDetalle extends Migration
      */
     public function up()
     {
-        Schema::create('EnfBhDetalle', function (Blueprint $table) {
+        Schema::create('ObsBhDetalle', function (Blueprint $table) {
             $table->bigIncrements('IdBhDetalle');
             $table->unsignedBigInteger('IdBalanceHidrico');
             $table->integer('IdParametro');
             $table->string('Descripcion');
-            $table->decimal('Valor', 8, 2); 
+            $table->decimal('Valor', 9, 3); 
             $table->string('Turno',1);
             $table->dateTime('Fecha');
             $table->integer('IdUsuario');
-
-            $table->foreign('IdBalanceHidrico')->references('IdBalanceHidrico')->on('EnfBalanceHidrico')->onDelete('cascade');
-            $table->foreign('IdParametro')->references('IdParametro')->on('EnfBhParametros'); 
+            $table->foreign('IdBalanceHidrico')->references('IdBalanceHidrico')->on('ObsBalanceHidrico')->onDelete('cascade');
+            $table->foreign('IdParametro')->references('IdParametro')->on('ObsBhParametros'); 
 
         });
     }
@@ -36,6 +35,6 @@ class CreateBhDetalle extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('EnfBhDetalle');
+        Schema::dropIfExists('ObsBhDetalle');
     }
 }

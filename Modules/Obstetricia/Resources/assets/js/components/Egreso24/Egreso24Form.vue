@@ -116,7 +116,7 @@ export default {
             dialog: false,
             saving: false,
             loading: false,
-            apiResource: '/enfermeria/egresos24',
+            apiResource: '/obstetricia/egresos24',
 
             form: new Form({
                 IdEgreso: null,
@@ -232,7 +232,7 @@ export default {
                 const params = {
                     service: 'getMetaEgreso24Form',
                 }
-                const {data} = await this.form.get('/enfermeria/common', {params})
+                const {data} = await this.form.get('/obstetricia/common', {params})
                 this.meta = data
                 this.loadedMeta = true
             } catch (error) {

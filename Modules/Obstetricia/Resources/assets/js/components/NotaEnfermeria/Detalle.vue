@@ -34,51 +34,11 @@
                 </ul>
                 <div class="tab-content">
                     <div id="tab1" class="tab-pane fade show active">
-                        <Anamnesis :IdNota="form.IdNota" class="ma-2"/>
-                        <!-- <v-card class="pa-3">
-                            <v-icon class="mr-2 font-weight-bold">mdi-file-edit-outline</v-icon>
-                            <span class="font-weight-bold">S (Datos Subjetivos)</span>
-                            <v-card-text>
-                                <textarea rows="10"
-                                    style="width: 100%; resize: vertical; background-color: white; border: 2px solid black; overflow-y: scroll;"
-                                    label="Ingresar" v-model="form.DatosSubjetivos" hide-details="auto"
-                                    :error="form.errors.has('DatosSubjetivos')"
-                                    :error-messages="form.errors.get('DatosSubjetivos')"
-                                    :clearable="clearable"
-                                    :readonly="readonly">
-                                </textarea>
-                            </v-card-text>
-                            <template>
-                                <div v-if="validarbtnvereditar">
-                                    <div class="d-flex justify-end">
-                                        <v-btn class="flash" color="primary"
-                                            @click="addRegSanitario('subjetivos')">Guardar</v-btn>
-                                    </div>
-                                </div>
-                            </template>
-                        </v-card> -->
+                        <Anamnesis :IdNota="form.IdNota" @submited="onAnamnesisSubmited" class="ma-2" />
                     </div>
 
                     <div id="tab2" class="tab-pane fade">
-                        <Objetivos :form="form" class="ma-2"/>
-                        <!-- <v-card class="pa-3">
-                            <v-icon class="mr-2 font-weight-bold">mdi-file-edit-outline</v-icon>
-                            <span class="font-weight-bold">O (Datos Objetivos)</span>
-                            <v-card-text>
-                                <textarea rows="10"
-                                    style="width: 100%; resize: vertical; background-color: white; border: 2px solid black; overflow-y: scroll;"
-                                    label="Ingresar" v-model="form.DatosObjetivos" hide-details="auto"
-                                    :error="form.errors.has('DatosObjetivos')"
-                                    :error-messages="form.errors.get('DatosObjetivos')"
-                                    :clearable="clearable"
-                                    :readonly="readonly">
-                                </textarea>
-                            </v-card-text>
-                            <div class="d-flex justify-end" v-if="validarbtnvereditar">
-                                <v-btn class="flash" color="primary"
-                                    @click="addRegSanitario('objetivos')">Guardar</v-btn>
-                            </div>
-                        </v-card> -->
+                        <Objetivos :form="form" class="ma-2" />
                     </div>
 
                     <div id="tab3" class="tab-pane fade">
@@ -93,12 +53,13 @@
                                                 v-model="form.DescricionDiag" hide-details="auto"
                                                 :error="form.errors.has('DescricionDiag')"
                                                 :error-messages="form.errors.get('DescricionDiag')"
-                                                style="background-color: white;" auto-grow
-                                                :clearable="clearable"
+                                                style="background-color: white;" auto-grow :clearable="clearable"
                                                 :readonly="readonly"></v-textarea>
                                         </v-col>
                                         <v-col cols="1" sm="1" md="1" class="d-flex justify-center">
-                                            <v-btn style="width: 24px; height: 24px;" fab dark color="primary" hide-details="auto" v-if="validarbtnvereditar" @click="addRegSanitario('analisis')">
+                                            <v-btn style="width: 24px; height: 24px;" fab dark color="primary"
+                                                hide-details="auto" v-if="validarbtnvereditar"
+                                                @click="addRegSanitario('analisis')">
                                                 <v-icon small>mdi-plus</v-icon></v-btn>
                                         </v-col>
                                     </v-row>
@@ -106,14 +67,15 @@
                                 <div v-for="(item, index) in DescricionDiagList" :key="index"
                                     class="reg-sanitario-item">
                                     <v-row class="mb-2 " align="center">
-                                        <v-col cols="11" sm="11" md="11" >
+                                        <v-col cols="11" sm="11" md="11">
                                             <v-textarea dense outlined v-model="item.descripcion" hide-details="auto"
                                                 :error="form.errors.has('DescricionDiag')"
                                                 :error-messages="form.errors.get('DescricionDiag')" rows="1"
                                                 style="background-color: white;" disabled></v-textarea>
                                         </v-col>
                                         <v-col cols="1" sm="1" md="1" class="d-flex justify-center">
-                                            <v-btn icon style="width: 24px; height: 24px;" hide-details="auto" v-if="validarbtnvereditar" @click="removeDescripcion('analisis', item)">
+                                            <v-btn icon style="width: 24px; height: 24px;" hide-details="auto"
+                                                v-if="validarbtnvereditar" @click="removeDescripcion('analisis', item)">
                                                 <v-icon color="error">mdi-delete</v-icon></v-btn>
                                         </v-col>
                                     </v-row>
@@ -132,14 +94,15 @@
                                         <v-col cols="11" sm="11" md="11">
                                             <v-textarea dense outlined v-model="form.DescripcionPlan" label="Ingresar"
                                                 hide-details="auto" :error="form.errors.has('DescripcionPlan')"
-                                                :error-messages="form.errors.get('DescripcionPlan')" auto-grow
-                                                rows="1" style="background-color: white;"
-                                                :clearable="clearable"
+                                                :error-messages="form.errors.get('DescripcionPlan')" auto-grow rows="1"
+                                                style="background-color: white;" :clearable="clearable"
                                                 :readonly="readonly">
                                             </v-textarea>
                                         </v-col>
                                         <v-col cols="1" sm="1" md="1" class="d-flex justify-center">
-                                            <v-btn style="width: 24px; height: 24px;" fab dark color="primary" hide-details="auto" v-if="validarbtnvereditar" @click="addRegSanitario('plan')">
+                                            <v-btn style="width: 24px; height: 24px;" fab dark color="primary"
+                                                hide-details="auto" v-if="validarbtnvereditar"
+                                                @click="addRegSanitario('plan')">
                                                 <v-icon small>mdi-plus</v-icon></v-btn>
                                         </v-col>
                                     </v-row>
@@ -155,7 +118,8 @@
                                             </v-textarea>
                                         </v-col>
                                         <v-col cols="1" sm="1" md="1" class="d-flex justify-center">
-                                            <v-btn icon style="width: 24px; height: 24px;" hide-details="auto" v-if="validarbtnvereditar" @click="removeDescripcion('plan', item)">
+                                            <v-btn icon style="width: 24px; height: 24px;" hide-details="auto"
+                                                v-if="validarbtnvereditar" @click="removeDescripcion('plan', item)">
                                                 <v-icon color="error">mdi-delete</v-icon></v-btn>
                                         </v-col>
                                     </v-row>
@@ -173,25 +137,24 @@
                                         <v-col cols="7" sm="8" md="3">
                                             <v-text-field dense hide-details outlined label="Fecha " type="date"
                                                 :min="this.dateintervencion" v-model="form.FechaRegistroInter"
-                                                @change="validofechaInter()"
-                                                style="background-color: white;" :clearable="clearable"
-                                                :readonly="readonly"></v-text-field>
+                                                @change="validofechaInter()" style="background-color: white;"
+                                                :clearable="clearable" :readonly="readonly"></v-text-field>
                                         </v-col>
                                         <v-col cols="5" sm="4" md="2">
                                             <v-text-field dense hide-details outlined label="Hora " type="time"
-                                                v-model="form.horaintervencion"
-                                                style="background-color: white;" :clearable="clearable"
-                                                :readonly="readonly"></v-text-field>
+                                                v-model="form.horaintervencion" style="background-color: white;"
+                                                :clearable="clearable" :readonly="readonly"></v-text-field>
                                         </v-col>
                                         <v-col cols="11" sm="11" md="6">
                                             <v-textarea dense hide-details outlined v-model="form.DescripcionInterv"
                                                 label="Ingresar " :error="form.errors.has('DescripcionInterv')"
-                                                :error-messages="form.errors.get('DescripcionInterv')"
-                                                auto-grow rows="1" style="background-color: white;" :clearable="clearable"
+                                                :error-messages="form.errors.get('DescripcionInterv')" auto-grow
+                                                rows="1" style="background-color: white;" :clearable="clearable"
                                                 :readonly="readonly"></v-textarea>
                                         </v-col>
                                         <v-col cols="1" sm="1" md="1" class="d-flex justify-center">
-                                            <v-btn style="width: 24px; height: 24px;" fab dark color="primary" hide-details="auto" v-if="validarbtnvereditar"
+                                            <v-btn style="width: 24px; height: 24px;" fab dark color="primary"
+                                                hide-details="auto" v-if="validarbtnvereditar"
                                                 @click="addRegSanitario('intervenciones')">
                                                 <v-icon small>mdi-plus</v-icon></v-btn>
                                         </v-col>
@@ -215,11 +178,12 @@
                                             <v-textarea dense hide-details outlined label="Ingresar"
                                                 :error="form.errors.has('DescripcionInterv')"
                                                 :error-messages="form.errors.get('DescripcionInterv')"
-                                                v-model="item.descripcion" rows="1" auto-grow style="background-color: white; "
-                                                disabled></v-textarea>
+                                                v-model="item.descripcion" rows="1" auto-grow
+                                                style="background-color: white; " disabled></v-textarea>
                                         </v-col>
                                         <v-col cols="1" sm="1" md="1" class="d-flex justify-center">
-                                            <v-btn icon style="width: 24px; height: 24px;" hide-details="auto" v-if="validarbtnvereditar"
+                                            <v-btn icon style="width: 24px; height: 24px;" hide-details="auto"
+                                                v-if="validarbtnvereditar"
                                                 @click="removeDescripcion('intervencion', item)">
                                                 <v-icon color="error">mdi-delete</v-icon></v-btn>
                                         </v-col>
@@ -239,9 +203,8 @@
                                         <v-col cols="7" sm="8" md="3">
                                             <v-text-field dense hide-details outlined label="Fecha" type="date"
                                                 v-model="form.FechaRegistroEvol" :min="this.dateevolucion"
-                                                @change="validofechaEvolu()"
-                                                style="background-color: white;" :clearable="clearable"
-                                                :readonly="readonly"></v-text-field>
+                                                @change="validofechaEvolu()" style="background-color: white;"
+                                                :clearable="clearable" :readonly="readonly"></v-text-field>
                                         </v-col>
                                         <v-col cols="5" sm="4" md="2">
                                             <v-text-field dense hide-details outlined label="Hora " type="time"
@@ -257,7 +220,8 @@
                                                 :readonly="readonly"></v-textarea>
                                         </v-col>
                                         <v-col cols="1" sm="1" md="1" class="d-flex justify-center">
-                                            <v-btn style="width: 24px; height: 24px;" fab dark color="primary" hide-details="auto" v-if="validarbtnvereditar"
+                                            <v-btn style="width: 24px; height: 24px;" fab dark color="primary"
+                                                hide-details="auto" v-if="validarbtnvereditar"
                                                 @click="addRegSanitario('evolucion')">
                                                 <v-icon small>mdi-plus</v-icon></v-btn>
                                         </v-col>
@@ -286,7 +250,8 @@
                                                 style="background-color: white; resize: none;" disabled></v-textarea>
                                         </v-col>
                                         <v-col cols="1" sm="1" md="1" class="d-flex justify-center">
-                                            <v-btn icon style="width: 24px; height: 24px;" hide-details="auto" v-if="validarbtnvereditar"
+                                            <v-btn icon style="width: 24px; height: 24px;" hide-details="auto"
+                                                v-if="validarbtnvereditar"
                                                 @click="removeDescripcion('evaluacion', item)">
                                                 <v-icon color="error">mdi-delete</v-icon></v-btn>
                                         </v-col>
@@ -326,7 +291,7 @@ export default {
 
         Anamnesis,
         Objetivos
- 
+
     },
     data() {
         return {
@@ -427,6 +392,15 @@ export default {
     },
 
     methods: {
+        onAnamnesisSubmited(event) {
+            // Asegura que el IdNota quede actualizado en el form principal
+            if (event.item && event.item.IdNota) {
+                this.form.IdNota = event.item.IdNota;
+            }
+
+            // También podrías hacer otras acciones con el evento
+            console.log('Anamnesis guardado con ID:', event.item.IdNota);
+        },
 
         async obtenerNotaEnfermeria(idAtencion) {
             try {
@@ -557,7 +531,7 @@ export default {
             try {
                 const idNota = this.form.IdNota; // ID necesario para la solicitud
                 const fechaAperturaResponse = await axios.get(`/obstetricia/fechaapertura/${idNota}`);
-                const fechaApertura = fechaAperturaResponse.data.FechaApertura ? moment(fechaAperturaResponse.data.FechaApertura): null;
+                const fechaApertura = fechaAperturaResponse.data.FechaApertura ? moment(fechaAperturaResponse.data.FechaApertura) : null;
                 console.log("Fecha de apertura obtenida:", fechaApertura ? fechaApertura.format('YYYY-MM-DD HH:mm:ss') : "No disponible");
                 console.log("Fecha de ingreso:", fechaIngreso.format("YYYY-MM-DD"));
                 console.log("Fecha de apertura:", fechaApertura.format("YYYY-MM-DD"));
@@ -570,7 +544,7 @@ export default {
                     this.form.FechaRegistroInter = '';
                     this.$toast('error', 'La fecha de ingreso debe ser igual o mayor a la fecha de apertura.');
                 }
-                 if (fechaIngreso.isAfter(fechaSistema)) {
+                if (fechaIngreso.isAfter(fechaSistema)) {
                     this.form.FechaRegistroInter = '';
                     this.$toast('error', 'La fecha de ingreso no debe ser mayor a la fecha del sistema.');
                 }
@@ -583,7 +557,7 @@ export default {
             try {
                 const idNota = this.form.IdNota; // ID necesario para la solicitud
                 const fechaAperturaResponse = await axios.get(`/obstetricia/fechaapertura/${idNota}`);
-                const fechaApertura = fechaAperturaResponse.data.FechaApertura ? moment(fechaAperturaResponse.data.FechaApertura): null;
+                const fechaApertura = fechaAperturaResponse.data.FechaApertura ? moment(fechaAperturaResponse.data.FechaApertura) : null;
                 console.log("Fecha de apertura obtenida:", fechaApertura ? fechaApertura.format('YYYY-MM-DD HH:mm:ss') : "No disponible");
                 console.log("Fecha de ingreso:", fechaIngreso.format("YYYY-MM-DD"));
                 console.log("Fecha de apertura:", fechaApertura.format("YYYY-MM-DD"));
@@ -595,7 +569,7 @@ export default {
                     this.form.FechaRegistroEvol = '';
                     this.$toast('error', 'La fecha de ingreso debe ser igual o mayor a la fecha de apertura.');
                 }
-                 if (fechaIngreso.isAfter(fechaSistema)) {
+                if (fechaIngreso.isAfter(fechaSistema)) {
                     this.form.FechaRegistroEvol = '';
                     this.$toast('error', 'La fecha de ingreso no debe ser mayor a la fecha del sistema.');
                 }
@@ -1276,17 +1250,17 @@ export default {
             });
             this.form.horaintervencion = this.obtenghoraactual();
             this.form.horaevaluacion = this.obtenghoraactual();
-             this.validofechaaperturaintervenciones();
-             this.validofechaaperturaevolucion();
+            this.validofechaaperturaintervenciones();
+            this.validofechaaperturaevolucion();
             this.sortIntervenciones();
             this.sortEvoluciones();
 
         },
 
-         validofechaaperturaintervenciones() {
-             const dateTimeString = this.form.FechaApertura;
-         const [date, time] = dateTimeString.split(' ');
-             const [hour, minute] = time.split(':');
+        validofechaaperturaintervenciones() {
+            const dateTimeString = this.form.FechaApertura;
+            const [date, time] = dateTimeString.split(' ');
+            const [hour, minute] = time.split(':');
             const timeWithoutSeconds = `${hour}:${minute}`;
             this.dateintervencion = date;
             this.horaintervencion = timeWithoutSeconds;
@@ -1294,13 +1268,13 @@ export default {
         },
         validofechaaperturaevolucion() {
             const dateTimeString = this.form.FechaApertura;
-             const [date, time] = dateTimeString.split(' ');
+            const [date, time] = dateTimeString.split(' ');
             const [hour, minute] = time.split(':');
             const timeWithoutSeconds = `${hour}:${minute}`;
             this.dateevolucion = date;
             this.horaevaluacion = timeWithoutSeconds;
-             console.log('fecha', dateTimeString)
-         },
+            console.log('fecha', dateTimeString)
+        },
 
         close() {
             this.form.clear()

@@ -8,15 +8,20 @@
     <style scoped>
         body {
             font-family: Arial, sans-serif;
-            font-size: 1rem !important;
+            /* font-size: 1rem !important; */
+            font-size: 13px !important;
             margin: 40px;
             line-height: 1.5;
         }
 
         h2 {
             text-align: center;
-            font-size: 1.2rem;
-            margin-bottom: 20px;
+            font-size: 18px;
+            margin-top: 25px;
+            /* ajusta según qué tan pegado quieras */
+            margin-bottom: 0;
+            padding: 0;
+            line-height: 1.2;
 
         }
 
@@ -43,8 +48,8 @@
         }
 
         .huella {
-            width: 150px;
-            height: 90px;
+            width: 90px;
+            height: 80px;
             border: 1px solid #000;
             display: inline-block;
             vertical-align: middle;
@@ -75,8 +80,9 @@
     <h2>
         CONSENTIMIENTO INFORMADO PARA LAS ACTIVIDADES DE DOCENCIA DURANTE LA ATENCION DE SALUD<br>
     </h2>
-    <p style="text-align: justify;">Señor(a)  <strong>{{ strtoupper(str_replace(["\n", "\r"], '', $datos->Paciente->ApellidosNombres)) }}</strong>, </p>
-    <p class="justify-text"> usted viene a este establecimiento de salud para recibir atenciones sanitarias, las mismas
+    <p class="justify-text" style="text-align: justify; text-justify: inter-word; word-spacing: 1px;">Señor(a)
+        <strong>{{ strtoupper(str_replace(["\n", "\r"], '', $datos->Paciente->ApellidosNombres)) }}</strong>,<br>
+        usted viene a este establecimiento de salud para recibir atenciones sanitarias, las mismas
         que serán
         brindadas por un profesional médico y/o de las ciencias de la salud que a la vez es docente; este
         profesional se encuentra acompañado de sus alumnos, quienes debieran aprender sobre la enfermedad que usted
@@ -103,136 +109,99 @@
     <h2>
         EXPRESION DEL CONSENTIMIENTO INFORMADO<br>
     </h2>
-    <p>
+    <p class="justify-text" style="text-align: justify; text-justify: inter-word; word-spacing: 1px;">
         Fecha: <strong class="cqx_csnmt_dotted">{{ \Illuminate\Support\Carbon::now()->format('d-m-Y') }}</strong>
         &nbsp;|&nbsp;
-        Hora: <strong class="cqx_csnmt_dotted">{{ \Illuminate\Support\Carbon::now()->format('h:i A') }}</strong>
-    </p>
-      <p style="text-align: justify;">Yo  <strong>{{ strtoupper(str_replace(["\n", "\r"], '', $datos->Paciente->ApellidosNombres)) }}</strong> </p>
+        Hora: <strong class="cqx_csnmt_dotted">{{ \Illuminate\Support\Carbon::now()->format('h:i A') }}</strong><br>
 
-    <p style="text-align: justify;">
-
-        Identificado(a) con Documento
+        Señor(a) <strong>{{ strtoupper(str_replace(["\n", "\r"], '', $datos->Paciente->ApellidosNombres)) }}</strong>,
+        identificado(a) con Documento
         <strong>({{ $datos->Paciente->DocIdentidad->Descripcion }})</strong>
         N° <strong>{{ $datos->Paciente->NroDocumento }}</strong>,
         e Historia Clínica N° <strong>{{ $datos->Paciente->NroDocumento }}</strong>.
     </p>
-        <p class="justify-text"> Declaro haber sido informado (a) de las actividades de docencia 
-            que se realizaran durante mi atención en el establecimiento de salud y resueltas todas mis 
-            inquietudes y preguntas al respecto, consciente de mis derechos y en forma voluntaria, en 
-            cumplimiento del artículo N° 119 del Decreto Supremo 013-2006-SA; SI (    ) NO (    ) doy 
-            mi consentimiento para que dos estudiantes (02) de las ciencias de la salud participen durante mi 
-            atención, bajo la supervisión y observación, del profesional de la salud docente. Si se requiere la 
-            grabación de un video o audio o toma fotográfica u otro medio de registro y únicamente como parte de 
-            material de enseñanza o docencia, no seré identificado (a);
+    <p class="justify-text"> Declaro haber sido informado (a) de las actividades de docencia
+        que se realizaran durante mi atención en el establecimiento de salud y resueltas todas mis
+        inquietudes y preguntas al respecto, consciente de mis derechos y en forma voluntaria, en
+        cumplimiento del artículo N° 119 del Decreto Supremo 013-2006-SA; SI ( ) NO ( ) doy
+        mi consentimiento para que dos estudiantes (02) de las ciencias de la salud participen durante mi
+        atención, bajo la supervisión y observación, del profesional de la salud docente. Si se requiere la
+        grabación de un video o audio o toma fotográfica u otro medio de registro y únicamente como parte de
+        material de enseñanza o docencia, no seré identificado (a);
     </p>
     </p>
-      <p style="text-align: justify;">Si consiento que sea grabado: Video (   ) Audio (   )  Toma fotográfica  (   ) </p>
-      <p style="text-align: justify;">No consiento que sea grabado: Video (   )  Audio (   )   Toma fotográfica  (   ) </p>
-
-
-    
-
-  <div style="border: 1px solid black; padding: 15px; margin-top: 300px;">
+    <p style="text-align: justify;">Si consiento que sea grabado: Video ( ) Audio ( ) Toma fotográfica ( ) <br>
+        No consiento que sea grabado: Video ( ) Audio ( ) Toma fotográfica ( ) </p>
     <table style="border: none; border-collapse: collapse; width: 100%;">
         <tr>
-            {{-- Firma paciente --}}
-            <td colspan="6" style="text-align: center; vertical-align: bottom; height: 70px; border: none;">
-                <div style="border-top: 2px solid black; width: 50%; margin: 0 auto;"></div>
-                <span style="display: block; margin-top: 5px;">
-                    Firma o huella digital del paciente o representante legal
-                </span>
-                <span style="display: block; margin-top: 5px;">
-                    DNI: {{ $datos->Paciente->NroDocumento ?? '______________' }}
-                </span>
+            <!-- HUELLA -->
+            <td colspan="6" style="text-align: left; border: none; padding-top: 20px;">
+                <div class="huella" style="margin-left: 15px;">Huella</div>
             </td>
 
-            {{-- Huella paciente --}}
-            <td colspan="6" style="text-align: center; border: none; padding-top: 20px;">
-                <div class="huella" style="margin-left: 5px;">HUELLA</div>
-            </td>
-        </tr>
+            <!-- Firma del Paciente -->
+            <td colspan="6" style="text-align: center; border: none; padding-top: 60px;">
+                <div style="border-top: 1px solid #000; width: 150px; margin: 0 auto;"></div>
+                <p style="margin: 4px 0 2px 0;">Firma o huella digital del paciente <br> o representante legal</p>
+                <p style="margin: 0;">Doc. Ident. N°: {{ $datos->Paciente->NroDocumento ?? '__________' }}</p>
 
-        <tr>
-            {{-- Firma profesional --}}
-            <td colspan="6" style="text-align: center; vertical-align: bottom; height: 70px; border: none;">
-                <div style="border-top: 2px solid black; width: 50%; margin: 0 auto;"></div>
-                <span style="display: block; margin-top: 5px;">
-                    Firma y sello del profesional de la salud docente que informa y toma el consentimiento
-                </span>
-                <span style="display: block; margin-top: 5px;">
-                    DNI: {{ $datos->Responsable->DNI ?? '______________' }}
-                </span>
             </td>
+            <td colspan="6" style="text-align: center; border: none; padding-top: 60px;">
+                <div style="border-top: 1px solid #000; width: 220px; margin: 0 auto;"></div>
+                <p style="margin: 4px 0 2px 0;"> Firma y sello del profesional de la salud </p>
+                <p style="margin: 0;">Doc. Ident. N°: {{ $datos->Paciente->NroDocumento ?? '__________' }}</p>
 
-            {{-- Huella profesional --}}
-            <td colspan="6" style="text-align: center; border: none; padding-top: 20px;">
-                <div class="huella" style="margin-left: 5px;">HUELLA</div>
             </td>
+            <td colspan="6" style="text-align: left; border: none; padding-top: 20px;">
+                <div class="huella" style="margin-left: 15px;">Huella</div>
+            </td>
+            <!-- Firma del Consejero -->
         </tr>
     </table>
-</div>
-     <h2>
-       REVOCATORIA / DESAUTORIZACION DEL CONSENTIMIENTO<br>
+    <h2 >
+        REVOCATORIA / DESAUTORIZACION DEL CONSENTIMIENTO<br>
     </h2>
-  @php
-    $fecha = \Illuminate\Support\Carbon::now();
-@endphp
+    @php
+        $fecha = \Illuminate\Support\Carbon::now();
+    @endphp
 
-<p>
-    Fecha: <span style="display: inline-block; border-bottom: 1px dotted #000; width: 140px; text-align: center;">
-        {{ $fecha->format('d') }}
-    </span>
-    de <span style="display: inline-block; border-bottom: 1px dotted #000; width: 160px; text-align: center;">
-        {{ $fecha->formatLocalized('%B') }}
-    </span>
-    del <span style="display: inline-block; border-bottom: 1px dotted #000; width: 80px; text-align: center;">
-        {{ $fecha->format('Y') }}
-    </span>
-</p>
-    
-  <div style="border: 1px solid black; padding: 15px; margin-top: 30px;">
+    <p>
+        Fecha: <span style="display: inline-block; border-bottom: 1px dotted #000; width: 140px; text-align: center;">
+            {{ $fecha->format('d') }}
+        </span>
+        de <span style="display: inline-block; border-bottom: 1px dotted #000; width: 160px; text-align: center;">
+            {{ $fecha->formatLocalized('%B') }}
+        </span>
+        del <span style="display: inline-block; border-bottom: 1px dotted #000; width: 80px; text-align: center;">
+            {{ $fecha->format('Y') }}
+        </span>
+    </p>
     <table style="border: none; border-collapse: collapse; width: 100%;">
         <tr>
-            {{-- Firma paciente --}}
-            <td colspan="6" style="text-align: center; vertical-align: bottom; height: 70px; border: none;">
-                <div style="border-top: 2px solid black; width: 50%; margin: 0 auto;"></div>
-                <span style="display: block; margin-top: 5px;">
-                    Firma o huella digital del paciente o representante legal
-                </span>
-                <span style="display: block; margin-top: 5px;">
-                    DNI: {{ $datos->Paciente->NroDocumento ?? '______________' }}
-                </span>
+            <!-- HUELLA -->
+            <td colspan="6" style="text-align: left; border: none; padding-top: 20px;">
+                <div class="huella" style="margin-left: 15px;">Huella</div>
             </td>
 
-            {{-- Huella paciente --}}
-            <td colspan="6" style="text-align: center; border: none; padding-top: 20px;">
-                <div class="huella" style="margin-left: 5px;">HUELLA</div>
-            </td>
-        </tr>
+            <!-- Firma del Paciente -->
+            <td colspan="6" style="text-align: center; border: none; padding-top: 60px;">
+                <div style="border-top: 1px solid #000; width: 150px; margin: 0 auto;"></div>
+                <p style="margin: 4px 0 2px 0;"> Firma o huella digital del paciente o representante legal </p>
+                <p style="margin: 0;">Doc. Ident. N°: {{ $datos->Paciente->NroDocumento ?? '__________' }}</p>
 
-        <tr>
-            {{-- Firma profesional --}}
-            <td colspan="6" style="text-align: center; vertical-align: bottom; height: 70px; border: none;">
-                <div style="border-top: 2px solid black; width: 50%; margin: 0 auto;"></div>
-                <span style="display: block; margin-top: 5px;">
-                    Firma o huella digital del paciente o representante legal
-                </span>
-                <span style="display: block; margin-top: 5px;">
-                    DNI: {{ $datos->Profesional->NroDocumento ?? '______________' }}
-                </span>
             </td>
+            <td colspan="6" style="text-align: center; border: none; padding-top: 60px;">
+                <div style="border-top: 1px solid #000; width: 220px; margin: 0 auto;"></div>
+                <p style="margin: 4px 0 2px 0;"> Firma o huella digital del paciente o representante legal </p>
+                <p style="margin: 0;">Doc. Ident. N°: {{ $datos->Paciente->NroDocumento ?? '__________' }}</p>
 
-            {{-- Huella profesional --}}
-            <td colspan="6" style="text-align: center; border: none; padding-top: 20px;">
-                <div class="huella" style="margin-left: 5px;">HUELLA</div>
             </td>
+            <td colspan="6" style="text-align: left; border: none; padding-top: 20px;">
+                <div class="huella" style="margin-left: 15px;">Huella</div>
+            </td>
+            <!-- Firma del Consejero -->
         </tr>
     </table>
-</div>
-
-
-    
 
 </body>
 

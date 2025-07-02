@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateEnfEgresos24DetallesTable extends Migration
+class CreateObsEgresos24DetallesTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,10 +13,10 @@ class CreateEnfEgresos24DetallesTable extends Migration
      */
     public function up()
     {
-        Schema::create('EnfEgresos24Detalles', function (Blueprint $table) {
+        Schema::create('ObsEgresos24Detalles', function (Blueprint $table) {
             $table->id('IdDetalle');
-            $table->foreignId('IdEgreso')->constrained('EnfEgresos24', 'IdEgreso')->cascadeOnDelete();
-            $table->string('Codigo')->nullable()->constrained('EnfBhParametros', 'Codigo');
+            $table->foreignId('IdEgreso')->constrained('ObsEgresos24', 'IdEgreso')->cascadeOnDelete();
+            $table->string('Codigo')->nullable()->constrained('ObsBhParametros', 'Codigo');
             $table->string('Descripcion')->nullable();
             $table->string('Valor')->nullable();
         });
@@ -29,6 +29,6 @@ class CreateEnfEgresos24DetallesTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('EnfEgresos24Detalles');
+        Schema::dropIfExists('ObsEgresos24Detalles');
     }
 }

@@ -9,7 +9,7 @@ class BhDetalle extends ModelBase {
 
     use \Awobaz\Compoships\Compoships;
 
-    protected $table = 'EnfBhDetalle';
+    protected $table = 'ObsBhDetalle';
 
     protected $primaryKey = 'IdBhDetalle';
 

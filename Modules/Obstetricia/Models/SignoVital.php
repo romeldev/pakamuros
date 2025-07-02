@@ -10,7 +10,7 @@ use Modules\Common\Models\Empleado as ModelsEmpleado;
 
 class SignoVital extends ModelBase {
 
-    protected $table = 'enf_signos_vitales';
+    protected $table = 'ObsSignosVitales';
 
     protected $primaryKey = 'IdSignoVital';
 

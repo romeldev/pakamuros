@@ -8,7 +8,7 @@ use Modules\Common\Models\Empleado;
 
 class Egreso24 extends ModelBase {
 
-    protected $table = 'EnfEgresos24';
+    protected $table = 'ObsEgresos24';
 
     protected $primaryKey = 'IdEgreso';
 

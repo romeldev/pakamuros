@@ -146,16 +146,18 @@ class AtencionController extends Controller
         $view = view('obstetricia::reports.reporte-general', compact('reporteConsentimiento'))->render();
         if ($request->format == 'html') return $view;
         $pdf = \App::make('snappy.pdf.wrapper');
-        $pdf->setOption('margin-top', '30mm');
+        $pdf->setOption('margin-top', '25mm');
         $pdf->setOption('margin-left', '5mm');
         $pdf->setOption('margin-right', '5mm');
-        $pdf->setOption('margin-bottom', '30mm');
-        $pdf->setOption('footer-right', '');
-        $pdf->setOption('footer-line', false);
+        $pdf->setOption('margin-bottom', '15mm');
+        // $pdf->setOption('footer-right', '');
+        // $pdf->setOption('footer-line', false);
         $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
         $pdf->loadHTML($view);
         return $pdf->inline();
     }
+
+
     public function reportDocencia(Request $request, Atencion $reporteConsentimientoDocencia)
     {
 
@@ -164,9 +166,11 @@ class AtencionController extends Controller
         if ($request->format == 'html') return $view;
         $pdf = \App::make('snappy.pdf.wrapper');
         $pdf->setOption('margin-top', '30mm');
-        $pdf->setOption('margin-left', '15mm');
-        $pdf->setOption('margin-right', '15mm');
+        $pdf->setOption('margin-left', '5mm');
+        $pdf->setOption('margin-right', '5mm');
         $pdf->setOption('margin-bottom', '30mm');
+        // $pdf->setOption('footer-right', '');
+        // $pdf->setOption('footer-line', false);
         //$pdf->setOption('footer-left', $reporteConsentimientoDocencia->programacion->atencion->MedicoEgreso->Empleado->ApellidosNombres);
         $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
         $pdf->loadHTML($view);
@@ -180,8 +184,8 @@ class AtencionController extends Controller
         if ($request->format == 'html') return $view;
         $pdf = \App::make('snappy.pdf.wrapper');
         $pdf->setOption('margin-top', '30mm');
-        $pdf->setOption('margin-left', '15mm');
-        $pdf->setOption('margin-right', '15mm');
+        $pdf->setOption('margin-left', '5mm');
+        $pdf->setOption('margin-right', '5mm');
         $pdf->setOption('margin-bottom', '30mm');
         //$pdf->setOption('footer-left', $reporteConsentimientoParto->programacion->atencion->MedicoEgreso->Empleado->ApellidosNombres);
         $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
@@ -196,8 +200,8 @@ class AtencionController extends Controller
         if ($request->format == 'html') return $view;
         $pdf = \App::make('snappy.pdf.wrapper');
         $pdf->setOption('margin-top', '30mm');
-        $pdf->setOption('margin-left', '15mm');
-        $pdf->setOption('margin-right', '15mm');
+        $pdf->setOption('margin-left', '5mm');
+        $pdf->setOption('margin-right', '5mm');
         $pdf->setOption('margin-bottom', '30mm');
         //$pdf->setOption('footer-left', $reporteConsentimientoParto->programacion->atencion->MedicoEgreso->Empleado->ApellidosNombres);
         $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
@@ -212,8 +216,8 @@ class AtencionController extends Controller
         if ($request->format == 'html') return $view;
         $pdf = \App::make('snappy.pdf.wrapper');
         $pdf->setOption('margin-top', '30mm');
-        $pdf->setOption('margin-left', '15mm');
-        $pdf->setOption('margin-right', '15mm');
+        $pdf->setOption('margin-left', '5mm');
+        $pdf->setOption('margin-right', '5mm');
         $pdf->setOption('margin-bottom', '30mm');
         //$pdf->setOption('footer-left', $reporteConsentimientoParto->programacion->atencion->MedicoEgreso->Empleado->ApellidosNombres);
         $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());

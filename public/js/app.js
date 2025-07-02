@@ -239421,7 +239421,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       dialog: false,
       saving: false,
       loading: false,
-      apiResource: '/enfermeria/egresos24',
+      apiResource: '/obstetricia/egresos24',
       form: new Form({
         IdEgreso: null,
         IdAtencion: null,
@@ -239584,7 +239584,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 service: 'getMetaEgreso24Form'
               };
               _context3.next = 5;
-              return _this3.form.get('/enfermeria/common', {
+              return _this3.form.get('/obstetricia/common', {
                 params: params
               });
             case 5:
@@ -239648,7 +239648,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       icon: 'mdi-water-minus',
       title: 'EGRESOS EN 24 HORAS',
       loading: false,
-      apiResource: "/enfermeria/egresos24",
+      apiResource: "/obstetricia/egresos24",
       headers: [{
         text: 'ID',
         value: 'IdEgreso',
@@ -240892,6 +240892,11 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _ConsultaExterna_Resources_assets_js_components_Consulta_CalcGestacional_vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../../../../ConsultaExterna/Resources/assets/js/components/Consulta/CalcGestacional.vue */ "./Modules/ConsultaExterna/Resources/assets/js/components/Consulta/CalcGestacional.vue");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _regeneratorRuntime() { "use strict"; /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */ _regeneratorRuntime = function _regeneratorRuntime() { return e; }; var t, e = {}, r = Object.prototype, n = r.hasOwnProperty, o = Object.defineProperty || function (t, e, r) { t[e] = r.value; }, i = "function" == typeof Symbol ? Symbol : {}, a = i.iterator || "@@iterator", c = i.asyncIterator || "@@asyncIterator", u = i.toStringTag || "@@toStringTag"; function define(t, e, r) { return Object.defineProperty(t, e, { value: r, enumerable: !0, configurable: !0, writable: !0 }), t[e]; } try { define({}, ""); } catch (t) { define = function define(t, e, r) { return t[e] = r; }; } function wrap(t, e, r, n) { var i = e && e.prototype instanceof Generator ? e : Generator, a = Object.create(i.prototype), c = new Context(n || []); return o(a, "_invoke", { value: makeInvokeMethod(t, r, c) }), a; } function tryCatch(t, e, r) { try { return { type: "normal", arg: t.call(e, r) }; } catch (t) { return { type: "throw", arg: t }; } } e.wrap = wrap; var h = "suspendedStart", l = "suspendedYield", f = "executing", s = "completed", y = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} var p = {}; define(p, a, function () { return this; }); var d = Object.getPrototypeOf, v = d && d(d(values([]))); v && v !== r && n.call(v, a) && (p = v); var g = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(p); function defineIteratorMethods(t) { ["next", "throw", "return"].forEach(function (e) { define(t, e, function (t) { return this._invoke(e, t); }); }); } function AsyncIterator(t, e) { function invoke(r, o, i, a) { var c = tryCatch(t[r], t, o); if ("throw" !== c.type) { var u = c.arg, h = u.value; return h && "object" == _typeof(h) && n.call(h, "__await") ? e.resolve(h.__await).then(function (t) { invoke("next", t, i, a); }, function (t) { invoke("throw", t, i, a); }) : e.resolve(h).then(function (t) { u.value = t, i(u); }, function (t) { return invoke("throw", t, i, a); }); } a(c.arg); } var r; o(this, "_invoke", { value: function value(t, n) { function callInvokeWithMethodAndArg() { return new e(function (e, r) { invoke(t, n, e, r); }); } return r = r ? r.then(callInvokeWithMethodAndArg, callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg(); } }); } function makeInvokeMethod(e, r, n) { var o = h; return function (i, a) { if (o === f) throw new Error("Generator is already running"); if (o === s) { if ("throw" === i) throw a; return { value: t, done: !0 }; } for (n.method = i, n.arg = a;;) { var c = n.delegate; if (c) { var u = maybeInvokeDelegate(c, n); if (u) { if (u === y) continue; return u; } } if ("next" === n.method) n.sent = n._sent = n.arg;else if ("throw" === n.method) { if (o === h) throw o = s, n.arg; n.dispatchException(n.arg); } else "return" === n.method && n.abrupt("return", n.arg); o = f; var p = tryCatch(e, r, n); if ("normal" === p.type) { if (o = n.done ? s : l, p.arg === y) continue; return { value: p.arg, done: n.done }; } "throw" === p.type && (o = s, n.method = "throw", n.arg = p.arg); } }; } function maybeInvokeDelegate(e, r) { var n = r.method, o = e.iterator[n]; if (o === t) return r.delegate = null, "throw" === n && e.iterator["return"] && (r.method = "return", r.arg = t, maybeInvokeDelegate(e, r), "throw" === r.method) || "return" !== n && (r.method = "throw", r.arg = new TypeError("The iterator does not provide a '" + n + "' method")), y; var i = tryCatch(o, e.iterator, r.arg); if ("throw" === i.type) return r.method = "throw", r.arg = i.arg, r.delegate = null, y; var a = i.arg; return a ? a.done ? (r[e.resultName] = a.value, r.next = e.nextLoc, "return" !== r.method && (r.method = "next", r.arg = t), r.delegate = null, y) : a : (r.method = "throw", r.arg = new TypeError("iterator result is not an object"), r.delegate = null, y); } function pushTryEntry(t) { var e = { tryLoc: t[0] }; 1 in t && (e.catchLoc = t[1]), 2 in t && (e.finallyLoc = t[2], e.afterLoc = t[3]), this.tryEntries.push(e); } function resetTryEntry(t) { var e = t.completion || {}; e.type = "normal", delete e.arg, t.completion = e; } function Context(t) { this.tryEntries = [{ tryLoc: "root" }], t.forEach(pushTryEntry, this), this.reset(!0); } function values(e) { if (e || "" === e) { var r = e[a]; if (r) return r.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) { var o = -1, i = function next() { for (; ++o < e.length;) if (n.call(e, o)) return next.value = e[o], next.done = !1, next; return next.value = t, next.done = !0, next; }; return i.next = i; } } throw new TypeError(_typeof(e) + " is not iterable"); } return GeneratorFunction.prototype = GeneratorFunctionPrototype, o(g, "constructor", { value: GeneratorFunctionPrototype, configurable: !0 }), o(GeneratorFunctionPrototype, "constructor", { value: GeneratorFunction, configurable: !0 }), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, u, "GeneratorFunction"), e.isGeneratorFunction = function (t) { var e = "function" == typeof t && t.constructor; return !!e && (e === GeneratorFunction || "GeneratorFunction" === (e.displayName || e.name)); }, e.mark = function (t) { return Object.setPrototypeOf ? Object.setPrototypeOf(t, GeneratorFunctionPrototype) : (t.__proto__ = GeneratorFunctionPrototype, define(t, u, "GeneratorFunction")), t.prototype = Object.create(g), t; }, e.awrap = function (t) { return { __await: t }; }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, c, function () { return this; }), e.AsyncIterator = AsyncIterator, e.async = function (t, r, n, o, i) { void 0 === i && (i = Promise); var a = new AsyncIterator(wrap(t, r, n, o), i); return e.isGeneratorFunction(r) ? a : a.next().then(function (t) { return t.done ? t.value : a.next(); }); }, defineIteratorMethods(g), define(g, u, "Generator"), define(g, a, function () { return this; }), define(g, "toString", function () { return "[object Generator]"; }), e.keys = function (t) { var e = Object(t), r = []; for (var n in e) r.push(n); return r.reverse(), function next() { for (; r.length;) { var t = r.pop(); if (t in e) return next.value = t, next.done = !1, next; } return next.done = !0, next; }; }, e.values = values, Context.prototype = { constructor: Context, reset: function reset(e) { if (this.prev = 0, this.next = 0, this.sent = this._sent = t, this.done = !1, this.delegate = null, this.method = "next", this.arg = t, this.tryEntries.forEach(resetTryEntry), !e) for (var r in this) "t" === r.charAt(0) && n.call(this, r) && !isNaN(+r.slice(1)) && (this[r] = t); }, stop: function stop() { this.done = !0; var t = this.tryEntries[0].completion; if ("throw" === t.type) throw t.arg; return this.rval; }, dispatchException: function dispatchException(e) { if (this.done) throw e; var r = this; function handle(n, o) { return a.type = "throw", a.arg = e, r.next = n, o && (r.method = "next", r.arg = t), !!o; } for (var o = this.tryEntries.length - 1; o >= 0; --o) { var i = this.tryEntries[o], a = i.completion; if ("root" === i.tryLoc) return handle("end"); if (i.tryLoc <= this.prev) { var c = n.call(i, "catchLoc"), u = n.call(i, "finallyLoc"); if (c && u) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } else if (c) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); } else { if (!u) throw new Error("try statement without catch or finally"); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } } } }, abrupt: function abrupt(t, e) { for (var r = this.tryEntries.length - 1; r >= 0; --r) { var o = this.tryEntries[r]; if (o.tryLoc <= this.prev && n.call(o, "finallyLoc") && this.prev < o.finallyLoc) { var i = o; break; } } i && ("break" === t || "continue" === t) && i.tryLoc <= e && e <= i.finallyLoc && (i = null); var a = i ? i.completion : {}; return a.type = t, a.arg = e, i ? (this.method = "next", this.next = i.finallyLoc, y) : this.complete(a); }, complete: function complete(t, e) { if ("throw" === t.type) throw t.arg; return "break" === t.type || "continue" === t.type ? this.next = t.arg : "return" === t.type ? (this.rval = this.arg = t.arg, this.method = "return", this.next = "end") : "normal" === t.type && e && (this.next = e), y; }, finish: function finish(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.finallyLoc === t) return this.complete(r.completion, r.afterLoc), resetTryEntry(r), y; } }, "catch": function _catch(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.tryLoc === t) { var n = r.completion; if ("throw" === n.type) { var o = n.arg; resetTryEntry(r); } return o; } } throw new Error("illegal catch attempt"); }, delegateYield: function delegateYield(e, r, n) { return this.delegate = { iterator: values(e), resultName: r, nextLoc: n }, "next" === this.method && (this.arg = t), y; } }, e; }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(obj, key, value) { key = _toPropertyKey(key); if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+function _toPropertyKey(arg) { var key = _toPrimitive(arg, "string"); return _typeof(key) === "symbol" ? key : String(key); }
+function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint || "default"); if (_typeof(res) !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (hint === "string" ? String : Number)(input); }
 function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
 function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
 
@@ -240922,7 +240927,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       apiResource: "/obstetricia/notas-enfermeria",
       form: {
         condicionMaterna: '',
-        IdNota: '',
+        //IdNota: '',
+        IdNota: this.IdNota || '',
         Gestante: {
           FechaUltimaMenstruacion: '',
           EdadGestacionalSemanas: '',
@@ -240982,25 +240988,54 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       this.form.Gestante.FechaProbableParto = values.fechaProbableParto;
       this.form.Gestante.FechaUltimaMenstruacion = values.fum;
     },
+    // async onSave() {
+    //     let data = this.form
+    //     axios.post(`/obstetricia/saveanamnesis`, data)
+    //         .then(response => {
+    //             console.log('responseresponseresponse===>', response);
+    //             this.close()
+    //         })
+    //         .catch(error => {
+    //             console.error('Error al eliminar detalle:', error);
+    //         });
+    // },
     onSave: function onSave() {
       var _this = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
-        var data;
+        var data, response, idnota;
         return _regeneratorRuntime().wrap(function _callee$(_context) {
           while (1) switch (_context.prev = _context.next) {
             case 0:
               data = _this.form;
-              axios.post("/obstetricia/saveanamnesis", data).then(function (response) {
-                console.log('responseresponseresponse===>', response);
-                _this.close();
-              })["catch"](function (error) {
-                console.error('Error al eliminar detalle:', error);
+              console.log('📦 Data que se enviará al backend:', data);
+              _context.prev = 2;
+              _context.next = 5;
+              return axios.post('/obstetricia/saveanamnesis', data);
+            case 5:
+              response = _context.sent;
+              // Suponiendo que el backend retorna response.data.idnota
+              idnota = response.data.idnota; // Emitir al padre con el nuevo ID
+              _this.$emit('submited', {
+                action: 'edit',
+                item: _objectSpread(_objectSpread({}, _this.form), {}, {
+                  IdNota: idnota // importante: actualizar el ID
+                })
               });
-            case 2:
+
+              _this.$toast('success', 'Datos guardados correctamente.');
+              _this.close();
+              _context.next = 16;
+              break;
+            case 12:
+              _context.prev = 12;
+              _context.t0 = _context["catch"](2);
+              _this.$toast.error('Hubo un error al guardar los datos.');
+              console.error(_context.t0);
+            case 16:
             case "end":
               return _context.stop();
           }
-        }, _callee);
+        }, _callee, null, [[2, 12]]);
       }))();
     },
     close: function close() {
@@ -241014,7 +241049,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     }
   },
   mounted: function mounted() {
-    console.log('formulario', this.IdNota);
+    this.form.IdNota = this.IdNota || '';
   },
   watch: {
     selectedTab: function selectedTab(newVal) {
@@ -241164,6 +241199,15 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
   }),
   mounted: function mounted() {},
   methods: {
+    onAnamnesisSubmited: function onAnamnesisSubmited(event) {
+      // Asegura que el IdNota quede actualizado en el form principal
+      if (event.item && event.item.IdNota) {
+        this.form.IdNota = event.item.IdNota;
+      }
+
+      // También podrías hacer otras acciones con el evento
+      console.log('Anamnesis guardado con ID:', event.item.IdNota);
+    },
     obtenerNotaEnfermeria: function obtenerNotaEnfermeria(idAtencion) {
       var _this = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
@@ -242787,36 +242831,6 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       var year = today.getFullYear();
       return "".concat(year, "-").concat(month, "-").concat(day);
     },
-    // async getData() {
-    //     try {
-    //         this.loading = true
-    //         const params = {
-    //             IdAtencion: this.IdAtencion,
-    //             IdEmerHosp: this.Atencion.EmerHosp?.Atencion.IdAtencion
-    //         }
-    //         console.log('IdAtencionn:', this.IdAtencion);
-    //         console.log('IdEmerHosppp:', this.Atencion.EmerHosp?.Atencion.IdAtencion);
-    //         const { data } = await this.form.get(this.apiResource, { params })
-    //         this.items = data.data
-    //         this.itemsLoaded = true
-    //         // let countAbierto = 0;
-    //         // let countCerrado = 0;
-    //         // this.items.forEach(item => {
-    //         //     if (item.Estado.toLowerCase() === "abierto") {
-    //         //         countAbierto++;
-    //         //     } else if (item.Estado.toLowerCase() === "cerrado") {
-    //         //         countCerrado++;
-    //         //     }
-    //         // });
-    //         // this.controlestadoabierto = countAbierto
-    //         // this.controlestadocerrado = countCerrado
-    //     } catch (error) {
-    //         console.error(error.message)
-    //         this.$toast('error', error.message)
-    //     } finally {
-    //         this.loading = false
-    //     }
-    // },
     getData: function getData() {
       var _this2 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
@@ -242902,6 +242916,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                 _this3.form.HoraApertura = horaActual;
                 _this3.form.HoraCierre = horaActual;
                 _this3.form.IdServicio = item.IdServicio;
+                _this3.form.IdNota = item.IdNota;
                 _this3.form.IdResponsablee = item.IdResponsablee;
                 console.log('item', item);
               } else if (action === 'cerrarnota') {
@@ -242914,19 +242929,19 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
             case 10:
               if (action === 'create') {
                 _this3.idnota = item.IdNota;
+                _this3.form.IdNota = item.IdNota;
                 _this3.form.IdAtencion = item.IdAtencion;
                 _this3.form.IdSignoVital = item.IdSignoVital;
                 _this3.FechaApertura = item.FechaApertura;
                 _this3.form.IdServicio = item.IdServicio;
                 _this3.form.IdResponsablee = item.IdResponsablee;
                 _this3.title = 'NOTA DE OBSTETRICIA - ' + _this3.paciente;
-                console.log('item', item);
               } else if (action === 'cerrarnota') {
                 _this3.title = 'NOTA DE OBSTETRICIA - ' + _this3.paciente;
                 _this3.idnota = item.IdNota;
                 _this3.FechaApertura = item.FechaCierre;
                 _this3.IdResponsablee = item.IdResponsablee;
-                console.log('item---->', item);
+
                 // this.FechaApertura = item.FechaApertura;  // Fecha de apertura original
                 // this.FechaCierre = item.FechaCierre;  // Fecha de cierre se establece a la hora actual
               } else {
@@ -243074,7 +243089,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               method = _this7.action == 'edit' ? 'PUT' : _this7.action == 'delete' ? 'DELETE' : 'POST';
               url = method == 'POST' ? "".concat(_this7.apiResource) : "".concat(_this7.apiResource, "/").concat(_this7.form.IdNota);
               if (!(_this7.action == 'create')) {
-                _context6.next = 31;
+                _context6.next = 27;
                 break;
               }
               idAtencion = _this7.form.IdAtencion; //console.log('idAtencion', idAtencion)
@@ -243086,17 +243101,13 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               fechaFormulario = moment__WEBPACK_IMPORTED_MODULE_1___default()(_this7.form.FechaApertura + ' ' + _this7.form.HoraApertura);
               fechaUltima = response.data.FechaCierre ? moment__WEBPACK_IMPORTED_MODULE_1___default()(response.data.FechaCierre) : null;
               fechaActual = moment__WEBPACK_IMPORTED_MODULE_1___default()();
-              console.log("response:", response.data);
-              console.log("Fecha ultima:", fechaUltima ? fechaUltima.format('YYYY-MM-DD HH:mm:ss') : "No disponible");
-              console.log("Fecha actual:", fechaActual ? fechaActual.format('YYYY-MM-DD HH:mm:ss') : "No disponible");
-              console.log("Fecha formulario:", fechaFormulario ? fechaFormulario.format('YYYY-MM-DD HH:mm:ss') : "No disponible");
               if (!((fechaUltima === null || fechaFormulario.isAfter(fechaUltima)) && fechaFormulario.isBefore(fechaActual))) {
-                _context6.next = 27;
+                _context6.next = 23;
                 break;
               }
-              _context6.next = 20;
+              _context6.next = 16;
               return _this7.form.submit(method, url);
-            case 20:
+            case 16:
               _yield$_this7$form$su = _context6.sent;
               data = _yield$_this7$form$su.data;
               _this7.$toast('success', 'Nota del paciente registrada!');
@@ -243106,103 +243117,103 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                 index: _this7.index
               });
               _this7.close();
-              _context6.next = 29;
+              _context6.next = 25;
               break;
-            case 27:
+            case 23:
               _this7.$toast('error', 'La fecha y hora apertura debe ser mayor o posterior a la última fecha de cierre registrada y no mayor a la fecha actual.');
               return _context6.abrupt("return");
-            case 29:
-              _context6.next = 104;
+            case 25:
+              _context6.next = 100;
               break;
-            case 31:
+            case 27:
               if (!(_this7.action == 'cerrarnota')) {
-                _context6.next = 91;
+                _context6.next = 87;
                 break;
               }
               console.log('-===->', _this7.form);
               if (!(!_this7.form.CierreFinal && !_this7.form.IdMedico)) {
-                _context6.next = 36;
+                _context6.next = 32;
                 break;
               }
               _this7.$toast('error', 'Seleccione al obstetra que continuará la atención');
               return _context6.abrupt("return");
-            case 36:
+            case 32:
               _this7.saving = true;
-              _context6.prev = 37;
+              _context6.prev = 33;
               _idAtencion = _this7.form.IdNota; // Obtener la fecha de apertura
-              _context6.next = 41;
+              _context6.next = 37;
               return axios.get("/obstetricia/fechaapertura/".concat(_this7.idnota));
-            case 41:
+            case 37:
               fechaAperturaResponse = _context6.sent;
               fechaApertura = fechaAperturaResponse.data.FechaApertura ? moment__WEBPACK_IMPORTED_MODULE_1___default()(fechaAperturaResponse.data.FechaApertura) : null;
               console.log("Fecha de apertura obtenida:", fechaApertura ? fechaApertura.format('YYYY-MM-DD HH:mm:ss') : "No disponible");
               if (fechaApertura) {
-                _context6.next = 47;
+                _context6.next = 43;
                 break;
               }
               _this7.$toast('error', 'No se pudo obtener la fecha de apertura.');
               return _context6.abrupt("return");
-            case 47:
+            case 43:
               fechaCierre = moment__WEBPACK_IMPORTED_MODULE_1___default()("".concat(_this7.form.FechaApertura, " ").concat(_this7.form.HoraApertura), "YYYY-MM-DD HH:mm");
               _fechaActual = moment__WEBPACK_IMPORTED_MODULE_1___default()();
               if (fechaCierre.isAfter(fechaApertura)) {
-                _context6.next = 52;
+                _context6.next = 48;
                 break;
               }
               _this7.$toast('error', 'La fecha de cierre debe ser posterior a la fecha de apertura.');
               return _context6.abrupt("return");
-            case 52:
+            case 48:
               if (!fechaCierre.isAfter(_fechaActual)) {
-                _context6.next = 55;
+                _context6.next = 51;
                 break;
               }
               _this7.$toast('error', 'La fecha de cierre no puede ser posterior a la fecha y hora actuales.');
               return _context6.abrupt("return");
-            case 55:
-              _context6.next = 57;
+            case 51:
+              _context6.next = 53;
               return axios.get("/obstetricia/obtenerfechaintervencion/".concat(_this7.idnota));
-            case 57:
+            case 53:
               fechaIntervencionResponse = _context6.sent;
               if (!(fechaIntervencionResponse.data.FechaRegistro !== "")) {
-                _context6.next = 65;
+                _context6.next = 61;
                 break;
               }
               console.log("fehca inter", fechaIntervencionResponse);
               fechaIntervencion = fechaIntervencionResponse.data.FechaRegistro ? moment__WEBPACK_IMPORTED_MODULE_1___default()(fechaIntervencionResponse.data.FechaRegistro) : null;
               console.log("Fecha de intervencion obtenida:", fechaIntervencion ? fechaIntervencion.format('YYYY-MM-DD HH:mm:ss') : "No disponible");
               if (fechaCierre.isSameOrAfter(fechaIntervencion)) {
-                _context6.next = 65;
+                _context6.next = 61;
                 break;
               }
               _this7.$toast('error', 'La fecha de cierre debe ser posterior a la última fecha de intervención/evaluación.');
               return _context6.abrupt("return");
-            case 65:
-              _context6.next = 67;
+            case 61:
+              _context6.next = 63;
               return axios.get("/obstetricia/obtenerfechaevaluacion/".concat(_this7.idnota));
-            case 67:
+            case 63:
               fechaEvaluacionResponse = _context6.sent;
               if (!(fechaEvaluacionResponse.data.FechaRegistro !== "")) {
-                _context6.next = 75;
+                _context6.next = 71;
                 break;
               }
               console.log("fehca inter", fechaEvaluacionResponse);
               fechaEvaluacion = fechaEvaluacionResponse.data.FechaRegistro ? moment__WEBPACK_IMPORTED_MODULE_1___default()(fechaEvaluacionResponse.data.FechaRegistro) : null;
               console.log("Fecha de intervencion obtenida:", fechaEvaluacion ? fechaEvaluacion.format('YYYY-MM-DD HH:mm:ss') : "No disponible");
               if (fechaCierre.isSameOrAfter(fechaEvaluacion)) {
-                _context6.next = 75;
+                _context6.next = 71;
                 break;
               }
               _this7.$toast('error', 'La fecha de cierre debe ser posterior a la última fecha de intervención/evaluación.');
               return _context6.abrupt("return");
-            case 75:
-              _context6.next = 77;
+            case 71:
+              _context6.next = 73;
               return axios.post('/obstetricia/notas-enfermeria/cerrar-nota', {
                 idnota: _this7.idnota,
                 FechaApertura: _this7.form.FechaApertura,
                 HoraApertura: _this7.form.HoraApertura,
                 IdMedico: _this7.form.IdMedico
               });
-            case 77:
+            case 73:
               _response = _context6.sent;
               _this7.$toast('success', _response.data.message);
               _this7.$emit('submited', {
@@ -243211,26 +243222,26 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                 index: _this7.index
               });
               _this7.close();
-              _context6.next = 86;
+              _context6.next = 82;
               break;
-            case 83:
-              _context6.prev = 83;
-              _context6.t0 = _context6["catch"](37);
+            case 79:
+              _context6.prev = 79;
+              _context6.t0 = _context6["catch"](33);
               _this7.$toast('error', _context6.t0.message);
-            case 86:
-              _context6.prev = 86;
+            case 82:
+              _context6.prev = 82;
               _this7.saving = false;
-              return _context6.finish(86);
-            case 89:
-              _context6.next = 104;
+              return _context6.finish(82);
+            case 85:
+              _context6.next = 100;
               break;
-            case 91:
+            case 87:
               if (!(_this7.action == 'delete')) {
-                _context6.next = 104;
+                _context6.next = 100;
                 break;
               }
-              _context6.prev = 92;
-              _context6.next = 95;
+              _context6.prev = 88;
+              _context6.next = 91;
               return axios.get("/obstetricia/notas-enfermeria/eliminar-nota/".concat(_this7.idnota)).then(function (response) {
                 _this7.$toast('success', response.data.message);
                 _this7.$emit('submited', {
@@ -243239,34 +243250,34 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                   index: _this7.index
                 });
               });
-            case 95:
+            case 91:
               _this7.close();
-              _context6.next = 101;
+              _context6.next = 97;
               break;
-            case 98:
-              _context6.prev = 98;
-              _context6.t1 = _context6["catch"](92);
+            case 94:
+              _context6.prev = 94;
+              _context6.t1 = _context6["catch"](88);
               _this7.$toast('error', _context6.t1.message);
-            case 101:
-              _context6.prev = 101;
+            case 97:
+              _context6.prev = 97;
               _this7.saving = false;
-              return _context6.finish(101);
-            case 104:
-              _context6.next = 109;
+              return _context6.finish(97);
+            case 100:
+              _context6.next = 105;
               break;
-            case 106:
-              _context6.prev = 106;
+            case 102:
+              _context6.prev = 102;
               _context6.t2 = _context6["catch"](0);
               _this7.$toast('error', _context6.t2.message);
-            case 109:
-              _context6.prev = 109;
+            case 105:
+              _context6.prev = 105;
               _this7.saving = false;
-              return _context6.finish(109);
-            case 112:
+              return _context6.finish(105);
+            case 108:
             case "end":
               return _context6.stop();
           }
-        }, _callee6, null, [[0, 106, 109, 112], [37, 83, 86, 89], [92, 98, 101, 104]]);
+        }, _callee6, null, [[0, 102, 105, 108], [33, 79, 82, 85], [88, 94, 97, 100]]);
       }))();
     },
     validofechaApertura: function validofechaApertura() {
@@ -243497,7 +243508,6 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
       var item = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : null;
       var index = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : null;
       if (action == 'create') {
-        console.log('aaa', item);
         item = _toConsumableArray(this.items).filter(function (ne) {
           return ne.IdAtencion == _this.IdAtencion;
         }).sort(function (a, b) {
@@ -458957,159 +458967,7 @@ var render = function render() {
               });
             }
           }
-        }, [_vm._v("\n                            Atención\n                        ")]), _vm._v(" "), _c("v-menu", {
-          attrs: {
-            "offset-y": ""
-          },
-          scopedSlots: _vm._u([{
-            key: "activator",
-            fn: function fn(_ref6) {
-              var on = _ref6.on,
-                attrs = _ref6.attrs;
-              return [_c("v-btn", _vm._g(_vm._b({
-                attrs: {
-                  icon: "",
-                  small: ""
-                }
-              }, "v-btn", attrs, false), on), [_c("v-icon", {
-                attrs: {
-                  small: ""
-                }
-              }, [_vm._v("mdi-cog")])], 1)];
-            }
-          }], null, true)
-        }, [_vm._v(" "), _c("v-list", {
-          attrs: {
-            dense: ""
-          }
-        }, [_c("v-list-item", {
-          on: {
-            click: function click($event) {
-              return _vm.$refs.Nacimientos.open(item);
-            }
-          }
-        }, [_c("v-list-item-title", [_c("v-icon", {
-          attrs: {
-            small: "",
-            left: ""
-          }
-        }, [_vm._v("mdi-baby")]), _vm._v("\n                                        Nacimientos\n                                    ")], 1)], 1), _vm._v(" "), _c("v-list-item", {
-          attrs: {
-            disabled: !item.TieneAlta
-          },
-          on: {
-            click: function click($event) {
-              return _vm.generatePapeleta(item);
-            }
-          }
-        }, [_c("v-list-item-title", {
-          staticClass: "success--text"
-        }, [_c("v-icon", {
-          staticClass: "success--text",
-          attrs: {
-            small: "",
-            left: ""
-          }
-        }, [_vm._v("mdi-file-document-arrow-right-outline")]), _vm._v("\n                                        Papeleta\n                                    ")], 1)], 1), _vm._v(" "), _c("v-list-item", {
-          attrs: {
-            disabled: !item.TieneAlta
-          },
-          on: {
-            click: function click($event) {
-              return _vm.generateHistoria(item);
-            }
-          }
-        }, [_c("v-list-item-title", {
-          staticClass: "error--text"
-        }, [_c("v-icon", {
-          staticClass: "error--text",
-          attrs: {
-            small: "",
-            left: ""
-          }
-        }, [_vm._v("mdi-file-account-outline")]), _vm._v("\n                                        Historia\n                                    ")], 1)], 1), _vm._v(" "), _c("v-list-item", {
-          attrs: {
-            disabled: !item.TieneAlta
-          },
-          on: {
-            click: function click($event) {
-              return _vm.generateEpicrisis(item);
-            }
-          }
-        }, [_c("v-list-item-title", {
-          staticClass: "warning--text"
-        }, [_c("v-icon", {
-          staticClass: "warning--text",
-          attrs: {
-            small: "",
-            left: ""
-          }
-        }, [_vm._v("mdi-file-replace-outline")]), _vm._v("\n                                        Epicrisis\n                                    ")], 1)], 1), _vm._v(" "), _c("v-list-item", {
-          attrs: {
-            disabled: item.TieneAlta
-          }
-        }, [item.Estancias.length < 2 ? _c("v-list-item-title", {
-          staticClass: "cyan--text",
-          on: {
-            click: function click($event) {
-              return _vm.generateBrazalete(item);
-            }
-          }
-        }, [_c("v-icon", {
-          staticClass: "cyan--text",
-          attrs: {
-            small: "",
-            left: ""
-          }
-        }, [_vm._v("mdi-printer")]), _vm._v("\n                                        Brazalate\n                                    ")], 1) : _c("v-menu", {
-          attrs: {
-            bottom: "",
-            "offset-x": "",
-            "open-on-hover": ""
-          },
-          scopedSlots: _vm._u([{
-            key: "activator",
-            fn: function fn(_ref7) {
-              var on = _ref7.on,
-                attrs = _ref7.attrs;
-              return [_c("v-list-item", _vm._g(_vm._b({
-                staticClass: "pl-0",
-                attrs: {
-                  disabled: item.TieneAlta
-                }
-              }, "v-list-item", attrs, false), on), [_c("v-list-item-title", {
-                staticClass: "cyan--text"
-              }, [_c("v-icon", {
-                staticClass: "cyan--text",
-                attrs: {
-                  small: "",
-                  left: ""
-                }
-              }, [_vm._v("mdi-watch")]), _vm._v("\n                                                    Brazalate\n                                                ")], 1)], 1)];
-            }
-          }], null, true)
-        }, [_vm._v(" "), _c("v-list", {
-          attrs: {
-            dense: ""
-          }
-        }, _vm._l(item.Estancias, function (row, index) {
-          return _c("v-list-item", {
-            key: index,
-            on: {
-              click: function click($event) {
-                return _vm.generateBrazalete(item, row.IdEstancia);
-              }
-            }
-          }, [_c("v-list-item-title", {
-            staticClass: "primary--text"
-          }, [_c("v-icon", {
-            staticClass: "primary--text",
-            attrs: {
-              small: "",
-              left: ""
-            }
-          }, [_vm._v("mdi-printer")]), _vm._v("\n                                                    " + _vm._s(row.Servicio) + "\n                                                ")], 1)], 1);
-        }), 1)], 1)], 1)], 1)], 1)];
+        }, [_vm._v("\n                            Atención\n                        ")])];
       }
     }], null, true)
   })], 1), _vm._v(" "), _c("v-col", {
@@ -465482,6 +465340,9 @@ var render = function render() {
     staticClass: "ma-2",
     attrs: {
       IdNota: _vm.form.IdNota
+    },
+    on: {
+      submited: _vm.onAnamnesisSubmited
     }
   })], 1), _vm._v(" "), _c("div", {
     staticClass: "tab-pane fade",
