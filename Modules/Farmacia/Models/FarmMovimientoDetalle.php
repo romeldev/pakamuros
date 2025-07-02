@@ -32,7 +32,9 @@ class FarmMovimientoDetalle extends ModelSIGH
         'Precio',
         'Total',
         'RegistroSanitario',
-        'DocumentoNumero'
+        'DocumentoNumero',
+        'PrecioSaldo',
+        'TotalSaldo',
     ];
 
     protected $casts = [
@@ -46,7 +48,9 @@ class FarmMovimientoDetalle extends ModelSIGH
         'Precio' => 'float',
         'Total' => 'float',
         'RegistroSanitario' => 'string',
-        'DocumentoNumero' => 'string'
+        'DocumentoNumero' => 'string',
+        'PrecioSaldo' => 'float',
+        'TotalSaldo' => 'float',
     ];
 
     public function getIdProductoAttribute()

@@ -50,12 +50,14 @@ class NotaSalida extends MovSalida
         $movSalida = (new NotaSalida)->saveData($request);
         $movSalida->storeMSDetalles($detalles, $param220);
         if ($movSalida->generNIenFormaAutomatica()) {
-            $request['DocumentoOrigenId'] = $request['DocumentoIdTipo'];
-            $request['DocumentoOrigenNumero'] = $request['DocumentoNumero'];
-            $request['MovOrigenNumero'] = $request['MovNumero'];
-            $request['FechaDocOrigen'] = $movSalida->fechaCreacion->format('Y-m-d H:i');
-            $request['FechaRecepcion'] = Carbon::now()->format(('Y-m-d H:i'));
-            NotaIngreso::store($request);
+            // $request['DocumentoOrigenId'] = $request['DocumentoIdTipo'];
+            // $request['DocumentoOrigenNumero'] = $request['DocumentoNumero'];
+            // $request['MovOrigenNumero'] = $request['MovNumero'];
+            // $request['FechaDocOrigen'] = $movSalida->fechaCreacion->format('Y-m-d H:i');
+            // $request['FechaRecepcion'] = Carbon::now()->format(('Y-m-d H:i'));
+            // NotaIngreso::store($request);
+            $movSalida->IdEstadoRecepcion = 1; // Estado de recepcion por defecto
+            $movSalida->save();
         }
         return $movSalida;
     }
@@ -121,6 +123,5 @@ class NotaSalida extends MovSalida
         //anular la nota de ingreso
         $notaIngreso = $mov->notaIngreso;
         $notaIngreso = $notaIngreso->anular($newData);
-
     }
 }

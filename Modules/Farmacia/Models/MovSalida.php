@@ -95,7 +95,8 @@ class MovSalida extends FarmMovimiento
                     );
 
                     $farmMovDet->Cantidad         = $CantPendiente;
-                    $farmMovDet->Total            = $CantPendiente * $saldo->Precio;
+                    $farmMovDet->Total            = $CantPendiente * $farmMovDet->Precio;
+                    $farmMovDet->TotalSaldo       = $CantPendiente * $saldo->Precio;
                     $farmMovDet->save();
                     $msDetalles->push($farmMovDet);
                     break;
@@ -131,7 +132,8 @@ class MovSalida extends FarmMovimiento
                     //$saldo->save();
 
                     $farmMovDet->Cantidad         = $cantidadActual;
-                    $farmMovDet->Total            = $cantidadActual * $saldo->Precio;
+                    $farmMovDet->Total            = $cantidadActual * $farmMovDet->Precio;
+                    $farmMovDet->TotalSaldo       = $cantidadActual * $saldo->Precio;
                     $farmMovDet->save();
                     $msDetalles->push($farmMovDet);
                 }

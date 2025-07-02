@@ -91,16 +91,16 @@ class FixRegistroSanitarioController extends Controller
             }
 
             //tiene registros con S/R TENIENDO REGISTRO SANITARIO
-            $sr_movs = $query->where('RegistroSanitario', 'S/R')->get();
-            $ing = $inputs->where('RegistroSanitario', $raw->RegistroSanitario)->sum('Cantidad');
-            $sal = $outputs->where('RegistroSanitario', $raw->RegistroSanitario)->sum('Cantidad');
-            if ($sr_movs->count() > 0 && ($ing - $sal) < 0) {
-                // dd($raw->RegistroSanitario, 'Tiene registros con S/R teniendo registro sanitario', $sr_movs->toArray());
-                $query->where('RegistroSanitario', 'S/R')
-                    ->update(['RegistroSanitario' => $raw->RegistroSanitario]);
-                $witoutOut++;
-                continue;
-            }
+            // $sr_movs = $query->where('RegistroSanitario', 'S/R')->get();
+            // $ing = $inputs->where('RegistroSanitario', $raw->RegistroSanitario)->sum('Cantidad');
+            // $sal = $outputs->where('RegistroSanitario', $raw->RegistroSanitario)->sum('Cantidad');
+            // if ($sr_movs->count() > 0 && ($ing - $sal) < 0) {
+            //     // dd($raw->RegistroSanitario, 'Tiene registros con S/R teniendo registro sanitario', $sr_movs->toArray());
+            //     $query->where('RegistroSanitario', 'S/R')
+            //         ->update(['RegistroSanitario' => $raw->RegistroSanitario]);
+            //     $witoutOut++;
+            //     continue;
+            // }
         }
         dd($witoutOut, $total);
 
