@@ -55,6 +55,7 @@ class Consultorio  extends ModelSIGH
         'IdsFarmacia',
         'RupturaAdscripcion',
         'GeneraRecetaDU',
+        'NoPermiteDerivar',
         'TopicoAmbulatorio',
 
         'GeneraOrdenTerapia',
@@ -95,6 +96,7 @@ class Consultorio  extends ModelSIGH
         'HisProgramas' => 'boolean',
         'RupturaAdscripcion' => 'boolean',
         'GeneraRecetaDU' => 'boolean',
+        'NoPermiteDerivar' => 'boolean',
         'TopicoAmbulatorio' => 'boolean',
 
         'GeneraOrdenTerapia' => 'boolean',
@@ -145,7 +147,7 @@ class Consultorio  extends ModelSIGH
     public function saveData($request)
     {
         $this->IdServicio = $request->IdServicio;
-        $this->IdTipoServicio = $this->servicio->IdTipoServicio;
+        $this->IdTipoServicio = $request->IdTipoServicio;
                        //SE CAMBIO DE 'Servicio' a 'servicio' en la relación pues no dejaba guardar
         $this->Nombre = $request->Nombre;
         $this->Codigo = $request->Codigo;
@@ -180,6 +182,7 @@ class Consultorio  extends ModelSIGH
         $this->IdsFarmacia = $this->getFarmacias($request->Farmacias);
         $this->RupturaAdscripcion = $request->RupturaAdscripcion;
         $this->GeneraRecetaDU = $request->GeneraRecetaDU;
+        $this->NoPermiteDerivar = $request->NoPermiteDerivar;
         $this->TopicoAmbulatorio = $request->TopicoAmbulatorio;
 
         $this->GeneraOrdenTerapia = $request->GeneraOrdenTerapia;

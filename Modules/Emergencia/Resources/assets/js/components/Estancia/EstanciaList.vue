@@ -6,7 +6,7 @@
 
             <v-btn icon small class="ml-1"
                 @click="clickCrud()"
-                v-if="_showBtnCreate"
+                v-if="!$canItem('DerivarServicios', 'Agregar') && _showBtnCreate && estanciaActual.NoPermiteDerivar === false"
             >
                 <v-icon color="primary">mdi-plus</v-icon>
             </v-btn>

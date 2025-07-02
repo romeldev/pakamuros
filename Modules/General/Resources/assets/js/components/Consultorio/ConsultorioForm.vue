@@ -236,6 +236,17 @@
                                                     :readonly="readonly"
                                                 ></v-checkbox>
                                             </v-col>
+                                                  <v-col cols="12" class="py-0">
+                                                <v-checkbox dense
+                                                    class="custom-checkbox"
+                                                    label="No Permite Derivar"
+                                                    v-model="form.NoPermiteDerivar"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('NoPermiteDerivar')"
+                                                    :error-messages="form.errors.get('NoPermiteDerivar')"
+                                                    :readonly="readonly"
+                                                ></v-checkbox>
+                                            </v-col>
                                             <!-- FARMACIAS -->
                                             <v-col cols="12">
                                                 <Farmacia
@@ -596,6 +607,7 @@ export default {
                 TopicoAmbulatorio: false,
                 Farmacias: [],
                 GeneraRecetaDU: false,
+                NoPermiteDerivar: false,
                 VigenciaReceta: 1,
                 EsAnatomiaPatologica: null,
                 GeneraCitaRefcon: false

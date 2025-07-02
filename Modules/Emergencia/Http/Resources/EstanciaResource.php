@@ -34,6 +34,7 @@ class EstanciaResource extends JsonResource
 
             // RELACIONES
             'Servicio' => $this->Servicio->Nombre,
+            'NoPermiteDerivar' => $this->Servicio->NoPermiteDerivar,
             'Diagnostico' => optional($this->Diagnostico)->Descripcion,
             'CodigoDiagnostico' => optional($this->Diagnostico)->CodigoCIE10,
             'IdTipoServicio' => $this->Servicio->IdTipoServicio,
