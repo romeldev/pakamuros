@@ -70,7 +70,7 @@
                 <!-- IdDestino -->
                 <v-col cols="12" sm="6">
                     <v-autocomplete dense rows="2" outlined
-                        :items="meta.destinosAtencion"
+                        :items="destinosAtencion"
                         label="Destino"
                         v-model="form.IdDestino"
                         hide-details="auto"
@@ -112,6 +112,7 @@
                         hide-details="auto"
                         :error="form.errors.has('NroActaDef')"
                         :error-messages="form.errors.get('NroActaDef')"
+                        :disabled="!esDestinoMorgue"
                         :readonly="readonly || !registraAlta"
                     ></v-text-field>
                 </v-col>
@@ -277,7 +278,7 @@ export default {
             //evoluciones: state => state.emergencia.atencion.evoluciones || [],
             alta: state => state.emergencia.atencion.alta,
             estanciaActual: state => state.emergencia.atencion.estanciaActual,
-            estanciasEmerH: state => state.emergencia.atencion.atencion.EmerHosp?.Estancias,
+            estanciasEmerH: state => state.emergencia.atencion.emerHospi?.Estancias
         }),
 
         ...mapGetters({
@@ -297,6 +298,10 @@ export default {
                 return this.form.IdTipo == 6 ? 'REVERTIR TRANSFERENCIA' : 'REVERTIR ALTA'
             }
             
+        },
+
+        destinosAtencion(){
+            return this.meta.destinosAtencion.filter(item => item.IdTipoServicio == this.estanciaActual.IdTipoServicio)
         },
          
         recibidoHospi(){
@@ -319,8 +324,11 @@ export default {
             return this.estanciaActual.IdTipoServicio === 3
         },
 
-        enfermedadActual(){
-
+        esDestinoMorgue(){
+            const destino =  this.destinosAtencion.find(item => item.value == this.form.IdDestino)
+            const esMorgue = destino?.Codigo.trim() == 'M'
+            if(!esMorgue) this.form.NroActaDef = null
+            return esMorgue
         }
 
     },
@@ -332,7 +340,7 @@ export default {
             handler(value) {
                 this.form.reset()
                 if(value) {
-                    console.log('actualiza alta form', value)
+                    //console.log('actualiza alta form', value)
                     this.form.fill(value)
                 }else {
                     // console.log('calcular los datos por defaul del alta')
