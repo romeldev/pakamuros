@@ -2,7 +2,7 @@
     <v-card elevation="0" :max-width="maxWidth" scrollable persistent :fullscreen="$vuetify.breakpoint.smAndDown">
         <v-card-title>
             <v-icon left >mdi-account-search</v-icon>
-            Buscar Atención
+            BUSCAR ATENCIÓN
             <v-spacer></v-spacer>
             <v-btn dark fab x-small color="error" @click="closeEvent()">
                 <v-icon >mdi-close</v-icon>
@@ -120,7 +120,7 @@ export default {
                 value: "IdCuentaAtencion",
             },
             { text: "Fecha Ingreso", value: "FechaHoraIngreso", align: 'center' },
-            { text: "F. Financiamiento", value: "FuenteFinanciamiento", align: 'center' },
+            { text: "Financiamiento", value: "FuenteFinanciamiento", align: 'center' },
             { text: "Estado", value: "EstadoCuenta", align: 'center' },
             { text: "Consultorio", value: "ServicioIngreso" },
             { text: "P. de la Salud", value: "MedicoIngreso" },

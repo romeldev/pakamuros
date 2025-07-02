@@ -13,7 +13,7 @@ class CreateEnfEscalaTable extends Migration
      * @return void
      */
     public function up()
-    {
+    {   if (!Schema::hasTable('EnfEscala')) {
         Schema::create('EnfEscala', function (Blueprint $table) {
             $table->id('Id');
             $table->string('Codigo');
@@ -24,15 +24,15 @@ class CreateEnfEscalaTable extends Migration
         DB::table('EnfEscala')->insert([
             ['Codigo' => 'EvaRC', 'Descripcion' => 'Evaluación para Riesgos de Caídas'],//1
             ['Codigo' => 'EvaUPP', 'Descripcion' => 'Evaluación para UPP'],//2
-            ['Codigo' => 'ValRA', 'Descripcion' => 'Valoración de Escala Aldrete'],//3
-            ['Codigo' => 'ValDE', 'Descripcion' => 'Valoración de Escala BPS'],//4
-            ['Codigo' => 'EvaNC', 'Descripcion' => 'Evaluación para Escala de Glasgow'],//5
+            ['Codigo' => 'ValEA', 'Descripcion' => 'Valoración de Escala Aldrete'],//3
+            ['Codigo' => 'ValBPS', 'Descripcion' => 'Valoración de Escala BPS'],//4
+            ['Codigo' => 'EvaEG', 'Descripcion' => 'Evaluación para Escala de Glasgow'],//5
 
             ['Codigo' => 'EvaES', 'Descripcion' => 'Evaluación para Escala de Steward'],//6
-            ['Codigo' => 'EvaEA', 'Descripcion' => 'Evaluación para Test de Apgar'],//7
-            ['Codigo' => 'ValES', 'Descripcion' => 'Valoración de Test de Silverman'],//8
+            ['Codigo' => 'EvaTA', 'Descripcion' => 'Evaluación para Test de Apgar'],//7
+            ['Codigo' => 'ValTS', 'Descripcion' => 'Valoración de Test de Silverman'],//8
 
-            ['Codigo' => 'ValES', 'Descripcion' => 'Valoración de Test de Capurro'],//9
+            ['Codigo' => 'ValTC', 'Descripcion' => 'Valoración de Test de Capurro'],//9
 
             ['Codigo' => 'ValEC', 'Descripcion' => 'Valoración de Escala de ECOG'],//10
             ['Codigo' => 'ValEB', 'Descripcion' => 'Valoración de Escala de Bromage'],//11
@@ -42,10 +42,11 @@ class CreateEnfEscalaTable extends Migration
             ['Codigo' => 'EvaEAV', 'Descripcion' => 'Evaluación para Escala Análoga Visual'],//14
             ['Codigo' => 'EvaFEM', 'Descripcion' => 'Evaluación para Flebitis'],//15
             ['Codigo' => 'ValLPU', 'Descripcion' => 'Valoración de Riesgos de LPP en UCI'],//16
-            ['Codigo' => 'ValLPU', 'Descripcion' => 'Valoración de Dolor - Premature Infant Pain Profile'],//17
+            ['Codigo' => 'ValPIP', 'Descripcion' => 'Valoración de Dolor - Premature Infant Pain Profile'],//17
             ['Codigo' => 'EvaETI', 'Descripcion' => 'Evaluación para Escala TISS-28'],//18
 
         ]);
+        }
     }
 
     public function down()

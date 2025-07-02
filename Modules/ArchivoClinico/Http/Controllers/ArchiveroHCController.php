@@ -18,24 +18,15 @@ class ArchiveroHCController extends Controller
     public function index(Request $request)
     {   
         $data = ArchiveroServicio::with(['empleado:IdEmpleado,ApellidoPaterno,ApellidoMaterno,Nombres,DNI'])
-                                   ->when($request->DNI, function($q, $value){
-                                        $q->whereHas('empleado',function($q) use ($value){
-                                            $q->where('DNI','LIKE',"%$value%");
-                                        });
-                                   })
-                                   ->when($request->ApellidoPaterno, function($q, $value){
-                                        $q->whereHas('empleado',function($q) use ($value){
-                                            $q->where('ApellidoPaterno','LIKE',"%$value%");
+                                    ->when($request->BuscarPor == 'NroDocumento' && $request->BuscarTexto, function ($query) use ($request) {
+                                        return $query->whereHas('empleado', function ($query) use ($request) {
+                                            return $query->where('DNI', $request->BuscarTexto);
                                         });
                                     })
-                                    ->when($request->ApellidoMaterno, function($q, $value){
-                                        $q->whereHas('empleado',function($q) use ($value){
-                                            $q->where('ApellidoMaterno','LIKE',"%$value%");
-                                        });
-                                    })
-                                    ->when($request->Nombres, function($q, $value){
-                                        $q->whereHas('empleado',function($q) use ($value){
-                                            $q->where('Nombres','LIKE',"%$value%");
+                                    ->when($request->BuscarPor == 'ApellidosNombres' && $request->BuscarTexto, function ($query) use ($request) {
+                                        return $query->whereHas('empleado', function ($query) use ($request) {
+                                            $ApellidosNombres = str_replace(" ", "", $request->BuscarTexto);
+                                            return $query->whereRaw("CONCAT(Empleados.ApellidoPaterno, Empleados.ApellidoMaterno, Empleados.Nombres) like '%$ApellidosNombres%'");
                                         });
                                     })
                                     ->select('IdEmpleado')

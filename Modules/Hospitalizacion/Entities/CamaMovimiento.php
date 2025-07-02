@@ -22,9 +22,9 @@ class CamaMovimiento extends Model
     protected $casts = [
         'idMovimiento'              => 'integer',
         'idCama'                    => 'integer',
-        'idServicio'                => 'boolean',
-        'FechaIngreso'              => 'date',
-        'FechaSalida'               => 'date',
+        'idServicio'                => 'integer',
+        'FechaIngreso'              => 'datetime',
+        'FechaSalida'               => 'datetime',
     ];
 
     public function cama()
@@ -36,5 +36,9 @@ class CamaMovimiento extends Model
     {
          $camaMovimiento = CamaMovimiento::create($data);
          return $camaMovimiento;
+    }
+    public function servicio()
+    {
+        return $this->belongsTo(Servicio::class, 'idServicio', 'IdServicio');
     }
 }

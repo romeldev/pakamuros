@@ -722,7 +722,7 @@ function digemid_scrap($registro_sanitario)
     $bin = base_path('bin/digemid/digemid');
     $host = Parametro::findKey('FARMACIA.ApiScrapingDigemid');
 
-    $comando = "{$bin} --numero=$registro_sanitario --host=$host";
+    $comando = "{$bin} --numero=$registro_sanitario -h=$host";
 
     exec($comando, $salida, $resultado);
 

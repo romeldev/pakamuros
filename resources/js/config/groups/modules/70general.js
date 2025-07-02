@@ -61,6 +61,20 @@ export default {
             clave:"CatalogoEspecialidades",
         },
         {
+            icon: "mdi-bunk-bed",
+            title: "Tipo de Cama",
+            to: { name: "common.tipocama" },
+            clave: "Especialidades",
+        },
+        {
+            icon: "mdi-bed",
+            // icon: "mdi-checkbox-blank-circle-outline",
+            // icon: "mdi-check-bold",
+            title: "Gestión Camas",
+            to: { name: "common.camas" },
+            clave: "Especialidades",
+        },
+        {
             icon: "mdi-format-paragraph",
             title: "Parámetros",
             to: { name: "general.parametros" },

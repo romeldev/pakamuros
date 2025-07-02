@@ -28,13 +28,13 @@ export default {
             to: { name: "hospitalizacion.enfermeria" },
             clave: "EnfermeriaHospitalizacion",
         },
-        {
-            icon: "mdi-bed",
-            // icon: "mdi-checkbox-blank-circle-outline",
-            // icon: "mdi-check-bold",
-            title: "Camas",
-            to: { name: "hospitalizacion.camas" },
-            clave: "CamasHospitalizacion",
-        },
+        // {
+        //     icon: "mdi-bed",
+        //     // icon: "mdi-checkbox-blank-circle-outline",
+        //     // icon: "mdi-check-bold",
+        //     title: "Camas",
+        //     to: { name: "hospitalizacion.camas" },
+        //     clave: "CamasHospitalizacion",
+        // },
     ],
 };

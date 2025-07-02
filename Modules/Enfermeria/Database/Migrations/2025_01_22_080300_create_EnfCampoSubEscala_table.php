@@ -13,7 +13,7 @@ class CreateEnfCampoSubEscalaTable extends Migration
      * @return void
      */
     public function up()
-    {
+    {   if (!Schema::hasTable('EnfCampoSubEscala')) {
         Schema::create('EnfCampoSubEscala', function (Blueprint $table) {
             $table->id('IdCampo');
             $table->string('Descripcion');
@@ -175,6 +175,7 @@ class CreateEnfCampoSubEscalaTable extends Migration
             ['Descripcion' => 'En UCI - INTERVENCONES ESPECÍFICAS', 'Idsubescala' => 20], //97
             ['Descripcion' => 'Fuera de UCI - INTERVENCONES ESPECÍFICAS', 'Idsubescala' => 20], //98
         ]);
+        }
     }
 
     public function down()

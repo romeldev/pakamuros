@@ -1,6 +1,6 @@
 <template>
 
-    <v-card flat class="mt-n4 mx-0 px-0" style="width: 100%">
+    <v-card flat class="mt-0 mx-0 px-0" style="width: 100%">
         <div class="full-width-bottom-nav">
             <v-bottom-navigation v-model="tab" color="primary" class="elevation-2 mx-0 px-0">
             <template v-for="(item, index) in filteredNavigationItems">
