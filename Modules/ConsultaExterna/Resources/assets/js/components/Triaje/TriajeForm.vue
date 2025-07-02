@@ -65,41 +65,17 @@
                         <!-- <br> -->
                         <div v-if="paciente.Sexo !== 'Masculino' " class="mt-n3">
 
-                            <div v-if="paciente.IdCondicionMaterna !== 2">
-                                <label class="grey--text">¿Es gestante?</label>
-                                <div class="d-flex align-center">
-                                    <div class="form-check mr-4">
-                                    <input
-                                        class="form-check-input"
-                                        :disabled="isdisabled"
-                                        type="radio"
-                                        v-model="form.CondicionMaterna"
-                                        id="flexRadioDefault1"
-                                        value="1"
-                                    />
-                                    <label class="form-check-label" for="flexRadioDefault1">
-                                        Sí
-                                    </label>
-                                    </div>
-
-                                    <div class="form-check">
-                                    <input
-                                        class="form-check-input"
-                                        :disabled="isdisabled"
-                                        type="radio"
-                                        v-model="form.CondicionMaterna"
-                                        id="flexRadioDefault2"
-                                        value="0"
-                                    />
-                                    <label class="form-check-label" for="flexRadioDefault2">
-                                        No
-                                    </label>
-                                    </div>
-                                </div>
-                                </div>
-
+                            <div v-if="atencion.IdAtencion != null && atencion.IdCondicionAlta == null" class="text-center">
+                                <v-alert type="error" dense text class="mb-4">
+                                    <b>ACTUALIZAR CONDICIÓN MATERNA</b>
+                                </v-alert>
+                                <PacienteCondicionMaterna :iconSize="40" :required="paciente.IdTipoSexo == 2"
+                                    :IdPaciente="paciente.IdPaciente" :Name="paciente.ApellidosNombres" 
+                                    :IdCondicionMaterna.sync="paciente.IdCondicionMaterna" ref="PacienteCondicionMaterna" 
+                                    @updated="handleCondicionMaternaUpdated"
+                                />
+                            </div>
                         </div>
-
                     </v-col>
 
                     <v-col cols="12" sm="7" class="mt-2">
@@ -277,6 +253,11 @@
                 <v-alert dense outlined type="error" v-if="this.form.errors.has('message')" icon="mdi-alert">
                     {{ this.form.errors.get('message') }}
                 </v-alert>
+                <div v-if="atencion.FechaEgreso != null" class="text-center mt-1">
+                                <v-alert type="warning" dense text>
+                                    <b>NO SE PUEDES HACER ESTA ACCIÓN. PACIENTE CON EGRESO</b>
+                                </v-alert>
+                        </div>
 
                 <v-spacer></v-spacer>
                 <v-btn color="primary"
@@ -289,13 +270,13 @@
                     @click="onSubmit()"
                     v-if="action=='edit'"
                     :loading="saving"
-                    :disabled="loadingForm"
+                    :disabled="loadingForm || atencion.FechaEgreso != null"
                 >Actualizar</v-btn>
                 <v-btn color="error"
                     @click="onSubmit()"
                     v-if="action=='delete'"
                     :loading="saving"
-                    :disabled="loadingForm"
+                    :disabled="loadingForm || atencion.IdCondicionAlta != null"
                 >Eliminar</v-btn>
             </v-card-actions>
         </v-card>
@@ -306,7 +287,7 @@
 import BuscarCuenta from './BuscarCuenta.vue'
 import InfoPaciente from './InfoPaciente.vue'
 import InfoAtencion from './InfoAtencion.vue'
-
+import PacienteCondicionMaterna from '@moduleArchivo/components/Paciente/PacienteCondicionMaterna.vue'
 
 
 
@@ -317,6 +298,7 @@ export default {
         InfoPaciente,
         BuscarCuenta,
         InfoAtencion,
+        PacienteCondicionMaterna
     },
 
     data() {
@@ -382,14 +364,11 @@ export default {
 
     computed: {
         readonly() {
-            return ['delete', 'show'].includes(this.action)
+            return ['delete', 'show'].includes(this.action) || this.atencion.FechaEgreso != null
         },
         clearable() {
-            return ['create', 'edit'].includes(this.action)
+            return ['create', 'edit'].includes(this.action) && this.atencion.FechaEgreso == null
         },
-    // esmasculino() {
-    //   return this.paciente.Sexo === 'Masculino';
-    // },
     condicionMaternaModel() {
         if (this.action === 'create') {
             return this.paciente.IdCondicionMaterna;
@@ -551,7 +530,15 @@ export default {
             this.atencion = {}
             this.paciente = {}
         },
-
+        handleCondicionMaternaUpdated(data) {
+            // Actualizar el formulario padre
+            // this.cargarRegistro();
+            
+            // Si necesitas resetear algo específico en el hijo:
+            if (this.$refs.PacienteCondicionMaterna) {
+                this.$refs.PacienteCondicionMaterna.form.reset();
+            }
+        },
         async openForm({action='create', item=null, index=null}){
             this.form.clear()
             this.form.reset()
@@ -659,6 +646,7 @@ export default {
 
         async onSubmit() {
             this.form.Filiacion = this.esAtencionSis? this.atencion.Filiacion: null
+            this.form.IdCondicionMaterna = this.paciente.IdCondicionMaterna; // Asegúrate de incluir esto
             // this.form.Filiacion.FechaCaducidad = '2024-01-14'
             try {
 
@@ -683,14 +671,23 @@ export default {
                 }
                 this.closeForm()
             } catch (error) {
-                this.form.errors.has('TriajeFecha') && this.$toast('warning', this.form.errors.get('TriajeFecha'))
-                this.form.errors.has('IdAtencion') && this.$toast('warning', this.form.errors.get('IdAtencion'))
-                if(error.response && error.response.status!=422){
-                    this.$toast('error', error.message)
+                    // Manejar errores de validación
+                    if (error.response && error.response.status === 422) {
+                        const errors = error.response.data.errors;
+                        if (errors.IdCondicionMaterna) {
+                            this.$toast('warning', errors.IdCondicionMaterna[0], {
+                                timeout: 5000,  // Duración de 5 segundos (5000ms)
+                            });
+                        }
+                        // Manejar otros errores...
+                        this.form.errors.has('TriajeFecha') && this.$toast('warning', this.form.errors.get('TriajeFecha'));
+                        this.form.errors.has('IdAtencion') && this.$toast('warning', this.form.errors.get('IdAtencion'));
+                    } else if (error.response && error.response.status!=422) {
+                        this.$toast('error', error.message);
+                    }
+                } finally {
+                    this.saving = false
                 }
-            } finally {
-                this.saving = false
-            }
         },
 
         async getMeta() {

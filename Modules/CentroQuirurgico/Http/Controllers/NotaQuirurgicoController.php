@@ -223,4 +223,23 @@ class NotaQuirurgicoController extends Controller
             return response()->json(['message' => 'No se encontró el reporte de anestesiología para esta atención'], 404);
         }
     }
+    public function obtenerultimafecha_apertura($idAtencion)
+    {
+        // Verifica si se pasó el IdAtencion
+        // if (is_null($idAtencion)) {
+        //     return response()->json(['error' => 'IdAtencion no está definido.'], 400);
+        // }
+
+        $IdcuentaatencionE = DB::connection('sigh')->table('AtencionesEmerHosp')
+            ->where('IdcuentaatencionH', $idAtencion)
+            ->value('IdcuentaatencionE');
+        $valor = $IdcuentaatencionE !== null ? $IdcuentaatencionE : $idAtencion;
+        $notaDiag = NotaQuirurgico::where('idAtencion', $valor)
+            ->orderBy('FechaCierre', 'desc')
+            ->first();
+        if (!$notaDiag) {
+            return response()->json(['message' => 'No hay notas de enfermería previas. Puede crear una nueva nota.'], 200);
+        }
+        return response()->json($notaDiag);
+    }
 }

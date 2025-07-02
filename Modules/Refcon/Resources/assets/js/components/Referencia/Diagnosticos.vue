@@ -16,7 +16,12 @@
                 disable-sort
                 hide-default-footer
             >
+                <template v-slot:[`item.Codigo`]="{ item, index }" >
+                    {{ item.Codigo }}
+                    <error-message class="ml-2" :message="form.errors.get(`Diagnosticos.${index}.Codigo`)"></error-message>
+                </template>    
                 <template v-slot:[`item.CodigoTipoDx`]="{ item, index }" >
+                    
                     <select
                         :disabled="readonly"
                         v-model="item.CodigoTipoDx"
@@ -89,15 +94,15 @@ export default {
         },
 
         handleBuscarDiagnostico({item}) {
-            const itemFound = this.form.Diagnosticos.find(x => x.Codigo === item.CodigoSinPto)
+            const itemFound = this.form.Diagnosticos.find(x => x.Codigo === item.CodigoHis)
 
             if(itemFound) {
-                this.$toast('warning', `El diagnóstico <b>${itemFound.Ciex}</b> ya está agregado.`)
+                this.$toast('warning', `El diagnóstico <b>${itemFound.Codigo}</b> ya está agregado.`)
                 return
             }
 
             this.form.Diagnosticos.push({
-                Codigo: item.CodigoSinPto,
+                Codigo: item.CodigoHis,
                 Descripcion: item.Descripcion,
                 IdTipoDx: null,
             })
@@ -107,13 +112,12 @@ export default {
         removeItem(item) {
 
             // verificar si el diagnostico no esta usando en un tratamiento
-            const medicamentoFound = this.form.Tratamientos.find(x => x.CodigoDx === item.Ciex)
+            const medicamentoFound = this.form.Tratamientos.find(x => x.CodigoDx === item.Codigo)
             if(medicamentoFound) {
-                this.$toast('warning', `El diagnóstico <b>${item.Ciex}</b> está siendo usado en un tratamiento.`)
+                this.$toast('warning', `El diagnóstico <b>${item.Codigo}</b> está siendo usado en un tratamiento.`)
                 return
             }
-
-            const index = this.form.Diagnosticos.findIndex(x => x.Ciex === item.Ciex)
+            const index = this.form.Diagnosticos.findIndex(x => x.Codigo === item.Codigo)
             this.form.Diagnosticos.splice(index, 1)
         }
     }

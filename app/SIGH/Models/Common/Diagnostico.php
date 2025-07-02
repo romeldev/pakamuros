@@ -5,6 +5,7 @@ namespace App\SIGH\Models\Common;
 use App\Models\ModelSIGH;
 use App\SIGH\Models\Maestra\Edad;
 use Modules\Common\Models\TipoDiagnostico;
+use Modules\His\Models\ActividadHis;
 use Modules\His\Models\HisTipoActividad;
 
 class Diagnostico extends ModelSIGH {
@@ -41,7 +42,8 @@ class Diagnostico extends ModelSIGH {
         'ValidadoEdad',
         'CodigoSinPto',
         'IdTipoActividad',
-        'PerCapita'
+        'PerCapita',
+        'CodigoHis',
     ];
 
     protected $casts = [
@@ -85,6 +87,11 @@ class Diagnostico extends ModelSIGH {
     public function tipoActividad()
     {
         return $this->belongsTo(HisTipoActividad::class, 'IdTipoActividad', 'Id')->withDefault();
+    }
+
+    public function actividadHis()
+    {
+        return $this->hasOne(ActividadHis::class, 'Codigo', 'CodigoHis');
     }
 
     public function validarSexoYEdad($IdTipoSexo, $IdTipoEdad, $Edad)
@@ -166,6 +173,7 @@ class Diagnostico extends ModelSIGH {
         $this->Validado = $request->Validado;
         $this->IdTipoActividad = $request->IdTipoActividad;
         $this->PerCapita = $request->PerCapita;
+        $this->CodigoHis = $request->CodigoHis;
         $this->save();
         // dd('dx', $this->toArray());
         return $this;

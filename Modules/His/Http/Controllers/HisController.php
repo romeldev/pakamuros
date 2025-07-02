@@ -17,6 +17,7 @@ use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Facturacion\CatalogoServicio;
 use App\SIGH\Models\Maestra\TipoServicio;
+use Modules\His\Http\Requests\HisAllRequest;
 use Modules\His\Http\Requests\HisDestroyRequest;
 use Modules\His\Http\Requests\HisRequest;
 use Modules\His\Http\Resources\ActividadResource;
@@ -24,6 +25,7 @@ use Modules\His\Http\Resources\BuscarAtencionResource;
 use Modules\His\Http\Resources\DetalleHisResource;
 use Modules\His\Http\Resources\HisResource;
 use Modules\His\Models\AtencionHis;
+use Modules\His\Models\HisSend;
 
 class HisController extends Controller
 {
@@ -71,14 +73,13 @@ class HisController extends Controller
                                     $query->where('IdCitaMinsa', request()->BuscarTexto);
                                 })
                                 ->when($fechaInicio, function($query) use($fechaInicio){
-                                    $query->whereDate('FechaIngreso','>=', $fechaInicio)
+                                    $query->whereDate('FechaIngreso','>=', $fechaInicio->format('Y-m-d'))
                                     ->whereTime('HoraIngreso','>=', $fechaInicio->format('H:i'));
                                 })
                                 ->when($fechaFin, function($query) use($fechaFin){
-                                    $query->whereDate('FechaIngreso','<=', $fechaFin)
+                                    $query->whereDate('FechaIngreso','<=', $fechaFin->format('Y-m-d'))
                                     ->whereTime('HoraIngreso','<=', $fechaFin->format('H:i'));
                                 })
-                                //->whereRaw("CONCAT(CONVERT(VARCHAR, FechaIngreso, 23), ' ', HoraIngreso) BETWEEN ? And ?", [$fechaInicio->format('Y-m-d H:i'), $fechaFin->format('Y-m-d H:i')])
                                 ->orderBy('FechaIngreso','desc')
                                 ->orderBy('HoraIngreso','desc')
                                 ->paginate($request->itemsPerPage);
@@ -90,9 +91,10 @@ class HisController extends Controller
     {   
         DB::beginTransaction();
         try {
-            $data = (new HisAtencion())->saveHis($request);
+            $his = (new HisAtencion())->saveHis($request);
+            Auditoria::Agregar( auth()->id(), Auditoria::AGREGAR, $his->Id, $his->getTable(), deviceName(), $his->load(['Diagnosticos','Procedimientos'])->toArray() );
             DB::commit();
-            return new HisResource($data);
+            return new HisResource($his);
         } catch (\Exception $e) {
             DB::rollBack();
             return response()->json($e,500);
@@ -100,12 +102,19 @@ class HisController extends Controller
         
     }
 
-    public function update(HisRequest $request ,HisAtencion $his)
+    public function update(HisRequest $request ,HisSend $his)
     {
         DB::beginTransaction();
         try {
-            $a = Auditoria::Agregar( auth()->id(), Auditoria::MODIFICAR, $his->Id, $his->getTable(), deviceName(), $his->load(['Diagnosticos','Procedimientos'])->toArray() );
             $data = $his->saveHis($request);
+            if($request->Accion == HisAtencion::ACCION_ACTUALIZAR){
+                $response = (new HisMinsaController)->update($his);
+                if(!$response['success']){
+                    DB::rollBack();
+                    return response()->json($response);
+                }
+            }
+            Auditoria::Agregar( auth()->id(), Auditoria::MODIFICAR, $his->Id, $his->getTable(), deviceName(), $his->load(['Diagnosticos','Procedimientos'])->toArray() );
             DB::commit();
             return new HisResource($data);
         } catch (\Exception $e) {
@@ -115,16 +124,16 @@ class HisController extends Controller
     }
 
 
-    public function registrar(Request $request){
+    public function registrar(HisAllRequest $request){
 
         $data = $request->all();
         DB::beginTransaction();
         try{
-            if (!$this->validaAcceso($request[0]['IdMedicoIngreso'])) {
+            if (!$this->validaAcceso($data['registros'][0]['IdMedico'])) {
                 return ['message' => false];
             }
-            foreach ($data as $data) {
-                (new HisAtencion())->saveHis($data, true);
+            foreach ($data['registros'] as $data) {
+                (new HisAtencion())->saveHis((object)$data);
             }
             DB::commit();
             return ['message' => True];
@@ -172,20 +181,20 @@ class HisController extends Controller
                 'Paciente.DistritoProcedencia.Provincia.Departamento',
                 'Paciente.Etnia',
                 'AtencionDiagnosticos.Diagnostico',
-                'AtencionDiagnosticos.Diagnostico.TipoActividad',
+                'AtencionDiagnosticos.Diagnostico.ActividadHis',
                 'AtencionDiagnosticos.HisLab',
                 'AtencionDiagnosticos.HisLab2',
                 'AtencionDiagnosticos.HisLab3',
                 'AtencionDiagnosticos.SubClasificacionDx',
 
                 'Procedimientos.Producto',
-                'Procedimientos.Producto.TipoActividad',
+                'Procedimientos.Producto.ActividadHis',
                 'Procedimientos.HisLab',
                 'Procedimientos.HisLab2',
                 'Procedimientos.HisLab3',
 
                 'OtrasActividades.Producto',
-                'OtrasActividades.Producto.TipoActividad',
+                'OtrasActividades.Producto.ActividadHis',
                 'OtrasActividades.HisLab',
                 'OtrasActividades.HisLab2',
                 'OtrasActividades.HisLab3',
@@ -208,17 +217,20 @@ class HisController extends Controller
                 'Paciente.DistritoProcedencia.Provincia.Departamento',
                 'Paciente.Etnia',
                 'AtencionDiagnosticos.Diagnostico',
+                'AtencionDiagnosticos.Diagnostico.ActividadHis',
                 'AtencionDiagnosticos.HisLab',
                 'AtencionDiagnosticos.HisLab2',
                 'AtencionDiagnosticos.HisLab3',
                 'AtencionDiagnosticos.SubClasificacionDx',
 
                 'Procedimientos.Producto',
+                'Procedimientos.Producto.ActividadHis',
                 'Procedimientos.HisLab',
                 'Procedimientos.HisLab2',
                 'Procedimientos.HisLab3',
 
                 'OtrasActividades.Producto',
+                'OtrasActividades.Producto.ActividadHis',
                 'OtrasActividades.HisLab',
                 'OtrasActividades.HisLab2',
                 'OtrasActividades.HisLab3',
@@ -310,8 +322,8 @@ class HisController extends Controller
         //return $view;
     }
 
-    public function actividades(Request $request){
-        $data = CatalogoServicio::where('IdTipoActividad','<>', null)
+    public function searchProcedimiento(Request $request){
+        $data = CatalogoServicio::where('CodigoHis','<>', null)
                                     //->where('EsCPT', 1)
                                     ->where('idEstado',1)
                                     ->where(function ($q) use ($request) {

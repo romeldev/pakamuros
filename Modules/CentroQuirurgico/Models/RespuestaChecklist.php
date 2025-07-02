@@ -37,6 +37,10 @@ class RespuestaChecklist extends ModelBase
     {
         return $this->belongsTo(ItemChecklist::class, 'IdItem', 'IdItem')->withDefault();
     }
+      public function respuestChecklist()
+    {
+        return $this->hasOne(SOPSolicitud::class, 'id', 'IdSolicitud')->withDefault();
+    }
 
 
 

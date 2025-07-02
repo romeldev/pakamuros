@@ -21,7 +21,7 @@ class NotaQuirurgico extends ModelBase
 
     protected $fillable = [
         'IdAtencion',
-        'IdReporteAnestesiologo',
+        // 'IdReporteAnestesiologo',
         'IdResponsable',
         'FechaApertura',
         'FechaCierre',
@@ -30,13 +30,15 @@ class NotaQuirurgico extends ModelBase
         'CierreFinal',
         'Apreciacion',
         'PlanPreanestesica',
+        'IdProgramacion'
 
     ];
 
     protected $casts = [
         'IdAtencion' => 'integer',
-        'IdReporteAnestesiologo' => 'integer',
+        //  'IdReporteAnestesiologo' => 'integer',
         'IdResponsable' => 'integer',
+        'IdProgramacion' => 'integer',
         'FechaApertura' => 'datetime',
         'FechaCierre' => 'datetime',
     ];
@@ -44,6 +46,10 @@ class NotaQuirurgico extends ModelBase
     public function atencion()
     {
         return $this->belongsTo(Atencion::class, 'IdAtencion', 'IdAtencion');
+    }
+    public function programacion()
+    {
+        return $this->belongsTo(Programacion::class, 'IdProgramacion', 'IdProgramacion');
     }
 
     public function usuario()
@@ -63,105 +69,50 @@ class NotaQuirurgico extends ModelBase
     {
         return $this->hasMany(Estancia::class, 'IdAtencion', 'IdAtencion');
     }
-    // public function reporteAnestesiologo()
-    // {
-    //     return $this->belongsTo(ReporteAnestesiologo::class, 'IdReporteAnestesiologo', 'IdReporteAnestesiologo');
-    // }
     public function reporteAnestesiologo()
     {
         return $this->hasOne(ReporteAnestesiologo::class, 'IdReporteAnestesiologo');
     }
 
-
-
-
-
     // public function saveData($request)
     // {
-        
+    //   //  dd($request->all());
+    //     $fechaApertura = $request->FechaApertura ." " .$request->HoraApertura;
     //     if (!$this->IdNota) {
     //         $this->IdAtencion = $request->IdAtencion;
-
-    //         // Obtener el IdReporteAnestesiologo si no viene en la petición
-    //         if (!$request->IdReporteAnestesiologo) {
-    //             $reporteAnestesiologico = ReporteAnestesiologo::whereHas('programacion', function ($query) use ($request) {
-    //                 $query->where('IdAtencion', $request->IdAtencion);
-    //             })->first();
-    //             if ($reporteAnestesiologico) {
-    //                 $this->IdReporteAnestesiologo = $reporteAnestesiologico->IdReporteAnestesiologo;
-    //             } else {
-    //                 return response()->json(['error' => 'No se encontró un Reporte Anestesiológico para esta atención'], 404);
-    //             }
-    //         } else {
-    //             $this->IdReporteAnestesiologo = $request->IdReporteAnestesiologo;
-    //         }
-
+    //         $this->IdReporteAnestesiologo = isset($request->IdReporteAnestesiologo) ?  $request->IdReporteAnestesiologo : null;
+    //         // Asignamos otros campos
     //         $this->IdResponsable = auth()->id();
-    //         $this->FechaApertura = now();
+    //         $this->FechaApertura = $fechaApertura;
     //         $this->FechaCierre = now();
     //     }
+    //     // Asignamos los otros valores de la nota quirúrgica
     //     $this->DatosSubjetivos = $request->DatosSubjetivos;
     //     $this->DatosObjetivos = $request->DatosObjetivos;
     //     $this->Apreciacion = $request->Apreciacion;
     //     $this->PlanPreanestesica = $request->PlanPreanestesica;
+    //     // Guardamos la nota quirúrgica
     //     $this->save();
+    //     // Devolvemos el modelo creado o actualizado
     //     return $this;
     // }
     public function saveData($request)
-{
-    if (!$this->IdNota) {
-        $this->IdAtencion = $request->IdAtencion;
-
-        /*
-
-        // Verificar si el IdReporteAnestesiologo está presente en la petición
-        if (!$request->IdReporteAnestesiologo) {
-            // Intentamos encontrar un Reporte Anestesiológico basado en la atención
-            $reporteAnestesiologico = ReporteAnestesiologo::whereHas('programacion', function ($query) use ($request) {
-                $query->where('IdAtencion', $request->IdAtencion);
-            })->first();
-
-            if (!$reporteAnestesiologico) {
-                // Si no se encuentra, se crea uno nuevo
-                $reporteAnestesiologico = ReporteAnestesiologo::create([
-                    'IdAtencion' => $request->IdAtencion,  // Aquí se asume que la tabla tiene esta relación
-                    // Añadir otros campos requeridos para crear el ReporteAnestesiologo
-                ]);
-            }
-
-            // Asignamos el IdReporteAnestesiologo, ya sea creado o encontrado
-            $this->IdReporteAnestesiologo = $reporteAnestesiologico->IdReporteAnestesiologo;
-        } else {
-            $this->IdReporteAnestesiologo = $request->IdReporteAnestesiologo;
+    {
+        $fechaApertura = $request->FechaApertura . " " . $request->HoraApertura;
+        if (!$this->IdNota) {
+            $this->IdAtencion = $request->IdAtencion;
+            $this->IdResponsable = auth()->id();
+            $this->FechaApertura = $fechaApertura;
+            $this->FechaCierre = now();
         }
-
-        */
-
-
-        
-        $this->IdReporteAnestesiologo = isset($request->IdReporteAnestesiologo) ?  $request->IdReporteAnestesiologo : null;
-
-        // Asignamos otros campos
-        $this->IdResponsable = auth()->id();
-        $this->FechaApertura = now();
-        $this->FechaCierre = now();
+        $this->IdProgramacion = $request->IdProgramacion;
+        $this->DatosSubjetivos = $request->DatosSubjetivos;
+        $this->DatosObjetivos = $request->DatosObjetivos;
+        $this->Apreciacion = $request->Apreciacion;
+        $this->PlanPreanestesica = $request->PlanPreanestesica;
+        $this->save();
+        return $this;
     }
-
-    // Asignamos los otros valores de la nota quirúrgica
-    $this->DatosSubjetivos = $request->DatosSubjetivos;
-    $this->DatosObjetivos = $request->DatosObjetivos;
-    $this->Apreciacion = $request->Apreciacion;
-    $this->PlanPreanestesica = $request->PlanPreanestesica;
-
-    // Guardamos la nota quirúrgica
-    $this->save();
-
-    // Devolvemos el modelo creado o actualizado
-    return $this;
-}
-
-
-
     public function deleteData()
     {
         return $this->delete();

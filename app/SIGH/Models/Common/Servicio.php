@@ -77,6 +77,7 @@ class Servicio extends ModelSIGH {
         'HisProgramas',
         'TopicoAmbulatorio',
         'VigenciaReceta',
+        'GeneraCitaRefcon',
     ];
 
     protected $casts = [
@@ -100,6 +101,7 @@ class Servicio extends ModelSIGH {
         'HisProgramas' => 'boolean',
         'TopicoAmbulatorio' => 'boolean',
         'VigenciaReceta' => 'integer',
+        'GeneraCitaRefcon' => 'boolean',
     ];
 
     public static function serviciosQueSonPuntosCarga($IdTipoServicio)
@@ -173,6 +175,10 @@ class Servicio extends ModelSIGH {
     public function camas()
     {
         return $this->hasMany(Cama::class, 'IdServicioPropietario', 'IdServicio');
+    }
+    public function camasDisp()
+    {
+        return $this->hasMany(Cama::class, 'IdServicioUbicacionActual', 'IdServicio');
     }
 
     public function programaciones()

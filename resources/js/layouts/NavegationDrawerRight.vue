@@ -7,12 +7,12 @@
     >
         <v-list>
             <v-list-item>
-                <v-list-item-title>CONFIGURACION</v-list-item-title>
+                <v-list-item-title><v-icon left>mdi-cog</v-icon>CONFIGURACIÓN</v-list-item-title>
             </v-list-item>
             <v-divider class="ma-0"></v-divider>
             <ZoomPicker />
-            <v-divider class="ma-0"></v-divider>
-            <!--ClearCache /-->
+            <!-- <v-divider class="ma-0"></v-divider>
+            <ClearCache /> -->
             <v-divider class="ma-0"></v-divider>
             <ModoTema />
             <v-divider class="ma-0"></v-divider>
@@ -50,11 +50,11 @@ export default {
             // zoom: localStorage.getItem("zoom") || 100,
 
             items: [
-                { value: 80, text: '80%' },
-                { value: 90, text: '90%' },
+                { value: 70, text: '70%' },
+                { value: 85, text: '85%' },
                 { value: 100, text: '100%' },
-                { value: 110, text: '110%' },
-                { value: 120, text: '120%' },
+                { value: 115, text: '115%' },
+                { value: 130, text: '130%' },
             ]
         }
     },

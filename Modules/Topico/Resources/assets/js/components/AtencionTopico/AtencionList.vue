@@ -133,6 +133,15 @@
                                 >mdi-stethoscope</v-icon>
                             </div>
                         </template>
+                        <template v-slot:[`item.EstadoHis`]="{ item }" >
+                            <v-chip x-small dark v-if="item.EstadoHis?.Descripcion"
+                                :color="item.EstadoHis?.Color"
+                            >{{item.EstadoHis?.Descripcion}}</v-chip>
+
+                            <v-chip x-small outlined v-if="!item.EstadoHis?.Descripcion"
+                                color="#A1887F"
+                            >Sin His</v-chip>
+                        </template>
 
                         <template v-slot:[`item.actions`]="{ item }" >
                             <v-btn icon
@@ -187,7 +196,7 @@ export default {
 
             form: new Form({
                 // Fecha: this.$moment().format('YYYY-MM-DD'),
-                Fecha: null,
+                Fecha: this.$moment().format('YYYY-MM-DD'),
                 BuscarPor: 'NroCuenta',
                 BuscarTexto: null,
                 IdServicio: null,
@@ -215,6 +224,7 @@ export default {
                 { text: 'Profesional de la Salud', value: 'MedicoIngreso' },
                 { text: 'Atendido', value: 'TieneAlta', align: 'center' },
                 { text: 'Triaje', value: 'FechaTriaje', align: 'center' },
+                { text: 'Estado His', value: 'EstadoHis', align: 'center' },
                 { text: 'Acciones', value: 'actions', align: 'center' },
             ],
 

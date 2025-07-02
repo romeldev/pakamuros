@@ -12,11 +12,11 @@
                     <!-- Sexo: {{ paciente.Sexo }} <br> -->
                     <!-- Gestante: {{ (paciente.EsGestante == 1) ? 'Si' : (paciente.EsGestante == 0) ? 'No' : '-' }} <br> -->
                     <div v-if="paciente.Sexo !== 'Masculino'">
-                        <div v-if="paciente.IdCondicionMaterna !== 2">
+                        <div v-if="paciente.IdCondicionMaterna !== 3">
         
-                            Gestante: {{ 
-                                (paciente.IdCondicionMaterna == 1) ? 'Si' : 
-                                (paciente.IdCondicionMaterna == 0) ? 'No' : 
+                            C. Materna: {{ 
+                                (paciente.IdCondicionMaterna == 1) ? 'Gestante' : 
+                                (paciente.IdCondicionMaterna == 0) ? 'No Gestante' : 
                                 (paciente.IdCondicionMaterna == 2) ? 'Puérpera' : '-' 
                             }} <br>
                         </div>

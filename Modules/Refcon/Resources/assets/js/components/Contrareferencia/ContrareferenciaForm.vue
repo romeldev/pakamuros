@@ -25,10 +25,11 @@
                                 @keyup.enter="form.IdSolicitud? null: buscarCuenta()"
                                 :clearable="clearable"
                                 :readonly="readonly"
+                                maxlength="8"
                             >
                                 <template #append>
                                     <v-icon @click="buscarCuenta()" v-if="!form.IdAtencion" :disabled="action!=='create'">mdi-magnify</v-icon>
-                                    <v-icon @click="resetForm()" v-if="form.IdAtencion && action=='create'">mdi-delete-empty-outline</v-icon>
+                                    <v-icon @click="resetForm()" v-if="form.IdAtencion && action=='create'" color="error">mdi-close</v-icon>
                                 </template>
                             </v-text-field>
                         </div>
@@ -351,7 +352,7 @@ export default {
                 return hasAnyError
             }
 
-            if(tab=='diagnostico') {
+            if(tab=='diagnostico-tratamiento') {
                 const errors = this.form.errors.all()
                 const hasAnyErrorDiagnosticos = Object.keys(errors).some( prop => prop.startsWith('Diagnosticos') )
                 const hasAnyErrorTratamientos = Object.keys(errors).some( prop => prop.startsWith('Tratamientos') )
@@ -566,7 +567,7 @@ export default {
                 if(data.contrareferencia.IsSent) {
                     this.$toast('success', 'Contrareferencia enviada!')
                 }else {
-                    const error = this.getErrors(envio.data ?? 'Ocurrio en el envio de la contrareferencia!')
+                    const error = this.getErrors(envio.data ?? 'Ocurrio un error en el envío de la contrareferencia!')
                     this.$toast('warning', envio.message+'<br>'+error)
                     //this.$toast('warning', 'Ocurrio en el envio de la contrareferencia!')
                 }

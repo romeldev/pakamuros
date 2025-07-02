@@ -20,6 +20,8 @@ class CondicionTrabajoResource extends JsonResource
             'Estado' => $this->Estado,
             'IdRegimenLaboral' => $this->IdRegimenLaboral,
             'NombreRegimen' => $this->tipoRegimen->Descripcion ?? null,
+            'IdCondicionHis' => $this->IdCondicionHis,
+            'CondicionHis' => $this->CondicionHis->Descripcion ?? null,
 
         ];
     }

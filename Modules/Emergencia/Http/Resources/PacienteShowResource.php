@@ -108,6 +108,8 @@ class PacienteShowResource extends JsonResource
 
             'Imagen' => $this->Imagen,
             'Firma' => $this->Firma,
+            'IdCondicionMaterna' => $this->IdCondicionMaterna ?? null,
+            'CondicionMaterna' => $this->condicionMaterna->Descripcion ?? null,
 
             'FactorSanguineo' => $this->FactorSanguineo,
             'GrupoRh' => $this->GrupoRh,
@@ -117,10 +119,15 @@ class PacienteShowResource extends JsonResource
             'EsPediatricoEscala' => $this->EsPediatricoEscala,
             'EsAdultoEscala' => $this->EsAdultoEscala,
             'edadEscala' => $this->edadEscala,
+            'EdadEnMinutos' => $this->EdadEnMinutos,
+            'EdadEnHoras' => $this->EdadEnHoras,
             'EdadEnDias' => $this->EdadEnDias,
             'EdadEnSemanas' => $this->EdadEnSemanas,
+            'EdadEnMeses' => $this->EdadEnMeses,
             'edadEscalaTexto' => $this->edadEscalaTexto,
             'sexoEscala' => $this->sexoEscala,
+            'TieneTelefono' => $this->TieneTelefono,
+            'Telefono' => $this->Telefono,
         ];
     }
 }

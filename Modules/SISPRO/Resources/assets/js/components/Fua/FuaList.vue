@@ -19,7 +19,7 @@
             <v-row dense>
                 <v-col cols="12" sm="6" md="5">
                     <v-text-field dense outlined
-                        type="search"
+                        type="search" clearable
                         label="Buscar filtro"
                         v-model="form.BuscarTexto"
                         hide-details="auto"
@@ -47,7 +47,7 @@
                     <CBuscadorEmpleado @selected="selected" :label="'Digitador'" />
                 </v-col>
                 <v-col cols="12" sm="6" md="3">
-                    <v-select dense outlined clearable
+                    <v-autocomplete dense outlined clearable
                         :items="meta.mServicios"
                         label="Servicio"
                         v-model="form.IdServicio"
@@ -55,7 +55,7 @@
                         :error="form.errors.has('ServicioId')"
                         :error-messages="form.errors.get('ServicioId')"
                         @change="getData()"
-                    ></v-select>
+                    ></v-autocomplete>
                 </v-col>
                 <!-- Estado -->
                 <v-col cols="12" sm="6" md="3">
@@ -96,8 +96,21 @@
                     ></v-text-field>
                 </v-col>
 
+                <!-- Envio (estado) -->
+                <v-col cols="12" sm="6" md="3">
+                    <v-select dense outlined clearable
+                        :items="estadosEnvio"
+                        label="Envío"
+                        v-model="form.EstadoEnvio"
+                        hide-details="auto"
+                        :error="form.errors.has('EstadoEnvio')"
+                        :error-messages="form.errors.get('EstadoEnvio')"
+                        @keyup.enter="getData()"
+                    ></v-select>
+                </v-col>
+                
                 <!-- FormatoManual -->
-                <v-col cols="6" sm="4" md="3">
+                <v-col cols="6" sm="auto">
                     <v-checkbox dense outlined
                         true-value="1"
                         false-value="0"
@@ -109,21 +122,8 @@
                     ></v-checkbox>
                 </v-col>
 
-                <!-- Envio (estado) -->
-                <v-col cols="12" sm="6" md="3">
-                    <v-select dense outlined clearable
-                        :items="estadosEnvio"
-                        label="Envio"
-                        v-model="form.EstadoEnvio"
-                        hide-details="auto"
-                        :error="form.errors.has('EstadoEnvio')"
-                        :error-messages="form.errors.get('EstadoEnvio')"
-                        @keyup.enter="getData()"
-                    ></v-select>
-                </v-col>
-
-                <v-col cols="2" md="1" sm="2" class="text-left">
-                    <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
+                <v-col cols="2" md="1" sm="1" class="text-left">
+                    <v-btn fab small class="primary ml-2" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
                 </v-col>
                 <!-- <v-col cols="2" sm="6" md="3">
                     <v-btn class="primary" @click="getData()">
@@ -158,7 +158,7 @@
                             <v-chip x-small dark label outlined
                                 color="yellow darken-4"
                                 v-if="item.IdPaqueteActual"
-                            >PAQ.ID: {{item.IdPaqueteActual}}</v-chip>
+                            >PAQ ID: {{item.IdPaqueteActual}}</v-chip>
 
                         </template>
 
@@ -296,18 +296,19 @@ export default {
 
             headers: [
                 { text: 'ID', value: 'IdFua', align: 'center' },
-                { text: 'Fecha', value: 'FechaAtencion', align: 'center' },
+                { text: 'Fecha Atención', value: 'FechaAtencion', align: 'center' },
                 { text: 'Lote', value: 'Lote', align: 'center' },
                 { text: 'Correlativo', value: 'Correlativo', align: 'center' },
                 { text: 'Servicio', value: 'CodigoPrestacion', align: 'center' },
                 { text: 'Periodo', value: 'Periodo', align: 'center' },
-                { text: 'Cuenta', value: 'Cuentas', align: 'center' },
+                { text: 'N° Cuenta', value: 'Cuentas', align: 'center' },
                 { text: 'Mes', value: 'Mes', align: 'center' },
                 { text: 'Asegurado', value: 'Asegurado' },
                 { text: 'Fecha Creación', value: 'FechaRegistro', align: 'center' },
                 { text: 'Digitador', value: 'Digitador' },
                 { text: 'Estado', value: 'Estado', align: 'center' },
-                { text: 'Envio', value: 'EstadoEnvio', align: 'center' },
+                { text: 'Envío', value: 'EstadoEnvio', align: 'center' },
+                { text: 'Auditor', value: 'Auditor', align: 'center' },
                 { text: 'Acciones', value: 'actions', width: 100, align: 'center' },
             ],
 

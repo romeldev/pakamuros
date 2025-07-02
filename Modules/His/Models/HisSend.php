@@ -18,7 +18,7 @@ class HisSend extends HisAtencion
             'idEntidad' => $this->codigoEstablecimiento, //código de Ipress
             'fecEnvio'  => now()->format('Ymd'),
             'tipoEnvio' => "1",
-            'accion'    => "1",
+            'accion'    => $this->Accion == "2" ? "2" :  "1",
             'registro'  => [$this->registro()],
         ];
 
@@ -59,7 +59,7 @@ class HisSend extends HisAtencion
 
     public function cita(){
         
-        return[
+        $data = [
             'fecAtencion' => (string) $this->FechaIngreso->format('Ymd'),
             'idUPS' => (string) optional($this->Servicio->Especialidad->UpsHis)->Codigo,
             "codRenipress" => param('DATOS_GENERALES.COD_RENIPRESS'),
@@ -68,7 +68,8 @@ class HisSend extends HisAtencion
             'idTipCondEstab' => (string) $this->TipoCondicionALEstab->abrev, // NO OBLIGATORIO
             'idTipCondServ' => (string) $this->TipoCondicionAlServicio->abrev, // NO OBLIGATORIO
             'numeroAfiliacion' => (string) $this->NumeroAfiliacion,
-            'fechaUltimaRegla' => (string) optional($this->FechaUltimaRegla)->format('Ymd'), // NO OBLIGATORIO
+            'idCondicionGestante' => (string) $this->IdCondicionGestante,
+            //'fechaUltimaRegla' => (string) ($this->IdCondicionGestante == self::GESTANTE ? optional($this->FechaUltimaRegla)->format('Ymd') : null ), // NO OBLIGATORIO
             'examenFisico' => [
                 "peso" => (string) $this->Peso,
                 "talla" => (string) $this->Talla,
@@ -80,6 +81,12 @@ class HisSend extends HisAtencion
             'items' => $this->itemCita(),
 
         ];
+
+        if ($this->IdCondicionGestante == self::GESTANTE) {
+            $data['fechaUltimaRegla'] = (string) optional($this->FechaUltimaRegla)->format('Ymd');
+        }
+
+        return $data;
     }
 
     public function paciente(){
@@ -171,6 +178,7 @@ class HisSend extends HisAtencion
 
         $data = $response['res']['data'][0] ?? null;
         $citaMinsa = $data['idCita'] ?? null;
+        $idPaquete = $response['res']['idPaquete'] ?? null;
         if($response['success'] /*&& $response['data']['estado']=='2'*/ && $citaMinsa ){ // estado 2 => migrado
 
             HisRespuesta::create([
@@ -182,13 +190,24 @@ class HisSend extends HisAtencion
                 'Fecha' => now(),
             ]);
 
-            if($action == HisRespuesta::ELIMINADO){
+            if($action == HisAtencion::ACCION_ELIMINAR){
+
                 $this->IdCitaMinsa = null;
                 $this->IdEstado = HisEstado::CERRADO;
-            }else{
+                $this->IdPaquete = null;
+
+            }else {
+
                 $this->IdCitaMinsa = $citaMinsa;
                 $this->IdEstado = HisEstado::ENVIADO;
+                $this->IdPaquete = $idPaquete;
+
             }
+
+            $this->FechaEnvio = now();
+            $this->IdUsuarioEnvio = userId();
+            $this->Accion = $action;
+
             $this->save();
             $response['His'] = new HisResource($this);
         }else{

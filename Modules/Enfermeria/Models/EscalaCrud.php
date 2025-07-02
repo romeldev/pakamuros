@@ -15,9 +15,18 @@ class EscalaCrud extends ModelBase {
     protected $fillable = [
         'Codigo',
         'Descripcion',
+        'Menor',
+        'Mayor',
+        'IdEdadMenor',
+        'IdEdadMayor'
     ];
 
-    protected $casts = [];
+    protected $casts = [
+        'Menor' => 'integer',
+        'Mayor' => 'integer',
+        'IdEdadMenor' => 'integer',
+        'IdEdadMayor' => 'integer'
+    ];
 
     public function scopeDisplaySelect($builder)
     {
@@ -33,6 +42,10 @@ class EscalaCrud extends ModelBase {
 
         $this->Codigo = $request->Codigo;
         $this->Descripcion = $request->Descripcion;
+        $this->Menor = $request->Menor;
+        $this->Mayor = $request->Mayor;
+        $this->IdEdadMenor = $request->IdEdadMenor;
+        $this->IdEdadMayor = $request->IdEdadMayor;
         $this->save();
         return $this;
     }
@@ -41,5 +54,13 @@ class EscalaCrud extends ModelBase {
         return $this->delete();
     }
 
+    public function tipoEdadMenor()
+    {
+        return $this->belongsTo(EscalaTipoEdad::class, 'IdEdadMenor');
+    }
+    public function tipoEdadMayor()
+    {
+        return $this->belongsTo(EscalaTipoEdad::class, 'IdEdadMayor');
+    }
 }
 

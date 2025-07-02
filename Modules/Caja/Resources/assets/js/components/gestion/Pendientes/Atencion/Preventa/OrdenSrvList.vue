@@ -1,7 +1,7 @@
 <template>
     <v-card outlined>
         <v-card-subtitle class="d-flex py-2">
-            <v-icon left>{{ icon }}</v-icon>
+            <v-icon size="20" left>{{ icon }}</v-icon>
             {{ title }}
             <v-spacer></v-spacer>
         </v-card-subtitle>
@@ -37,9 +37,9 @@
                 </template>
 
                 <template v-slot:[`item.actions`]="{ item }">
-                    <v-btn @click="$emit('handleItem', item)" x-small icon outlined color="primary"
+                    <v-btn @click="$emit('handleItem', item)" dark fab style="width: 24px; height: 24px;" color="primary"
                         :disabled="!item.Enabled">
-                        <v-icon>mdi-plus-circle-outline</v-icon>
+                        <v-icon small>mdi-plus</v-icon>
                     </v-btn>
                 </template>
             </v-data-table>
@@ -67,11 +67,11 @@ export default {
             title: 'ORDEN - SERVICIO PAGO',
 
             headers: [
-                { text: 'OrdenPago', value: 'IdOrdenPago' },
-                { text: 'Fecha', value: 'FechaCreacion' },
-                { text: 'Comprobante', value: 'Comprobante' },
+                { text: 'Orden Pago', value: 'IdOrdenPago', align: 'center' },
+                { text: 'Fecha', value: 'FechaCreacion', align: 'center' },
+                { text: 'Comprobante', value: 'Comprobante', align: 'center' },
                 { text: 'Estado', value: 'Estado', align: 'center' },
-                { text: '', value: 'actions', width: 100, align: 'center' },
+                { text: 'Acciones', value: 'actions', width: 100, align: 'center' },
             ],
         }
     },

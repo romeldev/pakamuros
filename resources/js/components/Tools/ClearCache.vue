@@ -1,7 +1,7 @@
 <template>
     <v-list-item @click.prevent="onClear()" :disabled="saving">
         <v-list-item-title>
-            <v-icon>mdi-broom</v-icon>
+            <v-icon color="primary">mdi-broom</v-icon>
             Limpiar cache
         </v-list-item-title>
     </v-list-item>

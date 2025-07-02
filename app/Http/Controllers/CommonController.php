@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Classes\RENIEC;
+use App\Http\Requests\ConsultaReniecApiRequest;
 use App\Http\Resources\CAtencionResource;
 use App\Http\Resources\CDiagnosticoResource;
 use App\Http\Resources\CTratamientoResource;
@@ -37,6 +38,7 @@ use App\SIGH\Models\Maestra\Especialidad;
 use App\Http\Requests\SelectEspecialidadMedicosResource;
 use App\Http\Resources\CFullAtencionResource;
 use App\Http\Resources\CFullPacienteResource;
+use App\Services\ReniecService;
 use App\SIGH\Models\Maestra\ClasificacionDx;
 use App\SIGH\Models\Maestra\DocIdentidad;
 use App\SIGH\Models\Maestra\MotivoInterconsulta;
@@ -246,20 +248,20 @@ class CommonController extends Controller
         return response()->json($data);
     }
 
-    public function consultaReniecApiExt(Request $request)
+    public function consultaReniecApiExt(ConsultaReniecApiRequest $request, ReniecService $reniecService)
     {
-        $validator = Validator::make($request->all(), [
-            'dni' => 'required|digits:8',
-        ]);
-        if ($validator->fails()) return response()->json($validator->errors(), 422);
+        $result = $reniecService->search($request->document, $request);
 
-        $persona = (array) RENIEC::searchDNI(request()->dni);
-        if (count($persona)) {
-            $data = ['status' => true, 'source' => 'RENIEC', 'data' => $persona];
-        } else {
-            $data = ['status' => false, 'source' => 'RENIEC', 'data' => null];
-        }
-        return response()->json($data);
+        return response()->json($result);
+
+
+        // $persona = (array) RENIEC::searchDNI(request()->document);
+        // if (count($persona)) {
+        //     $data = ['status' => true, 'source' => 'RENIEC', 'data' => $persona];
+        // } else {
+        //     $data = ['status' => false, 'source' => 'RENIEC', 'data' => null];
+        // }
+        // return response()->json($data);
     }
 
 

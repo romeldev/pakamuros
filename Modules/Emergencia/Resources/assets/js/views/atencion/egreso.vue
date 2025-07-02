@@ -1,10 +1,11 @@
 <template>
-    <v-card outlined width="765" class="mx-auto">
+    <v-card outlined width="850" class="mx-auto">
         <v-card-title>
             <v-icon left>{{ icon }}</v-icon>
             <span>{{ trasladoHospi ? 'TRANSFERENCIA' : title }}</span>
         </v-card-title>
-        <v-card-text>
+            <v-divider class="ma-0 mb-2"></v-divider>
+            <v-card-text class="pt-3">
             <v-row>
 
                 
@@ -28,7 +29,7 @@
                                     </ul>
                                 </v-col>
                                 <v-col cols="6">
-                                    <b>F.Alta: </b>{{ form.Fecha? $moment(form.Fecha).format('DD/MM/YYYY HH:mm'): '__/__/____ __:__' }}
+                                    <b>F. Alta: </b>{{ form.Fecha? $moment(form.Fecha).format('DD/MM/YYYY HH:mm'): '__/__/____ __:__' }}
                                 </v-col>
                                 <v-col cols="6">
                                     <b>Cama: </b>{{ form.Cama?? '_______________' }}
@@ -57,7 +58,7 @@
                         class="mb-0"
                     >
                         <div class="text-caption">
-                            El responsable de la última evolución es <b>{{ form.Medico }}</b> y es será responsable del alta. <br>
+                            El responsable de la última evolución es <b>{{ form.Medico }}</b> y será el responsable del alta. <br>
                         </div>
                         <div class="text-caption">
                             Si usted es un profesional de la salud y desea dar de alta a su nombre, debe registrar una nueva evolución.
@@ -68,8 +69,8 @@
 
                 <!-- IdDestino -->
                 <v-col cols="12" sm="6">
-                    <v-select dense rows="2" outlined
-                        :items="meta.destinosAtencion"
+                    <v-autocomplete dense rows="2" outlined
+                        :items="destinosAtencion"
                         label="Destino"
                         v-model="form.IdDestino"
                         hide-details="auto"
@@ -77,11 +78,11 @@
                         :error-messages="form.errors.get('IdDestino')"
                         :readonly="readonly || !registraAlta"
                         :loading="loadingMeta"
-                    ></v-select>
+                    ></v-autocomplete>
                 </v-col>
                 <!-- IdTipo -->
                 <v-col cols="12" sm="6">
-                    <v-select dense rows="2" outlined
+                    <v-autocomplete dense rows="2" outlined
                         :items="meta.tiposAlta"
                         label="Tipo"
                         v-model="form.IdTipo"
@@ -89,11 +90,11 @@
                         :error="form.errors.has('IdTipo')"
                         :error-messages="form.errors.get('IdTipo')"
                         :readonly="readonly || !registraAlta"
-                    ></v-select>
+                    ></v-autocomplete>
                 </v-col>
                 <!-- IdCondicion -->
                 <v-col cols="12" sm="6">
-                    <v-select dense rows="2" outlined
+                    <v-autocomplete dense rows="2" outlined
                         :items="meta.condicionesAlta"
                         label="Condición"
                         v-model="form.IdCondicion"
@@ -101,7 +102,7 @@
                         :error="form.errors.has('IdCondicion')"
                         :error-messages="form.errors.get('IdCondicion')"
                         :readonly="readonly || !registraAlta"
-                    ></v-select>
+                    ></v-autocomplete>
                 </v-col>
                 <!-- NroActaDef -->
                 <v-col cols="12" sm="6">
@@ -111,6 +112,7 @@
                         hide-details="auto"
                         :error="form.errors.has('NroActaDef')"
                         :error-messages="form.errors.get('NroActaDef')"
+                        :disabled="!esDestinoMorgue"
                         :readonly="readonly || !registraAlta"
                     ></v-text-field>
                 </v-col>
@@ -151,7 +153,7 @@
                 <!-- Pronostico -->
                 <v-col cols="12">
                     <v-textarea dense rows="2" outlined
-                        label="Pronostico y evolución"
+                        label="Pronóstico y evolución"
                         v-model="form.Pronostico"
                         hide-details="auto"
                         :error="form.errors.has('Pronostico')"
@@ -276,7 +278,7 @@ export default {
             //evoluciones: state => state.emergencia.atencion.evoluciones || [],
             alta: state => state.emergencia.atencion.alta,
             estanciaActual: state => state.emergencia.atencion.estanciaActual,
-            estanciasEmerH: state => state.emergencia.atencion.atencion.EmerHosp?.Estancias,
+            estanciasEmerH: state => state.emergencia.atencion.emerHospi?.Estancias
         }),
 
         ...mapGetters({
@@ -296,6 +298,10 @@ export default {
                 return this.form.IdTipo == 6 ? 'REVERTIR TRANSFERENCIA' : 'REVERTIR ALTA'
             }
             
+        },
+
+        destinosAtencion(){
+            return this.meta.destinosAtencion.filter(item => item.IdTipoServicio == this.estanciaActual.IdTipoServicio)
         },
          
         recibidoHospi(){
@@ -318,8 +324,11 @@ export default {
             return this.estanciaActual.IdTipoServicio === 3
         },
 
-        enfermedadActual(){
-
+        esDestinoMorgue(){
+            const destino =  this.destinosAtencion.find(item => item.value == this.form.IdDestino)
+            const esMorgue = destino?.Codigo.trim() == 'M'
+            if(!esMorgue) this.form.NroActaDef = null
+            return esMorgue
         }
 
     },
@@ -331,7 +340,7 @@ export default {
             handler(value) {
                 this.form.reset()
                 if(value) {
-                    console.log('actualiza alta form', value)
+                    //console.log('actualiza alta form', value)
                     this.form.fill(value)
                 }else {
                     // console.log('calcular los datos por defaul del alta')

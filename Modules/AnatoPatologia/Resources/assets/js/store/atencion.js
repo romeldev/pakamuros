@@ -17,6 +17,15 @@ export default {
 
         diagnosticos: [],
         diagnosticosLoaded: false,
+
+        procedimientos: [],
+        procedimientosLoaded: false,
+
+        contrareferencia: {},
+        contrareferenciaLoaded: false,
+
+        fua: {},
+        fuaLoaded: false,
     },
 
     getters: {
@@ -70,6 +79,27 @@ export default {
             state.diagnosticosLoaded = true
         },
 
+        SET_PROCEDIMIENTOS: (state, value) => {
+            state.procedimientos = value
+            state.procedimientosLoaded = true
+        },
+
+        SET_EGRESO: (state, value) => {
+            state.atencion.Egreso = value
+        },
+        SET_ID_FUA: (state, value) => {
+            state.atencion.IdFua = value
+        },
+        SET_CONTRAREFERENCIA: (state, value={}) => {
+            state.contrareferencia = value
+            state.contrareferenciaLoaded = true
+        },
+
+        SET_FUA: (state, value={}) => {
+            state.fua = value
+            state.fuaLoaded = true
+        },
+
         RESET_STATE: (state) => {
             state.IdAtencion = null
             state.atencion = { paciente: {} }
@@ -83,6 +113,15 @@ export default {
 
             state.diagnosticos = [],
             state.diagnosticosLoaded = false
+
+            state.procedimientos = [],
+            state.procedimientosLoaded = false
+
+            state.contrareferencia = {}
+            state.contrareferenciaLoaded = false
+
+            state.fua = {}
+            state.fuaLoaded = false
 
             state.paciente = {}
             state.pacienteLoaded = false
@@ -117,6 +156,12 @@ export default {
                 commit('SET_PACIENTE', data.Paciente)
                 commit('SET_ESTANCIAS', data.Estancias)
                 commit('SET_DIAGNOSTICOS', data.Diagnosticos)
+                commit('SET_PROCEDIMIENTOS', data.Procedimientos)
+                commit('SET_CONTRAREFERENCIA', data.Contrareferencia)
+                delete data.Contrareferencia
+
+                commit('SET_FUA', data.Fua)
+                delete data.Fua
                 commit('SET_EVOLUCIONES', data.Evoluciones)
             })
         },

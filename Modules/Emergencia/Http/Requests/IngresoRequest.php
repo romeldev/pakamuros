@@ -44,7 +44,7 @@ class IngresoRequest extends FormRequest
 
         if($this->IdDocIdentidad!=0) { // CON DOCUMENTO
             $rules['NroDocumento'] = 'required|numeric';
-            $rules['FechaNacimiento'] = 'required';
+            $rules['FechaNacimiento'] = 'required|date|before_or_equal:today';
         }
 
         return $rules;

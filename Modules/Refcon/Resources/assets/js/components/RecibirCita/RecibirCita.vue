@@ -18,6 +18,7 @@
                         :error-messages="form.errors.get(`IdCuenta`)"
                         append-icon="mdi-magnify"
                         :loading="searching"
+                        maxlength="8"
                         @keyup.enter="buscarCuenta()"
                     >
                         <template #append>
@@ -110,6 +111,7 @@ export default {
             tab: 'cita',
             form : new Form({
                 IdCuenta: null,
+                IdAtencion: null,
                 NroReferenciaOrigen: null,
                 IdReferenciaOrigen: null,
                 CodigoIpressOrigen: null,
@@ -189,12 +191,14 @@ export default {
         },
 
         async onSubmit(){
+            let success = false
             try {
                 this.saving = true
                 const {data} = await this.form.post(`${this.apiResource}`)
                 if(data.success){
                     this.resetForm()
                     this.dialog = false
+                    success = true
                 }
                 else{
                     const error = this.getErrors(data.data ?? '')
@@ -204,17 +208,19 @@ export default {
                 this.$toast('error', error)
             }finally{
                 this.saving = false
+                this.$emit('submited', success)
             }
        },
 
         async buscarCuenta() {
             try {
                 this.searching = true
-                const {data} = await axios.get(`${this.apiResource}/buscar/cuenta?NroCuenta=${this.form.IdCuenta}`)            
+                const {data} = await axios.get(`/refcon/integracion/buscar/cuenta?IdCuenta=${this.form.IdCuenta}`)            
                 this.form.fill(data)
+                if(!this.form.IdReferenciaOrigen) this.form.NroReferenciaOrigen = null
             } catch (error) {
                 if(error.response?.status === 422) {
-                    const errors = error.response.data.errors.NroCuenta
+                    const errors = error.response.data.errors.IdCuenta
                     const lis = errors.reduce((acc, item) => acc + `<li>${item}</li>`, '')
                     this.$toast('error', `<ul>${lis}</ul>`)
                 }else {

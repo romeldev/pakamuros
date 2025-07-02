@@ -3,7 +3,6 @@
 namespace Modules\Refcon\Http\Resources;
 
 use App\SIGH\Models\Maestra\Establecimiento;
-use Carbon\Carbon;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class RecibirCitaShowResource extends JsonResource
@@ -12,12 +11,12 @@ class RecibirCitaShowResource extends JsonResource
     public function toArray($request)
     {   
         $ipressOrigen = Establecimiento::where('Codigo', param('DATOS_GENERALES.CODIGO'))->first();
-        $profesion = $this->MedicoIngreso->Especialidad->ProfesionRefcon;
         $empleado = $this->MedicoIngreso->Empleado;
-        $hora = Carbon::parse($this->Hora)->format('H:m');
+        $hora = $this->HoraIngreso;
 
         return [
             'IdCuenta' => $this->IdCuenta,
+            'IdAtencion' => $this->IdAtencion,
             'NroReferenciaOrigen' => $this->DatosAdicionales->NroReferenciaOrigen,
             'IdReferenciaOrigen' => $this->DatosAdicionales->IdReferenciaOrigen,
             'CodigoIpressOrigen' => $ipressOrigen? $ipressOrigen->CodigoSusalud : null,
@@ -39,8 +38,8 @@ class RecibirCitaShowResource extends JsonResource
                 'NroDocumento' => $empleado->NroDocumento,
                 'CodigoSexo' => $empleado->IdTipoSexo==1? 'M': ($empleado->IdTipoSexo==2? 'F': null),
                 'CodigoDocumento' => $empleado->TipoDocumento->CodigoRefcon,
-                'CodigoColegio' => $profesion->CodigoColegio,
-                'CodigoProfesion' => $profesion->Codigo,
+                'CodigoColegio' => $empleado->TipoEmpleado->ProfesionRefcon->CodigoColegio,
+                'CodigoProfesion' => $empleado->TipoEmpleado->ProfesionRefcon->Codigo,
             ]
         ];
     }

@@ -38,9 +38,9 @@ class ReferenciaBuscarCuentaRequest extends FormRequest
                 $this->atencion = Atencion::findByCuenta($this->NroCuenta);
 
                 // Validar que la cuenta este atendido
-                if( !$this->atencion->FechaEgreso ) {
+                /*if( !$this->atencion->FechaEgreso ) {
                     $validator->errors()->add('NroCuenta', 'La atención no tiene egreso.');
-                }
+                }*/
 
                 // Validar que la cuenta no tenga una referencia
                 if($this->atencion->Referencia->IdSolicitud) {

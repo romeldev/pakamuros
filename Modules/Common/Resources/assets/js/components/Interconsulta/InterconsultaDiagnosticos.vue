@@ -2,7 +2,7 @@
     <v-card outlined>
         <v-card-text class="pa-0">
 
-            <BuscadorDiagnostico ref="BuscadorDiagnostico" @selected="handleSelectDiagnostico"  class="ma-3"/>
+            <BuscadorDiagnostico ref="BuscadorDiagnostico" @selected="handleSelectDiagnostico" v-if="!readonly"  class="ma-3"/>
 
             <v-data-table dense
                 :headers="headers"
@@ -42,8 +42,8 @@
                 </template>
 
                 <template v-slot:[`item.actions`]="{ item, index }" >
-                    <v-btn @click="removeItem(item, index )" icon small>
-                        <v-icon small>mdi-delete</v-icon>
+                    <v-btn @click="removeItem(item, index )" icon small :disabled="readonly">
+                        <v-icon color="error" small>mdi-delete</v-icon>
                     </v-btn>
                 </template>
             </v-data-table>
@@ -60,15 +60,17 @@ export default {
         form: { type: Object },
         subclasificacionesDx: { type: Array, default: () => [] },
         Tipo: { type: Number },
+        readonly: { type: Boolean },
+        clearable: { type: Boolean },
     },
 
     data() {
         return {
             headers: [
-                { value: 'CodigoDiagnostico', text: 'CODIGO' },
-                { value: 'Diagnostico', text: 'DIAGNOSTICO' },
-                { value: 'Tipo', text: 'TIPO', align: 'center', width: 120 },
-                { value: 'actions', text: '' },
+                { value: 'CodigoDiagnostico', text: 'CIE 10', align: 'center', },
+                { value: 'Diagnostico', text: 'Descripción' },
+                { value: 'Tipo', text: 'Tipo', align: 'center', width: 120 },
+                { value: 'actions', text: 'Acciones', align: 'center', },
             ],
         }
     },
@@ -100,7 +102,7 @@ export default {
             const foundItem = this.form.Diagnosticos.find(x => x.IdDiagnostico == item.IdDiagnostico && x.Tipo == this.Tipo)
 
             if(foundItem) {
-                this.$toast('warning', 'El diagnostico ya fue agregado.')
+                this.$toast('warning', 'El diagnóstico ya fue agregado.')
                 return false
             }
 

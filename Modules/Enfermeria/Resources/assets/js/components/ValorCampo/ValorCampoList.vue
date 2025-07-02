@@ -106,7 +106,7 @@ export default {
             items: [],
             page: 1,
             pageCount: 0,
-            itemsPerPage: 100,
+            itemsPerPage: 25,
             pageOptions: [10, 25, 50, 100],
         };
     },

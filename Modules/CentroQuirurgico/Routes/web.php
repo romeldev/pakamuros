@@ -14,8 +14,10 @@
 use Illuminate\Support\Facades\Route;
 use Modules\CentroQuirurgico\Http\Controllers\AtencionController;
 use Modules\CentroQuirurgico\Http\Controllers\ProgramacionController;
+use Modules\CentroQuirurgico\Http\Controllers\RespuestaChecklistController;
 use Modules\CentroQuirurgico\Http\Controllers\ReporteAnestesiologoController;
 use Modules\CentroQuirurgico\Http\Controllers\ReporteChequeoPreSopController;
+use Modules\CentroQuirurgico\Http\Controllers\InstrumentoEnfermeriaController;
 
 Route::prefix('cqx')->group(function () {
     Route::get('common', 'CommonController@index');
@@ -80,6 +82,8 @@ Route::prefix('cqx')->group(function () {
     Route::post('actualizar_apreciacion_null/{id}', 'NotaQuirurgicoController@updateapreciacionnull');
     Route::post('actualizar_plan_null/{id}', 'NotaQuirurgicoController@updateplannnull');
     Route::get('eliminar-nota/{id}', 'NotaQuirurgicoController@eliminarnota');
+    Route::get('obtenerultimafecha_apertura/{idAtencion}', 'NotaQuirurgicoController@obtenerultimafecha_apertura');
+
 
     Route::apiResource('signos-vitales', 'SignoVitalController')->parameters([
         'signos-vitales' => 'signoVital'
@@ -117,6 +121,7 @@ Route::prefix('cqx')->group(function () {
     Route::apiResource('respuesta', 'RespuestaChecklistController')->parameters([
         'respuesta' => 'respuesta'
     ]);
+     Route::get('/respuesta/{reporteRespuesta}/reporte', [RespuestaChecklistController::class, 'reporte']);
 
 
     Route::apiResource('reporte-cirujano', 'ReporteCirujanoController')->parameters([
@@ -131,6 +136,10 @@ Route::prefix('cqx')->group(function () {
     Route::get('ultima-fecha', 'ReporteCirujanoController@ultimafecha');
     Route::post('guardar-profesionalescirujanos', 'ReporteCirujanoController@profesionales');
     Route::post('guardar-datoscirujano', 'ReporteCirujanoController@datosCirujano');
+    Route::post('guardar-fechas-cirujano', 'ReporteCirujanoController@guardarfechas');
+     Route::get('historial-reporte/{atencion}/historial', 'ReporteCirujanoController@historial');
+
+
 
     
 
@@ -145,6 +154,7 @@ Route::prefix('cqx')->group(function () {
     Route::post('guardar-profesionales', 'ReporteAnestesiologoController@profesionales');
     Route::post('guardar-datos', 'ReporteAnestesiologoController@datos');
     Route::post('eliminar-profesional', 'ReporteAnestesiologoController@eliminarProfesional');
+    Route::get('ultima-fecha-anestesiologo', 'ReporteAnestesiologoController@ultimafecha');
 
 
     Route::put('reporte-anestesiologo/{reporteAnestesiologo}', 'ReporteAnestesiologoController@update');
@@ -166,6 +176,7 @@ Route::prefix('cqx')->group(function () {
 
 
     Route::get('/reportes-chequeos-pre-sop/{reporteChequeoPreSop}/reporte', [ReporteChequeoPreSopController::class, 'reporte']);
+   // Route::get('/reportes-chequeos-pre-sop/{reporteChequeoPreSop}/{Tipo}/reporte', [ReporteChequeoPreSopController::class, 'reporte']);
     Route::get('/search/insumos', 'ReporteChequeoPreSopController@insumos');
     Route::get('/search/equipos', 'ReporteChequeoPreSopController@equipos');//se agrego
     Route::get('/search/instrumentos', 'ReporteChequeoPreSopController@instrumentos');//se agrego
@@ -181,6 +192,7 @@ Route::prefix('cqx')->group(function () {
     Route::apiResource('instrumento-enfermeria', 'InstrumentoEnfermeriaController')->parameters([
         'instrumento-enfermeria' => 'instrumentoEnfermeria'
     ]);
+    Route::get('/instrumento-enfermeria/{reporteInstrumentoEnfermeria}/reporte', [InstrumentoEnfermeriaController::class, 'reporte']);
 
     Route::prefix('rq')->group(function () {
         Route::apiResource('cardiologico', 'RQCardioController')->only(['index', 'show', 'store', 'update', 'destroy'])->parameters(['cardiologico' => 'seguimiento']);

@@ -35,7 +35,7 @@
                 {{ tiempoTranscurrido }}
             </v-chip>
             <!-- <Grafica ref="Grafica" :IdAtencion="IdAtencion" :Atencion="Atencion" /> -->
-             
+
             <!-- <v-btn rounded class="ml-3" x-small color="primary" @click="clickCrud('create')">
                 <v-icon small left>mdi-plus</v-icon> Nuevo
             </v-btn> -->
@@ -66,15 +66,13 @@
                                 </v-list-item-icon>
                                 <v-list-item-title>Ver</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('edit', item, index)" v-if="!readMode"
-                                :disabled="item.IdUsuario != $user().IdEmpleado">
+                            <v-list-item @click="clickCrud('edit', item, index)">
                                 <v-list-item-icon>
                                     <v-icon>mdi-pencil</v-icon>
                                 </v-list-item-icon>
                                 <v-list-item-title>Editar</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('delete', item, index)" v-if="!readMode"
-                                :disabled="item.IdUsuario != $user().IdEmpleado">
+                            <v-list-item @click="clickCrud('delete', item, index)">
                                 <v-list-item-icon>
                                     <v-icon color="error">mdi-delete</v-icon>
                                 </v-list-item-icon>
@@ -125,7 +123,7 @@ export default {
                 { text: 'F.Registro', value: 'Fecha' },
                 //{ text: 'F.Registro', value: 'FechaCreacion' },
                 { text: 'Temp', value: 'Temp' },
-                { text: 'Presion', value: 'Presion' },
+                { text: 'Presión', value: 'Presion' },
                 { text: 'Pulso', value: 'Pulso' },
                 { text: 'Fc', value: 'Fc' },
                 { text: 'Fr', value: 'Fr' },
@@ -136,7 +134,7 @@ export default {
                 { text: 'Servicio', value: 'Servicio' },
                 { text: 'Usuario', value: 'Usuario' },
                 { text: 'EKG', value: 'Ekg' },
-                { text: 'T. Respiración', value: 'IdTipoRespiracion' }, //ESPONT, ASIST, CONTR
+                { text: 'T. Respiración', value: 'tiporespiracion' }, //ESPONT, ASIST, CONTR
                 // { text: 'PAM', value: 'Pam' },//(PRESIOON SISTOLICA + 2(P.D)/3)
                 // { text: 'CO2', value: 'Co2' },
                 // { text: 'PVC', value: 'Pvc' },
@@ -232,17 +230,23 @@ export default {
             }
         },
         iniciarContador() {
+            console.log('IdAtencion:', this.IdAtencion);
+
+            const payload = {
+                IdAtencion: this.IdAtencion
+            };
+
             this.intervalo = setInterval(async () => {
                 try {
-                    const { data } = await axios.post(`/cqx/ejecutar-duplicacion`);
+                    const { data } = await axios.post(`/cqx/ejecutar-duplicacion`, payload);
                     if (data) {
-                        this.items.unshift(data); // Agregar el nuevo registro al inicio de la lista
+                        this.items.unshift(data); // Agrega el nuevo registro al inicio de la lista
                     }
                 } catch (error) {
-                    this.$toast('error', error.message);
+                    this.$toast('error', error.response?.data?.message || error.message);
                 }
-          //  }, 60000); //
-        }, 900000); //
+            }, 60000); // cada 60 segundos
+            ///  }, 900000); //
         },
         iniciarCronometro() {
             this.intervaloReloj = setInterval(() => {

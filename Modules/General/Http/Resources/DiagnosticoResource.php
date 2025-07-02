@@ -41,6 +41,7 @@ class DiagnosticoResource extends JsonResource
             'Validado' => $this->Validado,
             'IdTipoActividad' => $this->IdTipoActividad,
             'PerCapita' => $this->PerCapita,
+            'CodigoHis' => $this->CodigoHis,
         ];
     }
 }

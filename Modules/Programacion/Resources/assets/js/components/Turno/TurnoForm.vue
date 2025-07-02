@@ -34,7 +34,7 @@
             </v-select>
           </v-col>
           <v-col class="d-flex" cols="12" sm="6">
-            <v-select
+            <v-autocomplete
               :loading="loadingMeta"
               :items="meta.tipoServicioOptions"
               label="Tipo Servicio"
@@ -44,7 +44,7 @@
               :clearable="clearable"
               :readonly="readonly"
             >
-            </v-select>
+            </v-autocomplete>
           </v-col>
           <!-- Descripcion -->
           <v-col cols="8" md="8">

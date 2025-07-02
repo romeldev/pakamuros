@@ -28,65 +28,64 @@
                     </v-col>
                 </template>
                 <template #body.append>
-                    <v-col md="2">
-                        <v-select v-model="filters.serie" :items="meta['series']" label="Serie" hide-details outlined
+                    <v-col cols="6" sm="6" md="3" class="custom-campo">
+                        <v-autocomplete v-model="filters.serie" :items="meta['series']" label="Serie" hide-details outlined
                             dense clearable />
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="6" sm="6" md="3" class="custom-campo">
                         <v-text-field v-model="filters.numero" label="N° Comprobante" hide-details outlined dense v-mask="'############'"
                             clearable @keydown.enter="getData()" />
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="6" sm="6" md="3" class="custom-campo">
                         <v-text-field label="N° Archivo" hide-details outlined dense v-model="filters.hc"
                             append-icon="mdi-account-search-outline" clearable clear-icon="mdi-close-circle"
                             @click:append="buscarPaciente" @click:clear="limpiarVista"
                             v-on:keyup.enter="buscarPaciente" />
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="6" sm="6" md="3" class="custom-campo">
                         <v-text-field v-model="filters.RUC" label="N° Documento Identidad" hide-details outlined dense
                             clearable @keydown.enter="getData()" />
                     </v-col>
-                    <v-col cols="12" md="2">
-                        <v-autocomplete v-model="filters.cajero_id" :items="meta['cajeros']" label="Cajero" hide-details
-                            outlined dense clearable />
-                    </v-col>
-                    <v-col cols="12" md="2">
-                        <v-select v-model="filters.caja_id" :items="meta['cajas']" label="Caja" hide-details outlined
-                            dense clearable />
-                    </v-col>
-                    <v-col cols="12" md="2">
-                        <v-select v-model="filters.turno_id" :items="meta['turnos']" label="Turno" hide-details outlined
-                            dense clearable />
-                    </v-col>
-                    <v-col cols="12" md="2">
-                        <v-text-field v-model="filters.razon" label="Razón Social" hide-details outlined dense clearable
-                            @keydown.enter="getData()" />
-                    </v-col>
-                    <v-col cols="12" md="2">
-                        <v-text-field v-model="filters.Cuenta" v-mask="'#############'" label="N°Cuenta" hide-details
+                    <v-col cols="6" sm="6" md="3" class="custom-campo">
+                        <v-text-field v-model="filters.Cuenta" v-mask="'#############'" label="N° Cuenta" hide-details
                             outlined dense clearable @keydown.enter="getData()" />
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="6" sm="6" md="3" class="custom-campo">
                         <v-select v-model="filters.estado_id" :items="meta['estados']" label="Estado" hide-details
                             outlined dense clearable />
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="12" sm="6" md="6" class="custom-campo">
+                        <v-autocomplete v-model="filters.cajero_id" :items="meta['cajeros']" label="Cajero" hide-details
+                            outlined dense clearable />
+                    </v-col>
+                    <v-col cols="6" sm="6" md="3" class="custom-campo">
+                        <v-autocomplete v-model="filters.caja_id" :items="meta['cajas']" label="Caja" hide-details outlined
+                            dense clearable />
+                    </v-col>
+                    <v-col cols="6" sm="6" md="3" class="custom-campo">
+                        <v-select v-model="filters.turno_id" :items="meta['turnos']" label="Turno" hide-details outlined
+                            dense clearable />
+                    </v-col>
+                    <v-col cols="6" sm="6" md="6" class="custom-campo">
+                        <v-text-field v-model="filters.razon" label="Razón Social" hide-details outlined dense clearable
+                            @keydown.enter="getData()" />
+                    </v-col>
+                    <v-col cols="6" sm="6" md="3" class="custom-campo">
                         <v-text-field label="Fecha Inicio" type="date" v-model="filters.fechaInicio" hide-details dense
                             outlined clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="6" sm="5" md="3" class="custom-campo">
                         <v-text-field label="Fecha Fin" type="date" v-model="filters.fechaFin" hide-details dense
                             outlined clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-spacer></v-spacer>
                 </template>
             </CDataFilter>
         </v-card-subtitle>
         <v-card-text class="py-1">
             <CSimpleDataTable @dblclick:row="openDoc" :apiResource="apiResource" :filters="filters.data()"
-                :donwload.sync="donwload" height="75vh" :headers="headers" ref="dataRef">
+                :donwload.sync="donwload" :headers="headers" ref="dataRef">
 
                 <template slot="RazonSocial" slot-scope="{ item }">
                     {{ item.RazonSocial | capitalize }}
@@ -129,19 +128,16 @@
                 <template slot="actions" slot-scope="{ item }">
                     <v-menu bottom offset-y>
                         <template v-slot:activator="{ on, attrs }">
-                            <v-btn class="ma-0" v-bind="attrs" v-on="on" color="primary" x-small>
-                                ACCIONES
-                                <v-icon right>
-                                    mdi-arrow-down-drop-circle-outline
-                                </v-icon></v-btn>
+                            <v-btn v-bind="attrs" v-on="on" icon small>
+                                <v-icon small>mdi-cog</v-icon></v-btn>
                         </template>
                         <v-list dense>
                             <v-list-item @click="openCreditNote(item)">
                                 <v-list-item-title class="error--text">
-                                    <v-icon left color="error">
-                                        mdi-file-document-outline
+                                    <v-icon small class="error--text" left>
+                                        mdi-file-document
                                     </v-icon>
-                                    NOTA CREDITO
+                                    Nota Crédito
                                 </v-list-item-title>
                             </v-list-item>
                         </v-list>
@@ -207,23 +203,23 @@ export default {
         this.fetchApertura();
         this.getMeta();
         this.headers = [
-            { text: "N° Serie", value: "NroSerie" },
-            { text: "N° Documento", value: "NroDocumento" },
-            { text: "Total", value: "Total" },
+            { text: "N° Serie", value: "NroSerie", align: 'center' },
+            { text: "N° Documento", value: "NroDocumento", align: 'center' },
+            { text: "Total", value: "Total", align: 'center' },
             { text: "Paciente", value: "RazonSocial" },
             { text: "Razón Social", value: "razon_social_receptor" },
-            { text: "Turno", value: "cajaTurno_text" },
-            { text: "Caja", value: "caja_text" },
+            { text: "Turno", value: "cajaTurno_text", align: 'center' },
+            { text: "Caja", value: "caja_text", align: 'center' },
             { text: "Cajero", value: "cajero_text" },
-            { text: "Forma Pago", value: "formaPago_text" },
+            { text: "Forma Pago", value: "formaPago_text", align: 'center' },
             // { text: "Paciente", value: "paciente_text" },
-            { text: "N° Archivo", value: "NroHistoriaClinica" },
-            { text: "N° Cuenta", value: "IdCuentaAtencion" },
-            { text: "Fecha Emisión", value: "FechaCobranza" },
-            { text: "Estado", value: "estadoComprobante_text" },
-            { text: "Tipo", value: "tipoOrden_text" },
-            { text: "Farmacia", value: "farmacia_text" },
-            { text: "", value: "actions" },
+            { text: "N° Archivo", value: "NroHistoriaClinica", align: 'center' },
+            { text: "N° Cuenta", value: "IdCuentaAtencion", align: 'center' },
+            { text: "Fecha Emisión", value: "FechaCobranza", align: 'center' },
+            { text: "Estado", value: "estadoComprobante_text", align: 'center' },
+            { text: "Tipo", value: "tipoOrden_text", align: 'center' },
+            { text: "Farmacia", value: "farmacia_text", align: 'center' },
+            { text: "Acciones", value: "actions", align: 'center' },
         ];
     },
     methods: {
@@ -336,4 +332,14 @@ export default {
     max-height: 500px;
     overflow-y: auto;
 }
+    @media (min-width: 1264px) {  /* breakpoint lg de Vuetify */
+        /* .custom-width {
+            flex: 0 0 12.5%;  /* 1.5/12 = 12.5% 
+            max-width: 12.5%;
+        } */
+        .custom-campo {
+            flex: 0 0 20.00% !important;  /* 2.5/12 = 20.8333% */
+            max-width: 20.00% !important;
+        }
+    }
 </style>

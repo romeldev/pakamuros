@@ -141,6 +141,7 @@
                         </template>
                         <template v-slot:[`item.actions`]="{ item }" >
                             <v-btn icon
+                                :disabled="item.IdEstadoCuenta == 9"
                                 :color="item.Recibido ? 'info' : 'grey'"
                                 title="Atender"
                                 @click="goAtencion(item)"
@@ -226,10 +227,10 @@ export default {
                 { text: 'N° Historia', value: 'NumeroHistoria', align: 'center' },
                 { text: 'Consultorio Actual', value: 'ServicioActual' },
                 { text: 'Recibido', value: 'Recibido', align: 'center' },
-                // { text: 'Estado Cuenta', value: 'EstadoCuenta', align: 'center' },
+                { text: 'Estado Cuenta', value: 'EstadoCuenta', align: 'center' },
                 { text: 'Egreso', value: 'TieneEgreso', align: 'center' },
-                { text: 'Financiamiento', value: 'Plan' },
-                { text: '', value: 'actions', align: 'center' },
+                { text: 'Financiamiento', value: 'Plan', align: 'center' },
+                { text: 'Acciones', value: 'actions', align: 'center' },
             ],
 
             items: [],

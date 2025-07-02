@@ -10,31 +10,32 @@
                 <v-icon left>{{ icon }}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
-                <v-btn icon @click="closeForm()">
+                <v-btn fab dark x-small color="error" @click="closeForm()">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
+            <v-divider class="ma-0"></v-divider>
             <v-card-text class="pt-3">
                 <v-row>
                     <!-- Buscar -->
-                    <v-col cols="12" v-if="readonly==false">
+                    <v-col cols="12" v-if="!readonly">
                         <BuscadorDiagnostico ref="BuscadorDiagnostico" @selected="selectDx" />
                     </v-col>
 
                     <!-- Diagnostico -->
                     <v-col cols="12">
-                        <v-text-field dense
-                            label="Diagnostico"
+                        <v-text-field dense outlined
+                            label="Diagnóstico"
                             :value="_codigoDiagnostico"
                             hide-details="auto"
                             :error="form.errors.has('IdDiagnostico')"
                             :error-messages="form.errors.get('IdDiagnostico')"
-                            disabled
+                            readonly
                         ></v-text-field>
                     </v-col>
                     <!-- IdOrdenDx -->
                     <v-col cols="12" sm="6">
-                        <v-select dense
+                        <v-select dense outlined
                             :items="ordenesDx"
                             label="Orden"
                             v-model="form.IdOrdenDx"
@@ -46,7 +47,7 @@
                     </v-col>
                     <!-- IdSubClasificacionDx -->
                     <v-col cols="12" sm="6">
-                        <v-select dense
+                        <v-select dense outlined
                             :items="_subClasificacionesDX"
                             :label="`Tipo`"
                             v-model="form.IdSubClasificacionDx"
@@ -61,26 +62,26 @@
 
             <v-card-actions>
                 <v-spacer></v-spacer>
-                <v-btn text color="primary" block
+                <v-btn color="primary"
                     v-if="action=='create'"
                     @click="onSubmit()"
                     :loading="saving"
                 >
-                    Agregar
+                    Crear
                 </v-btn>
-                <v-btn text color="success" block
+                <v-btn color="success"
                     v-if="action=='edit'"
                     @click="onSubmit()"
                     :loading="saving"
                 >
-                    Modificar
+                    Actualizar
                 </v-btn>
-                <v-btn text color="error" block
+                <v-btn color="error"
                     v-if="action=='delete'"
                     @click="onSubmit()"
                     :loading="saving"
                 >
-                    Remover
+                    Eliminar
                 </v-btn>
             </v-card-actions>
         </v-card>
@@ -98,8 +99,8 @@ export default {
 
     data() {
         return {
-            icon: 'mdi-emoticon-sick-outline',
-            title: 'DIAGNOSTICO',
+            icon: 'mdi-loupe',
+            title: 'DIAGNÓSTICO',
             dialog: false,
             saving: false,
             form: new Form({
@@ -122,7 +123,10 @@ export default {
 
     computed: {
         readonly() {
-            return this.action == 'delete'
+            return ['delete', 'show'].includes(this.action)
+        },
+        clearable() {
+            return ['create', 'edit'].includes(this.action)
         },
 
         ...mapState({
