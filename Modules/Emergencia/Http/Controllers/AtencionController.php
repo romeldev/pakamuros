@@ -592,9 +592,10 @@ class AtencionController extends Controller
             'IdMedico' => 'required'
         ]);
         // Validar que el paciente tenga cama asignada
-        // if (!$atencion->estanciaActual || !$atencion->estanciaActual->cama || !$atencion->estanciaActual->cama->exists) {
-        //     return response()->json(['message' => 'El paciente no tiene una cama asignada'], 422);
-        // } En Movimiento CAmbiar esta validacion
+        if (!$atencion->estanciaActual || !$atencion->estanciaActual->cama || !$atencion->estanciaActual->cama->exists) {
+            return response()->json(['message' => 'El paciente no tiene una cama asignada'], 422);
+        } 
+        // En Movimiento CAmbiar esta validacion
 
         DB::connection('sigh')->beginTransaction();
         try {

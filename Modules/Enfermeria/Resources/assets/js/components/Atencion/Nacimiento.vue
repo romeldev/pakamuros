@@ -15,7 +15,7 @@
             </v-card-title>
             <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text>
-                <v-tabs v-model="tab" fixed-tabs active-class="active-tab">
+                <v-tabs v-model="tab" active-class="active-tab">
                   <v-tab class="rounded-tab-top">Registro</v-tab>
                   <v-tab class="rounded-tab-top" v-if="condicionMuerto">Diagnósticos de muerte fetal</v-tab>
               </v-tabs>
@@ -133,13 +133,13 @@
                         ></v-text-field>
                     </v-col>
                     <v-col cols="12" md="3">
-                        <v-select
+                        <v-select clearable
                             :items="meta.TiposDocIdentidad"
-                            v-model="form.IdDocIndentidad"
+                            v-model="form.IdDocIdentidad"
                             label="Tipo Doc."
                             dense outlined
-                            :error="form.errors.has('IdDocIndentidad')"
-                            :error-messages="form.errors.get('IdDocIndentidad')"
+                            :error="form.errors.has('IdDocIdentidad')"
+                            :error-messages="form.errors.get('IdDocIdentidad')"
                             hide-details="auto"
                         ></v-select>
                     </v-col>
@@ -155,12 +155,12 @@
                     
                     <v-col cols="12" md="2">
                         <div class="d-flex justify-space-between">
-                            <v-btn color="primary" @click="onSubmit()" :loading="saving" class="mr-1" :disabled="action =='show' || tieneAlta">
+                            <v-btn color="primary" @click="onSubmit()" :loading="saving" class="mr-1" v-if="!readMode">
                                 <v-icon v-if="action=='create'" >mdi-plus</v-icon>
                                 <v-icon v-if="action=='edit'" >mdi-pencil</v-icon>
                             </v-btn>
-                            <v-btn tile color="success" >
-                                <v-icon left @click="clear()"> mdi-eraser</v-icon>
+                            <v-btn tile color="success" @click="clear()" >
+                                <v-icon left> mdi-eraser</v-icon>
                             </v-btn>
                         </div>
                         
@@ -222,13 +222,6 @@
                 </v-tab-item>
                 </v-tabs-items>
             </v-card-text>
-
-            <!--v-card-actions>
-                <v-btn color="primary" @click="onSubmit()" :loading="saving" block text>
-                    <v-icon left>mdi-content-save</v-icon>
-                    Registrar
-                </v-btn>
-            </v-card-actions-->
         </v-card>
     </v-dialog>
 </template>
@@ -315,6 +308,12 @@ export default {
 
         condicionMuerto(){
             return this.form.IdCondicionRN == 2
+        },
+
+        readMode(){
+            if (this.action == 'show') return true
+            if(this.tieneAlta) return true
+            return false 
         }
     },
 
@@ -346,8 +345,8 @@ export default {
         async onSubmit() {
             try {
                 this.form.IdAtencion = this.IdAtencion
-                this.saving = this.action != 'delete'
-                this.form.clear();
+                this.saving = true
+                this.form.clear()
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
                 const url = method=='POST' ? `${this.apiResource}`: `${this.apiResource}/${this.form.IdNacimiento}`
                 const {data} = await this.form.submit(method, url)
@@ -442,25 +441,22 @@ export default {
 </script>
 
 <style scoped>
-/* Color de la pestaña activa */
-.active-tab {
-    background-color: #2469a6 !important;  /* Azul primario (puedes cambiarlo) */
-    font-weight: bold;
-    color: rgb(255, 255, 255);
-}
+    .active-tab {
+        background-color: #2469a6 !important; 
+        font-weight: bold;
+        color: rgb(255, 255, 255);
+    }
 
-/* Color de las pestañas inactivas */
-.custom-tab {
-    color: #757575 !important;  /* Gris estándar */
-}
+    .custom-tab {
+        color: #757575 !important;
+    }
 
-/* Barra inferior de la pestaña activa */
-.v-tabs-slider {
-    background-color: #b2e2ff !important;  /* Coincide con active-tab */
-}
-.rounded-tab-top {
-  border-top-left-radius: 5px !important;
-  border-top-right-radius: 5px !important;
-  /* margin: 0 2px !important; Espaciado entre pestañas */
-}
+    .v-tabs-slider {
+        background-color: #b2e2ff !important;
+    }
+
+    .rounded-tab-top {
+        border-top-left-radius: 5px !important;
+        border-top-right-radius: 5px !important;
+    }
 </style>

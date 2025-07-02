@@ -19,14 +19,27 @@ export default [
         name: "common.seguridad.auditoria",
         component: require('./views/seguridad/auditoria.vue').default,
     },
-
+    {
+        path: "/spa/common/cortecama",
+        name: "cortecama",
+        component: require('./views/report/cortecama').default,
+    },
 
     {
         path: "/spa/common/ups",
         name: "common.ups",
         component: require('./views/ups.vue').default,
     },
-
+    {
+        path: "/spa/common/gestioncamas",
+        name: "common.camas",
+        component: require('./views/camas.vue').default,
+    },
+    {
+        path: "/spa/common/camasprestamo",
+        name: "common.camasprestamo",
+        component: require('./views/camasprestamo.vue').default,
+    },
 
     {
         path: "/spa/common/servicio",
@@ -95,6 +108,11 @@ export default [
         path: "/spa/common/tipocargo",
         name: "common.tipocargo",
         component: require('./views/tipocargo.vue').default,
+    },
+    {
+        path: "/spa/common/tipocama",
+        name: "common.tipocama",
+        component: require('./views/tipocama.vue').default,
     },
     {
         path: "/spa/common/tipodocumento",

@@ -1,7 +1,8 @@
 <template>
-  <v-dialog v-model="showModal" :persistent="persistent" scrollable fullscreen>
+  <v-dialog v-model="showModal" :fullscreen="!$vuetify.breakpoint.lgAndUp" :persistent="persistent" scrollable :style="{ width: '95vw' }">
     <v-card :loading="form.busy">
-      <v-card-title class="text-h5">
+      <v-card-title>
+        <v-icon left>mdi-cash-register</v-icon>
         SERVICIOS
         <div width="8rem" class="ml-2">
           <AtencionField
@@ -25,25 +26,18 @@
           />
         </div>
         <v-spacer></v-spacer>
-        <v-btn
-          elevation="0"
-          x-small
-          fab
-          absolute
-          right
+        <v-btn fab dark x-small color="error"
           @click="close"
-          color="error"
-          title="Cerrar"
-          style="right: 3px; top: 3px"
         >
-          <v-icon color="white">mdi-close</v-icon>
+          <v-icon>mdi-close</v-icon>
         </v-btn>
       </v-card-title>
-      <v-card-text>
-        <v-row dense class="mt-2">
-          <v-col cols="12" md="6">
+      <v-divider class="ma-0 mb-2"></v-divider>
+      <v-card-text class="pt-3">
+        <v-row dense>
+          <v-col cols="12" md="5" lg="6">
             <v-row dense>
-              <v-col cols="12" sm="8">
+              <v-col cols="12" sm="8" md="12" lg="8">
                 <v-select
                   v-model="params.tipoOpeId"
                   :items="meta['tipos_operacion']"
@@ -59,7 +53,7 @@
                 >
                 </v-select>
               </v-col>
-              <v-col cols="12" sm="4">
+              <v-col cols="6" sm="4" md="6" lg="4">
                 <v-select
                   v-model="params.ptoCargaId"
                   :items="meta['puntos_carga']"
@@ -76,7 +70,7 @@
                   v-model="params.orden"
                   :disabled="disables.orden"
                   @keypress.enter="searchOrdenByIdOrdenPago"
-                  label="N°Orden (Cita, Admisión, Farmacia)"
+                  label="N° Orden (Cita, Admisión, Farmacia)"
                   hide-details
                   clearable
                   outlined
@@ -105,12 +99,12 @@
                 >
                 </v-select>
               </v-col>
-              <v-col cols="12" md="6">
+              <v-col cols="12" sm="6" md="6" lg="6">
                 <v-text-field
                   @keyup.enter="searchReceta"
                   v-model="params.receta"
                   :disabled="disables.receta"
-                  label="N°Receta/Orden (Rx, Eco, Laboratorio)"
+                  label="N° Receta/Orden (Rx, Eco, Laboratorio)"
                   hide-details
                   clearable
                   outlined
@@ -123,7 +117,7 @@
             </v-row>
             <!-- PACIENTE-RECEPTOR -->
             <v-row dense>
-              <v-col cols="2" md="3">
+              <v-col cols="6" sm="3" md="6" lg="3">
                 <v-select
                   v-model="form.fact_doc_id"
                   :items="documentosPaciente"
@@ -134,7 +128,7 @@
                 >
                 </v-select>
               </v-col>
-              <v-col cols="4" md="3">
+              <v-col cols="6" sm="3" md="6" lg="3">
                 <v-text-field
                   v-model="form.RUC"
                   label="N°Documento"
@@ -152,7 +146,7 @@
                 >
                 </v-text-field>
               </v-col>
-              <v-col cols="6">
+              <v-col cols="12" sm="6" md="12" lg="6">
                 <v-text-field
                   v-model="form.RazonSocial"
                   :error-messages="form.errors.get('RazonSocial')"
@@ -203,7 +197,7 @@
                     </v-btn>
                   </legend>
                   <v-row dense>
-                    <v-col cols="2" md="3">
+                    <v-col cols="6" sm="3" md="6" lg="3">
                       <v-select
                         v-model="form.fact_doc_id_receptor"
                         :items="meta['tipos_documento']"
@@ -216,7 +210,7 @@
                         "
                       ></v-select>
                     </v-col>
-                    <v-col cols="4" md="3">
+                    <v-col cols="6" sm="3" md="6" lg="3">
                       <v-text-field
                         v-model="form.nro_doc_receptor"
                         label="N°Documento"
@@ -233,7 +227,7 @@
                         @click:clear="clearEmisor"
                       ></v-text-field>
                     </v-col>
-                    <v-col cols="6">
+                    <v-col cols="12" sm="6" md="12" lg="6">
                       <v-text-field
                         v-model="form.razon_social_receptor"
                         label="Razón Social ó Apellidos y Nombres"
@@ -257,7 +251,7 @@
             </v-row>
             <!-- END PACIENTE-RECEPTOR -->
             <v-row dense>
-              <v-col cols="4" md="4">
+              <v-col cols="12" sm="4" md="12" lg="4">
                 <v-select
                   v-model="form.IdTipoComprobante"
                   :items="rawDocuments"
@@ -267,7 +261,7 @@
                   hide-details="auto"
                 ></v-select>
               </v-col>
-              <v-col cols="4" md="4">
+              <v-col cols="6" sm="4" md="6" lg="4">
                 <v-text-field
                   v-model="comprobante.NroSerie"
                   label="N°Serie"
@@ -279,7 +273,7 @@
                   :error-messages="form.errors.get('NroSerie')"
                 ></v-text-field>
               </v-col>
-              <v-col cols="4" md="4">
+              <v-col cols="6" sm="4" md="6" lg="4">
                 <v-text-field
                   v-model="comprobante.NroDocumento"
                   label="N°Comprobante"
@@ -307,37 +301,41 @@
           </v-col>
 
           <!-- DETALLES DE COMPROBANTE -->
-          <v-col cols="12" md="6">
+          <v-col cols="12" md="7" lg="6">
             <v-row dense>
-              <v-col cols="10">
+              <v-col cols="8" sm="9" md="9">
                 <VSelectServicio
                   v-model="SrvSelected.text"
                   :disabled="disables.items"
                   ref="servicioRef"
                   :itemTextFn="
-                    (item) => `[S/.${item.PrecioUnitario}] - ${item.text}`
+                    (item) => `[S/. ${item.PrecioUnitario}] - ${item.text}`
                   "
                   :addParams="srvParams"
-                  outlined
+                  outlined dense
                   @click:clear="clearServicio()"
                   @click:item="handleServicio($event)"
                   :search="isNull(SrvSelected.IdProducto)"
                 >
                 </VSelectServicio>
               </v-col>
-              <v-col cols="2">
+              <v-col cols="4" sm="3" md="3">
                 <v-text-field
-                  append-outer-icon="mdi-plus-circle-outline"
-                  @click:append-outer="addService"
-                  @keydown.enter="addService"
-                  :disabled="disables.items"
                   v-model="cantidadDefault"
-                  hide-details="auto"
-                  outlined
-                  type="number"
-                  dense
-                  label="Cant."
-                ></v-text-field>
+                  :disabled="disables.items"
+                  hide-details="auto" outlined
+                  type="number" dense label="Cantidad"
+                >
+                  <template v-slot:append-outer>
+                    <v-btn
+                      @click="addService" dark fab color="primary"
+                      style="width: 24px; height: 24px; margin-top: 0px;"
+                      :disabled="disables.items"
+                    >
+                      <v-icon small>mdi-plus</v-icon>
+                    </v-btn>
+                  </template>
+                </v-text-field>
               </v-col>
               <v-col cols="12">
                 <v-data-table
@@ -397,7 +395,7 @@
                       :readonly="disables.items"
                       v-model="item.Cantidad"
                       hide-details="auto"
-                      dense
+                      dense outlined
                     >
                     </v-text-field>
                   </template>
@@ -451,12 +449,12 @@
         <v-row dense>
           <v-col cols="12">
             <v-row justify="end" dense>
-              <v-col cols="4" md="3">
+              <v-col cols="12" sm="4" md="4">
                 <v-autocomplete
                   :items="serv_social"
                   :error-messages="form.errors.get('IdUsuarioExonera')"
                   v-model="form.IdUsuarioExonera"
-                  label="Serv.Social"
+                  label="Servicio Social"
                   min="0"
                   :disabled="disables.ServSocial"
                   hide-details="auto"
@@ -467,7 +465,7 @@
                 </v-autocomplete>
               </v-col>
               <v-spacer></v-spacer>
-              <v-col cols="4" md="1">
+              <v-col cols="6" sm="4" md="2">
                 <v-text-field
                   v-model="subTotalCalc"
                   label="SubTotal"
@@ -480,7 +478,7 @@
                 >
                 </v-text-field>
               </v-col>
-              <v-col cols="4" md="1">
+              <v-col cols="6" sm="4" md="2">
                 <v-text-field
                   v-model="igv"
                   type="number"
@@ -497,7 +495,7 @@
           </v-col>
           <v-col cols="12">
             <v-row dense>
-              <v-col cols="4" md="2">
+              <v-col cols="6" sm="4" md="2">
                 <v-text-field
                   v-model="form.Exoneraciones"
                   label="Exonerados"
@@ -511,7 +509,7 @@
                 >
                 </v-text-field>
               </v-col>
-              <v-col cols="4" md="2">
+              <v-col cols="6" sm="4" md="2">
                 <v-text-field
                   v-model="form.PagoCuenta"
                   label="Pago a cuenta"
@@ -523,7 +521,7 @@
                 >
                 </v-text-field>
               </v-col>
-              <v-col cols="4" md="2">
+              <v-col cols="12" sm="4" md="2">
                 <v-text-field
                   v-model="form.Total"
                   label="Total"
@@ -535,7 +533,7 @@
                 >
                 </v-text-field>
               </v-col>
-              <v-col cols="4" md="2">
+              <v-col cols="6" sm="4" md="2">
                 <v-text-field
                   v-model="vuelto"
                   label="Vuelto"
@@ -547,7 +545,7 @@
                 >
                 </v-text-field>
               </v-col>
-              <v-col cols="4" md="2">
+              <v-col cols="6" sm="4" md="2">
                 <v-text-field
                   v-model="falta"
                   label="Falta"
@@ -560,7 +558,7 @@
                 >
                 </v-text-field>
               </v-col>
-              <v-col cols="4" md="2">
+              <v-col cols="12" sm="4" md="2">
                 <v-text-field
                   v-model="form.Efectivo"
                   label="Efectivo"

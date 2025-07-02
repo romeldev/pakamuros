@@ -54,6 +54,7 @@ class FarmMovimiento extends ModelSIGH
         "idUsuarioAnulacion" => "integer",
         "idUsuario" => "integer",
         "idEstadoMovimiento" => "integer",
+        "IdEstadoRecepcion" => "integer",
         "fechaCreacion" => "datetime",
         "Total" => "float",
     ];

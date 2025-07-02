@@ -32,7 +32,7 @@
             <slot name="prependInner"></slot>
           </template>
           <template #append>
-            <v-btn
+            <v-btn style="margin-top: -2px;"
               v-if="isNull(value)"
               @click="clickClear()"
               icon
@@ -40,7 +40,7 @@
               :disabled="readonly || disabled"
               tabindex="-1"
             >
-              <v-icon>mdi-cloud-search-outline</v-icon>
+              <v-icon size="20">mdi-magnify</v-icon>
             </v-btn>
             <v-btn
               v-else
@@ -50,7 +50,7 @@
               :disabled="readonly"
               tabindex="-1"
             >
-              <v-icon>mdi-close</v-icon>
+              <v-icon size="20">mdi-close</v-icon>
             </v-btn>
           </template>
         </v-text-field>

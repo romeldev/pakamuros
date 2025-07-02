@@ -63,8 +63,8 @@
                 <template #Estado="{ item }">
                     <v-chip :color="item.EstadoColor" label outlined small>{{ item.Estado }}</v-chip>
                 </template>
-                <template #EstadoRecepcion="{ item }">
-                    <v-chip :color="item.EstadoRecepcionColor" label outlined small>{{ item.EstadoRecepcion }}</v-chip>
+                <template  #EstadoRecepcion="{ item }">
+                    <v-chip v-if="!isNull(item.EstadoRecepcion)" :color="item.EstadoRecepcionColor" label outlined small>{{ item.EstadoRecepcion }}</v-chip>
                 </template>
                 <template #actions="{ item }">
                     <CDataActionsDial hiddeEdit :hiddeDelete="item.EstadoId == 0" @click="$emit('click:crud', $event, item)"
@@ -89,6 +89,7 @@
 </template>
 
 <script>
+import { isNull } from 'lodash';
 import moment from 'moment';
 import { mapState, mapActions } from "vuex";
 export default {

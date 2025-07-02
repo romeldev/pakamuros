@@ -33,4 +33,5 @@ class CamaMovimiento extends ModelSIGH {
     {
         return $this->belongsTo(Cama::class, 'idCama', 'IdCama');
     }
+
 }

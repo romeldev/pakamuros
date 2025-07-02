@@ -37,6 +37,10 @@ class DespachosController extends Controller
             throw new \Exception('No se encontró el despacho con el número de documento: ' . $request->NroDocumento . ' del año: ' . $request->Year);
         }
 
+        if ($salida->IdEstadoRecepcion != 1) {
+            throw new \Exception('El despacho tiene un estado de ' . $salida->EstadoRecepcion->Descripcion);
+        }
+
         return response()->json(NotaSalidaShowResource::make($salida));
     }
 
@@ -55,6 +59,11 @@ class DespachosController extends Controller
                 $q->where('Cantidad', '>', 0)->where('idAlmacen', $idAlmacen);
             },
         ]);
+
+        if ($salida->IdEstadoRecepcion != 1) {
+            return response()->json(['message' => 'El despacho ya ha sido recibido o no está en estado de recepción'], 400);
+        }
+
         $data = NotaSalidaShowResource::make($salida)->resolve();
         $data['Detalles'] = $data['Detalles']->map(function ($detalle) {
             return $detalle->resolve();
@@ -70,6 +79,7 @@ class DespachosController extends Controller
         $data['NumeroProceso'] = null;
         $data['IdPaciente'] = null;
         $data['IdFuenteFinanciamiento'] = null;
+        $data['IdEstadoRecepcion'] = 2;
 
         $data['DocumentoOrigenId'] = $data['DocumentoIdTipo'];
         $data['DocumentoOrigenNumero'] = $data['DocumentoNumero'];
