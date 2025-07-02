@@ -23,7 +23,8 @@ class GestionCamaRequest extends FormRequest
 
         $rules = [
 
-            'Codigo' => 'required|unique:sigh.camas,Codigo,' . $id.',IdCama',
+            'Codigo' => 'required',
+            // 'Codigo' => 'required|unique:sigh.camas,Codigo,' . $id.',IdCama',
             'IdPaciente' => 'nullable|integer',
             'IdServicioPropietario' => 'required|integer',
             'IdServicioUbicacionActual' => 'required|integer',
@@ -31,7 +32,7 @@ class GestionCamaRequest extends FormRequest
             'IdCondicionOcupacion' => 'required|integer',
             'IdEstadoCama' => 'required|integer',
             'CodigoFisico' => 'required|string',
-            'EsVirtual' => 'required|boolean',
+            'EsVirtual' => 'nullable|boolean',
             'Estado' => 'required|integer',
             'EsAislado' => 'required|boolean',
         ];
