@@ -1,20 +1,20 @@
 <template>
     <v-card outlined>
-        <v-simple-table dense>
+        <v-simple-table dense  class="theme--light.v-data-table">
             <template v-slot:default>
                 <thead>
                     <tr>
-                        <th class="text-center" colspan="2">
+                        <th class="text-center" style="background-color: #115884; color: white !important;" colspan="2">
                             {{ title }}
                         </th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <th width="100">Cuenta</th>
+                        <th width="120">N° Cuenta</th>
                         <td>
                             {{ atencion.IdCuenta }}
-                            <v-chip class="ml-3" x-small dark
+                            <v-chip class="ml-1" x-small dark
                                 :color="atencion.EstadoCuentaColor"
                             >{{atencion.EstadoCuenta}}</v-chip>
                         </td>
@@ -32,23 +32,29 @@
                     </tr>
 
                     <tr>
-                        <th>Servicio</th>
+                        <th>Consultorio</th>
                         <td>{{ atencion.ServicioIngreso }}</td>
                     </tr>
 
                     <tr>
-                        <th>Fecha</th>
+                        <th>Fecha Ingreso</th>
                         <td>{{ atencion.FechaHoraIngreso | moment('DD/MM/YYYY HH:mm a') }}</td>
                     </tr>
 
                     <tr>
-                        <th>Medico</th>
+                        <th>P. de la Salud</th>
                         <td>{{ atencion.MedicoIngreso }}</td>
                     </tr>
 
                     <tr>
-                        <th></th>
-                        <td></td>
+                        <th>Origen</th>
+                        <td>
+                            {{ _origenAtencion?.Descripcion }}
+                            <span
+                                v-if="_origenAtencion?.Codigo==='R'"
+                                class="text-caption"
+                            >({{ atencion.NroReferenciaOrigen }})</span>
+                        </td>
                     </tr>
                 </tbody>
             </template>
@@ -57,6 +63,8 @@
 </template>
 
 <script>
+import { mapState } from 'vuex';
+
 export default {
     props: {
         atencion: { type: Object },
@@ -64,10 +72,21 @@ export default {
 
     data() {
         return {
-            title: 'I.- INFORMACION - INGRESO',
+            title: 'I.- INFORMACIÓN - INGRESO',
 
             countdown: '',
 
+        }
+    },
+
+    computed: {
+        ...mapState({
+            condiciones: state => state.repo.maestras.tiposCondicionPaciente,
+            origenesAtencion: state => state.repo.maestras.origenesAtencion,
+        }),
+
+        _origenAtencion() {
+            return this.origenesAtencion.find(x => x.value == this.atencion.IdOrigenAtencion)
         }
     },
 
@@ -110,6 +129,24 @@ export default {
 }
 </script>
 
-<style>
+<style scoped>
+.theme--light.v-data-table .v-data-table__wrapper th {
+    background: #fff; /* Color de  124A71 fondo oscuro */
+    color: rgb(15, 14, 14) !important;
+}
 
+/* Estilo para el cuerpo de la tabla (por defecto) */
+.custom-table tbody td {
+    background: #ffffff; /* Fondo de las celdas del cuerpo */
+    color: #333333; /* Color del texto de las celdas */
+}
+
+/* Opcional: fondo alternativo para filas pares e impares */
+.custom-table tbody tr:nth-child(even) {
+    background: #f9f9f9; /* Fondo alternativo para las filas pares */
+}
+
+.custom-table tbody tr:nth-child(odd) {
+    background: #ffffff; /* Fondo alternativo para las filas impares */
+}
 </style>

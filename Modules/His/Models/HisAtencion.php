@@ -39,6 +39,12 @@ class HisAtencion extends ModelBase
     const GESTANTE = 1;
     const PUERPERA = 2;
 
+    const ACCION_NUEVO = '1';
+    const ACCION_ACTUALIZAR = '2';
+    const ACCCION_ANULAR = '3'; // ACCION DA ERROR 9000 AL ENVIAR ::VERIFICAR
+    
+    const ACCION_ELIMINAR = '4'; // IDENTIFICAR LOS ENVIOS ELIMINADOS 
+
     protected $fillable = [
         "IdAtencion",
         "IdServicio",
@@ -89,6 +95,13 @@ class HisAtencion extends ModelBase
         "IdEstado",
         "IdCitaMinsa",
         "Observacion",
+
+        "FechaModifica",
+        "IdUsuarioModifica",
+        "FechaEnvio",
+        "IdUsuarioEnvio",
+        "Accion",
+        "IdPaquete",
     ];
 
     public $casts = [
@@ -109,13 +122,16 @@ class HisAtencion extends ModelBase
         'IdTipoCondicionALEstab'    => 'integer',
         'FechaIngreso'     => 'date',
         'FechaNacimiento'   => 'date',
-        //'IdUsuarioModifica' => 'integer',
         'FechaCrea'         => 'datetime',
-        //'FechaModifica'     => 'datetime',
         'IdEstado' => 'integer',
         'IdCondicionGestante' => 'integer',
         'IdPais' => 'integer',
         'FechaUltimaRegla' => 'date',
+
+        "FechaModifica" => 'datetime',
+        "IdUsuarioModifica" => 'integer',
+        "FechaEnvio" => 'datetime',
+        "IdUsuarioEnvio" => 'integer',
     ];
 
     public static function tiposCondicion()
@@ -437,6 +453,11 @@ class HisAtencion extends ModelBase
             $this->IdUsuarioCrea    = auth()->id();
             $this->FechaCrea        = now();
         }
+
+        $this->FechaModifica = now();
+        $this->IdUsuarioModifica = userId();
+        $this->Accion = $request->Accion ?? '1';
+
         
         $this->IdEstado         = $request->IdEstado == HisEstado::ENVIADO ? $this->IdEstado : $request->IdEstado;
 

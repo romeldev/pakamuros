@@ -164,13 +164,15 @@ class CitaController extends Controller
         try {
 
             $citaActual = Cita::with(['atencion'])->find($cita['IdCita']);
-            Auditoria::Agregar( auth()->id(), Auditoria::TRANSFERENCIA, $citaActual->IdCita, 'Citas', deviceName(), $citaActual->toArray());
+            
             event(new CitaEvent(new BuscarCitaResource($citaActual), 'delete'));
 
             $citaActualizada = $citaActual->updateCitaTransferencia($cupo);
            
             (new AdmisionController())->deleteCupoOcupado($cupo['IdProgramacion'], $cupo['Fecha'], $cupo['HoraInicio'], $cupo['HoraFin'],$request->user()->id);
             event(new CitaEvent(new BuscarCitaResource( $citaActualizada)));
+
+            Auditoria::Agregar( auth()->id(), Auditoria::TRANSFERENCIA, $citaActualizada->IdCita, 'Citas', deviceName(), $citaActualizada->toArray());
 
             DB::connection('sigh')->commit();
             return response()->json(['message' => 'OK']);

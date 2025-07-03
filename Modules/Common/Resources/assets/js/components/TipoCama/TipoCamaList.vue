@@ -1,0 +1,149 @@
+<template>
+    <v-card class="elevation-0">
+        <v-card-title>
+            <v-icon left>{{ icon }}</v-icon>
+            <b>{{ title }}</b>
+            <v-btn small icon color="primary" class="ml-1"
+                @click="clickCrud()">
+                <v-icon>mdi-plus</v-icon>
+            </v-btn>
+        </v-card-title>
+        <v-divider class="ma-0 mb-2"></v-divider>
+        <v-card-text>
+            <v-row dense>
+                <v-col cols="10" sm="6" md="5">
+                    <v-text-field dense outlined
+                        label="Descripción"
+                        v-model="form.Descripcion"
+                        hide-details clearable
+                        @keyup.enter="getData()"
+                    ></v-text-field>
+                </v-col>
+                <v-col cols="auto">
+                    <v-btn class="primary" fab small @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
+                </v-col>
+                <v-col cols="12" class="mt-2 mb-2">
+                    <v-data-table
+                        :headers="headers"
+                        :items="items"
+                        class="elevation-2 rounded"
+                        disable-sort
+                        disable-pagination
+                        disable-filtering
+                        hide-default-footer
+                        :loading="loading"
+                    >
+                        <template v-slot:[`item.actions`]="{ item, index }" >
+                                <v-menu offset-y>
+                                    <template v-slot:activator="{ on, attrs }">
+                                        <v-btn icon small v-bind="attrs" v-on="on">
+                                            <v-icon small>mdi-cog</v-icon>
+                                        </v-btn>
+                                    </template>
+
+                                    <v-list dense>
+                                        <v-list-item @click="clickCrud('show', item, index)">
+                                            <v-icon small left>mdi-eye</v-icon>
+                                            <v-list-item-title>Ver</v-list-item-title>
+                                        </v-list-item>
+                                        <v-list-item @click="clickCrud('edit', item, index)">
+                                            <v-icon class="success--text" small left>mdi-pencil</v-icon>
+                                            <v-list-item-title class="success--text">Editar</v-list-item-title>
+                                        </v-list-item>
+                                        <v-list-item @click="clickCrud('delete', item, index)">
+                                            <v-icon class="error--text" small left>mdi-delete</v-icon>
+                                            <v-list-item-title class="error--text">Eliminar</v-list-item-title>
+                                        </v-list-item>
+                                    </v-list>
+                                </v-menu>
+                            </template>
+                    </v-data-table>
+                </v-col>
+                <v-col cols="12" sm="2" md="2">
+                    <v-select dense outlined
+                        v-model="itemsPerPage"
+                        :items="[10, 15, 30, 100]"
+                        label="Ítems por página"
+                        hide-details="auto"
+                        @change="getData()"
+                    ></v-select>
+                </v-col>
+                <v-col cols="12" sm="10" md="10">
+                    <v-pagination class="mx-auto"
+                        v-model="page"
+                        :length="pageCount"
+                        total-visible="7"
+                        @input="getData(false)"
+                    ></v-pagination>
+                </v-col>
+            </v-row>
+        </v-card-text>
+    </v-card>
+</template>
+
+<script>
+
+export default {
+    data() {
+        return {
+            icon: 'mdi-bunk-bed',
+            title: 'TIPO DE CAMA',
+            apiResource: '/common/tipocama', //referencia a mi Routes/web.php
+            loading: false,
+
+            headers: [
+                { text: 'ID', value: 'IdTipoCama', width: 80, align: 'center' },
+                { text: 'Descripción', value: 'Descripcion' },
+                { text: 'Acciones', value: 'actions', width: 100, align: 'center' },
+            ],
+            form: new Form({
+                IdTipoCama: null,
+                Descripcion: null,
+            }),
+
+            items: [],
+            itemsPerPage: 15,
+            pageCount: 0,
+            page: 1,
+        };
+    },
+    mounted() {
+        this.getData()
+    },
+
+    methods: {
+        clickCrud(action = 'create', item = null) {
+            this.$emit('click:crud', { action, item })
+        },
+        async getData(resetPage = true) {
+            if (resetPage) this.page = 1
+            try {
+                this.loading = true
+                const params = {
+                    ...this.form.data(),
+                    itemsPerPage: this.itemsPerPage,
+                    page: this.page,
+                }
+                const {data} = await axios.get(`${this.apiResource}`, {params})
+                    this.items = data.data
+                    this.pageCount = data.data.length==0? 0: data.meta.last_page
+            } catch (error) {
+                this.$toast('error', error.message)
+            } finally {
+                this.loading = false
+            }
+        },
+        updateItem({ action, item }) {
+            if(action=='edit'){
+                const index = this.items.findIndex(x => x.IdTipoCama==item.IdTipoCama)
+                this.getData()
+            } else if(action=='delete'){
+                const index = this.items.findIndex(x => x.IdTipoCama==item.IdTipoCama)
+                this.getData()
+            }else{
+                this.getData()
+            }
+        },
+    } //revisado
+};
+</script>

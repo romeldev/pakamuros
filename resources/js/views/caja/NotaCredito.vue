@@ -28,13 +28,13 @@
 
         <div class="row mt-0 pt-0" v-if="mostrarFragmentoPagina > 0">
             <div class="col-5">
-                <v-text-field type="text" v-model="serie" label="Ingrese serie:" :error-messages="errors.get('IdComprobantePago')"/>
+                <v-text-field type="text" outlined dense clearable v-model="serie" label="Ingrese serie" :error-messages="errors.get('IdComprobantePago')"/>
             </div>
             <div class="col-5">
-                <v-text-field type="number" v-model="correlativo" label="Ingrese correlativo:" />
+                <v-text-field type="number" outlined dense clearable v-model="correlativo" label="Ingrese correlativo" />
             </div>
             <div class="col-2">
-                <v-btn :loading="loadingBuscarComprobante === 1" title="Ver detalle" color="primary" block dark
+                <v-btn :loading="loadingBuscarComprobante === 1" title="Ver detalle" color="primary" fab small dark
                     @click="buscarComprobante()">
                     <v-icon>mdi-layers-search-outline</v-icon>
                 </v-btn>

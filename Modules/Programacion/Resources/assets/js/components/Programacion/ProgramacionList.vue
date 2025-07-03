@@ -23,9 +23,9 @@
         <!-- <v-row v-if="isVisible"> -->
         <v-row dense>
             <v-col cols="6" sm="3" md="3">
-                <v-select  label="Periodo" :items="meta.periodoOptions" v-model="form.IdPeriodoProgramacion"
+                <v-autocomplete  label="Periodo" :items="meta.periodoOptions" v-model="form.IdPeriodoProgramacion"
                             hide-details dense outlined clearable @change="getData()">
-                </v-select>
+                </v-autocomplete>
             </v-col>
             <v-col cols="6" sm="3" md="3">
                 <v-autocomplete label="Departamento" :items="meta.departamentoOptions" v-model="form.IdDepartamento"

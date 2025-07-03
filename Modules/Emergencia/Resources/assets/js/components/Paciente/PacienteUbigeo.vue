@@ -1,6 +1,6 @@
 <template>
 <v-card outlined>
-    <v-tabs dense v-model="tab">
+    <v-tabs dense v-model="tab" dark background-color="#144c6f" class="white--text">
         <v-tab href="#tab-domicilio">Datos domicilio</v-tab>
         <v-tab href="#tab-procedencia">Datos procedencia</v-tab>
         <v-tab href="#tab-nacimiento">Datos nacimiento</v-tab>

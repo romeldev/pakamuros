@@ -60,6 +60,7 @@ class AtencionResource extends JsonResource
 
             // CALCULADOS
             'FechaHoraIngreso' => $this->FechaHoraIngreso,
+            'EstadoHis' =>  $this->HisAtencion->Estado,
 
             // RELACIONES
             'IdEstadoCuenta' => $this->Cuenta->IdEstado,

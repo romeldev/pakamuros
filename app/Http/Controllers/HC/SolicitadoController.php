@@ -11,6 +11,7 @@ use Barryvdh\DomPDF\Facade as PDF;
 use App\Classes\MPDFClass;
 use App\Exports\CitasSolicitadasExport;
 use App\Models\Servicio;
+use App\SIGH\Models\Common\Parametro;
 use App\User;
 use Maatwebsite\Excel\Facades\Excel;
 
@@ -21,6 +22,17 @@ class SolicitadoController extends Controller
         $records = $this->getRecords($request->all());
 
         return $records->paginate($request->per_page);
+    }
+
+    public function getPowerBiUrl()
+    {
+        $url = Parametro::where('Tipo', 'ADMISION')
+                ->where('Codigo', 'Citas')
+                ->value('ValorTexto');
+        
+        return response()->json([
+            'url' => $url
+        ]);
     }
 
     public function filters(Request $request)
@@ -88,6 +100,7 @@ class SolicitadoController extends Controller
         $time_start = $request['time_start'];
         $time_end = $request['time_end'];
         $especialidadId = $request['especialidadId'];
+        $tieneEgreso = $request['TieneEgreso'] ?? null; // Nuevo parámetro
         $columns = [
             // DB::raw("CONVERT(DATE,c.Fecha,105) AS Fecha"),
             DB::raw("CONVERT(varchar, c.Fecha, 105) AS Fecha"),
@@ -107,7 +120,10 @@ class SolicitadoController extends Controller
             "s.Nombre as Servicio",
             "at_da.NroReferenciaOrigen as NroReferencia",
             "estb.Nombre as Referencia",
-            DB::raw("e.ApellidoPaterno + ' ' + e.ApellidoMaterno + ' '+ e.Nombres  AS Doctor")
+            DB::raw("e.ApellidoPaterno + ' ' + e.ApellidoMaterno + ' '+ e.Nombres  AS Doctor"),
+            // **AQUI** agregamos los campos de egreso:
+            DB::raw("CONVERT(varchar, at.FechaEgreso, 105) AS FechaEgreso"),
+            "at.HoraEgreso",
         ];
 
         if (needle($request)->type == 'excel-tec-enfermeria') {
@@ -140,7 +156,10 @@ class SolicitadoController extends Controller
             ->leftJoin("Establecimientos as estb", "at_da.IdEstablecimientoOrigen", "=", "estb.IdEstablecimiento")
             // ->whereRaw("(CAST(c.Fecha as date) BETWEEN '$date_start' AND '$date_end')")
             ->orderByRaw("c.Fecha,s.Nombre,c.HoraInicio");
-
+            // Filtro para Tiene Egreso
+            if ($tieneEgreso == 1) {
+                $query->whereNotNull('at.FechaEgreso');
+            }
             // dd($date_btw, $date_start, $date_end);
         isset($date_start) && !$date_btw && $query->whereRaw("(CAST(c.Fecha as date) >= '$date_end')");
         isset($date_end) && !$date_btw && $query->whereRaw("(CAST(c.Fecha as date) <= '$date_end')");

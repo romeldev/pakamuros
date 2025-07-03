@@ -175,7 +175,7 @@ trait FuaSync
                 'NumeroDx' => $dx? $dx->NumeroDx: null,
                 'CodigoDx' => $dx? $dx->CodigoDx: null,
                 'CodigoCPMS' => $procedimiento->Producto->Codigo,
-                'Resultado' => null,
+                'Resultado' => $procedimiento->Resultado,
                 'IdTipoDocProf' => $empleado->TipoDocumento->CodigoSIS,
                 'NroDocProf' => $empleado->NroDocumento,
                 'IdTipoPersonal' => $empleado->TipoEmpleado->IdTipoPersonal,

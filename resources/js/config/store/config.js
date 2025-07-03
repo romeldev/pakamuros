@@ -36,12 +36,14 @@ export const config = {
         },
 
         SET_ZOOM(state, value) {
-            state.zoom = value
-            localStorage.setItem("zoom", value)
-
-            const appDiv = document.getElementById('app')
-            appDiv.style.zoom = `${value}%`
-            appDiv.style.transition = 'zoom 0.3s ease'
+            state.zoom = value;
+            localStorage.setItem("zoom", value);
+            
+            // Aplica zoom solo al contenido principal (no a toda la app)
+            const content = document.querySelector('.v-main__wrap'); // Contenedor de Vuetify
+            if (content) {
+                content.style.zoom = `${value}%`;
+            }
         },
 
         SET_DARK_THEME(state, value) {

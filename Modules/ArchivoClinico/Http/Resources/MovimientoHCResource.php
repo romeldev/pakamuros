@@ -52,9 +52,6 @@ class MovimientoHCResource extends JsonResource
                                     ],
             'EmpleadoArchivo' =>$this->empleadoArchivo,
             'EmpleadoArchivoNombres' =>$this->empleadoArchivo->ApellidosNombres,
-
-            
-
         ];
     }
 }

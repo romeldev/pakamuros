@@ -33,7 +33,7 @@ class SolicitudDiagnostico extends ModelBase {
 
     public function diagnostico()
     {
-        return $this->hasOne(Diagnostico::class, 'CodigoSinPto', 'Codigo')->withDefault();
+        return $this->hasOne(Diagnostico::class, 'CodigoHis', 'Codigo')->withDefault();
     }
 
     public function TipoDx()

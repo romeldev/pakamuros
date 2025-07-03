@@ -384,7 +384,7 @@ export default {
                 return hasAnyError
             }
 
-            if(tab=='diagnostico') {
+            if(tab=='diagnostico-tratamiento') {
                 const errors = this.form.errors.all()
                 const hasAnyErrorDiagnosticos = Object.keys(errors).some( prop => prop.startsWith('Diagnosticos') )
                 const hasAnyErrorTratamientos = Object.keys(errors).some( prop => prop.startsWith('Tratamientos') )

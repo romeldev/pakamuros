@@ -27,6 +27,10 @@ class EscalaCrudRequest extends FormRequest
 
             'Descripcion' => 'required|string|min:10|max:50|unique:EnfEscala,Descripcion,' . $id.',Id',
             'Codigo' => 'required|string|min:2|max:6|unique:EnfEscala,Codigo,' . $id.',Id',
+            'Menor' => 'required|integer|min:0|max:120',
+            'Mayor' => 'required|integer|min:0|max:120',
+            'IdEdadMenor' => 'required|integer',
+            'IdEdadMayor' => 'required|integer'
 
         ];
 
