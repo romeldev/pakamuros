@@ -47,7 +47,7 @@
                     <CBuscadorEmpleado @selected="selected" :label="'Digitador'" />
                 </v-col>
                 <v-col cols="12" sm="6" md="3">
-                    <v-select dense outlined clearable
+                    <v-autocomplete dense outlined clearable
                         :items="meta.mServicios"
                         label="Servicio"
                         v-model="form.IdServicio"
@@ -55,7 +55,7 @@
                         :error="form.errors.has('ServicioId')"
                         :error-messages="form.errors.get('ServicioId')"
                         @change="getData()"
-                    ></v-select>
+                    ></v-autocomplete>
                 </v-col>
                 <!-- Estado -->
                 <v-col cols="12" sm="6" md="3">

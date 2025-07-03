@@ -1,5 +1,5 @@
 <template>
-    <v-card outlined width="765" class="mx-auto">
+    <v-card outlined width="850" class="mx-auto">
         <v-card-title>
             <v-icon left>{{ icon }}</v-icon>
             <span>{{ trasladoHospi ? 'TRANSFERENCIA' : title }}</span>
@@ -278,7 +278,7 @@ export default {
             //evoluciones: state => state.emergencia.atencion.evoluciones || [],
             alta: state => state.emergencia.atencion.alta,
             estanciaActual: state => state.emergencia.atencion.estanciaActual,
-            estanciasEmerH: state => state.emergencia.atencion.emerHospi.Estancias
+            estanciasEmerH: state => state.emergencia.atencion.emerHospi?.Estancias
         }),
 
         ...mapGetters({

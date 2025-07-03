@@ -32,12 +32,12 @@
                         :error-messages="form.errors.get('IdMedico')" 
                     />
                 </v-col>
-                <!-- <v-alert style="width: 100%;" class="mt-2 mb-0" dense outlined type="warning"
+                <v-alert style="width: 100%;" class="mt-2 mb-0" dense outlined type="warning"
                     v-if="(!!$user().IdMedico || seleccionarMedico) && !atencion.TieneCama" text
                 >   
                     Pendiente de asignación de Cama.
                     Coordine con Enfermería.
-                </v-alert> -->
+                </v-alert>
                 
             </v-card-text>
 
@@ -46,7 +46,7 @@
                     color="primary"
                     @click="onSave()"
                     v-if="!!$user().IdMedico || seleccionarMedico"
-                    block 
+                    block :disabled="!atencion.TieneCama"
                     :loading="saving"
                 > <!-- :disabled="!atencion.TieneCama" -->
                     Confirmar

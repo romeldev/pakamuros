@@ -7,34 +7,38 @@
         </v-card-title>
         <v-divider class="ma-0"></v-divider>
         <v-card-text>
-                <v-row dense>
-                    <v-col cols="12" sm="6" md="3">
-                        <v-text-field dense outlined
-                            v-model="form.NroHistoria"
-                            label="N° Historia" clearable
-                            hide-details="auto"
-                            @input="inputNroHistoria"
-                            @keyup.enter="getData()"
-                            @keypress="onlyNumber($event)"
-                        />
-                    </v-col>
-                    <v-col cols="12" sm="6" md="3">
-                        <v-text-field dense outlined
-                            v-model="form.NroArchivo"
-                            label="N° Archivo" clearable
-                            hide-details="auto"
-                            @input="inputNroArchivo"
-                            @keyup.enter="getData()"
-                            @keypress="onlyNumber($event)"
-                        />
-                    </v-col>
-                    <v-col cols="10" sm="6" md="5" lg="4">
-                        <CBuscadorPaciente @selected="selected" @input="handleInput" ref="buscadorPaciente" />
-                    </v-col>
-                    <v-col cols="2" md="1" sm="2" class="text-left">
-                        <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
-                    </v-col>
-                </v-row>   
+            <v-row dense>
+                <!-- BuscarTexto / BuscarPor -->
+                <v-col cols="12" sm="6" md="6" lg="6">
+                    <v-text-field dense outlined
+                        type="search" clearable
+                        label="Buscar Filtro"
+                        v-model="form.BuscarTexto"
+                        hide-details="auto"
+                        :error="form.errors.has('BuscarTexto')"
+                        :error-messages="form.errors.get('BuscarTexto')"
+                        @keyup.enter="getData()"
+                        class="input-prepend"
+                    >
+                        <template #prepend>
+                            <div style="width: 200px;">
+                                <v-select dense outlined
+                                    :items="filtros"
+                                    label="Filtro"
+                                    v-model="form.BuscarPor"
+                                    hide-details="auto"
+                                    :error="form.errors.has('BuscarPor')"
+                                    :error-messages="form.errors.get('BuscarPor')"
+                                    @search="getData()"
+                                ></v-select>
+                            </div>
+                        </template>
+                    </v-text-field>
+                </v-col>
+                <v-col cols="2" md="1" sm="2" class="text-left">
+                    <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
+                </v-col>
+            </v-row>   
             <v-row>
                 <v-col cols="12" sm="12">
                     <v-card outlined :loading="loading">
@@ -95,15 +99,6 @@
                                                 hide-details="auto"
                                     />
                                 </v-col>
-                                
-                                <!--v-col cols="12" class="pb-0">
-                                    <v-text-field dense outlined
-                                                label="N Padres"
-                                                :readonly="true"
-                                                v-model="Paciente.Padres"
-                                                hide-details="auto"
-                                    />
-                                </v-col-->
 
                                 <v-col cols="6" sm="4" md="3">
                                     <v-text-field dense outlined
@@ -123,22 +118,6 @@
                                     />
                                 </v-col>
 
-                                <!--v-col cols="4" class="pb-0 pr-0">
-                                    <v-text-field dense outlined
-                                                label="Factor RH"
-                                                :readonly="true"
-                                                v-model="Paciente.FactorRh"
-                                                hide-details="auto"
-                                    />
-                                </v-col>
-                                <v-col cols="4" class="pb-0">
-                                    <v-text-field dense outlined
-                                                label="Grupo Sanguíneo"
-                                                :readonly="true"
-                                                v-model="Paciente.GrupoSanguineo"
-                                                hide-details="auto"
-                                    />
-                                </v-col-->
                                 <v-col cols="12">
                                     <v-textarea
                                         :readonly="true"
@@ -165,7 +144,7 @@
                         </v-card-text>
                     </v-card>
                     </v-col>
-                    <v-col cols="12" v-if="atenciones.length>0">
+                    <v-col cols="12" v-if="Paciente.IdPaciente">
                         <v-card outlined>
                             <v-card-subtitle class="d-flex py-2">
                                 <b>HISTORIA INDIVIDUAL RESUMIDA DEL ESTABLECIMIENTO</b>
@@ -174,9 +153,16 @@
                             <v-card-text>
                                 <v-row>
                                     <v-col cols="12" class="mb-2">
-                                        <v-data-table v-if="atenciones.length>0" :headers="headersAtenciones" 
+                                        <v-data-table :headers="headers" 
                                             :items="atenciones" class="elevation-2 rounded" disable-filtering :loading="loading"
                                             disable-pagination hide-default-footer density="compact" disable-sort >
+
+                                            <template v-slot:[`item.IdCuentaAtencion`]="{ item }" >
+                                                <span style="cursor: pointer;"
+                                                        @click="$refs.EstadoCuenta.open({ cuenta: item.IdCuentaAtencion })">
+                                                    {{ item.IdCuentaAtencion }}
+                                                </span>
+                                            </template>
 
                                             <template v-slot:[`item.DiagnosticoIngreso`]="{ item }" >
                                                 <template v-if="item.DiagnosticoIngreso.length > 0" >
@@ -188,34 +174,28 @@
                                                 </template>
                                                 
                                             </template>
-                                            <!-- <template v-slot:[`item.TipoServicio`]="{ item }" >
-                                                    <div>{{ item.ServicioIngreso }}</div>
-                                                    <v-chip label small :color="item.ColorServicio"
-                                                        >{{ item.TipoServicio }}
-                                                    </v-chip>                                             
-                                            </template> -->
+ 
                                             <template v-slot:[`item.TipoServicio`]="{ item }" >
-                                                    <v-chip label small :color="item.ColorServicio"
-                                                        >{{ item.TipoServicio }}
-                                                    </v-chip>                                             
+                                                <v-chip label small :color="item.ColorServicio"
+                                                    >{{ item.TipoServicio }}
+                                                </v-chip>                                             
                                             </template>
+
                                             <template v-slot:[`item.actions`]="{ item }">
                                                 <template>
-                                                    <v-btn icon small @click="openMotivoModal(item)" v-if="item.CitaMotivo || item.MotivoEmerHospi">
+                                                    <v-btn icon small @click="$refs.MotivoConsulta.open(item)" v-if="item.CitaMotivo || item.MotivoEmerHospi">
                                                         <v-icon title="VER MOTIVO">mdi-eye</v-icon>
                                                     </v-btn>
-                                                    <v-btn icon small @click="viewHistoria(item)" v-if="viewIcon(item)/*item.DiagnosticoIngreso && [1,2,4].includes(item.IdTipoServicio)*/" >
+                                                    <v-btn icon small @click="viewHistoria(item)" v-if="viewIcon(item)" >
                                                         <v-icon color="error">mdi-file-pdf-box</v-icon>
                                                     </v-btn>
-                                                    <!--v-btn icon small @click="$refs.estadoCuenta.open({ cuenta: item.IdCuentaAtencion })" v-if="$canItem('EstadoCuenta', 'Modificar')">
-                                                        <v-icon small>mdi-file-table-box</v-icon>
-                                                    </v-btn-->
-                                                    <!-- Nuevo botón para ver motivo -->
+
                                                 </template>
                                             </template>
+
                                         </v-data-table>
                                     </v-col>
-                                    <v-col cols="12" sm="2" md="2">
+                                    <v-col cols="12" sm="2" md="2" v-if="atenciones.length >0">
                                         <v-select dense outlined
                                             v-model="itemsPerPage"
                                             :items="[10, 15, 25, 50]"
@@ -224,7 +204,7 @@
                                             @change="getData()"
                                         ></v-select>
                                     </v-col>
-                                    <v-col cols="12" sm="10" md="10">
+                                    <v-col cols="12" sm="10" md="10" v-if="atenciones.length >0">
                                         <v-pagination
                                             v-model="page"
                                             :length="pageCount"
@@ -240,85 +220,22 @@
             </v-row>
             
         </v-card-text>
-        <EstadoCuenta ref="estadoCuenta"/>
+        <EstadoCuenta ref="EstadoCuenta"/>
         <Diagnosticos ref="Diagnosticos" />
-        <v-dialog v-model="motivoModal" max-width="600">
-            <v-card>
-                <v-card-title>
-                    <v-icon left>mdi-text-box-search</v-icon>
-                    MOTIVO DE LA CONSULTA
-                    <v-spacer></v-spacer>
-                    <v-btn dark fab x-small color="error" @click="motivoModal = false">
-                        <v-icon >mdi-close</v-icon>
-                    </v-btn>
-                </v-card-title>
-                <v-divider class="ma-0 mb-2"></v-divider>
-                <v-card-text class="pt-3">
-                    <v-row>
-                        <template v-if="parsedMotivo">
-                        <v-col cols="12">
-                            <v-textarea
-                            outlined dense hide-details
-                            readonly rows="1" auto-grow
-                            label="Motivo de Consulta"
-                            :value="parsedMotivo.MotivoConsulta || 'No especificado'"
-                            ></v-textarea>
-                        </v-col>
-                        <v-col cols="12" sm="6">
-                            <v-text-field
-                            outlined dense hide-details
-                            readonly
-                            label="Tiempo de Enfermedad"
-                            :value="parsedMotivo.TiempoEnfermedad || 'No especificado'"
-                            ></v-text-field>
-                        </v-col>
-                        <v-col cols="12" sm="6">
-                            <v-text-field
-                            outlined dense hide-details
-                            readonly
-                            label="Funciones Biológicas"
-                            :value="parsedMotivo.FuncionesBiologicas || 'No especificado'"
-                            ></v-text-field>
-                        </v-col>
-                        <v-col cols="12">
-                            <v-textarea
-                            outlined dense hide-details
-                            readonly
-                            label="Relato del Paciente"
-                            :value="parsedMotivo.Relato || 'No especificado'"
-                            rows="1"
-                            auto-grow
-                            ></v-textarea>
-                        </v-col>
-                        </template>     
-                    <!-- <v-alert v-else type="info">
-                        No se encontró información del motivo de consulta
-                    </v-alert> -->
-                    <template v-else>
-                        <v-col cols="12">
-                            <v-textarea
-                            outlined dense hide-details
-                            readonly rows="1" auto-grow
-                            label="Motivo de Consulta"
-                            :value="motivoEmerHospi || 'No especificado'"
-                            ></v-textarea>
-                        </v-col>
-                        </template>
-                    </v-row>
-                </v-card-text>
-            </v-card>
-        </v-dialog>
+        <MotivoConsulta ref="MotivoConsulta" />
+        
     </v-card>
 </template>
 <script>
-import CBuscadorPaciente from '../../../../../../../resources/js/components/common/CBuscadorPaciente.vue';
 import EstadoCuenta from '@moduleFact/components/Facturacion/EstadoCuentaForm.vue';
 import Diagnosticos from './Diagnosticos.vue';
+import MotivoConsulta from './MotivoConsulta.vue';
 
 export default {
     components:{
         EstadoCuenta,
-        Diagnosticos
+        Diagnosticos,
+        MotivoConsulta
     },
     data() {
         return {
@@ -326,11 +243,11 @@ export default {
             title: "HISTORIA CLÍNICA INDIVIDUAL",
             loading: false,
             form: new Form({
-                PacienteId: null,
-                NroHistoria: null,
-                NroArchivo: null,
+                BuscarPor: 'NroDocumento',
+                BuscarTexto: null,
             }),
             Paciente: {
+                IdPaciente: null,
                 ApellidosNombre: null,
                 Domicilio: null,
                 Sexo: null,
@@ -351,22 +268,15 @@ export default {
                 IdDocIdentidad: null,
 
             },
-            motivoModal: false,
-      parsedMotivo: null,
-            motivoEmerHospi: null,
-            headers: [
-                
-                { text: "Apellido Paterno", value: "ApellidoPaterno" },
-                { text: "Apellido Materno", value: "ApellidoMaterno" },
-                { text: "Nombres", value: "Nombres" },
-                { text: "N° Archivo", value: "NroArchivo" },
-                { text: "Fecha Nac", value: "FechaNacimiento" },
-                { text: "Tipo Numeración", value: "TipoNumeracion" },
-                { text: "Nro Documento", value: "NroDocumento" },
-                //{ text: "IdDocIdentidad", value: "IdDocIdentidad"},
+
+            filtros: [
+                //{ text: 'N° Cuenta', value: 'NroCuenta' },
+                { text: 'N° Historia Clínica', value: 'NroDocumento' },
+                { text: 'N° Archivo', value: 'NroHistoriaClinica' },
+                { text: 'Apellidos', value: 'ApellidosNombres' },
             ],
 
-            headersAtenciones: [
+            headers: [
                 { text: "Fecha Ingreso", value: "FechaHoraIngreso", align: 'center' },
                 { text: "N° Cuenta", value: "IdCuentaAtencion", align: 'center' },
                 { text: "Tipo Servicio", value: "TipoServicio", align: 'center' },
@@ -379,137 +289,97 @@ export default {
             ],
 
             atenciones: [],
-            itemsPerPage: 10,
-            pageCount: 0,
             page: 1,
+            pageCount: 0,
+            itemsPerPage: 10,
+            pageOptions: [10, 25, 50, 100],
 
         };
     },
     mounted() {
 
   },
-computed: {
-  showFallecidoAlert() {
-    return this.atenciones.length > 0 && 
-           this.atenciones.some(a => a.PacienteFallec === 4);
-  }
-},
-  methods: {
-    openMotivoModal(item) {
-      try {
-        if (item.IdTipoServicio === 1 && item.CitaMotivo) {
-        this.parsedMotivo = JSON.parse(item.CitaMotivo);
-        this.motivoEmerHospi = null; // Limpiamos el otro motivo
-        } else {
-        this.parsedMotivo = null;
-        this.motivoEmerHospi = item.MotivoEmerHospi || 'No especificado';
+    computed: {
+        showFallecidoAlert() {
+            return this.atenciones.length > 0 && 
+                this.atenciones.some(a => a.PacienteFallec === 4);
         }
-      } catch (e) {
-        console.error("Error parsing CitaMotivo:", e);
-        this.parsedMotivo = null;
-        this.motivoEmerHospi = item.MotivoEmerHospi || 'No especificado';
-      }
-      this.motivoModal = true;
     },
-    onlyNumber(event) {
-            const charCode = event.which ? event.which : event.keyCode;
-            if (charCode < 48 || charCode > 57) {
-            event.preventDefault(); // Evita la entrada si no es un número (0-9)
+
+    methods: {
+
+        limpiarPaciente(){
+            Object.keys(this.Paciente).forEach(attr => {
+                this.Paciente[attr] = ""; 
+            });
+        },
+    
+        clear(){
+            this.limpiarPaciente()
+            this.atenciones = []
+        },
+
+        viewHistoria(item){
+            if(item.IdTipoServicio == 1){
+                window.open(`/externa/reportes/${item.IdAtencion}/formato`, '_blank')
+            }else if([2,4].includes(item.IdTipoServicio)){
+                window.open(`/emergencia/atenciones/${item.IdAtencion}/historiaAll`, '_blank')
+            }
+            
+        },
+
+        viewIcon(item){
+            if(item.DiagnosticoIngreso.length == 0) return false; 
+            if([2,3,4].includes(item.IdTipoServicio) && item.Evoluciones.length == 0) return false;
+            return true;
+        },
+
+        async getData(resetPage = true) {
+
+            if (resetPage){
+                this.clear()
+                this.page = 1
+                await this.getPaciente()
+            }
+            if(!this.Paciente.IdPaciente) return 
+            try {
+                this.loading = true;
+
+                const params = {
+                    IdPaciente : this.Paciente.IdPaciente,
+                    itemsPerPage: this.itemsPerPage,
+                    page: this.page,
+                };
+                const { data } = await axios.get('/archivoclinico/seguimiento', { params });
+                if(data.data.length == 0) this.$toast('info', 'Paciente sin atenciones!!');
+                this.atenciones = data.data
+                this.totalItems = data.meta.total;
+                this.pageCount = data.meta.last_page;
+            } catch (error) {
+                const errorMessage = error.response?.data?.message || error.message;
+                this.$toast('error', errorMessage);
+            } finally {
+                this.loading = false;
             }
         },
-    inputNroHistoria(){
-        this.form.NroArchivo = null
-        this.form.PacienteId = null
-        this.$refs.buscadorPaciente.limpiarRegistro()
-    },
 
-    inputNroArchivo(){
-        this.form.NroHistoria = null
-        this.form.PacienteId = null
-        this.$refs.buscadorPaciente.limpiarRegistro()
-    },
-
-    handleInput() {
-        this.form.NroArchivo = null
-        this.form.PacienteId = null
-    },
-
-    limpiarPaciente(){
-        Object.keys(this.Paciente).forEach(attr => {
-            this.Paciente[attr] = ""; 
-        });
-    },
-    
-    selected(pacienteId){
-        this.form.NroHistoria = null
-        this.form.NroArchivo = null
-        this.form.PacienteId = pacienteId
-        this.getData();
-    },
-
-    clear(){
-        this.limpiarPaciente()
-        this.atenciones = []
-    },
-
-    viewHistoria(item){
-        if(item.IdTipoServicio == 1){
-            window.open(`/externa/reportes/${item.IdAtencion}/formato`, '_blank')
-        }else if([2,4].includes(item.IdTipoServicio)){
-            window.open(`/emergencia/atenciones/${item.IdAtencion}/historiaAll`, '_blank')
-        }
-        
-    },
-
-    viewIcon(item){
-        if(item.DiagnosticoIngreso.length == 0) return false; 
-        if([2,3,4].includes(item.IdTipoServicio) && item.Evoluciones.length == 0) return false;
-        return true;
-    },
-
-    async getData(resetPage = true) {
-        if (resetPage) this.page = 1;
-        try {
-            this.loading = true;
-            this.clear(); // Si realmente necesitas limpiar antes de cargar
-            
-            const params = {
-                ...this.form.data(),
-                itemsPerPage: this.itemsPerPage,
-                page: this.page,
-            };
-
-            // Usar axios directamente como en CajaCaja
-            const { data } = await axios.get('/archivoclinico/seguimiento', { params });
-
-            // Estructura de respuesta consistente
-            if (data.Paciente) {
-                this.Paciente = data.Paciente
-                this.atenciones = data.Atenciones
-                
-                // Manejo de paginación como en CajaCaja
-                this.pageCount = data.Atenciones?.length === 0 ? 0 : (data.meta?.last_page || 1);
-                
-                // Si no hay resultados pero la estructura es diferente
-                if (data.Atenciones?.length === 0) {
-                    this.$toast('info', 'Sin resultados');
+        async getPaciente(){
+            try {
+                this.limpiarPaciente()
+                const params = {
+                    ...this.form.data()
                 }
-            } else {
-                this.$toast('info', 'Sin resultados');
-                this.Paciente = null;
-                this.atenciones = [];
-                this.pageCount = 0;
+                const { data} = await this.form.get("/archivoclinico/seguimiento/paciente",{ params })
+                if(data) 
+                    this.Paciente = data.data
+                else this.$toast('info', 'Paciente no encontrado!!');
+            } catch (error) {
+                const message = error.response?.data?.message || error.message;
+                this.$toast('error', message);
             }
-        } catch (error) {
-            // Manejo de error consistente
-            const errorMessage = error.response?.data?.message || error.message;
-            this.$toast('error', errorMessage);
-        } finally {
-            this.loading = false;
         }
-    }
-   
-  },
+
+    },
 }
 
 </script>
@@ -532,5 +402,8 @@ computed: {
     }
     .alerta-blanca {
     background-color: white !important;
+    }
+    .input-prepend >>> .v-input__prepend-outer {
+        margin-top: 0px !important;
     }
 </style>

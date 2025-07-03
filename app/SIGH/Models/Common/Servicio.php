@@ -178,6 +178,10 @@ class Servicio extends ModelSIGH {
     {
         return $this->hasMany(Cama::class, 'IdServicioPropietario', 'IdServicio');
     }
+    public function camasDisp()
+    {
+        return $this->hasMany(Cama::class, 'IdServicioUbicacionActual', 'IdServicio');
+    }
 
     public function programaciones()
     {

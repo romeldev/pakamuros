@@ -13,6 +13,15 @@ export default {
             clave: "ID_IngresosHospitalarios",
             color: "",
         },
+        {
+            icon: "mdi-file-document",
+            title: "Cortes de Camas",
+            to: {
+                name: "cortecama",
+            },
+            clave: "ID_IngresosHospitalarios",
+            color: "",
+        },
 
     ],
 }

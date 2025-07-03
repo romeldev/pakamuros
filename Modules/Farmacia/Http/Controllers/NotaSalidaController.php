@@ -83,6 +83,7 @@ class NotaSalidaController extends Controller
             "Estado",
             "Empleado",
             "TipoDocumento",
+            'EstadoRecepcion',
         ]);
         $salida->Detalles = $salida->Detalles->sortBy('bien.Nombre');
         if ($formato === 'ticket') {

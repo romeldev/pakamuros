@@ -13,36 +13,48 @@
         <v-divider class="ma-0"></v-divider>
         <v-card-text>
             <v-row dense>
-                <v-col cols="12" sm="6" md="3">
-                    <v-text-field dense outlined clearable
-                        label="N° Historia"
-                        v-model="form.nroHistoria"
+                <v-col cols="12" sm="6" md="5" lg="5">
+                    <v-text-field dense outlined
+                        type="search" clearable
+                        label="Buscar Filtro"
+                        v-model="form.BuscarTexto"
                         hide-details="auto"
-                        class="input-prepend"
+                        :error="form.errors.has('BuscarTexto')"
+                        :error-messages="form.errors.get('BuscarTexto')"
                         @keyup.enter="getData()"
-                        @keypress="onlyNumber($event)"
+                        class="input-prepend"
                     >
+                        <template #prepend>
+                            <div style="width: 200px;">
+                                <v-select dense outlined
+                                    :items="filtros"
+                                    label="Filtro"
+                                    v-model="form.BuscarPor"
+                                    hide-details="auto"
+                                    :error="form.errors.has('BuscarPor')"
+                                    :error-messages="form.errors.get('BuscarPor')"
+                                    @search="getData()"
+                                ></v-select>
+                            </div>
+                        </template>
                     </v-text-field>
                 </v-col>
-                <v-col cols="12" sm="6" md="3">
-                    <v-text-field dense outlined clearable 
-                        label="N° Archivo"
-                        v-model="form.nroArchivo"
-                        hide-details
-                        @keyup.enter="getData()"
-                        @keypress="onlyNumber($event)"
-                    ></v-text-field>
-                </v-col>
-                <!-- <v-col cols="6" sm="4" md="3">
-                    <v-text-field dense outlined clearable hide-details="auto" v-model="form.desde" label="Fecha Inicio" type="date"></v-text-field>
+
+                <v-col cols="6" sm="4" md="3">
+                    <v-text-field dense outlined clearable hide-details="auto" 
+                        v-model="form.Desde" 
+                        label="Fecha Inicio" 
+                        type="date">
+                    </v-text-field>
                 </v-col>
                 <v-col cols="6" sm="4" md="3">
-                    <v-text-field dense outlined clearable hide-details="auto" v-model="form.hasta" label="Fecha Fin" type="date"></v-text-field>
-                </v-col> -->
-                
-                <v-col cols="10" sm="6" md="5">
-                    <CBuscadorPaciente @selected="selected" />
+                    <v-text-field dense outlined clearable hide-details="auto" 
+                        v-model="form.Hasta" 
+                        label="Fecha Fin" 
+                        type="date">
+                    </v-text-field>
                 </v-col>
+                
                 <v-col cols="2" md="1" sm="1" class="text-left">
                     <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
                 </v-col>
@@ -127,15 +139,18 @@ export default {
             title: "MOVIMIENTO - HISTORIA CLÍNICA",
             loading: false,
             form: new Form({
-                nroHistoria: null,
-                nroArchivo: null,
-                pacienteId: null,
-                desde:  null, //Moment().format("YYYY-MM-DD"),
-                hasta: null, //Moment().format("YYYY-MM-DD"),
-                Descripcion: null,      
+                Desde:  null,
+                Hasta: this.$moment().format("YYYY-MM-DD"),
+                
+                BuscarPor: 'NroDocumento',
+                BuscarTexto: null,
             }),
-            meta: {      
-            },
+
+            filtros: [
+                { text: 'N° Historia Clínica', value: 'NroDocumento' },
+                { text: 'N° Archivo', value: 'NroHistoriaClinica' },
+                { text: 'Apellidos', value: 'ApellidosNombres' },
+            ],
 
             headers: [
                 { text: "N° Archivo", value: "Paciente.NroHistoriaClinica", align: 'center' },
@@ -158,8 +173,8 @@ export default {
         };
     },
     mounted() {
-    this.getData();
-  },
+        this.getData();
+    },
     methods: {
         clickCrud(action='create', item=null,) {
                 this.$emit('click:crud', {action, item})
@@ -199,20 +214,14 @@ export default {
                 this.getData()
             }
         },
-        onlyNumber(event) {
-            const charCode = event.which ? event.which : event.keyCode;
-            if (charCode < 48 || charCode > 57) {
-            event.preventDefault(); // Evita la entrada si no es un número (0-9)
-            }
-        },
-        selected(pacienteId){
-            this.form.pacienteId = pacienteId
-            this.getData();
-        },
+
     },
     
 }
 
 </script>
 <style scoped>
+    .input-prepend >>> .v-input__prepend-outer {
+        margin-top: 0px !important;
+    }
 </style>
