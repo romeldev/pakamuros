@@ -41,7 +41,9 @@ class Anamnesis extends ModelBase {
         'Dismenorrea',
         'PAP',
         'EvolucionObstetrica',
-        'CondicionMaterna'
+        'CondicionMaterna',
+        'FechaUltimaParto',
+        'DescripcionPAP',
 
 
 
@@ -51,6 +53,7 @@ class Anamnesis extends ModelBase {
     protected $casts = [
         'IdNota' => 'integer',
         'FechaUltimaMenstruacion' => 'datetime',
+        'FechaUltimaParto' => 'datetime',
     ];
        public function nota()
     {

@@ -7,7 +7,7 @@
                 <v-card-text>
                     <v-col cols="12" md="12">
                         <v-select :items="['GESTANTE', 'PACIENTE PUERPERA Y/O POST OPERADA', 'PACIENTE NO GESTANTE']"
-                            label="Condición" outlined dense hide-details v-model="selectedTab" />
+                            label="Condición Materna" outlined dense hide-details v-model="selectedTab" />
                     </v-col>
                     <v-row>
                         <v-col cols="12">
@@ -43,25 +43,20 @@
                                                     <!-- Estado General y Sensorio -->
                                                     <v-col cols="12" md="12">
                                                         <v-text-field dense outlined label="Estado General y Sensorio:"
-                                                            v-model="form.EstadoGeneral" hide-details="auto"
-                                                            :error="form.errors.has('EstadoGeneral')"
-                                                            :error-messages="form.errors.get('EstadoGeneral')"
+                                                            v-model="form.Gestante.EstadoGeneral" hide-details="auto"
                                                             suffix=""></v-text-field>
                                                     </v-col>
 
                                                     <!-- Piel y Mucosas -->
                                                     <v-col cols="12" md="12">
                                                         <v-text-field dense outlined label="Piel y Mucosas:"
-                                                            v-model="form.PielMucosas" hide-details="auto"
-                                                            :error="form.errors.has('PielMucosas')"
-                                                            :error-messages="form.errors.get('PielMucosas')"
+                                                            v-model="form.Gestante.PielMucosas" hide-details="auto"
                                                             suffix=""></v-text-field>
                                                     </v-col>
                                                     <!-- Mamas -->
                                                     <v-col cols="12" md="12">
-                                                        <v-text-field dense outlined label="Mamas:" v-model="form.Mamas"
-                                                            hide-details="auto" :error="form.errors.has('Mamas')"
-                                                            :error-messages="form.errors.get('Mamas')"
+                                                        <v-text-field dense outlined label="Mamas:"
+                                                            v-model="form.Gestante.Mamas" hide-details="auto"
                                                             suffix=""></v-text-field>
                                                     </v-col>
                                                     <v-col cols="12" md="12">
@@ -75,90 +70,70 @@
 
                                                     <v-col cols="12" md="12">
                                                         <v-text-field dense outlined label="Abdomen:"
-                                                            v-model="form.Abdomen" hide-details="auto"
-                                                            :error="form.errors.has('Abdomen')"
-                                                            :error-messages="form.errors.get('Abdomen')"
+                                                            v-model="form.Gestante.Abdomen" hide-details="auto"
                                                             suffix=""></v-text-field>
                                                     </v-col>
                                                     <v-col cols="6" md="4">
                                                         <v-text-field dense outlined label="A.U"
-                                                            v-model="form.AlturaUterina" hide-details="auto"
-                                                            :error="form.errors.has('AlturaUterina')"
-                                                            :error-messages="form.errors.get('AlturaUterina')"
+                                                            v-model="form.Gestante.AlturaUterina" hide-details="auto"
                                                             suffix=""></v-text-field>
                                                     </v-col>
-                                                    <!-- <v-col cols="12" md="4">
-                                                        <v-select :items="['Encajado', 'No encajado']"
-                                                            label="Grado de encajamiento" outlined dense hide-details
-                                                            v-model="extremidades" />
-                                                    </v-col> -->
                                                     <v-col cols="12" sm="4">
                                                         <v-autocomplete dense outlined :items="meta.gradosEncajamiento"
                                                             label="Grado de encajamiento"
-                                                            v-model="form.IdGradoEncajamiento" hide-details="auto"
-                                                            :error="form.errors.has('IdGradoEncajamiento')"
-                                                            :error-messages="form.errors.get('IdGradoEncajamiento')"
-                                                            :readonly="readonly" @change="calculatePF" />
+                                                            v-model="form.Gestante.IdGradoEncajamiento"
+                                                            hide-details="auto" :readonly="readonly"
+                                                            @change="calculatePF" />
                                                     </v-col>
                                                     <v-col cols="12" sm="4">
-                                                        <v-text-field label="Peso Fetal (Estimado)" v-model="form.PF"
-                                                            readonly outlined dense />
+                                                        <v-text-field label="Peso Fetal (Estimado)"
+                                                            v-model="form.Gestante.PFText" readonly outlined dense />
                                                     </v-col>
 
                                                     <v-col cols="6" md="4">
-                                                        <v-text-field dense outlined label="S.P.P:" v-model="form.SPP"
-                                                            hide-details="auto" :error="form.errors.has('SPP')"
-                                                            :error-messages="form.errors.get('SPP')"
-                                                            suffix=""></v-text-field>
-                                                    </v-col>
-                                                  
-                                                    <v-col cols="6" md="4">
-                                                        <v-text-field dense outlined label="F.C.F:" v-model="form.FCF"
-                                                            hide-details="auto" :error="form.errors.has('FCF')"
-                                                            :error-messages="form.errors.get('FCF')"
+                                                        <v-text-field dense outlined label="S.P.P:"
+                                                            v-model="form.Gestante.SPP" hide-details="auto"
                                                             suffix=""></v-text-field>
                                                     </v-col>
 
                                                     <v-col cols="6" md="4">
-                                                        <v-text-field dense outlined label="M.F:" v-model="form.MF"
-                                                            hide-details="auto" :error="form.errors.has('MF')"
-                                                            :error-messages="form.errors.get('MF')"
+                                                        <v-text-field dense outlined label="F.C.F:"
+                                                            v-model="form.Gestante.FCF" hide-details="auto"
+                                                            suffix=""></v-text-field>
+                                                    </v-col>
+
+                                                    <v-col cols="6" md="4">
+                                                        <v-text-field dense outlined label="M.F:"
+                                                            v-model="form.Gestante.MF" hide-details="auto"
                                                             suffix=""></v-text-field>
                                                     </v-col>
                                                     <!-- Tono Uterino -->
 
                                                     <v-col cols="12" md="6">
                                                         <v-text-field dense outlined label="Tono Uterino:"
-                                                            v-model="form.TonoUterino" hide-details="auto"
-                                                            :error="form.errors.has('TonoUterino')"
-                                                            :error-messages="form.errors.get('TonoUterino')"
+                                                            v-model="form.Gestante.TonoUterino" hide-details="auto"
                                                             suffix=""></v-text-field>
                                                     </v-col>
 
                                                     <v-col cols="12" md="6">
-                                                        <v-text-field dense outlined label="D.U:" v-model="form.DU"
-                                                            hide-details="auto" :error="form.errors.has('DU')"
-                                                            :error-messages="form.errors.get('DU')"
+                                                        <v-text-field dense outlined label="D.U:"
+                                                            v-model="form.Gestante.DU" hide-details="auto"
                                                             suffix=""></v-text-field>
                                                     </v-col>
 
 
                                                     <!-- Genitales Externos -->
-                                             
+
                                                     <v-col cols="12">
                                                         <v-text-field dense outlined label="Genitales Externos:"
-                                                            v-model="form.GenitalesExternos" hide-details="auto"
-                                                            :error="form.errors.has('GenitalesExternos')"
-                                                            :error-messages="form.errors.get('GenitalesExternos')"
-                                                            suffix=""></v-text-field>
+                                                            v-model="form.Gestante.GenitalesExternos"
+                                                            hide-details="auto" suffix=""></v-text-field>
                                                     </v-col>
                                                     <!-- Vagina -->
-                                                 
+
                                                     <v-col cols="12">
                                                         <v-text-field dense outlined label="Vagina:"
-                                                            v-model="form.Vagina" hide-details="auto"
-                                                            :error="form.errors.has('Vagina')"
-                                                            :error-messages="form.errors.get('Vagina')"
+                                                            v-model="form.Gestante.Vagina" hide-details="auto"
                                                             suffix=""></v-text-field>
                                                     </v-col>
                                                     <!-- CERVIX:  -->
@@ -170,66 +145,48 @@
                                                     </v-col>
                                                     <v-col cols="12">
                                                         <v-text-field dense outlined label="Cervix:"
-                                                            v-model="form.Cervix" hide-details="auto"
-                                                            :error="form.errors.has('Cervix')"
-                                                            :error-messages="form.errors.get('Cervix')"
+                                                            v-model="form.Gestante.Cervix" hide-details="auto"
                                                             suffix=""></v-text-field>
                                                     </v-col>
                                                     <v-col cols="12" md="3">
                                                         <v-text-field dense outlined label="Tamaño:"
-                                                            v-model="form.Tamaño" hide-details="auto"
-                                                            :error="form.errors.has('Tamaño')"
-                                                            :error-messages="form.errors.get('Tamaño')"
+                                                            v-model="form.Gestante.Tamaño" hide-details="auto"
                                                             suffix=""></v-text-field>
                                                     </v-col>
                                                     <v-col cols="12" md="3">
                                                         <v-text-field dense outlined label="Posición:"
-                                                            v-model="form.Posicion" hide-details="auto"
-                                                            :error="form.errors.has('Posicion')"
-                                                            :error-messages="form.errors.get('Posicion')"
+                                                            v-model="form.Gestante.Posicion" hide-details="auto"
                                                             suffix=""></v-text-field>
                                                     </v-col>
                                                     <v-col cols="12" md="3">
                                                         <v-text-field dense outlined label="Orificios:"
-                                                            v-model="form.Orificios" hide-details="auto"
-                                                            :error="form.errors.has('Orificios')"
-                                                            :error-messages="form.errors.get('Orificios')"
+                                                            v-model="form.Gestante.Orificios" hide-details="auto"
                                                             suffix=""></v-text-field>
                                                     </v-col>
                                                     <v-col cols="12" md="3">
                                                         <v-text-field dense outlined label="Consistencia:"
-                                                            v-model="form.Consistencia" hide-details="auto"
-                                                            :error="form.errors.has('Consistencia')"
-                                                            :error-messages="form.errors.get('Consistencia')"
+                                                            v-model="form.Gestante.Consistencia" hide-details="auto"
                                                             suffix=""></v-text-field>
                                                     </v-col>
 
                                                     <v-col cols="12" md="2">
                                                         <v-text-field dense outlined label="Dilatación:"
-                                                            v-model="form.Dilatacion" hide-details="auto"
-                                                            :error="form.errors.has('Dilatacion')"
-                                                            :error-messages="form.errors.get('Dilatacion')"
+                                                            v-model="form.Gestante.Dilatacion" hide-details="auto"
                                                             suffix=""></v-text-field>
                                                     </v-col>
                                                     <v-col cols="12" md="2">
                                                         <v-text-field dense outlined label="Borramiento:"
-                                                            v-model="form.Borramiento" hide-details="auto"
-                                                            :error="form.errors.has('Borramiento')"
-                                                            :error-messages="form.errors.get('Borramiento')"
+                                                            v-model="form.Gestante.Borramiento" hide-details="auto"
                                                             suffix=""></v-text-field>
                                                     </v-col>
                                                     <v-col cols="12" md="2">
                                                         <v-text-field dense outlined label="Altura de P.:"
-                                                            v-model="form.AlturaP" hide-details="auto"
-                                                            :error="form.errors.has('AlturaP')"
-                                                            :error-messages="form.errors.get('AlturaP')"
+                                                            v-model="form.Gestante.AlturaP" hide-details="auto"
                                                             suffix=""></v-text-field>
                                                     </v-col>
                                                     <v-col cols="12" md="3">
                                                         <v-text-field dense outlined label="Membranas O.:"
-                                                            v-model="form.MembranasO" hide-details="auto"
-                                                            :error="form.errors.has('MembranasO')"
-                                                            :error-messages="form.errors.get('MembranasO')"
+                                                            v-model="form.Gestante.MembranasO" hide-details="auto"
                                                             suffix=""></v-text-field>
                                                     </v-col>
                                                     <v-col cols="12" md="3">
@@ -237,34 +194,26 @@
                                                     </v-col>
                                                     <v-col cols="12" md="3">
                                                         <v-text-field dense outlined label="Variedad P.:"
-                                                            v-model="form.VariedadP" hide-details="auto"
-                                                            :error="form.errors.has('VariedadP')"
-                                                            :error-messages="form.errors.get('VariedadP')"
+                                                            v-model="form.Gestante.VariedadP" hide-details="auto"
                                                             suffix=""></v-text-field>
                                                     </v-col>
 
 
                                                     <v-col cols="12" md="3">
                                                         <v-text-field dense outlined label="Pérdida de T. M.:"
-                                                            v-model="form.PerdidaTM" hide-details="auto"
-                                                            :error="form.errors.has('PerdidaTM')"
-                                                            :error-messages="form.errors.get('PerdidaTM')"
+                                                            v-model="form.Gestante.PerdidaTM" hide-details="auto"
                                                             suffix=""></v-text-field>
                                                     </v-col>
 
                                                     <v-col cols="12" md="3">
                                                         <v-text-field dense outlined label="Pérdidad de S. V.:"
-                                                            v-model="form.PerdidaSV" hide-details="auto"
-                                                            :error="form.errors.has('PerdidaSV')"
-                                                            :error-messages="form.errors.get('PerdidaSV')"
+                                                            v-model="form.Gestante.PerdidaSV" hide-details="auto"
                                                             suffix=""></v-text-field>
                                                     </v-col>
 
                                                     <v-col cols="12" md="3">
                                                         <v-text-field dense outlined label="Prolapso C. U.:"
-                                                            v-model="form.ProlapsoCU" hide-details="auto"
-                                                            :error="form.errors.has('ProlapsoCU')"
-                                                            :error-messages="form.errors.get('ProlapsoCU')"
+                                                            v-model="form.Gestante.ProlapsoCU" hide-details="auto"
                                                             suffix=""></v-text-field>
                                                     </v-col>
                                                     <v-col cols="12" md="12">
@@ -276,17 +225,13 @@
 
                                                     <v-col cols="12" sm="4">
                                                         <v-autocomplete dense outlined :items="meta.liquido"
-                                                            label="Liquido" v-model="form.IdLiquido" hide-details="auto"
-                                                            :error="form.errors.has('IdLiquido')"
-                                                            :error-messages="form.errors.get('IdLiquido')"
-                                                            :readonly="readonly"></v-autocomplete>
+                                                            label="Liquido" v-model="form.Gestante.IdLiquido"
+                                                            hide-details="auto" :readonly="readonly"></v-autocomplete>
                                                     </v-col>
-                                                   
+
                                                     <v-col cols="12" md="4">
                                                         <v-text-field dense outlined label="Color:"
-                                                            v-model="form.Color" hide-details="auto"
-                                                            :error="form.errors.has('Color')"
-                                                            :error-messages="form.errors.get('Color')"
+                                                            v-model="form.Gestante.Color" hide-details="auto"
                                                             suffix=""></v-text-field>
                                                     </v-col>
                                                     <!-- <v-col cols="12" md="4">
@@ -295,9 +240,7 @@
                                                     </v-col> -->
                                                     <v-col cols="12" sm="4">
                                                         <v-autocomplete dense outlined :items="meta.olor" label="Olor"
-                                                            v-model="form.IdOlor" hide-details="auto"
-                                                            :error="form.errors.has('IdOlor')"
-                                                            :error-messages="form.errors.get('IdOlor')"
+                                                            v-model="form.Gestante.IdOlor" hide-details="auto"
                                                             :readonly="readonly"></v-autocomplete>
                                                     </v-col>
                                                     <!-- Extremidades -->
@@ -315,15 +258,14 @@
                                                     </v-col> -->
                                                     <v-col cols="12" md="6">
                                                         <v-autocomplete dense outlined :items="meta.extremidades"
-                                                            label="Extremidades" v-model="form.IdExtremidades"
-                                                            hide-details="auto"
-                                                            :error="form.errors.has('IdExtremidades')"
-                                                            :error-messages="form.errors.get('IdExtremidades')"
-                                                            :readonly="readonly"></v-autocomplete>
+                                                            label="Extremidades" v-model="form.Gestante.IdExtremidades"
+                                                            hide-details="auto" :readonly="readonly"></v-autocomplete>
                                                     </v-col>
-                                                    <v-col cols="12" md="6" v-if="form.IdExtremidades === 'Con Edema'">
+                                                    <v-col cols="12" md="6"
+                                                        v-if="form.Gestante.IdExtremidades === 'Con Edema'">
                                                         <v-text-field label="Describir Edema" outlined dense
-                                                            hide-details v-model="form.Edema" :readonly="readonly" />
+                                                            hide-details v-model="form.Gestante.Edema"
+                                                            :readonly="readonly" />
                                                     </v-col>
                                                 </v-row>
                                             </v-card-text>
@@ -448,7 +390,8 @@
 <script>
 export default {
     props: {
-        form: { type: Object },
+
+        IdNota: { type: Number },
     },
     data() {
         return {
@@ -468,39 +411,48 @@ export default {
             f3: { spp: '', fcf: '' },
 
             form: new Form({
-                 condicionMaterna: '',
+                IdNota: this.IdNota || '',
+                condicionMaterna: '',
                 IdObjetivo: null,
-                EstadoGeneral: null,
-                PielMucosas: null,
-                Mamas: null,
-                Abdomen: null,
-                AlturaUterina: null,
-                IdGradoEncajamiento: null,
-                PF: null,
-                SPP: null,
-                FCF: null,
-                MF: null,
-                TonoUterino: null,
-                DU: null,
-                GenitalesExternos: null,
-                Vagina: null,
-                Cervix: null,
-                Tamaño: null,
-                Posicion: null,
-                Orificios: null,
-                Consistencia: null,
-                Dilatacion: null,
-                Borramiento: null,
-                AlturaP: null,
-                MembranasO: null,
-                VariedadP: null,
-                PerdidaTM: null,
-                PerdidaSV: null,
-                ProlapsoCU: null,
-                IdLiquido: null,
-                Color: null,
-                IdOlor: null,
-                IdExtremidades: null,
+                Gestante: {
+                    EstadoGeneral: '',
+                    PielMucosas: '',
+                    Mamas: '',
+                    Abdomen: '',
+                    AlturaUterina: '',
+                    IdGradoEncajamiento: '',
+                    PF: '',
+                    SPP: '',
+                    FCF: '',
+                    MF: '',
+                    TonoUterino: '',
+                    DU: '',
+                    GenitalesExternos: '',
+                    Vagina: '',
+                    Cervix: '',
+                    Tamaño: '',
+                    Posicion: '',
+                    Orificios: '',
+                    Consistencia: '',
+                    Dilatacion: '',
+                    Borramiento: '',
+                    AlturaP: '',
+                    MembranasO: '',
+                    VariedadP: '',
+                    PerdidaTM: '',
+                    PerdidaSV: '',
+                    ProlapsoCU: '',
+                    IdLiquido: '',
+                    Color: '',
+                    IdOlor: '',
+                    IdExtremidades: '',
+                },
+
+
+
+
+
+
             }),
             meta: {
 
@@ -513,7 +465,7 @@ export default {
 
         }
     },
-      watch: {
+    watch: {
         selectedTab(newVal) {
             if (newVal === 'GESTANTE') {
                 this.tab = 0;
@@ -528,11 +480,29 @@ export default {
     },
     mounted() {
         this.getMeta();
+        this.form.IdNota = this.IdNota || '';
     },
     methods: {
+        // calculatePF() {
+        //     const alturauterina = parseFloat(this.form.Gestante.AlturaUterina);
+        //     const encajamientoId = parseInt(this.form.Gestante.IdGradoEncajamiento); // 1 o 2
+
+        //     if (!isNaN(alturauterina) && !isNaN(encajamientoId)) {
+        //         // Definir el valor de N según el encajamiento
+        //         const N = encajamientoId === 1 ? 11 : 12;
+
+        //         // Calcular PF base
+        //         const PF = (alturauterina - N) * 155;
+
+        //         // Mostrar el resultado como rango PF ± 100g
+        //         this.form.Gestante.PF = `${(PF - 100).toFixed(0)}g - ${(PF + 100).toFixed(0)}g`;
+        //     } else {
+        //         this.form.Gestante.PF = null;
+        //     }
+        // },
         calculatePF() {
-            const alturauterina = parseFloat(this.form.AlturaUterina);
-            const encajamientoId = parseInt(this.form.IdGradoEncajamiento); // 1 o 2
+            const alturauterina = parseFloat(this.form.Gestante.AlturaUterina);
+            const encajamientoId = parseInt(this.form.Gestante.IdGradoEncajamiento); // 1 o 2
 
             if (!isNaN(alturauterina) && !isNaN(encajamientoId)) {
                 // Definir el valor de N según el encajamiento
@@ -541,23 +511,55 @@ export default {
                 // Calcular PF base
                 const PF = (alturauterina - N) * 155;
 
-                // Mostrar el resultado como rango PF ± 100g
-                this.form.PF = `${(PF - 100).toFixed(0)}g - ${(PF + 100).toFixed(0)}g`;
+                // Guardar el valor numérico para la base de datos
+                this.form.Gestante.PF = parseFloat(PF.toFixed(2));
+
+                // Crear un campo visual solo para mostrar el rango
+                this.form.Gestante.PFText = `${(PF - 100).toFixed(0)}g - ${(PF + 100).toFixed(0)}g`;
             } else {
-                this.form.PF = null;
+                this.form.Gestante.PF = null;
+                this.form.Gestante.PFText = '';
             }
         },
+
+        // async onSave() {
+        //     let data = this.form
+        //     axios.post(`/obstetricia/saveobjetivos`, data)
+        //         .then(response => {
+        //             console.log('responseresponseresponse===>', response);
+        //             this.close()
+        //         })
+        //         .catch(error => {
+        //             console.error('Error al eliminar detalle:', error);
+        //         });
+        // },
         async onSave() {
-            let data = this.form
-            axios.post(`/obstetricia/saveobjetivos`, data)
-                .then(response => {
-                    console.log('responseresponseresponse===>', response);
-                    this.close()
-                })
-                .catch(error => {
-                    console.error('Error al eliminar detalle:', error);
+            let data = this.form;
+            console.log('📦 Data que se enviará al backend:', data);
+            try {
+                const response = await axios.post('/obstetricia/saveobjetivos', data);
+
+                // Suponiendo que el backend retorna response.data.idnota
+                const idnota = response.data.idnota;
+
+                // Emitir al padre con el nuevo ID
+                this.$emit('submited', {
+                    action: 'edit',
+                    item: {
+                        ...this.form,
+                        IdNota: idnota // importante: actualizar el ID
+                    }
                 });
+
+                this.$toast('success', 'Datos guardados correctamente.');
+                this.close();
+
+            } catch (error) {
+                this.$toast.error('Hubo un error al guardar los datos.');
+                console.error(error);
+            }
         },
+
 
 
 

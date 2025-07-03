@@ -240954,6 +240954,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           RC: '',
           Dispareunia: '',
           Dismenorrea: '',
+          NroCesareas: '',
+          DescripcionPAP: '',
+          FechaUltimaParto: '',
           AlergiaMedicamentos: '',
           PAP: '',
           EvolucionObstetrica: '',
@@ -240961,10 +240964,12 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           AntecedentesPatologicos: ''
         },
         NoGestante: {
-          FUR: '',
+          FechaUltimaMenstruacion: '',
           G: '',
           Paridad: '',
           Cesarea: '',
+          NroCesareas: '',
+          DescripcionPAP: '',
           Menarquia: '',
           RC: '',
           Dispareunia: '',
@@ -240975,12 +240980,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           AntecedentesObstetricosImportantes: '',
           AntecedentesPatologicos: ''
         }
-
-        // Puedes agregar más secciones si las usas (por ejemplo: Puerpera, NoGestante)
       }
     };
   },
-
   methods: {
     saveCalcGestacional: function saveCalcGestacional(values) {
       this.form.Gestante.EdadGestacionalSemanas = values.edadGestacionalSemanas;
@@ -243691,12 +243693,17 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(arr) { if (Array.isArray(arr)) return arr; }
 function _regeneratorRuntime() { "use strict"; /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */ _regeneratorRuntime = function _regeneratorRuntime() { return e; }; var t, e = {}, r = Object.prototype, n = r.hasOwnProperty, o = Object.defineProperty || function (t, e, r) { t[e] = r.value; }, i = "function" == typeof Symbol ? Symbol : {}, a = i.iterator || "@@iterator", c = i.asyncIterator || "@@asyncIterator", u = i.toStringTag || "@@toStringTag"; function define(t, e, r) { return Object.defineProperty(t, e, { value: r, enumerable: !0, configurable: !0, writable: !0 }), t[e]; } try { define({}, ""); } catch (t) { define = function define(t, e, r) { return t[e] = r; }; } function wrap(t, e, r, n) { var i = e && e.prototype instanceof Generator ? e : Generator, a = Object.create(i.prototype), c = new Context(n || []); return o(a, "_invoke", { value: makeInvokeMethod(t, r, c) }), a; } function tryCatch(t, e, r) { try { return { type: "normal", arg: t.call(e, r) }; } catch (t) { return { type: "throw", arg: t }; } } e.wrap = wrap; var h = "suspendedStart", l = "suspendedYield", f = "executing", s = "completed", y = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} var p = {}; define(p, a, function () { return this; }); var d = Object.getPrototypeOf, v = d && d(d(values([]))); v && v !== r && n.call(v, a) && (p = v); var g = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(p); function defineIteratorMethods(t) { ["next", "throw", "return"].forEach(function (e) { define(t, e, function (t) { return this._invoke(e, t); }); }); } function AsyncIterator(t, e) { function invoke(r, o, i, a) { var c = tryCatch(t[r], t, o); if ("throw" !== c.type) { var u = c.arg, h = u.value; return h && "object" == _typeof(h) && n.call(h, "__await") ? e.resolve(h.__await).then(function (t) { invoke("next", t, i, a); }, function (t) { invoke("throw", t, i, a); }) : e.resolve(h).then(function (t) { u.value = t, i(u); }, function (t) { return invoke("throw", t, i, a); }); } a(c.arg); } var r; o(this, "_invoke", { value: function value(t, n) { function callInvokeWithMethodAndArg() { return new e(function (e, r) { invoke(t, n, e, r); }); } return r = r ? r.then(callInvokeWithMethodAndArg, callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg(); } }); } function makeInvokeMethod(e, r, n) { var o = h; return function (i, a) { if (o === f) throw new Error("Generator is already running"); if (o === s) { if ("throw" === i) throw a; return { value: t, done: !0 }; } for (n.method = i, n.arg = a;;) { var c = n.delegate; if (c) { var u = maybeInvokeDelegate(c, n); if (u) { if (u === y) continue; return u; } } if ("next" === n.method) n.sent = n._sent = n.arg;else if ("throw" === n.method) { if (o === h) throw o = s, n.arg; n.dispatchException(n.arg); } else "return" === n.method && n.abrupt("return", n.arg); o = f; var p = tryCatch(e, r, n); if ("normal" === p.type) { if (o = n.done ? s : l, p.arg === y) continue; return { value: p.arg, done: n.done }; } "throw" === p.type && (o = s, n.method = "throw", n.arg = p.arg); } }; } function maybeInvokeDelegate(e, r) { var n = r.method, o = e.iterator[n]; if (o === t) return r.delegate = null, "throw" === n && e.iterator["return"] && (r.method = "return", r.arg = t, maybeInvokeDelegate(e, r), "throw" === r.method) || "return" !== n && (r.method = "throw", r.arg = new TypeError("The iterator does not provide a '" + n + "' method")), y; var i = tryCatch(o, e.iterator, r.arg); if ("throw" === i.type) return r.method = "throw", r.arg = i.arg, r.delegate = null, y; var a = i.arg; return a ? a.done ? (r[e.resultName] = a.value, r.next = e.nextLoc, "return" !== r.method && (r.method = "next", r.arg = t), r.delegate = null, y) : a : (r.method = "throw", r.arg = new TypeError("iterator result is not an object"), r.delegate = null, y); } function pushTryEntry(t) { var e = { tryLoc: t[0] }; 1 in t && (e.catchLoc = t[1]), 2 in t && (e.finallyLoc = t[2], e.afterLoc = t[3]), this.tryEntries.push(e); } function resetTryEntry(t) { var e = t.completion || {}; e.type = "normal", delete e.arg, t.completion = e; } function Context(t) { this.tryEntries = [{ tryLoc: "root" }], t.forEach(pushTryEntry, this), this.reset(!0); } function values(e) { if (e || "" === e) { var r = e[a]; if (r) return r.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) { var o = -1, i = function next() { for (; ++o < e.length;) if (n.call(e, o)) return next.value = e[o], next.done = !1, next; return next.value = t, next.done = !0, next; }; return i.next = i; } } throw new TypeError(_typeof(e) + " is not iterable"); } return GeneratorFunction.prototype = GeneratorFunctionPrototype, o(g, "constructor", { value: GeneratorFunctionPrototype, configurable: !0 }), o(GeneratorFunctionPrototype, "constructor", { value: GeneratorFunction, configurable: !0 }), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, u, "GeneratorFunction"), e.isGeneratorFunction = function (t) { var e = "function" == typeof t && t.constructor; return !!e && (e === GeneratorFunction || "GeneratorFunction" === (e.displayName || e.name)); }, e.mark = function (t) { return Object.setPrototypeOf ? Object.setPrototypeOf(t, GeneratorFunctionPrototype) : (t.__proto__ = GeneratorFunctionPrototype, define(t, u, "GeneratorFunction")), t.prototype = Object.create(g), t; }, e.awrap = function (t) { return { __await: t }; }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, c, function () { return this; }), e.AsyncIterator = AsyncIterator, e.async = function (t, r, n, o, i) { void 0 === i && (i = Promise); var a = new AsyncIterator(wrap(t, r, n, o), i); return e.isGeneratorFunction(r) ? a : a.next().then(function (t) { return t.done ? t.value : a.next(); }); }, defineIteratorMethods(g), define(g, u, "Generator"), define(g, a, function () { return this; }), define(g, "toString", function () { return "[object Generator]"; }), e.keys = function (t) { var e = Object(t), r = []; for (var n in e) r.push(n); return r.reverse(), function next() { for (; r.length;) { var t = r.pop(); if (t in e) return next.value = t, next.done = !1, next; } return next.done = !0, next; }; }, e.values = values, Context.prototype = { constructor: Context, reset: function reset(e) { if (this.prev = 0, this.next = 0, this.sent = this._sent = t, this.done = !1, this.delegate = null, this.method = "next", this.arg = t, this.tryEntries.forEach(resetTryEntry), !e) for (var r in this) "t" === r.charAt(0) && n.call(this, r) && !isNaN(+r.slice(1)) && (this[r] = t); }, stop: function stop() { this.done = !0; var t = this.tryEntries[0].completion; if ("throw" === t.type) throw t.arg; return this.rval; }, dispatchException: function dispatchException(e) { if (this.done) throw e; var r = this; function handle(n, o) { return a.type = "throw", a.arg = e, r.next = n, o && (r.method = "next", r.arg = t), !!o; } for (var o = this.tryEntries.length - 1; o >= 0; --o) { var i = this.tryEntries[o], a = i.completion; if ("root" === i.tryLoc) return handle("end"); if (i.tryLoc <= this.prev) { var c = n.call(i, "catchLoc"), u = n.call(i, "finallyLoc"); if (c && u) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } else if (c) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); } else { if (!u) throw new Error("try statement without catch or finally"); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } } } }, abrupt: function abrupt(t, e) { for (var r = this.tryEntries.length - 1; r >= 0; --r) { var o = this.tryEntries[r]; if (o.tryLoc <= this.prev && n.call(o, "finallyLoc") && this.prev < o.finallyLoc) { var i = o; break; } } i && ("break" === t || "continue" === t) && i.tryLoc <= e && e <= i.finallyLoc && (i = null); var a = i ? i.completion : {}; return a.type = t, a.arg = e, i ? (this.method = "next", this.next = i.finallyLoc, y) : this.complete(a); }, complete: function complete(t, e) { if ("throw" === t.type) throw t.arg; return "break" === t.type || "continue" === t.type ? this.next = t.arg : "return" === t.type ? (this.rval = this.arg = t.arg, this.method = "return", this.next = "end") : "normal" === t.type && e && (this.next = e), y; }, finish: function finish(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.finallyLoc === t) return this.complete(r.completion, r.afterLoc), resetTryEntry(r), y; } }, "catch": function _catch(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.tryLoc === t) { var n = r.completion; if ("throw" === n.type) { var o = n.arg; resetTryEntry(r); } return o; } } throw new Error("illegal catch attempt"); }, delegateYield: function delegateYield(e, r, n) { return this.delegate = { iterator: values(e), resultName: r, nextLoc: n }, "next" === this.method && (this.arg = t), y; } }, e; }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(obj, key, value) { key = _toPropertyKey(key); if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+function _toPropertyKey(arg) { var key = _toPrimitive(arg, "string"); return _typeof(key) === "symbol" ? key : String(key); }
+function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint || "default"); if (_typeof(res) !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (hint === "string" ? String : Number)(input); }
 function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
 function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
-    form: {
-      type: Object
+    IdNota: {
+      type: Number
     }
   },
   data: function data() {
@@ -243726,39 +243733,42 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         fcf: ''
       },
       form: new Form({
+        IdNota: this.IdNota || '',
         condicionMaterna: '',
         IdObjetivo: null,
-        EstadoGeneral: null,
-        PielMucosas: null,
-        Mamas: null,
-        Abdomen: null,
-        AlturaUterina: null,
-        IdGradoEncajamiento: null,
-        PF: null,
-        SPP: null,
-        FCF: null,
-        MF: null,
-        TonoUterino: null,
-        DU: null,
-        GenitalesExternos: null,
-        Vagina: null,
-        Cervix: null,
-        Tamaño: null,
-        Posicion: null,
-        Orificios: null,
-        Consistencia: null,
-        Dilatacion: null,
-        Borramiento: null,
-        AlturaP: null,
-        MembranasO: null,
-        VariedadP: null,
-        PerdidaTM: null,
-        PerdidaSV: null,
-        ProlapsoCU: null,
-        IdLiquido: null,
-        Color: null,
-        IdOlor: null,
-        IdExtremidades: null
+        Gestante: {
+          EstadoGeneral: '',
+          PielMucosas: '',
+          Mamas: '',
+          Abdomen: '',
+          AlturaUterina: '',
+          IdGradoEncajamiento: '',
+          PF: '',
+          SPP: '',
+          FCF: '',
+          MF: '',
+          TonoUterino: '',
+          DU: '',
+          GenitalesExternos: '',
+          Vagina: '',
+          Cervix: '',
+          Tamaño: '',
+          Posicion: '',
+          Orificios: '',
+          Consistencia: '',
+          Dilatacion: '',
+          Borramiento: '',
+          AlturaP: '',
+          MembranasO: '',
+          VariedadP: '',
+          PerdidaTM: '',
+          PerdidaSV: '',
+          ProlapsoCU: '',
+          IdLiquido: '',
+          Color: '',
+          IdOlor: '',
+          IdExtremidades: ''
+        }
       }),
       meta: {
         gradosEncajamiento: [],
@@ -243782,11 +243792,26 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   },
   mounted: function mounted() {
     this.getMeta();
+    this.form.IdNota = this.IdNota || '';
   },
   methods: {
+    // calculatePF() {
+    //     const alturauterina = parseFloat(this.form.Gestante.AlturaUterina);
+    //     const encajamientoId = parseInt(this.form.Gestante.IdGradoEncajamiento); // 1 o 2
+    //     if (!isNaN(alturauterina) && !isNaN(encajamientoId)) {
+    //         // Definir el valor de N según el encajamiento
+    //         const N = encajamientoId === 1 ? 11 : 12;
+    //         // Calcular PF base
+    //         const PF = (alturauterina - N) * 155;
+    //         // Mostrar el resultado como rango PF ± 100g
+    //         this.form.Gestante.PF = `${(PF - 100).toFixed(0)}g - ${(PF + 100).toFixed(0)}g`;
+    //     } else {
+    //         this.form.Gestante.PF = null;
+    //     }
+    // },
     calculatePF: function calculatePF() {
-      var alturauterina = parseFloat(this.form.AlturaUterina);
-      var encajamientoId = parseInt(this.form.IdGradoEncajamiento); // 1 o 2
+      var alturauterina = parseFloat(this.form.Gestante.AlturaUterina);
+      var encajamientoId = parseInt(this.form.Gestante.IdGradoEncajamiento); // 1 o 2
 
       if (!isNaN(alturauterina) && !isNaN(encajamientoId)) {
         // Definir el valor de N según el encajamiento
@@ -243795,31 +243820,64 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         // Calcular PF base
         var PF = (alturauterina - N) * 155;
 
-        // Mostrar el resultado como rango PF ± 100g
-        this.form.PF = "".concat((PF - 100).toFixed(0), "g - ").concat((PF + 100).toFixed(0), "g");
+        // Guardar el valor numérico para la base de datos
+        this.form.Gestante.PF = parseFloat(PF.toFixed(2));
+
+        // Crear un campo visual solo para mostrar el rango
+        this.form.Gestante.PFText = "".concat((PF - 100).toFixed(0), "g - ").concat((PF + 100).toFixed(0), "g");
       } else {
-        this.form.PF = null;
+        this.form.Gestante.PF = null;
+        this.form.Gestante.PFText = '';
       }
     },
+    // async onSave() {
+    //     let data = this.form
+    //     axios.post(`/obstetricia/saveobjetivos`, data)
+    //         .then(response => {
+    //             console.log('responseresponseresponse===>', response);
+    //             this.close()
+    //         })
+    //         .catch(error => {
+    //             console.error('Error al eliminar detalle:', error);
+    //         });
+    // },
     onSave: function onSave() {
       var _this = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
-        var data;
+        var data, response, idnota;
         return _regeneratorRuntime().wrap(function _callee$(_context) {
           while (1) switch (_context.prev = _context.next) {
             case 0:
               data = _this.form;
-              axios.post("/obstetricia/saveobjetivos", data).then(function (response) {
-                console.log('responseresponseresponse===>', response);
-                _this.close();
-              })["catch"](function (error) {
-                console.error('Error al eliminar detalle:', error);
+              console.log('📦 Data que se enviará al backend:', data);
+              _context.prev = 2;
+              _context.next = 5;
+              return axios.post('/obstetricia/saveobjetivos', data);
+            case 5:
+              response = _context.sent;
+              // Suponiendo que el backend retorna response.data.idnota
+              idnota = response.data.idnota; // Emitir al padre con el nuevo ID
+              _this.$emit('submited', {
+                action: 'edit',
+                item: _objectSpread(_objectSpread({}, _this.form), {}, {
+                  IdNota: idnota // importante: actualizar el ID
+                })
               });
-            case 2:
+
+              _this.$toast('success', 'Datos guardados correctamente.');
+              _this.close();
+              _context.next = 16;
+              break;
+            case 12:
+              _context.prev = 12;
+              _context.t0 = _context["catch"](2);
+              _this.$toast.error('Hubo un error al guardar los datos.');
+              console.error(_context.t0);
+            case 16:
             case "end":
               return _context.stop();
           }
-        }, _callee);
+        }, _callee, null, [[2, 12]]);
       }))();
     },
     close: function close() {
@@ -464235,7 +464293,7 @@ var render = function render() {
   }, [_c("v-select", {
     attrs: {
       items: ["GESTANTE", "PACIENTE PUERPERA Y/O POST OPERADA", "PACIENTE NO GESTANTE"],
-      label: "Condición",
+      label: "Condición Materna",
       outlined: "",
       dense: "",
       "hide-details": ""
@@ -464386,7 +464444,7 @@ var render = function render() {
     attrs: {
       dense: "",
       outlined: "",
-      label: "G:",
+      label: "Gesta:",
       "hide-details": "auto",
       type: "number"
     },
@@ -464407,7 +464465,7 @@ var render = function render() {
     attrs: {
       dense: "",
       outlined: "",
-      label: "PARIDAD:",
+      label: "Paridad:",
       placeholder: "000/000",
       "hide-details": "auto",
       type: "number"
@@ -464429,7 +464487,7 @@ var render = function render() {
     attrs: {
       dense: "",
       outlined: "",
-      label: "EDAD GESTACIONAL SEMANAS:",
+      label: "Edad Gest. Semanas:",
       "hide-details": "auto"
     },
     model: {
@@ -464449,7 +464507,7 @@ var render = function render() {
     attrs: {
       dense: "",
       outlined: "",
-      label: "EDAD GESTACIONAL DIAS:",
+      label: "Edad Gest. Días:",
       "hide-details": "auto"
     },
     model: {
@@ -464469,7 +464527,7 @@ var render = function render() {
     attrs: {
       dense: "",
       outlined: "",
-      label: "N° PARTOS:",
+      label: "N° Partos:",
       "hide-details": "auto"
     },
     model: {
@@ -464489,7 +464547,7 @@ var render = function render() {
     attrs: {
       dense: "",
       outlined: "",
-      label: "N° CESAREAS:",
+      label: "N° Cesareas:",
       "hide-details": "auto"
     },
     model: {
@@ -464509,7 +464567,7 @@ var render = function render() {
     attrs: {
       dense: "",
       outlined: "",
-      label: "N° APN:",
+      label: "N° A.P.N:",
       "hide-details": "auto"
     },
     model: {
@@ -464550,7 +464608,7 @@ var render = function render() {
       dense: "",
       outlined: "",
       rows: "3",
-      label: "MOTIVO DE INGRESO:",
+      label: "Motivo de ingreso:",
       "hide-details": "auto"
     },
     model: {
@@ -464571,7 +464629,7 @@ var render = function render() {
       dense: "",
       outlined: "",
       rows: "3",
-      label: "ANTECEDENTES OBSTETRICOS IMPORTANTES:",
+      label: "Antecedentes obstetricos importantes:",
       "hide-details": "auto"
     },
     model: {
@@ -464592,7 +464650,7 @@ var render = function render() {
       dense: "",
       outlined: "",
       rows: "3",
-      label: "ALERGIA A MEDICAMENTOS:",
+      label: "Alergias a medicamentos:",
       "hide-details": "auto"
     },
     model: {
@@ -464613,7 +464671,7 @@ var render = function render() {
       dense: "",
       outlined: "",
       rows: "3",
-      label: "ANTECEDENTES PATOLOGICOS:",
+      label: "Antecedentes patológicos:",
       "hide-details": "auto"
     },
     model: {
@@ -464639,14 +464697,14 @@ var render = function render() {
       outlined: "",
       label: "F.U.P:",
       "hide-details": "auto",
-      type: "datetime-local"
+      type: "date"
     },
     model: {
-      value: _vm.form.Puerpera.FUP,
+      value: _vm.form.Puerpera.FechaUltimaParto,
       callback: function callback($$v) {
-        _vm.$set(_vm.form.Puerpera, "FUP", $$v);
+        _vm.$set(_vm.form.Puerpera, "FechaUltimaParto", $$v);
       },
-      expression: "form.Puerpera.FUP"
+      expression: "form.Puerpera.FechaUltimaParto"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -464678,7 +464736,7 @@ var render = function render() {
     attrs: {
       dense: "",
       outlined: "",
-      label: "PARIDAD:",
+      label: "Paridad:",
       placeholder: "000/000",
       "hide-details": "auto"
     },
@@ -464699,16 +464757,16 @@ var render = function render() {
     attrs: {
       dense: "",
       outlined: "",
-      label: "CESAREA:",
+      label: "Cesarea:",
       placeholder: "000/000",
       "hide-details": "auto"
     },
     model: {
-      value: _vm.form.Puerpera.Cesarea,
+      value: _vm.form.Puerpera.NroCesareas,
       callback: function callback($$v) {
-        _vm.$set(_vm.form.Puerpera, "Cesarea", $$v);
+        _vm.$set(_vm.form.Puerpera, "NroCesareas", $$v);
       },
-      expression: "form.Puerpera.Cesarea"
+      expression: "form.Puerpera.NroCesareas"
     }
   })], 1)], 1), _vm._v(" "), _c("v-row", [_c("v-col", {
     attrs: {
@@ -464720,7 +464778,7 @@ var render = function render() {
     attrs: {
       dense: "",
       outlined: "",
-      label: "MENARQUIA:",
+      label: "Menarquia:",
       placeholder: "000/000",
       "hide-details": "auto"
     },
@@ -464762,7 +464820,7 @@ var render = function render() {
     attrs: {
       dense: "",
       outlined: "",
-      label: "DISPAREUNIA:",
+      label: "Dispareunia:",
       "hide-details": "auto"
     },
     model: {
@@ -464782,7 +464840,7 @@ var render = function render() {
     attrs: {
       dense: "",
       outlined: "",
-      label: "DISMENORREA:",
+      label: "Dismenorrea:",
       "hide-details": "auto"
     },
     model: {
@@ -464802,7 +464860,7 @@ var render = function render() {
     attrs: {
       dense: "",
       outlined: "",
-      label: "ALERGICA A MEDICAMENTOS:",
+      label: "Alergia a medicamentos:",
       "hide-details": "auto"
     },
     model: {
@@ -464822,7 +464880,7 @@ var render = function render() {
     attrs: {
       dense: "",
       outlined: "",
-      type: "datetime-local",
+      type: "date",
       label: "P.A.P:",
       "hide-details": "auto"
     },
@@ -464843,15 +464901,15 @@ var render = function render() {
     attrs: {
       dense: "",
       outlined: "",
-      label: "DESCRIPCIÓN P.A.P:",
+      label: "Descripción P.A.P:",
       "hide-details": "auto"
     },
     model: {
-      value: _vm.form.NoGestante.AlergiaMedicamentos,
+      value: _vm.form.Puerpera.DescripcionPAP,
       callback: function callback($$v) {
-        _vm.$set(_vm.form.NoGestante, "AlergiaMedicamentos", $$v);
+        _vm.$set(_vm.form.Puerpera, "DescripcionPAP", $$v);
       },
-      expression: "form.NoGestante.AlergiaMedicamentos"
+      expression: "form.Puerpera.DescripcionPAP"
     }
   })], 1)], 1), _vm._v(" "), _c("v-row", [_c("v-col", {
     attrs: {
@@ -464864,7 +464922,7 @@ var render = function render() {
       dense: "",
       outlined: "",
       rows: "3",
-      label: "EVOLUCION OBSTETRICA:",
+      label: "Evolución obstetrica:",
       "hide-details": "auto"
     },
     model: {
@@ -464885,7 +464943,7 @@ var render = function render() {
       dense: "",
       outlined: "",
       rows: "3",
-      label: "ANTECEDENTES OBSTETRICOS IMPORTANTES:",
+      label: "Antecedentes obstetricos importamtes:",
       "hide-details": "auto"
     },
     model: {
@@ -464906,7 +464964,7 @@ var render = function render() {
       dense: "",
       outlined: "",
       rows: "3",
-      label: "ANTECEDENTES PATOLOGICOS:",
+      label: "Antecedentes patológicos:",
       "hide-details": "auto"
     },
     model: {
@@ -464930,15 +464988,16 @@ var render = function render() {
     attrs: {
       dense: "",
       outlined: "",
-      label: "FUR:",
-      "hide-details": "auto"
+      label: "F.U.R:",
+      "hide-details": "auto",
+      type: "date"
     },
     model: {
-      value: _vm.form.NoGestante.FUR,
+      value: _vm.form.NoGestante.FechaUltimaMenstruacion,
       callback: function callback($$v) {
-        _vm.$set(_vm.form.NoGestante, "FUR", $$v);
+        _vm.$set(_vm.form.NoGestante, "FechaUltimaMenstruacion", $$v);
       },
-      expression: "form.NoGestante.FUR"
+      expression: "form.NoGestante.FechaUltimaMenstruacion"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -464970,7 +465029,7 @@ var render = function render() {
     attrs: {
       dense: "",
       outlined: "",
-      label: "PARIDAD:",
+      label: "Paridad:",
       placeholder: "000/000",
       "hide-details": "auto"
     },
@@ -464991,16 +465050,16 @@ var render = function render() {
     attrs: {
       dense: "",
       outlined: "",
-      label: "CESAREA:",
+      label: "Cesarea:",
       placeholder: "000/000",
       "hide-details": "auto"
     },
     model: {
-      value: _vm.form.NoGestante.Cesarea,
+      value: _vm.form.NoGestante.NroCesareas,
       callback: function callback($$v) {
-        _vm.$set(_vm.form.NoGestante, "Cesarea", $$v);
+        _vm.$set(_vm.form.NoGestante, "NroCesareas", $$v);
       },
-      expression: "form.NoGestante.Cesarea"
+      expression: "form.NoGestante.NroCesareas"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -465012,7 +465071,7 @@ var render = function render() {
     attrs: {
       dense: "",
       outlined: "",
-      label: "MENARQUIA:",
+      label: "Menarquia:",
       placeholder: "000/000",
       "hide-details": "auto"
     },
@@ -465053,7 +465112,7 @@ var render = function render() {
     attrs: {
       dense: "",
       outlined: "",
-      label: "DISPAREUNIA:",
+      label: "Dispareunia:",
       "hide-details": "auto"
     },
     model: {
@@ -465073,7 +465132,7 @@ var render = function render() {
     attrs: {
       dense: "",
       outlined: "",
-      label: "DISMENORREA:",
+      label: "Dismenorrea:",
       "hide-details": "auto"
     },
     model: {
@@ -465093,7 +465152,7 @@ var render = function render() {
     attrs: {
       dense: "",
       outlined: "",
-      label: "ALERGICA A MEDICAMENTOS:",
+      label: "Alergia a medicamentos:",
       "hide-details": "auto"
     },
     model: {
@@ -465113,7 +465172,7 @@ var render = function render() {
     attrs: {
       dense: "",
       outlined: "",
-      type: "datetime-local",
+      type: "date",
       label: "P.A.P:",
       "hide-details": "auto"
     },
@@ -465134,15 +465193,15 @@ var render = function render() {
     attrs: {
       dense: "",
       outlined: "",
-      label: "DESCRIPCIÓN P.A.P:",
+      label: "Descripción P.A.P:",
       "hide-details": "auto"
     },
     model: {
-      value: _vm.form.NoGestante.AlergiaMedicamentos,
+      value: _vm.form.NoGestante.DescripcionPAP,
       callback: function callback($$v) {
-        _vm.$set(_vm.form.NoGestante, "AlergiaMedicamentos", $$v);
+        _vm.$set(_vm.form.NoGestante, "DescripcionPAP", $$v);
       },
-      expression: "form.NoGestante.AlergiaMedicamentos"
+      expression: "form.NoGestante.DescripcionPAP"
     }
   })], 1)], 1), _vm._v(" "), _c("v-row", [_c("v-col", {
     attrs: {
@@ -465155,7 +465214,7 @@ var render = function render() {
       dense: "",
       outlined: "",
       rows: "3",
-      label: "EVOLUCION OBSTETRICA:",
+      label: "Evolucón obstetrica:",
       "hide-details": "auto"
     },
     model: {
@@ -465176,7 +465235,7 @@ var render = function render() {
       dense: "",
       outlined: "",
       rows: "3",
-      label: "ANTECEDENTES OBSTETRICOS IMPORTANTES:",
+      label: "Antecedentes obstetricos importantes:",
       "hide-details": "auto"
     },
     model: {
@@ -465197,7 +465256,7 @@ var render = function render() {
       dense: "",
       outlined: "",
       rows: "3",
-      label: "ANTECEDENTES PATOLOGICOS:",
+      label: "Antecedentes patológicos:",
       "hide-details": "auto"
     },
     model: {
@@ -465352,7 +465411,10 @@ var render = function render() {
   }, [_c("Objetivos", {
     staticClass: "ma-2",
     attrs: {
-      form: _vm.form
+      IdNota: _vm.form.IdNota
+    },
+    on: {
+      submited: _vm.onAnamnesisSubmited
     }
   })], 1), _vm._v(" "), _c("div", {
     staticClass: "tab-pane fade",
@@ -466719,7 +466781,7 @@ var render = function render() {
   }, [_c("v-select", {
     attrs: {
       items: ["GESTANTE", "PACIENTE PUERPERA Y/O POST OPERADA", "PACIENTE NO GESTANTE"],
-      label: "Condición",
+      label: "Condición Materna",
       outlined: "",
       dense: "",
       "hide-details": ""
@@ -466812,16 +466874,14 @@ var render = function render() {
       outlined: "",
       label: "Estado General y Sensorio:",
       "hide-details": "auto",
-      error: _vm.form.errors.has("EstadoGeneral"),
-      "error-messages": _vm.form.errors.get("EstadoGeneral"),
       suffix: ""
     },
     model: {
-      value: _vm.form.EstadoGeneral,
+      value: _vm.form.Gestante.EstadoGeneral,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "EstadoGeneral", $$v);
+        _vm.$set(_vm.form.Gestante, "EstadoGeneral", $$v);
       },
-      expression: "form.EstadoGeneral"
+      expression: "form.Gestante.EstadoGeneral"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -466834,16 +466894,14 @@ var render = function render() {
       outlined: "",
       label: "Piel y Mucosas:",
       "hide-details": "auto",
-      error: _vm.form.errors.has("PielMucosas"),
-      "error-messages": _vm.form.errors.get("PielMucosas"),
       suffix: ""
     },
     model: {
-      value: _vm.form.PielMucosas,
+      value: _vm.form.Gestante.PielMucosas,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "PielMucosas", $$v);
+        _vm.$set(_vm.form.Gestante, "PielMucosas", $$v);
       },
-      expression: "form.PielMucosas"
+      expression: "form.Gestante.PielMucosas"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -466856,16 +466914,14 @@ var render = function render() {
       outlined: "",
       label: "Mamas:",
       "hide-details": "auto",
-      error: _vm.form.errors.has("Mamas"),
-      "error-messages": _vm.form.errors.get("Mamas"),
       suffix: ""
     },
     model: {
-      value: _vm.form.Mamas,
+      value: _vm.form.Gestante.Mamas,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "Mamas", $$v);
+        _vm.$set(_vm.form.Gestante, "Mamas", $$v);
       },
-      expression: "form.Mamas"
+      expression: "form.Gestante.Mamas"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -466890,16 +466946,14 @@ var render = function render() {
       outlined: "",
       label: "Abdomen:",
       "hide-details": "auto",
-      error: _vm.form.errors.has("Abdomen"),
-      "error-messages": _vm.form.errors.get("Abdomen"),
       suffix: ""
     },
     model: {
-      value: _vm.form.Abdomen,
+      value: _vm.form.Gestante.Abdomen,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "Abdomen", $$v);
+        _vm.$set(_vm.form.Gestante, "Abdomen", $$v);
       },
-      expression: "form.Abdomen"
+      expression: "form.Gestante.Abdomen"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -466912,16 +466966,14 @@ var render = function render() {
       outlined: "",
       label: "A.U",
       "hide-details": "auto",
-      error: _vm.form.errors.has("AlturaUterina"),
-      "error-messages": _vm.form.errors.get("AlturaUterina"),
       suffix: ""
     },
     model: {
-      value: _vm.form.AlturaUterina,
+      value: _vm.form.Gestante.AlturaUterina,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "AlturaUterina", $$v);
+        _vm.$set(_vm.form.Gestante, "AlturaUterina", $$v);
       },
-      expression: "form.AlturaUterina"
+      expression: "form.Gestante.AlturaUterina"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -466935,19 +466987,17 @@ var render = function render() {
       items: _vm.meta.gradosEncajamiento,
       label: "Grado de encajamiento",
       "hide-details": "auto",
-      error: _vm.form.errors.has("IdGradoEncajamiento"),
-      "error-messages": _vm.form.errors.get("IdGradoEncajamiento"),
       readonly: _vm.readonly
     },
     on: {
       change: _vm.calculatePF
     },
     model: {
-      value: _vm.form.IdGradoEncajamiento,
+      value: _vm.form.Gestante.IdGradoEncajamiento,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "IdGradoEncajamiento", $$v);
+        _vm.$set(_vm.form.Gestante, "IdGradoEncajamiento", $$v);
       },
-      expression: "form.IdGradoEncajamiento"
+      expression: "form.Gestante.IdGradoEncajamiento"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -466962,11 +467012,11 @@ var render = function render() {
       dense: ""
     },
     model: {
-      value: _vm.form.PF,
+      value: _vm.form.Gestante.PFText,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "PF", $$v);
+        _vm.$set(_vm.form.Gestante, "PFText", $$v);
       },
-      expression: "form.PF"
+      expression: "form.Gestante.PFText"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -466979,16 +467029,14 @@ var render = function render() {
       outlined: "",
       label: "S.P.P:",
       "hide-details": "auto",
-      error: _vm.form.errors.has("SPP"),
-      "error-messages": _vm.form.errors.get("SPP"),
       suffix: ""
     },
     model: {
-      value: _vm.form.SPP,
+      value: _vm.form.Gestante.SPP,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "SPP", $$v);
+        _vm.$set(_vm.form.Gestante, "SPP", $$v);
       },
-      expression: "form.SPP"
+      expression: "form.Gestante.SPP"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -467001,16 +467049,14 @@ var render = function render() {
       outlined: "",
       label: "F.C.F:",
       "hide-details": "auto",
-      error: _vm.form.errors.has("FCF"),
-      "error-messages": _vm.form.errors.get("FCF"),
       suffix: ""
     },
     model: {
-      value: _vm.form.FCF,
+      value: _vm.form.Gestante.FCF,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "FCF", $$v);
+        _vm.$set(_vm.form.Gestante, "FCF", $$v);
       },
-      expression: "form.FCF"
+      expression: "form.Gestante.FCF"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -467023,16 +467069,14 @@ var render = function render() {
       outlined: "",
       label: "M.F:",
       "hide-details": "auto",
-      error: _vm.form.errors.has("MF"),
-      "error-messages": _vm.form.errors.get("MF"),
       suffix: ""
     },
     model: {
-      value: _vm.form.MF,
+      value: _vm.form.Gestante.MF,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "MF", $$v);
+        _vm.$set(_vm.form.Gestante, "MF", $$v);
       },
-      expression: "form.MF"
+      expression: "form.Gestante.MF"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -467045,16 +467089,14 @@ var render = function render() {
       outlined: "",
       label: "Tono Uterino:",
       "hide-details": "auto",
-      error: _vm.form.errors.has("TonoUterino"),
-      "error-messages": _vm.form.errors.get("TonoUterino"),
       suffix: ""
     },
     model: {
-      value: _vm.form.TonoUterino,
+      value: _vm.form.Gestante.TonoUterino,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "TonoUterino", $$v);
+        _vm.$set(_vm.form.Gestante, "TonoUterino", $$v);
       },
-      expression: "form.TonoUterino"
+      expression: "form.Gestante.TonoUterino"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -467067,16 +467109,14 @@ var render = function render() {
       outlined: "",
       label: "D.U:",
       "hide-details": "auto",
-      error: _vm.form.errors.has("DU"),
-      "error-messages": _vm.form.errors.get("DU"),
       suffix: ""
     },
     model: {
-      value: _vm.form.DU,
+      value: _vm.form.Gestante.DU,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "DU", $$v);
+        _vm.$set(_vm.form.Gestante, "DU", $$v);
       },
-      expression: "form.DU"
+      expression: "form.Gestante.DU"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -467088,16 +467128,14 @@ var render = function render() {
       outlined: "",
       label: "Genitales Externos:",
       "hide-details": "auto",
-      error: _vm.form.errors.has("GenitalesExternos"),
-      "error-messages": _vm.form.errors.get("GenitalesExternos"),
       suffix: ""
     },
     model: {
-      value: _vm.form.GenitalesExternos,
+      value: _vm.form.Gestante.GenitalesExternos,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "GenitalesExternos", $$v);
+        _vm.$set(_vm.form.Gestante, "GenitalesExternos", $$v);
       },
-      expression: "form.GenitalesExternos"
+      expression: "form.Gestante.GenitalesExternos"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -467109,16 +467147,14 @@ var render = function render() {
       outlined: "",
       label: "Vagina:",
       "hide-details": "auto",
-      error: _vm.form.errors.has("Vagina"),
-      "error-messages": _vm.form.errors.get("Vagina"),
       suffix: ""
     },
     model: {
-      value: _vm.form.Vagina,
+      value: _vm.form.Gestante.Vagina,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "Vagina", $$v);
+        _vm.$set(_vm.form.Gestante, "Vagina", $$v);
       },
-      expression: "form.Vagina"
+      expression: "form.Gestante.Vagina"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -467142,16 +467178,14 @@ var render = function render() {
       outlined: "",
       label: "Cervix:",
       "hide-details": "auto",
-      error: _vm.form.errors.has("Cervix"),
-      "error-messages": _vm.form.errors.get("Cervix"),
       suffix: ""
     },
     model: {
-      value: _vm.form.Cervix,
+      value: _vm.form.Gestante.Cervix,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "Cervix", $$v);
+        _vm.$set(_vm.form.Gestante, "Cervix", $$v);
       },
-      expression: "form.Cervix"
+      expression: "form.Gestante.Cervix"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -467164,16 +467198,14 @@ var render = function render() {
       outlined: "",
       label: "Tamaño:",
       "hide-details": "auto",
-      error: _vm.form.errors.has("Tamaño"),
-      "error-messages": _vm.form.errors.get("Tamaño"),
       suffix: ""
     },
     model: {
-      value: _vm.form.Tamaño,
+      value: _vm.form.Gestante.Tamaño,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "Tamaño", $$v);
+        _vm.$set(_vm.form.Gestante, "Tamaño", $$v);
       },
-      expression: "form.Tamaño"
+      expression: "form.Gestante.Tamaño"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -467186,16 +467218,14 @@ var render = function render() {
       outlined: "",
       label: "Posición:",
       "hide-details": "auto",
-      error: _vm.form.errors.has("Posicion"),
-      "error-messages": _vm.form.errors.get("Posicion"),
       suffix: ""
     },
     model: {
-      value: _vm.form.Posicion,
+      value: _vm.form.Gestante.Posicion,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "Posicion", $$v);
+        _vm.$set(_vm.form.Gestante, "Posicion", $$v);
       },
-      expression: "form.Posicion"
+      expression: "form.Gestante.Posicion"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -467208,16 +467238,14 @@ var render = function render() {
       outlined: "",
       label: "Orificios:",
       "hide-details": "auto",
-      error: _vm.form.errors.has("Orificios"),
-      "error-messages": _vm.form.errors.get("Orificios"),
       suffix: ""
     },
     model: {
-      value: _vm.form.Orificios,
+      value: _vm.form.Gestante.Orificios,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "Orificios", $$v);
+        _vm.$set(_vm.form.Gestante, "Orificios", $$v);
       },
-      expression: "form.Orificios"
+      expression: "form.Gestante.Orificios"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -467230,16 +467258,14 @@ var render = function render() {
       outlined: "",
       label: "Consistencia:",
       "hide-details": "auto",
-      error: _vm.form.errors.has("Consistencia"),
-      "error-messages": _vm.form.errors.get("Consistencia"),
       suffix: ""
     },
     model: {
-      value: _vm.form.Consistencia,
+      value: _vm.form.Gestante.Consistencia,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "Consistencia", $$v);
+        _vm.$set(_vm.form.Gestante, "Consistencia", $$v);
       },
-      expression: "form.Consistencia"
+      expression: "form.Gestante.Consistencia"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -467252,16 +467278,14 @@ var render = function render() {
       outlined: "",
       label: "Dilatación:",
       "hide-details": "auto",
-      error: _vm.form.errors.has("Dilatacion"),
-      "error-messages": _vm.form.errors.get("Dilatacion"),
       suffix: ""
     },
     model: {
-      value: _vm.form.Dilatacion,
+      value: _vm.form.Gestante.Dilatacion,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "Dilatacion", $$v);
+        _vm.$set(_vm.form.Gestante, "Dilatacion", $$v);
       },
-      expression: "form.Dilatacion"
+      expression: "form.Gestante.Dilatacion"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -467274,16 +467298,14 @@ var render = function render() {
       outlined: "",
       label: "Borramiento:",
       "hide-details": "auto",
-      error: _vm.form.errors.has("Borramiento"),
-      "error-messages": _vm.form.errors.get("Borramiento"),
       suffix: ""
     },
     model: {
-      value: _vm.form.Borramiento,
+      value: _vm.form.Gestante.Borramiento,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "Borramiento", $$v);
+        _vm.$set(_vm.form.Gestante, "Borramiento", $$v);
       },
-      expression: "form.Borramiento"
+      expression: "form.Gestante.Borramiento"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -467296,16 +467318,14 @@ var render = function render() {
       outlined: "",
       label: "Altura de P.:",
       "hide-details": "auto",
-      error: _vm.form.errors.has("AlturaP"),
-      "error-messages": _vm.form.errors.get("AlturaP"),
       suffix: ""
     },
     model: {
-      value: _vm.form.AlturaP,
+      value: _vm.form.Gestante.AlturaP,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "AlturaP", $$v);
+        _vm.$set(_vm.form.Gestante, "AlturaP", $$v);
       },
-      expression: "form.AlturaP"
+      expression: "form.Gestante.AlturaP"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -467318,16 +467338,14 @@ var render = function render() {
       outlined: "",
       label: "Membranas O.:",
       "hide-details": "auto",
-      error: _vm.form.errors.has("MembranasO"),
-      "error-messages": _vm.form.errors.get("MembranasO"),
       suffix: ""
     },
     model: {
-      value: _vm.form.MembranasO,
+      value: _vm.form.Gestante.MembranasO,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "MembranasO", $$v);
+        _vm.$set(_vm.form.Gestante, "MembranasO", $$v);
       },
-      expression: "form.MembranasO"
+      expression: "form.Gestante.MembranasO"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -467352,16 +467370,14 @@ var render = function render() {
       outlined: "",
       label: "Variedad P.:",
       "hide-details": "auto",
-      error: _vm.form.errors.has("VariedadP"),
-      "error-messages": _vm.form.errors.get("VariedadP"),
       suffix: ""
     },
     model: {
-      value: _vm.form.VariedadP,
+      value: _vm.form.Gestante.VariedadP,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "VariedadP", $$v);
+        _vm.$set(_vm.form.Gestante, "VariedadP", $$v);
       },
-      expression: "form.VariedadP"
+      expression: "form.Gestante.VariedadP"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -467374,16 +467390,14 @@ var render = function render() {
       outlined: "",
       label: "Pérdida de T. M.:",
       "hide-details": "auto",
-      error: _vm.form.errors.has("PerdidaTM"),
-      "error-messages": _vm.form.errors.get("PerdidaTM"),
       suffix: ""
     },
     model: {
-      value: _vm.form.PerdidaTM,
+      value: _vm.form.Gestante.PerdidaTM,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "PerdidaTM", $$v);
+        _vm.$set(_vm.form.Gestante, "PerdidaTM", $$v);
       },
-      expression: "form.PerdidaTM"
+      expression: "form.Gestante.PerdidaTM"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -467396,16 +467410,14 @@ var render = function render() {
       outlined: "",
       label: "Pérdidad de S. V.:",
       "hide-details": "auto",
-      error: _vm.form.errors.has("PerdidaSV"),
-      "error-messages": _vm.form.errors.get("PerdidaSV"),
       suffix: ""
     },
     model: {
-      value: _vm.form.PerdidaSV,
+      value: _vm.form.Gestante.PerdidaSV,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "PerdidaSV", $$v);
+        _vm.$set(_vm.form.Gestante, "PerdidaSV", $$v);
       },
-      expression: "form.PerdidaSV"
+      expression: "form.Gestante.PerdidaSV"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -467418,16 +467430,14 @@ var render = function render() {
       outlined: "",
       label: "Prolapso C. U.:",
       "hide-details": "auto",
-      error: _vm.form.errors.has("ProlapsoCU"),
-      "error-messages": _vm.form.errors.get("ProlapsoCU"),
       suffix: ""
     },
     model: {
-      value: _vm.form.ProlapsoCU,
+      value: _vm.form.Gestante.ProlapsoCU,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "ProlapsoCU", $$v);
+        _vm.$set(_vm.form.Gestante, "ProlapsoCU", $$v);
       },
-      expression: "form.ProlapsoCU"
+      expression: "form.Gestante.ProlapsoCU"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -467453,16 +467463,14 @@ var render = function render() {
       items: _vm.meta.liquido,
       label: "Liquido",
       "hide-details": "auto",
-      error: _vm.form.errors.has("IdLiquido"),
-      "error-messages": _vm.form.errors.get("IdLiquido"),
       readonly: _vm.readonly
     },
     model: {
-      value: _vm.form.IdLiquido,
+      value: _vm.form.Gestante.IdLiquido,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "IdLiquido", $$v);
+        _vm.$set(_vm.form.Gestante, "IdLiquido", $$v);
       },
-      expression: "form.IdLiquido"
+      expression: "form.Gestante.IdLiquido"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -467475,16 +467483,14 @@ var render = function render() {
       outlined: "",
       label: "Color:",
       "hide-details": "auto",
-      error: _vm.form.errors.has("Color"),
-      "error-messages": _vm.form.errors.get("Color"),
       suffix: ""
     },
     model: {
-      value: _vm.form.Color,
+      value: _vm.form.Gestante.Color,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "Color", $$v);
+        _vm.$set(_vm.form.Gestante, "Color", $$v);
       },
-      expression: "form.Color"
+      expression: "form.Gestante.Color"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -467498,16 +467504,14 @@ var render = function render() {
       items: _vm.meta.olor,
       label: "Olor",
       "hide-details": "auto",
-      error: _vm.form.errors.has("IdOlor"),
-      "error-messages": _vm.form.errors.get("IdOlor"),
       readonly: _vm.readonly
     },
     model: {
-      value: _vm.form.IdOlor,
+      value: _vm.form.Gestante.IdOlor,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "IdOlor", $$v);
+        _vm.$set(_vm.form.Gestante, "IdOlor", $$v);
       },
-      expression: "form.IdOlor"
+      expression: "form.Gestante.IdOlor"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -467533,18 +467537,16 @@ var render = function render() {
       items: _vm.meta.extremidades,
       label: "Extremidades",
       "hide-details": "auto",
-      error: _vm.form.errors.has("IdExtremidades"),
-      "error-messages": _vm.form.errors.get("IdExtremidades"),
       readonly: _vm.readonly
     },
     model: {
-      value: _vm.form.IdExtremidades,
+      value: _vm.form.Gestante.IdExtremidades,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "IdExtremidades", $$v);
+        _vm.$set(_vm.form.Gestante, "IdExtremidades", $$v);
       },
-      expression: "form.IdExtremidades"
+      expression: "form.Gestante.IdExtremidades"
     }
-  })], 1), _vm._v(" "), _vm.form.IdExtremidades === "Con Edema" ? _c("v-col", {
+  })], 1), _vm._v(" "), _vm.form.Gestante.IdExtremidades === "Con Edema" ? _c("v-col", {
     attrs: {
       cols: "12",
       md: "6"
@@ -467558,11 +467560,11 @@ var render = function render() {
       readonly: _vm.readonly
     },
     model: {
-      value: _vm.form.Edema,
+      value: _vm.form.Gestante.Edema,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "Edema", $$v);
+        _vm.$set(_vm.form.Gestante, "Edema", $$v);
       },
-      expression: "form.Edema"
+      expression: "form.Gestante.Edema"
     }
   })], 1) : _vm._e()], 1)], 1) : _vm._e()], 1), _vm._v(" "), _c("v-tab-item", [_vm.selectedTab === "PACIENTE PUERPERA Y/O POST OPERADA" ? _c("v-card-text", [_c("v-row", {
     attrs: {

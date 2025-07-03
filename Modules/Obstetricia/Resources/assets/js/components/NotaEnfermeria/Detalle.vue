@@ -38,7 +38,7 @@
                     </div>
 
                     <div id="tab2" class="tab-pane fade">
-                        <Objetivos :form="form" class="ma-2" />
+                        <Objetivos :IdNota="form.IdNota" @submited="onAnamnesisSubmited"  class="ma-2" />
                     </div>
 
                     <div id="tab3" class="tab-pane fade">
