@@ -379144,7 +379144,7 @@ var render = function render() {
     }
   }, [_vm._v(_vm._s(_vm.icon))]), _c("b", {
     staticClass: "mt-1"
-  }, [_vm._v(" " + _vm._s(_vm.title))]), _vm._v(" "), !_vm.$canItem("DerivarServicios", "Agregar") && _vm._showBtnCreate && _vm.estanciaActual.NoPermiteDerivar === false ? _c("v-btn", {
+  }, [_vm._v(" " + _vm._s(_vm.title))]), _vm._v(" "), _vm._showBtnCreate && (_vm.$canItem("DerivarServicios", "Agregar") || _vm.estanciaActual.NoPermiteDerivar === false) ? _c("v-btn", {
     staticClass: "ml-1",
     attrs: {
       icon: "",
