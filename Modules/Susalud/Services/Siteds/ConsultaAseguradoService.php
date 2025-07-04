@@ -2,13 +2,10 @@
 
 namespace Modules\Susalud\Services\Siteds;
 
+use Modules\Susalud\Models\Transaction;
+
 class ConsultaAseguradoService extends TransactionService
 {
-    protected function getSoapEndpoint(): string
-    {
-        return 'http://pruebasigeps.sis.gob.pe/wsSIGEPS/wsAcreditacion/SitedsService.svc?wsdl';
-    }
-
     protected function getSoapAction(): string
     {
         return 'http://www.susalud.gob.pe/ws/siteds/schemas/getConsultaAsegNom';
@@ -16,21 +13,20 @@ class ConsultaAseguradoService extends TransactionService
 
     protected function getTxnCodeRequest(): string
     {
-        return '270_CON_ASE';
+        return Transaction::CODE_270_CON_ASE;
     }
 
     protected function getTxnCodeResponse(): string
     {
-        return '271_CON_NOM';
+        return Transaction::CODE_271_CON_NOM;
     }
 
-    protected function getBeanRequest(): array
+    protected function buildBeanRequest(): array
     {
-        $request = request();
         $bean = [
             'noTransaccion' => $this->getTxnCodeRequest(),
             'idRemitente' => $this->credentialService->getIpressCode(),
-            'idReceptor' => $request->idReceptor,
+            'idReceptor' => $this->getPayload('idReceptor'),
             'feTransaccion' => now()->format('Ymd'),
             'hoTransaccion' => now()->format('His'),
             'idCorrelativo' => $this->generateCorrelative(),
@@ -41,12 +37,12 @@ class ConsultaAseguradoService extends TransactionService
             'txRequest' => 'CN',
             'caReceptor' => '2',
             'caPaciente' => '1',
-            'apPaternoPaciente' => $request->apPaternoPaciente?? '',
-            'noPaciente' => $request->noPaciente?? '',
+            'apPaternoPaciente' => $this->getPayload('apPaternoPaciente'),
+            'noPaciente' => $this->getPayload('noPaciente'),
             'coAfPaciente' => '',
-            'apMaternoPaciente' => $request->apMaternoPaciente?? '',
-            'tiDocumento' => $request->tiDocumento?? '',
-            'nuDocumento' => $request->nuDocumento?? '',
+            'apMaternoPaciente' => $this->getPayload('apMaternoPaciente'),
+            'tiDocumento' => $this->getPayload('tiDocumento'),
+            'nuDocumento' => $this->getPayload('nuDocumento'),
             'coProducto' => '',
             'deProducto' => '',
             'coInProducto' => '',
@@ -78,16 +74,14 @@ class ConsultaAseguradoService extends TransactionService
         return $bean;
     }
 
-    protected function getXmlRequest(): string
+    protected function buildXmlRequest(): string
     {
         $x12Request = $this->x12Service->encode($this->getTxnCodeRequest(), $this->getBeanRequest());
-        // dd($x12Request);
         $view = view('susalud::siteds.consulta_asegurado', [
             'txNombre' => $this->getTxnCodeRequest(),
-            'coIafa' => request()->idReceptor,
+            'coIafa' => $this->getPayload('idReceptor'),
             'txPeticion' => $x12Request,
         ])->render();
-        // dd($view);
         return $view;
     }
 
@@ -99,7 +93,7 @@ class ConsultaAseguradoService extends TransactionService
         return $data;
     }
 
-    protected function getBeanResponse(array $data): array
+    protected function buildBeanResponse(array $data): array
     {
         $x12Response = $data['txRespuesta'] ?? null;
         return $this->x12Service->decode($this->getTxnCodeResponse(), $x12Response);

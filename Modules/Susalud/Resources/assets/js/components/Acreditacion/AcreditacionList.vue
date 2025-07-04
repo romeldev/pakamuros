@@ -1,9 +1,9 @@
 <template>
     <v-card class="elevation-0">
         <v-card-title>
-            <v-icon left color="refcon">{{icon}}</v-icon>
+            <v-icon left color="susalud">{{icon}}</v-icon>
             <b>{{ title }}</b>
-            <v-btn small icon color="primary" class="ml-1"
+            <v-btn small icon color="susalud" class="ml-1"
                 @click="clickCrud()"
                 v-if="$canItem('Contrareferencias', 'Agregar')"
             >
@@ -41,37 +41,8 @@
                         </template>
                     </v-text-field>
                 </v-col>
-                <v-col cols="10" sm="4" md="3">
-                    <v-select dense outlined clearable
-                        :items="meta.estados"
-                        item-value="IdEstado"
-                        item-text="Descripcion"
-                        label="Estado"
-                        v-model="form.IdEstado"
-                        hide-details="auto"
-                        :error="form.errors.has('IdEstado')"
-                        :error-messages="form.errors.get('IdEstado')"
-                        @change="getData()"
-                    >
-                        <template v-slot:selection="{item}">
-                            <v-chip small :color="`${item.Color}`" dark>
-                                {{ item.Descripcion }}
-                            </v-chip>
-                        </template>
-
-                        <template v-slot:item="{item}">
-                            <v-list-item-content>
-                                <v-list-item-title>
-                                    <v-chip small :color="`${item.Color}`" dark>
-                                        {{ item.Descripcion }}
-                                    </v-chip>
-                                </v-list-item-title>
-                            </v-list-item-content>
-                        </template>
-                    </v-select>
-                </v-col>
                 <v-col cols="2" md="2" sm="2" class="text-left">
-                    <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
+                    <v-btn fab small class="susalud" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
                 </v-col>
                 <v-col cols="12">
                     <v-data-table
@@ -82,66 +53,15 @@
                         disable-sort
                         hide-default-footer
                         :loading="loading"
-                        class="elevation-2 rounded mb-2 mt-2"
+                        class="susalud-data-table"
                     >
-                        <template v-slot:[`item.Estado`]="{ item }" >
-                            <v-chip x-small :color="item.Estado.Color" dark>{{ item.Estado.Descripcion }}</v-chip>
+                        <template v-slot:[`item.CREATED_AT`]="{ item, index }" >
+                            {{ $moment(item.CREATED_AT).format('DD/MM/YYYY HH:mm A') }}
                         </template>
-
-                        <template v-slot:[`item.actions`]="{ item, index }" >
-
-                            <v-btn @click="enviar(item.IdSolicitud)" color="orange" dark icon small
-                                :loading="sending.includes(item.IdSolicitud)"
-                                v-if="item.Estado.IdEstado==1"
-                                title="Enviar"
-                            >
-                                <v-icon small>mdi-send</v-icon>
+                        <template v-slot:[`item.actions`]="{ item }" >
+                            <v-btn icon color="susalud" @click="onReport(item.ID)">
+                                <v-icon>mdi-file-account</v-icon>
                             </v-btn>
-
-                            <v-btn @click="$showDoc(item.IdDocumento)" color="#B51308" dark icon small
-                                v-if="item.IdDocumento"
-                                title="Hoja de contrareferencia"
-                            >
-                                <v-icon>mdi-file-pdf-box</v-icon>
-                            </v-btn>
-
-                            <v-menu offset-y>
-                                <template v-slot:activator="{ on, attrs }">
-                                    <v-btn icon small
-                                        v-bind="attrs"
-                                        v-on="on"
-                                        v-if="$canItem('Contrareferencias', 'Consultar') || $canItem('Contrareferencias', 'Modificar') || $canItem('Contrareferencias', 'Eliminar')"
-                                    >
-                                        <v-icon small>mdi-cog</v-icon>
-                                    </v-btn>
-                                </template>
-                                <v-list dense>
-                                    <v-list-item @click="onReport(item.IdSolicitud)" v-if="$canItem('Contrareferencias', 'Consultar')">
-                                        <v-list-item-title class="primary--text">
-                                                    <v-icon small class="primary--text" left>mdi-file</v-icon>
-                                                    Reporte
-                                                </v-list-item-title>
-                                    </v-list-item>
-                                    <v-list-item @click="clickCrud('show', item, index )" v-if="$canItem('Contrareferencias', 'Consultar')">
-                                        <v-list-item-title>
-                                                    <v-icon small left>mdi-eye</v-icon>
-                                                    Ver
-                                                </v-list-item-title>
-                                    </v-list-item>
-                                    <v-list-item @click="clickCrud('edit', item, index )" v-if="$canItem('Contrareferencias', 'Modificar')">
-                                        <v-list-item-title class="success--text">
-                                                    <v-icon small class="success--text" left>mdi-pencil</v-icon>
-                                                    Editar
-                                                </v-list-item-title>
-                                    </v-list-item>
-                                    <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('Contrareferencias', 'Eliminar') && item.Estado.IdEstado==1">
-                                        <v-list-item-title class="error--text">
-                                                    <v-icon small class="error--text" left>mdi-delete</v-icon>
-                                                    Eliminar
-                                                </v-list-item-title>
-                                    </v-list-item>
-                                </v-list>
-                            </v-menu>
                         </template>
                     </v-data-table>
                 </v-col>
@@ -177,11 +97,13 @@ export default {
             loading: false,
 
             headers: [
-                { text: 'ID', value: 'IdSolicitud', align: 'center' },
-                { text: 'Paciente', value: 'Paciente' },
-                { text: 'Responsable', value: 'Responsable' },
-                { text: 'Estado', value: 'Estado', align: 'center' },
-                { text: 'Acciones', value: 'actions', width: 80, align: 'center' },
+                { text: 'FECHA', value: 'CREATED_AT' },
+                { text: 'AUTORIZACION', value: 'NRO_AUTORIZACION' },
+                { text: 'DOCUMENTO', value: 'NUMERO_DOCUMENTO' },
+                { text: 'PACIENTE', value: 'FULLNAME' },
+                { text: 'IAFA', value: 'CO_IAFAS' },
+                { text: 'AFILIACION', value: 'CO_AFILIACION' },
+                { text: '', value: 'actions', width: 80, align: 'center' },
             ],
 
             form: new Form({
@@ -189,7 +111,6 @@ export default {
                 BuscarTexto: null,
                 IdEstado: null,
             }),
-
 
             items: [],
             itemsPerPage: 10,
@@ -203,18 +124,10 @@ export default {
             ],
 
             sending: [],
-            querying: [],
-
-            meta: {
-                estados: []
-            },
-            loadedMeta: false,
-            loadingMeta: false,
         }
     },
 
     mounted() {
-        this.getMeta()
         this.getData()
     },
 
@@ -257,60 +170,9 @@ export default {
             }
         },
 
-        async enviar(IdSolicitud) {
-            try {
-                this.sending.push(IdSolicitud)
-                const {data} = await axios.post(`${this.apiResource}/${IdSolicitud}/send`)
-                const envio = data.send
-                const contraReferencia = data.contrareferencia
-                if(envio.success) {
-                    this.$toast('success', envio.message ?? 'Registro satisfactorio')
-                    const index = this.items.findIndex(x => x.IdSolicitud == contraReferencia.IdSolicitud)
-                    if(index >= 0)this.items[index]['Estado'] = contraReferencia.Estado;
-                }else {
-                    const error = this.getErrors(envio.data ?? '')
-                    this.$toast('warning', envio.message+'<br>'+error)
-                }
-            } catch (error) {
-                console.error(error.message)
-                this.$toast('error', 'Ocurrió un error al enviar la contrareferencia')
-            } finally {
-                this.sending = this.sending.filter(x => x != IdSolicitud)
-            }
-        },
-
-        async getMeta() {
-            try {
-                this.loadingMeta = true
-                const params = {
-                    service: 'getMetaContrareferenciaList',
-                }
-                const {data} = await this.form.get('/refcon/common', {params})
-                this.meta = data.data
-                this.loadedMeta = true
-
-                //agregar un estado al inicio
-                this.meta.estados.unshift({IdEstado: null, Descripcion: 'TODOS'})
-            } catch (error) {
-                console.error(error.message)
-                this.$toast('error', 'Error al obtener los meta datos')
-            } finally {
-                this.loadingMeta = false
-            }
-        },
-
         onReport(id) {
-            window.open(`/reporte/hoja-contrareferencia/${id}`, '_blank')
+            window.open(`/reporte/acreditacion-susalud/${id}`, '_blank')
         },
-
-        getErrors(data){
-            if(Array.isArray(data) &&
-                data.every(e => typeof e === 'object' && e !== null)){
-                    const items = data.map(e => `<li>${e.error}</li>`).join('')
-                    return `<ul>${items}</ul>`
-            }
-            return data
-        }
     }
 }
 </script>

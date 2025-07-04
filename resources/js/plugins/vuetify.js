@@ -20,25 +20,24 @@ export default new Vuetify({
     },
 
     theme: {
+        options: {
+            customProperties: true,
+        },
         themes: {
             light: {
                 externa: '#FCB32C',
                 emergencia: '#C05461',
                 hospitalizacion: '#20A187',
-                // enfermeria: '#F5A8C4',
                 enfermeria: '#19c3d5',
                 anatoPato: '#c39cf5',
                 topico: '#d1ae95',
                 cqx: '#2CBDB7',
-                // refcon: '#69C2E9',
-                // refcon: '#3C6B8E',
                 refcon: '#016F94',
                 firma: '#FCB32C',
-                susalud: '#687580',
+                // susalud: '#687580',
+                susalud: '#546E7A',
             },
-            options: {
-                customProperties: true,
-            },
+            
         },
     },
 })

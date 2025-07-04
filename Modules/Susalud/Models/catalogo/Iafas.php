@@ -27,8 +27,30 @@ class Iafas extends ModelSusalud {
         'DE_HOSTFTP',
         'CO_TECNOLOGIA',
         'VA_FLAGSEG',
+        'HAY_CONVENIO',
     ];
 
-    protected $casts = [];
+    protected $casts = [
+        'HAY_CONVENIO' => 'boolean',
+    ];
+
+    public function saveData($request)
+    {
+        $this->CO_IAFASCODE = $request->codigo;
+        $this->DE_IAFASRUCS = $request->ruc;
+        $this->NO_IAFASNAME = $request->nombre;
+        $this->NO_SHORTNAME = $request->nombreAbreviado;
+        $this->DE_IAFASDIR1 = $request->direccion;
+        $this->DE_HOSTNAME = $request->host;
+        $this->DE_HOSTCONTI = $request->hostContingencia;
+        $this->HAY_CONVENIO = $request->convenio == true;
+        $this->save();
+        return $this;
+    }
+
+    public function deleteData()
+    {
+        return $this->delete();
+    }
 
 }

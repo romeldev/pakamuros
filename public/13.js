@@ -9,58 +9,33 @@
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _Modules_ConsultaExterna_Resources_assets_js_components_Admision_AdmisionForm_vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../Modules/ConsultaExterna/Resources/assets/js/components/Admision/AdmisionForm.vue */ "./Modules/ConsultaExterna/Resources/assets/js/components/Admision/AdmisionForm.vue");
-
 /* harmony default export */ __webpack_exports__["default"] = ({
-  components: {
-    AdmisionForm: _Modules_ConsultaExterna_Resources_assets_js_components_Admision_AdmisionForm_vue__WEBPACK_IMPORTED_MODULE_0__["default"]
-  },
   data: function data() {
-    return {};
-  },
-  mounted: function mounted() {
-    this.openAdmisionCe();
-  },
-  methods: {
-    openAdmisionCe: function openAdmisionCe() {
-      this.$refs.AdmisionForm.open({
-        action: 'create',
-        items: {
-          "IdCita": null,
-          "IdProgramacion": 66630,
-          "Fecha": "2025-01-28",
-          "HoraInicio": "08:00",
-          "HoraFin": "08:15",
-          "IdMedico": 2604,
-          "IdServicio": 289,
-          "IdEspecialidad": 1
-        }
-      });
-    },
-    handleSignatureOk: function handleSignatureOk(_ref) {
-      var docs = _ref.docs;
-      console.log('Signature OK', docs);
-    },
-    openFirmaDigital: function openFirmaDigital() {
-      var config = {
-        onSignature: false,
-        // Abre el formulario y se ejecuta la firma directamente
-        token: {
-          meta: {
-            docs: [{
-              TipoReporte: 'FORMATO_CE',
-              IdReporte: 780077,
-              Source: 'http://pakamuros.test/externa/reportes/780077/formato'
-            }]
-          },
-          param: {
-            oneByOne: true // true: Firmar un documento a la vez (cuando hay varios documentos)
-          }
-        }
-      };
-
-      this.$refs.FirmaDigital.open(config);
-    }
+    return {
+      items: [],
+      headers: [{
+        text: 'Código',
+        value: 'coTiCobertura'
+      }, {
+        text: 'Beneficios',
+        value: 'coSubTiCobertura'
+      }, {
+        text: 'Restricciones',
+        value: '_coInRestriccion'
+      }, {
+        text: 'Copago fijo',
+        value: 'coPagoFijo'
+      }, {
+        text: 'Copago variable',
+        value: 'coPagoVariable'
+      }, {
+        text: 'Fin.Carencia',
+        value: 'feFinCarencia'
+      }, {
+        text: 'Cond.Especial/Obs',
+        value: 'msgConEspeciales'
+      }]
+    };
   }
 });
 
@@ -83,16 +58,28 @@ var render = function render() {
   return _c("div", {
     staticClass: "ma-3"
   }, [_c("v-btn", {
-    on: {
-      click: _vm.openFirmaDigital
+    staticClass: "susalud"
+  }, [_vm._v("susalud button")]), _vm._v(" "), _c("v-data-table", {
+    staticClass: "susalud-data-table",
+    attrs: {
+      dense: "",
+      headers: _vm.headers,
+      items: _vm.items,
+      "disable-sort": "",
+      "disable-filtering": "",
+      "disable-pagination": "",
+      "hide-default-footer": ""
     }
-  }, [_vm._v("Open")]), _vm._v(" "), _c("firma-digital", {
-    ref: "FirmaDigital",
-    on: {
-      "signature:ok": _vm.handleSignatureOk
+  }), _vm._v(" "), _c("v-data-table", {
+    attrs: {
+      dense: "",
+      headers: _vm.headers,
+      items: _vm.items,
+      "disable-sort": "",
+      "disable-filtering": "",
+      "disable-pagination": "",
+      "hide-default-footer": ""
     }
-  }), _vm._v(" "), _c("AdmisionForm", {
-    ref: "AdmisionForm"
   })], 1);
 };
 var staticRenderFns = [];

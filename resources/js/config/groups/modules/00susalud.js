@@ -9,5 +9,11 @@ export default {
             to: { name: "susalud.acreditaciones" },
             clave: "ACREDITACION",
         },
+        {
+            icon: "mdi-bank",
+            title: "IAFAS",
+            to: { name: "susalud.iafas" },
+            clave: "IAFAS",
+        },
     ],
 };

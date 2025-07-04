@@ -7,6 +7,7 @@
 .v-btn:not(.v-btn--outlined).cqx,
 .v-btn:not(.v-btn--outlined).refcon,
 .v-btn:not(.v-btn--outlined).firma,
+.v-btn:not(.v-btn--outlined).susalud,
 .v-btn:not(.v-btn--outlined).hospitalizacion {
     color: #FFFFFF;
 }

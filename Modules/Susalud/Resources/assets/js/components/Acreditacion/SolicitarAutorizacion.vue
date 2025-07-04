@@ -5,216 +5,330 @@
         persistent
         :fullscreen="$vuetify.breakpoint.smAndDown"
     >
-        <v-card>
+        <v-card :loading="loading">
             <v-card-title>
+                <v-icon color="susalud" left>{{ icon }}</v-icon>
                 <span>{{ title }}</span>
                 <v-spacer></v-spacer>
+
+                <v-btn @click="onConsultaCodigoAsegurado" small>consulta codigo</v-btn>
                 <v-btn icon @click="close()">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
+            <v-divider class="my-0"></v-divider>
             <v-card-text>
-                <InfoPaciente />
-                <InfoPaciente class="mt-3" />
-                <InfoPaciente class="mt-3" />
-                <InfoPaciente class="mt-3" />
-                <InfoPaciente class="mt-3" />
+                <v-row dense>
+                    <v-col cols="12">
+                        <InfoGeneral :codigo="codigo || {}" />
+                    </v-col>
+                    <v-col cols="12">
+                        <InfoPaciente :codigo="codigo || {}"/>
+                    </v-col>
+                    <v-col cols="12">
+                        <InfoRegAfi :codigo="codigo || {}" ref="InfoRegAfi"  :regafi.sync="regafi" />
+                    </v-col>
+                    <v-col cols="12">
+                        <InfoTitular :codigo="codigo || {}"/>
+                    </v-col>
+                    <v-col cols="12">
+                        <InfoBeneficios :items="codigo?.detalles || []"/>
+                    </v-col>
+                </v-row>
             </v-card-text>
             <v-card-actions>
                 <v-spacer></v-spacer>
-                <v-btn class="primary" @click="solicitarAutorizacion">Autorizar</v-btn>
+                <v-btn class="susalud"
+                    :loading="saving"
+                    @click="solicitarAutorizacion"
+                    :disabled="!enableAutorizar"
+                >
+                    <v-icon color="green" dark>mdi-check-bold</v-icon>
+                    Autorizar
+                </v-btn>
             </v-card-actions>
         </v-card>
     </v-dialog>
 </template>
 
 <script>
+import InfoBeneficios from './InfoBeneficios.vue'
+import InfoGeneral from './InfoGeneral.vue'
 import InfoPaciente from './InfoPaciente.vue'
+import InfoRegAfi from './InfoRegAfi.vue'
+import InfoTitular from './InfoTitular.vue'
 
 export default {
     components: {
+        InfoGeneral,
         InfoPaciente,
+        InfoRegAfi,
+        InfoTitular,
+        InfoBeneficios,
     },
     data() {
         return {
-            icon: 'mdi-file-document',
+            icon: 'mdi-card-account-details',
             title: 'DATOS DEL ASEGURADO',
             dialog: false,
             saving: false,
+            loading: false,
+            solicitud: null,
+
+            codigo: {},
+            regafi: {},
         }
     },
 
     mounted() {
-        this.open(this.demoPreviewData())
+        // this.open(null, null)
+    },
+
+    computed: {
+        enableAutorizar() {
+            return !!this.codigo.coAfPaciente && !!this.regafi.coPaciente
+        }
     },
 
     methods: {
-        async open(data) {
+        async open(idReceptor, asegurado) {
             this.dialog = true
-
-            console.log(data)
+            // const reqConsultaCodigo = this.buildRequestConsultaAseguradoCodigo(idReceptor, asegurado)
+            // this.onConsultaCodigoAsegurado(reqConsultaCodigo)
+            this.onConsultaCodigoAsegurado(this.demoRequestConsultaAseguradoCodigo())
         },
 
         close() {
             this.dialog = false
+            this.codigo = {}
+            this.regafi = {}
+        },
+
+        async onConsultaCodigoAsegurado(data) {
+            this.loading = true
+
+            // consult codigo de asegurado a la iafa
+            const resCodigo = await this.consultaAseguradoCodigo(data)
+
+            // consultar paciente al regafi
+            this.$refs.InfoRegAfi.consultaPacienteRegafi({
+                nuDocumento: resCodigo.nuDoPaciente,
+                tiDocumento: resCodigo.tiDoPaciente,
+            });
+
+            this.loading = false
+            this.codigo = resCodigo
+        },
+
+        async consultaAseguradoCodigo(body) {
+            let response = null
+            try {
+                const {data} = await axios.post('/susalud/siteds/consulta-asegurado-codigo', body)
+                response = data.data
+            } catch (error) {
+                console.log('error', error.message)
+            }
+            return response;
         },
 
         async solicitarAutorizacion() {
+            const solicitud = this.buildSolicitud(this.codigo, this.regafi)
             try {
                 this.saving = true
-                const {data} = await this.form.post('/susalud/siteds/solicita-autorizacion', {})
-                this.items = data.data
+                const {data} = await axios.post('/susalud/siteds/solicita-autorizacion', solicitud)
+                console.log(data.data)
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {
                 this.saving = false
             }
         },
+        
+        buildSolicitud(codigo, regafi) {
 
-        demoPreviewData() {
+            const detalle = codigo.detalles[0] || {}
+
+            const solicitud = {
+                // Afiliacion
+                'idReceptor': codigo.idRemitente,
+                'apPaternoPaciente': codigo.apPaternoPaciente,
+                'noPaciente': codigo.noPaciente,
+                'coAfPaciente': codigo.coAfPaciente,
+                'apMaternoPaciente': codigo.apMaternoPaciente,
+                'coEsPaciente': codigo.coEsPaciente,
+                'tiDoPaciente': codigo.tiDoPaciente,
+                'nuDoPaciente': codigo.nuDoPaciente,
+                'nuIdenEmpleador': codigo.nuIdenEmpleador,
+                'nuContratoPaciente': codigo.nuContratoPaciente,
+                'nuPoliza': codigo.nuPoliza,
+                'nuCertificado': codigo.nuCertificado,
+                'coTiPolizaAfiliacion': codigo.coTiPolizaAfiliacion,
+                'coProducto': codigo.coProducto,
+                'deProducto': codigo.deProducto,
+                'nuPlan': codigo.nuPlan,
+                'tiPlanSalud': codigo.tiPlanSalud,
+                'coMoneda': codigo.coMoneda,
+                'coParentesco': codigo.coParentesco,
+                'soBeneficio': codigo.soBeneficio,
+                'nuSoBeneficio': codigo.nuSoBeneficio,
+                'coEspecialidad': codigo.coEspecialidad,
+                'feNacimiento': codigo.feNacimiento,
+                'genero': codigo.genero,
+                'esMarital': codigo.esMarital,
+                'feIniVigencia': codigo.feIniVigencia,
+                'feFinVigencia': codigo.feFinVigencia,
+
+                // Accidente
+                'esCobertura': codigo.coEsPaciente,
+                'nuDecAccidente': '',
+                'idInfAccidente': '',
+                'deTiAccidente': '',
+                'feAfiliacion': '',
+                'feOcuAccidente': '',
+
+                // derivación de farmacia
+                'nuAtencion': '',
+                'idDerFarmacia': '',
+                'tiProducto': '',
+                'deProductoDeFarmacia': '',
+                'feAtencion': '',
+
+                // Cobertura
+                'nuCobertura': detalle.nuCobertura,
+                'obsCobertura': '',
+                'msgObs': '',
+                'msgConEspeciales': '',
+                
+                // Contratante
+                'caContratante': codigo.tiCaContratante,
+                'noPaContratante': codigo.noPaContratante,
+                'noContratante': codigo.noContratante,
+                'noMaContratante': codigo.noMaContratante,
+                'tiDoContratante': codigo.tiDoContratante,
+                'idReContratante': codigo.idReContratante,
+                'coReContratante': codigo.coReContratante,
+
+                // Titular
+                'caTitular': codigo.caTitular,
+                'noPaTitular': codigo.noPaTitular,
+                'noTitular': codigo.noTitular,
+                'coAfTitular': codigo.coAfTitular,
+                'noMaTitular': codigo.noMaTitular,
+                'tiDoTitular': codigo.tiDoTitular,
+                'idReTitular': codigo.idReTitular || '', // no found
+                'nuDoTitular': codigo.nuDoTitular,
+                'feIncTitular': codigo.feInsTitular,
+            
+                // Coberturas/PreExistencias
+                'nuCobPreExistencia': detalle.nuCobertura,
+                'beMaxInicial': detalle.beMaxInicial,
+                'canServicio': detalle.canServicio,
+                'idDeProducto': detalle.idProducto,
+                'coTiCobertura': detalle.coTiCobertura,
+                'coSubTiCobertura': detalle.coSubTiCobertura,
+                'msgObsPre': detalle.msgObs,
+                'msgConEspecialesPre': detalle.msgConEspeciales,
+                'coTiMoneda': detalle.coTiMoneda,
+                'coPagoFijo': detalle.coPagoFijo,
+                'coCalServicio': detalle.coCalServicio,
+                'canCalServicio': detalle.canCalServicio,
+                'coPagoVariable': detalle.coPagoVariable,
+                'flagCG': detalle.flagCaGarantia,
+                'deflagCG': detalle.deflagCaGarantia,
+                'feFinCarencia': detalle.feFinCarencia,
+                'feFinEspera': detalle.feFinEspera,
+                
+                // Regafi
+                'caRegafi': regafi.caPaciente || '',
+                'noPaRegafi': regafi.apPaternoPaciente || '',
+                'noRegafi': regafi.noPaciente || '',
+                'coAfRegafi': regafi.coPaciente || '',
+                'noMaRegafi': regafi.apMaternoPaciente || '',
+                'tiDoRegafi': regafi.tiDocumentoPaciente || '',
+                'idReRegafi': regafi.idReContratante || 'XX5',
+                'nuDoRegafi': regafi.nuDocumentoPaciente || '',
+                'feNaRegafi': regafi.feNacePaciente || '',
+                'geRegafi': regafi.gePaciente || '',
+                'coPaisRegafi': regafi.coPaisPaciente || '',
+            }
+
+            return solicitud;
+        },
+
+        buildRequestConsultaAseguradoCodigo(idReceptor, asegurado)
+        {
+            const data = {
+                "idReceptor": idReceptor,
+                "apPaternoPaciente": asegurado.apPaternoPaciente,
+                "noPaciente": asegurado.noPaciente,
+                "coAfPaciente": asegurado.coAfPaciente,
+                "apMaternoPaciente": asegurado.apMaternoPaciente,
+                "tiDocumento": asegurado.tiDoPaciente,
+                "nuDocumento": asegurado.nuDoPaciente,
+                "coProducto": asegurado.coProducto,
+                "deProducto": asegurado.coDescripcion,
+                "coInProducto": "",
+                "nuCobertura": "",
+                "deCobertura": "",
+                "caServicio": "",
+                "coCalservicio": "",
+                "beMaxInicial": "",
+                "coTiCobertura": "",
+                "coSuTiCobertura": "",
+                "coAplicativoTx": "",
+                "coEspecialidad": "",
+                "coParentesco": asegurado.coParentesco,
+                "nuPlan": asegurado.nuPlan,
+                "nuAutOrigen": "",
+                "tiAccidente": "",
+                "feAccidente": "",
+                "tiCaContratante": asegurado.tiCaContratante || '',
+                "noPaContratante": asegurado.noPaContratante,
+                "noContratante":asegurado.noContratante,
+                "noMaContratante": asegurado.noMaContratante,
+                "tiDoContratante": asegurado.tiDoContratante,
+                "idReContratante": asegurado.idReContratante,
+                "coReContratante": asegurado.coReContratante
+            }
+
+            return data;
+        },
+
+        demoRequestConsultaAseguradoCodigo()
+        {
             return {
-                "asegurado": {
-                    "caPaciente": "1",
-                    "apPaternoPaciente": "CHAVEZ",
-                    "noPaciente": "JOSE DAVID",
-                    "coAfPaciente": "2-71949473",
-                    "apMaternoPaciente": "RODRIGUEZ",
-                    "coEsPaciente": "1",
-                    "tiDoPaciente": "1",
-                    "nuDoPaciente": "71949473",
-                    "nuContratoPaciente": "2-71949473",
-                    "coProducto": "01",
-                    "coDescripcion": "SIS GRATUITO",
-                    "nuSCTR": "",
-                    "coParentesco": "1",
-                    "nuPlan": "2",
-                    "feNacimiento": "20010412",
-                    "genero": "1",
-                    "esMarital": "",
-                    "tiCaContratante": "",
-                    "noPaContratante": "CHAVEZ",
-                    "noContratante": "JOSE DAVID",
-                    "noMaContratante": "RODRIGUEZ",
-                    "tiDoContratante": "1",
-                    "idReContratante": "XX5",
-                    "coReContratante": "71949473",
-                    "_codigoAsegurado": "2-71949473",
-                    "_contratante": "71949473",
-                    "_producto": "SIS GRATUITO",
-                    "_nacimiento": "12/04/2001",
-                    "_parentesco": "TITULAR",
-                    "_estado": "VIGENTE",
-                    "_genero": "MASCULINO",
-                    "_aseguradora": "SIS"
-                },
-                "codigo": {
-                    "noTransaccion": "271_CON_COD",
-                    "idRemitente": "10001",
-                    "idReceptor": "00004210",
-                    "feTransaccion": "20250701",
-                    "hoTransaccion": "045322",
-                    "idCorrelativo": "000000001",
-                    "idTransaccion": "271",
-                    "tiFinalidad": "11",
-                    "caRemitente": "2",
-                    "userRemitente": "",
-                    "passRemitente": "",
-                    "feUpFoto": "",
-                    "caReceptor": "2",
-                    "nuRucReceptor": "20230089630",
-                    "caPaciente": "1",
-                    "apPaternoPaciente": "CHAVEZ",
-                    "noPaciente": "JOSE DAVID",
-                    "coAfPaciente": "2-71949473",
-                    "apMaternoPaciente": "RODRIGUEZ",
-                    "coEsPaciente": "1",
-                    "tiDoPaciente": "1",
-                    "nuDoPaciente": "71949473",
-                    "nuIdenPaciente": "2-71949473",
-                    "nuContratoPaciente": "2-71949473",
-                    "nuPoliza": "2-71949473",
-                    "nuCertificado": "",
-                    "coTiPoliza": "1",
-                    "coProducto": "01",
-                    "deProducto": "SIS GRATUITO",
-                    "nuPlan": "2-71949473",
-                    "tiPlanSalud": "2",
-                    "coMoneda": "1",
-                    "coParentesco": "1",
-                    "soBeneficio": "",
-                    "nuSoBeneficio": "",
-                    "feNacimiento": "20010412",
-                    "genero": "1",
-                    "esMarital": "",
-                    "feIniVigencia": "20170315",
-                    "feFinVigencia": "",
-                    "tiCaContratante": "1",
-                    "noPaContratante": "CHAVEZ",
-                    "noContratante": "JOSE DAVID",
-                    "noMaContratante": "RODRIGUEZ",
-                    "tiDoContratante": "1",
-                    "idReContratante": "XX5",
-                    "coReContratante": "71949473",
-                    "caTitular": "1",
-                    "noPaTitular": "CHAVEZ",
-                    "noTitular": "JOSE DAVID",
-                    "coAfTitular": "2-71949473",
-                    "noMaTitular": "RODRIGUEZ",
-                    "tiDoTitular": "1",
-                    "nuDoTitular": "71949473",
-                    "feInsTitular": "20170315",
-                    "nuControl": null,
-                    "nuControlST": null,
-                    "inConCod271Detalles": [
-                        {
-                            "infBeneficio": "1",
-                            "nuCobertura": "8",
-                            "beMaxInicial": "999999",
-                            "moCobertura": "100.00",
-                            "coInRestriccion": "0",
-                            "canServicio": "",
-                            "idProducto": "",
-                            "coTiCobertura": "8",
-                            "coSubTiCobertura": "P01",
-                            "msgObs": "",
-                            "msgConEspeciales": "",
-                            "coTiMoneda": "1",
-                            "coPagoFijo": "0.0",
-                            "coCalServicio": "01",
-                            "canCalServicio": "0",
-                            "coPagoVariable": "100.00",
-                            "flagCaGarantia": "0",
-                            "deflagCaGarantia": "SIS GRATUITO: PEAS + PLANES COMPLEMENTARIO",
-                            "feFinCarencia": "",
-                            "feFinEspera": ""
-                        }
-                    ],
-                    "detalles": [
-                        {
-                            "infBeneficio": "1",
-                            "nuCobertura": "8",
-                            "beMaxInicial": "999999",
-                            "moCobertura": "100.00",
-                            "coInRestriccion": "0",
-                            "canServicio": "",
-                            "idProducto": "",
-                            "coTiCobertura": "8",
-                            "coSubTiCobertura": "P01",
-                            "msgObs": "",
-                            "msgConEspeciales": "",
-                            "coTiMoneda": "1",
-                            "coPagoFijo": "0.0",
-                            "coCalServicio": "01",
-                            "canCalServicio": "0",
-                            "coPagoVariable": "100.00",
-                            "flagCaGarantia": "0",
-                            "deflagCaGarantia": "SIS GRATUITO: PEAS + PLANES COMPLEMENTARIO",
-                            "feFinCarencia": "",
-                            "feFinEspera": ""
-                        }
-                    ]
-                }
-            };
+                "idReceptor": "10001",
+                "apPaternoPaciente": "CHAVEZ",
+                "noPaciente": "JOSE DAVID",
+                "coAfPaciente": "2-71949473",
+                "apMaternoPaciente": "RODRIGUEZ",
+                "tiDocumento": "1",
+                "nuDocumento": "71949473",
+                "coProducto": "01",
+                "deProducto": "SIS GRATUITO",
+                "coInProducto": "",
+                "nuCobertura": "",
+                "deCobertura": "",
+                "caServicio": "",
+                "coCalservicio": "",
+                "beMaxInicial": "",
+                "coTiCobertura": "",
+                "coSuTiCobertura": "",
+                "coAplicativoTx": "",
+                "coEspecialidad": "",
+                "coParentesco": "1",
+                "nuPlan": "2",
+                "nuAutOrigen": "",
+                "tiAccidente": "",
+                "feAccidente": "",
+                "tiCaContratante": "",
+                "noPaContratante": "CHAVEZ",
+                "noContratante": "JOSE DAVID",
+                "noMaContratante": "RODRIGUEZ",
+                "tiDoContratante": "1",
+                "idReContratante": "XX5",
+                "coReContratante": "71949473"
+            }
         },
     },
 }

@@ -2,78 +2,25 @@
 
 namespace Modules\Susalud\Http\Controllers;
 
-use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\Susalud\Http\Requests\ConsultaPacienteRegafiRequest;
+use Modules\Susalud\Services\Siteds\ConsultaPacienteRegafiService;
 
 class SusaludController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     * @return Renderable
-     */
-    public function index()
+    // consulta un paciente desde el registro de afiliados por numero de doucmento
+    public function consultaPacienteRegafi(ConsultaPacienteRegafiRequest $request, ConsultaPacienteRegafiService $service)
     {
-        return view('susalud::index');
-    }
+        $paciente =  $service->consultar($request->toArray());
 
-    /**
-     * Show the form for creating a new resource.
-     * @return Renderable
-     */
-    public function create()
-    {
-        return view('susalud::create');
-    }
+        if(!$paciente) {
+            return response()->json(['message' => 'Paciente no encontrado'], 404);
+        }
 
-    /**
-     * Store a newly created resource in storage.
-     * @param Request $request
-     * @return Renderable
-     */
-    public function store(Request $request)
-    {
-        //
-    }
-
-    /**
-     * Show the specified resource.
-     * @param int $id
-     * @return Renderable
-     */
-    public function show($id)
-    {
-        return view('susalud::show');
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     * @param int $id
-     * @return Renderable
-     */
-    public function edit($id)
-    {
-        return view('susalud::edit');
-    }
-
-    /**
-     * Update the specified resource in storage.
-     * @param Request $request
-     * @param int $id
-     * @return Renderable
-     */
-    public function update(Request $request, $id)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     * @param int $id
-     * @return Renderable
-     */
-    public function destroy($id)
-    {
-        //
+        return response()->json([
+            'data' => $paciente,
+            'message' => 'Paciente encontrado exitosamente'
+        ]);
     }
 }

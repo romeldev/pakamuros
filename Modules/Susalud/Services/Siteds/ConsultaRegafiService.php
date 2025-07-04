@@ -2,7 +2,9 @@
 
 namespace Modules\Susalud\Services\Siteds;
 
-class ConsultaSegurosService extends TransactionService
+use Modules\Susalud\Models\Transaction;
+
+class ConsultaRegafiService extends TransactionService
 {
     protected function getSoapEndpoint(): string
     {
@@ -16,17 +18,16 @@ class ConsultaSegurosService extends TransactionService
 
     protected function getTxnCodeRequest(): string
     {
-        return '270_REGAFI';
+        return Transaction::CODE_270_REGAFI;
     }
 
     protected function getTxnCodeResponse(): string
     {
-        return '271_REGAFI';
+        return Transaction::CODE_271_REGAFI;
     }
 
-    protected function getBeanRequest(): array
+    protected function buildBeanRequest(): array
     {
-        $request = request();
         $bean = [
             'noTransaccion' => $this->getTxnCodeRequest(),
             'idRemitente' => $this->credentialService->getIpressCode(),
@@ -40,25 +41,25 @@ class ConsultaSegurosService extends TransactionService
             'nuRucRemitente' => $this->credentialService->getIpressCode(),
             'caReceptor' => '2',
             'caPaciente' => '1',
-            'apPaternoPaciente' => $request->apPaternoPaciente?? '',
-            'noPaciente' => $request->noPaciente?? '',
-            'apMaternoPaciente' => $request->apMaternoPaciente?? '',
-            'tiDocumento' => $request->tiDocumento?? '',
-            'nuDocumento' => $request->nuDocumento?? '',
+            'apPaternoPaciente' => $this->getPayload('apPaternoPaciente'),
+            'noPaciente' => $this->getPayload('noPaciente'),
+            'apMaternoPaciente' => $this->getPayload('apMaternoPaciente'),
+            'tiDocumento' => $this->getPayload('tiDocumento'),
+            'nuDocumento' => $this->getPayload('nuDocumento'),
             'nuControl' => '',
             'nuControlST' => '',
         ];
+
         return $bean;
     }
 
-    protected function getXmlRequest(): string
+    protected function buildXmlRequest(): string
     {
         $x12Request = $this->x12Service->encode($this->getTxnCodeRequest(), $this->getBeanRequest());
         $view = view('susalud::siteds.consulta_seguros', [
             'username' => $this->credentialService->getSitedsUsername(),
             'password' => $this->credentialService->getSitedsPassword(),
             'created' => '2025-06-24T16:08:38Z',
-
             'txNombre' => $this->getTxnCodeRequest(),
             'coRemitente' => $this->credentialService->getIpressCode(),
             'txPeticion' => $x12Request
@@ -67,15 +68,15 @@ class ConsultaSegurosService extends TransactionService
         return $view;
     }
 
-    protected function extractDataResponse(string $body): array
+    protected function extractDataResponse(string $xml): array
     {
-        $xml = str_replace(['soapenv:', 'NS1:'], '', $body);
+        $xml = str_replace(['soapenv:', 'NS1:'], '', $xml);
         $xml = simplexml_load_string($xml);
         $data = (array) $xml->Body->busquedaDatosAseguradoResponse ?? [];
         return $data;
     }
 
-    protected function getBeanResponse(array $data): array
+    protected function buildBeanResponse(array $data): array
     {
         $x12Response = $data['txRespuesta'] ?? null;
         return $this->x12Service->decode($this->getTxnCodeResponse(), $x12Response);

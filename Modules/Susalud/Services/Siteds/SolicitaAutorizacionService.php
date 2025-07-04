@@ -2,6 +2,8 @@
 
 namespace Modules\Susalud\Services\Siteds;
 
+use Modules\Susalud\Models\Transaction;
+
 class SolicitaAutorizacionService extends TransactionService
 {
     protected function getSoapEndpoint(): string
@@ -16,21 +18,20 @@ class SolicitaAutorizacionService extends TransactionService
 
     protected function getTxnCodeRequest(): string
     {
-        return '271_SOL_AUT';
+        return Transaction::CODE_271_SOL_AUT;
     }
 
     protected function getTxnCodeResponse(): string
     {
-        return '977_RES_AUT';
+        return Transaction::CODE_977_RES_AUT;
     }
 
-    protected function getBeanRequest(): array
+    protected function buildBeanRequest(): array
     {
-        $request = request();
         $bean = [
             'noTransaccion' => $this->getTxnCodeRequest(),
             'idRemitente' => $this->credentialService->getIpressCode(),
-            'idReceptor' => $request->idReceptor,
+            'idReceptor' => $this->getPayload('idReceptor'),
             'feTransaccion' => now()->format('Ymd'),
             'hoTransaccion' => now()->format('His'),
             'idCorrelativo' => $this->generateCorrelative(),
@@ -43,92 +44,92 @@ class SolicitaAutorizacionService extends TransactionService
             'caPaciente' => "1",
 
             // Afiliacion
-            'apPaternoPaciente' => "CUYUBAMBA",
-            'noPaciente' => "BEDDY OFELIA",
-            'coAfPaciente' => "2-40780091",
-            'apMaternoPaciente' => "HUARINGA",
-            'coEsPaciente' => "1", // VIGENTE
-            'tiDoPaciente' => "1", // DNI
-            'nuDoPaciente' => "40780091", // NRO DNI
-            'nuIdenEmpleador' => "40780091", // RUC o DNI del contratante
-            'nuContratoPaciente' => "2-40780091", // COntrato
-            'nuPoliza' => "", // Poliza
-            'nuCertificado' => "",
-            'coTiPolizaAfiliacion' => "1", // Tipo de afiliación - Ver tabla
-            'coProducto' => "01",
-            'deProducto' => "SIS GRATUITO",
-            'nuPlan' => "2-40780091",
-            'tiPlanSalud' => "2", // Tipo plan de salud - Ver tabla
-            'coMoneda' => "1", // Soles
-            'coParentesco' => "1", // TIPO FILIACIÓN - ver tabla
-            'soBeneficio' => "S",
-            'nuSoBeneficio' => "",
-            'coEspecialidad' => "",
-            'feNacimiento' => "19791213",
-            'genero' => "1",
-            'esMarital' => "1",
-            'feIniVigencia' => "20100812",
-            'feFinVigencia' => "",
+            'apPaternoPaciente' => $this->getPayload('apPaternoPaciente'),
+            'noPaciente' => $this->getPayload('noPaciente'),
+            'coAfPaciente' => $this->getPayload('coAfPaciente'),
+            'apMaternoPaciente' => $this->getPayload('apMaternoPaciente'),
+            'coEsPaciente' => $this->getPayload('coEsPaciente'),
+            'tiDoPaciente' => $this->getPayload('tiDoPaciente'),
+            'nuDoPaciente' => $this->getPayload('nuDoPaciente'),
+            'nuIdenEmpleador' => $this->getPayload('nuIdenEmpleador'),
+            'nuContratoPaciente' => $this->getPayload('nuContratoPaciente'),
+            'nuPoliza' => $this->getPayload('nuPoliza'),
+            'nuCertificado' => $this->getPayload('nuCertificado'),
+            'coTiPolizaAfiliacion' => $this->getPayload('coTiPolizaAfiliacion'),
+            'coProducto' => $this->getPayload('coProducto'),
+            'deProducto' => $this->getPayload('deProducto'),
+            'nuPlan' => $this->getPayload('nuPlan'),
+            'tiPlanSalud' => $this->getPayload('tiPlanSalud'),
+            'coMoneda' => $this->getPayload('coMoneda'),
+            'coParentesco' => $this->getPayload('coParentesco'),
+            'soBeneficio' => $this->getPayload('soBeneficio'),
+            'nuSoBeneficio' => $this->getPayload('nuSoBeneficio'),
+            'coEspecialidad' => $this->getPayload('coEspecialidad'),
+            'feNacimiento' => $this->getPayload('feNacimiento'),
+            'genero' => $this->getPayload('genero'),
+            'esMarital' => $this->getPayload('esMarital'),
+            'feIniVigencia' => $this->getPayload('feIniVigencia'),
+            'feFinVigencia' => $this->getPayload('feFinVigencia'),
 
             // Accidente
-            'esCobertura' => "1",
-            'nuDecAccidente' => "",
-            'idInfAccidente' => "",
-            'deTiAccidente' => "",
-            'feAfiliacion' => "",
-            'feOcuAccidente' => "",
+            'esCobertura' => $this->getPayload('esCobertura'),
+            'nuDecAccidente' => $this->getPayload('nuDecAccidente'),
+            'idInfAccidente' => $this->getPayload('idInfAccidente'),
+            'deTiAccidente' => $this->getPayload('deTiAccidente'),
+            'feAfiliacion' => $this->getPayload('feAfiliacion'),
+            'feOcuAccidente' => $this->getPayload('feOcuAccidente'),
 
             // derivación de farmacia
-            'nuAtencion' => "",
-            'idDerFarmacia' => "",
-            'tiProducto' => "",
-            'deProductoDeFarmacia' => "",
-            'feAtencion' => "",
+            'nuAtencion' => $this->getPayload('nuAtencion'),
+            'idDerFarmacia' => $this->getPayload('idDerFarmacia'),
+            'tiProducto' => $this->getPayload('tiProducto'),
+            'deProductoDeFarmacia' => $this->getPayload('deProductoDeFarmacia'),
+            'feAtencion' => $this->getPayload('feAtencion'),
 
             // Cobertura
-            'nuCobertura' => "8",
-            'obsCobertura' => "",
-            'msgObs' => "",
-            'msgConEspeciales' => "",
+            'nuCobertura' => $this->getPayload('nuCobertura'),
+            'obsCobertura' => $this->getPayload('obsCobertura'),
+            'msgObs' => $this->getPayload('msgObs'),
+            'msgConEspeciales' => $this->getPayload('msgConEspeciales'),
             
             // Contratante
-            'caContratante' => "1",
-            'noPaContratante' => "CUYUBAMBA",
-            'noContratante' => "BEDDY OFELIA",
-            'noMaContratante' => "HUARINGA",
-            'tiDoContratante' => "1", // DNI u otro
-            'idReContratante' => "XX5",
-            'coReContratante' => "40780091", // Nro de DNI u otro
+            'caContratante' => $this->getPayload('caContratante'), 
+            'noPaContratante' => $this->getPayload('noPaContratante'), 
+            'noContratante' => $this->getPayload('noContratante'), 
+            'noMaContratante' => $this->getPayload('noMaContratante'), 
+            'tiDoContratante' => $this->getPayload('tiDoContratante'), 
+            'idReContratante' => $this->getPayload('idReContratante'), 
+            'coReContratante' => $this->getPayload('coReContratante'), 
 
             // Titular
-            'caTitular' => "1",
-            'noPaTitular' => "CUYUBAMBA",
-            'noTitular' => "BEDDY OFELIA",
-            'coAfTitular' => "2-40780091",
-            'noMaTitular' => "HUARINGA",
-            'tiDoTitular' => "1",
-            'idReTitular' => "XX5",
-            'nuDoTitular' => "40780091",
-            'feIncTitular' => "20100812", // FECHA AFILIACIÓN
+            'caTitular' => $this->getPayload('caTitular'),
+            'noPaTitular' => $this->getPayload('noPaTitular'),
+            'noTitular' => $this->getPayload('noTitular'),
+            'coAfTitular' => $this->getPayload('coAfTitular'),
+            'noMaTitular' => $this->getPayload('noMaTitular'),
+            'tiDoTitular' => $this->getPayload('tiDoTitular'),
+            'idReTitular' => $this->getPayload('idReTitular'),
+            'nuDoTitular' => $this->getPayload('nuDoTitular'),
+            'feIncTitular' => $this->getPayload('feIncTitular'),
         
             // Coberturas/PreExistencias
-            'nuCobPreExistencia' => "8",
-            'beMaxInicial' => "99999", // REVISAR METODO ANTERIOR
-            'canServicio' => "",
-            'idDeProducto' => "1",
-            'coTiCobertura' => "8",
-            'coSubTiCobertura' => "P01",
-            'msgObsPre' => "",
-            'msgConEspecialesPre' => "",
-            'coTiMoneda' => "1",
-            'coPagoFijo' => "0",
-            'coCalServicio' => "01", // ver tabla
-            'canCalServicio' => "0",
-            'coPagoVariable' => "100",
-            'flagCG' => "0",
-            'deflagCG' => "",
-            'feFinCarencia' => "",
-            'feFinEspera' => "",
+            'nuCobPreExistencia' => $this->getPayload('nuCobPreExistencia'),
+            'beMaxInicial' => $this->getPayload('beMaxInicial'),
+            'canServicio' => $this->getPayload('canServicio'),
+            'idDeProducto' => $this->getPayload('idDeProducto'),
+            'coTiCobertura' => $this->getPayload('coTiCobertura'),
+            'coSubTiCobertura' => $this->getPayload('coSubTiCobertura'),
+            'msgObsPre' => $this->getPayload('msgObsPre'),
+            'msgConEspecialesPre' => $this->getPayload('msgConEspecialesPre'),
+            'coTiMoneda' => $this->getPayload('coTiMoneda'),
+            'coPagoFijo' => $this->getPayload('coPagoFijo'),
+            'coCalServicio' => $this->getPayload('coCalServicio'),
+            'canCalServicio' => $this->getPayload('canCalServicio'),
+            'coPagoVariable' => $this->getPayload('coPagoVariable'),
+            'flagCG' => $this->getPayload('flagCG'),
+            'deflagCG' => $this->getPayload('deflagCG'),
+            'feFinCarencia' => $this->getPayload('feFinCarencia'),
+            'feFinEspera' => $this->getPayload('feFinEspera'),
 
             'inSolAutProEsp271Detalle' => [
                 [
@@ -165,7 +166,7 @@ class SolicitaAutorizacionService extends TransactionService
 
             'inSolAut271Detalle' => [
                 [
-                    'cIE10Restricciones' => "",
+                    'cie10Restricciones' => "",
                     'idRestricciones' => "",
                     'obsRestricciones' => "",
                     'deRestricciones' => "",
@@ -176,32 +177,96 @@ class SolicitaAutorizacionService extends TransactionService
             ],
 
             // Regafi
-            'caRegafi' => "1",
-            'noPaRegafi' => "",
-            'noRegafi' => "",
-            'coAfRegafi' => "",
-            'noMaRegafi' => "",
-            'tiDoRegafi' => "",
-            'idReRegafi' => "XX5",
-            'nuDoRegafi' => "",
-            'feNaRegafi' => "",
-            'geRegafi' => "",
-            'coPaisRegafi' => "",
+            'caRegafi' => $this->getPayload('caRegafi'),
+            'noPaRegafi' => $this->getPayload('noPaRegafi'),
+            'noRegafi' => $this->getPayload('noRegafi'),
+            'coAfRegafi' => $this->getPayload('coAfRegafi'),
+            'noMaRegafi' => $this->getPayload('noMaRegafi'),
+            'tiDoRegafi' => $this->getPayload('tiDoRegafi'),
+            'idReRegafi' => $this->getPayload('idReRegafi'),
+            'nuDoRegafi' => $this->getPayload('nuDoRegafi'),
+            'feNaRegafi' => $this->getPayload('feNaRegafi'),
+            'geRegafi' => $this->getPayload('geRegafi'),
+            'coPaisRegafi' => $this->getPayload('coPaisRegafi'),
         ];
-        // dd($bean);
+        // die(json_encode($bean, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
+
+        // dd([
+        //     'afiliacion' => [
+        //         'apPaternoPaciente' => $bean['apPaternoPaciente'],
+        //         'noPaciente' => $bean['noPaciente'],
+        //         'coAfPaciente' => $bean['coAfPaciente'],
+        //         'apMaternoPaciente' => $bean['apMaternoPaciente'],
+        //         'coEsPaciente' => $bean['coEsPaciente'],
+        //         'tiDoPaciente' => $bean['tiDoPaciente'],
+        //         'nuDoPaciente' => $bean['nuDoPaciente'],
+        //         'nuIdenEmpleador' => $bean['nuIdenEmpleador'],
+        //         'nuContratoPaciente' => $bean['nuContratoPaciente'],
+        //         'nuPoliza' => $bean['nuPoliza'],
+        //         'nuCertificado' => $bean['nuCertificado'],
+        //         'coTiPolizaAfiliacion' => $bean['coTiPolizaAfiliacion'],
+        //         'coProducto' => $bean['coProducto'],
+        //         'deProducto' => $bean['deProducto'],
+        //         'nuPlan' => $bean['nuPlan'],
+        //         'tiPlanSalud' => $bean['tiPlanSalud'],
+        //         'coMoneda' => $bean['coMoneda'],
+        //         'coParentesco' => $bean['coParentesco'],
+        //         'soBeneficio' => $bean['soBeneficio'],
+        //         'nuSoBeneficio' => $bean['nuSoBeneficio'],
+        //         'coEspecialidad' => $bean['coEspecialidad'],
+        //         'feNacimiento' => $bean['feNacimiento'],
+        //         'genero' => $bean['genero'],
+        //         'esMarital' => $bean['esMarital'],
+        //         'feIniVigencia' => $bean['feIniVigencia'],
+        //         'feFinVigencia' => $bean['feFinVigencia']
+        //     ],
+        //     'accidente' => [
+        //         'esCobertura' => $bean['esCobertura'],
+        //         'nuDecAccidente' => $bean['nuDecAccidente'],
+        //         'idInfAccidente' => $bean['idInfAccidente'],
+        //         'deTiAccidente' => $bean['deTiAccidente'],
+        //         'feAfiliacion' => $bean['feAfiliacion'],
+        //         'feOcuAccidente' => $bean['feOcuAccidente'],
+        //     ],
+        //     'cobertura' =>[
+        //         'nuCobertura' => $bean['nuCobertura'],
+        //         'obsCobertura' => $bean['obsCobertura'],
+        //         'msgObs' => $bean['msgObs'],
+        //         'msgConEspeciales' => $bean['msgConEspeciales'],
+        //     ],
+        //     'titular' => [
+        //         'caTitular' => $bean['caTitular'],
+        //         'noPaTitular' => $bean['noPaTitular'],
+        //         'noTitular' => $bean['noTitular'],
+        //         'coAfTitular' => $bean['coAfTitular'],
+        //         'noMaTitular' => $bean['noMaTitular'],
+        //         'tiDoTitular' => $bean['tiDoTitular'],
+        //         'idReTitular' => $bean['idReTitular'],
+        //         'nuDoTitular' => $bean['nuDoTitular'],
+        //         'feIncTitular' => $bean['feIncTitular'],
+        //     ],
+        //     'contratante' => [
+        //         'caContratante' => $bean['caContratante'],
+        //         'noPaContratante' => $bean['noPaContratante'],
+        //         'noContratante' => $bean['noContratante'],
+        //         'noMaContratante' => $bean['noMaContratante'],
+        //         'tiDoContratante' => $bean['tiDoContratante'],
+        //         'idReContratante' => $bean['idReContratante'],
+        //         'coReContratante' => $bean['coReContratante'],
+        //     ]
+        // ]);
+
         return $bean;
     }
 
-    protected function getXmlRequest(): string
+    protected function buildXmlRequest(): string
     {
         $x12Request = $this->x12Service->encode($this->getTxnCodeRequest(), $this->getBeanRequest());
-        // dd($x12Request);
         $view = view('susalud::siteds.solicita_autorizacion', [
             'txNombre' => $this->getTxnCodeRequest(),
-            'coIafa' => request()->idReceptor,
+            'coIafa' => $this->getPayload('idReceptor'),
             'txPeticion' => $x12Request,
         ])->render();
-        // dd($view);
         return $view;
     }
 
@@ -213,7 +278,7 @@ class SolicitaAutorizacionService extends TransactionService
         return $data;
     }
 
-    protected function getBeanResponse(array $data): array
+    protected function buildBeanResponse(array $data): array
     {
         $x12Response = $data['txRespuesta'] ?? null;
         return $this->x12Service->decode($this->getTxnCodeResponse(), $x12Response);

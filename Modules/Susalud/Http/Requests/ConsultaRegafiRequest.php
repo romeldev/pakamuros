@@ -4,7 +4,7 @@ namespace Modules\Susalud\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class ConsultaSegurosRequest extends FormRequest
+class ConsultaRegafiRequest extends FormRequest
 {
     /**
      * Get the validation rules that apply to the request.

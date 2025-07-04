@@ -117,13 +117,25 @@
                             disable-pagination
                             hide-default-footer
                             :loading="loading"
-                            class="custom-header"
+                            class="susalud-data-table"
                         >
                             <template v-slot:[`item.paciente`]="{ item }" >
                                 {{ item.apPaternoPaciente }} {{ item.apMaternoPaciente }} {{ item.noPaciente }}
                             </template>
                             <template v-slot:[`item.actions`]="{ item }" >
-                                <v-btn class="primary" small @click="goAcreditar(item)" :loading="loadingCodigo">acreditar</v-btn>
+                                <v-btn
+                                    class="warning" small
+                                    :loading="loadingCodigo"
+                                    v-if="form.idReceptor === 'SUSALUD'"
+                                    @click="onConsultaSeguro(item)"
+                                >Consulta seguro</v-btn>
+
+                                <v-btn
+                                    class="primary" small
+                                    @click="goAcreditar(item)"
+                                    :loading="loadingCodigo"
+                                    v-if="!!form.idReceptor && form.idReceptor !== 'SUSALUD'"
+                                >Acreditar</v-btn>
                             </template>
                         </v-data-table>
                     </v-card-text>
@@ -204,7 +216,7 @@ export default {
     },
 
     mounted() {
-        this.open()
+        // this.open()
     },
 
     computed: {
@@ -222,7 +234,32 @@ export default {
 
     methods: {
 
-        async open(data = null) {
+        async goAcreditar(asegurado) {
+            this.$refs.SolicitarAutorizacion.open(this.form.idReceptor, asegurado)
+        },
+
+        onConsultaSeguro(regafi) {
+            this.form.idReceptor = regafi.coAseguradora
+            this.items = []
+            
+            // verificar si tiene appelidos y nombres configurar busqueda por nombre
+            if(regafi.apMaternoPaciente && regafi.apPaternoPaciente && regafi.noPaciente) {
+                this.tipoConsulta = 'nombre'
+                this.form.apPaternoPaciente = regafi.apPaternoPaciente
+                this.form.apMaternoPaciente = regafi.apMaternoPaciente
+                this.form.noPaciente = regafi.noPaciente
+                this.form.tiDocumento = null
+                this.form.nuDocumento = null
+            } else {
+                this.tipoConsulta = 'documento'
+                this.form.tiDocumento = regafi.tiDoPaciente || '1'
+                this.form.nuDocumento = regafi.nuDoPaciente
+            }
+
+            this.consultaAsegurado();
+        },
+
+        async open() {
             this.dialog = true
             if(!this.loadedMeta) this.getMeta()
         },
@@ -250,7 +287,6 @@ export default {
             }
         },
 
-
         changeTipoConsulta() {
             this.form.tiDocumento = null
             this.form.nuDocumento = null
@@ -267,84 +303,22 @@ export default {
         onSearch() {
             if(this.form.idReceptor === 'SUSALUD') {
                 this.items = []
-                this.consultaSeguros()
+                this.consultaRegafi()
             } else {
                 this.items = []
                 this.consultaAsegurado()
             }
         },
 
-        async goAcreditar(item) {
-            this.loadingCodigo = true
-            const body = this.aseguradoToCodigo(item);
-            const consultaCodigo = await this.consultaAseguradoCodigo(body)
-            this.loadingCodigo = false
-
-            console.log('consultaCodigo', consultaCodigo)
-
-            this.$refs.SolicitarAutorizacion.open({
-                asegurado: item,
-                codigo: consultaCodigo,
-            })
-        },
-
-        aseguradoToCodigo(item)
-        {
-            return {
-                "idReceptor": this.form.idReceptor,
-                "apPaternoPaciente": item.apPaternoPaciente,// sometimes
-                "noPaciente": item.noPaciente,              // sometimes
-                "coAfPaciente": item.coAfPaciente,          // required
-                "apMaternoPaciente": item.apMaternoPaciente,// optional
-                "tiDocumento": item.tiDoPaciente,           // sometimes
-                "nuDocumento": item.nuDoPaciente,           // sometimes
-                "coProducto": item.coProducto,              // required
-                "deProducto": item.coDescripcion,           // required
-                "coInProducto": "",                         // optional
-                "nuCobertura": "",                          // optional
-                "deCobertura": "",                          // optional
-                "caServicio": "",                           // optional
-                "coCalservicio": "",                        // optional
-                "beMaxInicial": "",                         // optional
-                "coTiCobertura": "",                        // optional
-                "coSuTiCobertura": "",                      // optional
-                "coAplicativoTx": "",                       // optional
-                "coEspecialidad": "",                       // required(no)
-                "coParentesco": item.coParentesco,          // required
-                "nuPlan": item.nuPlan,                      // required
-                "nuAutOrigen": "",                          // optional
-                "tiAccidente": "",                          // optional
-                "feAccidente": "",                          // optional
-                "tiCaContratante": item.tiCaContratante,    // required(no)
-                "noPaContratante": item.noPaContratante,    // required
-                "noContratante": item.noContratante,        // required
-                "noMaContratante": item.noMaContratante,    // required
-                "tiDoContratante": item.tiDoContratante,    // required
-                "idReContratante": item.idReContratante,    // required
-                "coReContratante": item.coReContratante,    // required
-            }
-        },
-
-        async consultaAseguradoCodigo(body) {
-            let response = null
-            try {
-                const {data} = await axios.post('/susalud/siteds/consulta-asegurado-codigo', body)
-                response = data
-            } catch (error) {
-                console.log('error', error.message)
-            }
-            return response;
-        },
-
-        async consultaSeguros() {
+        async consultaRegafi() {
             try {
                 this.loading = true
                 this.form.clear()
                 const params = {
                     ...this.form.data()
                 }
-                const {data} = await axios.post('/susalud/siteds/consulta-seguros', params)
-                this.items = data.data
+                const {data} = await axios.post('/susalud/siteds/consulta-regafi', params)
+                this.items = data.data.detalles ?? []
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {
@@ -360,7 +334,7 @@ export default {
                     ...this.form.data()
                 }
                 const {data} = await axios.post('/susalud/siteds/consulta-asegurado', params)
-                this.items = data.data
+                this.items = data.data.detalles ?? []
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {
@@ -368,15 +342,6 @@ export default {
             }
         },
 
-        
     },
 }
 </script>
-
-
-<style>
-.v-expansion-panel-content__wrap {
-    padding: 0 !important;
-}
-</style>
-

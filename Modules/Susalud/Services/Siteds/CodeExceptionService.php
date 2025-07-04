@@ -2,9 +2,26 @@
 
 namespace Modules\Susalud\Services\Siteds;
 
+use Modules\Susalud\Models\WsException;
+
 class CodeExceptionService
 {
     public function findByCode(?String $code)
+    {
+        if(trim($code) == '') {
+            return "Código de error no presente en la respuesta";
+        }
+
+        $item = WsException::firstWhere('CO_ERRWS', $code);
+
+        if(!$item) {
+            return "{$code} - Descripcion no disponible para el código de respuesta";
+        }
+
+        return $code . '- '. $item->DE_ERRWS;
+    }
+
+    public function findByCodeOld(?String $code)
     {
         if(trim($code) == '') {
             return "Código de error no presente en la respuesta";

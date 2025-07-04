@@ -777,6 +777,11 @@ legend {
   color: white !important;
 }
 
+.susalud-data-table.theme--light.v-data-table .v-data-table__wrapper th {
+  background-color: var(--v-susalud-base);
+  color: white !important;
+}
+
 /*!
  * Bootstrap v4.6.2 (https://getbootstrap.com/)
  * Copyright 2011-2022 The Bootstrap Authors

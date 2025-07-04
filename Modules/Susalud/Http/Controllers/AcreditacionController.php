@@ -15,7 +15,7 @@ class AcreditacionController extends Controller
             // ->with([
             //     'Paciente',
             // ])
-            ->orderBy('CreatedAt', 'desc')
+            ->orderBy('CREATED_AT', 'desc')
             ->paginate($request->itemsPerPage ?? 10);
 
         return AcreditacionResource::collection($data);

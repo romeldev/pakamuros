@@ -2,11 +2,17 @@
 
 namespace Modules\Susalud\Services;
 
+use Modules\Susalud\Models\Catalogo\ErrorSolicitud;
 use Modules\Susalud\Models\Catalogo\Estado;
 use Modules\Susalud\Models\Catalogo\Filiacion;
 use Modules\Susalud\Models\Catalogo\Genero;
 use Modules\Susalud\Models\Catalogo\Iafas;
+use Modules\Susalud\Models\Catalogo\IndiRestric;
 use Modules\Susalud\Models\Catalogo\Producto;
+use Modules\Susalud\Models\Catalogo\TipoAfiliacion;
+use Modules\Susalud\Models\Catalogo\TipoDocumento;
+use Modules\Susalud\Models\Catalogo\TipoMoneda;
+use Modules\Susalud\Models\Catalogo\TipoPlan;
 
 class CatalogoService
 {
@@ -44,5 +50,41 @@ class CatalogoService
     {
         if( trim($codigo) === '' )  return null;
         return Estado::where('CO_ESTACODE', $codigo)->first();
+    }
+
+    public function getTipoDocumentoByCodigo(string $codigo): ?TipoDocumento
+    {
+        if( trim($codigo) === '' )  return null;
+        return TipoDocumento::where('CO_DNICODE', $codigo)->first();
+    }
+
+    public function getTipoPlanByCodigo(string $codigo): ?TipoPlan
+    {
+        if( trim($codigo) === '' )  return null;
+        return TipoPlan::where('CO_TIPOPLAN', $codigo)->first();
+    }
+
+    public function getTipoMonedaByCodigo(string $codigo): ?TipoMoneda
+    {
+        if( trim($codigo) === '' )  return null;
+        return TipoMoneda::where('CO_MONECODE', $codigo)->first();
+    }
+
+    public function getTipoAfiliacionByCodigo(string $codigo): ?TipoAfiliacion
+    {
+        if( trim($codigo) === '' )  return null;
+        return TipoAfiliacion::where('CO_AFICODE', $codigo)->first();
+    }
+
+    public function getIndiRestricByCodigo(string $codigo): ?IndiRestric
+    {
+        if( trim($codigo) === '' )  return null;
+        return IndiRestric::where('CO_INRESTRIC', $codigo)->first();
+    }
+
+    public function getErrorSolicitudByTipoAndCodigo(string $tipo, string $codigo): ?ErrorSolicitud
+    {
+        if( trim($codigo) === '' )  return null;
+        return ErrorSolicitud::where('CO_ERRORTIPO', $tipo)->where('CO_ERRORCODE', $codigo)->first();
     }
 }

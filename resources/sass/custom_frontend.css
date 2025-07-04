@@ -24,3 +24,8 @@
     background: #124A71;
     color: white !important;
 }
+
+.susalud-data-table.theme--light.v-data-table .v-data-table__wrapper th {
+    background-color: var(--v-susalud-base);
+    color: white !important;
+}

@@ -1,0 +1,49 @@
+<template>
+    <v-card outlined>
+        <v-card-subtitle class="py-2 ">
+            <span class="font-weight-bold susalud--text text--lighten-1">{{ title }}</span>
+        </v-card-subtitle>
+        <!-- <v-divider class="my-0"></v-divider> -->
+        <v-card-text class="pb-2">
+            <v-row no-gutters>
+                <v-col cols="12" sm="4">
+                    N° Autorizacion: ?
+                </v-col>
+                <v-col cols="12" sm="4">
+                    Código de asegurado: {{ codigo.coAfPaciente }}
+                </v-col>
+                <v-col cols="12" sm="4">
+                    N° declaración accidente: ?
+                </v-col>
+                <v-col cols="12" sm="4">
+                    Poliza /Contrato: {{ codigo.nuContratoPaciente }}
+                </v-col>
+                <v-col cols="12" sm="4">
+                    Certificado: {{ codigo.nuCertificado }}
+                </v-col>
+                <v-col cols="12" sm="4">
+                    N° codigo origen: ?
+                </v-col>
+                <v-col cols="12" sm="4">
+                    Producto: {{ codigo.deProducto }}
+                </v-col>
+            </v-row>
+        </v-card-text>
+    </v-card>
+</template>
+
+<script>
+
+export default {
+    props: {
+        codigo: {
+            type: Object,
+        },
+    },
+    data() {
+        return {
+            title: 'INFORMACIÓN GENERAL',
+        }
+    },
+}
+</script>

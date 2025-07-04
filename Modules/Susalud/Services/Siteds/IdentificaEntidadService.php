@@ -2,13 +2,11 @@
 
 namespace Modules\Susalud\Services\Siteds;
 
+use Modules\Susalud\Models\Transaction;
+use Modules\Susalud\Services\CatalogoService;
+
 class IdentificaEntidadService extends TransactionService
 {
-    protected function getSoapEndpoint(): string
-    {
-        return 'http://pruebasigeps.sis.gob.pe/wsSIGEPS/wsAcreditacion/SitedsService.svc';
-    }
-
     protected function getSoapAction(): string
     {
         return 'http://www.susalud.gob.pe/ws/siteds/schemas/getConsultaEntVinculada';
@@ -16,20 +14,20 @@ class IdentificaEntidadService extends TransactionService
 
     protected function getTxnCodeRequest(): string
     {
-        return '278_CON_ENT_VINC';
+        return Transaction::CODE_278_CON_ENT_VINC;
     }
 
     protected function getTxnCodeResponse(): string
     {
-        return '278_RES_ENT_VINC';
+        return Transaction::CODE_278_RES_ENT_VINC;
     }
 
-    protected function getBeanRequest(): array
+    protected function buildBeanRequest(): array
     {
         return [
             "noTransaccion" => $this->getTxnCodeRequest(),
             "idRemitente" => $this->credentialService->getIpressCode(),
-            "idReceptor" => request()->idReceptor,
+            "idReceptor" => $this->getPayload('idReceptor'),
             "feTransaccion" => now()->format('Ymd'),
             "hoTransaccion" => now()->format('His'),
             "idCorrelativo" => $this->generateCorrelative(),
@@ -44,11 +42,11 @@ class IdentificaEntidadService extends TransactionService
         ];
     }
 
-    protected function getXmlRequest(): string
+    protected function buildXmlRequest(): string
     {
         $x12Request = $this->x12Service->encode($this->getTxnCodeRequest(), $this->getBeanRequest());
         return view('susalud::siteds.identifica_entidad', [
-            'coIafa' => request()->idReceptor,
+            'coIafa' => $this->getPayload('idReceptor'),
             'txtPeticion' => $x12Request
         ])->render();
     }
@@ -60,7 +58,7 @@ class IdentificaEntidadService extends TransactionService
         return (array) $xml->Body->getConsultaEntVinculadaResponse ?? [];
     }
 
-    protected function getBeanResponse(array $data): array
+    protected function buildBeanResponse(array $data): array
     {
         $x12Response = $data['txRespuesta'] ?? null;
         return $this->x12Service->decode($this->getTxnCodeResponse(), $x12Response);
