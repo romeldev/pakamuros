@@ -77,7 +77,7 @@ class ReporteController extends Controller
     }
 
     public function informeProcedimiento(Orden $orden)
-    {
+    {   
         return $orden->reporteInformeProcedimientoPdf();
     }
     

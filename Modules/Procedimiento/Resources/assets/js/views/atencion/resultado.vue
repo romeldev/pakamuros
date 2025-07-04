@@ -67,6 +67,7 @@ export default {
 
     computed: {
         ...mapState({
+            orden: (state) => state.procedimiento.orden.orden,
             atencion: (state) => state.procedimiento.orden.atencion,
             diagnosticosEgreso: (state) => state.procedimiento.orden.diagnosticosEgreso,
             datosOrden: (state) => state.procedimiento.orden.datosOrden,

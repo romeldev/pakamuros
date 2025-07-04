@@ -108,7 +108,7 @@ export default {
         },
 
         SET_EGRESO: (state, value) => {
-            state.atencion.Egreso = value
+            state.orden.Egreso = value
         },
 
         SET_DATOS_ORDEN: (state, value) => {
@@ -251,7 +251,7 @@ export default {
                 delete data.Atencion.Fua
 
                 commit('SET_DOC_INFORME_PROCEDIMIENTO', data.DocInformeProcedimiento)
-                delete data.Atencion.DocInformeProcedimiento
+                delete data.DocInformeProcedimiento
 
                 commit('SET_ATENCION', data.Atencion)
 

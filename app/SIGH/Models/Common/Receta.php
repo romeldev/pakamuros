@@ -42,6 +42,7 @@ class Receta extends ModelSIGH {
         //'RecetaInterna',
         'IdTipoRecetaAtencion',
         'IdUsuarioCrea',
+        'IdOrdenProcedimiento', // modulo procedimientos
     ];
 
     protected $casts = [
@@ -61,6 +62,7 @@ class Receta extends ModelSIGH {
         //'RecetaInterna' => 'boolean',
         'IdTipoRecetaAtencion' => 'integer',
         'IdUsuarioCrea' => 'integer',
+        'IdOrdenProcedimiento' => 'integer',
     ];
 
     public static function puntos(): array

@@ -87,14 +87,7 @@ class AtencionShowResource extends JsonResource
 
             'Paciente' => new PacienteShowResource($this->Paciente),
 
-            
-
-            'Egreso' => new EgresoResource($this),
-
             'Triaje' => new TriajeCeResource($this->atencionCe),
-
-            
-
 
             'IdFua' => $this->Fua->IdFua?? null,
             'IdEstadoFua' => $this->Fua->IdEstado?? null,

@@ -103,6 +103,7 @@ class RecetaFarm extends Receta
             $this->IdAtencion = $request->IdAtencion;
             $this->SecuenciaEstancia = $request->SecuenciaEstancia;
             $this->IdEvolucion = $request->IdEvolucion;
+            $this->IdOrdenProcedimiento = $request->IdOrdenProcedimiento; // receta modulo procedimientos
             $this->IdUsuarioCrea = userId();
             $diasVigencia = $this->Servicio->VigenciaReceta ?? 1;// parametro(356) ?? 0;
             $this->fechaVigencia = $this->FechaReceta->copy()->addDays($diasVigencia)->format('Y-m-d');

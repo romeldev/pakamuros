@@ -32,7 +32,7 @@ const mixin = {
 
         ateProcEditable() {
             if(this.ordenProc.IdTipoServicio == 1) return this.validarAteCeEditable(this.atencionProc)
-            else return true
+            else return this.validarAteProcEditable(this.ordenProc)
         },
 
         pacienteEsGestante() {
@@ -93,6 +93,20 @@ const mixin = {
             const atencionSinEgreso = !atencion.Egreso?.FechaHoraEgreso
 
             return esDiaAtencion && esMedicoAtencion && fuaEditable && atencionSinEgreso            
+
+        },
+
+        validarAteProcEditable(ordenState){
+
+            const orden = ordenState
+
+            // Validar si el usuario es el medico de la atencion
+            const esMedicoAtencion = this.$user().IdMedico == orden.IdMedicoAtiende
+
+            // Validar que la atencion no tenga egreso
+            const atencionSinEgreso = !orden?.Egreso.TieneEgreso
+
+            return esMedicoAtencion && atencionSinEgreso            
 
         },
 

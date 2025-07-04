@@ -23,6 +23,7 @@
                 :items="recetasFarm"
                 :IdFarmacia="8"
                 :enablePrescriptor="enablePrescriptor"
+                :IdOrden="orden.IdOrden"
             />
         </v-col>
         <v-col cols="12" sm="12" md="7">
@@ -55,9 +56,9 @@
 <script>
 
 import { mapState } from 'vuex'
-//import Procedimientos from '../../components/Procedimiento/Index.vue'
-import Procedimientos from '@moduleCE/components/Procedimiento/Index.vue'
-import Recetas from '@moduleCE/components/Receta/Index.vue'
+import Procedimientos from '../../components/Procedimiento/Index.vue'
+import Recetas from '../../components/Receta/Index.vue'
+import orden from '../../store/orden'
 
 export default {
     components: {

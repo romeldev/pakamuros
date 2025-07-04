@@ -11,13 +11,14 @@ class CreateProcOrdenProcedimientosTable extends Migration
     {
         Schema::create('ProcOrdenProcedimientos', function (Blueprint $table) {
 
-            $table->id('IdOrdenProcedimento');
+            $table->id('IdOrdenProcedimiento');
             $table->foreignId('IdOrden')->references('IdOrden')->on('ProcOrdenes')->onDelete('cascade');
             $table->foreignId('IdProducto')->index();
             $table->foreignId('IdDiagnostico')->index();
             $table->integer('CantidadSolicitada');
             $table->integer('CantidadEjecutada')->nullable();
             $table->dateTime('FechaRegistro');
+            $table->text('Observacion')->nullable();
             $table->string('Resultado',50)->nullable();
 
             $table->foreignId('IdResponsable');

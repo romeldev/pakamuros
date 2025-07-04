@@ -1,6 +1,6 @@
 export default {
     icon: "mdi-file-document-outline",
-    clave: "IM",
+    clave: "KX",
     title: "Procedimientos",
     items: [
         {

@@ -1,12 +1,12 @@
 <?php
 
-namespace Modules\ConsultaExterna\Http\Controllers;
+namespace Modules\Procedimiento\Http\Controllers;
 
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
-use Modules\ConsultaExterna\Http\Requests\AtencionProcedimientoRequest;
-use Modules\ConsultaExterna\Http\Resources\AtencionProcedimientoResource;
-use Modules\ConsultaExterna\Models\AtencionProcedimiento;
+use Modules\Procedimiento\Http\Requests\AtencionProcedimientoRequest;
+use Modules\Procedimiento\Http\Resources\AtencionProcedimientoResource;
+use Modules\Procedimiento\Models\OrdenProcedimiento;
 
 class AtencionProcedimientoController extends Controller
 {
@@ -14,8 +14,7 @@ class AtencionProcedimientoController extends Controller
     {   
         DB::beginTransaction();
         try {
-            $atencionProcedimiento = (new AtencionProcedimiento())->saveData($request);
-            // return new AtencionProcedimientoResource($atencionProcedimiento);
+            $atencionProcedimiento = (new OrdenProcedimiento())->saveData($request);
             DB::commit();
             return new AtencionProcedimientoResource($atencionProcedimiento);
         } catch (\Exception $e) {
@@ -24,12 +23,11 @@ class AtencionProcedimientoController extends Controller
         }
     }
 
-    public function update(AtencionProcedimientoRequest $request, AtencionProcedimiento $atencionProcedimiento)
+    public function update(AtencionProcedimientoRequest $request, OrdenProcedimiento $atencionProcedimiento)
     {
         DB::beginTransaction();
         try {
             $atencionProcedimiento->saveData($request);
-            // return new AtencionProcedimientoResource($atencionProcedimiento);
             DB::commit();
             return new AtencionProcedimientoResource($atencionProcedimiento);
         } catch (\Exception $e) {
@@ -38,12 +36,11 @@ class AtencionProcedimientoController extends Controller
         }
     }
 
-    public function destroy(AtencionProcedimiento $atencionProcedimiento)
+    public function destroy(OrdenProcedimiento $atencionProcedimiento)
     {
         DB::beginTransaction();
         try {
             $deleted = $atencionProcedimiento->deleteData();
-            // return response()->json(['data' => $deleted]);
             DB::commit();
             return response()->json(['data' => $deleted]);
         } catch (\Exception $e) {

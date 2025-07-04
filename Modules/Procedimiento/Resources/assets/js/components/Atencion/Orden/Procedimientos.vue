@@ -2,9 +2,9 @@
     <v-card outlined>
         <v-card-subtitle class="d-flex py-2">
             <b>PROCEDIMIENTOS</b>
-            <v-btn x-small rounded class="primary ml-3" v-if="!readonly" @click="openBuscarMedicamento()">
+            <!--v-btn x-small rounded class="primary ml-3" v-if="!readonly" @click="openBuscarMedicamento()">
                 <v-icon left x-small>mdi-magnify</v-icon><span class="ml-n2">Buscar</span>
-            </v-btn>
+            </v-btn-->
         </v-card-subtitle>
         <v-card-text class="pa-0">
             <v-data-table dense

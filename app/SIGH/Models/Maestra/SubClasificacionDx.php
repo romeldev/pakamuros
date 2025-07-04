@@ -6,7 +6,7 @@ use App\Models\ModelSIGH;
 
 class SubClasificacionDx extends ModelSIGH {
 
-    protected $table = 'SubclasificacionDiagnosticos';
+    protected $table = 'SIGH.dbo.SubclasificacionDiagnosticos';
 
     protected $primaryKey = 'IdSubclasificacionDx';
 

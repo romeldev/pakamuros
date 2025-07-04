@@ -35,15 +35,18 @@
 
 <body>
     @php
+    //dd($orden->AtencionProcedimiento->Procedimientos);
+        $IdTipoServicio = $orden->IdTipoServicio;
+        $atencion = $orden->AtencionProcedimiento;
         $filiacion = $atencion->DatosAdicionales->SisFiliacion;
-        $paciente = $atencion->paciente;
-        
-        $datosAdicionales = $atencion->AtencionProcedimientoDatosAdicionales;
+        $paciente = $atencion->Paciente;
 
-        $medicamentos = $atencion->RecetasFarm->pluck('Detalles')->flatten()->where('Item.TipoProducto', 0);
-        $procedimientos = $atencion->Procedimientos;
+        $medicamentos = $orden->RecetasFarm->pluck('Detalles')->flatten()->where('Item.TipoProducto', 0);
+        $procedimientos = $IdTipoServicio == 1 ? $atencion->Procedimientos : $orden->Procedimientos;
 
-        $atencionSolicitante = $atencion->AtencionSolicitud;
+        $diagnosticosEgreso = $IdTipoServicio == 1 ? $atencion->DiagnosticosEgresoProc : $orden->DiagnosticosEgresoProc;
+        $diagnosticosIngreso = $IdTipoServicio == 1 ? $atencion->DiagnosticosIngresoProc : $orden->DiagnosticosIngresoProc;
+
 
     @endphp
 
@@ -109,7 +112,7 @@
                                 <tr>
                                     <td class="text-bold">Financ:</td>
                                     <td>
-                                        {{ $atencion->FuenteFinanciamiento->Descripcion }}
+                                        {{-- /*$atencion->FuenteFinanciamiento->Descripcion*/ --}}
                                         <span style="padding-left: 60px">
                                             <b>Celular:</b>
                                             {{ $paciente->Telefono }}
@@ -143,7 +146,7 @@
                             </tr>
                             <tr>
                                 <td class="text-bold">Fecha y hora:</td>
-                                <td>{{ $atencion->FechaHoraIngreso2 ?? '' }}</td>
+                                <td>{{-- $atencion->FechaHoraIngreso2 ?? '' --}}</td>
                             </tr>
                             
                         </table>
@@ -156,11 +159,11 @@
                         <table class="table table-condensed">
                             <tr>
                                 <td class="text-bold">Servicio:</td>
-                                <td>{{ $atencionSolicitante->ServicioIngreso->Especialidad->Nombre }}</td>
+                                <td>{{ $orden->ServicioSolicita->Especialidad->Nombre }}</td>
                             </tr>
                             <tr>
                                 <td class="text-bold">Médico:</td>
-                                <td>{{ $atencionSolicitante->MedicoIngreso->Empleado->ApellidosNombres }}</td>
+                                <td>{{ $orden->MedicoSolicita->Empleado->ApellidosNombres }}</td>
                             </tr>
                         </table>
                     </td>
@@ -168,11 +171,11 @@
                         <table class="table table-condensed">
                             <tr>
                                 <td class="text-bold">Consultorio:</td>
-                                <td>{{ $atencionSolicitante->ServicioIngreso->Nombre }}</td>
+                                <td>{{ $orden->ServicioSolicita->Nombre }}</td>
                             </tr>
                             <tr>
-                                <td><strong>Colegiatura:</strong> {{ $atencionSolicitante->MedicoIngreso->Colegiatura }}</td>
-                                <td><strong>RNE:</strong> {{ $atencionSolicitante->MedicoIngreso->rne }}</td>
+                                <td><strong>Colegiatura:</strong> {{ $orden->MedicoSolicita->Colegiatura }}</td>
+                                <td><strong>RNE:</strong> {{ $orden->MedicoSolicita->rne }}</td>
                                 
                             </tr>
                         </table>
@@ -185,11 +188,11 @@
                         <table class="table table-condensed">
                             <tr>
                                 <td class="text-bold">Servicio:</td>
-                                <td>{{ $atencion->ServicioIngreso->Especialidad->Nombre }}</td>
+                                <td>{{ $orden->ServicioAtiende->Especialidad->Nombre }}</td>
                             </tr>
                             <tr>
                                 <td class="text-bold">Médico:</td>
-                                <td>{{ $atencion->MedicoIngreso->Empleado->ApellidosNombres }}</td>
+                                <td>{{ $orden->MedicoAtiende->Empleado->ApellidosNombres }}</td>
                             </tr>
                         </table>
                     </td>
@@ -197,11 +200,11 @@
                         <table class="table table-condensed">
                             <tr>
                                 <td class="text-bold">Consultorio:</td>
-                                <td>{{ $atencion->ServicioIngreso->Nombre }}</td>
+                                <td>{{ $orden->ServicioAtiende->Nombre }}</td>
                             </tr>
                             <tr>
-                                <td><strong>Colegiatura:</strong> {{ $atencion->MedicoIngreso->Colegiatura }}</td>
-                                <td><strong>RNE:</strong> {{ $atencion->MedicoIngreso->rne }}</td>  
+                                <td><strong>Colegiatura:</strong> {{ $orden->MedicoAtiende->Colegiatura }}</td>
+                                <td><strong>RNE:</strong> {{ $orden->MedicoAtiende->rne }}</td>  
                             </tr>
                         </table>
                     </td>
@@ -217,7 +220,7 @@
                 <li>
                     <div class="text-bold">Diagnóstico(s) de Ingreso</div>
                     <ul class="list">
-                        @foreach ($atencion->DiagnosticosIngresoImg as $item)
+                        @foreach ($diagnosticosIngreso as $item)
                             <li>{{ "{$item->Diagnostico->Codigo} - {$item->Diagnostico->Descripcion} ({$item->SubClasificacionDx->Descripcion})" }}</li>
                         @endforeach
                     </ul>
@@ -225,7 +228,7 @@
                 </li>
                 <li>
                     <div class="text-bold">Descripción</div>
-                    <div>{!! nl2br(e( $datosAdicionales->DescripcionMotivo)) !!}</div>
+                    <div>{!! nl2br(e( $orden->DescripcionMotivo)) !!}</div>
                 </li>
             </ol>
         </li>
@@ -254,7 +257,7 @@
 
                 <li>
                     <div class="text-bold">Descripción del procedimiento</div>
-                    <div>{!! nl2br(e( $datosAdicionales->DescripcionProcedimiento)) !!}</div>
+                    <div>{!! nl2br(e( $orden->DescripcionProcedimiento)) !!}</div>
                 </li>
             </ol>
         </li>
@@ -266,7 +269,7 @@
                 <li>
                     <div class="text-bold">Diagnóstico(s) de Egreso</div>
                     <ul class="list">
-                        @foreach ($atencion->DiagnosticosEgresoImg as $item)
+                        @foreach ($diagnosticosEgreso as $item)
                             <li>{{ "{$item->Diagnostico->Codigo} - {$item->Diagnostico->Descripcion} ({$item->SubClasificacionDx->Descripcion})" }}
                             </li>
                         @endforeach
@@ -275,7 +278,7 @@
                 </li>
                 <li>
                     <div class="text-bold">Descripción</div>
-                    <div>{!! nl2br(e( $datosAdicionales->DescripcionResultado)) !!}</div>
+                    <div>{!! nl2br(e( $orden->DescripcionResultado)) !!}</div>
                 </li>
             </ol>
         </li>
@@ -304,12 +307,58 @@
             @endforeach
         </li>
 
+        {{-- COMPLICACIONES --}}
+        <li style="margin-top: 12px;">
+            <div class="text-bold">COMPLICACIONES</div>
+                <div style="margin-top: 5px">
+                    <label>
+                        <input type="checkbox" {{ $orden->Complicacion ? 'checked' : ''}} style="margin: 0 !important">
+                        <span>SÍ</span>
+                    </label>
+
+                    <label>
+                        <input type="checkbox" {{ !$orden->Complicacion ? 'checked' : ''}} style="margin: 0 !important">
+                        <span>NO</span>
+                    </label>
+                <br><br>
+                {!! nl2br(e( $orden->ComplicacionText)) !!}
+                </div>
+        </li>
+
+        {{-- CONDICION --}}
+        <li style="margin-top: 12px;">
+            <div class="text-bold">CONDICION</div>
+                <div style="margin-top: 5px">
+                    <label>
+                        <input type="checkbox" {{ $orden->Condicion == 'E' ? 'checked' : ''}} style="margin: 0 !important">
+                        <span>Estable</span>
+                    </label>
+
+                    <label>
+                        <input type="checkbox" {{ $orden->Condicion == 'RO' ? 'checked' : ''}} style="margin: 0 !important">
+                        <span>Requiere Observación</span>
+                    </label>
+
+                    <label>
+                        <input type="checkbox" {{ $orden->Condicion == 'D' ? 'checked' : ''}} style="margin: 0 !important">
+                        <span>Derivado</span>
+                    </label>
+
+                    <label>
+                        <input type="checkbox" {{ $orden->Condicion == 'OT' ? 'checked' : ''}} style="margin: 0 !important">
+                        <span>Otro</span>
+                    </label>
+                <br><br>
+                {!! nl2br(e( $orden->OtraCondicion)) !!}
+                </div>
+        </li>
+
 
     {{-- RECOMENDACIONES --}}
     <li style="margin-top: 12px;">
         <div style="margin-top: 12px;">
             <strong>RECOMENDACIONES: </strong>
-            <div>{!! nl2br(e( $datosAdicionales->Recomendaciones)) !!}</div>
+            <div>{!! nl2br(e( $orden->Recomendaciones)) !!}</div>
         </div>
     </li>
 

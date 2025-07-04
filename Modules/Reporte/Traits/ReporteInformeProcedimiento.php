@@ -1,6 +1,7 @@
 <?php
 namespace Modules\Reporte\Traits;
 
+use App\SIGH\Models\Maestra\TipoServicio;
 use Modules\Firma\Models\Doc;
 
 trait ReporteInformeProcedimiento
@@ -34,7 +35,7 @@ trait ReporteInformeProcedimiento
         }
 
         $orden = $this;
-        $orden->AtencionProcedimiento->load([
+        /*$orden->AtencionProcedimiento->load([
 
             'DiagnosticosIngresoImg',
             'DiagnosticosIngresoImg.Diagnostico',
@@ -58,7 +59,34 @@ trait ReporteInformeProcedimiento
 
             'SolicitudesAnato',
             'SolicitudesAnato.DetallesBiospia'
-        ]);
+        ]);*/
+
+        $relaciones = [
+
+            'DiagnosticosIngresoProc',
+            'DiagnosticosIngresoProc.Diagnostico',
+            'DiagnosticosIngresoProc.SubClasificacionDx',
+
+            'DiagnosticosEgresoProc',
+            'DiagnosticosEgresoProc.Diagnostico',
+            'DiagnosticosEgresoProc.SubClasificacionDx',
+
+            'Procedimientos.Producto',
+            'Procedimientos.Diagnostico',
+
+            'RecetasFarm',
+            'RecetasFarm.Estado',
+            'RecetasFarm.PuntoCarga',
+            'RecetasFarm.Detalles.Item',
+
+        ];
+
+        if ($orden->IdTipoServicio == TipoServicio::CONSULTA_EXTERNA) {
+            $orden->AtencionProcedimiento->load($relaciones);
+        } else {
+            $orden->load($relaciones);
+            
+        }
 
         $pdf = \App::make('snappy.pdf.wrapper');
 

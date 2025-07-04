@@ -69,7 +69,7 @@
 <script>
 export default {
     props: {
-        IdAtencion: { type: Number },
+        IdOrden: { type: Number },
         IdCuenta: { type: Number },
         InformeProcedimiento: { type: Object, default: {} },
         EsAutor: { type: Boolean, default: false },
@@ -102,7 +102,7 @@ export default {
                 token: {
                     meta: {
                         docs: [
-                            { TipoReporte: 'INFORME_PROCEDIMIENTO', IdReporte: this.IdAtencion, Source: `${originUrl}/reporte/informe-procedimiento/${this.IdAtencion}` },
+                            { TipoReporte: 'INFORME_PROCEDIMIENTO', IdReporte: this.IdOrden, Source: `${originUrl}/reporte/informe-procedimiento/${this.IdOrden}` },
                         ]
                     },
                     param: {
@@ -123,14 +123,14 @@ export default {
         },
 
         onReport() {
-            window.open(`/reporte/informe-procedimiento/${this.IdAtencion}`, '_blank')
+            window.open(`/reporte/informe-procedimiento/${this.IdOrden}`, '_blank')
         },
 
         handleSignatureOk({docs}) {
             this.signing = false
             const data = JSON.parse(JSON.stringify(this.InformeProcedimiento))
             data.IsSigned = true
-            this.$store.commit('procedimiento/atencion/SET_DOC_INFORME_PROCEDIMIENTO', data)
+            this.$store.commit('procedimiento/orden/SET_DOC_INFORME_PROCEDIMIENTO', data)
             this.$refs.FirmaDigital.close()
         },
     }

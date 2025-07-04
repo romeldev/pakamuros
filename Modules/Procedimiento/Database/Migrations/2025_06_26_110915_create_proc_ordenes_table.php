@@ -30,7 +30,12 @@ class CreateProcOrdenesTable extends Migration
             $table->text('DescripcionProcedimiento')->nullable();
             $table->text('DescripcionResultado')->nullable();
             $table->text('Recomendaciones')->nullable();
+            $table->boolean('Complicacion')->default(false);
+            $table->text('ComplicacionText')->nullable();
+            $table->string('Condicion',3)->nullable();
+            $table->string('OtraCondicion')->nullable();
             $table->datetime('FechaRegistro');
+            $table->datetime('FechaEgreso')->nullable();
             $table->foreignId('IdUsuario');
 
         });

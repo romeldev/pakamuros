@@ -91,6 +91,7 @@
 </template>
 
 <script>
+import { mapState } from 'vuex'
 import SelectDx from '@moduleCommon/components/Select/SelectDx.vue'
 import LabForm from './LabForm.vue'
 
@@ -113,7 +114,6 @@ export default {
         return {
             icon: 'mdi-file-eye-outline',
             title: 'DIAGNÓSTICO',
-            apiResource: '/externa/atencion-diagnosticos',
             saving: false,
             loading: false,
             loadingMeta: false,
@@ -136,6 +136,8 @@ export default {
                 LabNumeric: null,
                 Lab2Numeric: null,
                 Lab3Numeric: null,
+
+                IdOrden: null,
             }),
 
             CodigoSis: null,
@@ -152,6 +154,10 @@ export default {
     },
 
     computed: {
+        ...mapState({
+            orden: (state) => state.procedimiento.orden.orden,
+        }),
+
         readonly() {
             return ['delete', 'show'].includes(this.action);
         },
@@ -179,6 +185,11 @@ export default {
             const diagnosticos = this.items.filter(x => x.IdDiagnostico!=this.form.IdDiagnostico && x.CodigoSis && (x.CodigoSis == this.form.CodigoSis) )
             return diagnosticos;
         },
+
+        apiResource(){
+            if (this.orden.IdTipoServicio == 1) return '/externa/atencion-diagnosticos'
+            else return '/procedimiento/atencion-diagnosticos'
+        }
     },
 
     mounted(){
@@ -236,6 +247,7 @@ export default {
 
             this.form.IdAtencion = this.IdAtencion
             this.form.IdClasificacionDx = this.IdClasificacionDx
+            this.form.IdOrden = this.orden.IdOrden
             try {
                 this.saving = true
                 this.form.clear()
@@ -261,29 +273,6 @@ export default {
                 this.saving = false
             }
         },
-
-        /*async getMeta() {
-            try {
-                this.loadingMeta = true;
-                const params = {service: "getMetaLabList"};
-                const { data } = await this.form.get("/externa/common", { params });
-                this.meta = data;
-            } catch (error) {
-                this.$toast("error", error.message);
-            } finally {
-                this.loadingMeta = false;
-            }
-        },*/
-
-        /*isLabNumeric(IdHisLab){ 
-            return this.meta.hisLab.find(item => item.value == IdHisLab)?.data.Codigo == this.COD_LAB_NUMERICO
-        },
-
-        changeLab(){
-            if(!this.isLabNumeric(this.form.IdHisLab)) this.form.LabNumeric = null
-            if(!this.isLabNumeric(this.form.IdHisLab2)) this.form.Lab2Numeric = null
-            if(!this.isLabNumeric(this.form.IdHisLab3)) this.form.Lab3Numeric = null
-        }*/
     }
 }
 </script>

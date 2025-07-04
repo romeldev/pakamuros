@@ -117,6 +117,7 @@
 </template>
 
 <script>
+import { mapState } from 'vuex'
 export default {
     props: {
         readonly: { type: Boolean },
@@ -145,6 +146,11 @@ export default {
     },
 
     computed: {
+
+        ...mapState({
+            orden: (state) => state.procedimiento.orden.orden,
+        }),
+
         diagnosticosSisDuplicados() {
             // obtener los diagnosticos que se duplique por CodigoSis del listado de items
             const duplicados = this.items.filter(x => x.CodigoSis!==null)
@@ -179,6 +185,11 @@ export default {
                 { text: 'Acciones', value: 'actions', width: 100, align: 'center' }
             );
             return headers;
+        },
+
+        apiResource(){
+            if (this.orden.IdTipoServicio == 1) return '/externa/atencion-diagnosticos'
+            else return '/procedimiento/atencion-diagnosticos'
         }
     },
 
@@ -212,7 +223,7 @@ export default {
             try {
                 this.form.clear()
                 this.deleting = item.IdAtencionDiagnostico
-                const {data} = await this.form.delete(`/externa/atencion-diagnosticos/${item.IdAtencionDiagnostico}`)
+                const {data} = await this.form.delete(`${this.apiResource}/${item.IdAtencionDiagnostico}`)
                 this.updateItem({action: 'delete', item})
             } catch (error) {
                 if( error.response?.status==422 ){
@@ -233,7 +244,7 @@ export default {
                 this.updating.push(item.IdAtencionDiagnostico)
                 this.form.clear()
                 const params = { IdSubClasificacionDx: item.IdSubClasificacionDx }
-                const {data} = await axios.put(`/externa/atencion-diagnosticos/${item.IdAtencionDiagnostico}/sub-clasificacion`, params)
+                const {data} = await axios.put(`${this.apiResource}/${item.IdAtencionDiagnostico}/sub-clasificacion`, params)
                 // this.updateItem({action: 'edit', item})
             } catch (error) {
                 if( error.response?.status!==422 ){

@@ -29,6 +29,7 @@ class OrdenShowResource extends JsonResource
             'Recomendaciones' => $this->Recomendaciones,
             'DatosOrden' => new DatosOrdenResource($this),
             'DocInformeProcedimiento' => new DocResource($this->DocInformeProcedimiento),
+            'Egreso' => new EgresoResource($this),
 
             'Diagnosticos' => AtencionDiagnosticoResource::collection( $this->IdTipoServicio == 1 ? $this->AtencionProcedimiento->DiagnosticosIngresoProc :  $this->DiagnosticosIngresoProc ),
             'DiagnosticosEgreso' => AtencionDiagnosticoResource::collection( $this->IdTipoServicio == 1 ? $this->AtencionProcedimiento->DiagnosticosEgresoProc : $this->DiagnosticosEgresoProc),

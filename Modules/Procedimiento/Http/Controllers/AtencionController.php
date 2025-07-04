@@ -8,13 +8,11 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Common\Models\Empleado;
 use App\SIGH\Models\Maestra\TipoServicio;
-use Modules\ConsultaExterna\Http\Requests\EgresoRequest;
-use Modules\ConsultaExterna\Http\Requests\AnularEgresoRequest;
-use Modules\ConsultaExterna\Http\Resources\AtencionConsultaResource;;
 use Modules\ConsultaExterna\Models\TiempoAtencion;
+use Modules\Procedimiento\Http\Requests\AnularEgresoRequest;
 use Modules\Procedimiento\Http\Requests\BuscarSolicitudRequest;
+use Modules\Procedimiento\Http\Requests\EgresoRequest;
 use Modules\Procedimiento\Http\Requests\OrdenProcedimientoRequest;
-use Modules\Procedimiento\Http\Resources\AtencionShowResource;
 use Modules\Procedimiento\Http\Resources\DatosOrdenResource;
 use Modules\Procedimiento\Http\Resources\EgresoResource;
 use Modules\Procedimiento\Http\Resources\OrdenProcedimientoResource;
@@ -141,70 +139,35 @@ class AtencionController extends Controller
 
     }
 
-    public function show2(AtencionProcedimiento $atencion)
-    {
-        $atencion->load([
-
-            'DiagnosticosIngresoImg',
-            'DiagnosticosIngresoImg.Diagnostico',
-            'DiagnosticosIngresoImg.SubClasificacionDx',
-            'DiagnosticosIngresoImg.OrdenDx',
-
-            'DiagnosticosEgresoImg',
-            'DiagnosticosEgresoImg.Diagnostico',
-            'DiagnosticosEgresoImg.SubClasificacionDx',
-            'DiagnosticosEgresoImg.OrdenDx',
-
-            'Procedimientos.Producto',
-            'Procedimientos.Diagnostico',
-            //'SolicitudProcedimiento',
-
-            'RecetasFarm',
-            'RecetasFarm.Estado',
-            'RecetasFarm.PuntoCarga',
-            'RecetasFarm.Detalles.Item',
-
-            'DocInformeProcedimiento',
-
-        ]);
-
-        if(request()->ria) {
-            TiempoAtencion::registraInicio(TiempoAtencion::TIPO_RECURSO_ATENCION, $atencion->IdAtencion, auth()->id());
-        }
-
-        return new AtencionShowResource($atencion);
-    }
-
     public function getConsulta(AtencionProcedimiento $atencion)
     {
-        return new AtencionConsultaResource($atencion);
+        //return new AtencionConsultaResource($atencion);
     }
 
 
-    public function saveEgreso(EgresoRequest $request, AtencionProcedimiento $atencion)
+    public function saveEgreso(EgresoRequest $request, Orden $orden)
     {
         DB::connection('sigh')->beginTransaction();
         try {
-            $atencion->saveEgresoImagenologia($request);
+            $orden->saveEgresoProcedimiento($request);
 
-            TiempoAtencion::registraFin(TiempoAtencion::TIPO_RECURSO_ATENCION, $atencion->IdAtencion, auth()->id());
+            TiempoAtencion::registraFin(TiempoAtencion::TIPO_RECURSO_ATENCION, $orden->AtencionProcedimiento->IdAtencion, auth()->id());
 
-            // return new EgresoResource($atencion);
             DB::connection('sigh')->commit();
-            return new EgresoResource($atencion);
+            return new EgresoResource($orden);
         } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);
         }
     }
 
-    public function deleteEgreso(AnularEgresoRequest $request, AtencionProcedimiento $atencion)
+    public function deleteEgreso(AnularEgresoRequest $request, Orden $orden)
     {
         DB::connection('sigh')->beginTransaction();
         try {
-            $atencion->deleteEgresoImagenologia();
+            $orden->deleteEgresoProcedimiento();
             DB::connection('sigh')->commit();
-            return new EgresoResource($atencion);
+            return new EgresoResource($orden);
         } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);

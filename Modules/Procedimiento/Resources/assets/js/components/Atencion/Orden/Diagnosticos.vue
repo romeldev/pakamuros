@@ -2,9 +2,9 @@
     <v-card outlined>
         <v-card-subtitle class="d-flex py-2">
             <b>DIAGNÓSTICOS</b>
-            <v-btn x-small rounded class="primary ml-3" v-if="!readonly" @click="openBuscarDiagnostico()">
+            <!--v-btn x-small rounded class="primary ml-3" v-if="!readonly" @click="openBuscarDiagnostico()">
                 <v-icon left x-small>mdi-magnify</v-icon><span class="ml-n2">Buscar</span>
-            </v-btn>
+            </v-btn-->
         </v-card-subtitle>
         <v-card-text class="pa-0">
             <v-data-table dense
@@ -85,12 +85,11 @@ export default {
                 { text: 'Acciones', value: 'actions', width: 100, align: 'center' }
             ],
 
-            ID_CLASIFICACION: 7 // Evolucion Médica
+            ID_CLASIFICACION: 1 //7 // Evolucion Médica
         }
     },
 
     mounted(){
-        console.log('=>>>'+JSON.stringify(this.subClasificacionesDx))
         
     },
 
@@ -129,9 +128,9 @@ export default {
         removeItem(item) {
 
             // verificar si el diagnostico no esta usando en un tratamiento
-            const medicamentoFound = this.form.Tratamientos.find(x => x.CodigoDx === item.Codigo)
+            const medicamentoFound = this.form.Procedimientos.find(x => x.IdDiagnostico === item.IdDiagnostico)
             if(medicamentoFound) {
-                this.$toast('warning', `El diagnóstico <b>${item.Codigo}</b> está siendo usado en un tratamiento.`)
+                this.$toast('warning', `El diagnóstico <b>${item.Codigo}</b> está siendo usado en un procedimiento.`)
                 return
             }
 

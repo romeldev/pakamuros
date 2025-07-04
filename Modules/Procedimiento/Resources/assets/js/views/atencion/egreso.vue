@@ -26,7 +26,7 @@
 
             <BtnContrareferencia
                 class="mt-3"
-                v-show="_tieneEgreso && _codigoDestino === 'C'"
+                v-show="_tieneEgreso && _codigoDestino === 'C' && _esConsultaExterna"
                 :IdCuenta="atencion.IdCuenta"
                 :Contrareferencia="contrareferencia"
                 ref="BtnContrareferencia"
@@ -37,7 +37,7 @@
             <BtnFua
                 class="mt-3"
                 ref="BtnFua"
-                v-show="_tieneEgreso && _esSis"
+                v-show="_tieneEgreso && _esSis && _esConsultaExterna"
                 :IdAtencion="atencion.IdAtencion"
                 :IdCuenta="atencion.IdCuenta"
                 :Fua="fua"
@@ -51,7 +51,7 @@
                 class="mt-3"
                 v-show="_tieneEgreso"
                 :IdCuenta="atencion.IdCuenta"
-                :IdAtencion="atencion.IdAtencion"
+                :IdOrden="orden.IdOrden"
                 :InformeProcedimiento="docInformeProcedimiento"
                 :EsAutor="_esAutor"
             />
@@ -90,7 +90,8 @@ export default {
             contrareferencia: (state) => state.procedimiento.orden.contrareferencia,
             referencia: (state) => state.procedimiento.orden.referencia || {},
             fua: (state) => state.procedimiento.orden.fua,
-            egreso: (state) => state.procedimiento.orden.atencion.Egreso,
+            egreso: (state) => state.procedimiento.orden.orden.Egreso,
+            orden: (state) => state.procedimiento.orden.orden,
             docInformeProcedimiento: (state) => state.procedimiento.orden.docInformeProcedimiento,
         }),
 
@@ -112,7 +113,11 @@ export default {
         },
 
         _esAutor() {
-            return this.atencion.IdMedicoIngreso == this.$user().IdMedico
+            return this.orden.IdMedicoAtiende == this.$user().IdMedico
+        },
+
+        _esConsultaExterna() {
+            return this.orden.IdTipoServicio == 1
         },
     },
 
@@ -150,7 +155,8 @@ export default {
             return this._tieneEgreso === true
                 && this._esSis === true
                 && this._generaFuaEnBuzon === false
-                && this.atencion.IdFua == null;
+                && this.atencion.IdFua == null
+                && this._esConsultaExterna;
         },
 
         handleContrareferenciaForm({action, item}) {

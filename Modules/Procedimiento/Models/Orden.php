@@ -10,7 +10,8 @@ use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\RecetaFarm;
 use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\Maestra\ClasificacionDx;
-use Modules\Facturacion\Models\CatalogoServicio;
+use App\SIGH\Models\Maestra\TipoServicio;
+use Carbon\Carbon;
 use Modules\Firma\Models\Doc;
 use Modules\Reporte\Traits\ReporteInformeProcedimiento;
 
@@ -44,12 +45,31 @@ class Orden extends ModelBase {
         'DescripcionResultado',
         'Recomendaciones',
         'FechaRegistro',
+        'Complicacion',
+        'ComplicacionText',
+        'Condicion',
+        'OtraCondicion',
+        'FechaEgreso',
+
         'IdUsuario',
     ];
 
     protected $casts = [
         'FechaRegistro' => 'datetime',
         'IdAtencion' => 'integer',
+        'IdTipoServicio' => 'integer',
+        'IdFuenteFinanciamiento' => 'integer',
+        'IdServicioSolicita' => 'integer',
+        'IdMedicoSolicita' => 'integer',
+        'IdPaciente' => 'integer',
+        'IdReceta' => 'integer',
+        'IdEvolucion' => 'integer',
+        'IdServicioAtiende' => 'integer',
+        'IdMedicoAtiende' => 'integer',
+        'Complicacion' => 'boolean',
+        'FechaEgreso' => 'datetime',
+        'IdUsuario' => 'integer'
+        
     ];
 
     public function getNombreCompletoAttribute()
@@ -59,6 +79,16 @@ class Orden extends ModelBase {
         $nombres            = $this->Nombres ?? "";
 
         return trim("$apellidoPaterno $apellidoMaterno $nombres");
+    }
+
+    public function getTieneEgresoAttribute()
+    {
+        return !!$this->FechaEgreso;
+    }
+
+    public function getEsConsultaExternaAttribute()
+    {
+        return $this->IdTipoServicio == TipoServicio::CONSULTA_EXTERNA;
     }
 
     public function atencion()
@@ -108,7 +138,7 @@ class Orden extends ModelBase {
 
     public function DiagnosticosIngresoProc()
     {
-        return $this->hasMany(OrdenDiagnostico::class, 'IdOrden', 'IdOrden')->where('IdClasificacionDx', ClasificacionDx::EVOLUCION_MEDICA);
+        return $this->hasMany(OrdenDiagnostico::class, 'IdOrden', 'IdOrden')->where('IdClasificacionDx', ClasificacionDx::ATENCION_CONSULTA_EXTERNA);
     }
 
     public function DiagnosticosEgresoProc()
@@ -180,7 +210,7 @@ class Orden extends ModelBase {
             $dx['IdOrden'] = $this->IdOrden;
             $dx['IdDiagnostico'] = $item['IdDiagnostico'];
             $dx['IdClasificacionDx'] = $item['IdClasificacionDx'];
-            $dx['IdSubClasificacionDx'] = $item['IdSubClasificacionDx'];
+            $dx['IdSubclasificacionDx'] = $item['IdSubClasificacionDx'];
             return new OrdenDiagnostico($dx);
         });
 
@@ -205,6 +235,68 @@ class Orden extends ModelBase {
         $this->procedimientos()->delete();
         $this->procedimientos()->saveMany($data);
 
+    }
+
+    public function deleteEgresoProcedimiento()
+    {   
+        if ($this->IdTipoServicio == TipoServicio::CONSULTA_EXTERNA) {
+
+            $atencion = $this->AtencionProcedimiento;
+            $atencion->FechaEgreso = null;
+            $atencion->HoraEgreso = null;
+            $atencion->save();
+
+            $atencion->DatosAdicionales->IdTipoReferenciaDestino = null;
+            $atencion->DatosAdicionales->IdEstablecimientoDestino = null;
+            $atencion->DatosAdicionales->NroReferenciaDestino = null;
+            $atencion->DatosAdicionales->save();
+
+        }
+        
+        $this->FechaEgreso = null;
+        $this->deleteInformeProcedimiento();
+        $this->save();
+    }
+
+    public function saveEgresoProcedimiento($request)
+    {   
+        if ($this->IdTipoServicio == TipoServicio::CONSULTA_EXTERNA) {
+
+            $atencion = $this->AtencionProcedimiento;
+            $fechaHoraEgreso = Carbon::parse($request->FechaHoraEgreso);
+            $atencion->FechaEgreso = $fechaHoraEgreso->format('Y-m-d');
+            $atencion->HoraEgreso = $fechaHoraEgreso->format('H:i');
+            $atencion->IdMedicoEgreso = $atencion->IdMedicoIngreso;
+            $atencion->IdServicioEgreso = $atencion->IdServicioIngreso;
+            $atencion->IdDestinoAtencion = $request->IdDestinoAtencion;
+            $atencion->IdCondicionAlta = $request->IdCondicionAlta;
+            $atencion->save();
+
+            if (in_array($atencion->DestinoAtencion->Codigo, ['I'])) {
+                $atencion->DatosAdicionales->ProximaCita = $request->ProximaCita;
+                $atencion->DatosAdicionales->save();
+            }
+
+            $atencion->AtencionCe->NroHistoriaClinica = $this->Paciente->NroHistoriaClinica;
+            $atencion->AtencionCe->CitaObservaciones = $request->Observaciones;
+            $atencion->AtencionCe->save();
+
+            // Guardar condicion el paciente
+            $atencion->saveCondicionPaciente();
+
+            $atencion->saveProcedimientosDatosAdicionales($request);
+
+            $this->FechaEgreso = $fechaHoraEgreso;
+        } else  $this->FechaEgreso = now();
+        
+        $this->Recomendaciones = $request->Recomendaciones;
+        $this->Complicacion = $request->Complicacion;
+        $this->ComplicacionText = $request->ComplicacionText;
+        $this->Condicion = $request->Condicion;
+        $this->OtraCondicion = $request->OtraCondicion;   
+
+        $this->saveInformeProcedimiento();
+        $this->save();
     }
 
 

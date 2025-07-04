@@ -98,6 +98,7 @@
 </template>
 
 <script>
+import { mapState } from 'vuex'
 import SelectProcedimiento from './SelectProcedimiento.vue'
 import LabForm from './LabForm.vue'
 
@@ -119,7 +120,6 @@ export default {
         return {
             icon: 'mdi-hammer-screwdriver',
             title: 'PROCEDIMIENTO',
-            apiResource: '/externa/atencion-procedimientos',
             dialog: false,
             saving: false,
             loading: false,
@@ -143,6 +143,8 @@ export default {
                 LabNumeric: null,
                 Lab2Numeric: null,
                 Lab3Numeric: null,
+
+                IdOrden: null,
             }),
 
             action: null,
@@ -157,23 +159,34 @@ export default {
     },
 
     computed: {
+
+        ...mapState({
+            orden: (state) => state.procedimiento.orden.orden,
+        }),
+
         readonly() {
             return ['delete', 'show'].includes(this.action)
         },
         clearable() {
             return ['create', 'edit'].includes(this.action)
         },
+
+        apiResource(){
+            if (this.orden.IdTipoServicio == 1) return '/externa/atencion-procedimientos'
+            else return '/procedimiento/atencion-procedimientos'
+        }
+
     },
 
     methods: {
-        open({ action = 'create', item = null }) {
+        open({ action = 'create', item = null }) { 
             this.form.clear()
             this.form.reset()
             this.dialog = true
             this.action = action
 
             if (action != 'create') {
-                this.form.fill(item)
+                this.form.fill(item)             
 
 
                 this.$nextTick(() => {
@@ -203,6 +216,8 @@ export default {
             try {
                 this.saving = true
                 this.form.clear()
+
+                this.form.IdOrden = this.orden.IdOrden
 
                 const method = this.action == 'edit' ? 'PUT' : (this.action == 'delete' ? 'DELETE' : 'POST')
                 const url = method == 'POST' ? `${this.apiResource}` : `${this.apiResource}/${this.form.IdAtencionProcedimiento}`

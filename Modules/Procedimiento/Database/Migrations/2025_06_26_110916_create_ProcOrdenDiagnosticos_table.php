@@ -16,7 +16,7 @@ class CreateProcOrdenDiagnosticosTable extends Migration
             $table->foreignId('IdOrdenDx')->nullable();
             $table->foreignId('IdDiagnostico');
             $table->foreignId('IdClasificacionDx');
-            $table->foreignId('IdSubClasificacionDx');
+            $table->foreignId('IdSubclasificacionDx');
 
         });
     }
