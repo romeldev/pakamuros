@@ -1,109 +1,117 @@
 <template>
-    <v-row class="mt-3 d-flex justify-center">
-        <v-col cols="4" md="5" >
+    <v-row class="ma-3 d-flex justify-center">
+        <v-col cols="12" sm="10" md="5" lg="4">
             <v-card>
                 <v-card-title style="background: #fdfdfd;"><!--ededed -->
-                <h6 class="text-wrap">
-                    Este proceso cambia el Paciente NN(actual) por un Paciente que ya tiene una historia Clínica en una atención
-                </h6>
+                    <h5>Este proceso cambia el Paciente NN(Actual) por un Paciente 
+                    que ya tiene una Historia Clínica en una Atención</h5>
                 </v-card-title>
-                <v-divider class="my-0"></v-divider>
+                <v-divider class="ma-0"></v-divider>
                 <v-card-text>
-                <fieldset class="border">
-                    <legend class="mb-0">
-                        <label class="mb-0 text-subtitle-2">Cuenta Actual</label>
-                    </legend>
-                    <v-col class="pb-0" cols="12" md="12"> 
-                        <v-text-field
-                        :loading="loading"
-                        @keyup.enter="getCuentaActual()"
-                        @input="changeCuenta()"
-                        v-model="form.IdCuentaAtencion"
-                        type="number"
-                        label="N° Cuenta"
-                        hide-details="auto"
-                        dense
-                        outlined
-                        :error="form.errors.has('IdCuentaAtencion')"
-                        :error-messages="form.errors.get('IdCuentaAtencion')" 
-                        ></v-text-field>            
-                    </v-col>
-                    <v-col class="pt-1 pb-0" cols="12"> 
-                        <v-text-field
-                        v-model="form.Paciente"
-                        label="Apellidos y Nombre"
-                        hide-details="auto"
-                        dense
-                        outlined
-                        readonly
-                        ></v-text-field>            
-                    </v-col>
-                    <v-col class="pt-1 pb-0" cols="12"> 
-                        <v-text-field
-                        v-model="form.Ingreso"
-                        label="Datos Ingreso"
-                        hide-details="auto"
-                        dense
-                        outlined
-                        readonly
-                        ></v-text-field>            
-                    </v-col>
-                    <v-col class="pt-1 pb-0" cols="12"> 
-                        <v-text-field
-                        v-model="form.Financiamiento"
-                        label="Financiamineto"
-                        hide-details="auto"
-                        dense
-                        outlined 
-                        readonly
-                        ></v-text-field>            
-                    </v-col>
-                </fieldset>
-                <fieldset class="border">
-                    <legend class="mb-0">
-                        <label class="mb-0 text-subtitle-2">Paciente que se asignará la cuenta</label>
-                    </legend>
-                    <v-col class="pt-1 pb-0" cols="12" md="12"> 
-                        <v-text-field
-                        :loading="loading2"
-                        @keyup.enter="getPacienteAsignar()"
-                        @input="changeHistoria()"
-                        v-model="form.NroHistoriaClinica"
-                        label="N° Historia Clínica"
-                        hide-details="auto"
-                        dense
-                        outlined
-                        :error="form.errors.has('NroHistoriaClinica')"
-                        :error-messages="form.errors.get('NroHistoriaClinica')" 
-                        ></v-text-field>            
-                    </v-col>
-                    <v-col class="pt-1 pb-0" cols="12"> 
-                        <v-text-field
-                        v-model="form.PacienteAsignado"
-                        label="Apellidos y Nombre"
-                        hide-details="auto"
-                        dense
-                        outlined
-                        readonly
-                        ></v-text-field>            
-                    </v-col>
-
-                </fieldset>
-                <div class="text-center pt-2">
-                    <v-btn
-                    @click="onSubmit()"
-                    color="primary"
-                    dark
-                    >
-                    Aceptar
-                    </v-btn>
-                </div>
+                    <v-row>
+                        <v-col cols="12">
+                            <v-card>
+                                <v-card-subtitle class="pt-2 pb-2 d-flex white--text" dark style="background-color: #144c6f">
+                                    Cuenta Actual
+                                </v-card-subtitle>
+                                <v-divider class="ma-0"></v-divider>
+                                <v-card-text>
+                                    <v-row>
+                                        <v-col cols="12"> 
+                                            <v-text-field
+                                            :loading="loading"
+                                            @keyup.enter="getCuentaActual()"
+                                            @input="changeCuenta()"
+                                            v-model="form.IdCuentaAtencion"
+                                            type="number"
+                                            label="N° Cuenta"
+                                            hide-details="auto"
+                                            dense clearable
+                                            outlined
+                                            :error="form.errors.has('IdCuentaAtencion')"
+                                            :error-messages="form.errors.get('IdCuentaAtencion')" 
+                                            ></v-text-field>            
+                                        </v-col>
+                                        <v-col cols="12"> 
+                                            <v-text-field
+                                            v-model="form.Paciente"
+                                            label="Apellidos y Nombre"
+                                            hide-details="auto"
+                                            dense
+                                            outlined
+                                            readonly
+                                            ></v-text-field>            
+                                        </v-col>
+                                        <v-col cols="12"> 
+                                            <v-text-field
+                                            v-model="form.Ingreso"
+                                            label="Datos Ingreso"
+                                            hide-details="auto"
+                                            dense
+                                            outlined
+                                            readonly
+                                            ></v-text-field>            
+                                        </v-col>
+                                        <v-col cols="12"> 
+                                            <v-text-field
+                                            v-model="form.Financiamiento"
+                                            label="Financiamineto"
+                                            hide-details="auto"
+                                            dense
+                                            outlined 
+                                            readonly
+                                            ></v-text-field>            
+                                        </v-col>
+                                    </v-row>
+                                </v-card-text>
+                            </v-card>
+                        </v-col>
+                        <v-col cols="12">
+                            <v-card>
+                                <v-card-subtitle class="pt-2 pb-2 d-flex white--text" dark style="background-color: #144c6f">
+                                    Paciente que se asignará la cuenta
+                                </v-card-subtitle>
+                                <v-divider class="ma-0"></v-divider>
+                                <v-card-text>
+                                    <v-row>
+                                        <v-col cols="12"> 
+                                            <v-text-field
+                                            :loading="loading2"
+                                            @keyup.enter="getPacienteAsignar()"
+                                            @input="changeHistoria()"
+                                            v-model="form.NroHistoriaClinica"
+                                            label="N° Historia Clínica"
+                                            hide-details="auto"
+                                            dense clearable
+                                            outlined
+                                            :error="form.errors.has('NroHistoriaClinica')"
+                                            :error-messages="form.errors.get('NroHistoriaClinica')" 
+                                            ></v-text-field>            
+                                        </v-col>
+                                        <v-col cols="12"> 
+                                            <v-text-field
+                                            v-model="form.PacienteAsignado"
+                                            label="Apellidos y Nombre"
+                                            hide-details="auto"
+                                            dense
+                                            outlined
+                                            readonly
+                                            ></v-text-field>            
+                                        </v-col>
+                                    </v-row>
+                                </v-card-text>
+                            </v-card>
+                        </v-col>
+                    </v-row>
                 </v-card-text>
-                
+                <v-card-actions>
+                    <v-spacer></v-spacer>
+                    <v-btn @click="onSubmit()" color="primary" dark >
+                        Aceptar
+                    </v-btn>
+                </v-card-actions>
             </v-card>
-
         </v-col>
-        
     </v-row>
 </template>
 
