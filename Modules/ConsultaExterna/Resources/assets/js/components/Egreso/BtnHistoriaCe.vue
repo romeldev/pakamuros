@@ -1,8 +1,8 @@
 <template>
     <v-card outlined>
         <v-card-subtitle class="d-flex py-2">
-            <v-icon left>{{ icon }}</v-icon>
-            <label class="pt-1">
+            <v-icon left @click="onReport">{{ icon }}</v-icon>
+            <label class="pt-1" @click="onReport">
                 <span class="font-weight-bold">{{ title }}</span>
 
                 <span

@@ -102,7 +102,7 @@
                 </v-row>
             </v-card-text>
             <v-card-actions>
-                <BtnFormatoCe />
+                <!-- <BtnFormatoCe /> -->
                 <v-spacer></v-spacer>
                 <v-btn
                     @click="onDelete()"

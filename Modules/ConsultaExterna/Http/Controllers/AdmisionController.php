@@ -30,7 +30,7 @@ class AdmisionController extends Controller
         DB::connection('sigh')->beginTransaction();
         try {
             $admision = (new Admision())->saveAdmision($request);
-
+            // dd($admision);
             $cita = $admision->Cita->load('Atencion.Cuenta');
             CitaAsignadaJob::dispatch($cita->IdCita);
             $a = Auditoria::Agregar( auth()->id(), Auditoria::AGREGAR, $cita->IdCita, $cita->getTable(), deviceName(), $cita->toArray() );

@@ -144,8 +144,6 @@ class Admision extends Atencion
         // 5. guardar solicitud historia
         $this->saveSolicitudHistoria2($request);
 
-        // 6. guardar facturacion
-        $this->saveOrdenServicio();
 
         // 7. guardar programacion
         $this->saveProgramacion();
@@ -155,6 +153,9 @@ class Admision extends Atencion
 
         // orden interna y externa
         $this->saveAtencionVinculada($request);
+
+        // 6. guardar facturacion
+        $this->saveOrdenServicio();
 
         // citar refcon
         $this->citarRefcon($request);
@@ -280,45 +281,97 @@ class Admision extends Atencion
     public function saveOrdenServicio()
     {
         $generaPago = $this->TipoFinanciamiento->GeneraPago == 1;
+        $esPacienteNuevo = Atencion::where('IdPaciente', $this->IdPaciente)
+            ->where('IdEstadoAtencion', '<>', 0)
+            ->where('IdAtencion', '<>', $this->IdAtencion)
+            ->count() == 0;
 
-        $esPacienteNuevo = Atencion::where('IdPaciente', $this->IdPaciente)->where('IdEstadoAtencion', '<>', 0)->where('IdAtencion', '<>', $this->IdAtencion)->count()===0;
-        // TODO: simular que siempre es un paciente nuevo
-        // $esPacienteNuevo = true;
+        // =================================================================
+        // NUEVA LÓGICA PARA FINANCIAMIENTO PARTICULAR (IdTipoFinanciamiento=1)
+        // =================================================================
+        $productos = [];
+        
+        if ($this->IdTipoFinanciamiento == 1) {
+            // 1. Obtener todos los procedimientos de la admisión
+            $procedimientos = AdmisionProcedimiento::where('IdAtencion', $this->IdAtencion)->get();
+            // dd($procedimientos);
+            // 2. Calcular precios por cada procedimiento
+            foreach ($procedimientos as $proc) {
+                $precio = CatalogoServicioHosp::where('IdProducto', $proc->IdProducto)
+                    ->where('IdTipoFinanciamiento', $this->IdTipoFinanciamiento)
+                    ->first()->PrecioUnitario ?? 0;
 
-        // dd([
-        //     'generaPago' => $generaPago,
-        //     'esPacienteNuevo' => $esPacienteNuevo,
-        // ]);
-
-        $IdProductoConsulta = $this->Cita->IdProducto;
-        $PrecioConsulta = CatalogoServicioHosp::where('IdProducto', $IdProductoConsulta)
-            ->where('IdTipoFinanciamiento', $this->IdTipoFinanciamiento)
-            ->first()->PrecioUnitario?? 0;
-
-        $productos[] = [
-            'IdProducto' => $IdProductoConsulta,
-            'Precio' => $PrecioConsulta,
-            'IdTipoFinanciamiento' => $this->IdTipoFinanciamiento,
-            'IdFuenteFinanciamiento' => $this->idFuenteFinanciamiento,
-        ];
-
-        if($esPacienteNuevo) {
-            $historia = HistoriaClinica::where('IdPaciente',$this->IdPaciente)->first();
-            if(empty($historia->FechaPago)){ // verifica si tiene fecha de pago (migraciones)
-
-                $IdProductoFolder = Parametro::find(17)->ValorInt; // Producto apertura de historia
-                $PrecioFolder = CatalogoServicioHosp::where('IdProducto', $IdProductoFolder)->where('IdTipoFinanciamiento', $this->IdTipoFinanciamiento)->first()->PrecioUnitario?? 0;
                 $productos[] = [
-                    'IdProducto' => $IdProductoFolder,
-                    'Precio' => $PrecioFolder,
+                    'IdProducto' => $proc->IdProducto,
+                    'Precio' => $precio,
+                    'Cantidad' => $proc->CantidadSolicitada,
                     'IdTipoFinanciamiento' => $this->IdTipoFinanciamiento,
                     'IdFuenteFinanciamiento' => $this->idFuenteFinanciamiento,
                 ];
             }
+
+            // 3. Agregar apertura de historia si es paciente nuevo
+            if ($esPacienteNuevo) {
+                $historia = HistoriaClinica::where('IdPaciente', $this->IdPaciente)->first();
+                if (empty($historia->FechaPago)) {
+                    $IdProductoFolder = Parametro::find(17)->ValorInt;
+                    $precioFolder = CatalogoServicioHosp::where('IdProducto', $IdProductoFolder)
+                        ->where('IdTipoFinanciamiento', $this->IdTipoFinanciamiento)
+                        ->first()->PrecioUnitario ?? 0;
+                    
+                    $productos[] = [
+                        'IdProducto' => $IdProductoFolder,
+                        'Precio' => $precioFolder,
+                        'Cantidad' => 1,
+                        'IdTipoFinanciamiento' => $this->IdTipoFinanciamiento,
+                        'IdFuenteFinanciamiento' => $this->idFuenteFinanciamiento,
+                    ];
+                }
+            }
+        } 
+        // =================================================================
+        // LÓGICA ORIGINAL PARA OTROS FINANCIAMIENTOS
+        // =================================================================
+        else {
+            $IdProductoConsulta = $this->Cita->IdProducto;
+            $PrecioConsulta = CatalogoServicioHosp::where('IdProducto', $IdProductoConsulta)
+                ->where('IdTipoFinanciamiento', $this->IdTipoFinanciamiento)
+                ->first()->PrecioUnitario ?? 0;
+
+            $productos = [
+                [
+                    'IdProducto' => $IdProductoConsulta,
+                    'Precio' => $PrecioConsulta,
+                    'Cantidad' => 1,
+                    'IdTipoFinanciamiento' => $this->IdTipoFinanciamiento,
+                    'IdFuenteFinanciamiento' => $this->idFuenteFinanciamiento,
+                ]
+            ];
+
+            if ($esPacienteNuevo) {
+                $historia = HistoriaClinica::where('IdPaciente', $this->IdPaciente)->first();
+                if (empty($historia->FechaPago)) {
+                    $IdProductoFolder = Parametro::find(17)->ValorInt;
+                    $PrecioFolder = CatalogoServicioHosp::where('IdProducto', $IdProductoFolder)
+                        ->where('IdTipoFinanciamiento', $this->IdTipoFinanciamiento)
+                        ->first()->PrecioUnitario ?? 0;
+                    
+                    $productos[] = [
+                        'IdProducto' => $IdProductoFolder,
+                        'Precio' => $PrecioFolder,
+                        'Cantidad' => 1,
+                        'IdTipoFinanciamiento' => $this->IdTipoFinanciamiento,
+                        'IdFuenteFinanciamiento' => $this->idFuenteFinanciamiento,
+                    ];
+                }
+            }
         }
 
+        // =================================================================
+        // CREACIÓN DE ORDEN DE SERVICIO (COMÚN PARA AMBOS CASOS)
+        // =================================================================
         $ordenServicio = $this->OrdenServicioAdmisionCe;
-        if($ordenServicio->IdOrden===null) {
+        if ($ordenServicio->IdOrden === null) {
             $ordenServicio->IdUsuario = auth()->id();
             $ordenServicio->IdUsuarioDespacho = auth()->id();
             $ordenServicio->FechaCreacion = now();
@@ -331,93 +384,86 @@ class Admision extends Atencion
         $ordenServicio->idFuenteFinanciamiento = $this->idFuenteFinanciamiento;
         $ordenServicio->save();
 
-        if($this->beforeIdTipoFinanciamiento!==null && $this->beforeIdTipoFinanciamiento!==$this->IdTipoFinanciamiento) {
+        if ($this->beforeIdTipoFinanciamiento !== null && 
+            $this->beforeIdTipoFinanciamiento !== $this->IdTipoFinanciamiento) {
             dd('ha cambiado de financiamiento');
         }
 
-        if($generaPago) {
-
-            // Se crea un solo despacho para todos los productos
-            $servicioDespacho = ServicioDespacho::firstWhere([
-                'idOrden' => $ordenServicio->IdOrden,
-                'IdProducto' => $IdProductoConsulta,
-            ])?? ServicioDespacho::create([
-                'idOrden' => $ordenServicio->IdOrden,
-                'IdProducto' => $IdProductoConsulta,
-                'Cantidad' => 1,
-                'Precio' => $PrecioConsulta,
-                'Total' => $PrecioConsulta,
-            ]);
-
-
+        // =================================================================
+        // LÓGICA DE PAGOS/FINANCIAMIENTO (ACTUALIZADA)
+        // =================================================================
+        if ($generaPago) {
             // Cabecera de la orden de pago
             $ordenPago = OrdenServicioPago::firstWhere([
                 'idOrden' => $ordenServicio->IdOrden,
-            ])?? OrdenServicioPago::create([
+            ]) ?? OrdenServicioPago::create([
                 'idOrden' => $ordenServicio->IdOrden,
                 'FechaCreacion' => now(),
-                'IdEstadoFacturacion' => EstadoFacturacion::ATENDIDO,   //'Registrado
+                'IdEstadoFacturacion' => EstadoFacturacion::ATENDIDO,
                 'IdUsuario' => auth()->id(),
                 'ImporteExonerado' => 0,
             ]);
 
-            foreach($productos as $key => $producto)
-            {
-                ServicioPago::firstWhere([
-                    'idOrdenPago' => $ordenPago->idOrdenPago,
-                    'idProducto' => $producto['IdProducto'],
-                ])?? ServicioPago::create([
-                    'idOrdenPago' => $ordenPago->idOrdenPago,
-                    'idProducto' => $producto['IdProducto'],
-                    'Cantidad' => 1,
-                    'Precio' => $producto['Precio'],
-                    'Total' => $producto['Precio'],
-                ]);
-            }
-            // dd('ordenPago', $ordenPago->serviciosPago->toArray());
-        }else {
-            // se crean despachos por cada producto
-            foreach($productos as $key => $producto)
-            {
-                $despacho = ServicioDespacho::updateOrCreate([
-                    'idOrden' => $ordenServicio->IdOrden,
-                    'IdProducto' => $producto['IdProducto'],
-                ], [
-                    'Cantidad' => 1,
-                    'Precio' => $producto['Precio'],
-                    'Total' => $producto['Precio'],
-                ]);
+            // Crear despachos y pagos para cada producto
+            foreach ($productos as $producto) {
+                $servicioDespacho = ServicioDespacho::updateOrCreate(
+                    [
+                        'idOrden' => $ordenServicio->IdOrden,
+                        'IdProducto' => $producto['IdProducto'],
+                    ],
+                    [
+                        'Cantidad' => $producto['Cantidad'],
+                        'Precio' => $producto['Precio'],
+                        'Total' => $producto['Precio'] * $producto['Cantidad'],
+                    ]
+                );
 
-                ServicioFinanciamiento::firstWhere([
-                    'idOrden' => $despacho->idOrden,
-                    'idProducto' => $despacho->IdProducto,
-                    'IdTipoFinanciamiento' => $producto['IdTipoFinanciamiento'],
-                ])?? ServicioFinanciamiento::create([
-                    'idOrden' => $despacho->idOrden,
-                    'idProducto' => $despacho->IdProducto,
-                    'IdTipoFinanciamiento' => $producto['IdTipoFinanciamiento'],
-                    'idFuenteFinanciamiento' => $producto['IdFuenteFinanciamiento'],
-                    'CantidadFinanciada' => $despacho->Cantidad,
-                    'PrecioFinanciado' => $despacho->Precio,
-                    'TotalFinanciado' => $despacho->Total,
-                    'FechaAutoriza' => now(),
-                    'IdUsuarioAutoriza' => auth()->id(),
-                    'IdEstadoFacturacion' => EstadoFacturacion::ATENDIDO,
-                ]);
+                ServicioPago::updateOrCreate(
+                    [
+                        'idOrdenPago' => $ordenPago->idOrdenPago,
+                        'idProducto' => $producto['IdProducto'],
+                    ],
+                    [
+                        'Cantidad' => $producto['Cantidad'],
+                        'Precio' => $producto['Precio'],
+                        'Total' => $producto['Precio'] * $producto['Cantidad'],
+                    ]
+                );
+            }
+        } else {
+            // Lógica para financiamiento (no genera pago directo)
+            foreach ($productos as $producto) {
+                $despacho = ServicioDespacho::updateOrCreate(
+                    [
+                        'idOrden' => $ordenServicio->IdOrden,
+                        'IdProducto' => $producto['IdProducto'],
+                    ],
+                    [
+                        'Cantidad' => $producto['Cantidad'],
+                        'Precio' => $producto['Precio'],
+                        'Total' => $producto['Precio'] * $producto['Cantidad'],
+                    ]
+                );
+
+                ServicioFinanciamiento::updateOrCreate(
+                    [
+                        'idOrden' => $despacho->idOrden,
+                        'idProducto' => $despacho->IdProducto,
+                        'IdTipoFinanciamiento' => $producto['IdTipoFinanciamiento'],
+                    ],
+                    [
+                        'idFuenteFinanciamiento' => $producto['IdFuenteFinanciamiento'],
+                        'CantidadFinanciada' => $despacho->Cantidad,
+                        'PrecioFinanciado' => $despacho->Precio,
+                        'TotalFinanciado' => $despacho->Total,
+                        'FechaAutoriza' => now(),
+                        'IdUsuarioAutoriza' => auth()->id(),
+                        'IdEstadoFacturacion' => EstadoFacturacion::ATENDIDO,
+                    ]
+                );
             }
         }
-
-        // $admision = $this->load([
-        //     'cuenta',
-        //     'datosAdicionales',
-        //     'cita',
-        //     'solicitudHistoria',
-        //     'ordenesServicio.serviciosDespacho.serviciosFinanciamiento',
-        //     'ordenesServicio.ordenesServicioPago.serviciosPago',
-        // ]);
-        // dd('admision', $admision->toArray());
     }
-
     public function saveDespachoFinanciado($IdOrden, $productos)
     {
         foreach($productos as $key => $producto)
