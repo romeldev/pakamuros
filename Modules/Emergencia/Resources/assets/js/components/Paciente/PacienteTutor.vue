@@ -1,6 +1,6 @@
 <template>
     <v-card outlined>
-        <v-tabs v-model="tab">
+        <v-tabs dense v-model="tab" dark background-color="#144c6f" class="white--text">
             <v-tab href="#tab-madre">
                 Madre
             </v-tab>
