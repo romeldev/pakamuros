@@ -15,10 +15,12 @@ class AddPrecioSaldoToFarmMovimientoDetalleTable extends Migration
     public function up()
     {
         //add raw column type money to farmMovimientoDetalle table nullable
-        DB::connection('sigh')->statement('ALTER TABLE farmMovimientoDetalle ADD PrecioSaldo MONEY NULL, ADD TotalSaldo MONEY NULL');
+        DB::connection('sigh')->statement('ALTER TABLE farmMovimientoDetalle ADD PrecioSaldo MONEY NULL');
+        DB::connection('sigh')->statement('ALTER TABLE farmMovimientoDetalle ADD TotalSaldo MONEY NULL');
         DB::connection('sigh')->table('farmMovimientoDetalle')
             ->update(['PrecioSaldo' => DB::raw('Precio'), 'TotalSaldo' => DB::raw('Total')]);
-        DB::connection('sigh')->statement('ALTER TABLE farmMovimientoDetalle ALTER COLUMN PrecioSaldo MONEY NOT NULL, ALTER COLUMN TotalSaldo MONEY NOT NULL');
+        DB::connection('sigh')->statement('ALTER TABLE farmMovimientoDetalle ALTER COLUMN PrecioSaldo MONEY NOT NULL');
+        DB::connection('sigh')->statement('ALTER TABLE farmMovimientoDetalle ALTER COLUMN TotalSaldo MONEY NOT NULL');
     }
 
     /**
