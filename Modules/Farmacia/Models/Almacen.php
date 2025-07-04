@@ -3,13 +3,12 @@
 namespace Modules\Farmacia\Models;
 
 use App\Models\ModelSIGH;
-use App\SIGH\Models\Maestra\TipoSubsector;
 
 /*El servio es un alias vinculado a la tabla especialidades */
 
 class Almacen  extends ModelSIGH
 {
-    protected $table = 'farmAlmacen';
+    protected $table = 'SIGH.dbo.farmAlmacen';
     protected $primaryKey = 'idAlmacen';
 
     protected $fillable = [
@@ -40,6 +39,13 @@ class Almacen  extends ModelSIGH
                 'esFarmacia'    => $item->esFarmacia,
             ];
         });
+    }
+
+    public function hConfig()
+    {
+        return $this->hasOne(HFarmaciaConfig::class, 'valorInt', 'idAlmacen')
+            ->where('tipo', 'int')
+            ->withDefault();
     }
 
     public function tipoLocal()

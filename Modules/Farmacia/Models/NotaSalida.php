@@ -123,6 +123,5 @@ class NotaSalida extends MovSalida
         //anular la nota de ingreso
         $notaIngreso = $mov->notaIngreso;
         $notaIngreso = $notaIngreso->anular($newData);
-
     }
 }

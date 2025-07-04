@@ -4,14 +4,11 @@ namespace Modules\Farmacia\Models;
 
 use App\Models\ModelSIGH;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
-use App\Traits\HasCompositePrimaryKey;
 
 class FarmPreVentaDetalle extends ModelSIGH
 {
-    use HasCompositePrimaryKey;
     protected $table = 'farmPreVentaDetalle';
-    protected $primaryKey = ['idPreventa', 'idProducto'];
-    public $incrementing = false;
+    protected $primaryKey = 'IdPreVentaDetalle';
 
     protected $fillable = [
         'idPreventa',  //PK
@@ -20,6 +17,10 @@ class FarmPreVentaDetalle extends ModelSIGH
         'Cantidad',
         'Precio',
         'Importe',
+        //add
+        'Lote',
+        'FechaVencimiento',
+        'RegistroSanitario',
     ];
 
     protected $casts = [
@@ -29,10 +30,16 @@ class FarmPreVentaDetalle extends ModelSIGH
         'Cantidad' => 'integer',
         'Precio' => 'float',
         'Importe' => 'float',
+        'FechaVencimiento' => 'date',
     ];
 
     public function bien()
     {
         return $this->belongsTo(CatalogoBienInsumo::class, 'idProducto', 'IdProducto');
+    }
+
+    public function saldoDetallado()
+    {
+        return $this->hasMany(SaldoDetallado::class, 'idProducto', 'idProducto');
     }
 }

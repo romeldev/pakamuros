@@ -28,6 +28,10 @@ class FarmPreVentaDetalleResource extends JsonResource
             'Codigo' => $bien->Codigo,
             'Nombre' => $bien->Nombre,
             'saldos' => $bien->saldos,
+            //ADD
+            'RegistroSanitario' => $this->RegistroSanitario,
+            'Lote'              => $this->Lote,
+            'FechaVencimiento'  => optional($this->FechaVencimiento)->format('Y-m-d'),
         ];
     }
 }

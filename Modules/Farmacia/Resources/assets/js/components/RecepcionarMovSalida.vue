@@ -48,13 +48,7 @@
             >
               <template #append>
                 <v-icon v-if="isNull(form.MovNumero)">mdi-magnify</v-icon>
-                <v-btn
-                  v-else
-                  icon
-                  color="error"
-                  @click="clear()"
-                  tabindex="-1"
-                >
+                <v-btn v-else icon color="error" @click="clear()" tabindex="-1">
                   <v-icon>mdi-close</v-icon>
                 </v-btn>
               </template>
@@ -117,7 +111,12 @@
       </v-card-text>
       <v-card-actions>
         <v-spacer></v-spacer>
-        <v-btn color="success" @click="save()" :loading="form.busy">
+        <v-btn
+          v-if="!isNull(form.MovNumero)"
+          color="success"
+          @click="save()"
+          :loading="form.busy"
+        >
           Recepcionar
         </v-btn>
       </v-card-actions>

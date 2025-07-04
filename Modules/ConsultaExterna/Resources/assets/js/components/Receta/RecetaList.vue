@@ -49,7 +49,7 @@
                                     <v-list-item-action>
                                         <div>
                                             <v-chip outlined x-small> DX: {{ diagnostico(detalle.IdDiagnostico).Codigo }}</v-chip>
-    
+
                                             <!-- <v-btn small icon color="warning" title="Receta especial estupefacientes y psicotropicos" @click="goRecetaPsico(item.IdReceta, detalle.IdItem)">
                                                 <v-icon>mdi-file-certificate-outline</v-icon>
                                             </v-btn> -->

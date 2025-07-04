@@ -17,6 +17,7 @@ class FarmMovimientoDetalle extends ModelSIGH
     public $incrementing    = false;
     public $timestamps      = false;
     protected $primaryKey   = ['MovNumero', 'MovTipo', 'idProducto', 'Lote', 'FechaVencimiento', 'IdTipoSalidaBienInsumo'];
+    protected $appends        = ['IdProducto', "Codigo"];
     protected $dates        = ["FechaVencimiento"];
 
     protected $fillable = [
@@ -31,7 +32,9 @@ class FarmMovimientoDetalle extends ModelSIGH
         'Precio',
         'Total',
         'RegistroSanitario',
-        'DocumentoNumero'
+        'DocumentoNumero',
+        'PrecioSaldo',
+        'TotalSaldo',
     ];
 
     protected $casts = [
@@ -45,9 +48,20 @@ class FarmMovimientoDetalle extends ModelSIGH
         'Precio' => 'float',
         'Total' => 'float',
         'RegistroSanitario' => 'string',
-        'DocumentoNumero' => 'string'
+        'DocumentoNumero' => 'string',
+        'PrecioSaldo' => 'float',
+        'TotalSaldo' => 'float',
     ];
 
+    public function getIdProductoAttribute()
+    {
+        return $this->attributes['idProducto'];
+    }
+
+    public function getCodigoAttribute()
+    {
+        return $this->insumo ? $this->insumo->Codigo : null;
+    }
 
     public function movimiento()
     {
@@ -118,6 +132,10 @@ class FarmMovimientoDetalle extends ModelSIGH
         $movVtaDet->cantidad = $this->Cantidad;
         $movVtaDet->precio = $this->Precio;
         $movVtaDet->total = $this->Total;
+        //
+        $movVtaDet->RegistroSanitario = $this->RegistroSanitario;
+        $movVtaDet->FechaVencimiento = $this->FechaVencimiento;
+        $movVtaDet->Lote = $this->Lote;
         $movVtaDet->save();
         return $movVtaDet;
     }
@@ -125,18 +143,19 @@ class FarmMovimientoDetalle extends ModelSIGH
     public static function storeIngreso($data)
     {
         $farmMovDet = new FarmMovimientoDetalle();
-        $farmMovDet->MovNumero      = $data['MovNumero'];
-        $farmMovDet->MovTipo        = 'E';
-        $farmMovDet->idProducto     = $data['IdProducto'];
-        $farmMovDet->Lote             = $data['Lote'];
-        $farmMovDet->FechaVencimiento = $data['FechaVencimiento'];
+        $farmMovDet->MovNumero              = $data['MovNumero'];
+        $farmMovDet->MovTipo                = 'E';
+        $farmMovDet->idProducto             = $data['IdProducto'];
+        $farmMovDet->Lote                   = $data['Lote'];
+        $farmMovDet->FechaVencimiento       = $data['FechaVencimiento'];
         $farmMovDet->IdTipoSalidaBienInsumo = $data['IdTipoSalidaBienInsumo'];
-        $farmMovDet->Cantidad        = $data['Cantidad'];
-        $farmMovDet->Precio           = $data['Precio'];
-        $farmMovDet->Total            = $data['Total'];
-        $farmMovDet->RegistroSanitario = $data['RegistroSanitario'];
-        $farmMovDet->DocumentoNumero = needle($data)->DocumentoNumero;
-        $farmMovDet->Item            = $data['Item'];
+        $farmMovDet->Cantidad               = $data['Cantidad'];
+        $farmMovDet->Precio                 = $data['Precio'];
+        $farmMovDet->PrecioSaldo            = $data['Precio'];
+        $farmMovDet->Total                  = $data['Total'];
+        $farmMovDet->RegistroSanitario      = $data['RegistroSanitario'];
+        $farmMovDet->DocumentoNumero        = needle($data)->DocumentoNumero;
+        $farmMovDet->Item                   = $data['Item'];
         $farmMovDet->save();
         $fechaVencimiento = Carbon::parse($data['FechaVencimiento']);
         Saldo::actualizaSaldosPorProducto(

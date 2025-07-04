@@ -10,6 +10,7 @@ class RegistroSanitario extends ModelSIGH
 {
     protected $table        = 'FarmRegistrosSanitarios';
     public $timestamps = true;
+    const SIN_REGISTRO = 'SINREG';
 
     protected $fillable = [
         'Producto',
@@ -81,7 +82,6 @@ class RegistroSanitario extends ModelSIGH
                 throw new \Exception($resp->error, 1);
             }
             $json = json_decode($resp->output, true);
-
             // Verificar que la respuesta sea un array con al menos un elemento
             if (is_array($json) && count($json) > 0) {
                 // Tomar el primer registro de la respuesta

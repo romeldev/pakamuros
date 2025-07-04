@@ -5,27 +5,28 @@ namespace Modules\Farmacia\Models;
 use App\Models\ModelSIGH;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumoHosp;
-use App\Traits\HasCompositePrimaryKey;
 use Awobaz\Compoships\Compoships;
-use Modules\Caja\Models\FactBienPago;
 use Modules\Caja\Models\FactBienPagoView;
 use Modules\Caja\Models\FactOrdenBien;
 use Modules\Facturacion\Models\FacturacionBienFinanciamiento;
 
 class FarmMovimientoVentaDetalle extends ModelSIGH
 {
-    use Compoships, HasCompositePrimaryKey;
+    use Compoships;
     protected $table        = "farmMovimientoVentasDetalle";
-    protected $primaryKey   = ['MovNumero', 'MovTipo', 'idProducto'];
-    public $incrementing    = false;
+    protected $primaryKey   = "IdMovVentaDetalle";
 
     protected $fillable = [
-        'MovNumero',
-        'MovTipo',
-        'idProducto',
+        'MovNumero', //pk
+        'MovTipo', //pk
+        'idProducto', //pk
         'cantidad',
         'precio',
-        'total'
+        'total',
+        //
+        'RegistroSanitario',
+        'Lote',
+        'FechaVencimiento',
     ];
 
     protected $casts = [
@@ -35,6 +36,7 @@ class FarmMovimientoVentaDetalle extends ModelSIGH
         'cantidad' => 'integer',
         'precio' => 'float',
         'total' => 'float',
+        'FechaVencimiento' => 'date',
     ];
 
     public function bien()

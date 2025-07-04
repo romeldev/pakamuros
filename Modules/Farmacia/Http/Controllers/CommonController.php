@@ -46,6 +46,7 @@ use Modules\Farmacia\Http\Resources\MedicamentoStockResource;
 use Modules\Common\Http\Resources\FactCatalogoProductoResource;
 use Modules\Farmacia\Http\Resources\InventarioCabeceraResource;
 use Modules\Common\Http\Resources\FactCatalogoBienInsumoResource;
+use Modules\Farmacia\Http\Resources\CatalogoMedicamentoLoteResource;
 use Modules\Farmacia\Http\Resources\CatalogoMedicamentoResource;
 use Modules\Farmacia\Http\Resources\CatalogoPaqueteMedicamentoResource;
 
@@ -1022,12 +1023,13 @@ class CommonController extends Controller
         dd($news);
     }
 
-    public function catalogoMedicamentos(Request $request)
+    public function catalogoMedicamentosLotes(Request $request)
     {
         $validator = Validator::make($request->all(), [
             'IdPuntoCarga' => 'required|integer',
             'IdFarmacia' => 'required|integer',
             'IdTipoFinanciamiento' => 'required|integer',
+            'Cantidad' => 'required|integer',
         ]);
         if ($validator->fails()) return response()->json($validator->errors(), 422);
 
@@ -1046,8 +1048,8 @@ class CommonController extends Controller
                 }
             })
             ->when($buscarSinStock === false, function ($q) use ($IdFarmacias, $SaldoComparador) {
-                return $q->whereHas('Saldos', function ($query) use ($IdFarmacias, $SaldoComparador) {
-                    return $query->where('cantidad', $SaldoComparador, 0)->whereHas('almacen', function ($query) use ($IdFarmacias) {
+                return $q->whereHas('SaldosDetallados', function ($query) use ($IdFarmacias, $SaldoComparador) {
+                    return $query->where('Cantidad', $SaldoComparador, 0)->whereHas('almacen', function ($query) use ($IdFarmacias) {
                         return $query->where([
                             'idTipoLocales' => 'F',
                         ])
@@ -1055,13 +1057,14 @@ class CommonController extends Controller
                     });
                 });
             })
-            ->with(['Saldos' => function ($query) use ($IdFarmacias, $SaldoComparador) {
-                return $query->where('cantidad', $SaldoComparador, 0)->whereHas('almacen', function ($query) use ($IdFarmacias) {
-                    return $query->where([
-                        'idTipoLocales' => 'F',
-                    ])
-                        ->whereIn('idAlmacen', $IdFarmacias);
-                });
+            ->with(['SaldosDetallados' => function ($query) use ($IdFarmacias) {
+                return $query->where('Cantidad', '>', 0)
+                    ->whereHas('almacen', function ($query) use ($IdFarmacias) {
+                        return $query->where([
+                            'idTipoLocales' => 'F',
+                        ])
+                            ->whereIn('idAlmacen', $IdFarmacias);
+                    });
             }])
             ->whereHas('Precios', function ($query) use ($request) {
                 return $query->where('Activo', true)
@@ -1075,7 +1078,7 @@ class CommonController extends Controller
             ->paginate($request->itemsPerPage ?? 10);
 
 
-        return CatalogoMedicamentoResource::collection($data);
+        return CatalogoMedicamentoLoteResource::collection($data);
     }
 
 

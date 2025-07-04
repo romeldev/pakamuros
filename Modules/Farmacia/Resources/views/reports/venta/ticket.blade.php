@@ -70,7 +70,7 @@
             @foreach ($venta->detalles as $detalle)
                 <tr>
                     <td class="style-detalles align-top text-left custom-text" width="18%">({{ $detalle->bien->Codigo }})</td>
-                    <td class="style-detalles text-left">{{ $detalle->bien->Nombre }}</td>
+                    <td class="style-detalles text-left">{{ $detalle->bien->Nombre }} Lote: {{ $detalle->Lote }}</td>
                     <td class="style-detalles align-top text-center custom-text">{{ $detalle->cantidad }}</td>
                     <td class="style-detalles align-top text-center custom-text">{{ formatMoney($detalle->precio) }}</td>
                     <td class="style-detalles  align-top text-right custom-text">{{ formatMoney($detalle->total) }}</td>

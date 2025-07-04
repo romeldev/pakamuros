@@ -36,6 +36,9 @@ class PreventaDetalleResource extends JsonResource
             'Precio'        => $this->Precio,
             'Total'         => $this->Importe,
             'Item'          => $this->item,
+            'Lote'          => $this->Lote,
+            'FechaVencimiento' => optional($this->FechaVencimiento)->format('Y-m-d'),
+            'RegistroSanitario' => $this->RegistroSanitario,
         ];
     }
 }

@@ -131,8 +131,9 @@ class Venta extends ModelSIGH
         return $this->belongsTo(Diagnostico::class, 'idDiagnostico', 'IdDiagnostico');
     }
 
-    public function servicioPaciente(){ //all
-        return $this->belongsTo(Servicio::class, 'IdServicioPaciente','IdServicio');
+    public function servicioPaciente()
+    { //all
+        return $this->belongsTo(Servicio::class, 'IdServicioPaciente', 'IdServicio');
     }
 
     public function saveData($request): Venta
@@ -173,6 +174,10 @@ class Venta extends ModelSIGH
                 'cantidad' => $detalle['Cantidad'],
                 'precio' => $detalle['Precio'],
                 'total' => $detalle['Total'],
+                //
+                'Lote' => $detalle['Lote'],
+                'FechaVencimiento' => $detalle['FechaVencimiento'],
+                'RegistroSanitario' => $detalle['RegistroSanitario'],
             ]);
         }
         $this->detalles()->saveMany($many);
@@ -200,7 +205,10 @@ class Venta extends ModelSIGH
                 'TotalFinanciado' => round(($detalle['Cantidad'] * $producto->PrecioUnitario), 2),
                 'FechaAutoriza' => $fechaCreacion,
                 'IdUsuarioAutoriza' => auth()->id(),
-
+                //
+                'Lote' => $detalle['Lote'],
+                'FechaVencimiento' => $detalle['FechaVencimiento'],
+                'RegistroSanitario' => $detalle['RegistroSanitario'],
             ]);
         }
         $this->FactBienesFinanciamientos()->saveMany($many);
@@ -242,7 +250,8 @@ class Venta extends ModelSIGH
         $farmMovVta->saveData($request);
 
         /**graba tabla farmMovimientosDetalle,farmSaldo,farmSaldoDetalle */
-        $farmMov->storeMSDetalles($detalles, $param220);
+        $msDetalles = $farmMov->storeMSDetalles($detalles, $param220);
+        // dd($msDetalles[0]->toArray(), $detalles[1]);
 
         $request['GeneraPago'] = $tipoFinanciamiento->GeneraReciboPago;
         $request['EsPlanAtencion'] = false;
@@ -265,15 +274,15 @@ class Venta extends ModelSIGH
         }
 
         /*graba tabla farmMovimientosVentasDetalle, FacturacionBienesFinanciamientos */
-        $farmMovVta->storeVentaDetalles($detalles);
+        $farmMovVta->storeVentaDetalles($msDetalles);
 
         if (!$request['GeneraPago'] && $request['EsPlanAtencion']) {
-            $farmMovVta->storeFactBienesFinanciamientos($detalles);
+            $farmMovVta->storeFactBienesFinanciamientos($msDetalles);
         }
 
         /*graba tabla FacturacionBienesPagos ,solo si idtipofinanciamiento=5 (cred.hospit) */
         if ($request['GeneraPago'] && $request['EsPlanAtencion']) {
-            $ordenBien->storeVentaDetalles($detalles);
+            $ordenBien->saveDetalles($msDetalles);
         }
 
         /** Receta automatica debb-03/04/2012 */

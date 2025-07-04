@@ -70,6 +70,7 @@ class Kernel extends HttpKernel
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
         'watch.logs' => WatchLogs::class,
         'farm.input.request' => \Modules\Farmacia\Http\Middleware\InputRequest::class,
+        'caja.input.request' => \Modules\Caja\Http\Middleware\InputRequest::class,
         'pk.permissions' => \App\Http\Middleware\PkPermissions::class,
         'auth.firma' => \Modules\Firma\Http\Middleware\AuthFirma::class,
         'multi_auth' => \App\Http\Middleware\MultiAuth::class,

@@ -36,9 +36,8 @@
               v-if="isNull(value)"
               @click="clickClear()"
               icon
-              dark
               color="primary"
-              :disabled="readonly"
+              :disabled="readonly || disabled"
               tabindex="-1"
             >
               <v-icon size="20">mdi-magnify</v-icon>
@@ -46,7 +45,6 @@
             <v-btn
               v-else
               icon
-              dark
               color="error"
               @click="clickClear()"
               :disabled="readonly"

@@ -254,4 +254,8 @@ export default {
 .row-hover:hover {
   background-color: #e3f2fd;
 }
+
+.row-hover:hover {
+    background-color: #E3F2FD;
+}
 </style>

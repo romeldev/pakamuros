@@ -31,9 +31,16 @@ use Modules\Farmacia\Models\TipoDocumento;
 use App\Models\Parametros;
 use Modules\Caja\Models\ComprobanteDetalle;
 use Illuminate\Support\Collection;
+use Modules\Farmacia\Models\RegistroSanitario;
+use Illuminate\Validation\ValidationException;
 
 class DocumentController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware('caja.input.request:ventaFarm,api', ['only' => ['store']]);
+    }
+
     public function store(ComprobanteStoreRequest $request)
     {
         $totalDetalles = array_sum(array_column($request->detalles, 'Total'));
@@ -128,20 +135,8 @@ class DocumentController extends Controller
                 $farMov->idEstadoMovimiento = 1;
                 $farMov->LockWeb            = 1;
                 $farMov->save();
-                /* DETALLES */
-                $prod_ids = array_column($detalles, 'IdProducto');
-                $all_saldos = SaldoDetallado::whereProductoIn($prod_ids)
-                    ->whereAlmacen($request->idFarmacia)
-                    // ->WhereHasSaldo()
-                    ->lockForUpdate()
-                    ->get();
-                foreach ($detalles as &$detalle) {
-                    //find saldos
-                    $saldos = $all_saldos->where('idProducto', $detalle['IdProducto']);
-                    $detalle['saldos'] = $saldos;
-                }
                 //update bill details
-                // $billDetalles = $this->buildFarmBillDetails($detalles, $TipoDetalle);
+                $billDetalles = $this->buildFarmBillDetails($detalles, $TipoDetalle);
                 //farmPreVentaModificar
                 $farmPreventa = FarmPreVenta::lockForUpdate()->find($idPreventa);
                 $farmPreventa->idEstadoPreVenta = 2;
@@ -283,40 +278,56 @@ class DocumentController extends Controller
     private function storeDetailsFarm(array $detalles, $movNumero, $currentDateAlter, $documentoNumero = null)
     {
         $itemNumber = 1;
-        foreach ($detalles as $detalle) {
+        foreach ($detalles as $key => $detalle) {
             //farmMovimientoDetalleAgregar
-            $saldos = $detalle['saldos'];
+            $saldos = $detalle['DBSaldos'];
             $stock_total = $saldos->sum('Cantidad');
-            if ($stock_total < $detalle['Cantidad']) {
-                throw new \Exception("No hay suficiente stock del producto {$detalle['Codigo']}, stock actual {$stock_total}");
+            $CantPendiente = (int)$detalle['Cantidad'];
+            if ($stock_total < $CantPendiente) {
+                throw ValidationException::withMessages(["detalles.{$key}.Cantidad" => "Cantidad insuficiente en el lote: {$detalle['Lote']} | Stock: {$stock_total}"]);
             }
-            $cantOriginal = $detalle['Cantidad'];
+            $cantOriginal = $CantPendiente;
             $saldos = $saldos->where("Cantidad", ">", 0);
             foreach ($saldos as $saldo) {
                 $fechaVenc = $saldo->FechaVencimiento->format('d-m-Y H:i:s');
+                //farmMovimientoVentasDetalleAgregar
+                $farmMovVtaDet = new FarmMovimientoVentaDetalle();
+                $farmMovVtaDet->MovNumero           = $movNumero;
+                $farmMovVtaDet->MovTipo             = 'S';
+                $farmMovVtaDet->idProducto          = $detalle['IdProducto'];
+                $farmMovVtaDet->Lote                = $saldo->Lote;
+                $farmMovVtaDet->FechaVencimiento    = $fechaVenc;
+                $farmMovVtaDet->RegistroSanitario   = $saldo->RegistroSanitario ?? RegistroSanitario::SIN_REGISTRO;
+                $farmMovVtaDet->Precio              = $saldo->Precio;
+                // $farmMovVtaDet->precio = $detalle['Precio'];
+                // $farmMovVtaDet->cantidad = $cantOriginal;
+                // $farmMovVtaDet->total = $detalle['Total'];
+                // $farmMovVtaDet->save();
+
+                // dd($saldo, $fechaVenc);
                 $farmMovDet = new FarmMovimientoDetalle();
-                $farmMovDet->MovNumero      = $movNumero;
-                $farmMovDet->MovTipo        = 'S';
-                $farmMovDet->idProducto     = $detalle['IdProducto'];
-                $farmMovDet->Precio           = $detalle['Precio'];
-                $farmMovDet->Lote             = $saldo->Lote;
-                $farmMovDet->FechaVencimiento = $fechaVenc;
+                $farmMovDet->MovNumero              = $movNumero;
+                $farmMovDet->MovTipo                = 'S';
+                $farmMovDet->idProducto             = $detalle['IdProducto'];
+                $farmMovDet->Precio                 = $saldo->Precio;
+                $farmMovDet->PrecioSaldo            = $saldo->Precio;
+                $farmMovDet->Lote                   = $saldo->Lote;
+                $farmMovDet->FechaVencimiento       = $fechaVenc;
                 $farmMovDet->IdTipoSalidaBienInsumo = $saldo->IdTipoSalidaBienInsumo;
-                $farmMovDet->Item            = $itemNumber;
-                $farmMovDet->RegistroSanitario = $saldo->RegistroSanitario;
-                $farmMovDet->DocumentoNumero = $documentoNumero;
+                $farmMovDet->Item                   = $itemNumber;
+                $farmMovDet->RegistroSanitario      = $saldo->RegistroSanitario ?? RegistroSanitario::SIN_REGISTRO;
+                $farmMovDet->DocumentoNumero        = $documentoNumero;
                 $itemNumber++;
-                if ($saldo->Cantidad >= $detalle['Cantidad']) {
+                if ($saldo->Cantidad >= $CantPendiente) {
                     //FarmActualizaSaldosPorProducto
-                    $saldo->Cantidad -= $detalle['Cantidad'];
                     Saldo::actualizaSaldosPorProducto(
                         'S',
                         $saldo->idAlmacen,
                         $saldo->idProducto,
                         $saldo->Lote,
                         $fechaVenc,
-                        $detalle['Cantidad'],
-                        $detalle['Precio'],
+                        $CantPendiente,
+                        $saldo->Precio,
                         $saldo->IdTipoSalidaBienInsumo,
                         $farmMovDet->RegistroSanitario
                     );
@@ -324,22 +335,26 @@ class DocumentController extends Controller
                         'S',
                         $saldo->idAlmacen,
                         $saldo->idProducto,
-                        $detalle['Cantidad'],
+                        $CantPendiente,
                         $currentDateAlter,
                         $saldo->Lote,
                         $fechaVenc,
-                        $detalle['Precio'],
+                        $saldo->Precio,
                         $saldo->IdTipoSalidaBienInsumo
                     );
 
-                    $farmMovDet->Cantidad         = (int)$detalle['Cantidad'];
-                    $farmMovDet->Total            = $detalle['Total'];
+                    $farmMovDet->Cantidad         = $CantPendiente;
+                    $farmMovDet->Total            = $CantPendiente * $saldo->Precio;
                     $farmMovDet->save();
+
+                    $farmMovVtaDet->cantidad = $farmMovDet->Cantidad;
+                    $farmMovVtaDet->total = $farmMovDet->Total;
+                    $farmMovVtaDet->save();
                     break;
                 } else {
                     //FarmActualizaSaldosPorProducto
                     $cantidadActual = $saldo->Cantidad;
-                    $detalle['Cantidad'] -= $cantidadActual;
+                    $CantPendiente -= $cantidadActual;
                     $saldo->Cantidad = 0;
 
                     Saldo::actualizaSaldosPorProducto(
@@ -349,7 +364,7 @@ class DocumentController extends Controller
                         $saldo->Lote,
                         $fechaVenc,
                         $cantidadActual,
-                        $detalle['Precio'],
+                        $saldo->Precio,
                         $saldo->IdTipoSalidaBienInsumo,
                         $farmMovDet->RegistroSanitario
                     );
@@ -361,26 +376,21 @@ class DocumentController extends Controller
                         $currentDateAlter,
                         $saldo->Lote,
                         $fechaVenc,
-                        $detalle['Precio'],
+                        $saldo->Precio,
                         $saldo->IdTipoSalidaBienInsumo
                     );
 
                     //$saldo->save();
 
                     $farmMovDet->Cantidad         = (int)$cantidadActual;
-                    $farmMovDet->Total            = $cantidadActual * $detalle['Precio'];
+                    $farmMovDet->Total            = $cantidadActual * $saldo->Precio;
                     $farmMovDet->save();
+
+                    $farmMovVtaDet->cantidad = $farmMovDet->Cantidad;
+                    $farmMovVtaDet->total = $farmMovDet->Total;
+                    $farmMovVtaDet->save();
                 }
             }
-            //farmMovimientoVentasDetalleAgregar
-            $farmMovVtaDet = new FarmMovimientoVentaDetalle();
-            $farmMovVtaDet->MovNumero = $movNumero;
-            $farmMovVtaDet->MovTipo = 'S';
-            $farmMovVtaDet->idProducto = $detalle['IdProducto'];
-            $farmMovVtaDet->cantidad = $cantOriginal;
-            $farmMovVtaDet->precio = $detalle['Precio'];
-            $farmMovVtaDet->total = $detalle['Total'];
-            $farmMovVtaDet->save();
         }
     }
 
@@ -412,12 +422,12 @@ class DocumentController extends Controller
         $news = collect([]);
         $IdUser = auth()->user()->IdEmpleado;
         foreach ($detalles as $row) {
-            $saldos = $row['saldos'];
+            $saldos = $row['DBSaldos'];
             $stock_total = $saldos->sum('Cantidad');
 
             if ($stock_total < $row['Cantidad']) throw new \Exception("No hay suficiente stock del producto {$row['Codigo']}, stock actual {$stock_total}");
 
-            $CantPendiente = $row['Cantidad'];
+            $CantPendiente = (int)$row['Cantidad'];
             $saldos = $saldos->where("Cantidad", ">", 0);
             foreach ($saldos as $saldo) {
                 $fechaVenc = $saldo->FechaVencimiento->format('d-m-Y H:i:s');
@@ -435,23 +445,23 @@ class DocumentController extends Controller
                 $new->RegistroSanitario = $saldo->RegistroSanitario ?? 'S/R';
 
                 if ($saldo->Cantidad >= $CantPendiente) {
-                    $Cantidad = (int)$row['Cantidad'];
-                    $SubTotal = $Cantidad * $PrecioUnit;
-
-                    $new->Cantidad = $Cantidad;
-                    $new->SubTotal = $SubTotal;
-                    $new->Total = $SubTotal;
-                } else {
-                    $CantPendiente -= $saldo->Cantidad;
                     $Cantidad = $CantPendiente;
                     $SubTotal = $Cantidad * $PrecioUnit;
-                    //
+
                     $new->Cantidad = $Cantidad;
                     $new->SubTotal = $SubTotal;
                     $new->Total = $SubTotal;
+                    $news->push($new);
+                    break;
+                } else {
+                    $CantPendiente -= $saldo->Cantidad;
+                    $SubTotal = $saldo->Cantidad * $PrecioUnit;
+                    //
+                    $new->Cantidad = $saldo->Cantidad;
+                    $new->SubTotal = $SubTotal;
+                    $new->Total = $SubTotal;
+                    $news->push($new);
                 }
-
-                $news->push($new);
             }
         }
         return $news;

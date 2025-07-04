@@ -65,7 +65,7 @@
                 >
                 </v-select>
               </v-col>
-              <v-col cols="6" sm="12" md="6" lg="12">
+              <v-col cols="9">
                 <v-text-field
                   v-model="params.orden"
                   :disabled="disables.orden"
@@ -78,8 +78,17 @@
                 >
                 </v-text-field>
               </v-col>
-              <v-col cols="12" sm="6" md="6" lg="6">
-                <v-autocomplete
+              <v-col
+                v-if="!isNull(form.idFarmacia) && haveCantidadError()"
+                cols="3"
+              >
+                <v-btn color="warning" block>
+                  <v-icon left>mdi-reload</v-icon>
+                  NUEVOS LOTES
+                </v-btn>
+              </v-col>
+              <v-col cols="12" md="6">
+                <v-select
                   v-model="form.idTipoFinanciamiento"
                   :items="meta['tipos_financiamientos']"
                   :disabled="disables.tipFinanciamientoId"
@@ -88,7 +97,7 @@
                   outlined
                   dense
                 >
-                </v-autocomplete>
+                </v-select>
               </v-col>
               <v-col cols="12" sm="6" md="6" lg="6">
                 <v-text-field
@@ -150,16 +159,9 @@
                 >
                   <template #label>
                     <span>Apellidos y Nombres</span>
-                    <v-btn
-                      class="font-weight-bold font-custom control-label"
-                      color="error"
-                      small
-                      text
-                      tabindex="-1"
-                      readonly
+                    <strong style="color: #e3342f !important"
+                      >(PACIENTE)</strong
                     >
-                      <strong>(PACIENTE)</strong>
-                    </v-btn>
                   </template>
                 </v-text-field>
               </v-col>
@@ -321,12 +323,12 @@
                 <v-text-field
                   v-model="cantidadDefault"
                   :disabled="disables.items"
-                  hide-details="auto" outlined 
+                  hide-details="auto" outlined
                   type="number" dense label="Cantidad"
                 >
                   <template v-slot:append-outer>
                     <v-btn
-                      @click="addService" dark fab color="primary" 
+                      @click="addService" dark fab color="primary"
                       style="width: 24px; height: 24px; margin-top: 0px;"
                       :disabled="disables.items"
                     >
@@ -336,7 +338,42 @@
                 </v-text-field>
               </v-col>
               <v-col cols="12">
-                <CSlimDataTable
+                <v-data-table
+                  dense
+                  hide-default-footer
+                  disable-sort
+                  :headers="detallesHeader"
+                  :items="form.detalles"
+                  :items-per-page="-1"
+                >
+                  <template v-slot:[`item.Nombre`]="{ item, index }">
+                    <span>{{ item.Nombre }}</span>
+                    <ErrorsMsg :errors="errors(index)" />
+                  </template>
+                  <template v-slot:[`item.Cantidad`]="{ item }">
+                    <v-text-field
+                      @keyup="changeCantidad(item)"
+                      @keydown.tab="newService()"
+                      :readonly="disables.items"
+                      v-model="item.Cantidad"
+                      hide-details="auto"
+                      dense
+                    >
+                    </v-text-field>
+                  </template>
+                  <template v-slot:[`item.actions`]="{ item }">
+                    <v-btn
+                      :disabled="disables.rmItems"
+                      @click="removeService(item, item.idx_xyz)"
+                      color="error"
+                      x-small
+                      icon
+                      ><v-icon small>mdi-delete</v-icon>
+                    </v-btn>
+                  </template>
+                </v-data-table>
+
+                <!-- <CSlimDataTable
                   :items="form.detalles"
                   :respHeaders="detallesHeader"
                   :perPage="10"
@@ -402,7 +439,7 @@
                       ><v-icon small>mdi-delete</v-icon>
                     </v-btn>
                   </template>
-                </CSlimDataTable>
+                </CSlimDataTable> -->
               </v-col>
             </v-row>
           </v-col>
@@ -568,6 +605,7 @@ import RecetasPendientes from "./Pendientes/RecetasPendientes";
 import CuentaConsumos from "./Pendientes/CuentaConsumos";
 import ErrorMsg from "@/components/common/fields/ErrorsMsg";
 import { mapGetters, mapActions } from "vuex";
+import { isNull } from "lodash";
 export default {
   props: {
     title: { type: String, default: "" },
@@ -781,24 +819,19 @@ export default {
     },
     detallesHeader() {
       let headers = [
-        { text: "Código", value: "Codigo", width: "5rem", sortable: false, align: 'center' },
-        { text: "Descripción", value: "Nombre", sortable: false },
-        { text: "Cantidad", value: "Cantidad", width: "5rem", sortable: false, align: 'center' },
-        {
-          text: "Precio",
-          value: "PrecioUnitario",
-          width: "5rem",
-          sortable: false, align: 'center'
-        },
-        { text: "Total", value: "Total", width: "6rem", sortable: false, align: 'center' },
+        { text: "Código", value: "Codigo", width: "5rem" },
+        { text: "Lote", value: "Lote", width: "5rem" },
+        { text: "Descripción", value: "Nombre" },
+        { text: "Cantidad", value: "Cantidad", width: "5rem" },
+        { text: "Precio", value: "PrecioUnitario", width: "5rem" },
+        { text: "Total", value: "Total", width: "6rem" },
       ];
+      if (this.isNull(this.form.idFarmacia)) {
+        headers = headers.filter((x) => x.value != "Lote");
+      }
+
       if (!this.disables.rmItems) {
-        headers.push({
-          text: "Acciones",
-          value: "actions",
-          width: "1rem",
-          sortable: false, align: 'center'
-        });
+        headers.push({ text: "", value: "actions", width: "1rem" });
       }
       return headers;
     },
@@ -1317,6 +1350,19 @@ export default {
     handleServicio(item) {
       this.SrvSelected = item;
       this.SrvSelected.text = `[S/.${item.PrecioUnitario}] - ${item.text}`;
+    },
+    errors(idx) {
+      return (
+        this.form.errors.get("detalles." + idx + ".Total") ||
+        this.form.errors.get("detalles." + idx + ".Codigo") ||
+        this.form.errors.get("detalles." + idx + ".Cantidad") ||
+        this.form.errors.get("detalles." + idx + ".PrecioUnitario")
+      );
+    },
+    haveCantidadError() {
+      return this.form.detalles.some((item, index) => {
+        return this.form.errors.has("detalles." + index + ".Cantidad");
+      });
     },
   },
 };

@@ -462,6 +462,40 @@
             </v-card-text>
           </v-card>
         </v-col>
+        <v-col cols="12" v-if="showFarmBtn">
+          <v-row dense>
+            <v-col cols="12" md="2">
+              <v-text-field
+                dense
+                ref="cantRef"
+                v-mask="'############'"
+                hide-details="auto"
+                outlined
+                append-icon=""
+                :background-color="detailsCantColor"
+                v-model="form.CantRequerida"
+                @keydown.enter="$refs.prodRef.focus()"
+                :readonly="readonly"
+              >
+              </v-text-field>
+            </v-col>
+            <v-col cols="12" md="10">
+              <VSelectMedLot
+                ref="prodRef"
+                v-model="form.Producto"
+                :IdPuntoCarga="5"
+                :IdFarmacia="form.IdAlmacen"
+                :search="isNull(form.IdProducto)"
+                :IdTipoFinanciamiento="form.IdTipoFinanciamiento"
+                :cantidad="form.CantRequerida"
+                :readonly="readonly || !showFarmBtn"
+                @click:item="handleDetailLote($event)"
+                @click:clear="clearSelectMedLot()"
+                title="Farmacia"
+              />
+            </v-col>
+          </v-row>
+        </v-col>
         <v-col cols="12">
           <CSlimDataTable
             :items="form.Detalles"
@@ -473,14 +507,15 @@
               {{ index + 1 }}
             </template>
             <template #Nombre="{ item, index }">
-              <template v-if="isNull(form.MovNumero)">
-                <VSelectMed
+              <!-- <template v-if="isNull(form.MovNumero)">
+                <VSelectMedLot
                   v-model="item.Nombre"
                   :ref="`prodRef${index}`"
                   :IdFarmacia="form.IdAlmacen"
                   top
                   :IdPuntoCarga="5"
                   :IdTipoFinanciamiento="form.IdTipoFinanciamiento"
+                  :cantidad="item.Cantidad"
                   :readonly="readonly || !showFarmBtn"
                   @click:item="handleDetail($event, index)"
                   @click:clear="clearDetail(index)"
@@ -489,10 +524,11 @@
                   :search="isNull(item.IdProducto)"
                 />
               </template>
-              <span v-else>{{ item.Nombre }}</span>
+              <span v-else>{{ item.Nombre }}</span> -->
+              <span>{{ item.Nombre }}</span>
               <ErrorsMsg :errors="detailError(item.idx_xyz)" />
             </template>
-            <template #FechaVencimiento="{ item }">
+            <!-- <template #FechaVencimiento="{ item }">
               <v-text-field
                 dense
                 hide-details="auto"
@@ -504,7 +540,7 @@
                 type="date"
               >
               </v-text-field>
-            </template>
+            </template> -->
             <template #Cantidad="{ item, index }">
               <v-text-field
                 dense
@@ -608,18 +644,16 @@ import BuscadorServMed from "./BuscadorMed.vue";
 import BuscarDiagnostico from "../BuscarDiagnostico.vue";
 import moment from "moment";
 import ModalPreventaInfo from "./ModalPreventaInfo.vue";
-import VSelectMed from "./VSelectMed.vue";
+import VSelectMedLot from "./VSelectMedLot.vue";
 import StockWarning from "./StockWarning.vue";
 import PrescripcionHistoryFloating from "../../../../../../Emergencia/Resources/assets/js/components/Prescripcion/PrescripcionHistoryFloating.vue";
 import RecetaHistoryFloating from "../../../../../../Common/Resources/assets/js/components/RecetaFarm/RecetaHistoryFloating.vue";
-import { isNull } from "lodash";
-
 export default {
   components: {
     BuscadorServMed,
     BuscarDiagnostico,
     ModalPreventaInfo,
-    VSelectMed,
+    VSelectMedLot,
     StockWarning,
     PrescripcionHistoryFloating,
     RecetaHistoryFloating,
@@ -669,6 +703,8 @@ export default {
       IdMotivoAnulacion: null,
       Observaciones: null,
       /*DETALLES*/
+      CantRequerida: null,
+      Producto: null,
       Detalles: [],
       Total: 0,
 
@@ -769,16 +805,24 @@ export default {
       return err1 || err2 || null;
     },
     detailsColor() {
-      return this.action === "create" ? "#5DA4D6 " : "grey ";
+      return this.action === "create" ? "blue lighten-5" : "grey";
     },
     detailsCantColor() {
-      return this.readonly || this.disabled.Detalles ? "grey " : "#5DA4D6";
+      return this.readonly || this.disabled.Detalles
+        ? "grey"
+        : "blue lighten-5";
     },
     respHeaders() {
       let items = [
         { text: "Nro", value: "nro", sortable: false, width: "3rem" },
         { text: "Codigo", value: "Codigo", sortable: false, width: "5rem" },
         { text: "NombreProducto", value: "Nombre", sortable: true },
+        {
+          text: "R.S",
+          value: "RegistroSanitario",
+          sortable: false,
+          width: "5rem",
+        },
         { text: "Lote", value: "Lote", sortable: false, width: "5rem" },
         {
           text: "F.Venc",
@@ -792,6 +836,7 @@ export default {
           sortable: false,
           width: "5rem",
         },
+        { text: "Cant.", value: "Cantidad", sortable: false, width: "5rem" },
         {
           text: "SaldoFarm",
           value: "SaldoFarm",
@@ -799,7 +844,6 @@ export default {
           width: "5rem",
         },
         { text: "SaldoGen", value: "SaldoGen", sortable: false, width: "5rem" },
-        { text: "Cant.", value: "Cantidad", sortable: false, width: "5rem" },
         {
           text: "PrecioVenta",
           value: "Precio",
@@ -810,9 +854,7 @@ export default {
         { text: "", value: "actions", sortable: false, width: "3rem" },
       ];
       if (this.isCreate || !this.form.Despachado) {
-        return items.filter(
-          (x) => !["Lote", "FechaVencimiento", "TipoSalida"].includes(x.value)
-        );
+        return items.filter((x) => !["TipoSalida"].includes(x.value));
       }
       return items;
     },
@@ -854,10 +896,9 @@ export default {
         // event.stopPropagation()
       }
     },
-    async addCleanDetail() {
-      if (!this.showFarmBtn) return;
+    buildCleanDetail() {
       let total = this.form.Detalles.length;
-      this.form.Detalles.push({
+      return {
         nro: total + 1,
         IdProducto: null,
         Codigo: null,
@@ -867,7 +908,12 @@ export default {
         StockGeneral: 0,
         Cantidad: null,
         Total: 0,
-      });
+      };
+    },
+    async addCleanDetail() {
+      if (!this.showFarmBtn) return;
+      let item = this.buildCleanDetail();
+      this.form.Detalles.push(item);
       this.focusDetail(total);
     },
     async focusDetail(index) {
@@ -991,6 +1037,42 @@ export default {
       item.SaldoGen = item.StockGeneral;
       Object.assign(this.form.Detalles[idx], item);
       this.$refs[`cantRef${idx}`].focus();
+    },
+    handleDetailLote(item, idx) {
+      let cantReq = this.form.CantRequerida;
+      for (const idx in item._SaldosFarm) {
+        let row = item._SaldosFarm[idx];
+        let clean = this.buildCleanDetail();
+        clean.IdProducto = item.IdProducto;
+        clean.Codigo = item.Codigo;
+        clean.Nombre = item.Nombre;
+        clean.Precio = row.Precio;
+        clean.SaldoFarm = row.Cantidad;
+        clean.StockGeneral = item.StockGeneral;
+        clean.SaldoGen = item.StockGeneral;
+        clean._Saldos = item._Saldos;
+        clean.FechaVencimiento = row.FechaVencimiento;
+        clean.Lote = row.Lote;
+        clean.RegistroSanitario = row.RegistroSanitario;
+        if (row.Cantidad >= cantReq) {
+          clean.Cantidad = cantReq;
+          clean.Total = parseFloat(clean.Cantidad * row.Precio).toFixed(2);
+          this.form.Detalles.push(clean);
+          break;
+        } else {
+          cantReq = cantReq - row.Cantidad;
+          clean.Cantidad = row.Cantidad;
+          clean.Total = parseFloat(clean.Cantidad * row.Precio).toFixed(2);
+          this.form.Detalles.push(clean);
+        }
+      }
+      this.form.CantRequerida = null;
+      this.form.Producto = null;
+      this.form.IdProducto = null;
+      this.calcTotal();
+      this.$refs.cantRef.focus();
+      //   Object.assign(this.form.Detalles[idx], item);
+      //   this.$refs[`cantRef${idx}`].focus();
     },
     clearDetail(idx) {
       let temp = {
@@ -1420,6 +1502,10 @@ export default {
         this.$refs.RecetaHistory.getData();
         this.$refs.PrescripcionHistory.getData();
       }
+    },
+
+    clearSelectMedLot() {
+      this.form.Producto = null;
     },
   },
 };
