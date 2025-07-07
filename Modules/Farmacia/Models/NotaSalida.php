@@ -102,7 +102,8 @@ class NotaSalida extends MovSalida
             ->whereHas('NotaIngreso', function ($q) {
                 $q->where('MovOrigenNumero', $this->MovNumero);
             })->first();
-        if (is_null($mov)) throw new \Exception("No se encontró la nota de ingreso");
+        // if (is_null($mov)) throw new \Exception("No se encontró la nota de ingreso");
+        if (is_null($mov)) return;
 
         $newData['Parametros'] = $request['Parametros'];
         $newData['IdAlmacenOrigen'] = $mov->idAlmacenOrigen;
