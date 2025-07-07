@@ -14,7 +14,10 @@ class UpdateFactCatalogoBienesInsumosTable extends Migration
     public function up()
     {
         Schema::connection('sigh')->table('FactCatalogoBienesInsumos', function (Blueprint $table) {
-            $table->string('Codigo')->unique()->change();
+            $table->dropIndex(['Codigo']);
+        });
+        Schema::connection('sigh')->table('FactCatalogoBienesInsumos', function (Blueprint $table) {
+            $table->unique('Codigo');
         });
     }
 
@@ -28,6 +31,10 @@ class UpdateFactCatalogoBienesInsumosTable extends Migration
         Schema::connection('sigh')->table('FactCatalogoBienesInsumos', function (Blueprint $table) {
             $table->dropUnique(['Codigo']);
             $table->string('Codigo')->change();
+        });
+        //create index
+        Schema::connection('sigh')->table('FactCatalogoBienesInsumos', function (Blueprint $table) {
+            $table->index('Codigo');
         });
     }
 }
