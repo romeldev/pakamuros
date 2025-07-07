@@ -1,6 +1,7 @@
 <?php
 
 use Modules\Obstetricia\Http\Controllers\AtencionController;
+use Modules\Obstetricia\Http\Controllers\NotaEnfermeriaController;
 
 Route::prefix('obstetricia')->group(function() {
 
@@ -53,6 +54,7 @@ Route::prefix('obstetricia')->group(function() {
     Route::get('fechaapertura/{idAtencion}', 'NotaEnfermeriaController@obtenerNotaEnfermeria');
     // Route::get('obtenerultimafecha_apertura', 'NotaEnfermeriaController@obtenerultimafecha_apertura');
     Route::get('obtenerultimafecha_apertura/{idAtencion}', 'NotaEnfermeriaController@obtenerultimafecha_apertura');
+    Route::get('notas-enfermeria/{reporteEnfermeria}/report', 'NotaEnfermeriaController@report');
 
 
 

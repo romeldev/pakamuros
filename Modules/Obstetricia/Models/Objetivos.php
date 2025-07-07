@@ -84,8 +84,27 @@ class Objetivos extends ModelBase
     {
         return $this->belongsTo(Extremidades::class, 'IdExtremidades', 'IdExtremidades');
     }
-       public function nota()
+    public function nota()
     {
         return $this->belongsTo(NotaEnfermeria::class, 'IdNota', 'IdNota')->withDefault();
+    }
+    public function fetos()
+    {
+        return $this->hasMany(Fetos::class, 'IdObjetivo', 'IdObjetivo');
+    }
+    public function saveFetos(array $fetosData)
+    {
+        // Elimina los fetos existentes relacionados con este objetivo
+        $this->fetos()->delete();
+
+        // Inserta los nuevos fetos
+        foreach ($fetosData as $feto) {
+            $this->fetos()->create([
+                'Descripcion' => $feto['Descripcion'] ?? null,
+                'Spp' => $feto['Spp'] ?? null,
+                'Fcf' => $feto['Fcf'] ?? null,
+                'FechaCreacion' => now(),
+            ]);
+        }
     }
 }

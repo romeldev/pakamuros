@@ -60,10 +60,8 @@
                                         :true-value="true" :false-value="false" @change="onCierreFinalChange" />
                                 </v-col>
                                 <v-col cols="12">
-                                    <v-autocomplete dense outlined clearable label="Licenciado(a) que releva"
+                                    <v-autocomplete dense outlined clearable label="Obstetra que releva"
                                         hide-details="auto" :items="meta.enfermeros" v-model="form.IdMedico"
-                                        :error="form.errors.has('IdMedico')"
-                                        :error-messages="form.errors.get('IdMedico')"
                                         :disabled="form.CierreFinal"></v-autocomplete>
                                 </v-col>
                             </v-row>
@@ -584,7 +582,7 @@ export default {
                 const params = {
                     service: 'getMetaEnfermeroForm',
                 };
-                const { data } = await this.form.get('/common', { params });
+                const { data } = await this.form.get('/obstetricia/common', { params });
                 if (data.enfermeros) {
                     this.meta.enfermeros = data.enfermeros;
                     // this.loadedMeta = true;

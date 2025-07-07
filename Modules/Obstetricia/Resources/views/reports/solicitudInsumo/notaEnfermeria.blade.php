@@ -1,143 +1,63 @@
+@php
+$anamnesis = $reporteEnfermeria->Anamnesis;
+$atencion = $reporteEnfermeria->Atencion;
+$paciente = $atencion->Paciente;
+// $edad = $atencion->Paciente->FechaNacimiento;
+$edad = date('Y-m-d', strtotime($atencion->Paciente->FechaNacimiento));
 
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <style scoped>
+    @endphp
+<thead>
+    <!--tr>
         
-        .datos-generales {
-            font-family: 'Verdana', sans-serif;
-            margin-bottom: 20px;
-            font-size: 16px; /* Reduce font size */
-        }
-        .items-nota {
-            font-family:'Verdana', sans-serif;
-            margin-bottom: 20px;
-            font-size: 16px; /* Reduce font size */
-        }
-        th.datos-generales, th.items-nota {
-            text-transform: uppercase;
-            font-weight: bold;
-            padding: 5px;
-            border: 1px solid rgb(90, 88, 88);
-            font-size: 13px; /* Reduce font size */
-            background-color: #c1bcbc; /* Darker gray color */
-            color: rgb(33, 33, 33); /* Optional: White text for better contrast */
-        }
-        .datos-generales td {
-            /* font-weight: normal; */
-            font-family:'Verdana', sans-serif;
-            /* margin-bottom: 20px; */
-            padding: 3px;
-            font-size: 16px;
-        }
-        td.items-desc {
-            font-family:'Verdana', sans-serif;
-            /* text-transform: uppercase; */
-            border: 1px solid rgb(90, 88, 88);
-            
-            /* margin-bottom: 20px; ancho del renglon*/
-            padding: 8px;
-            font-size: 16px;
-            /* Reduce font size */
-        }
-        .items-desc {
-            /* font-family: 'Verdana', sans-serif; */
-            margin-bottom: 20px;
-            font-size: 16px;
-            /* text-align: left; */
+        <td class="bn1">1</td>
+        <td class="bn1">2</td>
+        <td class="bn1">3</td>
+        <td class="bn1">4</td>
+        <td class="bn1">5</td>
+        <td class="bn1">6</td>
+        <td class="bn1">7</td>
+        <td class="bn1">8</td>
+        <td class="bn1">9</td>
+        <td class="bn1">10</td>
+        <td class="bn1">11</td>
+        <td class="bn1">12</td>
 
-            /* Reduce font size */
-        }
-        .container {
-            position: absolute;
-            width: 100%;
-        }
-        .content {
-            padding-bottom: 100px; /* Asegura que haya espacio para el footer */
-        }
-    
-        .datos-generales {
-            margin: 0;
-            padding: 0;
-        }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-        th, td {
-            border: 1px solid black;
-            padding: 8px;
-        }
-        body {
-            display: flex;
-            flex-direction: column;
-            height: 100vh;
-            margin: 0;
-        }
-        .container {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-        .content {
-            flex: 1;
-        }
-        .footer {
-            position: absolute;
-            bottom: 0;
-            width: 100%;
-            text-align: right;
-        }
-        .datos-generales {
-            margin: 0;
-            padding: 0;
-        }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-        th, td {
-            border: 1px solid black;
-            padding: 8px;
-            text-align: center;
-        }
+    </tr-->
+</thead>
 
-        .items-nota {
-            width: 80%; /* Establece un ancho mayor para Datos Subjetivos */
-            text-align: left;
-        };
+<tr class="bg-grey "><!-- 12 -->
+    {{-- <td class="border-bottom " colspan="2">APELLIDO PATERNO</td>
+    <td class="border-bottom" colspan="2">APELLIDO MATERNO</td>
+    <td class="border-bottom" colspan="2">NOMBRE(S)</td> --}}
+    <td class="border-bottom" colspan="5">NOMBRES COMPLETOS</td>
+    <td class="border-bottom" colspan="2">EDAD</td>
+    <td class="border-bottom" >SEXO</td>
+    <td class="border-bottom" colspan="1">N° HISTORIA</td>
+</tr>
+<tr><!-- 12 -->
+    <td class="border-bottom" colspan="5">{{ $atencion->Paciente->NombreCompleto}}</td>
+    {{-- <td class="border-bottom" colspan="2">{{ $atencion->Paciente->ApellidoMaterno }}</td>
+    <td class="border-bottom" colspan="2">{{ $atencion->Paciente->Nombres }}</td> --}}
+    <td class="border-bottom" colspan="2">{{ $atencion->EdadText }}</td>
+    <td class="border-bottom" >{{  $paciente->Sexo->Descripcion }}</td>
+    <td class="border-bottom" colspan="1">{{ $paciente->NumeroHistoria}}</td>
 
-     </style>
-</head>
-        @php
-        use Carbon\Carbon;
-            $fechaApertura = new Carbon($notaenfermeria->FechaApertura);
-            $fechaNacimiento = new Carbon($atencion->paciente->FechaNacimiento);
-            $edad = $fechaNacimiento->diffInYears($fechaApertura);
-
-
-             list($fechaApertura, $horaApertura) = explode(" ",$notaenfermeria->FechaApertura);
-             list($fechaCierre, $horaCierre) = explode(" ",$notaenfermeria->FechaCierre);
-             $horaApertura = substr($horaApertura, 0, 5);
-            $horaCierre = substr($horaCierre, 0, 5);
-            $filiacion = $atencion->DatosAdicionales->SisFiliacion;
-
-        @endphp
-                <table>
-                    <td class="items-desc" style="height: 90px; width: 30%;" colspan="8">
-                        {{ $notaenfermeria !== null ? ucwords(strtolower($notaenfermeria->ApellidoPaterno . ' ' . $notaenfermeria->ApellidoMaterno . ' ' . $notaenfermeria->Nombres)) : '' }}
-                    </td>
-                    <td colspan="4" style="text-align: center; vertical-align: bottom;">
-                        <div style="border-top: 2px solid black; width: 80%; margin: 0 auto;"></div>
-                        <span style="display: block; margin-top: 5px; font-weight: bold;">FIRMA Y SELLO</span>
-                    </td>
-                </table>
-                    <br><br><br>    
-                <div class="datos-generales"><strong>FECHA DE CIERRE:</strong> {{$fechaCierre . ' ' . $horaCierre }}</div>
-                <hr style="border-top: 1px solid #000; margin: 90px 10;">
-
-</body>
-
-</html>
+</tr>
+<tr class="bg-grey"><!-- 12 -->
+    {{-- <td class="border-bottom" colspan="2">N° HISTORIA</td> --}}
+    <td class="border-bottom" colspan="1">N° ATENCIÓN</td>
+    <td class="border-bottom" colspan="1">UPSS</td>
+    <td class="border-bottom" colspan="3">SERVICIO</td>
+    <td class="border-bottom" colspan="2">CAMA N°</td>
+    <td class="border-bottom">TiPO DE SEGURO</td>
+    <td class="border-bottom">Nº DE SEGURO</td>
+</tr>
+<tr><!-- 12 -->
+    {{-- <td class="border-bottom" colspan="2">{{ $paciente->NumeroHistoria}}</td> --}}
+    <td class="border-bottom" colspan="1">{{ $atencion->IdAtencion}}</td>
+    <td class="border-bottom" colspan="1">{{ $atencion->EstanciaActual->Servicio->Especialidad->Ups->Denominacion}}</td>
+    <td class="border-bottom" colspan="3">{{$atencion->EstanciaActual->Servicio->Nombre}}</td>
+    <td class="border-bottom" colspan="2">{{  $atencion->EstanciaActual->Cama->Codigo}}</td>
+    <td class="border-bottom">{{  $atencion->FuenteFinanciamiento->Descripcion}}</td>
+    <td class="border-bottom">{{  $atencion->DatosAdicionales->SisFiliacion->CodigoAsegurado}}</td>
+</tr>

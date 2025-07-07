@@ -6,16 +6,15 @@
             <v-spacer></v-spacer>
             <template v-if="controlestadoabierto === 0">
                 <v-btn rounded class="ml-3" x-small color="primary" @click="clickCrud('create')"
-                v-if="!readMode && !tieneAlta"
-                    :disabled="!itemsLoaded">
+                    v-if="!readMode && !tieneAlta" :disabled="!itemsLoaded">
                     <v-icon small>mdi-plus</v-icon>&nbsp;Nuevo
                 </v-btn>
             </template>
         </v-card-subtitle>
 
         <v-card-text class="pa-0">
-            <v-data-table :headers="headers" dense :items="items" density="compact" item-key="name"
-                disable-filtering disable-sort :loading="loading">
+            <v-data-table :headers="headers" dense :items="items" density="compact" item-key="name" disable-filtering
+                disable-sort :loading="loading">
                 <template v-slot:[`item.FechaApertura`]="{ item }">
 
                     {{ formatFecha(item.FechaApertura) }}
@@ -48,10 +47,10 @@
                                             Editar
                                     </v-list-item-title>
                                 </v-list-item> -->
-                                  <v-list-item @click="clickCrud('edit', item, index)" >
+                                <v-list-item @click="clickCrud('edit', item, index)">
                                     <v-list-item-title class="success--text">
                                         <v-icon small class="success--text" left>mdi-pencil</v-icon>
-                                            Editar
+                                        Editar
                                     </v-list-item-title>
                                 </v-list-item>
 
@@ -69,10 +68,16 @@
                                 <v-list-item @click="clickCrud('show', item, index)">
                                     <v-list-item-title>
                                         <v-icon small left>mdi-eye</v-icon>
-                                            Ver
+                                        Ver
                                     </v-list-item-title>
                                 </v-list-item>
-                                <v-list-item @click="generaReporte(item)">
+                                <!-- <v-list-item @click="generaReporte(item)">
+                                    <v-list-item-title class="primary--text">
+                                        <v-icon small class="primary--text" left>mdi-printer-check</v-icon>
+                                        Imprimir
+                                    </v-list-item-title>
+                                </v-list-item> -->
+                                <v-list-item @click="goReport(item)">
                                     <v-list-item-title class="primary--text">
                                         <v-icon small class="primary--text" left>mdi-printer-check</v-icon>
                                         Imprimir
@@ -136,10 +141,10 @@ export default {
         this.getData()
         console.log('66666--->')
     },
-    computed:{
+    computed: {
 
 
-        tieneAlta(){
+        tieneAlta() {
             return this.Atencion.TieneAlta
         }
     },
@@ -148,10 +153,11 @@ export default {
         //     console.log("hola fecha");
         //     return moment(fecha).format('DD/MM/YYYY HH:mm');
         // },
-        clickCrud(action='create', item=null, index=null){
-            if(action=='create') {
-               
-                item = [...this.items].filter(ne => ne.IdAtencion == this.IdAtencion).sort( (a, b) => b.IdNota - a.IdNota)[0] || { IdAtencion: this.IdAtencion ,
+        clickCrud(action = 'create', item = null, index = null) {
+            if (action == 'create') {
+
+                item = [...this.items].filter(ne => ne.IdAtencion == this.IdAtencion).sort((a, b) => b.IdNota - a.IdNota)[0] || {
+                    IdAtencion: this.IdAtencion,
                     IdServicio: this.ServicioIngreso
                 }
                 // item = {
@@ -167,7 +173,7 @@ export default {
                 IdTipoSexo: this.Atencion.Paciente.IdTipoSexo
             }
 
-            this.$emit('click:crud', {action, item, index, ingreso})
+            this.$emit('click:crud', { action, item, index, ingreso })
         },
         async reabrirItem(item) {
             const response = await axios.post('/obstetricia/actualizar_notasdatossubjetivos_null/' + item.IdNota, {
@@ -235,10 +241,20 @@ export default {
             }
             this.$emit('click:crud', { action, item, index })
         },
-        generaReporte(item) {
-            console.log('pdf-->', item)
-            window.open(`/obstetricia/nota/pdf/${item.IdNota}`);
+        // generaReporte(item) {
+        //     console.log('pdf-->', item)
+        //     window.open(`/obstetricia/nota/pdf/${item.IdNota}`);
+        // },
+        goReport(item) {
+            if (!item || !item.IdNota) {
+                alert('ID del reporte no disponible');
+                return;
+            }
+
+            const url = `${this.apiResource}/${item.IdNota}/report`;
+            window.open(url, '_blank');
         },
+
         generaVistaPrevia(item) {
             console.log('pdf-->', item)
             window.open(`/obstetricia/notaVista/pdfVistaPrevia/${item.IdNota}`);
@@ -263,6 +279,4 @@ export default {
     }
 }
 </script>
-<style>
-
-</style>
+<style></style>

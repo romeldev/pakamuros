@@ -76,7 +76,7 @@ class NotaReporteController extends Controller
         $pdf = \App::make('snappy.pdf.wrapper');
         $pdf->setOption('margin-top', '30mm');
         $pdf->setOption('margin-bottom', '50mm');
-        $pdf->setOption('footer-html', view('obstetricia::reports.solicitudInsumo.notaEnfermeria', compact('notaenfermeria', 'atencion', 'sexopaciente', 'atencionEstancia', 'ups', 'servicios', 'tiposeguro', 'numeroseguro'))->render());
+        $pdf->setOption('footer-html', view('obstetricia::reports.solicitudInsumo.notaEnfermeria', compact(var_name: 'notaenfermeria', 'atencion', 'sexopaciente', 'atencionEstancia', 'ups', 'servicios', 'tiposeguro', 'numeroseguro'))->render());
         // $pdf->setOption('header-html', view('reports.common.header')->render());
         //$pdf->setOption('header-html', view('enfermeria::reports.solicitudInsumo.headerViP')->render());
         $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());

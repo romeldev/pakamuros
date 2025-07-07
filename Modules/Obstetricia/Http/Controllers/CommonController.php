@@ -2,36 +2,37 @@
 
 namespace Modules\Obstetricia\Http\Controllers;
 
-use Illuminate\Http\Request;
-use App\Http\Controllers\Controller;
-use App\Models\TipoCondicionRecienNacido;
 use App\Models\TipoSexo;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use App\Http\Controllers\Controller;
 use App\SIGH\Models\Common\Empleado;
 use App\SIGH\Models\Common\Servicio;
+use Modules\Enfermeria\Models\Turno;
+use Modules\Obstetricia\Models\Olor;
 use App\SIGH\Models\Maestra\TipoCama;
 use App\SIGH\Models\Maestra\EstadoCama;
 use Modules\Enfermeria\Models\NicCampo;
 use Modules\Enfermeria\Models\NicClase;
 use Modules\Enfermeria\Models\NocClase;
+use Modules\Obstetricia\Models\Liquido;
+use Modules\Enfermeria\Models\SubEscala;
+use App\Models\TipoCondicionRecienNacido;
+use App\SIGH\Models\Maestra\DocIdentidad;
+use Modules\Enfermeria\Models\EscalaCrud;
 use Modules\Enfermeria\Models\NandaClase;
 use Modules\Enfermeria\Models\NocDominio;
+use Modules\Enfermeria\Models\ValorCampo;
 use Modules\Enfermeria\Models\NandaDominio;
 use Modules\Enfermeria\Models\NocResultado;
+use Modules\Obstetricia\Models\Extremidades;
+use App\SIGH\Models\Maestra\GradoInstruccion;
+use Modules\Enfermeria\Models\CampoSubEscala;
 use Modules\Enfermeria\Models\NicIntervencion;
 use App\SIGH\Models\Maestra\CondicionOcupacion;
-use App\SIGH\Models\Maestra\DocIdentidad;
-use App\SIGH\Models\Maestra\GradoInstruccion;
 use Modules\Enfermeria\Models\NandaDiagnostico;
-use Modules\Obstetricia\Models\BalanceHidricoParametro;
-use Modules\Enfermeria\Models\CampoSubEscala;
-use Modules\Enfermeria\Models\EscalaCrud;
-use Modules\Enfermeria\Models\SubEscala;
-use Modules\Enfermeria\Models\Turno;
-use Modules\Enfermeria\Models\ValorCampo;
-use Modules\Obstetricia\Models\Extremidades;
 use Modules\Obstetricia\Models\GradoEncajamiento;
-use Modules\Obstetricia\Models\Liquido;
-use Modules\Obstetricia\Models\Olor;
+use Modules\Obstetricia\Models\BalanceHidricoParametro;
 
 class CommonController extends Controller
 {
@@ -193,14 +194,21 @@ class CommonController extends Controller
         $data['Parametros'] = $parametros;
         return response()->json($data);
     }
-    private function getMetaEnfermeroForm($request)
+
+    private function getMetaEnfermeroForm(Request $request)
     {
-        // $data['tipoSubsectorOptions'] = Subsector::displaySelect();
-        $data['enfermeros'] = Empleado::displaySelect();
-        // $data['distritos'] = Distritos::displaySelect();
-        // $data['provincias'] = Provincias::displaySelect();
-        // $data['departamentos'] = Departamentos::displaySelect();
-        return response()->json(['data' => $data]);
+        $idTipoEmpleado = 28;
+        // Consulta para obtener los empleados con IdTipoEmpleado = 19 y la descripción de tipoEmpleado
+        $enfermeros = Empleado::where('Empleados.IdTipoEmpleado', $idTipoEmpleado)
+            ->join('TiposEmpleado', 'Empleados.IdTipoEmpleado', '=', 'TiposEmpleado.IdTipoEmpleado')
+            ->orderBy('Empleados.ApellidoPaterno', 'desc')
+            ->select(
+                'Empleados.IdEmpleado as value',
+                DB::raw("CONCAT(Empleados.ApellidoPaterno, ' ', Empleados.ApellidoMaterno, ' ', Empleados.Nombres) as text")
+            )
+            ->get();
+
+        return response()->json(['enfermeros' => $enfermeros]);
     }
 
     public function getMetaRecienNacidosForm()
@@ -267,7 +275,7 @@ class CommonController extends Controller
         $meta['olor'] = Olor::displaySelect();
         return response()->json($meta);
     }
-      private function getMetaExtremidadesForm(Request $request)
+    private function getMetaExtremidadesForm(Request $request)
     {
         $meta['extremidades'] = Extremidades::displaySelect();
         return response()->json($meta);

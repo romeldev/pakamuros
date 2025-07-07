@@ -2,6 +2,7 @@
 
 namespace Modules\Obstetricia\Models;
 
+use App\Models\Facturacion\Empleado as FacturacionEmpleado;
 use Carbon\Carbon;
 use App\Models\ModelBase;
 use App\SIGH\Models\Common\Atencion;
@@ -15,7 +16,7 @@ use Modules\Obstetricia\Models\SignoVital;
 use App\SIGH\Models\Common\AtencionEmerHosp;
 use Awobaz\Compoships\Database\Eloquent\Relations\BelongsTo;
 use Modules\Common\Models\Empleado;
-
+use Modules\Hospitalizacion\Entities\Empleado as EntitiesEmpleado;
 
 class NotaEnfermeria extends ModelBase
 {
@@ -93,7 +94,11 @@ class NotaEnfermeria extends ModelBase
     {
         return $this->hasOne(Anamnesis::class, 'IdNota', 'IdNota');
     }
-      public function notasPlanes()
+    public function objetivos()
+    {
+        return $this->hasOne(Objetivos::class, 'IdNota', 'IdNota');
+    }
+    public function notasPlanes()
     {
         return $this->hasMany(NotaPlan::class, 'IdNota', 'IdNota');
     }
@@ -101,7 +106,7 @@ class NotaEnfermeria extends ModelBase
     {
         return $this->hasMany(NotaEvaluacion::class, 'IdNota', 'IdNota');
     }
-     public function notasIntervencion()
+    public function notasIntervencion()
     {
         return $this->hasMany(NotaIntervencion::class, 'IdNota', 'IdNota');
     }
@@ -109,7 +114,11 @@ class NotaEnfermeria extends ModelBase
     {
         return $this->hasMany(NotaDiagnostico::class, 'IdNota', 'IdNota');
     }
-    
+        public function empleados()
+    {
+        return $this->hasOne(EntitiesEmpleado::class, 'IdEmpleado', 'IdResponsable');
+    }
+
 
 
 
