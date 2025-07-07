@@ -475263,20 +475263,6 @@ var render = function render() {
         }, [item.Estado === "Abierto" ? [_c("v-list-item", {
           on: {
             click: function click($event) {
-              return _vm.generaVistaPrevia(item);
-            }
-          }
-        }, [_c("v-list-item-title", {
-          staticClass: "primary--text"
-        }, [_c("v-icon", {
-          staticClass: "primary--text",
-          attrs: {
-            small: "",
-            left: ""
-          }
-        }, [_vm._v("mdi-file-eye")]), _vm._v("\n                                    Vista Previa\n                                ")], 1)], 1), _vm._v(" "), _c("v-list-item", {
-          on: {
-            click: function click($event) {
               return _vm.clickCrud("edit", item, index);
             }
           }
