@@ -104,10 +104,6 @@ class NotaSalida extends MovSalida
             })->first();
         // if (is_null($mov)) throw new \Exception("No se encontró la nota de ingreso");
         if (is_null($mov)) return;
-        if($mov->idEstadoMovimiento == 0) {
-            throw new \Exception("La nota de ingreso ya se encuentra anulada");
-        }
-        // if (is_null($mov)) throw new \Exception("No se encontró la nota de ingreso");
 
         $newData['Parametros'] = $request['Parametros'];
         $newData['IdAlmacenOrigen'] = $mov->idAlmacenOrigen;
