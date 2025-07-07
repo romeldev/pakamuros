@@ -672,6 +672,7 @@ class Admision extends Atencion
 
        $orden->IdAtencion = $this->IdAtencion;
        $orden->IdTipoServicio = $this->IdTipoServicio;
+       $orden->IdFuenteFinanciamiento = $this->idFuenteFinanciamiento;
        $orden->IdServicioSolicita = $this->AtencionV->IdServicioIngreso;
        $orden->IdMedicoSolicita = $this->AtencionV->IdMedicoIngreso;
        $orden->IdPaciente = $this->IdPaciente;

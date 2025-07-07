@@ -13,6 +13,15 @@
                     <v-icon>mdi-plus</v-icon>
                 </v-btn>
                 <v-spacer></v-spacer>
+                <v-btn icon small color="primary" class="ml-1"
+                    @click="copyDxIngreso()"
+                    v-if="!readonly"
+                    :loading="loadingCopy"
+                    title="Copiar Diagnósticos de Ingreso"
+                >   
+                    <v-icon>mdi-content-copy</v-icon>
+                    <!--Copiar Dx ingreso -->
+                </v-btn>
             </v-card-subtitle>
             <v-divider class="ma-0"></v-divider>
             <v-card-text class="px-0 py-0">
@@ -113,6 +122,7 @@
 </template>
 
 <script>
+import { mapState } from 'vuex'
 export default {
     props: {
         readonly: { type: Boolean },
@@ -136,10 +146,16 @@ export default {
 
             updating: [],
             LAB_NUMERIC:999999,
+            loadingCopy: false,
         }
     },
 
     computed: {
+
+        ...mapState({
+            orden: (state) => state.procedimiento.orden.orden,
+        }),
+
         diagnosticosSisDuplicados() {
             // obtener los diagnosticos que se duplique por CodigoSis del listado de items
             const duplicados = this.items.filter(x => x.CodigoSis!==null)
@@ -193,7 +209,7 @@ export default {
 
         updateItem({action, item}){
             
-            //console.log('action:'+action);
+            console.log({action, item});
             if(action=='edit'){
                 const index = this.items.findIndex(x => x.IdAtencionDiagnostico==item.IdAtencionDiagnostico)
                 this.items.splice(index, 1, item)
@@ -241,6 +257,22 @@ export default {
                 }
             } finally {
                 this.updating.splice(this.updating.indexOf(item.IdAtencionDiagnostico), 1)
+            }
+        },
+
+        async copyDxIngreso() {
+            try {
+                this.loadingCopy = true
+                const {data} = await axios.post(`/procedimiento/ordenes/${this.orden.IdOrden}/copy-dx`)
+                this.$store.commit('procedimiento/orden/SET_DIAGNOSTICOSEGRESO', data.data)
+                this.$toast('success', 'Diagnósticos copiados')
+            } catch (error) {
+                if( error.response?.status!==422 ){
+                    console.error(error.message)
+                    this.$toast('error', 'Ocurrió un error al copiar diagnóstico')
+                }
+            } finally {
+                this.loadingCopy = false
             }
         }
     }

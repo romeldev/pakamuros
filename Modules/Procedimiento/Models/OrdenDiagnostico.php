@@ -27,10 +27,15 @@ class OrdenDiagnostico extends ModelBase {
     protected $casts = [
         'IdDiagnostico' => 'integer',
         'IdClasificacionDx' => 'integer',
-        'IdSubClasificacionDx' => 'integer',
+        'IdSubclasificacionDx' => 'integer',
     ];
 
-     public function diagnostico()
+    public function orden()
+    {
+        return $this->belongsTo(Orden::class, 'IdOrden', 'IdOrden');
+    }
+
+    public function diagnostico()
     {
         return $this->belongsTo(Diagnostico::class, 'IdDiagnostico', 'IdDiagnostico')->withDefault();
     }
@@ -51,13 +56,13 @@ class OrdenDiagnostico extends ModelBase {
     }
 
     public function saveData($request)
-    {   //dd($request->all());
+    {   
         $this->IdOrden = $request->IdOrden;
         $this->IdClasificacionDx = $request->IdClasificacionDx;
         if(!$request->IdOrdenDiagnostico){
             $this->IdDiagnostico = $request->IdDiagnostico;
         }
-        $this->IdSubClasificacionDx = $request->IdSubClasificacionDx;
+        $this->IdSubclasificacionDx = $request->IdSubClasificacionDx;
         $this->IdOrdenDx = $request->IdOrdenDx;
         $this->save();
         return $this;

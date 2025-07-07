@@ -13,25 +13,25 @@
                     <tr>
                         <th width="130">N° Cuenta</th>
                         <td>
-                            {{ atencion.IdCuenta }}
-                            <v-chip class="ml-2" x-small dark
+                            {{ orden.CuentaSolicita }}
+                            <!--v-chip class="ml-2" x-small dark
                                 :color="atencion.EstadoCuentaColor"
-                            >{{atencion.EstadoCuenta}}</v-chip>
+                            >{{atencion.EstadoCuenta}}</v-chip-->
                         </td>
                     </tr>
                     <tr>
                         <th>Consultorio</th>
-                        <td>{{ atencion.ServicioIngreso }}</td>
+                        <td>{{ orden.ServicioSolicita }}</td>
                     </tr>
 
-                    <tr>
-                        <th>Fecha Ingreso</th>
-                        <td>{{ atencion.FechaHoraIngreso | moment('DD/MM/YYYY HH:mm a') }}</td>
-                    </tr>
+                    <!--tr>
+                        <th>Fecha Orden</th>
+                        <td>{{ orden.FechaRegistro}}</td>
+                    </tr-->
 
                     <tr>
                         <th>P. de la Salud</th>
-                        <td>{{ atencion.MedicoIngreso }}</td>
+                        <td>{{ orden.MedicoSolicita }}</td>
                     </tr>
                 </tbody>
             </template>
@@ -45,7 +45,7 @@ export default {
         paciente: {
             type: Object,
         },
-        atencion: { type: Object },
+        orden: { type: Object },
     },
 
     data() {

@@ -3,6 +3,7 @@
             <v-col cols="12" sm="6" md="5">
                 <FiliacionIngreso
                     :atencion="atencion"
+                    :orden="orden"
                     :diagnosticos="diagnosticos"
                 />
             </v-col>
@@ -11,7 +12,7 @@
             </v-col>
 
             <v-col cols="12" sm="6" md="5">
-                <FiliacionSolicitante :atencion="atencion.AtencionSolicitud || {}" />
+                <FiliacionSolicitante :orden="orden || {}" />
             </v-col>
              <v-col cols="12" sm="6" md="5">
 
@@ -47,9 +48,10 @@ export default {
  
     computed: {
         ...mapState({
+            orden: (state) => state.procedimiento.orden.orden,
             atencion: (state) => state.procedimiento.orden.atencion,
             paciente: (state) => state.procedimiento.orden.atencion.Paciente,
-            diagnosticos: (state) => state.procedimiento.orden.atencion.diagnosticos,
+            diagnosticos: (state) => state.procedimiento.orden.diagnosticos,
             docInformeProcedimiento: (state) => state.procedimiento.orden.docInformeProcedimiento,
         }),
     },

@@ -2,6 +2,7 @@
 
 namespace Modules\Procedimiento\Http\Requests;
 
+use App\SIGH\Models\Maestra\ClasificacionDx;
 use Illuminate\Foundation\Http\FormRequest;
 
 class AtencionDiagnosticoDeleteRequest extends FormRequest
@@ -43,47 +44,37 @@ class AtencionDiagnosticoDeleteRequest extends FormRequest
     {
         $errors = null;
         $atencionDiagnostico = $this->route('atencionDiagnostico');
-        $atencion = $atencionDiagnostico->atencion;
+        //$atencion = $atencionDiagnostico->atencion;
 
-        $recetas = $atencion->RecetasFarm()->whereHas('Detalles', function($q) use($atencionDiagnostico) {
-            return $q->where('idDiagnostico', $atencionDiagnostico->IdDiagnostico);
-        })->get();
+        $orden = $atencionDiagnostico->Orden;
 
-        $ordenes = $atencion->RecetasServ()->whereHas('Detalles', function($q) use($atencionDiagnostico) {
-            return $q->where('idDiagnostico', $atencionDiagnostico->IdDiagnostico);
-        })->get();
+        $esDxIngreso= $atencionDiagnostico->IdClasificacionDx == ClasificacionDx::ATENCION_CONSULTA_EXTERNA;
+
+        if($esDxIngreso){
+
+            $recetas = $orden->EsConsultaExterna ? $orden->AtencionProcedimiento->RecetasFarm() : $orden->RecetasFarm();
+            $procedimientos = $orden->EsConsultaExterna ? $orden->AtencionProcedimiento->Procedimientos() : $orden->Procedimientos();
+
+            $recetas->whereHas('Detalles', function($q) use($atencionDiagnostico) {
+                return $q->where('idDiagnostico', $atencionDiagnostico->IdDiagnostico);
+            })->get();
+
+            $procedimientos->where('IdDiagnostico', $atencionDiagnostico->IdDiagnostico)->get();
+        } else {
+            $recetas = collect();
+            $procedimientos = collect();
+        }
 
 
-        $solicitudesProcedimientos = $atencion->SolicitudesProcedimientos()->where('IdDiagnostico', $atencionDiagnostico->IdDiagnostico)->get();
-
-        $procedimientos = $atencion->Procedimientos()->where('IdDiagnostico', $atencionDiagnostico->IdDiagnostico)->get();
-
-        $interconsultas = $atencion->atencionInterconsultas()->whereHas('InterconsultaDiagnosticos', function($q) use($atencionDiagnostico) {
-            return $q->where('IdDiagnostico', $atencionDiagnostico->IdDiagnostico);
-        })->get();
-
-        // dd($recetas->count(), $ordenes->count());
-
-        if($recetas->count()) {
+        if($recetas->count() > 0) {
             $errors['DiagnosticoUsado'][] = "El diagnóstico esta asociado a Recetas de Farmacia (".$recetas->pluck('idReceta')->implode(',').")";
         }
 
-        if($ordenes->count()) {
-            $errors['DiagnosticoUsado'][] = "El diagnóstico esta asociado a ordenes de Apoyo DX (".$recetas->pluck('idReceta')->implode(',').")";
-        }
 
-        if($solicitudesProcedimientos->count()) {
-            $errors['DiagnosticoUsado'][] = "El diagnóstico esta asociado a Solicitudes de Proc. (".$solicitudesProcedimientos->pluck('IdSolicitudProc')->implode(',').")";
+        if($procedimientos->count() > 0) {
+            $implode = $orden->EsConsultaExterna ? $procedimientos->pluck('IdAtencionProcedimiento')->implode(',') : $procedimientos->pluck('IdOrdenProcedimiento')->implode(',');
+            $errors['DiagnosticoUsado'][] = "El diagnóstico esta asociado a Procedimientos (Registro: ".$implode.")";
         }
-
-        if($procedimientos->count()) {
-            $errors['DiagnosticoUsado'][] = "El diagnóstico esta asociado a Procedimientos (Registro: ".$procedimientos->pluck('IdAtencionProcedimiento')->implode(',').")";
-        }
-
-        if($interconsultas->count()) {
-            $errors['DiagnosticoUsado'][] = "El diagnóstico esta asociado a Interconsultas (".$interconsultas->pluck('IdInterconsulta')->implode(',').")";
-        }
-
         return $errors;
     }
 }

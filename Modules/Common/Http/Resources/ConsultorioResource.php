@@ -77,7 +77,7 @@ class ConsultorioResource extends JsonResource
             'VigenciaReceta' => $this->VigenciaReceta,
             'EsAnatomiaPatologica' => $this->EsAnatomiaPatologica,
             'GeneraCitaRefcon' => $this->GeneraCitaRefcon,
-            'EsImagenologia' => $this->EsImagenologia, 
+            'EsProcedimiento' => $this->EsProcedimiento, 
         ];
     }
 

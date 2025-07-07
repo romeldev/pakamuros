@@ -237,11 +237,11 @@ export default {
                     Estado: item.Estado,
                     IsSent: item.IsSent,
                 }
-                this.$store.commit('procedimiento/atencion/SET_CONTRAREFERENCIA', data)
+                this.$store.commit('procedimiento/orden/SET_CONTRAREFERENCIA', data)
             }
             
             if(action === 'delete') {
-                this.$store.commit('procedimiento/atencion/SET_CONTRAREFERENCIA', {}) // default = {}
+                this.$store.commit('procedimiento/orden/SET_CONTRAREFERENCIA', {}) // default = {}
             }
 
             if(action === 'send') {
@@ -253,7 +253,7 @@ export default {
                     Estado: item.Estado,
                     IsSent: item.IsSent,
                 }
-                this.$store.commit('procedimiento/atencion/SET_CONTRAREFERENCIA', data)
+                this.$store.commit('procedimiento/orden/SET_CONTRAREFERENCIA', data)
             }
 
             this.$emit('submited', {action, item})
@@ -264,7 +264,7 @@ export default {
             this.signing = false
             const data = JSON.parse(JSON.stringify(this.Contrareferencia))
             data.IsSigned = true
-            this.$store.commit('procedimiento/atencion/SET_CONTRAREFERENCIA', data)
+            this.$store.commit('procedimiento/orden/SET_CONTRAREFERENCIA', data)
             this.$refs.FirmaDigital.close()
         },
     }

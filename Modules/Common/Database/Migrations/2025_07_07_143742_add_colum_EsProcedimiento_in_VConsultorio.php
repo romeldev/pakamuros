@@ -1,15 +1,13 @@
 <?php
 
 use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 
-class AddColumEsImagenologiaInVconsultorio extends Migration
+class AddColumEsProcedimientoInVConsultorio extends Migration
 {
-    /**
-     * Run the migrations.
-     *
-     * @return void
-     */
+
     public function up()
     {
         DB::connection('sigh')->statement('ALTER VIEW VConsultorios AS
@@ -52,7 +50,7 @@ class AddColumEsImagenologiaInVconsultorio extends Migration
                 VigenciaReceta,
                 EsAnatomiaPatologica,
                 GeneraCitaRefcon,
-                EsImagenologia
+                EsProcedimiento
                 
             FROM
                 dbo.Servicios'
@@ -110,5 +108,5 @@ class AddColumEsImagenologiaInVconsultorio extends Migration
             FROM
                 dbo.Servicios'
             );
-    }
+        }
 }

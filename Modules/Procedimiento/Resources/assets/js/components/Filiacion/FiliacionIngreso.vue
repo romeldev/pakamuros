@@ -33,17 +33,20 @@
 
                     <tr>
                         <th>Consultorio</th>
-                        <td>{{ atencion.ServicioIngreso }}</td>
+                        <!--td>{{ atencion.ServicioIngreso }}</td-->
+                        <td>{{ orden.ServicioAtiende }}</td>
                     </tr>
 
                     <tr>
                         <th>Fecha Ingreso</th>
-                        <td>{{ atencion.FechaHoraIngreso | moment('DD/MM/YYYY HH:mm a') }}</td>
+                        <!--td>{{ atencion.FechaHoraIngreso | moment('DD/MM/YYYY HH:mm a') }}</td-->
+                        <td>{{ orden.FechaRegistro }}</td>
                     </tr>
 
                     <tr>
                         <th>P. de la Salud</th>
-                        <td>{{ atencion.MedicoIngreso }}</td>
+                        <!--td>{{ atencion.MedicoIngreso }}</td-->
+                        <td>{{ orden.MedicoAtiende }}</td>
                     </tr>
 
                     <tr>
@@ -88,6 +91,7 @@ import { mapState } from 'vuex';
 export default {
     props: {
         atencion: { type: Object },
+        orden: { type: Object },
         estanciaIngreso: { type: Object },
         diagnosticos: { type: Array, default: () => [] },
     },

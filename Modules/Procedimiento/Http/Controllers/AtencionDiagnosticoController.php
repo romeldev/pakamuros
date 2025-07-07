@@ -17,7 +17,6 @@ class AtencionDiagnosticoController extends Controller
         DB::beginTransaction();
         try {
             $atencionDiagnostico = (new OrdenDiagnostico())->saveData($request);
-            // return new AtencionDiagnosticoResource($atencionDiagnostico);
             DB::commit();
             return new AtencionDiagnosticoResource($atencionDiagnostico);
         } catch (\Exception $e) {
@@ -31,7 +30,6 @@ class AtencionDiagnosticoController extends Controller
         DB::beginTransaction();
         try {
             $atencionDiagnostico->saveData($request);
-            // return new AtencionDiagnosticoResource($atencionDiagnostico);
             DB::commit();
             return new AtencionDiagnosticoResource($atencionDiagnostico);
         } catch (\Exception $e) {
@@ -45,7 +43,6 @@ class AtencionDiagnosticoController extends Controller
         DB::connection('sigh')->beginTransaction();
         try {
             $deleted = $atencionDiagnostico->deleteData();
-            // return response()->json(['data' => $deleted]);
             DB::commit();
             return response()->json(['data' => $deleted]);
         } catch (\Exception $e) {

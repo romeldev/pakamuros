@@ -59,7 +59,7 @@ class Consultorio  extends ModelSIGH
 
         'GeneraOrdenTerapia',
         'VigenciaReceta',
-        'EsImagenologia',
+        'EsProcedimiento',
         'EsAnatomiaPatologica',
         'GeneraCitaRefcon',
     ];
@@ -99,7 +99,7 @@ class Consultorio  extends ModelSIGH
         'TopicoAmbulatorio' => 'boolean',
 
         'GeneraOrdenTerapia' => 'boolean',
-        'EsImagenologia' => 'boolean',
+        'EsProcedimiento' => 'boolean',
         'EsAnatomiaPatologica' => 'boolean',
         'GeneraCitaRefcon' => 'boolean',
     ];
@@ -186,7 +186,7 @@ class Consultorio  extends ModelSIGH
 
         $this->GeneraOrdenTerapia = $request->GeneraOrdenTerapia;
         $this->VigenciaReceta = $request->VigenciaReceta ?? 1;
-        $this->EsImagenologia = $request->EsImagenologia;
+        $this->EsProcedimiento = $request->EsProcedimiento;
         $this->EsAnatomiaPatologica = $request->EsAnatomiaPatologica;
         $this->GeneraCitaRefcon = $request->GeneraCitaRefcon;
         $this->save();

@@ -20,6 +20,8 @@ Route::prefix('procedimiento')->group(function() {
 
     Route::post('ordenes/{orden}/datos-orden', 'AtencionController@saveDatosOrden');
 
+    Route::post('ordenes/{orden}/copy-dx', 'AtencionController@copyDxIngreso');
+
     Route::get('buscar/solicitud', 'AtencionController@buscarSolicitud');
 
     Route::apiResource('atencion-diagnosticos', 'AtencionDiagnosticoController')

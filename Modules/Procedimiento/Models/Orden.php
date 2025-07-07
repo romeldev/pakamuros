@@ -4,12 +4,13 @@ namespace Modules\Procedimiento\Models;
 
 use App\Models\ModelBase;
 use App\SIGH\Models\Common\Atencion;
-use App\SIGH\Models\Common\Diagnostico;
 use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\RecetaFarm;
+use App\SIGH\Models\Common\RecetaServ;
 use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\Maestra\ClasificacionDx;
+use App\SIGH\Models\Maestra\SubClasificacionDx;
 use App\SIGH\Models\Maestra\TipoServicio;
 use Carbon\Carbon;
 use Modules\Firma\Models\Doc;
@@ -89,6 +90,11 @@ class Orden extends ModelBase {
     public function getEsConsultaExternaAttribute()
     {
         return $this->IdTipoServicio == TipoServicio::CONSULTA_EXTERNA;
+    }
+
+    public function recetaSolicita()
+    {
+        return $this->hasOne(RecetaServ::class, 'idReceta', 'IdReceta');
     }
 
     public function atencion()
@@ -284,7 +290,7 @@ class Orden extends ModelBase {
             // Guardar condicion el paciente
             $atencion->saveCondicionPaciente();
 
-            $atencion->saveProcedimientosDatosAdicionales($request);
+            //$atencion->saveProcedimientosDatosAdicionales($request);
 
             $this->FechaEgreso = $fechaHoraEgreso;
         } else  $this->FechaEgreso = now();
@@ -299,7 +305,26 @@ class Orden extends ModelBase {
         $this->save();
     }
 
+    public function copyDxIngreso(){
 
+        $diagnosticosIngreso = $this->EsConsultaExterna ? $this->AtencionProcedimiento->DiagnosticosIngresoProc : $this->DiagnosticosIngresoProc;
+        $diagnosticosEgreso = $this->EsConsultaExterna ? $this->AtencionProcedimiento->DiagnosticosEgresoProc : $this->DiagnosticosEgresoProc;
 
+        $idsDiagnosticoEgreso = $diagnosticosEgreso->pluck('IdDiagnostico')->toArray();
+
+        $subClasificacionDx = SubClasificacionDx::where('IdClasificacionDx', ClasificacionDx::EGRESO)
+                                                    ->get()
+                                                    ->keyBy('Codigo');
+
+        foreach ($diagnosticosIngreso as $diagnostico) {
+            if (!in_array($diagnostico->IdDiagnostico, $idsDiagnosticoEgreso)) {
+                $subClasificacionDx = $subClasificacionDx->get($diagnostico->SubClasificacionDx->Codigo);
+                $new = $diagnostico->replicate();
+                $new->IdSubclasificacionDx = optional($subClasificacionDx)->IdSubclasificacionDx;
+                $new->IdClasificacionDx = ClasificacionDx::EGRESO;
+                $new->save();
+            }
+        }
+    }
 
 }

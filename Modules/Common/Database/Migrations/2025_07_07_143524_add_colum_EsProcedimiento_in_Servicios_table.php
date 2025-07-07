@@ -4,13 +4,13 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class AddModuloImagenologiaInServiciosTable extends Migration
+class AddColumEsProcedimientoInServiciosTable extends Migration
 {
- 
+
     public function up()
     {
         Schema::connection('sigh')->table('Servicios', function (Blueprint $table) {
-            $table->boolean('EsImagenologia')->default(false);
+            $table->boolean('EsProcedimiento')->default(false);
         });
     }
 
@@ -18,7 +18,7 @@ class AddModuloImagenologiaInServiciosTable extends Migration
     public function down()
     {
         Schema::connection('sigh')->table('Servicios', function (Blueprint $table) {
-            $table->dropColumn('EsImagenologia');
+            $table->dropColumn('EsProcedimiento')->default(false);
         });
     }
 }

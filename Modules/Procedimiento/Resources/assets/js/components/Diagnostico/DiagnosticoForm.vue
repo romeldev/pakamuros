@@ -30,13 +30,12 @@
                     <!-- IdSubClasificacionDx -->
                     <v-col cols="12">
                         <v-select dense outlined
-                            :items="SubClasificacionesDx.filter(x => x.IdClasificacionDx==IdClasificacionDx)"
+                            :items="_subClasificacionesDx"
                             label="Tipo"
                             v-model="form.IdSubClasificacionDx"
                             hide-details="auto"
                             :error="form.errors.has('IdSubClasificacionDx')"
                             :error-messages="form.errors.get('IdSubClasificacionDx')"
-                            :readonly="readonly"
                         ></v-select>
                     </v-col>
                     <!-- LABS -->
@@ -180,6 +179,9 @@ export default {
             }
             return messages
         },
+        _subClasificacionesDx(){
+            return this.SubClasificacionesDx.filter(item => item.IdClasificacionDx== this.IdClasificacionDx)
+        },
 
         _diagnosticosRelacionados() {
             const diagnosticos = this.items.filter(x => x.IdDiagnostico!=this.form.IdDiagnostico && x.CodigoSis && (x.CodigoSis == this.form.CodigoSis) )
@@ -224,7 +226,7 @@ export default {
                 this.$nextTick(() => {
                     this.$refs.SelectDx.findAndSelect(item.IdDiagnostico)
                     this.loadedDx = true
-                })
+                })                
             }
         },
 

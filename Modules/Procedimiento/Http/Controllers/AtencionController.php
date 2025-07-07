@@ -13,6 +13,7 @@ use Modules\Procedimiento\Http\Requests\AnularEgresoRequest;
 use Modules\Procedimiento\Http\Requests\BuscarSolicitudRequest;
 use Modules\Procedimiento\Http\Requests\EgresoRequest;
 use Modules\Procedimiento\Http\Requests\OrdenProcedimientoRequest;
+use Modules\Procedimiento\Http\Resources\AtencionDiagnosticoResource;
 use Modules\Procedimiento\Http\Resources\DatosOrdenResource;
 use Modules\Procedimiento\Http\Resources\EgresoResource;
 use Modules\Procedimiento\Http\Resources\OrdenProcedimientoResource;
@@ -88,6 +89,19 @@ class AtencionController extends Controller
         return OrdenProcedimientoResource::collection($data);
     }
 
+    public function store(OrdenProcedimientoRequest $request){
+        DB::beginTransaction();
+        try {
+            $orden = (new Orden())->saveData($request);
+            DB::commit();
+            return new OrdenProcedimientoResource($orden);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+
+    }
+
     public function esAuditoreCe()
     {
         $empleado = Empleado::find(auth()->id());
@@ -139,12 +153,6 @@ class AtencionController extends Controller
 
     }
 
-    public function getConsulta(AtencionProcedimiento $atencion)
-    {
-        //return new AtencionConsultaResource($atencion);
-    }
-
-
     public function saveEgreso(EgresoRequest $request, Orden $orden)
     {
         DB::connection('sigh')->beginTransaction();
@@ -194,17 +202,18 @@ class AtencionController extends Controller
 
     }
 
-    public function store(OrdenProcedimientoRequest $request){
+    public function copyDxIngreso(Orden $orden){
         DB::beginTransaction();
         try {
-            $orden = (new Orden())->saveData($request);
+            $orden->copyDxIngreso();
+            if($orden->EsConsultaExterna) $orden->AtencionProcedimiento->load('DiagnosticosEgresoProc');
+            else $orden->load('DiagnosticosEgresoProc');
             DB::commit();
-            return new OrdenProcedimientoResource($orden);
+            return AtencionDiagnosticoResource::collection($orden->EsConsultaExterna ? $orden->AtencionProcedimiento->DiagnosticosEgresoProc : $orden->DiagnosticosEgresoProc);
         } catch (\Exception $e) {
             DB::rollBack();
             return response()->json($e->getMessage(), 500);
         }
-
     }
 
 

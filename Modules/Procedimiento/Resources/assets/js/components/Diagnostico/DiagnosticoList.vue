@@ -245,7 +245,7 @@ export default {
                 this.form.clear()
                 const params = { IdSubClasificacionDx: item.IdSubClasificacionDx }
                 const {data} = await axios.put(`${this.apiResource}/${item.IdAtencionDiagnostico}/sub-clasificacion`, params)
-                // this.updateItem({action: 'edit', item})
+                this.$toast('success', 'Diagnósticos copiados')
             } catch (error) {
                 if( error.response?.status!==422 ){
                     console.error(error.message)

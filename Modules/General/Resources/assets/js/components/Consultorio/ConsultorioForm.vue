@@ -491,11 +491,11 @@
                                             <v-col cols="12" class="py-0">
                                                 <v-checkbox dense
                                                     class="custom-checkbox"
-                                                    label="Es Imagenología"
-                                                    v-model="form.EsImagenologia"
+                                                    label="Es Procedimiento"
+                                                    v-model="form.EsProcedimiento"
                                                     hide-details="auto"
-                                                    :error="form.errors.has('EsImagenologia')"
-                                                    :error-messages="form.errors.get('EsImagenologia')"
+                                                    :error="form.errors.has('EsProcedimiento')"
+                                                    :error-messages="form.errors.get('EsProcedimiento')"
                                                     :readonly="readonly"
                                                 ></v-checkbox>
                                             </v-col>
@@ -611,7 +611,7 @@ export default {
                 EsAnatomiaPatologica: null,
                 GeneraCitaRefcon: false,
 
-                EsImagenologia: false,
+                EsProcedimiento: false,
             }),
 
             meta: {

@@ -88,6 +88,7 @@
                             <v-col cols="12" md="3" sm="3">
                                 <v-radio-group class="custom-radio"
                                     v-model="form.Complicacion"
+                                    :readonly="readonly"
                                     row
                                     :error="form.errors.has('Complicacion')"
                                     :error-messages="form.errors.get('Complicacion')"
@@ -125,6 +126,7 @@
                                 <v-radio-group
                                     class="custom-radio"
                                     v-model="form.Condicion"
+                                    :readonly="readonly"
                                     row
                                     :error="form.errors.has('Condicion')"
                                     :error-messages="form.errors.get('Condicion')"
@@ -283,7 +285,7 @@ export default {
 
         'form.Condicion'(newVal) {
             if (newVal != 'OT') {
-            this.form.CondicionOtro = null;
+            this.form.OtraCondicion = null;
             }
         }
 
