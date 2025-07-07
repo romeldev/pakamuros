@@ -225,8 +225,9 @@ export default {
             let servicios = [...new Set(IdServicios)].map(IdServicio => {
                 let servicio =  this.meta.servicios.find(x => x.IdServicio === IdServicio)
                 if(servicio) {
-                    //let camas = this.items.filter(cama => cama.IdServicioPropietario === IdServicio)
-                    let camas = this.items.filter(cama => cama.IdServicioActual === IdServicio)
+                    let camas = this.items
+                        .filter(cama => cama.IdServicioActual === IdServicio)
+                        .sort((a, b) => this.naturalCompare(a.Codigo, b.Codigo));  // Usar la función aquí
                     servicio.Camas = camas
                     return servicio
                 }else {
@@ -245,7 +246,29 @@ export default {
     },
 
     methods: {
-
+        naturalCompare(a, b) {
+            const ax = [], bx = [];
+            
+            // Procesar cadena 'a'
+            a.replace(/(\d+)|(\D+)/g, (_, $1, $2) => {
+                ax.push([$1 || Infinity, $2 || ""]);
+            });
+            
+            // Procesar cadena 'b'
+            b.replace(/(\d+)|(\D+)/g, (_, $1, $2) => {
+                bx.push([$1 || Infinity, $2 || ""]);
+            });
+            
+            // Comparar segmento por segmento
+            while (ax.length && bx.length) {
+                const an = ax.shift();
+                const bn = bx.shift();
+                const nn = (an[0] - bn[0]) || an[1].localeCompare(bn[1]);
+                if (nn) return nn;
+            }
+            
+            return ax.length - bx.length;
+        },
         startSocket() {
             Echo.private('auth').listen('.cama-desocupar', (e) => {
                 const data = e.payload

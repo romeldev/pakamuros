@@ -44,9 +44,9 @@
     <table width="100%" style="page-break-inside: auto!important;" class="no-collapse">
         <thead>
             <tr>
-                <td class="text-left font-size-9 border-bottom border-top" width="15%">CANT</td>
+                <td class="text-left font-size-9 border-bottom border-top" width="10%">CANT</td>
                 <td class="font-size-9 border-bottom border-top text-left">CONCEPTO</td>
-                <td class="text-left font-size-9 border-bottom border-top" width="20%">P.UNIT</td>
+                <td class="text-left font-size-9 border-bottom border-top" width="15%">P. UNIT</td>
                 <td class="text-left font-size-9 border-bottom border-top" width="20%">IMPORTE</td>
             </tr>
         </thead>
@@ -56,7 +56,7 @@
                     @php($detalle = needle($detalle))
                     <td class="style-detalles align-top text-left">{{ $detalle->Cantidad }}
                     </td>
-                    <td class="style-detalles text-left">{{ $detalle->NombreFmt }}</td>
+                    <td class="style-detalles text-left">({{ $detalle->Codigo }}) - {{ Str::limit($detalle->Nombre, 60, '...') }}</td>
                     <td class="style-detalles align-top text-left">{{ formatMoney($detalle->PrecioUnitario) }}</td>
                     <td class="text-left style-detalles align-top">{{ formatMoney($detalle->Total) }}</td>
                 </tr>

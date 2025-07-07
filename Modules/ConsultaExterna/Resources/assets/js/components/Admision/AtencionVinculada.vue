@@ -88,7 +88,7 @@
 
                     <v-row class="mt-1">
                         <!-- DIAGNOSTICOS -->
-                        <v-col cols="12" sm="12">
+                        <v-col cols="12" sm="12" v-if="form.OrdenExterna">
                             <SelectDx
                                 v-if="form.OrdenExterna"
                                 ref="SelectDx"
@@ -145,7 +145,7 @@
                 <v-tab-item>
                     <v-row class="mt-1">
                         <!-- PROCEDIMIENTOS -->
-                        <v-col cols="12" sm="12">
+                        <v-col cols="12" sm="12" v-if="form.OrdenExterna && form.IdTipoFinanciamiento && form.IdServicioIngreso">
                             <SelectProcedimiento label="Procedimiento"
                                 v-if="form.OrdenExterna && form.IdTipoFinanciamiento && form.IdServicioIngreso"
                                 ref="SelectProcedimiento"

@@ -281,6 +281,7 @@ class Admision extends Atencion
     public function saveOrdenServicio()
     {
         $generaPago = $this->TipoFinanciamiento->GeneraPago == 1;
+        $generaOrden = $this->servicioIngreso->GeneraOrden == 1;
         $esPacienteNuevo = Atencion::where('IdPaciente', $this->IdPaciente)
             ->where('IdEstadoAtencion', '<>', 0)
             ->where('IdAtencion', '<>', $this->IdAtencion)
@@ -291,7 +292,7 @@ class Admision extends Atencion
         // =================================================================
         $productos = [];
         
-        if ($this->IdTipoFinanciamiento == 1) {
+        if ($this->IdTipoFinanciamiento == 1 && $generaOrden) {
             // 1. Obtener todos los procedimientos de la admisión
             $procedimientos = AdmisionProcedimiento::where('IdAtencion', $this->IdAtencion)->get();
             // dd($procedimientos);
@@ -633,6 +634,10 @@ class Admision extends Atencion
         $receta = Receta::find($request->IdRecetaV);
 
         $atencion = Atencion::firstWhere('IdCuentaAtencion',$receta->idCuentaAtencion);
+        // Caso especial: Fuente de financiamiento 1
+        if ($atencion->idFuenteFinanciamiento == 1) {
+            return $this->recetaParticular($request, $atencion);
+        }
         $atencionCodigosPrestacion = $atencion->ServicioIngreso->CodigosPrestacionales->pluck('FuaCodigoPrestacion')->toArray();
         $aplicaRC24 = count(array_intersect($atencionCodigosPrestacion, ['056', '906', '908'])) > 0;
         $data = [];
@@ -675,13 +680,55 @@ class Admision extends Atencion
                                                 'Nombre' => $item->Diagnostico->Codigo.' '.$item->Diagnostico->Descripcion
                                             ];
                                     });
-
         }
         
         return $data;
     }
 
+    // Función auxiliar para fuente de financiamiento 1
+    private function recetaParticular($request, $atencion)
+    {
+        $data = [];
+        
+        // Obtener TODOS los productos sin filtros
+        $detalle = RecetaDetalle::where('idReceta', $request->IdRecetaV)->get();
 
+        $data['Procedimientos'] = $detalle->map(function($item) {
+            return [
+                'IdProducto' => $item->idItem,
+                'IdDiagnostico' => $item->idDiagnostico,
+                'Cantidad' => $item->CantidadPedida,
+                'Nombre' => $item->Producto->Codigo.' '.$item->Producto->Nombre
+            ];
+        });
+
+        // Obtener todos los diagnosticos vinculados
+        $diagnosticos = AtencionDiagnostico::where('IdAtencion', $atencion->IdAtencion)
+            ->whereIn('IdDiagnostico', $detalle->pluck('idDiagnostico')->unique()->toArray())
+            ->get();
+
+        $data['Diagnosticos'] = $diagnosticos->map(function($item) {
+            $subClasificacionDx = $item->subClasificacionDx;
+            
+            // Si DX es Definitivo pasa a Repetitivo
+            if (trim($item->subClasificacionDx->Codigo) == 'D') {
+                $subClasificacion = SubclasificacionDiagnostico::where('IdClasificacionDx', $item->IdClasificacionDx)
+                    ->where('Codigo', 'R')
+                    ->first();
+                if ($subClasificacion) {
+                    $subClasificacionDx = $subClasificacion;
+                }
+            }
+            
+            return [
+                'IdDiagnostico' => $item->IdDiagnostico,
+                'IdSubClasificacionDx' => $subClasificacionDx->IdSubclasificacionDx,
+                'Nombre' => $item->Diagnostico->Codigo.' '.$item->Diagnostico->Descripcion
+            ];
+        });
+
+        return $data;
+    }
     public function deleteAtencionVinculada(){
 
         if($this->IdRecetaV || $this->OrdenExterna){

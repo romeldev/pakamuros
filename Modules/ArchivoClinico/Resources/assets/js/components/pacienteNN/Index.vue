@@ -1,6 +1,6 @@
 <template>
     <v-row class="ma-3 d-flex justify-center">
-        <v-col cols="12" sm="10" md="5" lg="4">
+        <v-col cols="12" sm="10" md="6" lg="5">
             <v-card>
                 <v-card-title style="background: #fdfdfd;"><!--ededed -->
                     <h5>Este proceso cambia el Paciente NN(Actual) por un Paciente 
