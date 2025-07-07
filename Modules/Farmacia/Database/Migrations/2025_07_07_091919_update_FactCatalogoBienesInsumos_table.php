@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
+use Illuminate\Support\Facades\DB;
 
 class UpdateFactCatalogoBienesInsumosTable extends Migration
 {
@@ -13,12 +14,8 @@ class UpdateFactCatalogoBienesInsumosTable extends Migration
      */
     public function up()
     {
-        Schema::connection('sigh')->table('FactCatalogoBienesInsumos', function (Blueprint $table) {
-            $table->dropIndex(['Codigo']);
-        });
-        Schema::connection('sigh')->table('FactCatalogoBienesInsumos', function (Blueprint $table) {
-            $table->unique('Codigo');
-        });
+        DB::connection('sigh')->statement("DROP INDEX Ind_Codigo ON FactCatalogoBienesInsumos;");
+        DB::connection('sigh')->statement("CREATE UNIQUE INDEX Ind_Codigo ON FactCatalogoBienesInsumos (Codigo);");
     }
 
     /**
@@ -28,13 +25,7 @@ class UpdateFactCatalogoBienesInsumosTable extends Migration
      */
     public function down()
     {
-        Schema::connection('sigh')->table('FactCatalogoBienesInsumos', function (Blueprint $table) {
-            $table->dropUnique(['Codigo']);
-            $table->string('Codigo')->change();
-        });
-        //create index
-        Schema::connection('sigh')->table('FactCatalogoBienesInsumos', function (Blueprint $table) {
-            $table->index('Codigo');
-        });
+        DB::connection('sigh')->statement("DROP INDEX Ind_Codigo ON FactCatalogoBienesInsumos;");
+        DB::connection('sigh')->statement("CREATE INDEX Ind_Codigo ON FactCatalogoBienesInsumos (Codigo);");
     }
 }
