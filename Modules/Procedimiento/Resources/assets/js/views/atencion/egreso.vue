@@ -34,6 +34,16 @@
                 :EsAutor="_esAutor"
             />
 
+            <BtnReferencia
+                class="mt-3"
+                v-show="_tieneEgreso && _idDestino === 84 && _esConsultaExterna"
+                :IdCuenta="atencion.IdCuenta"
+                :Referencia="referencia"
+                ref="BtnReferencia"
+                @submited="handleReferenciaForm"
+                :EsAutor="_esAutor"
+            />
+
             <BtnFua
                 class="mt-3"
                 ref="BtnFua"
@@ -44,6 +54,15 @@
                 :CodigoDestino="_codigoDestino"
                 :IdContrareferencia="contrareferencia.IdSolicitud"
                 :IdReferencia="referencia.IdSolicitud"
+                :EsAutor="_esAutor"
+            />
+
+            <BtnHis
+                class="mt-3"
+                ref="BtnHis"
+                v-show="_tieneEgreso && _esConsultaExterna"
+                :IdAtencion="atencion.IdAtencion"
+                :His="his"
                 :EsAutor="_esAutor"
             />
 
@@ -67,13 +86,17 @@ import DestinoAtencion from '../../components/Egreso/Destino.vue'
 import BtnInformeProcedimiento from '../../components/Egreso/BtnInformeProcedimiento.vue'
 import BtnContrareferencia from '../../components/Egreso/BtnContrareferencia.vue'
 import BtnFua from '../../components/Egreso/BtnFua.vue'
+import BtnReferencia from '../../components/Egreso/BtnReferencia.vue'
+import BtnHis from '../../components/Egreso/BtnHis.vue'
 
 export default {
     components: {
         DestinoAtencion,
         BtnContrareferencia,
         BtnFua,
-        BtnInformeProcedimiento
+        BtnInformeProcedimiento,
+        BtnReferencia,
+        BtnHis,
     },
 
     data() {
@@ -90,6 +113,7 @@ export default {
             contrareferencia: (state) => state.procedimiento.orden.contrareferencia,
             referencia: (state) => state.procedimiento.orden.referencia || {},
             fua: (state) => state.procedimiento.orden.fua,
+            his: (state) => state.procedimiento.orden.his,
             egreso: (state) => state.procedimiento.orden.orden.Egreso,
             orden: (state) => state.procedimiento.orden.orden,
             docInformeProcedimiento: (state) => state.procedimiento.orden.docInformeProcedimiento,
@@ -118,6 +142,10 @@ export default {
 
         _esConsultaExterna() {
             return this.orden.IdTipoServicio == 1
+        },
+
+        _idDestino() {
+            return this.egreso.IdDestinoAtencion
         },
     },
 
@@ -168,6 +196,23 @@ export default {
                         vm.$refs.BtnContrareferencia.onSend()
                     }
                 }, 1000)
+            }
+            else if(action==='send' && this.registrarFua()) {
+                this.$refs.BtnFua.open()
+            }
+        },
+
+        handleReferenciaForm({action, item}){
+            if(action==='create') {
+                const vm = this
+                const message = `La referencia se registró correctamente!. ¿Desea enviarla al REFCON?`
+                this.$store.dispatch('DIALOG_CONFIRM', {
+                    title: 'Envío a Refcon',
+                    message: message,
+                    callback: () => {
+                        vm.$refs.BtnReferencia.onSend()
+                    },
+                });
             }
             else if(action==='send' && this.registrarFua()) {
                 this.$refs.BtnFua.open()

@@ -6,6 +6,8 @@ use App\SIGH\Models\Common\Paciente;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionContrareferenciaResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionFuaResource;
+use Modules\ConsultaExterna\Http\Resources\AtencionHisResource;
+use Modules\ConsultaExterna\Http\Resources\AtencionReferenciaResource;
 use Modules\ConsultaExterna\Http\Resources\EgresoResource;
 use Modules\ConsultaExterna\Http\Resources\TriajeCeResource;
 use Modules\Emergencia\Http\Resources\PacienteShowResource;
@@ -98,11 +100,13 @@ class AtencionShowResource extends JsonResource
             'IdReporteHistoriaCe' => $this->ReporteHistoriaCe->Firmado? $this->ReporteHistoriaCe->IdDoc: null,
 
             'Contrareferencia' => new AtencionContrareferenciaResource($this->Contrareferencia),
+            'Referencia' => new AtencionReferenciaResource($this->Referencia),
             'Fua' => new AtencionFuaResource($this->Fua),
 
             'NroReferenciaOrigen' => $this->DatosAdicionales->NroReferenciaOrigen,
+            'His' => new AtencionHisResource($this->HisAtencion),
 
-            'AtencionSolicitud' => new AtencionSolicitudResource($this->AtencionSolicitud),
+            //'AtencionSolicitud' => new AtencionSolicitudResource($this->AtencionSolicitud),
             
         ];
     }

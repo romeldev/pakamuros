@@ -42,8 +42,14 @@ export default {
         contrareferencia: {},
         contrareferenciaLoaded: false,
 
+        referencia: {},
+        referenciaLoaded: false,
+
         fua: {},
         fuaLoaded: false,
+
+        his: {},
+        hisLoaded: false,
 
         docInformeProcedimiento: {},
         docInformeProcedimientoLoaded: false,
@@ -146,9 +152,20 @@ export default {
             state.contrareferenciaLoaded = true
         },
 
+        SET_REFERENCIA: (state, value={}) => {
+            state.referencia = value
+            state.referenciaLoaded = true
+        },
+
+
         SET_FUA: (state, value={}) => {
             state.fua = value
             state.fuaLoaded = true
+        },
+
+        SET_HIS: (state, value={}) => {
+            state.his = value
+            state.hisLoaded = true
         },
 
         SET_DOC_INFORME_PROCEDIMIENTO: (state, value={}) => {
@@ -195,8 +212,14 @@ export default {
             state.contrareferencia = {}
             state.contrareferenciaLoaded = false
 
+            state.referencia = {}
+            state.referenciaLoaded = false
+
             state.fua = {}
             state.fuaLoaded = false
+
+            state.his = {}
+            state.hisLoaded = false
 
             state.docInformeProcedimiento = {}
             state.docInformeProcedimientoLoaded = false
@@ -247,8 +270,14 @@ export default {
                 commit('SET_CONTRAREFERENCIA', data.Atencion.Contrareferencia)
                 delete data.Atencion.Contrareferencia
 
+                commit('SET_REFERENCIA', data.Atencion.Referencia)
+                delete data.Atencion.Referencia
+
                 commit('SET_FUA', data.Atencion.Fua)
                 delete data.Atencion.Fua
+
+                commit('SET_HIS', data.Atencion.His)
+                delete data.Atencion.His
 
                 commit('SET_DOC_INFORME_PROCEDIMIENTO', data.DocInformeProcedimiento)
                 delete data.DocInformeProcedimiento
