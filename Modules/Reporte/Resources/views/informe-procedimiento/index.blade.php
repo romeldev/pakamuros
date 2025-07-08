@@ -35,7 +35,7 @@
 
 <body>
     @php
-    //dd($orden->AtencionProcedimiento->Procedimientos);
+
         $IdTipoServicio = $orden->IdTipoServicio;
         $atencion = $orden->AtencionProcedimiento;
         $filiacion = $atencion->DatosAdicionales->SisFiliacion;
@@ -52,7 +52,7 @@
 
     {{-- TITULO --}}
     <div class="text-center">
-        <div style="font-size: 22px; padding-bottom: 5px" class="text-bold">INFROME DE PROCEDIMIENTO DE XXXXXXXXXXX</div>
+        <div style="font-size: 22px; padding-bottom: 5px" class="text-bold">INFORME DE PROCEDIMIENTO</div>
     </div>
 
     <ol class="list list-bold-marker">
@@ -112,7 +112,7 @@
                                 <tr>
                                     <td class="text-bold">Financ:</td>
                                     <td>
-                                        {{-- /*$atencion->FuenteFinanciamiento->Descripcion*/ --}}
+                                        {{ $orden->FuenteFinanciamiento->Descripcion }}
                                         <span style="padding-left: 60px">
                                             <b>Celular:</b>
                                             {{ $paciente->Telefono }}
@@ -286,7 +286,7 @@
         {{-- ANATOMIA PATOLOGICA --}}
         <li style="margin-top: 12px;">
             <div class="text-bold">ANATOMÍA PATOLÓGICA</div>
-            @foreach ($atencion->SolicitudesAnato as $item)
+            @foreach ($orden->SolicitudesAnato as $item)
                 <ol class="list list-bold-marker">
                     <li>
                         <div class="text-bold">{{ $item->SolicitudAnato->Descripcion }}</div>
@@ -327,7 +327,7 @@
 
         {{-- CONDICION --}}
         <li style="margin-top: 12px;">
-            <div class="text-bold">CONDICION</div>
+            <div class="text-bold">CONDICIÓN</div>
                 <div style="margin-top: 5px">
                     <label>
                         <input type="checkbox" {{ $orden->Condicion == 'E' ? 'checked' : ''}} style="margin: 0 !important">

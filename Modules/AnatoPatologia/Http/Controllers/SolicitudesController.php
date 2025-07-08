@@ -34,7 +34,10 @@ class SolicitudesController extends Controller
                         $q->where('IdEvolucion', $request->IdEvolucion)
                             ->orWhereNull('IdEvolucion');
                     });
-            } else {
+            } else if ($request->IdOrdenProcedimiento) {
+                $query->where('IdOrdenProcedimiento', $request->IdOrdenProcedimiento);
+            }
+            else {
                 $query->where('IdAtencion', $request->IdAtencion);
             }
         }
@@ -60,6 +63,7 @@ class SolicitudesController extends Controller
             $solicitud->IdProcedimiento = $request->IdProcedimiento;
             $solicitud->IdDiagnostico = $request->IdDiagnostico;
             $solicitud->IdEvolucion = $request->IdEvolucion;
+            $solicitud->IdOrdenProcedimiento = $request->IdOrdenProcedimiento;
             $solicitud->Cantidad = $request->Cantidad;
             $solicitud->Estado = $request->Estado;
             $solicitud->FechaRegistro = now()->format('Y-m-d H:i');

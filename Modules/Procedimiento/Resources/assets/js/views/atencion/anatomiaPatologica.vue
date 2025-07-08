@@ -6,6 +6,7 @@
                 :Atencion="atencion"
                 :Paciente="paciente"
                 :readMode="!ateProcEditable"
+                :IdOrdenProcedimiento="orden.IdOrden"
             />
         </v-col>
     </v-row>
@@ -36,6 +37,7 @@ export default {
 
     computed: {
         ...mapState({
+            orden: (state) => state.procedimiento.orden.orden,
             atencion: (state) => state.procedimiento.orden.atencion,
             //diagnosticos: (state) => state.imagenologia.atencion.diagnosticos,
             paciente: (state) => state.procedimiento.orden.paciente,

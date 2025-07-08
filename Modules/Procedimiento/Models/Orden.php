@@ -10,9 +10,11 @@ use App\SIGH\Models\Common\RecetaFarm;
 use App\SIGH\Models\Common\RecetaServ;
 use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\Maestra\ClasificacionDx;
+use App\SIGH\Models\Maestra\FuenteFinanciamiento;
 use App\SIGH\Models\Maestra\SubClasificacionDx;
 use App\SIGH\Models\Maestra\TipoServicio;
 use Carbon\Carbon;
+use Modules\AnatoPatologia\Models\Solicitudes;
 use Modules\Firma\Models\Doc;
 use Modules\Reporte\Traits\ReporteInformeProcedimiento;
 
@@ -92,9 +94,24 @@ class Orden extends ModelBase {
         return $this->IdTipoServicio == TipoServicio::CONSULTA_EXTERNA;
     }
 
+    public function fuenteFinanciamiento()
+    {
+        return $this->belongsTo(FuenteFinanciamiento::class, 'IdFuenteFinanciamiento', 'IdFuenteFinanciamiento');
+    }
+
+    public function tipoServicio()
+    {
+        return $this->belongsTo(TipoServicio::class, 'IdTipoServicio', 'IdTipoServicio');
+    }
+
     public function recetaSolicita()
     {
         return $this->hasOne(RecetaServ::class, 'idReceta', 'IdReceta');
+    }
+
+    public function solicitudesAnato()
+    {
+        return $this->hasMany(Solicitudes::class, 'IdOrdenProcedimiento', 'IdOrden');
     }
 
     public function atencion()

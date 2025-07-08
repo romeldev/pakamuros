@@ -35,31 +35,6 @@ trait ReporteInformeProcedimiento
         }
 
         $orden = $this;
-        /*$orden->AtencionProcedimiento->load([
-
-            'DiagnosticosIngresoImg',
-            'DiagnosticosIngresoImg.Diagnostico',
-            'DiagnosticosIngresoImg.SubClasificacionDx',
-            'DiagnosticosIngresoImg.OrdenDx',
-
-            'DiagnosticosEgresoImg',
-            'DiagnosticosEgresoImg.Diagnostico',
-            'DiagnosticosEgresoImg.SubClasificacionDx',
-            'DiagnosticosEgresoImg.OrdenDx',
-
-            'Procedimientos.Producto',
-            'Procedimientos.Diagnostico',
-
-            'RecetasFarm',
-            'RecetasFarm.Estado',
-            'RecetasFarm.PuntoCarga',
-            'RecetasFarm.Detalles.Item',
-            'AtencionSolicitud',
-            'AtencionProcedimientoDatosAdicionales',
-
-            'SolicitudesAnato',
-            'SolicitudesAnato.DetallesBiospia'
-        ]);*/
 
         $relaciones = [
 
@@ -85,21 +60,17 @@ trait ReporteInformeProcedimiento
             $orden->AtencionProcedimiento->load($relaciones);
         } else {
             $orden->load($relaciones);
-            
         }
 
         $pdf = \App::make('snappy.pdf.wrapper');
 
         $html = view('reporte::informe-procedimiento.index', compact('orden'))->render();
         $htmlHeader = view('reporte::informe-procedimiento.header')->render();
-        // $htmlFooter = view('reporte::historia-ce.footer', compact('atencion'))->render();
 
         if(request()->format=='html') return $html;
         if(request()->format=='html-header') return $htmlHeader;
-        // if(request()->format=='html-footer') return $htmlFooter;
 
         $htmlHeader && $pdf->setOption('header-html', $htmlHeader);
-        // $htmlFooter && $pdf->setOption('footer-html', $htmlFooter);
 
         $pdf->setOption('margin-top', '30mm');
         $pdf->setOption('margin-left', '10mm');

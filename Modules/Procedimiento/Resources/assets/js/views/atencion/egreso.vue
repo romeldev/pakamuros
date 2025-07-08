@@ -1,22 +1,8 @@
 <template>
     <v-row>
-        <!-- Interconsultas -->
-        <v-col cols="12" sm="12" md="6">
-            <!--Interconsultas
-                :readonly="!this.ateCeEditable"
-                :IdAtencion="atencion.IdAtencion"
-                :IdPaciente="atencion.IdPaciente"
-                :IdServicio="atencion.IdServicioIngreso"
-                :IdMedicoSolicitante="atencion.IdMedicoIngreso"
-                :IdEspecialidadSolicitante="atencion.IdEspecialidadIngreso"
-                :IdTipoServicio="1"
-                :IdEvolucion="null"
-                :items="interconsultas"
-                :diagnosticos="diagnosticos"
-            /-->
-        </v-col>
+        <v-col cols="12" sm="12" md="6" v-if="!_esConsultaExterna"></v-col>
         <!-- DestinoAtencion -->
-        <v-col cols="12" sm="12" md="6">
+        <v-col cols="12" sm="12" :md="_esConsultaExterna ? 12 : 6">
             <DestinoAtencion
                 :readonly="!ateProcEditable"
                 :Atencion="atencion"
@@ -73,7 +59,7 @@
                 :IdOrden="orden.IdOrden"
                 :InformeProcedimiento="docInformeProcedimiento"
                 :EsAutor="_esAutor"
-            />
+            />  
 
         </v-col>
     </v-row>

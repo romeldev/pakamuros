@@ -19,7 +19,6 @@ use Modules\Procedimiento\Http\Resources\EgresoResource;
 use Modules\Procedimiento\Http\Resources\OrdenProcedimientoResource;
 use Modules\Procedimiento\Http\Resources\OrdenShowResource;
 use Modules\Procedimiento\Http\Resources\SolicitudShowResource;
-use Modules\Procedimiento\Models\AtencionProcedimiento;
 use Modules\Procedimiento\Models\Orden;
 
 class AtencionController extends Controller
@@ -46,17 +45,18 @@ class AtencionController extends Controller
         });
 
         $query->when($request->IdServicio, function ($query) use ($request) {
-            return $query->where('IdServicioIngreso', $request->IdServicio);
+            return $query->where('IdServicioAtiende', $request->IdServicio);
         });
 
         $query->when($request->BuscarPor == 'NroCuenta' && $request->BuscarTexto, function ($query) use ($request) {
-            return $query->where('IdCuentaAtencion', $request->BuscarTexto);
+            return $query->whereHas('AtencionProcedimiento', function($query) {
+                return $query->where('IdCuentaAtencion', request()->BuscarTexto);
+            });
+            
         });
 
         $query->when($request->BuscarPor == 'NroDocumento' && $request->BuscarTexto, function ($query) use ($request) {
-            return $query->whereHas('Paciente', function ($query) use ($request) {
-                return $query->where('NroDocumento', $request->BuscarTexto);
-            });
+            return $query->where('NroDocumento', $request->BuscarTexto);
         });
 
         $query->when($request->BuscarPor == 'NroHistoriaClinica' && $request->BuscarTexto, function ($query) use ($request) {
@@ -65,11 +65,9 @@ class AtencionController extends Controller
             });
         });
 
-        $query->when($request->BuscarPor == 'ApellidosNombres' && $request->BuscarTexto, function ($query) use ($request) {
-            return $query->whereHas('Paciente', function ($query) use ($request) {
-                $ApellidosNombres = str_replace(" ", "", $request->BuscarTexto);
-                return $query->whereRaw("CONCAT(Pacientes.ApellidoPaterno, Pacientes.ApellidoMaterno, Pacientes.PrimerNombre) like '%$ApellidosNombres%'");
-            });
+        $query->when($request->BuscarPor == 'ApellidosNombres' && $request->BuscarTexto, function ($query) {
+            $ApellidosNombres = str_replace(" ", "", request()->BuscarTexto);
+            return $query->whereRaw("CONCAT(ApellidoPaterno, ApellidoMaterno, Nombres) like '%$ApellidosNombres%'");
         });
 
         if (!$this->esAuditoreCe()) {
@@ -145,7 +143,7 @@ class AtencionController extends Controller
         }
         
 
-        if(request()->ria) {
+        if(request()->ria && $orden->EsConsultaExterna) {
             TiempoAtencion::registraInicio(TiempoAtencion::TIPO_RECURSO_ATENCION, $orden->IdAtencion, auth()->id());
         }
 
@@ -182,7 +180,7 @@ class AtencionController extends Controller
         }
     }
 
-    public function saveDatosOrden(Request $request, Orden $orden) // ok
+    public function saveDatosOrden(Request $request, Orden $orden)
     {
         DB::beginTransaction();
         try {
