@@ -72,6 +72,7 @@ use Modules\Refcon\Models\Referencia;
 use Modules\Reporte\Traits\ReporteTopico;
 // use Modules\Topico\Models\DiagnosticoTopico;
 use Modules\Topico\Models\MotivoTopico;
+use Modules\Common\Models\Empleado as ModelsEmpleado;
 
 class Atencion extends ModelSIGH
 {
@@ -259,6 +260,10 @@ class Atencion extends ModelSIGH
     public function Orden()
     {
         return $this->belongsTo(Orden::class, 'id_atencion', 'IdAtencion');
+    }
+      public function responsable()
+    {
+        return $this->belongsTo(ModelsEmpleado::class, 'IdUsuario', 'IdEmpleado')->withDefault();
     }
 
 
