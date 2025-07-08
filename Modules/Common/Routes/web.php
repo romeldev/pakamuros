@@ -239,5 +239,17 @@ Route::prefix('common')->group(function() {
 
     Route::post('ws/chat', 'ChatController@store')->middleware('auth');
 
+    // Nuevos Modulos
+    Route::apiResource('/upssalud','UpsSaludController')
+    ->parameters(['upssalud' => 'upssalud']);
+
+    Route::apiResource('/refcolegios','RefColegiosController')
+    ->parameters(['refcolegio', 'refcolegio']);
+
+    Route::apiResource('/hiscolegios','HisColegiosController')
+    ->parameters(['hiscolegio', 'hiscolegio']);
+
+    Route::apiResource('/upsigh','UpsSighController')
+    ->parameters(['upsigh', 'upsigh']);
 
 });
