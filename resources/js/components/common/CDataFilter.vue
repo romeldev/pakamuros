@@ -35,6 +35,7 @@
                 <template v-if="crud">
                     <slot name="crud">
                         <v-col cols="auto">
+                            <slot name="crud.append"></slot>
                             <!-- <v-spacer></v-spacer> -->
                             <template v-if="$vuetify.breakpoint.xsOnly">
                                 <v-btn color="primary" dark fab style="width: 24px; height: 24px;" @click="$emit('click:create')">

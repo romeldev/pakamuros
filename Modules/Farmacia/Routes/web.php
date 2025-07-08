@@ -137,4 +137,11 @@ Route::group(['prefix' => 'farmacia'], function () {
         Route::get('fix-devoluciones', 'TestController@fix');
         Route::get('test', 'TestController@test');
     });
+
+
+
+
+
+
+    Route::apiResource('despachos', 'DespachosController')->only(['index', 'store']);
 });

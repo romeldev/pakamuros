@@ -31,7 +31,9 @@
                             :readonly="action !='create'"
                             :loading="loading"
                             @change="inicializarSubescalas"
-                        ></v-autocomplete>
+                        ></v-autocomplete>  
+                 
+              
                     </v-col>
 
                     <!-- Renderizar subescalas, campos y valores dinámicamente -->
