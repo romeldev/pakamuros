@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>REPORTE DE OBSTETRICIA</title>
+
+    {{-- @php cssInline('balanceH/style.css'); @endphp --}}
+    {!! cssInline('/css/obstetricia.css') !!}
+    {{-- <link rel="stylesheet" href="{{ asset('balanceH/style.css') }}"> --}}
+</head>
+<body>
+    
+    <table style="font-size: .9rem">
+        <thead>
+            <tr>
+                <td style="height: 10px; font-size: 1.6rem; padding-bottom: 10px;" class="bn" colspan="12">
+                    <strong> REPORTE OBSTETRICIA </strong>
+                </td>
+            </tr>
+            @include('obstetricia::reports.solicitudInsumo.notaEnfermeria')
+        </thead>
+    </table>
+
+    <table style="font-size: .7rem">
+        <thead>
+            <tr>
+                <td class="bn" width="15px"></td>
+                <td class="bn" width="32px"></td>
+                <td class="bn" width="90px"></td>
+                <td class="bn"></td>
+                <td class="bn"></td>
+                <td class="bn"></td>
+                <td class="bn"></td>
+                <td class="bn" width="40px"></td>
+                <td class="bn" width="70px"></td>
+                <td class="bn"></td>
+                <td class="bn"></td>
+                <td class="bn"></td>
+                <td class="bn"></td>
+            </tr>
+        </thead>
+       @include('obstetricia::reports.solicitudInsumo.DatosNota')
+    </table>
+    
+
+</body>
+</html>
