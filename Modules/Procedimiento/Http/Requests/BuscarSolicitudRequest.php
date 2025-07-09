@@ -3,6 +3,7 @@
 namespace Modules\Procedimiento\Http\Requests;
 
 use App\SIGH\Models\Common\Receta;
+use App\SIGH\Models\Maestra\TipoServicio;
 use Illuminate\Foundation\Http\FormRequest;
 use Modules\Facturacion\Models\PuntoCarga;
 
@@ -39,6 +40,8 @@ class BuscarSolicitudRequest extends FormRequest
 
                 if(!$receta) $validator->errors()->add('IdSolicitud', 'Solicitud no existe');
                 if($receta->IdPuntoCarga == PuntoCarga::FARMACIA ) $validator->errors()->add('IdSolicitud', 'Solicitud es una recceta');
+                if($receta->IdPuntoCarga != PuntoCarga::PROCEDIMIENTOS ) $validator->errors()->add('IdSolicitud', 'Solicitud no pertenece a procedimientos');
+                if($receta->Atencion->IdTipoServicio == TipoServicio::CONSULTORIOS_EXTERNA ) $validator->errors()->add('IdSolicitud', 'Solicitud pertenece a consulta externa');
 
             });
         }

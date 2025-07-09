@@ -37,11 +37,12 @@ class OrdenShowResource extends JsonResource
             'DocInformeProcedimiento' => new DocResource($this->DocInformeProcedimiento),
             'Egreso' => new EgresoResource($this),
 
-            'Diagnosticos' => AtencionDiagnosticoResource::collection( $this->IdTipoServicio == 1 ? $this->AtencionProcedimiento->DiagnosticosIngresoProc :  $this->DiagnosticosIngresoProc ),
-            'DiagnosticosEgreso' => AtencionDiagnosticoResource::collection( $this->IdTipoServicio == 1 ? $this->AtencionProcedimiento->DiagnosticosEgresoProc : $this->DiagnosticosEgresoProc),
-            'RecetasFarm' =>  RecetaFarmResource::collection($this->IdTipoServicio == 1 ?  $this->AtencionProcedimiento->RecetasFarm : $this->RecetasFarm),
-            'Procedimientos' => AtencionProcedimientoResource::collection($this->IdTipoServicio == 1 ? $this->AtencionProcedimiento->Procedimientos : $this->Procedimientos),
+            'Diagnosticos' => AtencionDiagnosticoResource::collection( $this->EsConsultaExterna ? $this->AtencionProcedimiento->DiagnosticosIngresoProc :  $this->DiagnosticosIngresoProc ),
+            'DiagnosticosEgreso' => AtencionDiagnosticoResource::collection( $this->EsConsultaExterna ? $this->AtencionProcedimiento->DiagnosticosEgresoProc : $this->DiagnosticosEgresoProc),
+            'RecetasFarm' =>  RecetaFarmResource::collection($this->EsConsultaExterna ?  $this->AtencionProcedimiento->RecetasFarm : $this->RecetasFarm),
+            'Procedimientos' => AtencionProcedimientoResource::collection($this->EsConsultaExterna ? $this->AtencionProcedimiento->Procedimientos : $this->Procedimientos),
 
+            'Triaje' => new TriajeCeResource( $this->EsConsultaExterna ? $this->AtencionProcedimiento->AtencionCe : $this->Evolucion->SignoVital),
             'Atencion' => new AtencionShowResource($this->AtencionProcedimiento)
 
         ];

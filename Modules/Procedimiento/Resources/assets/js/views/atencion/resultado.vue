@@ -23,6 +23,7 @@
                 append-icon="mdi-comment"
                 shaped
                 hide-details="auto"
+                :readonly="!ateProcEditable"
                 ></v-textarea>
             <div class="text-right mt-2">
                 <v-btn color="primary" dark small

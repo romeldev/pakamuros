@@ -3,6 +3,7 @@
 namespace Modules\Procedimiento\Http\Resources;
 
 use Illuminate\Http\Resources\Json\JsonResource;
+use Modules\Caja\Models\CajaEstadoComprobante;
 
 class SolicitudShowResource extends JsonResource
 {
@@ -16,7 +17,8 @@ class SolicitudShowResource extends JsonResource
             return $idsDiagnosticos->contains($diagnostico->IdDiagnostico);
         });
 
-        //dd($diagnosticosFiltrados);
+        $generaPago = $this->Atencion->TipoFinanciamiento->GeneraPago == 1;
+
         return [
             'IdReceta' => $this->idReceta,
             'IdSolicitud' => $this->idReceta,
@@ -36,6 +38,8 @@ class SolicitudShowResource extends JsonResource
             'IdAtencion' => $this->Atencion->IdAtencion,
             'Diagnosticos' => DiagnosticoResource::collection($diagnosticosFiltrados),
             'Procedimientos' => ProcedimientoResource::collection($this->Detalles),
+            'GeneraPago' => $generaPago,
+            'Pagado' => $generaPago ? (optional($this->ComprobantePago)->IdEstadoComprobante == CajaEstadoComprobante::PAGADO ? true : false) : true,
         ];
     }
 

@@ -4,14 +4,14 @@
             <v-card-subtitle class="d-flex py-2">
                 <v-icon size="20" left>{{icon}}</v-icon>
                 <b class="mt-1">{{ title }}</b>
-                <v-btn small color="primary" class="ml-1"
+                <!--v-btn small color="primary" class="ml-1"
                     icon
                     @click="clickCrud('create', null)"
                     v-if="!readonly"
                     title="Nuevo Diagnóstico"
                 >
                     <v-icon>mdi-plus</v-icon>
-                </v-btn>
+                </v-btn-->
                 <v-spacer></v-spacer>
             </v-card-subtitle>
             <v-divider class="ma-0"></v-divider>
@@ -91,7 +91,7 @@
                                             Ver
                                         </v-list-item-title>
                                     </v-list-item>
-                                    <v-list-item @click="clickCrud('edit', item, index )" v-if="!readonly && HisProgramas">
+                                    <!--v-list-item @click="clickCrud('edit', item, index )" v-if="!readonly && HisProgramas">
                                         <v-list-item-title class="success--text">
                                             <v-icon small class="success--text" left>mdi-pencil</v-icon>
                                             Editar
@@ -102,7 +102,7 @@
                                             <v-icon small class="error--text" left>mdi-delete</v-icon>
                                             Eliminar
                                         </v-list-item-title>
-                                    </v-list-item>
+                                    </v-list-item-->
                                 </v-list>
                             </v-menu>
                     </template>

@@ -119,8 +119,6 @@ export default {
     mounted() {
         this.updateCountdown();
         this.timer = setInterval(this.updateCountdown, 1000);
-
-        console.log('dx', this.diagnosticos)
     },
 
     beforeDestroy() {

@@ -43,7 +43,7 @@
                 <!-- IdServicio -->
                 <v-col cols="12" sm="6" md="4" lg="3">
                     <v-autocomplete dense outlined clearable
-                        :items="serviciosImg"
+                        :items="servicios"
                         label="Consultorio"
                         v-model="form.IdServicio"
                         hide-details="auto"
@@ -124,7 +124,7 @@
                         </template>
 
                         <template v-slot:[`item.FechaTriaje`]="{ item }" >
-                            <div v-if="servicioRequiereTriaje(item.IdServicioIngreso)">
+                            <div v-if="servicioRequiereTriaje(item)">
                                 <v-icon v-if="item.FechaTriaje" color="pink lighten-2" small
                                     :title="item.FechaTriaje | moment('DD/MM/YYYY HH:mm')"
                                 >mdi-stethoscope</v-icon>
@@ -135,19 +135,27 @@
                         </template>
 
                         <template v-slot:[`item.actions`]="{ item }" >
-                            <v-btn icon
-                                color="info"
-                                title="Atender"
-                                @click="goToConsulta(item)"
-                                :loading="itemPlaying===item.IdAtencion"
-                                :disabled="itemPlaying!==null"
+                            <div class="d-flex justify-end">
+                                <v-btn v-if="item.IdTipoServicio != 1" icon
+                                    color="error"
+                                    title="Anular"
+                                    @click="$refs.AnularOrden.open(item)"
+                                    >
+                                    <v-icon>mdi-cancel</v-icon>
+                                </v-btn>
+                                <v-btn icon
+                                    color="info"
+                                    title="Atender"
+                                    @click="goToConsulta(item)"
+                                    :loading="itemPlaying===item.IdAtencion"
+                                    :disabled="itemPlaying!==null"
 
-                                v-if="item.IdEstado!==0"
-                            >
-                                <!-- Atencion -->
-                                <v-icon>mdi-arrow-right-drop-circle</v-icon>
-                            </v-btn>
-
+                                    v-if="item.IdEstado!==0"
+                                >
+                                    <!-- Atencion -->
+                                    <v-icon>mdi-arrow-right-drop-circle</v-icon>
+                                </v-btn>
+                            </div>
                         </template>
                     </v-data-table>
                 </v-col>
@@ -171,17 +179,20 @@
             </v-row>
         </v-card-text>
         <OrdenProcedimientoForm  ref="OrdenProcedimientoForm" @submited="updateItem"/>
+        <AnularOrdenForm ref="AnularOrden" />
     </v-card>
 </template>
 
 <script>
 import {mapState} from 'vuex'
 import OrdenProcedimientoForm from './Orden/OrdenProcedimientoForm.vue'
+import AnularOrdenForm from './Orden/AnularOrdenForm.vue'
 
 export default {
 
     components: {
-        OrdenProcedimientoForm
+        OrdenProcedimientoForm,
+        AnularOrdenForm
     },
 
     data() {
@@ -241,9 +252,9 @@ export default {
             servicios: state => state.repo.maestras.servicios.sort((a, b) => a.text.localeCompare(b.text)),
         }),
 
-        serviciosImg() {
+        /*serviciosImg() {
             return this.servicios.filter(servicio => servicio.EsImagenologia)
-        },
+        },*/
 
     },
 
@@ -254,14 +265,15 @@ export default {
 
     methods: {
 
-        servicioRequiereTriaje(IdServicio) {
-            return this.serviciosImg.find(x => x.IdServicio == IdServicio)?.Triaje || false
+        servicioRequiereTriaje(item) {
+            if(item.IdTipoServicio != 1) return false
+            else return this.servicios.find(x => x.IdServicio == item.IdServicioAtiende)?.Triaje || false
         },
 
         async goToConsulta(item) {
 
             // validar triaje
-            if(this.servicioRequiereTriaje(item.IdServicioIngreso) && !item.FechaTriaje) {
+            if(this.servicioRequiereTriaje(item) && !item.FechaTriaje) {
                 alert('El paciente no pasó por Triaje. Este consultorio se configuró para que los pacientes pasen por triaje antes de ser atendidos.')
                 return
             }

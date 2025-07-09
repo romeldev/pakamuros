@@ -146,7 +146,7 @@
                             </tr>
                             <tr>
                                 <td class="text-bold">Fecha y hora:</td>
-                                <td>{{-- $atencion->FechaHoraIngreso2 ?? '' --}}</td>
+                                <td>{{ $orden->FechaIngreso->format('d/m/Y H:i') ?? '' }}</td>
                             </tr>
                             
                         </table>

@@ -31,8 +31,7 @@ const mixin = {
         },
 
         ateProcEditable() {
-            if(this.ordenProc.IdTipoServicio == 1) return this.validarAteCeEditable(this.atencionProc)
-            else return this.validarAteProcEditable(this.ordenProc)
+            return this.validarAteProcEditable(this.ordenProc)
         },
 
         pacienteEsGestante() {
@@ -90,7 +89,7 @@ const mixin = {
             const fuaEditable = atencion.IdFua ? [1, 5].includes(atencion.IdEstadoFua) : true
 
             // Validar que la atencion no tenga egreso
-            const atencionSinEgreso = !atencion.Egreso?.FechaHoraEgreso
+            const atencionSinEgreso = !atencion.Egreso?.FechaHoraEgreso            
 
             return esDiaAtencion && esMedicoAtencion && fuaEditable && atencionSinEgreso            
 
@@ -100,13 +99,19 @@ const mixin = {
 
             const orden = ordenState
 
+            // Validar si la fecha de atencion es la fecha actual
+            const esDiaAtencion = this.atencionFechaExacta ? this.$moment().format('YYYY-MM-DD') == this.$moment(orden.FechaRegistro).format('YYYY-MM-DD') : true
+
             // Validar si el usuario es el medico de la atencion
             const esMedicoAtencion = this.$user().IdMedico == orden.IdMedicoAtiende
 
+             // Validar que el fua sea editable (Abierto y Observado)
+            const fuaEditable = orden.IdTipoServicio == 1 ? (orden.Atencion.IdFua ? [1, 5].includes(orden.Atencion.IdEstadoFua) : true ) : true
+
             // Validar que la atencion no tenga egreso
             const atencionSinEgreso = !orden?.Egreso.TieneEgreso
-
-            return esMedicoAtencion && atencionSinEgreso            
+            
+            return esDiaAtencion && esMedicoAtencion && fuaEditable && atencionSinEgreso            
 
         },
 

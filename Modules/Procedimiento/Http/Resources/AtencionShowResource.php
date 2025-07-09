@@ -8,8 +8,6 @@ use Modules\ConsultaExterna\Http\Resources\AtencionContrareferenciaResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionFuaResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionHisResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionReferenciaResource;
-use Modules\ConsultaExterna\Http\Resources\EgresoResource;
-use Modules\ConsultaExterna\Http\Resources\TriajeCeResource;
 use Modules\Emergencia\Http\Resources\PacienteShowResource;
 
 class AtencionShowResource extends JsonResource
@@ -88,8 +86,6 @@ class AtencionShowResource extends JsonResource
 
 
             'Paciente' => new PacienteShowResource($this->Paciente),
-
-            'Triaje' => new TriajeCeResource($this->atencionCe),
 
             'IdFua' => $this->Fua->IdFua?? null,
             'IdEstadoFua' => $this->Fua->IdEstado?? null,

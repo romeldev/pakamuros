@@ -4,6 +4,7 @@ namespace Modules\Procedimiento\Models;
 
 use App\Models\ModelBase;
 use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\Evolucion;
 use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\RecetaFarm;
@@ -53,6 +54,7 @@ class Orden extends ModelBase {
         'Condicion',
         'OtraCondicion',
         'FechaEgreso',
+        'FechaIngreso',
 
         'IdUsuario',
     ];
@@ -71,6 +73,7 @@ class Orden extends ModelBase {
         'IdMedicoAtiende' => 'integer',
         'Complicacion' => 'boolean',
         'FechaEgreso' => 'datetime',
+        'FechaIngreso' => 'datetime',
         'IdUsuario' => 'integer'
         
     ];
@@ -174,6 +177,11 @@ class Orden extends ModelBase {
         return $this->hasMany(RecetaFarm::class, 'IdOrdenProcedimiento', 'IdOrden');
     }
 
+    public function evolucion()
+    {
+        return $this->belongsTo(Evolucion::class, 'IdEvolucion', 'IdEvolucion');
+    }
+
     /*public function procedimientos()
     {
         return $this->belongsToMany(CatalogoServicio::class, OrdenProcedimiento::class, 'IdOrden', 'IdProducto', 'IdOrden', 'IdProducto');
@@ -216,8 +224,12 @@ class Orden extends ModelBase {
         $this->IdEvolucion = $request->IdEvolucion;
         $this->IdServicioAtiende = $request->IdServicioAtiende;
         $this->IdMedicoAtiende = $request->IdMedicoAtiende;
-        $this->IdUsuario = userId();
-        $this->FechaRegistro = now();
+        if(!$this->IdOrden){
+            $this->IdUsuario = userId();
+            $this->FechaIngreso = now();
+            $this->FechaRegistro = now();
+        }
+        
         $this->save();
 
         $this->saveDiagnosticos($request->Diagnosticos);

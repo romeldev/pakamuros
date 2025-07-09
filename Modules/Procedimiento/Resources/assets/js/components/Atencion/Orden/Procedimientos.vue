@@ -18,7 +18,7 @@
 
                 <template v-slot:[`item.CantidadSolicitada`]="{ item, index }" >
                     <input type="number"
-                        :readonly="readonly"
+                        readonly
                         v-model="item.CantidadSolicitada"
                         :class="{
                             'input-cell': true,
@@ -29,7 +29,7 @@
                 </template>
                 <template v-slot:[`item.IdDiagnostico`]="{ item, index }" >
                     <select
-                        :disabled="readonly"
+                        readonly
                         v-model="item.IdDiagnostico"
                         :class="{
                             'input-cell': true,

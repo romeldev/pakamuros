@@ -20,7 +20,7 @@ class OrdenProcedimientoResource extends JsonResource
         return [
             'IdOrden' => $this->IdOrden,
             'IdAtencion' => $this->IdAtencion,
-            'IdCuentaAtencion' => $this->Atencion->IdCuentaAtencion,
+            'IdCuentaAtencion' => $this->AtencionProcedimiento->IdCuentaAtencion,
             'IdTipoServicio' => $this->IdTipoServicio,
             'TipoServicio' => $this->TipoServicio->Descripcion,
             'IdPaciente' => $this->IdPaciente,
@@ -29,44 +29,25 @@ class OrdenProcedimientoResource extends JsonResource
             'NroDocumento' => $this->NroDocumento,
             //'FechaNacimiento' => $this->Paciente->FechaNacimiento,
             'Fecha' => $this->FechaRegistro->format('d/m/Y H:i'),
-            'TieneAlta' => $this->Atencion->TieneAlta,
+            'TieneAlta' => $this->TieneEgreso,
 
             'FuenteFinanciamiento' => $this->FuenteFinanciamiento->Descripcion,
 
             'IdEstado' => $this->idEstadoAtencion,
-            'Estado' => $this->Atencion->Estado->Descripcion,
-            'EstadoColor' => $this->Atencion->Estado->Color,
+            'Estado' => $this->AtencionProcedimiento->Estado->Descripcion,
+            'EstadoColor' => $this->AtencionProcedimiento->Estado->Color,
 
-
-            // CALCULADOS
-            //'FechaHoraIngreso' => $this->FechaHoraIngreso,
-
-            // RELACIONES
-            //'IdServicioSolicita' => $this->IdServicioSolicita,
-            //'ServicioSolicita' => $this->ServicioSolicita->Nombre,
             'IdServicioAtiende' => $this->IdServicioAtiende,
             'ServicioAtiende' => $this->ServicioAtiende->Nombre,
-            //'GeneraOrdenTerapia' => $this->ServicioIngreso->GeneraOrdenTerapia ?? null,
-   
-            
-            //'IdEstadoCuenta' => $this->Cuenta->IdEstado,
-            //'EstadoCuenta' => $this->Cuenta->Estado->Descripcion,
-            //'EstadoCuentaColor' => $this->Cuenta->Estado->Color,
 
-            //'IdUsuarioCrea' => $this->Cuenta->IdUsuarioCrea,
-            //'IdUsuarioModifica' => $this->Cuenta->IdUsuarioModifica,
-            // 'UsuarioCrea' => $this->Cuenta->UsuarioCrea->ApellidosNombres,
-            // 'UsuarioModifica' => $this->Cuenta->UsuarioModifica->Usuario,
-
-
-            'FechaTriaje' => $this->Atencion->AtencionCe->TriajeFecha,
+            'FechaTriaje' => $this->AtencionProcedimiento->AtencionCe->TriajeFecha,
             'IdMedicoAtiende' => $this->IdMedicoAtiende,
             'MedicoAtiende' => $this->MedicoAtiende->Empleado->ApellidosNombres,
             //'Firma' => FirmaResource::make($this->Atencion->Firma),
             //'EsOrigenReferencia' => false, //$this->Atencion->IdOrigenAtencion == OrigenAtencion::CONSULTA_EXTERNA_REFERENCIA,
             //'EsRecibidoRefcon' => true, //isset($this->Atencion->DatosAdicionales->RecibirPacienteRefcon->IdRecibirReferenciaPaciente),
             //'GeneraCitaRefcon' => false, //$this->ServicioIngreso->GeneraCitaRefcon,
-            'EstadoHis' =>  $this->Atencion->HisAtencion->Estado,
+            //'EstadoHis' =>  $this->AtencionProcedimiento->HisAtencion->Estado,
            
         ];
     }

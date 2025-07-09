@@ -644,6 +644,7 @@ class Admision extends Atencion
             $this->atencionDiagnosticos()->delete();
             $this->admisionDiagnosticos()->delete();
             if($this->IdRecetaV) Receta::find($this->IdRecetaV)->update(['idEstado'=>1]);
+            if($this->ServicioIngreso->EsProcedimiento) Orden::where('IdAtencion', $this->IdAtencion)->first()->delete();
         }
        
     }
@@ -667,25 +668,28 @@ class Admision extends Atencion
     }
 
     public function generaOrdenProcedimiento(){
+        
+        if(!$this->ServicioIngreso->EsProcedimiento) return;
 
-       $orden = new Orden();
+        $orden = new Orden();
 
-       $orden->IdAtencion = $this->IdAtencion;
-       $orden->IdTipoServicio = $this->IdTipoServicio;
-       $orden->IdFuenteFinanciamiento = $this->idFuenteFinanciamiento;
-       $orden->IdServicioSolicita = $this->AtencionV->IdServicioIngreso;
-       $orden->IdMedicoSolicita = $this->AtencionV->IdMedicoIngreso;
-       $orden->IdPaciente = $this->IdPaciente;
-       $orden->ApellidoPaterno = $this->Paciente->ApellidoPaterno;
-       $orden->ApellidoMaterno = $this->Paciente->ApellidoMaterno;
-       $orden->Nombres = $this->Paciente->Nombres;
-       $orden->NroDocumento = $this->Paciente->NroDocumento;
-       $orden->IdReceta = $this->IdRecetaV;
-       $orden->IdServicioAtiende = $this->IdServicioIngreso;
-       $orden->IdMedicoAtiende = $this->IdMedicoIngreso;
-       $orden->FechaRegistro = now();
-       $orden->IdUsuario = userId();
-       $orden->save();
+        $orden->IdAtencion = $this->IdAtencion;
+        $orden->IdTipoServicio = $this->IdTipoServicio;
+        $orden->IdFuenteFinanciamiento = $this->idFuenteFinanciamiento;
+        $orden->IdServicioSolicita = $this->AtencionV->IdServicioIngreso;
+        $orden->IdMedicoSolicita = $this->AtencionV->IdMedicoIngreso;
+        $orden->IdPaciente = $this->IdPaciente;
+        $orden->ApellidoPaterno = $this->Paciente->ApellidoPaterno;
+        $orden->ApellidoMaterno = $this->Paciente->ApellidoMaterno;
+        $orden->Nombres = $this->Paciente->Nombres;
+        $orden->NroDocumento = $this->Paciente->NroDocumento;
+        $orden->IdReceta = $this->IdRecetaV;
+        $orden->IdServicioAtiende = $this->IdServicioIngreso;
+        $orden->IdMedicoAtiende = $this->IdMedicoIngreso;
+        $orden->FechaIngreso = Carbon::parse($this->FechaIngreso->format('Y-m-d').' '.$this->HoraIngreso);
+        $orden->FechaRegistro = now();
+        $orden->IdUsuario = userId();
+        $orden->save();
 
     }
 }

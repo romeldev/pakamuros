@@ -49,7 +49,7 @@
             </v-row>
         </v-card-subtitle>
 
-        <!--TriajeCe :triaje="atencion.Triaje" /-->
+        <TriajeCe :triaje="orden.Triaje" />
         <v-bottom-navigation dense
             v-model="btnNav"
             color="primary"
@@ -138,6 +138,7 @@ export default {
         ...mapState({
             canNavCe: (state) => state.procedimiento.orden.canNavCe,
             atencion: (state) => state.procedimiento.orden.atencion,
+            orden: (state) => state.procedimiento.orden.orden,
             paciente: (state) => state.procedimiento.orden.paciente,
             atencionFechaExacta: (state) => state.system.config.AtencionCeFechaExacta=='1',
         }),

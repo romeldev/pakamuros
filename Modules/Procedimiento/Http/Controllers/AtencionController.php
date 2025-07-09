@@ -28,19 +28,15 @@ class AtencionController extends Controller
         $empleado = Empleado::find(auth()->id());
         $IdMedico = $empleado->Medico->IdMedico ?? 0;
 
-        /*$query = Orden::with([
-            'FuenteFinanciamiento',
-            'ServicioIngreso',
-            'Paciente.TipoNumeracion',
-            'Estancias.Servicio',
-            'Cuenta.Estado',
-            'Cuenta.UsuarioCrea',
-            'Estado',
-            'AtencionCe',
-            'MedicoIngreso.Empleado',
-            'Firma',
-        ])*/
-        $query = Orden::when($request->Fecha, function ($query) use ($request) {
+        $query = Orden::with([
+            'AtencionProcedimiento.Estado',
+            'AtencionProcedimiento.AtencionCe',
+            'Paciente',
+            'ServicioAtiende',
+            'MedicoAtiende.Empleado',
+        ]);
+
+        $query->when($request->Fecha, function ($query) use ($request) {
             return $query->whereDate('FechaRegistro', $request->Fecha);
         });
 

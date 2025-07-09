@@ -35,6 +35,14 @@
                         </div>
 
                         <v-spacer></v-spacer>
+                        <v-chip
+                            v-if="form.IdFuenteFinanciamiento && !form.Pagado"
+                            class="ma-2 pulsing-chip"
+                            color="orange"
+                            outlined
+                            >
+                            Solicitud sin pago
+                        </v-chip>
                         <v-btn @click="close()" dark fab x-small color="error">
                             <v-icon>mdi-close</v-icon>
                         </v-btn>
@@ -185,6 +193,8 @@ export default {
                 Diagnosticos: [],
 
                 Procedimientos: [],
+
+                Pagado: false
 
             }),
 
@@ -406,6 +416,19 @@ export default {
 <style scoped>
     a, a:hover, a:focus, a:active {
         text-decoration: none;
+    }
+
+    .pulsing-chip {
+        animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.04);
+    }
     }
 </style>
 
