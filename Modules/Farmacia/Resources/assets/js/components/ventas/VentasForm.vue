@@ -468,6 +468,7 @@
               <v-text-field
                 dense
                 ref="cantRef"
+                label="Cantidad"
                 v-mask="'############'"
                 hide-details="auto"
                 outlined
