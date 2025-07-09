@@ -26,6 +26,9 @@ export default {
 
         fua: {},
         fuaLoaded: false,
+
+        his: {},
+        hisLoaded: false,
     },
 
     getters: {
@@ -100,6 +103,11 @@ export default {
             state.fuaLoaded = true
         },
 
+        SET_HIS: (state, value={}) => {
+            state.his = value
+            state.hisLoaded = true
+        },
+
         RESET_STATE: (state) => {
             state.IdAtencion = null
             state.atencion = { paciente: {} }
@@ -122,6 +130,9 @@ export default {
 
             state.fua = {}
             state.fuaLoaded = false
+
+            state.his = {}
+            state.hisLoaded = false
 
             state.paciente = {}
             state.pacienteLoaded = false
@@ -162,6 +173,8 @@ export default {
 
                 commit('SET_FUA', data.Fua)
                 delete data.Fua
+                commit('SET_HIS', data.His)
+                delete data.His
                 commit('SET_EVOLUCIONES', data.Evoluciones)
             })
         },

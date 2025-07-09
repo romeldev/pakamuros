@@ -8,6 +8,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionContrareferenciaResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionFuaResource;
 use Modules\AnatoPatologia\Http\Resources\AtencionProcedimientoResource;
+use Modules\ConsultaExterna\Http\Resources\AtencionHisResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionReferenciaResource;
 use Modules\ConsultaExterna\Http\Resources\EgresoResource;
 use Modules\Emergencia\Http\Resources\AtencionDiagnosticoResource;
@@ -89,6 +90,7 @@ class AtencionShowResource extends JsonResource
             'Contrareferencia' => $EsAnato ? new AtencionContrareferenciaResource($this->Contrareferencia) : null,
             'Referencia' => $EsAnato ? new AtencionReferenciaResource($this->Referencia) : null,
             'Fua' => $EsAnato ? new AtencionFuaResource($this->Fua) : null,
+            'His' => new AtencionHisResource($this->HisAtencion),
             'IdTipoCondicionAlEstab' => $this->IdTipoCondicionALEstab? : Paciente::calCondEstab($this->IdPaciente, $this->FechaHoraIngreso, $this->IdAtencion),
             'IdTipoCondicionAlServicio' => $this->IdTipoCondicionAlServicio ? : Paciente::calCondServ($this->IdPaciente, $this->FechaHoraIngreso, $this->IdAtencion, $this->IdServicioIngreso),
 

@@ -119,7 +119,7 @@
                         </template>
                         <template v-slot:[`item.actions`]="{ item }">
                             <v-btn icon color="info" title="Atender"
-                                @click="$router.push({ name: 'anatopatologia.atencion.index', params: { id: item.IdAtencion } })">
+                                @click="goToConsulta(item)">
                                 <v-icon>mdi-arrow-right-drop-circle</v-icon>
                             </v-btn>
 
@@ -147,13 +147,18 @@
             <!-- <BrazaleteDoc ref="don_mdl_rep_vw" @selected="cargarPaciente($event)"></BrazaleteDoc>
             <Nacimientos ref="Nacimientos" /> -->
         </v-card-text>
+        <RecibirReferenciaPaciente ref="RecibirReferenciaPaciente" @submited="submited" />
     </v-card>
 </template>
 
 <script>
 import { mapState } from 'vuex'
+import RecibirReferenciaPaciente from  '@moduleRefcon/components/RecibirReferenciaPaciente/RecibirReferenciaPaciente.vue'
 
 export default {
+    components: {
+        RecibirReferenciaPaciente
+    },
     data() {
         return {
             icon: 'mdi-clipboard-file-outline',
@@ -193,6 +198,7 @@ export default {
                 { text: 'N° Archivo', value: 'NroHistoriaClinica', align: 'center' },
                 { text: 'N° Historia Clínica', value: 'NroDocumento', align: 'center' },
                 { text: 'Consultorio Actual', value: 'ServicioActual' },
+                { text: 'P. de la Salud', value: 'MedicoIngreso' },
                 { text: 'Atendido', value: 'LlegoAlServicio', align: 'center' },
                 // { text: 'Pago Consulta', value: 'text' },
                 // { text: 'Tipo Numeracion', value: 'TipoNumeracion' },
@@ -327,6 +333,43 @@ export default {
                 this.correlativo = '';
             }
         },
+
+        async goToConsulta(item) {
+            // Validar si es anatomía patológica y el médico coincide
+            if (Number(item.EsAnatomiaPatologica) === 1 && item.IdMedicoIngreso === this.$user().IdMedico) {
+                    
+                this.itemSelected = item;
+                await this.$refs.RecibirReferenciaPaciente.open({ 
+                    cuenta: item.IdCuentaAtencion 
+                });
+                return;
+            }
+
+            // Redirección normal para otros casos
+            this.redirectToAtencion(item);
+        },
+
+        async redirectToAtencion(item) {
+            this.itemPlaying = item.IdAtencion;
+            try {
+                await this.$router.push({ 
+                name: 'anatopatologia.atencion.index', 
+                params: { id: item.IdAtencion } 
+                });
+            } catch (error) {
+                console.error("Error en redirección:", error);
+            } finally {
+                this.itemPlaying = null;
+            }
+        },
+        async submited(action) {
+            if (action === 'send' || action === 'omitir') {
+                if (action === 'send') {
+                this.itemSelected.EsRecibidoRefcon = true;
+                }
+                this.redirectToAtencion(this.itemSelected);
+            }
+        }
     }
 }
 </script>
