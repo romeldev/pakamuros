@@ -468,6 +468,7 @@
               <v-text-field
                 dense
                 ref="cantRef"
+                label="Cantidad"
                 v-mask="'############'"
                 hide-details="auto"
                 outlined
@@ -595,7 +596,7 @@
               </v-btn>
             </template>
           </CSlimDataTable>
-          <small v-if="showFarmBtn" class="error--text">(F10)AGREGAR</small>
+          <!-- <small v-if="showFarmBtn" class="error--text">(F10)AGREGAR</small> -->
           <ErrorsMsg :errors="form.errors.get(`Detalles`)" />
           <ModalPreventaInfo ref="info" />
           <StockWarning ref="stockWarning" />
@@ -879,10 +880,10 @@ export default {
     },
   },
   created() {
-    window.addEventListener("keydown", this.handleKeyDown);
+    // window.addEventListener("keydown", this.handleKeyDown);
   },
   beforeDestroy() {
-    window.removeEventListener("keydown", this.handleKeyDown);
+    // window.removeEventListener("keydown", this.handleKeyDown);
   },
   methods: {
     ...mapActions({
