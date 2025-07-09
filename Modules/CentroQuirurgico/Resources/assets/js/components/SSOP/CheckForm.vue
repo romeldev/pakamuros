@@ -165,6 +165,10 @@ export default {
       item: null
     }
   },
+    mounted() {
+        this.getData()
+    },
+
 
   methods: {
     goReport(item) {
@@ -179,6 +183,23 @@ export default {
       console.log('Abriendo URL:', url);
 
       window.open(url, '_blank');
+    },
+    async getData() {
+      try {
+        this.loading = true
+        const params = {
+          IdAtencion: this.IdAtencion
+        }
+        // const { data } = await this.form.get(this.apiResource, { params })
+        const { data } = await axios.get(this.apiResource, { params })
+        this.items = data.data
+        this.itemsLoaded = true
+      } catch (error) {
+        console.error(error.message)
+        this.$toast('error', error.message)
+      } finally {
+        this.loading = false
+      }
     },
 
 
