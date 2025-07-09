@@ -57,6 +57,7 @@ class AtencionResource extends JsonResource
             'ServicioActual' => $this->ServicioEgreso->Nombre ?? $this->servicioIngreso->Nombre,
             'MedicoIngreso' => $this->MedicoIngreso->Empleado->ApellidosNombres,
             'IdMedicoIngreso' => $this->IdMedicoIngreso,
+            'EstadoHis' =>  $this->HisAtencion->Estado,
 
             'TipoNumeracion' => $this->Paciente->TipoNumeracion->Descripcion,
             'Plan' => $this->FuenteFinanciamiento->Descripcion,
