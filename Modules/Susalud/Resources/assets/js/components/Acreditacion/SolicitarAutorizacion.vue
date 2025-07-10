@@ -20,7 +20,7 @@
             <v-card-text>
                 <v-row dense>
                     <v-col cols="12">
-                        <InfoGeneral :codigo="codigo || {}" />
+                        <InfoGeneral :codigo="codigo || {}" :nuAutorizacion="nuAutorizacion" />
                     </v-col>
                     <v-col cols="12">
                         <InfoPaciente :codigo="codigo || {}"/>
@@ -37,6 +37,11 @@
                 </v-row>
             </v-card-text>
             <v-card-actions>
+                <v-btn @click="goReport" v-if="idAcreditacion">
+                    <v-icon color="red" dark>mdi-file-pdf-box</v-icon>
+                    Reporte
+                </v-btn>
+                
                 <v-spacer></v-spacer>
                 <v-btn class="susalud"
                     :loading="saving"
@@ -77,6 +82,8 @@ export default {
 
             codigo: {},
             regafi: {},
+            nuAutorizacion: null,
+            idAcreditacion: null,
         }
     },
 
@@ -93,15 +100,17 @@ export default {
     methods: {
         async open(idReceptor, asegurado) {
             this.dialog = true
-            // const reqConsultaCodigo = this.buildRequestConsultaAseguradoCodigo(idReceptor, asegurado)
-            // this.onConsultaCodigoAsegurado(reqConsultaCodigo)
-            this.onConsultaCodigoAsegurado(this.demoRequestConsultaAseguradoCodigo())
+            const reqConsultaCodigo = this.buildRequestConsultaAseguradoCodigo(idReceptor, asegurado)
+            this.onConsultaCodigoAsegurado(reqConsultaCodigo)
+            // this.onConsultaCodigoAsegurado(this.demoRequestConsultaAseguradoCodigo())
         },
 
         close() {
             this.dialog = false
             this.codigo = {}
             this.regafi = {}
+            this.nuAutorizacion = null
+            this.idAcreditacion = null
         },
 
         async onConsultaCodigoAsegurado(data) {
@@ -132,16 +141,23 @@ export default {
         },
 
         async solicitarAutorizacion() {
-            const solicitud = this.buildSolicitud(this.codigo, this.regafi)
+            let solicitud = this.buildSolicitud(this.codigo, this.regafi)
             try {
                 this.saving = true
                 const {data} = await axios.post('/susalud/siteds/solicita-autorizacion', solicitud)
-                console.log(data.data)
+                this.nuAutorizacion = data.data.nuAutorizacion
+                this.idAcreditacion = data.data.idAcreditacion
+
+                console.warn('idAcreditacion:', this.idAcreditacion)
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {
                 this.saving = false
             }
+        },
+
+        goReport() {
+            window.open(`/susalud/acreditaciones/${this.idAcreditacion}/reporte`, '_blank')
         },
         
         buildSolicitud(codigo, regafi) {
@@ -162,7 +178,7 @@ export default {
                 'nuContratoPaciente': codigo.nuContratoPaciente,
                 'nuPoliza': codigo.nuPoliza,
                 'nuCertificado': codigo.nuCertificado,
-                'coTiPolizaAfiliacion': codigo.coTiPolizaAfiliacion,
+                'coTiPolizaAfiliacion': codigo.coTiPoliza,
                 'coProducto': codigo.coProducto,
                 'deProducto': codigo.deProducto,
                 'nuPlan': codigo.nuPlan,
@@ -250,6 +266,11 @@ export default {
                 'feNaRegafi': regafi.feNacePaciente || '',
                 'geRegafi': regafi.gePaciente || '',
                 'coPaisRegafi': regafi.coPaisPaciente || '',
+            }
+
+            solicitud.meta = {
+                codigo,
+                regafi
             }
 
             return solicitud;

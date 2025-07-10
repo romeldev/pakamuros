@@ -1,13 +1,14 @@
 <?php
 
 namespace Modules\Susalud\Services;
-
 use Modules\Susalud\Models\Catalogo\ErrorSolicitud;
 use Modules\Susalud\Models\Catalogo\Estado;
+use Modules\Susalud\Models\Catalogo\EstadoCivil;
 use Modules\Susalud\Models\Catalogo\Filiacion;
 use Modules\Susalud\Models\Catalogo\Genero;
 use Modules\Susalud\Models\Catalogo\Iafas;
 use Modules\Susalud\Models\Catalogo\IndiRestric;
+use Modules\Susalud\Models\Catalogo\Ipress;
 use Modules\Susalud\Models\Catalogo\Producto;
 use Modules\Susalud\Models\Catalogo\TipoAfiliacion;
 use Modules\Susalud\Models\Catalogo\TipoDocumento;
@@ -26,6 +27,12 @@ class CatalogoService
     {
         if( trim($codigo) === '' )  return null;
         return Iafas::where('CO_IAFASCODE', $codigo)->first();
+    }
+
+    public function getIpressByCodigo(string $codigo): ?Ipress
+    {
+        if( trim($codigo) === '' )  return null;
+        return Ipress::where('CO_RENIPRESS', $codigo)->first();
     }
     
     public function getProductoByCodigoAndIafasCodigo(string $codigo, string $iafasCodigo): ?Producto
@@ -86,5 +93,11 @@ class CatalogoService
     {
         if( trim($codigo) === '' )  return null;
         return ErrorSolicitud::where('CO_ERRORTIPO', $tipo)->where('CO_ERRORCODE', $codigo)->first();
+    }
+
+    public function getEstadoCivilByCodigo(string $codigo): ?EstadoCivil
+    {
+        if( trim($codigo) === '' )  return null;
+        return EstadoCivil::where('CO_ESCIVIL', $codigo)->first();
     }
 }

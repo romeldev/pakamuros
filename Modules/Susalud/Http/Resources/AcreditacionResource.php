@@ -27,6 +27,7 @@ class AcreditacionResource extends JsonResource
             'ID_PACIENTE'  => $this->ID_PACIENTE,
             'ID_TRANSACTION'  => $this->ID_TRANSACTION,
             'FULLNAME'  => $this->getFullname(),
+            'NO_IAFAS'  => $this->Iafas->NO_SHORTNAME,
         ];
     }
 }

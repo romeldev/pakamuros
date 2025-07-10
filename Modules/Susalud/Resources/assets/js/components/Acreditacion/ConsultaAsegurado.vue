@@ -71,6 +71,7 @@
                                     hide-details="auto"
                                     :error="form.errors.has('nuDocumento')"
                                     :error-messages="form.errors.get('nuDocumento')"
+                                    @keyup.enter="onSearch"
                                 ></v-text-field>
                             </v-col>
         
@@ -101,6 +102,7 @@
                                     hide-details="auto"
                                     :error="form.errors.has('noPaciente')"
                                     :error-messages="form.errors.get('noPaciente')"
+                                    @keyup.enter="onSearch"
                                 ></v-text-field>
                             </v-col>
                         </v-row>
@@ -186,8 +188,7 @@ export default {
 
             form: new Form({
                 tiDocumento: '1',
-                // nuDocumento: '72918104',
-                nuDocumento: '71949473',
+                nuDocumento: null,
                 apPaternoPaciente: null,
                 apMaternoPaciente: null,
                 noPaciente: null,
@@ -216,7 +217,7 @@ export default {
     },
 
     mounted() {
-        // this.open()
+        this.open()
     },
 
     computed: {
@@ -320,7 +321,11 @@ export default {
                 const {data} = await axios.post('/susalud/siteds/consulta-regafi', params)
                 this.items = data.data.detalles ?? []
             } catch (error) {
-                this.$toast('error', error.message)
+                if( error.response?.status === 422 ) {
+                    this.form.errors.set(error.response.data.errors)
+                }else {
+                    this.$toast('error', error.message)
+                }
             } finally {
                 this.loading = false
             }
@@ -336,7 +341,11 @@ export default {
                 const {data} = await axios.post('/susalud/siteds/consulta-asegurado', params)
                 this.items = data.data.detalles ?? []
             } catch (error) {
-                this.$toast('error', error.message)
+                if( error.response?.status === 422 ) {
+                    this.form.errors.set(error.response.data.errors)
+                }else {
+                    this.$toast('error', error.message)
+                }
             } finally {
                 this.loading = false
             }

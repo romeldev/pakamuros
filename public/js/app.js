@@ -255180,6 +255180,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       apiResource: '/susalud/acreditaciones',
       loading: false,
       headers: [{
+        text: '#',
+        value: 'ID'
+      }, {
         text: 'FECHA',
         value: 'CREATED_AT'
       }, {
@@ -255193,10 +255196,13 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         value: 'FULLNAME'
       }, {
         text: 'IAFA',
-        value: 'CO_IAFAS'
+        value: 'NO_IAFAS'
       }, {
         text: 'AFILIACION',
         value: 'CO_AFILIACION'
+      }, {
+        text: 'TX',
+        value: 'ID_TRANSACTION'
       }, {
         text: '',
         value: 'actions',
@@ -255300,7 +255306,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       }
     },
     onReport: function onReport(id) {
-      window.open("/reporte/acreditacion-susalud/".concat(id), '_blank');
+      window.open("/susalud/acreditaciones/".concat(id, "/reporte"), '_blank');
     }
   }
 });
@@ -255365,8 +255371,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       }]
     }, _defineProperty(_ref, "form", new Form({
       tiDocumento: '1',
-      // nuDocumento: '72918104',
-      nuDocumento: '71949473',
+      nuDocumento: null,
       apPaternoPaciente: null,
       apMaternoPaciente: null,
       noPaciente: null,
@@ -255405,7 +255410,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     }]), _defineProperty(_ref, "loadingCodigo", false), _ref;
   },
   mounted: function mounted() {
-    // this.open()
+    this.open();
   },
   computed: {
     readonly: function readonly() {
@@ -255534,7 +255539,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     consultaRegafi: function consultaRegafi() {
       var _this4 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee4() {
-        var _data$data$detalles, params, _yield$axios$post, data;
+        var _data$data$detalles, params, _yield$axios$post, data, _error$response;
         return _regeneratorRuntime().wrap(function _callee4$(_context4) {
           while (1) switch (_context4.prev = _context4.next) {
             case 0:
@@ -255553,7 +255558,11 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
             case 11:
               _context4.prev = 11;
               _context4.t0 = _context4["catch"](0);
-              _this4.$toast('error', _context4.t0.message);
+              if (((_error$response = _context4.t0.response) === null || _error$response === void 0 ? void 0 : _error$response.status) === 422) {
+                _this4.form.errors.set(_context4.t0.response.data.errors);
+              } else {
+                _this4.$toast('error', _context4.t0.message);
+              }
             case 14:
               _context4.prev = 14;
               _this4.loading = false;
@@ -255568,7 +255577,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     consultaAsegurado: function consultaAsegurado() {
       var _this5 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee5() {
-        var _data$data$detalles2, params, _yield$axios$post2, data;
+        var _data$data$detalles2, params, _yield$axios$post2, data, _error$response2;
         return _regeneratorRuntime().wrap(function _callee5$(_context5) {
           while (1) switch (_context5.prev = _context5.next) {
             case 0:
@@ -255587,7 +255596,11 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
             case 11:
               _context5.prev = 11;
               _context5.t0 = _context5["catch"](0);
-              _this5.$toast('error', _context5.t0.message);
+              if (((_error$response2 = _context5.t0.response) === null || _error$response2 === void 0 ? void 0 : _error$response2.status) === 422) {
+                _this5.form.errors.set(_context5.t0.response.data.errors);
+              } else {
+                _this5.$toast('error', _context5.t0.message);
+              }
             case 14:
               _context5.prev = 14;
               _this5.loading = false;
@@ -255649,25 +255662,25 @@ __webpack_require__.r(__webpack_exports__);
       title: 'LISTADO DE BENEFICIOS',
       headers: [{
         text: 'Código',
-        value: 'coTiCobertura'
+        value: '_coCobertura'
       }, {
         text: 'Beneficios',
-        value: 'coSubTiCobertura'
+        value: 'deflagCaGarantia'
       }, {
         text: 'Restricciones',
         value: '_coInRestriccion'
       }, {
         text: 'Copago fijo',
-        value: 'coPagoFijo'
+        value: '_coPagoFijo'
       }, {
         text: 'Copago variable',
-        value: 'coPagoVariable'
+        value: '_coPagoVariable'
       }, {
         text: 'Fin.Carencia',
         value: 'feFinCarencia'
       }, {
         text: 'Cond.Especial/Obs',
-        value: 'msgConEspeciales'
+        value: '_obs'
       }]
     };
   }
@@ -255688,6 +255701,10 @@ __webpack_require__.r(__webpack_exports__);
   props: {
     codigo: {
       type: Object
+    },
+    nuAutorizacion: {
+      type: String,
+      "default": null
     }
   },
   data: function data() {
@@ -255876,7 +255893,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       loading: false,
       solicitud: null,
       codigo: {},
-      regafi: {}
+      regafi: {},
+      nuAutorizacion: null,
+      idAcreditacion: null
     };
   },
   mounted: function mounted() {
@@ -255891,14 +255910,15 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     open: function open(idReceptor, asegurado) {
       var _this = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
+        var reqConsultaCodigo;
         return _regeneratorRuntime().wrap(function _callee$(_context) {
           while (1) switch (_context.prev = _context.next) {
             case 0:
               _this.dialog = true;
-              // const reqConsultaCodigo = this.buildRequestConsultaAseguradoCodigo(idReceptor, asegurado)
-              // this.onConsultaCodigoAsegurado(reqConsultaCodigo)
-              _this.onConsultaCodigoAsegurado(_this.demoRequestConsultaAseguradoCodigo());
-            case 2:
+              reqConsultaCodigo = _this.buildRequestConsultaAseguradoCodigo(idReceptor, asegurado);
+              _this.onConsultaCodigoAsegurado(reqConsultaCodigo);
+              // this.onConsultaCodigoAsegurado(this.demoRequestConsultaAseguradoCodigo())
+            case 3:
             case "end":
               return _context.stop();
           }
@@ -255909,6 +255929,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       this.dialog = false;
       this.codigo = {};
       this.regafi = {};
+      this.nuAutorizacion = null;
+      this.idAcreditacion = null;
     },
     onConsultaCodigoAsegurado: function onConsultaCodigoAsegurado(data) {
       var _this2 = this;
@@ -255982,23 +256004,28 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
             case 5:
               _yield$axios$post2 = _context4.sent;
               data = _yield$axios$post2.data;
-              console.log(data.data);
-              _context4.next = 13;
+              _this3.nuAutorizacion = data.data.nuAutorizacion;
+              _this3.idAcreditacion = data.data.idAcreditacion;
+              console.warn('idAcreditacion:', _this3.idAcreditacion);
+              _context4.next = 15;
               break;
-            case 10:
-              _context4.prev = 10;
+            case 12:
+              _context4.prev = 12;
               _context4.t0 = _context4["catch"](1);
               _this3.$toast('error', _context4.t0.message);
-            case 13:
-              _context4.prev = 13;
+            case 15:
+              _context4.prev = 15;
               _this3.saving = false;
-              return _context4.finish(13);
-            case 16:
+              return _context4.finish(15);
+            case 18:
             case "end":
               return _context4.stop();
           }
-        }, _callee4, null, [[1, 10, 13, 16]]);
+        }, _callee4, null, [[1, 12, 15, 18]]);
       }))();
+    },
+    goReport: function goReport() {
+      window.open("/susalud/acreditaciones/".concat(this.idAcreditacion, "/reporte"), '_blank');
     },
     buildSolicitud: function buildSolicitud(codigo, regafi) {
       var detalle = codigo.detalles[0] || {};
@@ -256016,7 +256043,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         'nuContratoPaciente': codigo.nuContratoPaciente,
         'nuPoliza': codigo.nuPoliza,
         'nuCertificado': codigo.nuCertificado,
-        'coTiPolizaAfiliacion': codigo.coTiPolizaAfiliacion,
+        'coTiPolizaAfiliacion': codigo.coTiPoliza,
         'coProducto': codigo.coProducto,
         'deProducto': codigo.deProducto,
         'nuPlan': codigo.nuPlan,
@@ -256098,6 +256125,10 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         'feNaRegafi': regafi.feNacePaciente || '',
         'geRegafi': regafi.gePaciente || '',
         'coPaisRegafi': regafi.coPaisPaciente || ''
+      };
+      solicitud.meta = {
+        codigo: codigo,
+        regafi: regafi
       };
       return solicitud;
     },
@@ -477974,6 +478005,12 @@ var render = function render() {
       error: _vm.form.errors.has("nuDocumento"),
       "error-messages": _vm.form.errors.get("nuDocumento")
     },
+    on: {
+      keyup: function keyup($event) {
+        if (!$event.type.indexOf("key") && _vm._k($event.keyCode, "enter", 13, $event.key, "Enter")) return null;
+        return _vm.onSearch.apply(null, arguments);
+      }
+    },
     model: {
       value: _vm.form.nuDocumento,
       callback: function callback($$v) {
@@ -478037,6 +478074,12 @@ var render = function render() {
       "hide-details": "auto",
       error: _vm.form.errors.has("noPaciente"),
       "error-messages": _vm.form.errors.get("noPaciente")
+    },
+    on: {
+      keyup: function keyup($event) {
+        if (!$event.type.indexOf("key") && _vm._k($event.keyCode, "enter", 13, $event.key, "Enter")) return null;
+        return _vm.onSearch.apply(null, arguments);
+      }
     },
     model: {
       value: _vm.form.noPaciente,
@@ -478193,7 +478236,7 @@ var render = function render() {
         return [_vm._v("\n                " + _vm._s("CUBIERTO AL ".concat(item.coPagoVariable, "%")) + "\n            ")];
       }
     }, {
-      key: "item.msgConEspeciales",
+      key: "item._obs",
       fn: function fn(_ref3) {
         var item = _ref3.item;
         return [item.msgConEspeciales ? _c("div", [_vm._v("\n                    " + _vm._s(item.msgConEspeciales) + "\n                ")]) : _vm._e(), _vm._v(" "), item.msgObs ? _c("div", [_vm._v("\n                    " + _vm._s(item.msgObs) + "\n                ")]) : _vm._e()];
@@ -478240,7 +478283,14 @@ var render = function render() {
       cols: "12",
       sm: "4"
     }
-  }, [_vm._v("\n                N° Autorizacion: ?\n            ")]), _vm._v(" "), _c("v-col", {
+  }, [_vm._v("\n                N° Autorizacion:\n                "), !!_vm.nuAutorizacion ? _c("v-chip", {
+    attrs: {
+      color: "red darken-1",
+      "text-color": "white",
+      small: "",
+      label: ""
+    }
+  }, [_c("b", [_vm._v(_vm._s(_vm.nuAutorizacion))])]) : _vm._e()], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12",
       sm: "4"
@@ -478250,7 +478300,7 @@ var render = function render() {
       cols: "12",
       sm: "4"
     }
-  }, [_vm._v("\n                N° declaración accidente: ?\n            ")]), _vm._v(" "), _c("v-col", {
+  }, [_vm._v("\n                N° declaración accidente: \n            ")]), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12",
       sm: "4"
@@ -478265,7 +478315,7 @@ var render = function render() {
       cols: "12",
       sm: "4"
     }
-  }, [_vm._v("\n                N° codigo origen: ?\n            ")]), _vm._v(" "), _c("v-col", {
+  }, [_vm._v("\n                N° codigo origen: \n            ")]), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12",
       sm: "4"
@@ -478594,7 +478644,8 @@ var render = function render() {
     }
   }, [_c("InfoGeneral", {
     attrs: {
-      codigo: _vm.codigo || {}
+      codigo: _vm.codigo || {},
+      nuAutorizacion: _vm.nuAutorizacion
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -478635,7 +478686,16 @@ var render = function render() {
     attrs: {
       items: ((_vm$codigo = _vm.codigo) === null || _vm$codigo === void 0 ? void 0 : _vm$codigo.detalles) || []
     }
-  })], 1)], 1)], 1), _vm._v(" "), _c("v-card-actions", [_c("v-spacer"), _vm._v(" "), _c("v-btn", {
+  })], 1)], 1)], 1), _vm._v(" "), _c("v-card-actions", [_vm.idAcreditacion ? _c("v-btn", {
+    on: {
+      click: _vm.goReport
+    }
+  }, [_c("v-icon", {
+    attrs: {
+      color: "red",
+      dark: ""
+    }
+  }, [_vm._v("mdi-file-pdf-box")]), _vm._v("\n                Reporte\n            ")], 1) : _vm._e(), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
     staticClass: "susalud",
     attrs: {
       loading: _vm.saving,

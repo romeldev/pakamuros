@@ -11,6 +11,7 @@ Route::prefix('susalud')->group(function() {
     Route::post('/consulta-paciente-regafi', 'SusaludController@consultaPacienteRegafi');
 
     Route::get('/acreditaciones', 'AcreditacionController@index');
+    Route::get('/acreditaciones/{acreditacion}/reporte', 'AcreditacionController@reporte');
     Route::post('/siteds/consulta-regafi', 'SitedsController@consultaRegafi');;
     Route::post('/siteds/consulta-asegurado', 'SitedsController@consultaAsegurado');
     Route::post('/siteds/consulta-asegurado-codigo', 'SitedsController@consultaAseguradoCodigo');

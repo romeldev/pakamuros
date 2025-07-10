@@ -126,6 +126,7 @@ class Empleado extends ModelSIGH {
 
         return $codigo;
     }
+    
     public function getUserAbrevAttribute()
     {
         $values[] = explode(' ', $this->Nombres)[0];
@@ -141,4 +142,17 @@ class Empleado extends ModelSIGH {
 
         return implode('', $values);
     }
+
+    public function getFullNameAttribute()
+    {
+        return strtoupper(trim(implode(
+            " ",
+            [
+                $this->ApellidoPaterno,
+                $this->ApellidoMaterno,
+                $this->Nombres
+            ]
+        )));
+    }
+
 }

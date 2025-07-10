@@ -7,13 +7,16 @@
         <v-card-text class="pb-2">
             <v-row no-gutters>
                 <v-col cols="12" sm="4">
-                    N° Autorizacion: ?
+                    N° Autorizacion:
+                    <v-chip color="red darken-1" text-color="white" small label v-if="!!nuAutorizacion">
+                        <b>{{ nuAutorizacion }}</b>
+                    </v-chip>
                 </v-col>
                 <v-col cols="12" sm="4">
                     Código de asegurado: {{ codigo.coAfPaciente }}
                 </v-col>
                 <v-col cols="12" sm="4">
-                    N° declaración accidente: ?
+                    N° declaración accidente: 
                 </v-col>
                 <v-col cols="12" sm="4">
                     Poliza /Contrato: {{ codigo.nuContratoPaciente }}
@@ -22,7 +25,7 @@
                     Certificado: {{ codigo.nuCertificado }}
                 </v-col>
                 <v-col cols="12" sm="4">
-                    N° codigo origen: ?
+                    N° codigo origen: 
                 </v-col>
                 <v-col cols="12" sm="4">
                     Producto: {{ codigo.deProducto }}
@@ -39,6 +42,10 @@ export default {
         codigo: {
             type: Object,
         },
+        nuAutorizacion: {
+            type: String,
+            default: null,
+        }
     },
     data() {
         return {

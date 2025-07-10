@@ -25,6 +25,8 @@ class CreateSusaludAcreditacionesTable extends Migration
             $table->string('CO_AFILIACION');
             $table->foreignId('ID_PACIENTE')->nullable();
             $table->foreignId('ID_TRANSACTION')->nullable()->constrained('SUSALUD_TRANSACTIONS', 'ID')->nullOnDelete();
+            $table->foreignId('ID_REGISTRADOR')->nullable();
+            $table->json('REQ_META')->nullable();
             $table->timestamp('CREATED_AT', 7)->nullable();
             $table->timestamp('UPDATED_AT', 7)->nullable();
         });

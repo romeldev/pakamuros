@@ -47,7 +47,8 @@ class SitedsController extends Controller
     public function solicitaAutorizacion(SolicitaAutorizacionRequest $request, SolicitaAutorizacionService $service, AcreditacionService $acreditacionService)
     {
         $data = $service->send($request->toArray(), true);
-        $acreditacionService->registerFromBean($data);
+        $acreditacion = $acreditacionService->registerFromBean($data, $request->meta);
+        $data['idAcreditacion'] = $acreditacion->ID; 
         return response()->json(['data' => $data]);
     }
 

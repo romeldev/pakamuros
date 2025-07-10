@@ -197,6 +197,29 @@ class HydrateService
                 $detalle['_coInRestriccion']  = $coInRestriccion->NO_INRESTRIC ?? 'Unknown';
             }
 
+            $detalle['_coPagoFijo'] = '';
+            if(trim($detalle['coPagoFijo']) !== '') {
+                $detalle['_coPagoFijo'] = $detalle['coPagoFijo'].' '.$detalle['_coTiMoneda'].' POR SERVICIO';
+            }
+            
+            $detalle['_coPagoVariable'] = '';
+            if(trim($detalle['coPagoVariable']) !== '') {
+                $detalle['_coPagoVariable'] = 'CUBIERTO AL '.$detalle['coPagoVariable'].'%';
+            }
+
+
+            $detalle['_obs'] = [];
+            if(trim($detalle['msgObs']) !== '') {
+                $detalle['_obs'][] = $detalle['msgObs'];
+            }
+            if(trim($detalle['msgConEspeciales']) !== '') {
+                $detalle['_obs'][] = $detalle['msgConEspeciales'];
+            }
+
+            $detalle['_obs'] = implode(" \n ", $detalle['_obs']);
+
+            $detalle['_coCobertura'] = $detalle['coTiCobertura']."".$detalle['coSubTiCobertura'];
+
             return $detalle;
 
         }, $data['detalles'] ?? []);

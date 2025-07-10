@@ -20,7 +20,7 @@
                 <template v-slot:[`item.coPagoVariable`]="{ item }" >
                     {{ `CUBIERTO AL ${item.coPagoVariable}%` }}
                 </template>
-                <template v-slot:[`item.msgConEspeciales`]="{ item }" >
+                <template v-slot:[`item._obs`]="{ item }" >
                     <div v-if="item.msgConEspeciales">
                         {{ item.msgConEspeciales }}
                     </div>
@@ -48,13 +48,13 @@ export default {
 
 
             headers: [
-                { text: 'Código', value: 'coTiCobertura' },
-                { text: 'Beneficios', value: 'coSubTiCobertura' },
+                { text: 'Código', value: '_coCobertura' },
+                { text: 'Beneficios', value: 'deflagCaGarantia' },
                 { text: 'Restricciones', value: '_coInRestriccion' },
-                { text: 'Copago fijo', value: 'coPagoFijo' },
-                { text: 'Copago variable', value: 'coPagoVariable' },
+                { text: 'Copago fijo', value: '_coPagoFijo' },
+                { text: 'Copago variable', value: '_coPagoVariable' },
                 { text: 'Fin.Carencia', value: 'feFinCarencia' },
-                { text: 'Cond.Especial/Obs', value: 'msgConEspeciales' },
+                { text: 'Cond.Especial/Obs', value: '_obs' },
             ],
         }
     },

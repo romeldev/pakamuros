@@ -97,12 +97,14 @@ export default {
             loading: false,
 
             headers: [
+                { text: '#', value: 'ID' },
                 { text: 'FECHA', value: 'CREATED_AT' },
                 { text: 'AUTORIZACION', value: 'NRO_AUTORIZACION' },
                 { text: 'DOCUMENTO', value: 'NUMERO_DOCUMENTO' },
                 { text: 'PACIENTE', value: 'FULLNAME' },
-                { text: 'IAFA', value: 'CO_IAFAS' },
+                { text: 'IAFA', value: 'NO_IAFAS' },
                 { text: 'AFILIACION', value: 'CO_AFILIACION' },
+                { text: 'TX', value: 'ID_TRANSACTION' },
                 { text: '', value: 'actions', width: 80, align: 'center' },
             ],
 
@@ -171,7 +173,7 @@ export default {
         },
 
         onReport(id) {
-            window.open(`/reporte/acreditacion-susalud/${id}`, '_blank')
+            window.open(`/susalud/acreditaciones/${id}/reporte`, '_blank')
         },
     }
 }

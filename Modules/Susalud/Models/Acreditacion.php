@@ -2,7 +2,9 @@
 
 namespace Modules\Susalud\Models;
 
+use App\SIGH\Models\Common\Empleado;
 use Modules\Reporte\Traits\ReporteAcreditacion;
+use Modules\Susalud\Models\Catalogo\Iafas;
 
 class Acreditacion extends ModelSusalud {
 
@@ -21,17 +23,28 @@ class Acreditacion extends ModelSusalud {
         'CO_AFILIACION',
         'ID_PACIENTE',
         'ID_TRANSACTION',
+        'ID_REGISTRADOR',
+        'REQ_META',
     ];
 
     protected $casts = [
         'ID_PACIENTE' => 'integer',
         'ID_TRANSACTION' => 'integer',
+        'ID_REGISTRADOR' => 'integer',
+        'REQ_META' => 'array',
     ];
 
     public function transaction() {
         return $this->belongsTo(Transaction::class, 'ID_TRANSACTION', 'ID');
     }
 
+    public function registrador() {
+        return $this->belongsTo(Empleado::class, 'ID_REGISTRADOR', 'IdEmpleado')->withDefault();
+    }
+
+    public function iafas() {
+        return $this->belongsTo(Iafas::class, 'CO_IAFAS', 'CO_IAFASCODE')->withDefault();
+    }
 
     public function getFullname()
     {
