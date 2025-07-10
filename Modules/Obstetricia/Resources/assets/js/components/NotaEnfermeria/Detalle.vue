@@ -34,11 +34,13 @@
                 </ul>
                 <div class="tab-content">
                     <div id="tab1" class="tab-pane fade show active">
-                        <Anamnesis :IdNota="form.IdNota" @submited="onAnamnesisSubmited" class="ma-2" />
+                        <!-- <Anamnesis :IdNota="form.IdNota" @submited="onAnamnesisSubmited" class="ma-2" /> -->
+                        <Anamnesis :IdNota="form.IdNota" :anamnesisData="form.Anamnesis" @submited="onAnamnesisSubmited"
+                            class="ma-2" />
                     </div>
 
                     <div id="tab2" class="tab-pane fade">
-                        <Objetivos :IdNota="form.IdNota"  class="ma-2" />
+                        <Objetivos :IdNota="form.IdNota"  :objetivosData="form.Objetivos"  class="ma-2" />
                     </div>
 
                     <div id="tab3" class="tab-pane fade">
@@ -326,8 +328,6 @@ export default {
                 DescripcionPlan: null,
                 DescripcionInterv: null,
                 DescripcionEvol: null,
-                DatosSubjetivos: null,
-                DatosObjetivos: null,
                 IdNotaDiagnostico: null,
                 IdNotaPlan: null,
                 IdNota: null,
@@ -337,6 +337,8 @@ export default {
                 HoraApertura: this.obtenghoraactual(),
                 horaintervencion: this.obtenghoraactual(),
                 horaevaluacion: this.obtenghoraactual(),
+                Anamnesis: [],
+                Objetivos: [],
             }),
             fechaInvalida: false,
             index: null,
@@ -710,12 +712,7 @@ export default {
         },
         async addRegSanitario(tipo) {
             console.log('tipotipo===>', tipo)
-            if (tipo == 'subjetivos') {
-                this.saveSubjetivo();
-            }
-            if (tipo == 'objetivos') {
-                this.saveobjetivos();
-            }
+
             if (tipo == 'analisis') {
                 this.saveAnalisis();
             }
@@ -1127,45 +1124,8 @@ export default {
             }
         },
 
-        async saveSubjetivo() {
-            let txtDatosSubjetivos = this.form.DatosSubjetivos;
-            let idnota = this.form.IdNota;
-            let campo = 'DatosSubjetivos';
-            console.log('datossubjetivos', txtDatosSubjetivos)
-            try {
-                let response = await axios.post(`/obstetricia/actualizar_notas_null/${idnota}`,
-                    {
-                        DatosSubjetivos: txtDatosSubjetivos,
-                        campo: campo
-                    }
-                );
-                console.log('responseresponseresponse===>', response);
-                (response.data.msms == 'success')
-                this.$toast('success', 'Datos Subjetivos Registrado!')
-                this.$emit('submited', { action: this.action, item: { idnota, txtDatosSubjetivos }, index: this.index });
-            } catch (error) {
-                this.$toast2('error', error)
-            }
-        },
-        async saveobjetivos() {
-            let txtDatosObjetivos = this.form.DatosObjetivos;
-            let idnota = this.form.IdNota;
-            let campo = 'DatosObjetivos';
-            try {
-                let response = await axios.post(`/obstetricia/actualizar_notasdatossubjetivos_null/${idnota}`,
-                    {
-                        DatosObjetivos: txtDatosObjetivos,
-                        campo: campo
-                    }
-                );
-                console.log('responseresponseresponse===>', response);
-                (response.data.msms == 'success')
-                this.$toast('success', 'Datos Subjetivos Registrado!')
-                this.$emit('submited', { action: this.action, item: { idnota, txtDatosObjetivos }, index: this.index });
-            } catch (error) {
-                this.$toast2('error', error)
-            }
-        },
+
+
         sortIntervenciones() {
             this.DescripcionIntervList.sort((a, b) => {
                 const dateA = new Date(`${a.fecha}T${a.hora}`);
@@ -1195,14 +1155,27 @@ export default {
             } else {
                 this.validarbtnvereditar = false
             }
-            console.log('editoooooo==>', item.IdResponsable)
+          //  console.log('editoooooo==>', item.IdResponsable)
             this.form.FechaApertura = item.FechaApertura
             this.form.HoraApertura = item.HoraApertura
-            this.form.DatosSubjetivos = item.DatosSubjetivos;
-            this.form.DatosObjetivos = item.DatosObjetivos;
             this.form.IdResponsable = item.IdResponsable;
             this.form.IdNota = item.IdNota;
             this.DescripcionEvolList = [];
+            this.form.Anamnesis = item.Anamnesis || {};
+            if (this.form.Anamnesis.FechaUltimaMenstruacion) {
+                this.form.Anamnesis.FechaUltimaMenstruacion = this.$moment(this.form.Anamnesis.FechaUltimaMenstruacion).format('YYYY-MM-DD');
+            }
+            if (this.form.Anamnesis.FechaProbableParto) {
+                this.form.Anamnesis.FechaProbableParto = this.$moment(this.form.Anamnesis.FechaProbableParto).format('YYYY-MM-DD');
+            }
+            if (this.form.Anamnesis.FechaUltimaParto) {
+                this.form.Anamnesis.FechaUltimaParto = this.$moment(this.form.Anamnesis.FechaUltimaParto).format('YYYY-MM-DD');
+            }
+            if (this.form.Anamnesis.PAP) {
+                this.form.Anamnesis.PAP = this.$moment(this.form.Anamnesis.PAP).format('YYYY-MM-DD');
+            }
+            this.form.Objetivos = item.Objetivos || {};
+            console.log('🧪 Datos de Objetivos cargados:', this.form.Objetivos);
             item.notaEvaluacion.forEach(ev => {
                 this.contanalisis++;
                 this.DescripcionEvolList.push({
@@ -1248,6 +1221,8 @@ export default {
                     idnotadiagnostico: diag.IdNotaDiagnostico || ''
                 });
             });
+            this.anamnesisData = item.Anamnesis || {};
+            this.objetivosData = item.Objetivos || {};
             this.form.horaintervencion = this.obtenghoraactual();
             this.form.horaevaluacion = this.obtenghoraactual();
             this.validofechaaperturaintervenciones();

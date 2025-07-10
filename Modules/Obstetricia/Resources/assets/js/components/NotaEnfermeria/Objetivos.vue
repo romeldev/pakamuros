@@ -72,7 +72,7 @@
                                                             suffix=""></v-text-field>
                                                     </v-col>
                                                     <v-col cols="6" md="4">
-                                                        <v-text-field dense outlined label="A.U"
+                                                        <v-text-field dense outlined label="Alrura Uterina"
                                                             v-model="form.Gestante.AlturaUterina" hide-details="auto"
                                                             suffix=""></v-text-field>
                                                     </v-col>
@@ -441,6 +441,10 @@ export default {
     props: {
 
         IdNota: { type: Number },
+        objetivosData: {
+            type: Object,
+            default: () => ({})
+        }
     },
     data() {
         return {
@@ -497,6 +501,7 @@ export default {
                     Color: '',
                     IdOlor: '',
                     IdExtremidades: '',
+                    Edema: '',
                 },
 
                 Puerpera: {
@@ -535,7 +540,45 @@ export default {
 
         }
     },
+    // watch: {
+    //     selectedTab(newVal) {
+    //         if (newVal === 'GESTANTE') {
+    //             this.tab = 0;
+    //         } else if (newVal === 'PACIENTE PUERPERA Y/O POST OPERADA') {
+    //             this.tab = 1;
+    //         } else if (newVal === 'PACIENTE NO GESTANTE') {
+    //             this.tab = 2;
+    //         }
+    //         this.form.condicionMaterna = this.tab;
+    //     },
+    //     cantidadFetos(newVal) {
+    //         this.form.Gestante.Fetos = Array.from({ length: newVal }, (_, index) => {
+    //             return this.form.Gestante.Fetos?.[index] || {
+    //                 Spp: '',
+    //                 Fcf: ''
+    //             };
+    //         });
+    //     },
+    //     objetivosData: {
+    //         immediate: true,
+    //         handler(newVal) {
+    //             if (!newVal) return;
+
+    //             const tipo = newVal.CondicionMaterna;
+    //             this.form.condicionMaterna = tipo;
+
+    //             if (tipo === '0') {
+    //                 this.form.Gestante = { ...this.form.Gestante, ...newVal };
+    //             } else if (tipo === '1') {
+    //                 this.form.Puerpera = { ...this.form.Puerpera, ...newVal };
+    //             } else if (tipo === '2') {
+    //                 this.form.NoGestante = { ...this.form.NoGestante, ...newVal };
+    //             }
+    //         }
+    //     }
+    // },
     watch: {
+        // Cambia la pestaña visible según la selección
         selectedTab(newVal) {
             if (newVal === 'GESTANTE') {
                 this.tab = 0;
@@ -546,6 +589,8 @@ export default {
             }
             this.form.condicionMaterna = this.tab;
         },
+
+        // Sincroniza la cantidad de fetos con el número seleccionado
         cantidadFetos(newVal) {
             this.form.Gestante.Fetos = Array.from({ length: newVal }, (_, index) => {
                 return this.form.Gestante.Fetos?.[index] || {
@@ -553,31 +598,36 @@ export default {
                     Fcf: ''
                 };
             });
+        },
+
+        // Carga los datos de objetivos según la condición materna
+        objetivosData: {
+            immediate: true,
+            handler(newVal) {
+                if (!newVal) return;
+
+                const tipo = Number(newVal.CondicionMaterna);
+                this.form.condicionMaterna = tipo;
+
+                if (tipo === 0 && newVal) {
+                    this.form.Gestante = { ...this.form.Gestante, ...newVal };
+                } else if (tipo === 1 && newVal) {
+                    this.form.Puerpera = { ...this.form.Puerpera, ...newVal };
+                } else if (tipo === 2 && newVal) {
+                    this.form.NoGestante = { ...this.form.NoGestante, ...newVal };
+                }
+            }
         }
     },
+
+
     mounted() {
-        this.getMeta();
+        //  this.getMeta();
         console.log('meta', this.getMeta());
         this.form.IdNota = this.IdNota || '';
     },
     methods: {
-        // calculatePF() {
-        //     const alturauterina = parseFloat(this.form.Gestante.AlturaUterina);
-        //     const encajamientoId = parseInt(this.form.Gestante.IdGradoEncajamiento); // 1 o 2
 
-        //     if (!isNaN(alturauterina) && !isNaN(encajamientoId)) {
-        //         // Definir el valor de N según el encajamiento
-        //         const N = encajamientoId === 1 ? 11 : 12;
-
-        //         // Calcular PF base
-        //         const PF = (alturauterina - N) * 155;
-
-        //         // Mostrar el resultado como rango PF ± 100g
-        //         this.form.Gestante.PF = `${(PF - 100).toFixed(0)}g - ${(PF + 100).toFixed(0)}g`;
-        //     } else {
-        //         this.form.Gestante.PF = null;
-        //     }
-        // },
         calculatePF() {
             const alturauterina = parseFloat(this.form.Gestante.AlturaUterina);
             const encajamientoId = parseInt(this.form.Gestante.IdGradoEncajamiento); // 1 o 2

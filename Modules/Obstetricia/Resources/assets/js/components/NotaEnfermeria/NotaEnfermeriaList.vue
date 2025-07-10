@@ -33,12 +33,12 @@
                         </template>
                         <v-list dense>
                             <template v-if="item.Estado === 'Abierto'">
-                                <!-- <v-list-item @click="generaVistaPrevia(item)">
+                                <v-list-item @click="generaVistaPrevia(item)">
                                     <v-list-item-title class="primary--text">
                                         <v-icon small class="primary--text" left>mdi-file-eye</v-icon>
                                         Vista Previa
                                     </v-list-item-title>
-                                </v-list-item> -->
+                                </v-list-item>
 
                                 <!-- <v-list-item @click="clickCrud('edit', item, index)" v-if="!readMode"
                                     :disabled="String(item.IdResponsable) !== String($user().IdEmpleado)">
@@ -256,8 +256,13 @@ export default {
         },
 
         generaVistaPrevia(item) {
-            console.log('pdf-->', item)
-            window.open(`/obstetricia/notaVista/pdfVistaPrevia/${item.IdNota}`);
+            if (!item || !item.IdNota) {
+                alert('ID del reporte no disponible');
+                return;
+            }
+
+            const url = `${this.apiResource}/${item.IdNota}/reportprevia`;
+            window.open(url, '_blank');
         },
         updateItem({ action, item, index }) {
             if (action == 'create') {
