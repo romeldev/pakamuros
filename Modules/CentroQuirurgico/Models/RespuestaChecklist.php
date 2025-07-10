@@ -31,11 +31,11 @@ class RespuestaChecklist extends ModelBase
     {
         return $this->belongsTo(ItemChecklist::class, 'IdItem', 'IdItem')->withDefault();
     }
-      public function respuestChecklist()
+    public function respuestChecklist()
     {
         return $this->hasOne(SOPSolicitud::class, 'id', 'IdSolicitud')->withDefault();
     }
-         public function orden()
+    public function orden()
     {
         return $this->hasOne(Orden::class, 'IdOrdenLaboratorio', 'IdOrdenLaboratorio')->withDefault();
     }
@@ -51,7 +51,7 @@ class RespuestaChecklist extends ModelBase
         $this->save();
         return $this;
     }
-    
+
 
 
     // public function saveData($data)

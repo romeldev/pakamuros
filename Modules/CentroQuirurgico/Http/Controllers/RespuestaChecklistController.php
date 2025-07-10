@@ -14,14 +14,21 @@ use Modules\CentroQuirurgico\Http\Resources\RespuestaChecklistResource;
 
 class RespuestaChecklistController extends Controller
 {
-   public function index(Request $request)
-    {
-        $data = Orden::with([
-                'examenes.pruebas', // Cargar Solicitud y TipoSolicitud
-            ])
-            ->paginate($request->itemsPerPage ?? 10);
-        return LaboratorioResource::collection($data);
-    }
+public function index(Request $request)
+{
+        dd($request->all()); // 👈 Esto te mostrará todos los datos recibidos en la petición
+
+    $data = RespuestaChecklist::with(['orden.examenes.pruebas'])
+        ->when($request->IdAtencion, function ($query, $IdAtencion) {
+            return $query->whereHas('orden', function ($q) use ($IdAtencion) {
+                $q->where('id_atencin', $IdAtencion); // 👈 usa el nombre real del campo
+            });
+        })
+        ->paginate($request->itemsPerPage ?? 10);
+
+    return LaboratorioResource::collection($data);
+}
+
 
 
     public function store(Request $request)
@@ -137,7 +144,7 @@ class RespuestaChecklistController extends Controller
         $pdf->setOption('margin-top', '30mm');
         $pdf->setOption('margin-left', '15mm');
         $pdf->setOption('margin-right', '15mm');
-      //  $pdf->setOption('margin-bottom', '30mm');
+        //  $pdf->setOption('margin-bottom', '30mm');
         $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
         $pdf->loadHTML($view);
 

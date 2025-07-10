@@ -143,10 +143,13 @@
 </template>
 
 <script>
+import { mapState } from 'vuex'
+
 export default {
   props: {
     itemsSinSeccion: { type: Array, default: () => [] },
-    itemsConSeccion: { type: Object, default: () => ({}) }
+    itemsConSeccion: { type: Object, default: () => ({}) },
+      IdAtencion: { type: Number },
   },
 
   data() {
@@ -162,11 +165,34 @@ export default {
       IdChecklist: null,
       isUpdate: false,
       IdRespuesta: null,
-      item: null
+      item: null,
+       IdAtencion: null, 
+       form: new Form(),
     }
   },
     mounted() {
         this.getData()
+      console.log('padre',this.atencion)
+
+    },
+        computed: {
+        ...mapState({
+            reporteAnestesiologo: state => state.cqx.atencion.reporteAnestesiologo,
+            reporteCirujano: state => state.cqx.atencion.reporteCirujano,
+            medicos: state => state.repo.maestras.medicos,
+            tiposAnestesia: state => state.cqx.meta.tiposAnestesia,
+            destinosPaciente: state => state.cqx.meta.destinosPaciente,
+            servicios: state => state.repo.maestras.servicios,
+            evoluciones: (state) => state.emergencia.atencion.evoluciones || [], // <- Asegurar que existe
+            atencion: (state) => state.cqx.atencion.data,
+            emerHosp: (state) => state.enfermeria.atencion.atencion.EmerHosp,
+            readonly() {
+                return ['delete', 'show'].includes(this.action)
+            }
+        }),
+        loadingForm() {
+            return (this.loadingMeta || this.loading);
+        },
     },
 
 
@@ -186,11 +212,13 @@ export default {
     },
     async getData() {
       try {
+        
         this.loading = true
         const params = {
           IdAtencion: this.IdAtencion
         }
         // const { data } = await this.form.get(this.apiResource, { params })
+         console.log('Haciendo GET con params:', params)
         const { data } = await axios.get(this.apiResource, { params })
         this.items = data.data
         this.itemsLoaded = true

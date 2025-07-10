@@ -15,15 +15,12 @@ class LaboratorioResource extends JsonResource
      */
     public function toArray($request)
     {
-       
+
 
         return [
             'IdOrdenLaboratorio' => $this->IdOrdenLaboratorio,
-            'Orden' => OrdenListResources::collection($this->orden) ?? [],
+            'Orden' => new OrdenListResources($this->orden),
 
         ];
-
-        
     }
-
 }
