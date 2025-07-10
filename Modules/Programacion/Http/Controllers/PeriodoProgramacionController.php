@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\DB;
 use Modules\Programacion\Http\Requests\PeriodoProgramacionRequest;
 use Modules\Programacion\Http\Resources\PeriodoProgramacionResource;
 use Modules\Programacion\Models\PeriodoProgramacion;
+use Modules\Programacion\Models\ProgramacionMedica;
 
 class PeriodoProgramacionController extends Controller
 {
@@ -18,10 +19,11 @@ class PeriodoProgramacionController extends Controller
      */
     public function index(Request $request )
     {
-        $query = PeriodoProgramacion::query();
-        $records=$query->paginate($request->itemsPerPage);
-        $query->orderBy('Anio', 'desc')->orderBy('Mes', 'desc');
-        return PeriodoProgramacionResource::collection($records);
+        $data = PeriodoProgramacion::query()
+            ->orderBy('Anio', 'desc')
+            ->orderBy('Mes', 'desc')
+            ->paginate($request->itemsPerPage ?? 10);
+        return PeriodoProgramacionResource::collection($data);
     }
 
     /**
@@ -101,7 +103,12 @@ class PeriodoProgramacionController extends Controller
      * @return Renderable
      */
     public function destroy(PeriodoProgramacion $periodo)
-    {
+    {   
+        if (ProgramacionMedica::where('IdPeriodoProgramacion', $periodo->IdPeriodoProgramacion)->exists()) {
+            return response()->json([
+                'error' => 'No se puede eliminar el Periodo porque tiene programaciones médicas asociadas'
+            ], 400); // Código 400: Bad Request
+        }
         DB::connection('sigh')->beginTransaction();
         try {
             $deleted = $periodo->deleteData();

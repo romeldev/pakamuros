@@ -168,7 +168,7 @@ export default {
     },
     data: () => ({
         icon: "mdi-cash-register",
-        title: "CAJA - GESTION",
+        title: "CAJA - GESTIÓN",
         permissions: "GestionCaja",
         donwload: false,
         apiResource: "caja/gestion",

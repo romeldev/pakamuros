@@ -4,25 +4,25 @@
             <CDataFilter :iconTag="icon" :textTag="title" @click:search="getData()" @click:clean="clearForm()" filter
                 clearable @click:create="$emit('click:crud')" :crud="$can(permissions, 'A')">
                 <template #body.append>
-                    <v-col cols="12" md="2">
+                    <v-col cols="12" sm="6" md="3">
                         <v-text-field label="Nombre" v-model="form.descripcion" hide-details dense outlined clearable
                             @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="12" sm="6" md="3">
                         <v-text-field label="Codigo SISMED" v-model="form.codigoSISMED" hide-details dense outlined
                             clearable @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="12" md="1">
+                    <v-col cols="auto">
                         <VCheckbox3 v-model="form.idEstado" valueTrue="1" valueFalse="0" label="ESTADO"
                             @keydown.enter="getData()"></VCheckbox3>
                     </v-col>
-                    <v-col cols="12" md="1">
+                    <v-col cols="auto">
                         <VCheckbox3 v-model="form.esFarmacia" valueTrue="1" valueFalse="0" label="ES FARMACIA"
                             @keydown.enter="getData()"></VCheckbox3>
                     </v-col>
-                    <v-spacer></v-spacer>
+                    <!-- <v-spacer></v-spacer> -->
                 </template>
             </CDataFilter>
         </v-card-subtitle>
@@ -37,10 +37,10 @@
                     ({{ item.Codigo }}) - {{ item.Insumo | capitalize }}
                 </template>
                 <template #Estado="{ item }">
-                    <v-chip :color="item.EstadoColor" label outlined small>{{ item.Estado }}</v-chip>
+                    <v-chip :color="item.EstadoColor" x-small>{{ item.Estado }}</v-chip>
                 </template>
                 <template #EsFarmacia="{ item }">
-                    <v-chip :color="item.EsFarmacia ? 'primary' : 'secondary'" label outlined small>{{ item.EsFarmacia ? 'SI' : 'NO' }}</v-chip>
+                    <v-chip :color="item.EsFarmacia ? 'success' : 'error'" x-small>{{ item.EsFarmacia ? 'SI' : 'NO' }}</v-chip>
                 </template>
                 <template #actions="{ item }">
                     <CDataActionsDial @click="$emit('click:crud', $event, item)" :permissions="permissions">
@@ -70,17 +70,17 @@ export default {
         }),
         meta: [],
         headers: [
-            { text: 'Código', value: 'IdAlmacen' },
-            { text: 'Nombre', value: 'Descripcion' },
-            { text: 'TipoLocal', value: 'TipoLocal' },
-            { text: 'TipoSuministro', value: 'TipoSuministro' },
-            { text: 'CódigoSISMED', value: 'CodigoSISMED' },
-            { text: 'Días Reg.', value: 'RegenerarDiasText' },
-            { text: 'Hora Reg.', value: 'RegenerarHora' },
-            { text: 'Estado Reg.', value: 'RegenerarEstadoText' },
-            { text: 'Estado', value: 'Estado' },
-            { text: 'Es Farmacia', value: 'EsFarmacia' },
-            { text: '', value: 'actions', width: '2rem' },
+            { text: 'Código', value: 'IdAlmacen', align: 'center' },
+            { text: 'Nombre', value: 'Descripcion', align: 'left' },
+            { text: 'Tipo Local', value: 'TipoLocal', align: 'center' },
+            { text: 'Tipo Suministro', value: 'TipoSuministro', align: 'center' },
+            { text: 'Código SISMED', value: 'CodigoSISMED', align: 'center' },
+            { text: 'Días Regenerar', value: 'RegenerarDiasText', align: 'center', width: '6rem' },
+            { text: 'Hora Regenerar', value: 'RegenerarHora', align: 'center' },
+            { text: 'Estado Regenerar', value: 'RegenerarEstadoText', align: 'center' },
+            { text: 'Estado', value: 'Estado', align: 'center' },
+            { text: 'Es Farmacia', value: 'EsFarmacia', align: 'center' },
+            { text: 'Acciones', value: 'actions', width: '2rem', align: 'center' },
         ],
     }),
     computed: {

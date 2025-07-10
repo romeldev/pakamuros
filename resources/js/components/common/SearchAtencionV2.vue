@@ -11,7 +11,7 @@
         <v-divider class="ma-0 mb-2"></v-divider>
         <v-card-text class="pt-3" style="max-height: 65vh; overflow-y: auto;">
             <v-row dense>
-                <v-col cols="12" sm="12" md="8">
+                <v-col cols="12" sm="12" md="5">
                     <v-row dense>
                         <v-col cols="4">
                             <v-select :items="searchOpts" v-model="tipoFiltro" dense hide-details outlined>
@@ -26,17 +26,17 @@
                     <!-- <PacienteField v-model="form.hc" @keydown:enter="getRecords()" @change="getRecords()">
                     </PacienteField> -->
                 </v-col>
-                <v-col cols="12" sm="5" md="4">
+                <v-col cols="12" sm="5" md="3">
                     <v-autocomplete :items="medicos" label="Profesional de la Salud" hide-details="auto" dense outlined clearable
                         v-model="form.medicoId" @change="getRecords()">
                     </v-autocomplete>
                 </v-col>
-                <v-col cols="10" sm="5" md="4">
+                <v-col cols="10" sm="5" md="3">
                     <v-autocomplete :items="servicios" label="Consultorio" hide-details="auto" dense outlined clearable
                         v-model="form.servicioId" @change="getRecords()">
                     </v-autocomplete>
                 </v-col>
-                <v-col cols="2" sm="2" md="2" class="text-left">
+                <v-col cols="2" sm="1" md="1" class="text-left">
                     <v-btn class="primary" fab small @click="getRecords()"><v-icon>mdi-magnify</v-icon></v-btn>
                 </v-col>
                 <v-col cols="12">

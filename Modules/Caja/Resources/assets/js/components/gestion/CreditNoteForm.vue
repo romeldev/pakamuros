@@ -1,5 +1,5 @@
 <template>
-    <v-dialog v-model="showModal" width="80rem">
+    <v-dialog v-model="showModal" width="960" :fullscreen="$vuetify.breakpoint.smAndDown">
         <v-card>
             <v-card-title>
                 <v-icon left>mdi-file-document</v-icon>
@@ -13,21 +13,21 @@
             <v-card-text class="pt-3">
                 <v-row>
                     <template v-if="showForm">
-                        <v-col cols="6">
+                        <v-col cols="12" sm="12" md="6">
                             <v-row dense>
-                                <v-col cols="12">
+                                <v-col cols="6" sm="6">
                                     <v-text-field v-model="form.IdComprobantePago" outlined hide-details="auto" readonly
-                                        :error-messages="form.errors.get('IdComprobantePago')">
+                                        :error-messages="form.errors.get('IdComprobantePago')" dense>
                                     </v-text-field>
                                 </v-col>
-                                <v-col cols="12">
+                                <v-col cols="6" sm="6">
                                     <v-select v-model="form.IdTipoNota" outlined hide-details="auto"
                                         :items="opcionesTipoNota" label="Tipo Nota Crédito"
-                                        :error-messages="form.errors.get('IdTipoNota')">
+                                        :error-messages="form.errors.get('IdTipoNota')" dense>
                                     </v-select>
                                 </v-col>
                                 <v-col cols="12">
-                                    <v-textarea v-model="form.motivoNota" outlined hide-details="auto" rows="6"
+                                    <v-textarea v-model="form.motivoNota" outlined hide-details="auto" rows="6" dense
                                         label="Motivo de Nota Crédito" :error-messages="form.errors.get('motivoNota')">
                                     </v-textarea>
                                 </v-col>
@@ -39,7 +39,7 @@
                             </v-row>
                         </v-col>
                     </template>
-                    <v-col :cols="showForm ? 6 : 12">
+                    <v-col cols="12" sm="12" :md="showForm ? 6 : 12">
                         <Document v-if="url" ref="refCDoc" :printable="haveCreditNote" :url="url"></Document>
                     </v-col>
                 </v-row>

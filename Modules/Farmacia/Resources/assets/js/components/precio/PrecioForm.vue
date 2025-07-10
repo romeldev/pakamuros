@@ -73,7 +73,7 @@ export default {
     },
     data: () => ({
         tab: 'tab-1',
-        title: "FORMULARIO PRECIOS HISTÓRICOS",
+        title: "PRECIOS HISTÓRICOS",
         icon: "mdi-cash",
         dialog: false,
         action: "create",
@@ -107,9 +107,9 @@ export default {
         action: null,
     }),
     computed: {
-        icon() {
-            return this.action === 'create' ? 'mdi-file-plus' : 'mdi-pencil';
-        },
+        // icon() {
+        //     return this.action === 'create' ? 'mdi-file-plus' : 'mdi-pencil';
+        // },
         readonly() {
             return this.action === 'read' || this.action === 'delete';
         },

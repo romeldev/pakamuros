@@ -1,5 +1,5 @@
 <template>
-  <v-dialog v-model="dialog" width="1200" scrollable persistent :fullscreen="$vuetify.breakpoint.smAndDown">
+  <v-dialog v-model="dialog" width="1250" scrollable persistent :fullscreen="$vuetify.breakpoint.mdAndDown">
     <v-card :loading="loading">
         <v-card-title>
             <v-icon left v-if="icon">{{ icon }}</v-icon>
@@ -85,11 +85,13 @@
                             </v-sheet>
                                 <v-row>
                                     <v-col cols="12" sm="12" md="12">
+                                      <div class="calendar-container">
                                         <v-calendar class="mi-calendario" ref="calendar" :now="today" v-model="today" :events="events"
                                             :weekdays="weekday" color="primary" :type="type" :event-overlap-mode="mode"
                                             event-overlap-threshold="5" @click:date="OnClickDate" @click:event="OnEvent"
                                             @mousemove:event="OnMoveEvent">
                                         </v-calendar>
+                                      </div>  
                                     </v-col>
                                 </v-row>
                             </v-sheet>
@@ -524,5 +526,15 @@ export default {
   padding: 5px;
   margin: 2px;
   background-color: #f0f0f0;
+}
+.calendar-container {
+  min-width: 500px;       /* Ancho mínimo requerido */
+  overflow: auto;         /* Habilita scroll en ambos ejes */
+  max-height: 80vh;       /* Altura máxima para scroll vertical */
+}
+
+.mi-calendario {
+  min-width: 600px;       /* Ancho mínimo del calendario (mayor que el contenedor) */
+  min-height: 600px;      /* Altura mínima del calendario */
 }
 </style>
