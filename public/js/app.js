@@ -245223,6 +245223,12 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   props: {
     IdNota: {
       type: Number
+    },
+    anamnesisData: {
+      type: Object,
+      "default": function _default() {
+        return {};
+      }
     }
   },
   data: function data() {
@@ -245369,6 +245375,19 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   mounted: function mounted() {
     this.form.IdNota = this.IdNota || '';
   },
+  // watch: {
+  //     selectedTab(newVal) {
+  //         if (newVal === 'GESTANTE') {
+  //             this.tab = 0;
+  //         } else if (newVal === 'PACIENTE PUERPERA Y/O POST OPERADA') {
+  //             this.tab = 1;
+  //         } else if (newVal === 'PACIENTE NO GESTANTE') {
+  //             this.tab = 2;
+  //         }
+  //         this.form.condicionMaterna = this.tab;
+
+  //     }
+  // }
   watch: {
     selectedTab: function selectedTab(newVal) {
       if (newVal === 'GESTANTE') {
@@ -245379,6 +245398,21 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         this.tab = 2;
       }
       this.form.condicionMaterna = this.tab;
+    },
+    anamnesisData: {
+      immediate: true,
+      handler: function handler(newVal) {
+        if (!newVal) return;
+        var tipo = newVal.CondicionMaterna;
+        this.form.condicionMaterna = tipo;
+        if (tipo === '0') {
+          this.form.Gestante = _objectSpread(_objectSpread({}, this.form.Gestante), newVal);
+        } else if (tipo === '1') {
+          this.form.Puerpera = _objectSpread(_objectSpread({}, this.form.Puerpera), newVal);
+        } else if (tipo === '2') {
+          this.form.NoGestante = _objectSpread(_objectSpread({}, this.form.NoGestante), newVal);
+        }
+      }
     }
   }
 });
@@ -245456,8 +245490,6 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         DescripcionPlan: null,
         DescripcionInterv: null,
         DescripcionEvol: null,
-        DatosSubjetivos: null,
-        DatosObjetivos: null,
         IdNotaDiagnostico: null,
         IdNotaPlan: null,
         IdNota: null,
@@ -245466,7 +245498,9 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         FechaRegistroEvol: this.getTodayDate(),
         HoraApertura: this.obtenghoraactual(),
         horaintervencion: this.obtenghoraactual(),
-        horaevaluacion: this.obtenghoraactual()
+        horaevaluacion: this.obtenghoraactual(),
+        Anamnesis: [],
+        Objetivos: []
       }),
       fechaInvalida: false,
       index: null,
@@ -245945,12 +245979,6 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
           while (1) switch (_context7.prev = _context7.next) {
             case 0:
               console.log('tipotipo===>', tipo);
-              if (tipo == 'subjetivos') {
-                _this7.saveSubjetivo();
-              }
-              if (tipo == 'objetivos') {
-                _this7.saveobjetivos();
-              }
               if (tipo == 'analisis') {
                 _this7.saveAnalisis();
               }
@@ -245958,39 +245986,39 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                 _this7.savePlan();
               }
               if (!(tipo == 'intervenciones')) {
-                _context7.next = 13;
+                _context7.next = 11;
                 break;
               }
-              _context7.next = 8;
+              _context7.next = 6;
               return _this7.validarhora();
-            case 8:
+            case 6:
               isHoraValida = _context7.sent;
               console.log("hola", isHoraValida);
               if (isHoraValida) {
-                _context7.next = 12;
+                _context7.next = 10;
                 break;
               }
               return _context7.abrupt("return");
-            case 12:
+            case 10:
               _this7.saveIntervenciones();
-            case 13:
+            case 11:
               if (!(tipo == 'evolucion')) {
-                _context7.next = 21;
+                _context7.next = 19;
                 break;
               }
-              _context7.next = 16;
+              _context7.next = 14;
               return _this7.validarhoraEvolucion();
-            case 16:
+            case 14:
               _isHoraValida = _context7.sent;
               console.log("hola", _isHoraValida);
               if (_isHoraValida) {
-                _context7.next = 20;
+                _context7.next = 18;
                 break;
               }
               return _context7.abrupt("return");
-            case 20:
+            case 18:
               _this7.saveEvoluciones();
-            case 21:
+            case 19:
             case "end":
               return _context7.stop();
           }
@@ -246644,91 +246672,6 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         }, _callee19, null, [[5, 13]]);
       }))();
     },
-    saveSubjetivo: function saveSubjetivo() {
-      var _this20 = this;
-      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee20() {
-        var txtDatosSubjetivos, idnota, campo, response;
-        return _regeneratorRuntime().wrap(function _callee20$(_context20) {
-          while (1) switch (_context20.prev = _context20.next) {
-            case 0:
-              txtDatosSubjetivos = _this20.form.DatosSubjetivos;
-              idnota = _this20.form.IdNota;
-              campo = 'DatosSubjetivos';
-              console.log('datossubjetivos', txtDatosSubjetivos);
-              _context20.prev = 4;
-              _context20.next = 7;
-              return axios.post("/obstetricia/actualizar_notas_null/".concat(idnota), {
-                DatosSubjetivos: txtDatosSubjetivos,
-                campo: campo
-              });
-            case 7:
-              response = _context20.sent;
-              console.log('responseresponseresponse===>', response);
-              response.data.msms == 'success';
-              _this20.$toast('success', 'Datos Subjetivos Registrado!');
-              _this20.$emit('submited', {
-                action: _this20.action,
-                item: {
-                  idnota: idnota,
-                  txtDatosSubjetivos: txtDatosSubjetivos
-                },
-                index: _this20.index
-              });
-              _context20.next = 17;
-              break;
-            case 14:
-              _context20.prev = 14;
-              _context20.t0 = _context20["catch"](4);
-              _this20.$toast2('error', _context20.t0);
-            case 17:
-            case "end":
-              return _context20.stop();
-          }
-        }, _callee20, null, [[4, 14]]);
-      }))();
-    },
-    saveobjetivos: function saveobjetivos() {
-      var _this21 = this;
-      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee21() {
-        var txtDatosObjetivos, idnota, campo, response;
-        return _regeneratorRuntime().wrap(function _callee21$(_context21) {
-          while (1) switch (_context21.prev = _context21.next) {
-            case 0:
-              txtDatosObjetivos = _this21.form.DatosObjetivos;
-              idnota = _this21.form.IdNota;
-              campo = 'DatosObjetivos';
-              _context21.prev = 3;
-              _context21.next = 6;
-              return axios.post("/obstetricia/actualizar_notasdatossubjetivos_null/".concat(idnota), {
-                DatosObjetivos: txtDatosObjetivos,
-                campo: campo
-              });
-            case 6:
-              response = _context21.sent;
-              console.log('responseresponseresponse===>', response);
-              response.data.msms == 'success';
-              _this21.$toast('success', 'Datos Subjetivos Registrado!');
-              _this21.$emit('submited', {
-                action: _this21.action,
-                item: {
-                  idnota: idnota,
-                  txtDatosObjetivos: txtDatosObjetivos
-                },
-                index: _this21.index
-              });
-              _context21.next = 16;
-              break;
-            case 13:
-              _context21.prev = 13;
-              _context21.t0 = _context21["catch"](3);
-              _this21.$toast2('error', _context21.t0);
-            case 16:
-            case "end":
-              return _context21.stop();
-          }
-        }, _callee21, null, [[3, 13]]);
-      }))();
-    },
     sortIntervenciones: function sortIntervenciones() {
       this.DescripcionIntervList.sort(function (a, b) {
         var dateA = new Date("".concat(a.fecha, "T").concat(a.hora));
@@ -246744,90 +246687,105 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       });
     },
     open2: function open2(_ref) {
-      var _this22 = this;
-      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee22() {
+      var _this20 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee20() {
         var _ref$action, action, _ref$item, item, _ref$index, index, mensaje;
-        return _regeneratorRuntime().wrap(function _callee22$(_context22) {
-          while (1) switch (_context22.prev = _context22.next) {
+        return _regeneratorRuntime().wrap(function _callee20$(_context20) {
+          while (1) switch (_context20.prev = _context20.next) {
             case 0:
               _ref$action = _ref.action, action = _ref$action === void 0 ? 'create' : _ref$action, _ref$item = _ref.item, item = _ref$item === void 0 ? null : _ref$item, _ref$index = _ref.index, index = _ref$index === void 0 ? null : _ref$index, mensaje = _ref.mensaje;
-              _this22.currentAction = action;
-              _this22.currentItem = item;
-              _this22.currentIndex = index;
-              _this22.currentMessage = mensaje;
-              _this22.form.clear();
-              _this22.form.reset();
-              _this22.dialog = true;
-              _this22.action = action;
+              _this20.currentAction = action;
+              _this20.currentItem = item;
+              _this20.currentIndex = index;
+              _this20.currentMessage = mensaje;
+              _this20.form.clear();
+              _this20.form.reset();
+              _this20.dialog = true;
+              _this20.action = action;
               if (action === 'edit') {
-                _this22.validarbtnvereditar = true;
+                _this20.validarbtnvereditar = true;
               } else {
-                _this22.validarbtnvereditar = false;
+                _this20.validarbtnvereditar = false;
               }
-              console.log('editoooooo==>', item.IdResponsable);
-              _this22.form.FechaApertura = item.FechaApertura;
-              _this22.form.HoraApertura = item.HoraApertura;
-              _this22.form.DatosSubjetivos = item.DatosSubjetivos;
-              _this22.form.DatosObjetivos = item.DatosObjetivos;
-              _this22.form.IdResponsable = item.IdResponsable;
-              _this22.form.IdNota = item.IdNota;
-              _this22.DescripcionEvolList = [];
+              //  console.log('editoooooo==>', item.IdResponsable)
+              _this20.form.FechaApertura = item.FechaApertura;
+              _this20.form.HoraApertura = item.HoraApertura;
+              _this20.form.IdResponsable = item.IdResponsable;
+              _this20.form.IdNota = item.IdNota;
+              _this20.DescripcionEvolList = [];
+              _this20.form.Anamnesis = item.Anamnesis || {};
+              if (_this20.form.Anamnesis.FechaUltimaMenstruacion) {
+                _this20.form.Anamnesis.FechaUltimaMenstruacion = _this20.$moment(_this20.form.Anamnesis.FechaUltimaMenstruacion).format('YYYY-MM-DD');
+              }
+              if (_this20.form.Anamnesis.FechaProbableParto) {
+                _this20.form.Anamnesis.FechaProbableParto = _this20.$moment(_this20.form.Anamnesis.FechaProbableParto).format('YYYY-MM-DD');
+              }
+              if (_this20.form.Anamnesis.FechaUltimaParto) {
+                _this20.form.Anamnesis.FechaUltimaParto = _this20.$moment(_this20.form.Anamnesis.FechaUltimaParto).format('YYYY-MM-DD');
+              }
+              if (_this20.form.Anamnesis.PAP) {
+                _this20.form.Anamnesis.PAP = _this20.$moment(_this20.form.Anamnesis.PAP).format('YYYY-MM-DD');
+              }
+              _this20.form.Objetivos = item.Objetivos || {};
+              console.log('🧪 Datos de Objetivos cargados:', _this20.form.Objetivos);
               item.notaEvaluacion.forEach(function (ev) {
-                _this22.contanalisis++;
-                _this22.DescripcionEvolList.push({
-                  cont: _this22.contanalisis - 1,
-                  fecha: _this22.convertirFecha(ev.FechaRegistro) || '',
-                  hora: _this22.convertirHora(ev.FechaRegistro) || '',
+                _this20.contanalisis++;
+                _this20.DescripcionEvolList.push({
+                  cont: _this20.contanalisis - 1,
+                  fecha: _this20.convertirFecha(ev.FechaRegistro) || '',
+                  hora: _this20.convertirHora(ev.FechaRegistro) || '',
                   descripcion: ev.Descripcion || '',
                   idnota: ev.IdNota || '',
                   idnotaevalucion: ev.IdNotaEvalucion || '',
                   combined: "".concat(ev.FechaRegistro || '', " - ").concat(ev.Descripcion || '')
                 });
               });
-              _this22.DescripcionIntervList = [];
+              _this20.DescripcionIntervList = [];
               item.notaIntervencion.forEach(function (inter) {
-                _this22.contanalisis++;
-                _this22.DescripcionIntervList.push({
-                  cont: _this22.contanalisis - 1,
-                  fecha: _this22.convertirFecha(inter.FechaRegistro) || '',
-                  hora: _this22.convertirHora(inter.FechaRegistro) || '',
+                _this20.contanalisis++;
+                _this20.DescripcionIntervList.push({
+                  cont: _this20.contanalisis - 1,
+                  fecha: _this20.convertirFecha(inter.FechaRegistro) || '',
+                  hora: _this20.convertirHora(inter.FechaRegistro) || '',
                   descripcion: inter.Descripcion || '',
                   idnota: inter.IdNota || '',
                   idnotaintervencion: inter.IdNotaIntervencion || '',
                   combined: "".concat(inter.FechaRegistro || '', " - ").concat(inter.Descripcion || '')
                 });
               });
-              _this22.DescripcionPlanList = [];
+              _this20.DescripcionPlanList = [];
               item.notaPlan.forEach(function (plan) {
-                _this22.contanalisis++;
-                _this22.DescripcionPlanList.push({
-                  cont: _this22.contanalisis - 1,
+                _this20.contanalisis++;
+                _this20.DescripcionPlanList.push({
+                  cont: _this20.contanalisis - 1,
                   descripcion: plan.Descripcion || '',
                   idnota: plan.IdNota || '',
                   idnotaplan: plan.IdNotaPlan || ''
                 });
               });
-              _this22.DescricionDiagList = [];
+              _this20.DescricionDiagList = [];
               item.notaDiagnostico.forEach(function (diag) {
-                _this22.contanalisis++;
-                _this22.DescricionDiagList.push({
-                  cont: _this22.contanalisis - 1,
+                _this20.contanalisis++;
+                _this20.DescricionDiagList.push({
+                  cont: _this20.contanalisis - 1,
                   descripcion: diag.Descripcion || '',
                   idnota: diag.IdNota || '',
                   idnotadiagnostico: diag.IdNotaDiagnostico || ''
                 });
               });
-              _this22.form.horaintervencion = _this22.obtenghoraactual();
-              _this22.form.horaevaluacion = _this22.obtenghoraactual();
-              _this22.validofechaaperturaintervenciones();
-              _this22.validofechaaperturaevolucion();
-              _this22.sortIntervenciones();
-              _this22.sortEvoluciones();
-            case 31:
+              _this20.anamnesisData = item.Anamnesis || {};
+              _this20.objetivosData = item.Objetivos || {};
+              _this20.form.horaintervencion = _this20.obtenghoraactual();
+              _this20.form.horaevaluacion = _this20.obtenghoraactual();
+              _this20.validofechaaperturaintervenciones();
+              _this20.validofechaaperturaevolucion();
+              _this20.sortIntervenciones();
+              _this20.sortEvoluciones();
+            case 37:
             case "end":
-              return _context22.stop();
+              return _context20.stop();
           }
-        }, _callee22);
+        }, _callee20);
       }))();
     },
     validofechaaperturaintervenciones: function validofechaaperturaintervenciones() {
@@ -246870,64 +246828,64 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       this.ingreso = {};
     },
     onSubmit: function onSubmit() {
-      var _this23 = this;
-      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee23() {
-        var method, url, _yield$_this23$form$s, data;
-        return _regeneratorRuntime().wrap(function _callee23$(_context23) {
-          while (1) switch (_context23.prev = _context23.next) {
+      var _this21 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee21() {
+        var method, url, _yield$_this21$form$s, data;
+        return _regeneratorRuntime().wrap(function _callee21$(_context21) {
+          while (1) switch (_context21.prev = _context21.next) {
             case 0:
-              _context23.prev = 0;
-              _this23.saving = true;
-              _this23.form.clear();
-              method = _this23.action == 'edit' ? 'PUT' : _this23.action == 'delete' ? 'DELETE' : 'POST';
-              url = method == 'POST' ? "".concat(_this23.apiResource) : "".concat(_this23.apiResource, "/").concat(_this23.form.IdNota);
-              _context23.next = 7;
-              return _this23.form.submit(method, url);
+              _context21.prev = 0;
+              _this21.saving = true;
+              _this21.form.clear();
+              method = _this21.action == 'edit' ? 'PUT' : _this21.action == 'delete' ? 'DELETE' : 'POST';
+              url = method == 'POST' ? "".concat(_this21.apiResource) : "".concat(_this21.apiResource, "/").concat(_this21.form.IdNota);
+              _context21.next = 7;
+              return _this21.form.submit(method, url);
             case 7:
-              _yield$_this23$form$s = _context23.sent;
-              data = _yield$_this23$form$s.data;
+              _yield$_this21$form$s = _context21.sent;
+              data = _yield$_this21$form$s.data;
               // return
-              if (_this23.action == 'create') {
-                _this23.$toast('success', 'Signos Vitales Registrados!');
-                _this23.$emit('submited', {
-                  action: _this23.action,
+              if (_this21.action == 'create') {
+                _this21.$toast('success', 'Signos Vitales Registrados!');
+                _this21.$emit('submited', {
+                  action: _this21.action,
                   item: data.data,
-                  index: _this23.index
+                  index: _this21.index
                 });
-              } else if (_this23.action == 'edit') {
-                _this23.$toast('success', 'Signos Vitales Actualizados!');
-                _this23.$emit('submited', {
-                  action: _this23.action,
+              } else if (_this21.action == 'edit') {
+                _this21.$toast('success', 'Signos Vitales Actualizados!');
+                _this21.$emit('submited', {
+                  action: _this21.action,
                   item: data.data,
-                  index: _this23.index
+                  index: _this21.index
                 });
-              } else if (_this23.action == 'delete') {
-                _this23.$toast('info', 'Signos Vitales Eliminados!');
-                _this23.$emit('submited', {
-                  action: _this23.action,
-                  item: _this23.form.data(),
-                  index: _this23.index
+              } else if (_this21.action == 'delete') {
+                _this21.$toast('info', 'Signos Vitales Eliminados!');
+                _this21.$emit('submited', {
+                  action: _this21.action,
+                  item: _this21.form.data(),
+                  index: _this21.index
                 });
               }
-              _this23.$emit('submited', {
+              _this21.$emit('submited', {
                 item: data.data
               });
-              _this23.close();
-              _context23.next = 17;
+              _this21.close();
+              _context21.next = 17;
               break;
             case 14:
-              _context23.prev = 14;
-              _context23.t0 = _context23["catch"](0);
-              _this23.$toast('error', _context23.t0.message);
+              _context21.prev = 14;
+              _context21.t0 = _context21["catch"](0);
+              _this21.$toast('error', _context21.t0.message);
             case 17:
-              _context23.prev = 17;
-              _this23.saving = false;
-              return _context23.finish(17);
+              _context21.prev = 17;
+              _this21.saving = false;
+              return _context21.finish(17);
             case 20:
             case "end":
-              return _context23.stop();
+              return _context21.stop();
           }
-        }, _callee23, null, [[0, 14, 17, 20]]);
+        }, _callee21, null, [[0, 14, 17, 20]]);
       }))();
     }
   }
@@ -247973,8 +247931,12 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
       window.open(url, '_blank');
     },
     generaVistaPrevia: function generaVistaPrevia(item) {
-      console.log('pdf-->', item);
-      window.open("/obstetricia/notaVista/pdfVistaPrevia/".concat(item.IdNota));
+      if (!item || !item.IdNota) {
+        alert('ID del reporte no disponible');
+        return;
+      }
+      var url = "".concat(this.apiResource, "/").concat(item.IdNota, "/reportprevia");
+      window.open(url, '_blank');
     },
     updateItem: function updateItem(_ref) {
       var action = _ref.action,
@@ -248017,17 +247979,23 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(arr) { if (Array.isArray(arr)) return arr; }
 function _regeneratorRuntime() { "use strict"; /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */ _regeneratorRuntime = function _regeneratorRuntime() { return e; }; var t, e = {}, r = Object.prototype, n = r.hasOwnProperty, o = Object.defineProperty || function (t, e, r) { t[e] = r.value; }, i = "function" == typeof Symbol ? Symbol : {}, a = i.iterator || "@@iterator", c = i.asyncIterator || "@@asyncIterator", u = i.toStringTag || "@@toStringTag"; function define(t, e, r) { return Object.defineProperty(t, e, { value: r, enumerable: !0, configurable: !0, writable: !0 }), t[e]; } try { define({}, ""); } catch (t) { define = function define(t, e, r) { return t[e] = r; }; } function wrap(t, e, r, n) { var i = e && e.prototype instanceof Generator ? e : Generator, a = Object.create(i.prototype), c = new Context(n || []); return o(a, "_invoke", { value: makeInvokeMethod(t, r, c) }), a; } function tryCatch(t, e, r) { try { return { type: "normal", arg: t.call(e, r) }; } catch (t) { return { type: "throw", arg: t }; } } e.wrap = wrap; var h = "suspendedStart", l = "suspendedYield", f = "executing", s = "completed", y = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} var p = {}; define(p, a, function () { return this; }); var d = Object.getPrototypeOf, v = d && d(d(values([]))); v && v !== r && n.call(v, a) && (p = v); var g = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(p); function defineIteratorMethods(t) { ["next", "throw", "return"].forEach(function (e) { define(t, e, function (t) { return this._invoke(e, t); }); }); } function AsyncIterator(t, e) { function invoke(r, o, i, a) { var c = tryCatch(t[r], t, o); if ("throw" !== c.type) { var u = c.arg, h = u.value; return h && "object" == _typeof(h) && n.call(h, "__await") ? e.resolve(h.__await).then(function (t) { invoke("next", t, i, a); }, function (t) { invoke("throw", t, i, a); }) : e.resolve(h).then(function (t) { u.value = t, i(u); }, function (t) { return invoke("throw", t, i, a); }); } a(c.arg); } var r; o(this, "_invoke", { value: function value(t, n) { function callInvokeWithMethodAndArg() { return new e(function (e, r) { invoke(t, n, e, r); }); } return r = r ? r.then(callInvokeWithMethodAndArg, callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg(); } }); } function makeInvokeMethod(e, r, n) { var o = h; return function (i, a) { if (o === f) throw new Error("Generator is already running"); if (o === s) { if ("throw" === i) throw a; return { value: t, done: !0 }; } for (n.method = i, n.arg = a;;) { var c = n.delegate; if (c) { var u = maybeInvokeDelegate(c, n); if (u) { if (u === y) continue; return u; } } if ("next" === n.method) n.sent = n._sent = n.arg;else if ("throw" === n.method) { if (o === h) throw o = s, n.arg; n.dispatchException(n.arg); } else "return" === n.method && n.abrupt("return", n.arg); o = f; var p = tryCatch(e, r, n); if ("normal" === p.type) { if (o = n.done ? s : l, p.arg === y) continue; return { value: p.arg, done: n.done }; } "throw" === p.type && (o = s, n.method = "throw", n.arg = p.arg); } }; } function maybeInvokeDelegate(e, r) { var n = r.method, o = e.iterator[n]; if (o === t) return r.delegate = null, "throw" === n && e.iterator["return"] && (r.method = "return", r.arg = t, maybeInvokeDelegate(e, r), "throw" === r.method) || "return" !== n && (r.method = "throw", r.arg = new TypeError("The iterator does not provide a '" + n + "' method")), y; var i = tryCatch(o, e.iterator, r.arg); if ("throw" === i.type) return r.method = "throw", r.arg = i.arg, r.delegate = null, y; var a = i.arg; return a ? a.done ? (r[e.resultName] = a.value, r.next = e.nextLoc, "return" !== r.method && (r.method = "next", r.arg = t), r.delegate = null, y) : a : (r.method = "throw", r.arg = new TypeError("iterator result is not an object"), r.delegate = null, y); } function pushTryEntry(t) { var e = { tryLoc: t[0] }; 1 in t && (e.catchLoc = t[1]), 2 in t && (e.finallyLoc = t[2], e.afterLoc = t[3]), this.tryEntries.push(e); } function resetTryEntry(t) { var e = t.completion || {}; e.type = "normal", delete e.arg, t.completion = e; } function Context(t) { this.tryEntries = [{ tryLoc: "root" }], t.forEach(pushTryEntry, this), this.reset(!0); } function values(e) { if (e || "" === e) { var r = e[a]; if (r) return r.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) { var o = -1, i = function next() { for (; ++o < e.length;) if (n.call(e, o)) return next.value = e[o], next.done = !1, next; return next.value = t, next.done = !0, next; }; return i.next = i; } } throw new TypeError(_typeof(e) + " is not iterable"); } return GeneratorFunction.prototype = GeneratorFunctionPrototype, o(g, "constructor", { value: GeneratorFunctionPrototype, configurable: !0 }), o(GeneratorFunctionPrototype, "constructor", { value: GeneratorFunction, configurable: !0 }), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, u, "GeneratorFunction"), e.isGeneratorFunction = function (t) { var e = "function" == typeof t && t.constructor; return !!e && (e === GeneratorFunction || "GeneratorFunction" === (e.displayName || e.name)); }, e.mark = function (t) { return Object.setPrototypeOf ? Object.setPrototypeOf(t, GeneratorFunctionPrototype) : (t.__proto__ = GeneratorFunctionPrototype, define(t, u, "GeneratorFunction")), t.prototype = Object.create(g), t; }, e.awrap = function (t) { return { __await: t }; }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, c, function () { return this; }), e.AsyncIterator = AsyncIterator, e.async = function (t, r, n, o, i) { void 0 === i && (i = Promise); var a = new AsyncIterator(wrap(t, r, n, o), i); return e.isGeneratorFunction(r) ? a : a.next().then(function (t) { return t.done ? t.value : a.next(); }); }, defineIteratorMethods(g), define(g, u, "Generator"), define(g, a, function () { return this; }), define(g, "toString", function () { return "[object Generator]"; }), e.keys = function (t) { var e = Object(t), r = []; for (var n in e) r.push(n); return r.reverse(), function next() { for (; r.length;) { var t = r.pop(); if (t in e) return next.value = t, next.done = !1, next; } return next.done = !0, next; }; }, e.values = values, Context.prototype = { constructor: Context, reset: function reset(e) { if (this.prev = 0, this.next = 0, this.sent = this._sent = t, this.done = !1, this.delegate = null, this.method = "next", this.arg = t, this.tryEntries.forEach(resetTryEntry), !e) for (var r in this) "t" === r.charAt(0) && n.call(this, r) && !isNaN(+r.slice(1)) && (this[r] = t); }, stop: function stop() { this.done = !0; var t = this.tryEntries[0].completion; if ("throw" === t.type) throw t.arg; return this.rval; }, dispatchException: function dispatchException(e) { if (this.done) throw e; var r = this; function handle(n, o) { return a.type = "throw", a.arg = e, r.next = n, o && (r.method = "next", r.arg = t), !!o; } for (var o = this.tryEntries.length - 1; o >= 0; --o) { var i = this.tryEntries[o], a = i.completion; if ("root" === i.tryLoc) return handle("end"); if (i.tryLoc <= this.prev) { var c = n.call(i, "catchLoc"), u = n.call(i, "finallyLoc"); if (c && u) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } else if (c) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); } else { if (!u) throw new Error("try statement without catch or finally"); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } } } }, abrupt: function abrupt(t, e) { for (var r = this.tryEntries.length - 1; r >= 0; --r) { var o = this.tryEntries[r]; if (o.tryLoc <= this.prev && n.call(o, "finallyLoc") && this.prev < o.finallyLoc) { var i = o; break; } } i && ("break" === t || "continue" === t) && i.tryLoc <= e && e <= i.finallyLoc && (i = null); var a = i ? i.completion : {}; return a.type = t, a.arg = e, i ? (this.method = "next", this.next = i.finallyLoc, y) : this.complete(a); }, complete: function complete(t, e) { if ("throw" === t.type) throw t.arg; return "break" === t.type || "continue" === t.type ? this.next = t.arg : "return" === t.type ? (this.rval = this.arg = t.arg, this.method = "return", this.next = "end") : "normal" === t.type && e && (this.next = e), y; }, finish: function finish(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.finallyLoc === t) return this.complete(r.completion, r.afterLoc), resetTryEntry(r), y; } }, "catch": function _catch(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.tryLoc === t) { var n = r.completion; if ("throw" === n.type) { var o = n.arg; resetTryEntry(r); } return o; } } throw new Error("illegal catch attempt"); }, delegateYield: function delegateYield(e, r, n) { return this.delegate = { iterator: values(e), resultName: r, nextLoc: n }, "next" === this.method && (this.arg = t), y; } }, e; }
+function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
+function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
 function _defineProperty(obj, key, value) { key = _toPropertyKey(key); if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 function _toPropertyKey(arg) { var key = _toPrimitive(arg, "string"); return _typeof(key) === "symbol" ? key : String(key); }
 function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint || "default"); if (_typeof(res) !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (hint === "string" ? String : Number)(input); }
-function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
-function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
     IdNota: {
       type: Number
+    },
+    objetivosData: {
+      type: Object,
+      "default": function _default() {
+        return {};
+      }
     }
   },
   data: function data() {
@@ -248093,7 +248061,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           IdLiquido: '',
           Color: '',
           IdOlor: '',
-          IdExtremidades: ''
+          IdExtremidades: '',
+          Edema: ''
         },
         Puerpera: {
           EstadoGeneral: '',
@@ -248127,7 +248096,45 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       }
     };
   },
+  // watch: {
+  //     selectedTab(newVal) {
+  //         if (newVal === 'GESTANTE') {
+  //             this.tab = 0;
+  //         } else if (newVal === 'PACIENTE PUERPERA Y/O POST OPERADA') {
+  //             this.tab = 1;
+  //         } else if (newVal === 'PACIENTE NO GESTANTE') {
+  //             this.tab = 2;
+  //         }
+  //         this.form.condicionMaterna = this.tab;
+  //     },
+  //     cantidadFetos(newVal) {
+  //         this.form.Gestante.Fetos = Array.from({ length: newVal }, (_, index) => {
+  //             return this.form.Gestante.Fetos?.[index] || {
+  //                 Spp: '',
+  //                 Fcf: ''
+  //             };
+  //         });
+  //     },
+  //     objetivosData: {
+  //         immediate: true,
+  //         handler(newVal) {
+  //             if (!newVal) return;
+
+  //             const tipo = newVal.CondicionMaterna;
+  //             this.form.condicionMaterna = tipo;
+
+  //             if (tipo === '0') {
+  //                 this.form.Gestante = { ...this.form.Gestante, ...newVal };
+  //             } else if (tipo === '1') {
+  //                 this.form.Puerpera = { ...this.form.Puerpera, ...newVal };
+  //             } else if (tipo === '2') {
+  //                 this.form.NoGestante = { ...this.form.NoGestante, ...newVal };
+  //             }
+  //         }
+  //     }
+  // },
   watch: {
+    // Cambia la pestaña visible según la selección
     selectedTab: function selectedTab(newVal) {
       if (newVal === 'GESTANTE') {
         this.tab = 0;
@@ -248138,6 +248145,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       }
       this.form.condicionMaterna = this.tab;
     },
+    // Sincroniza la cantidad de fetos con el número seleccionado
     cantidadFetos: function cantidadFetos(newVal) {
       var _this = this;
       this.form.Gestante.Fetos = Array.from({
@@ -248149,28 +248157,30 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           Fcf: ''
         };
       });
+    },
+    // Carga los datos de objetivos según la condición materna
+    objetivosData: {
+      immediate: true,
+      handler: function handler(newVal) {
+        if (!newVal) return;
+        var tipo = Number(newVal.CondicionMaterna);
+        this.form.condicionMaterna = tipo;
+        if (tipo === 0 && newVal) {
+          this.form.Gestante = _objectSpread(_objectSpread({}, this.form.Gestante), newVal);
+        } else if (tipo === 1 && newVal) {
+          this.form.Puerpera = _objectSpread(_objectSpread({}, this.form.Puerpera), newVal);
+        } else if (tipo === 2 && newVal) {
+          this.form.NoGestante = _objectSpread(_objectSpread({}, this.form.NoGestante), newVal);
+        }
+      }
     }
   },
   mounted: function mounted() {
-    this.getMeta();
+    //  this.getMeta();
     console.log('meta', this.getMeta());
     this.form.IdNota = this.IdNota || '';
   },
   methods: {
-    // calculatePF() {
-    //     const alturauterina = parseFloat(this.form.Gestante.AlturaUterina);
-    //     const encajamientoId = parseInt(this.form.Gestante.IdGradoEncajamiento); // 1 o 2
-    //     if (!isNaN(alturauterina) && !isNaN(encajamientoId)) {
-    //         // Definir el valor de N según el encajamiento
-    //         const N = encajamientoId === 1 ? 11 : 12;
-    //         // Calcular PF base
-    //         const PF = (alturauterina - N) * 155;
-    //         // Mostrar el resultado como rango PF ± 100g
-    //         this.form.Gestante.PF = `${(PF - 100).toFixed(0)}g - ${(PF + 100).toFixed(0)}g`;
-    //     } else {
-    //         this.form.Gestante.PF = null;
-    //     }
-    // },
     calculatePF: function calculatePF() {
       var alturauterina = parseFloat(this.form.Gestante.AlturaUterina);
       var encajamientoId = parseInt(this.form.Gestante.IdGradoEncajamiento); // 1 o 2
@@ -473036,7 +473046,7 @@ var render = function render() {
       dense: "",
       outlined: "",
       type: "date",
-      label: "FPP:",
+      label: "Fecha Probable Parto:",
       "hide-details": "auto"
     },
     model: {
@@ -473328,7 +473338,7 @@ var render = function render() {
     attrs: {
       dense: "",
       outlined: "",
-      label: "G:",
+      label: "Gesta:",
       "hide-details": "auto"
     },
     model: {
@@ -474010,7 +474020,8 @@ var render = function render() {
   }, [_c("Anamnesis", {
     staticClass: "ma-2",
     attrs: {
-      IdNota: _vm.form.IdNota
+      IdNota: _vm.form.IdNota,
+      anamnesisData: _vm.form.Anamnesis
     },
     on: {
       submited: _vm.onAnamnesisSubmited
@@ -474023,7 +474034,8 @@ var render = function render() {
   }, [_c("Objetivos", {
     staticClass: "ma-2",
     attrs: {
-      IdNota: _vm.form.IdNota
+      IdNota: _vm.form.IdNota,
+      objetivosData: _vm.form.Objetivos
     }
   })], 1), _vm._v(" "), _c("div", {
     staticClass: "tab-pane fade",
@@ -475263,6 +475275,20 @@ var render = function render() {
         }, [item.Estado === "Abierto" ? [_c("v-list-item", {
           on: {
             click: function click($event) {
+              return _vm.generaVistaPrevia(item);
+            }
+          }
+        }, [_c("v-list-item-title", {
+          staticClass: "primary--text"
+        }, [_c("v-icon", {
+          staticClass: "primary--text",
+          attrs: {
+            small: "",
+            left: ""
+          }
+        }, [_vm._v("mdi-file-eye")]), _vm._v("\n                                    Vista Previa\n                                ")], 1)], 1), _vm._v(" "), _c("v-list-item", {
+          on: {
+            click: function click($event) {
               return _vm.clickCrud("edit", item, index);
             }
           }
@@ -475556,7 +475582,7 @@ var render = function render() {
     attrs: {
       dense: "",
       outlined: "",
-      label: "A.U",
+      label: "Alrura Uterina",
       "hide-details": "auto",
       suffix: ""
     },

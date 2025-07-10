@@ -55,6 +55,7 @@ Route::prefix('obstetricia')->group(function() {
     // Route::get('obtenerultimafecha_apertura', 'NotaEnfermeriaController@obtenerultimafecha_apertura');
     Route::get('obtenerultimafecha_apertura/{idAtencion}', 'NotaEnfermeriaController@obtenerultimafecha_apertura');
     Route::get('notas-enfermeria/{reporteEnfermeria}/report', 'NotaEnfermeriaController@report');
+    Route::get('notas-enfermeria/{reportePrevia}/reportprevia', 'NotaEnfermeriaController@reportprevia');
 
 
 
