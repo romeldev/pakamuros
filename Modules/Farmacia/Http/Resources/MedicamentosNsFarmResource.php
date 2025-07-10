@@ -18,28 +18,30 @@ class MedicamentosNsFarmResource extends JsonResource
         $TipoPrecioNiNs = $request->tipoPrecioNiNs;
         $producto = $this->Producto;
         return [
-            'IdProducto' => $producto->IdProducto,
-            'Codigo' => $producto->Codigo,
-            'Descripcion' => $producto->Nombre,
+            'Key'           => "$producto->Codigo-$this->Lote-$this->RegistroSanitario-$this->FechaVencimiento-$this->IdTipoSalidaBienInsumo",
+            'IdProducto'    => $producto->IdProducto,
+            'Codigo'        => $producto->Codigo,
+            'Descripcion'   => $producto->Nombre,
             'Concentracion' => $producto->Concentracion,
-            'Presentacion' => $producto->Presentacion,
+            'Presentacion'  => $producto->Presentacion,
             'FormaFarmaceutica' => $producto->FormaFarmaceutica,
             'IdTipoSalidaBienInsumo' => (int)$this->IdTipoSalidaBienInsumo,
-            'TipoSalida' => $this->TipoSalida->tipo,
+            'TipoSalida'   => $this->TipoSalida->tipo,
             'Lote' => $this->Lote,
             'FechaVencimiento' => $this->FechaVencimiento->format('Y-m-d'),
             'Cantidad' => (float)$this->Cantidad,
             'IdAlmacen' => (int)$this->idAlmacen,
             'Saldo' => (float)$this->Cantidad,
-            'RegistroSanitario' => $this->RegistroSanitarioView->RegistroSanitario,
-            // 'Precio' => $this->precio($TipoPrecioNiNs),
-            'Precio' => $this->Precio,
+            'RegistroSanitario' => $this->RegistroSanitario,
+            'Precio' => $this->precio($TipoPrecioNiNs),
+            // 'Precio' => $this->Precio,
         ];
     }
 
     private function precio($TipoPrecioNiNs)
     {
-        // dd($TipoPrecioNiNs, $this->Producto->Precios->toArray());
+        $usarPrecioLote = request()->usarPrecioLote ?? false;
+        if ($usarPrecioLote) return $this->Precio;
         switch ($TipoPrecioNiNs) {
             case CatalogoBienInsumo::PRECIO_COMPRA:
                 return $this->Producto->PrecioCompra;

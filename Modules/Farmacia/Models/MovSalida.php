@@ -27,7 +27,7 @@ class MovSalida extends FarmMovimiento
     /**
      * USE IN: VentaFarm, NotaSalidaFarm
      */
-    public function storeMSDetalles($detalles, int $param220)
+    public function storeMSDetalles($detalles, int $param220, bool $usarPrecioLote = false)
     {
 
         $currentDate = Carbon::now()->format('d-m-Y H:i:s');
@@ -57,11 +57,13 @@ class MovSalida extends FarmMovimiento
             foreach ($saldos as $saldo) {
                 $fechaVenc = $saldo->FechaVencimiento->format('d-m-Y H:i:s');
                 $farmMovDet = new FarmMovimientoDetalle();
+                $precio = $usarPrecioLote ? $saldo->Precio : $detalle['Precio'];
                 $farmMovDet->MovNumero              = $this->MovNumero;
                 $farmMovDet->MovTipo                = 'S';
                 $farmMovDet->idProducto             = $detalle['IdProducto'];
-                $farmMovDet->Precio                 = $saldo->Precio;
+                $farmMovDet->Precio                 = $precio;
                 $farmMovDet->PrecioSaldo            = $saldo->Precio;
+                $farmMovDet->PrecioIngresado        = $detalle['Precio'];
                 $farmMovDet->Lote                   = $saldo->Lote;
                 $farmMovDet->FechaVencimiento       = $fechaVenc;
                 $farmMovDet->IdTipoSalidaBienInsumo = $saldo->IdTipoSalidaBienInsumo;
@@ -96,7 +98,6 @@ class MovSalida extends FarmMovimiento
 
                     $farmMovDet->Cantidad         = $CantPendiente;
                     $farmMovDet->Total            = $CantPendiente * $farmMovDet->Precio;
-                    $farmMovDet->TotalSaldo       = $CantPendiente * $saldo->Precio;
                     $farmMovDet->save();
                     $msDetalles->push($farmMovDet);
                     break;
@@ -133,7 +134,6 @@ class MovSalida extends FarmMovimiento
 
                     $farmMovDet->Cantidad         = $cantidadActual;
                     $farmMovDet->Total            = $cantidadActual * $farmMovDet->Precio;
-                    $farmMovDet->TotalSaldo       = $cantidadActual * $saldo->Precio;
                     $farmMovDet->save();
                     $msDetalles->push($farmMovDet);
                 }

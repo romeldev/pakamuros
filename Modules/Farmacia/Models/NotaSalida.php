@@ -6,6 +6,7 @@ use App\SIGH\Models\Common\FarmAlmacen;
 use Carbon\Carbon;
 use Modules\Caja\Models\FactOrdenBien;
 use Modules\Facturacion\Models\FacturacionBienFinanciamiento;
+use Modules\Common\Models\Parametro;
 
 class NotaSalida extends MovSalida
 {
@@ -29,6 +30,7 @@ class NotaSalida extends MovSalida
         $detalles = $request['Detalles'];
         $parametros = $request['Parametros'];
         $param220 = $parametros->where('IdParametro', 220)->first()->ValorTexto;
+        $usarPrecioLote = Parametro::findKey('FARMACIA.UsarPrecioLote') == 1;
 
         /*********  graba tabla RELMOD  ***************/
         if ($docEsAuto) {
@@ -48,7 +50,7 @@ class NotaSalida extends MovSalida
         $request['MovNumero'] = $correlativo;
         $request['MovTipo'] = 'S';
         $movSalida = (new NotaSalida)->saveData($request);
-        $movSalida->storeMSDetalles($detalles, $param220);
+        $movSalida->storeMSDetalles($detalles, $param220, $usarPrecioLote);
         if ($movSalida->generNIenFormaAutomatica()) {
             // $request['DocumentoOrigenId'] = $request['DocumentoIdTipo'];
             // $request['DocumentoOrigenNumero'] = $request['DocumentoNumero'];
