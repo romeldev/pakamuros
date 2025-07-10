@@ -43,7 +43,7 @@ class OrdenProcedimientoResource extends JsonResource
             'FechaTriaje' => $this->AtencionProcedimiento->AtencionCe->TriajeFecha,
             'IdMedicoAtiende' => $this->IdMedicoAtiende,
             'MedicoAtiende' => $this->MedicoAtiende->Empleado->ApellidosNombres,
-            'EsConcultaExterna' => $this->EsConsultaExterna,
+            'EsConsultaExterna' => $this->EsConsultaExterna,
             //'Firma' => FirmaResource::make($this->Atencion->Firma),
             //'EsOrigenReferencia' => ($this->EsConsultaExterna && $generaCitaRefcon) ?  $this->AtencionProcedimiento->IdOrigenAtencion == OrigenAtencion::CONSULTA_EXTERNA_REFERENCIA : false,
             //'EsRecibidoRefcon' => ($this->EsConsultaExterna && $generaCitaRefcon)? isset($this->AtencionProcedimiento->DatosAdicionales->RecibirPacienteRefcon->IdRecibirReferenciaPaciente) : false,

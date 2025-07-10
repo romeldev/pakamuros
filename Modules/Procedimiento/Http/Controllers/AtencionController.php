@@ -155,7 +155,7 @@ class AtencionController extends Controller
         try {
             $orden->saveEgresoProcedimiento($request);
 
-            TiempoAtencion::registraFin(TiempoAtencion::TIPO_RECURSO_ATENCION, $orden->AtencionProcedimiento->IdAtencion, auth()->id());
+            if($orden->EsConsultaExterna)TiempoAtencion::registraFin(TiempoAtencion::TIPO_RECURSO_ATENCION, $orden->AtencionProcedimiento->IdAtencion, auth()->id());
 
             DB::connection('sigh')->commit();
             return new EgresoResource($orden);
