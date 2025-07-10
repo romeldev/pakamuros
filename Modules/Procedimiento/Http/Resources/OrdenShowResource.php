@@ -43,7 +43,8 @@ class OrdenShowResource extends JsonResource
             'Procedimientos' => AtencionProcedimientoResource::collection($this->EsConsultaExterna ? $this->AtencionProcedimiento->Procedimientos : $this->Procedimientos),
 
             'Triaje' => new TriajeCeResource( $this->EsConsultaExterna ? $this->AtencionProcedimiento->AtencionCe : $this->Evolucion->SignoVital),
-            'Atencion' => new AtencionShowResource($this->AtencionProcedimiento)
+            'Atencion' => new AtencionShowResource($this->AtencionProcedimiento),
+            'EsConsultaExterna' => $this->EsConsultaExterna,
 
         ];
     }

@@ -38,6 +38,11 @@ class CreateProcOrdenesTable extends Migration
             $table->datetime('FechaIngreso');
             $table->datetime('FechaEgreso')->nullable();
             $table->foreignId('IdUsuario');
+            $table->boolean('Estado')->default(true);
+            $table->foreignId('IdUsuarioAnula')->nullable();
+            $table->string('MotivoAnula')->nullable();
+            $table->datetime('FechaAnula')->nullable();
+
 
         });
     }

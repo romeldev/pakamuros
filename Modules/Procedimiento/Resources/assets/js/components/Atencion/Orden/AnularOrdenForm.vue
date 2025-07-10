@@ -13,17 +13,20 @@
       <v-card-text class="mt-3">
         <span v-html="message"></span><br><br>
         <v-textarea
+          v-model="form.Motivo"
           solo
           :counter="220"
           :maxlength="220"
           :rows="3"
-          label="Motivo de confirmación"
+          label="Motivo"
+          :error="form.errors.has(`Motivo`)"
+          :error-messages="form.errors.get(`Motivo`)"
         ></v-textarea>
       </v-card-text>
 
       <v-card-actions>
         <v-spacer></v-spacer>
-        <v-btn color="primary" text @click="confirm">Confirmar</v-btn>
+        <v-btn color="primary" :loading="loading" @click="confirm">Confirmar</v-btn>
       </v-card-actions>
     </v-card>
   </v-dialog>
@@ -38,6 +41,12 @@ export default {
       dialog: false,
       message: null,
       
+      form : new Form({
+        IdOrden : null,
+        Motivo: null,
+      }),
+
+      loading: false,
       
     };
   },
@@ -46,15 +55,34 @@ export default {
     open( item ){
       this.dialog = true
       this.message = `¿Está seguro de anular la orden del paciente <strong>${item.Paciente}</strong> para el consultorio de <strong>${item.ServicioAtiende}</strong>?`
-      console.log({item});
+      this.form.IdOrden = item.IdOrden
       
     },
 
-    confirm(){
+    async confirm(){
+
+      try {
+        this.loading = true
+        const {data} = await this.form.put(`/procedimiento/ordenes/${this.form.IdOrden}/anular`)
+        this.$emit('submited', { action: 'anular', item: data.data })
+        this.$toast('success', 'Registro anulado')
+        this.close()
+      } catch (error) {
+        if(error.response?.status === 422 && error.response.data.errors.message) {
+          const errors = error.response.data.errors.message
+          const lis = errors.reduce((acc, item) => acc + `<li>${item}</li>`, '')
+          this.$toast('error', `<ul>${lis}</ul>`)
+        }else {
+          this.$toast('error', error)
+        }  
+      }finally{
+        this.loading = false
+      }
 
     },
 
     close(){
+      this.form.clear()
       this.dialog = false
     }
 

@@ -10,7 +10,7 @@
                 :items="procedimientos"
                 :atencion="atencion"
                 :IdClasificacionDx="1"
-                :HisProgramas="atencion.HisProgramas"            
+                :HisProgramas="showLabs"            
             />
         </v-col>
         <v-col cols="12" sm="12" md="5">
@@ -100,6 +100,10 @@ export default {
             const servicio = this.servicios.find(x => x.IdServicio == this.atencion.IdServicioIngreso)
             return servicio?.GeneraFuaEnBuzon===true
         },
+
+        showLabs(){
+            return this.orden.EsConsultaExterna && this.atencion.HisProgramas
+        }
     },
 
     methods: {

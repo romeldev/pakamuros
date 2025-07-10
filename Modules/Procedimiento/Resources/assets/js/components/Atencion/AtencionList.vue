@@ -3,7 +3,7 @@
         <v-card-title>
             <v-icon left>{{icon}}</v-icon>
             <b>{{ title }}</b>
-            <v-btn small icon color="primary" class="ml-1"
+            <v-btn v-if="$canItem('ProcAmbulatorio', 'Modificar')" small icon color="primary" class="ml-1"
                 @click="$refs.OrdenProcedimientoForm.open()"
             >
                 <v-icon>mdi-plus</v-icon>
@@ -136,12 +136,12 @@
 
                         <template v-slot:[`item.actions`]="{ item }" >
                             <div class="d-flex justify-end">
-                                <v-btn v-if="item.IdTipoServicio != 1" icon
+                                <v-btn v-if="item.IdTipoServicio != 1 && !item.TieneAlta && $canItem('ProcAmbulatorio', 'Eliminar')" icon
                                     color="error"
                                     title="Anular"
                                     @click="$refs.AnularOrden.open(item)"
                                     >
-                                    <v-icon>mdi-cancel</v-icon>
+                                    <v-icon>mdi-minus-circle</v-icon>
                                 </v-btn>
                                 <v-btn icon
                                     color="info"
@@ -150,7 +150,7 @@
                                     :loading="itemPlaying===item.IdAtencion"
                                     :disabled="itemPlaying!==null"
 
-                                    v-if="item.IdEstado!==0"
+                                    v-if="item.IdEstadoAtencion!==0 || item.EstadoOrden"
                                 >
                                     <!-- Atencion -->
                                     <v-icon>mdi-arrow-right-drop-circle</v-icon>
@@ -179,7 +179,7 @@
             </v-row>
         </v-card-text>
         <OrdenProcedimientoForm  ref="OrdenProcedimientoForm" @submited="updateItem"/>
-        <AnularOrdenForm ref="AnularOrden" />
+        <AnularOrdenForm ref="AnularOrden" @submited="updateItem" />
     </v-card>
 </template>
 
@@ -227,7 +227,7 @@ export default {
                 { text: 'N° Archivo', value: 'NroHistoriaClinica', align: 'center' },
                 { text: 'N° Historia Clínica', value: 'NroDocumento', align: 'center' },
                 // { text: 'C.Estado', value: 'EstadoCuenta', align: 'center' },
-                { text: 'Estado Atención', value: 'Estado', align: 'center' },
+                { text: 'Estado Atención', value: 'EstadoAtencion', align: 'center' },
                 { text: 'Financiamiento', value: 'FuenteFinanciamiento', align: 'center' },
                 { text: 'Consultorio', value: 'ServicioAtiende' },
                 { text: 'Profesional de la Salud', value: 'MedicoAtiende' },
@@ -266,7 +266,7 @@ export default {
     methods: {
 
         servicioRequiereTriaje(item) {
-            if(item.IdTipoServicio != 1) return false
+            if(!item.EsConsultaExterna1) return false
             else return this.servicios.find(x => x.IdServicio == item.IdServicioAtiende)?.Triaje || false
         },
 
@@ -278,6 +278,12 @@ export default {
                 return
             }
 
+            /*if(item.GeneraCitaRefcon && item.EsOrigenReferencia && item.IdMedicoIngreso == this.$user().IdMedico && !item.EsRecibidoRefcon){
+                this.itemSelected = item
+                await this.$refs.RecibirReferenciaPaciente.open({ cuenta: item.IdCuentaAtencion })
+                return
+            }*/
+            if(item.EsConsultaExterna) this.$store.commit('procedimiento/orden/SET_RIA', 1);
             const x = await this.$router.push({name: 'procedimiento.orden.index', params: {id: item.IdOrden}})
         },
 
@@ -350,7 +356,7 @@ export default {
         updateItem({action, item, index}){
             if(action=='create'){
                 this.items.unshift(item)
-            } else if(action=='delete'){
+            } else if(action=='delete' || action =='anular'){
                 const foundIndex = this.items.findIndex(x => x.IdOrden == item.IdOrden)
                 this.items.splice(foundIndex, 1)
             }

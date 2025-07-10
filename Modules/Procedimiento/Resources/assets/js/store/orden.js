@@ -251,7 +251,7 @@ export default {
             //commit('SET_ID_ATENCION', IdAtencion)
 
             var url = `/procedimiento/ordenes/${IdOrden}`
-            //if(state.ria) url += '?ria=1'
+            if(state.ria) url += '?ria=1'
 
             return dispatch('fetch', {
                 url: url,

@@ -16,7 +16,7 @@ class OrdenProcedimientoResource extends JsonResource
      */
     public function toArray($request)
     {
-      
+        //$generaCitaRefcon = $this->AtencionProcedimiento->ServicioIngreso->GeneraCitaRefcon;
         return [
             'IdOrden' => $this->IdOrden,
             'IdAtencion' => $this->IdAtencion,
@@ -27,15 +27,15 @@ class OrdenProcedimientoResource extends JsonResource
             'Paciente' => $this->NombreCompleto,
             'NroHistoriaClinica' => $this->Paciente->NroHistoriaClinica,
             'NroDocumento' => $this->NroDocumento,
-            //'FechaNacimiento' => $this->Paciente->FechaNacimiento,
             'Fecha' => $this->FechaRegistro->format('d/m/Y H:i'),
             'TieneAlta' => $this->TieneEgreso,
 
             'FuenteFinanciamiento' => $this->FuenteFinanciamiento->Descripcion,
 
-            'IdEstado' => $this->idEstadoAtencion,
-            'Estado' => $this->AtencionProcedimiento->Estado->Descripcion,
+            'IdEstadoAtencion' => $this->AtencionProcedimiento->idEstadoAtencion,
+            'EstadoAtencion' => $this->AtencionProcedimiento->Estado->Descripcion,
             'EstadoColor' => $this->AtencionProcedimiento->Estado->Color,
+            'EstadoOrden' => $this->Estado,
 
             'IdServicioAtiende' => $this->IdServicioAtiende,
             'ServicioAtiende' => $this->ServicioAtiende->Nombre,
@@ -43,10 +43,11 @@ class OrdenProcedimientoResource extends JsonResource
             'FechaTriaje' => $this->AtencionProcedimiento->AtencionCe->TriajeFecha,
             'IdMedicoAtiende' => $this->IdMedicoAtiende,
             'MedicoAtiende' => $this->MedicoAtiende->Empleado->ApellidosNombres,
+            'EsConcultaExterna' => $this->EsConsultaExterna,
             //'Firma' => FirmaResource::make($this->Atencion->Firma),
-            //'EsOrigenReferencia' => false, //$this->Atencion->IdOrigenAtencion == OrigenAtencion::CONSULTA_EXTERNA_REFERENCIA,
-            //'EsRecibidoRefcon' => true, //isset($this->Atencion->DatosAdicionales->RecibirPacienteRefcon->IdRecibirReferenciaPaciente),
-            //'GeneraCitaRefcon' => false, //$this->ServicioIngreso->GeneraCitaRefcon,
+            //'EsOrigenReferencia' => ($this->EsConsultaExterna && $generaCitaRefcon) ?  $this->AtencionProcedimiento->IdOrigenAtencion == OrigenAtencion::CONSULTA_EXTERNA_REFERENCIA : false,
+            //'EsRecibidoRefcon' => ($this->EsConsultaExterna && $generaCitaRefcon)? isset($this->AtencionProcedimiento->DatosAdicionales->RecibirPacienteRefcon->IdRecibirReferenciaPaciente) : false,
+            //'GeneraCitaRefcon' => $generaCitaRefcon,
             //'EstadoHis' =>  $this->AtencionProcedimiento->HisAtencion->Estado,
            
         ];

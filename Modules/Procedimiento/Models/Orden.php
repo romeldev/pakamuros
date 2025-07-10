@@ -57,6 +57,11 @@ class Orden extends ModelBase {
         'FechaIngreso',
 
         'IdUsuario',
+
+        'Estado',
+        'IdUsuarioAnula',
+        'MotivoAnula',
+        'FechaAnula',
     ];
 
     protected $casts = [
@@ -74,7 +79,11 @@ class Orden extends ModelBase {
         'Complicacion' => 'boolean',
         'FechaEgreso' => 'datetime',
         'FechaIngreso' => 'datetime',
-        'IdUsuario' => 'integer'
+        'IdUsuario' => 'integer',
+
+        'Estado' => 'boolean',
+        'IdUsuarioAnula' => 'integer',
+        'FechaAnula' => 'datetime', 
         
     ];
 
@@ -107,7 +116,7 @@ class Orden extends ModelBase {
         return $this->belongsTo(TipoServicio::class, 'IdTipoServicio', 'IdTipoServicio');
     }
 
-    public function recetaSolicita()
+    public function recetaSolicita() // receta que genera la orden
     {
         return $this->hasOne(RecetaServ::class, 'idReceta', 'IdReceta');
     }
@@ -147,7 +156,7 @@ class Orden extends ModelBase {
         return $this->belongsTo(Medico::class, 'IdMedicoAtiende', 'IdMedico')->withDefault();
     }
 
-    public function atencionProcedimiento()
+    public function atencionProcedimiento() // Atencion
     {
         return $this->belongsTo(AtencionProcedimiento::class, 'IdAtencion', 'IdAtencion');
     }
@@ -354,6 +363,15 @@ class Orden extends ModelBase {
                 $new->save();
             }
         }
+    }
+
+    public function anular($request){
+
+        $this->Estado = false;
+        $this->MotivoAnula = $request->Motivo;
+        $this->IdUsuarioAnula = userId();
+        $this->FechaAnula = now();
+        $this->save();
     }
 
 }

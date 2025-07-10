@@ -7,7 +7,7 @@
                 :IdClasificacionDx="1"
                 :items="diagnosticos"
                 :IdFuenteFinanciamiento="atencion.IdFuenteFinanciamiento"
-                :HisProgramas="atencion.HisProgramas"
+                :HisProgramas="showLabs"
             />
         </v-col>
 
@@ -73,6 +73,10 @@ export default {
             diagnosticos: (state) => state.procedimiento.orden.diagnosticos,
             datosOrden: (state) => state.procedimiento.orden.datosOrden,
         }),
+
+        showLabs(){
+            return this.orden.EsConsultaExterna && this.atencion.HisProgramas
+        }
     },
 
     methods: {

@@ -158,7 +158,7 @@ export default {
         }),
 
         readonly() {
-            return ['delete', 'show'].includes(this.action);
+            return ['delete', 'show', 'edit'].includes(this.action);
         },
         clearable() {
             return ['create', 'edit'].includes(this.action);

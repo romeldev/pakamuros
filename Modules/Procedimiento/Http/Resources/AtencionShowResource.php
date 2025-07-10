@@ -101,6 +101,7 @@ class AtencionShowResource extends JsonResource
 
             'NroReferenciaOrigen' => $this->DatosAdicionales->NroReferenciaOrigen,
             'His' => new AtencionHisResource($this->HisAtencion),
+            'HisProgramas'=> $this->ServicioIngreso->HisProgramas,
 
             //'AtencionSolicitud' => new AtencionSolicitudResource($this->AtencionSolicitud),
             

@@ -10,6 +10,7 @@ use Modules\Common\Models\Empleado;
 use App\SIGH\Models\Maestra\TipoServicio;
 use Modules\ConsultaExterna\Models\TiempoAtencion;
 use Modules\Procedimiento\Http\Requests\AnularEgresoRequest;
+use Modules\Procedimiento\Http\Requests\AnularOrdenRequest;
 use Modules\Procedimiento\Http\Requests\BuscarSolicitudRequest;
 use Modules\Procedimiento\Http\Requests\EgresoRequest;
 use Modules\Procedimiento\Http\Requests\OrdenProcedimientoRequest;
@@ -73,6 +74,7 @@ class AtencionController extends Controller
         $sort = $request->Orden ? strtolower($request->Orden) : 'desc';
 
         $data = $query
+            ->where('Estado', true)
             ->orderBy('FechaRegistro', $sort)
             //->orderBy('HoraIngreso', $sort)
             ->paginate($request->itemsPerPage ?? 10);
@@ -204,6 +206,18 @@ class AtencionController extends Controller
             else $orden->load('DiagnosticosEgresoProc');
             DB::commit();
             return AtencionDiagnosticoResource::collection($orden->EsConsultaExterna ? $orden->AtencionProcedimiento->DiagnosticosEgresoProc : $orden->DiagnosticosEgresoProc);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
+    public function anularOrden(AnularOrdenRequest $request, Orden $orden){
+        DB::beginTransaction();
+        try {
+            $orden->anular($request);
+            DB::commit();
+            return new OrdenProcedimientoResource($orden);
         } catch (\Exception $e) {
             DB::rollBack();
             return response()->json($e->getMessage(), 500);
