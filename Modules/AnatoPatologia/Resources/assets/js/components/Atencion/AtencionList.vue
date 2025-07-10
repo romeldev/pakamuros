@@ -117,6 +117,15 @@
                             <v-chip x-small dark v-if="item.TipoPaciente === 'Adulto'" color="primary">Adulto</v-chip>
                             <v-chip x-small dark v-else color="warning">Pediátrico</v-chip>
                         </template>
+                        <template v-slot:[`item.EstadoHis`]="{ item }" >
+                            <v-chip x-small dark v-if="item.EstadoHis?.Descripcion"
+                                :color="item.EstadoHis?.Color"
+                            >{{item.EstadoHis?.Descripcion}}</v-chip>
+
+                            <v-chip x-small outlined v-if="!item.EstadoHis?.Descripcion"
+                                color="#A1887F"
+                            >Sin His</v-chip>
+                        </template>
                         <template v-slot:[`item.actions`]="{ item }">
                             <v-btn icon color="info" title="Atender"
                                 @click="goToConsulta(item)">
@@ -205,6 +214,7 @@ export default {
                 // { text: 'F.Egreso Adm', value: 'FechaEgresoAdministrativo' },
                 { text: 'Estado Cuenta', value: 'EstadoCuenta', align: 'center' },
                 { text: 'Financiamiento', value: 'Plan', align: 'center' },
+                { text: 'Estado His', value: 'EstadoHis', align: 'center' },
                 // { text: 'Usuario', value: 'text' },
                 { text: 'Acciones', value: 'actions', align: 'center' },
             ],

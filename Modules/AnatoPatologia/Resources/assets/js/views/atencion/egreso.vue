@@ -32,6 +32,14 @@
                 :IdReferencia="referencia.IdSolicitud"
                 :EsAutor="_esAutor"
             />
+            <BtnHis
+                class="mt-3"
+                ref="BtnHis"
+                v-show="_tieneEgreso"
+                :IdAtencion="atencion.IdAtencion"
+                :His="his"
+                :EsAutor="_esAutor"
+            />
         </v-col>
     </v-row>
 </template>
@@ -43,6 +51,7 @@ import DestinoAtencion from '../../components/Egreso/Destino.vue'
 import Interconsultas from '@moduleCommon/components/Interconsulta2/Index.vue'
 import BtnContrareferencia from '../../components/Egreso/BtnContrareferencia.vue'
 import BtnFua from '../../components/Egreso/BtnFua.vue'
+import BtnHis from '../../components/Egreso/BtnHis.vue'
 
 export default {
     props: {
@@ -55,6 +64,7 @@ export default {
         Interconsultas,
         BtnContrareferencia,
         BtnFua,
+        BtnHis,
     },
 
     data() {
@@ -72,6 +82,7 @@ export default {
             contrareferencia: (state) => state.anatopatologia.atencion.contrareferencia,
             referencia: (state) => state.anatopatologia.atencion.referencia || {},
             fua: (state) => state.anatopatologia.atencion.fua,
+            his: (state) => state.anatopatologia.atencion.his,
             egreso: (state) => state.anatopatologia.atencion.atencion.Egreso,
         }),
 
