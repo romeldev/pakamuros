@@ -29,7 +29,7 @@ class MovDetalladoView extends ModelSIGH
         'Total',
         'RegistroSanitario',
         'DocumentoNumero',
-        'PrecioSaldo',
+        'PrecioLote',
         'IdAlmacenOrigen',
         'IdAlmacenDestino',
         'TipoConcepto',
@@ -55,7 +55,7 @@ class MovDetalladoView extends ModelSIGH
         'Cantidad' => 'float',
         'Precio' => 'float',
         'Total' => 'float',
-        'PrecioSaldo' => 'float',
+        'PrecioLote' => 'float',
     ];
 
     public function paciente()
