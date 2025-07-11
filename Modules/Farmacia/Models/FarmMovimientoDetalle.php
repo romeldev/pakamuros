@@ -33,7 +33,7 @@ class FarmMovimientoDetalle extends ModelSIGH
         'Total',
         'RegistroSanitario',
         'DocumentoNumero',
-        'PrecioSaldo',
+        'PrecioLote',
         'PrecioIngresado',
     ];
 
@@ -49,7 +49,7 @@ class FarmMovimientoDetalle extends ModelSIGH
         'Total' => 'float',
         'RegistroSanitario' => 'string',
         'DocumentoNumero' => 'string',
-        'PrecioSaldo' => 'float',
+        'PrecioLote' => 'float',
         'PrecioIngresado' => 'float',
     ];
 
@@ -151,7 +151,7 @@ class FarmMovimientoDetalle extends ModelSIGH
         $farmMovDet->IdTipoSalidaBienInsumo = $data['IdTipoSalidaBienInsumo'];
         $farmMovDet->Cantidad               = $data['Cantidad'];
         $farmMovDet->Precio                 = $data['Precio'];
-        $farmMovDet->PrecioSaldo            = $data['Precio'];
+        $farmMovDet->PrecioLote            = $data['Precio'];
         $farmMovDet->PrecioIngresado        = $data['Precio'];
         $farmMovDet->Total                  = $data['Precio'] * $data['Cantidad'];
         $farmMovDet->RegistroSanitario      = $data['RegistroSanitario'];

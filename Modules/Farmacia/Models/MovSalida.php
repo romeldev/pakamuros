@@ -62,7 +62,7 @@ class MovSalida extends FarmMovimiento
                 $farmMovDet->MovTipo                = 'S';
                 $farmMovDet->idProducto             = $detalle['IdProducto'];
                 $farmMovDet->Precio                 = $precio;
-                $farmMovDet->PrecioSaldo            = $saldo->Precio;
+                $farmMovDet->PrecioLote            = $saldo->Precio;
                 $farmMovDet->PrecioIngresado        = $detalle['Precio'];
                 $farmMovDet->Lote                   = $saldo->Lote;
                 $farmMovDet->FechaVencimiento       = $fechaVenc;
