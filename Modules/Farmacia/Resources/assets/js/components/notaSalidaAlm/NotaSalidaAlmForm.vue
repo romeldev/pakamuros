@@ -175,7 +175,7 @@
             </v-col>
           </v-row>
         </v-col>
-        <v-col cols="1" class="text-left" v-if="showFarmBtn">
+        <v-col cols="12" class="text-left" v-if="showFarmBtn">
           <v-btn
             color="info"
             dark
@@ -194,7 +194,7 @@
             :idAlmacen="form.IdAlmacenOrigen"
           />
         </v-col>
-        <v-col class="text-left" v-if="showFarmBtn">
+        <v-col cols="12" class="text-left" v-if="showFarmBtn">
           <VSelectMed
             v-model="searchMed.Search"
             ref="`VSelectMed"
