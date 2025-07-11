@@ -26,7 +26,7 @@ class AddUtilidades extends Migration
             'IdParametro' => Parametro::orderBy('IdParametro', 'desc')->first()->IdParametro + 1,
             'Tipo' => 'FARMACIA',
             'Codigo' => 'PorcentajeUtilidades',
-            'ValorTexto' => 25,
+            'ValorTexto' => 0,
             'Descripcion' => 'Porcentaje de utilidades aplicables a los precios por lote de medicamentos',
         ]);
     }
