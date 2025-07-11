@@ -472,6 +472,7 @@ class CommonController extends Controller
 
     public function medicamentosNsFarm(Request $request)
     {
+        $usarPrecioLote = Parametro::findKey('FARMACIA.UsarPrecioLote') == 1;
         $data = \Modules\Farmacia\Models\SaldoDetallado::query()
             ->select('farmSaldoDetallado.*', 'FactCatalogoBienesInsumos.Nombre', 'FactCatalogoBienesInsumos.Codigo')
             ->join('FactCatalogoBienesInsumos', 'farmSaldoDetallado.idProducto', '=', 'FactCatalogoBienesInsumos.idProducto')
@@ -484,6 +485,13 @@ class CommonController extends Controller
             ->when($request->Descripcion, function ($q, $value) {
                 $q->where('Nombre', 'like', "%$value%");
             })
+            ->when($request->search, function ($query, $search) {
+                if (is_numeric($search)) {
+                    return $query->where('Codigo', 'like', "%$search%");
+                } else {
+                    return $query->where('Nombre', 'like', "{$search}%");
+                }
+            })
             ->when($request->tipoPrecioNiNs == CatalogoBienInsumo::PRECIO_VENTA_CONTADO, function ($q) {
                 $q->with(['Producto.Precios' => function ($q) {
                     $q->where('Activo', true)
@@ -494,6 +502,7 @@ class CommonController extends Controller
             ->orderBy('Nombre')
             ->paginate($request->itemsPerPage ?? 10);
 
+        request()->request->add(['usarPrecioLote' => $usarPrecioLote]);
         return \Modules\Farmacia\Http\Resources\MedicamentosNsFarmResource::collection($data);
     }
 

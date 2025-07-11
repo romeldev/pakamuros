@@ -16,11 +16,10 @@ class AddPrecioSaldoToFarmMovimientoDetalleTable extends Migration
     {
         //add raw column type money to farmMovimientoDetalle table nullable
         DB::connection('sigh')->statement('ALTER TABLE farmMovimientoDetalle ADD PrecioSaldo MONEY NULL');
-        DB::connection('sigh')->statement('ALTER TABLE farmMovimientoDetalle ADD TotalSaldo MONEY NULL');
-        DB::connection('sigh')->table('farmMovimientoDetalle')
-            ->update(['PrecioSaldo' => DB::raw('Precio'), 'TotalSaldo' => DB::raw('Total')]);
+        DB::connection('sigh')->statement('ALTER TABLE farmMovimientoDetalle ADD PrecioIngresado MONEY NULL');
+        DB::connection('sigh')->table('farmMovimientoDetalle')->update(['PrecioSaldo' => DB::raw('Precio'), 'PrecioIngresado' => DB::raw('Precio')]);
         DB::connection('sigh')->statement('ALTER TABLE farmMovimientoDetalle ALTER COLUMN PrecioSaldo MONEY NOT NULL');
-        DB::connection('sigh')->statement('ALTER TABLE farmMovimientoDetalle ALTER COLUMN TotalSaldo MONEY NOT NULL');
+        DB::connection('sigh')->statement('ALTER TABLE farmMovimientoDetalle ALTER COLUMN PrecioIngresado MONEY NOT NULL');
     }
 
     /**
@@ -32,7 +31,7 @@ class AddPrecioSaldoToFarmMovimientoDetalleTable extends Migration
     {
         //remove column PrecioSaldo from farmMovimientoDetalle table
         Schema::connection('sigh')->table('farmMovimientoDetalle', function (Blueprint $table) {
-            $table->dropColumn(['PrecioSaldo', 'TotalSaldo']);
+            $table->dropColumn(['PrecioSaldo', 'PrecioIngresado']);
         });
     }
 }

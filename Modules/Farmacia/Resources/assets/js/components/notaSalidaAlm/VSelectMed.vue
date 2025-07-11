@@ -1,118 +1,103 @@
 <template>
-  <div class="text-center">
-    <v-menu
-      v-model="menu"
-      offset-y
-      top
-      :close-on-content-click="false"
-      :close-on-press-espace="true"
-      ref="menu"
-    >
-      <template v-slot:activator="{ on, attrs }">
-        <v-text-field
-          v-model="valueCmp"
-          class="rm-inputline"
-          hide-details="auto"
-          dense
-          focused
-          ref="prodRef"
-          :background-color="true ? 'blue lighten-5' : 'error lighten-4'"
-          :readonly="readonly"
-          v-bind="attrs"
-        >
-          <template #prepend>
-            <slot name="prepend"></slot>
-          </template>
-          <template #append>
-            <v-btn
-              icon
-              dark
-              color="error"
-              @click="clickClear()"
-              :disabled="readonly"
-            >
-              <v-icon>mdi-close</v-icon>
-            </v-btn>
-          </template>
-        </v-text-field>
-      </template>
-      <v-list ref="scrollContainer" class="scrollable-list" dense>
-        <v-list-item disabled>
-          <!-- <v-btn text block disabled> -->
-          <v-row no-gutters align="center" dense>
-            <v-col cols="1"><strong>CODIGO</strong></v-col>
-            <v-col cols="8"><strong>PRODUCTO</strong></v-col>
-            <v-spacer></v-spacer>
-            <v-col cols="1"><strong>LOTE</strong></v-col>
-            <v-col cols="1"><strong>SALDO</strong></v-col>
-            <v-col cols="1"><strong>PRECIO</strong></v-col>
-          </v-row>
-          <!-- </v-btn> -->
-        </v-list-item>
-        <v-list-item-group v-model="selectedItem" color="primary">
-          <v-list-item
-            v-for="(item, idx) in items"
-            :key="idx"
-            :ref="`item${idx}`"
-            :id="`item${idx}`"
-            :aria-selected="idx == selectedItem"
-          >
-            <v-row
-              no-gutters
-              align="center"
-              dense
-              @click="clickItem(item, idx)"
-            >
-              <v-col cols="1">{{ item.Codigo }}</v-col>
-              <v-col cols="8">{{ item.Descripcion }}</v-col>
-              <v-spacer></v-spacer>
-              <v-col cols="1">
-                <v-chip label class="mr-1" small>
-                  {{ item.Lote }}
-                </v-chip>
-              </v-col>
-              <v-col cols="1">
-                <v-chip
-                  label
-                  class="mr-1"
-                  :color="item.Saldo > 0 ? 'success' : 'error'"
-                  small
-                >
-                  {{ item.Saldo }}
-                </v-chip>
-              </v-col>
-              <v-col cols="1"> S/.{{ item.Precio }}</v-col>
-            </v-row>
-          </v-list-item>
-        </v-list-item-group>
-        <v-list-item v-if="form.busy">
-          <v-progress-linear indeterminate color="green"></v-progress-linear>
-        </v-list-item>
-        <div
-          v-if="form.page != form.last_page"
-          v-observe-visibility="visibilityChanged"
-        ></div>
-      </v-list>
-    </v-menu>
-  </div>
+  <MyAutocomplete
+    v-model="selectedItem"
+    :loading="form.busy"
+    :items="items"
+    :search-input.sync="valueCmp"
+    dense
+    ref="prodRef"
+    class="mx-4"
+    flat
+    hide-no-data
+    hide-details
+    outlined
+    return-object
+    item-value="Key"
+    item-text="Descripcion"
+    :filter="customFilter"
+    :canClear="canClear"
+    placeholder="CODIGO|MEDICAMENTO"
+  >
+    <template #append>
+      <v-btn
+        v-if="isNull(value)"
+        icon
+        dark
+        color="primary"
+        :disabled="readonly"
+        tabindex="-1"
+      >
+        <v-icon>mdi-cloud-search-outline</v-icon>
+      </v-btn>
+      <v-btn
+        v-else
+        icon
+        dark
+        color="error"
+        @click="clickClear()"
+        :disabled="readonly"
+        tabindex="-1"
+      >
+        <v-icon>mdi-close</v-icon>
+      </v-btn>
+    </template>
+    <template #append-outer>
+      <slot name="append-outer"></slot>
+    </template>
+    <template #item="{ item }">
+      <v-list-item
+        class="row-hover"
+        @mousedown.prevent
+        @click="clickItem(item, null)"
+      >
+        <v-list-item-content>
+          <div class="d-flex justify-space-between">
+            <span>{{ `${item.Codigo} | ${item.Descripcion}` }}</span>
+            <div>
+              <v-chip label small> RS: {{ item.RegistroSanitario }} </v-chip>
+              <v-chip label small> LOTE: {{ item.Lote }} </v-chip>
+              <v-chip label small> FV: {{ item.FechaVencimiento }} </v-chip>
+              <v-chip label small> TS: {{ item.TipoSalida }} </v-chip>
+              <v-chip label :color="item.Saldo > 0 ? 'success' : 'error'" small>
+                STK: {{ item.Saldo }}
+              </v-chip>
+              <v-chip label small> S/.{{ item.Precio }} </v-chip>
+            </div>
+          </div>
+          <div v-if="item == lastItem">
+            <div v-if="form.busy">
+              <v-progress-linear
+                indeterminate
+                color="green"
+              ></v-progress-linear>
+            </div>
+            <div
+              v-if="form.page != form.last_page"
+              v-observe-visibility="visibilityChanged"
+            ></div>
+          </div>
+        </v-list-item-content>
+      </v-list-item>
+    </template>
+  </MyAutocomplete>
 </template>
 
 <script>
 export default {
   model: { prop: "value", event: "input" },
   props: {
-    IdTipoFinanciamiento: { type: Number },
-    IdFarmacia: { type: Number },
-    tipoPrecioNiNs: { type: String / Number },
-    hideStockZero: { type: Boolean, default: false },
+    tipoPrecioNiNs: { default: null },
+    title: { type: String, default: "Producto" },
     readonly: { type: Boolean, default: false },
     value: { type: String, default: null },
     search: { type: Boolean, default: false },
     top: { type: Boolean, default: false },
+    IdFarmacia: { type: Number },
   },
 
   data: () => ({
     menu: false,
+    canClear: true,
     index: null,
     selectedItem: null,
     form: new Form({
@@ -122,13 +107,6 @@ export default {
       last_page: 1,
     }),
     items: [],
-    productoHeaders: [
-      { value: "Codigo", text: "Codigo" },
-      { value: "Nombre", text: "Descripcion" },
-      { value: "SaldoFarm", text: "Stock Farm", align: "right" },
-      { value: "StockGeneral", text: "Stock General", align: "right" },
-      { value: "Precio", text: "Precio", align: "right" },
-    ],
     searchTimeout: null,
   }),
 
@@ -140,6 +118,9 @@ export default {
       set: function (newValue) {
         this.$emit("input", newValue);
       },
+    },
+    lastItem() {
+      return this.items[this.items.length - 1];
     },
   },
   watch: {
@@ -156,47 +137,14 @@ export default {
       },
     },
   },
-  created() {
-    window.addEventListener("keydown", this.handleKeyDown);
-  },
-  beforeDestroy() {
-    window.removeEventListener("keydown", this.handleKeyDown);
-  },
 
   methods: {
-    handleKeyDown(event) {
-      //press down arrow
-      if (event.keyCode === 40 && this.items.length > 0) {
-        if (this.selectedItem === null) {
-          this.selectedItem = 0;
-        } else {
-          this.selectedItem = Math.min(
-            this.selectedItem + 1,
-            this.items.length - 1
-          );
-        }
-        if (this.selectedItem) {
-          document.getElementById(`item${this.selectedItem}`).scrollIntoView();
-        }
-        event.preventDefault();
-      }
-      //press up arrow
-      if (event.keyCode === 38 && this.items.length > 0) {
-        if (this.selectedItem === null) {
-          this.selectedItem = this.items.length - 1;
-        } else {
-          this.selectedItem = Math.max(this.selectedItem - 1, 0);
-        }
-        if (this.selectedItem) {
-          document.getElementById(`item${this.selectedItem}`).scrollIntoView();
-        }
-        event.preventDefault();
-      }
-      //enter event
-      if (event.keyCode === 13 && !this.isNull(this.selectedItem)) {
-        this.clickItem(this.items[this.selectedItem], this.selectedItem);
-        event.preventDefault();
-      }
+    customFilter(item, queryText, itemText) {
+      const text = queryText.toLowerCase();
+      return (
+        (item.Codigo && item.Codigo.toLowerCase().includes(text)) ||
+        (item.Descripcion && item.Descripcion.toLowerCase().includes(text))
+      );
     },
     visibilityChanged(isVisible, entry) {
       if (isVisible) {
@@ -230,46 +178,44 @@ export default {
     getParameters() {
       return {
         ...this.form.data(),
-        IdPuntoCarga: this.IdPuntoCarga,
-        IdTipoFinanciamiento: this.IdTipoFinanciamiento,
-        hideStockZero: this.hideStockZero,
-        idAlmacen: this.IdFarmacia,
-        tipoPrecioNiNs: this.tipoPrecioNiNs,
         service: "medicamentosNsFarm",
+        tipoPrecioNiNs: this.tipoPrecioNiNs,
+        idAlmacen: this.IdFarmacia,
       };
     },
     async getRecords(reset = true) {
       if (this.form.busy || !this.menu) return;
-      if (reset) {
-        this.form.page = 1;
-        this.form.last_page = 1;
-        this.items = [];
-      } else {
-        this.form.page++;
+      try {
+        if (reset) {
+          this.form.page = 1;
+          this.form.last_page = 1;
+          this.items = [];
+        } else {
+          this.form.page++;
+        }
+        let params = this.getParameters();
+        const { data } = await this.form.get("/farmacia/common", { params });
+        this.form.last_page = data.meta.last_page;
+        if (data.data.length > 0) {
+          this.items.push(...data.data);
+        }
+      } catch (error) {
+        this.$toast2("error", error);
+      } finally {
+        this.searchTimeout = null;
       }
-      let params = this.getParameters();
-      this.form
-        .get("/farmacia/common", { params })
-        .then(({ data }) => {
-          this.form.last_page = data.meta.last_page;
-          if (data.data.length) {
-            this.items.push(...data.data);
-          }
-        })
-        .finally(() => {
-          this.searchTimeout = null;
-        });
     },
-    clickItem(item, idx) {
+    async clickItem(item, idx) {
       this.$emit("click:item", item);
-      this.selectedItem = null;
+      await this.$nextTick();
+      this.canClear = true;
       this.menu = false;
     },
     clear() {
-      this.form.reset();
       this.items = [];
     },
     clickClear() {
+      this.canClear = true;
       this.valueCmp = null;
       this.selectedItem = null;
       this.$emit("click:clear");
@@ -291,12 +237,15 @@ export default {
 
 .scrollable-list {
   height: 300px;
-  width: 900px;
   /* Ajusta esta altura según tus necesidades */
   overflow-y: auto;
 }
 
 .row-selected {
   background-color: #06bffd;
+}
+
+.row-hover:hover {
+  background-color: #e3f2fd;
 }
 </style>

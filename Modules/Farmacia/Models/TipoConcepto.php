@@ -14,10 +14,12 @@ class TipoConcepto extends ModelSIGH
     protected $fillable = [
         'codigoMINSA',
         'Concepto',
+        'AplicaUtilidades',
     ];
 
     protected $casts = [
         'idTipoConcepto' => 'integer',
+        'AplicaUtilidades' => 'boolean',
     ];
 
     public function scopeDisplaySelect($builder)
@@ -25,7 +27,8 @@ class TipoConcepto extends ModelSIGH
         return $builder->orderBy('Concepto')->get()->transform(function ($item) {
             return [
                 'value' => $item->idTipoConcepto,
-                'text'  => $item->Concepto
+                'text'  => $item->Concepto,
+                'AplicaUtilidades' => $item->AplicaUtilidades,
             ];
         });
     }
