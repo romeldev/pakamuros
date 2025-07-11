@@ -29,6 +29,7 @@ class DiagnosticoRequest extends FormRequest
             'IdGrupo' => "required|integer",
             'IdCategoria' => "required|integer",
             'CodigoCIE10' => "required|unique:sigh.Diagnosticos,CodigoCIE10,$id,IdDiagnostico",
+            'CodigoHis' => "nullable|exists:ActividadesHis,Codigo"
             // 'FechaInicioVigencia' => "required|date|before_or_equal:now",
         ];
 

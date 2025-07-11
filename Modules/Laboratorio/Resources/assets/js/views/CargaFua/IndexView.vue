@@ -1,5 +1,5 @@
 <template>
-  <div class="pt-3">
+  <div>
     <ResourceForm
             ref="ResourceForm"
             :IdExamenPlantilla="IdExamenPlantilla"

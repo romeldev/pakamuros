@@ -8,6 +8,7 @@ use App\SIGH\Models\Maestra\Especialidad;
 use Carbon\Carbon;
 use Modules\Facturacion\Models\CatalogoServicio;
 use App\SIGH\Models\ConsultaExterna\AtencionCe;
+use Modules\Refcon\Models\RecibirCita;
 
 class Cita extends ModelSIGH {
 

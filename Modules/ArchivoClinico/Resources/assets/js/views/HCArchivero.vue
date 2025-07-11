@@ -1,5 +1,5 @@
 <template>
-    <div class="pa-3">
+    <div>
       <ResourceForm
               ref="ResourceForm"
               @submited="$refs.ResourceList.updateItem($event)"

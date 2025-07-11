@@ -114,6 +114,7 @@ class NotaSalidaAlmController extends Controller
                 'tipoDocumento',
                 'origen',
                 'destino',
+                'estadoRecepcion',
             ])
             ->orderBy('FechaCreacion', 'desc');
 

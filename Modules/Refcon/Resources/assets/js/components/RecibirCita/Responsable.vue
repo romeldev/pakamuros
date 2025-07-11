@@ -50,7 +50,7 @@
         </v-col>
         <!-- CodigoColegio -->
         <v-col cols="12" sm="6">
-            <v-select dense outlined
+            <v-autocomplete dense outlined
                 :items="meta.colegios"
                 :label="`Colegio ${form[formKey].CodigoColegio? '('+form[formKey].CodigoColegio+')': '' }`"
                 v-model="form[formKey].CodigoColegio"
@@ -58,7 +58,7 @@
                 :error="form.errors.has(`${formKey}.CodigoColegio`)"
                 :error-messages="form.errors.get(`${formKey}.CodigoColegio`)"
 
-            ></v-select>
+            ></v-autocomplete>
         </v-col>
         <!-- CodigoSexo -->
         <v-col cols="6">

@@ -1,12 +1,16 @@
 <template>
     <v-dialog v-model="showModal" :persistent="persistent" :fullscreen="fullscreen" :max-width="width">
         <v-card>
-            <v-fab-transition>
-                <v-btn color="error" fab small dark top right absolute @click="close()">
+            <v-card-title>
+                <v-icon left>mdi-file-document</v-icon>
+                NOTA CRÉDITO
+                <v-spacer></v-spacer>
+                <v-btn dark fab x-small color="error" @click="close()">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
-            </v-fab-transition>
-            <v-card-text>
+            </v-card-title>
+            <v-divider class="ma-0"></v-divider>
+            <v-card-text class="pt-3">
                 <Document v-if="url" ref="refDoc" fmtUrl printable :url="url"></Document>
             </v-card-text>
         </v-card>

@@ -12,35 +12,26 @@ use App\SIGH\Models\Emergencia\RelacionAgresorVictima;
 use Modules\CentroQuirurgico\Models\RecetaDetalleUltima;
 use Modules\CentroQuirurgico\Models\RecetaCabeceraUltima;
 
-class RecetaGeneral extends ModelBase {
-
+class RecetaGeneral extends ModelBase
+{
     use Compoships;
-
     protected $table = 'cqx_RecetasGeneral';
-
     protected $primaryKey = 'IdRecetaGeneral';
     public $timestamps = false;
-
-   
     protected $fillable = [
-           
-        'IdAtencion',       
+        'IdAtencion',
         'FechaRegistro',
-        
-        
     ];
 
     protected $casts = [
         'IdRecetaGeneral' => 'integer',
         'IdAtencion' => 'integer',
-       
-        
     ];
     public function atencion()
     {
         return $this->belongsTo(Atencion::class, 'IdAtencion', 'IdCuentaAtencion')->withDefault();
     }
-        public function cabecerasReceta()
+    public function cabecerasReceta()
     {
         return $this->hasMany(RecetaCabeceraUltima::class, 'IdRecetaGeneral', 'IdRecetaGeneral');
     }
@@ -48,12 +39,5 @@ class RecetaGeneral extends ModelBase {
     {
         return $this->belongsTo(Programacion::class, 'IdProgramacion', 'IdProgramacion');
     }
-    // public function detalles()
-    // {
-    //     return $this->hasMany(RecetaDetalleUltima::class, 'IdRecetaGeneral', 'IdRecetaGeneral');
-    // }
-
-
-
-   
+    
 }

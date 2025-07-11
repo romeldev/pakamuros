@@ -2,9 +2,9 @@
 
 namespace Modules\Refcon\Http\Requests;
 
+use App\SIGH\Models\Common\Atencion;
 use Illuminate\Foundation\Http\FormRequest;
-use Modules\Refcon\Models\RecibirCita;
-use Modules\Refcon\Models\RecibirReferenciaPaciente;
+
 
 class RecibirReferenciaPacienteBuscarCuentaRequest extends FormRequest
 {   
@@ -27,7 +27,7 @@ class RecibirReferenciaPacienteBuscarCuentaRequest extends FormRequest
     {   
         
         $rules = [
-            'IdCuenta' => 'required|integer|exists:sigh.Atenciones,IdCuentaAtencion',
+            'IdCuenta' => 'required|integer',
         ];
 
         return $rules;
@@ -37,10 +37,16 @@ class RecibirReferenciaPacienteBuscarCuentaRequest extends FormRequest
     {
         if( !$validator->fails() ) {
             $validator->after(function ($validator) {
-                
-                $this->recibirReferencia = RecibirReferenciaPaciente::where('IdCuenta',$this->IdCuenta)->first();
-                if($this->recibirReferencia) {
-                    $validator->errors()->add('IdCuenta', 'La cuenta ya fue registrada');
+
+                $atencion = Atencion::where('IdCuentaAtencion',$this->IdCuenta)->first();
+
+                if(!$atencion){
+                    $validator->errors()->add('IdCuenta', 'La cuenta no existe');
+                    return;
+                }
+
+                if(isset($atencion->DatosAdicionales->RecibirPacienteRefcon->IdRecibirReferenciaPaciente)) {
+                    $validator->errors()->add('IdCuenta', 'El IdReferencia de la cuenta ya fue envia a refcon');
                 }
                 
             });

@@ -209,12 +209,12 @@
                                         </v-list-item-title>
                                     </v-list-item>
 
-                                    <!--v-list-item @click="clickCrud('update-send', item, index)" v-if="auditorEliminar && item.Estado.Id == estadoEnviado && item.IdCitaMinsa">
-                                        <v-list-item-title>
-                                            <v-icon left>mdi mdi-folder-edit</v-icon>
-                                            Modificar Envío a His
+                                    <v-list-item @click="clickCrud('update-send', item, index)" v-if="auditorEliminar && item.Estado.Id == estadoEnviado && item.IdCitaMinsa">
+                                        <v-list-item-title class="success--text">
+                                            <v-icon small left class="success--text">mdi mdi-folder-edit</v-icon>
+                                            Actualizar Envío a HISMINSA
                                         </v-list-item-title>
-                                    </v-list-item-->
+                                    </v-list-item>
 
                                 </v-list>
                             </v-menu>
@@ -452,8 +452,8 @@ export default {
 
         sendConfirm(item){
             const message = `¿Está seguro de realizar el envío a HISMINSA?`
-                this.$store.dispatch("SHOW_CONFIRM", {
-                    title: "",
+                this.$store.dispatch("DIALOG_CONFIRM", {
+                    title: "Envío a HISMINSA",
                     message: message,
                     callback: () => {
                         this.send(item)

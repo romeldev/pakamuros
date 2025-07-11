@@ -5,7 +5,7 @@
          <v-card-subtitle class="d-flex py-2">
             <b>HISTORIAL</b>
             <v-spacer></v-spacer>
-            <v-icon small @click="$emit('click:search')">mdi-reload</v-icon>
+            <v-icon small color="primary" @click="$emit('click:search')">mdi-reload</v-icon>
         </v-card-subtitle> 
         <v-divider class="ma-0"></v-divider> 
         <v-card-text  class="pa-3">

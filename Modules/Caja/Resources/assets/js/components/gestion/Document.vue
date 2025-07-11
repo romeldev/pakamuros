@@ -11,9 +11,9 @@
                         </v-btn>
                     </v-btn-toggle>
                 </div>
-                <div class="col-md-3">
-                    <v-btn v-if="printable" outlined color="primary" @click="print()" :loading="busy">
-                        <v-icon>mdi-printer</v-icon>IMPRIMIR
+                <div class="col-md-3 mt-1">
+                    <v-btn v-if="printable" color="primary" @click="print()" :loading="busy">
+                        <v-icon left>mdi-printer</v-icon>IMPRIMIR
                     </v-btn>
                 </div>
             </div>

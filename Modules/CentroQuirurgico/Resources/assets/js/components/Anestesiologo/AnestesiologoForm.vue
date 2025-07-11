@@ -125,12 +125,15 @@ export default {
             apiResource: '/cqx/reporte-anestesiologo',
             contenido: '',
             today: this.getTodayDate(),
+            items: [],
 
-          
+
+
             // current: this.getCurrentTime(), // Variable para almacenar la hora actual
             form: new Form({
                 IdReporteAnestesiologo: null,
                 IdProgramacion: null,
+                IdNota: null,
                 IdAtencion: null,
                 FechaApertura: this.getTodayDate(),
                 FechaCierre: this.getTodayDate(),
@@ -157,40 +160,27 @@ export default {
     computed: {
         ...mapState({
             reporteAnestesiologo: state => state.cqx.atencion.reporteAnestesiologo,
-
-            //  programacion: state => state.cqx.atencion.programacion,
             reporteCirujano: state => state.cqx.atencion.reporteCirujano,
             medicos: state => state.repo.maestras.medicos,
-
             tiposAnestesia: state => state.cqx.meta.tiposAnestesia,
             destinosPaciente: state => state.cqx.meta.destinosPaciente,
             servicios: state => state.repo.maestras.servicios,
-
             evoluciones: (state) => state.emergencia.atencion.evoluciones || [], // <- Asegurar que existe
-
             atencion: (state) => state.cqx.atencion.data,
-            //paciente: (state) => state.cqx.atencion.data.Paciente || {},
             emerHosp: (state) => state.enfermeria.atencion.atencion.EmerHosp,
             readonly() {
                 return ['delete', 'show'].includes(this.action)
             }
         }),
-
-
-
         loadingForm() {
             return (this.loadingMeta || this.loading);
         },
     },
-
     mounted() {
-        // Llama al método cuando el componente se monte
         const id = this.$route.params.id; // Supongo que el ID del paciente viene de los parámetros de la ruta
-        // console.log('ID obtenido de la ruta:', id); // Verifica el ID en la consola
         this.obtengonombrepaciente(id);
         this.obtengoNombreServicio(id);
         this.obtenerNombreUsuario();
-
     },
     methods: {
         onCierreFinalChange() {
@@ -200,14 +190,13 @@ export default {
         },
         clickCrud(action = 'create', item = null, index = null) {
             if (action == 'create') {
-              //  console.log('itemp', item)
+                //  console.log('itemp', item)
                 item = [...this.items].filter(ne => ne.IdAtencion == this.IdAtencion).sort((a, b) => b.IdNota - a.IdNota)[0] || {
                     IdAtencion: this.IdAtencion,
                     //se agrego
                     IdServicio: this.ServicioIngreso
                 }
             }
-
             const ingreso = {
                 IdTipoEdad: this.Atencion.IdTipoEdad,
                 Edad: this.Atencion.Edad,
@@ -223,8 +212,6 @@ export default {
             const year = today.getFullYear();
             return `${year}-${month}-${day}`;
         },
-
-
         async getData() {
             try {
                 this.loading = true
@@ -277,6 +264,7 @@ export default {
 
 
         async open({ action = 'create', item = null, index = null, mensaje = null, ingreso }) {
+            console.log(' item recibidooo:', item); //  Aquí ves el contenido de item
             this.form.clear()
             this.form.reset()
             this.dialog = true
@@ -286,61 +274,31 @@ export default {
             let horaActual = this.obtenghoraactual();
 
             if (action === 'create') {
+                this.form.IdNota = item.IdNota
                 this.form.HoraApertura = horaActual;
                 this.form.HoraCierre = horaActual;
-                this.form.IdServicio = item.IdServicio;
-                this.form.IdResponsablee = item.IdResponsablee;
                 this.form.IdReporteAnestesiologo = item.IdReporteAnestesiologo;
-
-              //  console.log('item', item)
             }
             else if (action === 'cerrarnota') {
                 this.form.HoraApertura = horaActual;
                 this.form.HoraCierre = horaActual;
-                this.form.IdResponsablee = item.IdResponsablee;
                 this.form.IdReporteAnestesiologo = item.IdReporteAnestesiologo;
-
-
             }
             await this.getMeta()
             if (action === 'create') {
-                this.idnota = item.IdNota
+                this.form.IdNota = item.IdNota
                 this.form.IdAtencion = item.IdAtencion
-                this.form.IdSignoVital = item.IdSignoVital
                 this.FechaApertura = item.FechaApertura
-                this.form.IdServicio = item.IdServicio
-                this.form.IdResponsablee = item.IdResponsablee;
                 this.form.IdReporteAnestesiologo = item.IdReporteAnestesiologo;
-                // this.title = 'NOTA DE INGRESO - ' 
-             //   console.log('item', item)
             }
-
             else if (action === 'cerrarnota') {
-                //  this.title = 'NOTA DE INGRESO - ' + this.paciente
-                this.idnota = item.IdNota
                 this.FechaApertura = item.FechaCierre
-                this.IdResponsablee = item.IdResponsablee
                 this.form.IdReporteAnestesiologo = item.IdReporteAnestesiologo;
-
-               // console.log('item---->', item)
-
-                // this.FechaApertura = item.FechaApertura;  // Fecha de apertura original
-                // this.FechaCierre = item.FechaCierre;  // Fecha de cierre se establece a la hora actual
             }
             else {
-                //action eliminar
-              //  this.idnota = item.IdNota
-                //  this.title = 'NOTA DE INGRESO - ' 
                 this.form.HoraApertura = horaActual;
                 this.form.HoraCierre = horaActual;
                 this.form.IdReporteAnestesiologo = item.IdReporteAnestesiologo;
-
-              //  console.log("fecha", this.convertirFecha(item.FechaApertura))
-
-                // this.form.FechaApertura = this.convertirFecha(item.FechaApertura)
-                // if (item) {
-                //     this.form.fill(JSON.parse(JSON.stringify(item))); // Asegurarse de clonar el objeto si es necesario
-                // }
             }
         },
 
@@ -433,13 +391,11 @@ export default {
                     this.$emit('submited', { action: this.action, item: data.data, index: this.index })
                 } else if (this.action == 'delete') {
                     this.$toast('info', 'Registro Eliminados!')
-                    this.$emit('submited', {action: this.action, item: this.form.data(), index: this.index })
-                
+                    this.$emit('submited', { action: this.action, item: this.form.data(), index: this.index })
+
                     this.close()
                 }
-
                 this.$emit('submited', { item: data.data })
-
                 this.close()
             } catch (error) {
                 this.$toast('error', error.message)
@@ -447,9 +403,6 @@ export default {
                 this.saving = false
             }
         },
-
-
-
         obtenghoraactual() {
             let ahora = new Date();
             let horas = ahora.getHours();
@@ -463,7 +416,6 @@ export default {
             let horaActual = horas + ':' + minutos;
             return horaActual;
         },
-
         validohora() {
             let horaval = this.form.HoraApertura;
             if (horaval != this.obtenghoraactual()) {
@@ -522,9 +474,15 @@ export default {
                 };
                 localStorage.setItem('datosCirugia', JSON.stringify(datos));
                 this.close(); // Llama a la función close() para cerrar el formulario/modal
-                } catch (error) {
-                    console.error(error)
+            } catch (error) {
+                //console.error(error)
+                console.error(error);
+                let message = 'Ocurrió un error al guardar el reporte anestesiólogo.';
+                if (error.response && error.response.data && error.response.data.message) {
+                    message = error.response.data.message;
                 }
+                this.$toast('error', message);
+            }
 
             finally {
                 this.saving = false

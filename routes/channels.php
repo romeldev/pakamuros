@@ -87,3 +87,8 @@ Broadcast::channel('signature.{id}', function ($user, $id) {
 Broadcast::channel('log', function ($user) {
     return auth()->check();
 });
+Broadcast::channel('derivacion', function ($user) {
+    if (auth()->check()) {
+        return $user->datos(); // Asegúrate de que este método exista en el modelo User
+    }
+});

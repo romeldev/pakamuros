@@ -129,6 +129,7 @@
         headers: [
             // { text: 'ID', value: 'IdCondicionTrabajo', width: 100, align: 'center' },
             { text: 'Descripción', value: 'Descripcion' },
+            { text: 'Condición His', value: 'CondicionHis' },
             { text: 'Estado', value: 'Estado', align: 'center' },
             { text: 'Regimen Laboral', value: 'NombreRegimen' },
             { text: 'Acciones', value: 'actions', width: 100, align: 'center' },

@@ -6,6 +6,8 @@ use App\Models\ModelSIGH;
 use App\Models\Sis\SeguroSis;
 use App\SIGH\Models\Maestra\Establecimiento;
 use App\SIGH\Models\Maestra\TipoReferencia;
+use Modules\Refcon\Models\RecibirCita;
+use Modules\Refcon\Models\RecibirReferenciaPaciente;
 
 class AtencionDatosAdicionales extends ModelSIGH {
 
@@ -39,6 +41,7 @@ class AtencionDatosAdicionales extends ModelSIGH {
         'SeImprimioFicha',
         'NroExpediente',
         'FechaReferencia',
+        'IdReferenciaOrigen',
     ];
 
     protected $casts = [
@@ -55,6 +58,7 @@ class AtencionDatosAdicionales extends ModelSIGH {
         'HuboInfeccionIntraHospitalaria' => 'boolean',
         'ProximaCita' => 'date',
         'FechaReferencia' => 'date',
+        'IdReferenciaOrigen' => 'integer',
     ];
 
     public function tipoReferenciaOrigen()
@@ -85,4 +89,15 @@ class AtencionDatosAdicionales extends ModelSIGH {
     {
         return $this->HasOne(SeguroSis::class, 'idNumReg', 'IdSiaSis');
     }
+
+    public function citaRefcon()
+    {
+        return $this->hasOne(RecibirCita::class, 'IdReferencia', 'IdReferenciaOrigen');
+    }
+
+    public function recibirPacienteRefcon()
+    {
+        return $this->hasOne(RecibirReferenciaPaciente::class, 'IdReferencia', 'IdReferenciaOrigen');
+    }
+    
 }

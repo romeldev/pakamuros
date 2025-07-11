@@ -82,7 +82,7 @@ class HisRequest extends FormRequest
         if( !$validator->fails() ) {
             $validator->after(function ($validator) {
                 if( !$this->validarFirmaDigital($validator)) return;
-                if( !$this->validarUpdateRegistro($validator)) return;
+                //if( !$this->validarUpdateRegistro($validator)) return;
                 if( $this->validarLabsNumericos($validator));
 
             });
@@ -105,15 +105,11 @@ class HisRequest extends FormRequest
 
     public function validarUpdateRegistro($validator)
     {   
-        if(optional($this->His)->IdEstado == HisEstado::ENVIADO || optional($this->His)->IdCitaMinsa){
+        if(optional($this->His)->IdCitaMinsa && optional($this->His)->Accion != HisAtencion::ACCION_ACTUALIZAR){
             $message = "El registro ya fue enviado a HISMINSA";
             $validator->errors()->add('message', $message);
             return false;
-        }/*else if($this->His->IdEstado == HisEstado::CERRADO){
-            $message = "El registro ya está cerrado";
-            $validator->errors()->add('message', $message);
-            return false;
-        }*/
+        }
         return true;
     }
 

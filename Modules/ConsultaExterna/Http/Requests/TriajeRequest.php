@@ -58,7 +58,10 @@ class TriajeRequest extends FormRequest
             'Fecha' =>'required|date|date_equals:'.$now,
             'Presion' => 'nullable|regex:/^\d{1,3}\/\d{1,3}$/',
         ];
-
+        // Agregar validación condicional para condición materna
+        if ($this->atencion && $this->atencion->Paciente && $this->atencion->Paciente->IdTipoSexo == 2) {
+            $rules['IdCondicionMaterna'] = 'required|integer|in:0,1,2';
+        }
         $rules = $this->validarValoresNormales($rules);
 
 

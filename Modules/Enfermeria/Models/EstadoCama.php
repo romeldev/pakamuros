@@ -14,4 +14,13 @@ class EstadoCama extends Model
     protected $fillable = [
         "Descripcion"
     ];
+    public function scopeDisplaySelect($builder)
+    {
+        return $builder->get()->transform(function ($item) {
+            return [
+                'value' => $item->IdEstadoCama,
+                'text'  => $item->Descripcion,
+            ];
+        });
+    }
 }

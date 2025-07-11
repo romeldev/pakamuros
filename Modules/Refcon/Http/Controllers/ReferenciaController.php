@@ -5,7 +5,6 @@ namespace Modules\Refcon\Http\Controllers;
 use App\Services\ServicioRefcon;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Maestra\Establecimiento;
-use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -23,6 +22,7 @@ class ReferenciaController extends Controller
         $data = Referencia::query()
         ->with([
             'Atencion.Cuenta',
+            'Atencion.Paciente',
             'IpressDestino',
             'SolicitudPaciente',
             'ResponsableSolicitud',
@@ -39,8 +39,8 @@ class ReferenciaController extends Controller
             });
         })
         ->when($request->BuscarPor=='NumeroHistoria' && $request->BuscarTexto, function($query) use ($request){
-            $query->whereHas('Paciente', function($query) use ($request){
-                $query->where('NroHistoria', $request->BuscarTexto);
+            $query->whereHas('Atencion.Paciente', function($query) use ($request){
+                $query->where('NroDocumento', $request->BuscarTexto);
             });
         })
         ->when(trim($request->IdEstado)!=='', function($query) use ($request){

@@ -2,8 +2,9 @@
     <div>
         <Consulta
             :atencion="atencion"
+            :consulta="consulta"
+            :diagnosticos="diagnosticos"
             :readonly="!ateTopicoEditable"
-            :IdAtencion="atencion.IdAtencion"
         />
     </div>
 </template>
@@ -26,6 +27,8 @@ export default {
     computed: {
         ...mapState({
             atencion: (state) => state.topico.atencion.atencion,
+            consulta: (state) => state.topico.atencion.consulta,
+            diagnosticos: (state) => state.topico.atencion.diagnosticos,
         }),
     },
 }

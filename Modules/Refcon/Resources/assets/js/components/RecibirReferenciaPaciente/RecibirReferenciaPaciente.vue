@@ -10,21 +10,7 @@
                 <v-icon left>{{ icon }}</v-icon>
                 <span>{{ title }}</span>
                 <div style="width: 180px" class="ml-2 mt-n1 mb-0">
-                    <v-text-field outlined dense rounded
-                        label="N° Cuenta"
-                        v-model="form.IdCuenta"
-                        hide-details="auto"
-                        :error="form.errors.has(`IdCuenta`)"
-                        :error-messages="form.errors.get(`IdCuenta`)"
-                        append-icon="mdi-magnify"
-                        :loading="searching"
-                        @keyup.enter="buscarCuenta()"
-                    >
-                        <template #append>
-                            <v-icon @click="buscarCuenta()" v-if="!form.IdReferencia">mdi-magnify</v-icon>
-                            <v-icon @click="resetForm()" color="error" v-if="form.IdReferencia">mdi-close</v-icon>
-                        </template>
-                    </v-text-field>
+                    
                 </div>
                 <v-spacer></v-spacer>
                 <v-btn fab dark x-small color="error" @click="dialog=false">
@@ -33,9 +19,26 @@
                 
             </v-card-title>
             <v-divider class="ma-0"></v-divider>
-            <v-card-text>
-                <v-row class="mt-2">
-                    <v-col cols="12" sm="12">
+            <v-card-text class="pt-3">
+                <v-row>
+                    <v-col cols="12" sm="6">
+                        <v-text-field outlined dense rounded
+                            label="N° Cuenta"
+                            v-model="form.IdCuenta"
+                            hide-details="auto"
+                            :error="form.errors.has(`IdCuenta`)"
+                            :error-messages="form.errors.get(`IdCuenta`)"
+                            append-icon="mdi-magnify"
+                            :loading="searching"
+                            @keyup.enter="buscarCuenta()"
+                        >
+                            <template #append>
+                                <v-icon @click="buscarCuenta()" v-if="!form.IdReferencia">mdi-magnify</v-icon>
+                                <v-icon @click="resetForm()" color="error" v-if="form.IdReferencia">mdi-close</v-icon>
+                            </template>
+                        </v-text-field>
+                    </v-col>
+                    <v-col cols="12" sm="6">
                             <v-text-field dense outlined
                                 :label="`N° de referencia  ${form.NroReferencia? '(ID: '+form.IdReferencia+')': ''}`"
                                 v-model="form.NroReferencia"
@@ -83,7 +86,7 @@
                         ></v-autocomplete>
                     </v-col>
 
-                    <v-col cols="12" sm="6">
+                    <v-col cols="6" sm="6">
                         <v-text-field dense outlined
                             type="date" clearable
                             label="Fecha"
@@ -114,11 +117,18 @@
             </v-card-text>
             <v-card-actions>
                 <v-spacer />
+                <v-btn color="warning"
+                    @click="omitir()"
+                    :disabled="saving"
+                >
+                    OMITIR
+                </v-btn>
                 <v-btn color="primary"
                     @click="onSubmit()"
                     :loading="saving"
+                    :disabled="searching || loadingMeta"
                 >
-                    Registrar
+                    RECIBIR
                 </v-btn>
             </v-card-actions>
         </v-card>
@@ -147,6 +157,7 @@ export default {
             apiResource: '/refcon/integracion/recibir/referencia/paciente',
             form : new Form({
                 IdCuenta: null,
+                IdAtencion: null,
                 NroReferencia: null,
                 IdReferencia: null,
                 CodigoRenipressDestino: null,
@@ -194,16 +205,20 @@ export default {
             this.form.CodigoIpressOrigen = this.config.CodigoEstablecimiento.replace(/^0+/, '')
             this.dialog = true
             if(!this.loadedMeta) await this.getMeta()
-            if(cuenta) this.buscarCuenta() 
+            if(cuenta) await this.buscarCuenta()
         },
 
         async onSubmit(){
+            let action = 'error'
             try {
+                
                 this.saving = true
                 const {data} = await this.form.post(`${this.apiResource}`)
                 if(data.success){
                     this.resetForm()
                     this.dialog = false
+                    action = 'send'
+                    this.$toast('success', 'Paciente recibido en refcon')
                 }
                 else{
                     const error = this.getErrors(data.data ?? '')
@@ -213,6 +228,7 @@ export default {
                 this.$toast('error', error)
             }finally{
                 this.saving = false
+                this.$emit('submited',action)
             }
        },
 
@@ -221,6 +237,7 @@ export default {
                 this.searching = true
                 const {data} = await axios.get(`/refcon/integracion/buscar/cuenta/recibir/referencia?IdCuenta=${this.form.IdCuenta}`)            
                 this.form.fill(data)
+                this.form.LlegoPaciente = 'S'
             } catch (error) {
                 if(error.response?.status === 422) {
                     const errors = error.response.data.errors.IdCuenta
@@ -283,6 +300,11 @@ export default {
             }
             return data
         },
+
+        omitir(){
+            this.dialog = false
+            this.$emit('submited','omitir')
+        }
 
 
     }

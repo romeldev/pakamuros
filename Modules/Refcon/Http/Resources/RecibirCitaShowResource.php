@@ -16,6 +16,7 @@ class RecibirCitaShowResource extends JsonResource
 
         return [
             'IdCuenta' => $this->IdCuenta,
+            'IdAtencion' => $this->IdAtencion,
             'NroReferenciaOrigen' => $this->DatosAdicionales->NroReferenciaOrigen,
             'IdReferenciaOrigen' => $this->DatosAdicionales->IdReferenciaOrigen,
             'CodigoIpressOrigen' => $ipressOrigen? $ipressOrigen->CodigoSusalud : null,

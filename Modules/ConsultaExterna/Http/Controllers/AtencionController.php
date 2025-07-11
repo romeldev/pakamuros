@@ -29,7 +29,6 @@ use Modules\ConsultaExterna\Http\Resources\ConsultaResource;
 use Modules\Laboratorio\Http\Resources\v1\OrdenListResources;
 use Modules\ConsultaExterna\Http\Requests\AnularEgresoRequest;
 use Modules\ConsultaExterna\Http\Requests\ConsultaSaveRequest;
-use Modules\ConsultaExterna\Http\Resources\AtencionHisResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionShowResource;
 
 use Modules\ConsultaExterna\Http\Resources\AtencionesLabResource;
@@ -60,7 +59,12 @@ class AtencionController extends Controller
             'AtencionCe',
             'MedicoIngreso.Empleado',
             'Firma',
+            'DatosAdicionales.RecibirPacienteRefcon',
+            'HisAtencion.Estado',
         ])
+            ->whereHas('servicioIngreso', function ($q) {
+                $q->where('EsAnatomiaPatologica', null);
+            })
             ->where('IdTipoServicio', [TipoServicio::CONSULTA_EXTERNA])
             ->where('EsPacienteExterno', '<>', 1)
             ->whereHas('ServicioIngreso', function ($q) {
