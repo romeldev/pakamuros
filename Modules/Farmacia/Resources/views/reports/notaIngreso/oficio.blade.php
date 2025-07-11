@@ -68,12 +68,13 @@
             <th class="text-center" width="10%">F.VEN.</th>
             <th class="text-center" width="10%">REG.SAN</th>
             <th class="text-center" width="9%">CANT</th>
-            <th class="text-center" width="10%">P.UNIT</th>
+            <th class="text-center" width="10%">P.COMPRA</th>
+            <th class="text-center" width="9%">P.VENTA</th>
             <th class="text-right" width="10%">TOTAL</th>
         </tr>
         @foreach ($mov->Detalles as $detalle)
             <tr>
-                <td class="style-detalles text-left" width="13%">{{ $detalle->bien->Codigo }}</td>
+                <td class="style-detalles text-left" width="8%">{{ $detalle->bien->Codigo }}</td>
                 <td class="style-detalles text-left">{{ $detalle->bien->Nombre }}</td>
                 <td class="style-detalles align-top text-center">
                     {{ substr($detalle->bien->FormaFarmaceutica, 0, 3) }}
@@ -82,6 +83,7 @@
                 <td class="style-detalles align-top text-center">{{ $detalle->FechaVencimiento->format('d/m/Y') }}</td>
                 <td class="style-detalles align-top text-center">{{ $detalle->RegistroSanitario }}</td>
                 <td class="style-detalles align-top text-center">{{ $detalle->Cantidad }}</td>
+                <td class="style-detalles align-top text-center">{{ formatMoney($detalle->PrecioCompraLote) }}</td>
                 <td class="style-detalles align-top text-center">{{ formatMoney($detalle->Precio) }}</td>
                 <td class="style-detalles  align-top text-right">{{ formatMoney($detalle->Total) }}</td>
             </tr>

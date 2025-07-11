@@ -92,7 +92,8 @@ public function destroy(NotaIngreso $ingreso, Request $request)
             $usuarioImprime = getUserAuth()->ApellidosNombres ?? null;
             $mpdf = new MPDFClass(['margin_top' => 28]);
             $mpdf->loadHeaderView('pdf.common.header_landscape'); // farmacia::layouts.oficio.header
-            $mpdf->loadView('farmacia::reports.notaIngreso.oficio', compact('ingreso'));
+            $html = view('farmacia::reports.notaIngreso.oficio', compact('ingreso'))->render();
+            $mpdf->loadHTML($html);
             if ($usuarioImprime) {
                 $mpdf->getMpdf()->SetFooter("| $usuarioImprime |");
             }
