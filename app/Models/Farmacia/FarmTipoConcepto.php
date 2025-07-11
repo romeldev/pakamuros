@@ -15,10 +15,12 @@ class FarmTipoConcepto extends Model
     protected $fillable = [
         'codigoMINSA',
         'Concepto',
+        'AplicaUtilidades',
     ];
 
     protected $casts = [
         'idTipoConcepto' => 'integer',
+        'AplicaUtilidades' => 'boolean',
     ];
 
     public function scopeDisplaySelect($builder)

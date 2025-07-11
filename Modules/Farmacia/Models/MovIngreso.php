@@ -2,6 +2,7 @@
 
 namespace Modules\Farmacia\Models;
 
+use App\SIGH\Models\Common\Parametro;
 use Carbon\Carbon;
 use \Illuminate\Validation\ValidationException;
 
@@ -25,6 +26,8 @@ class MovIngreso extends FarmMovimiento
             throw new \Exception("No existe productos");
         }
         $currentDate = Carbon::now()->format('d-m-Y H:i:s');
+        $concepto = $this->tipoConcepto;
+        $porcentajeUtilidades = $concepto->AplicaUtilidades ? Parametro::findKey('FARMACIA.PorcentajeUtilidades') : 0;
         $lnItem = 1;
         $newMovDetalles = collect([]);
         foreach ($detalles as $key => $detalle) {
@@ -32,6 +35,9 @@ class MovIngreso extends FarmMovimiento
             $detalle['MovNumero'] = $this->MovNumero;
             $detalle['FechaMovimiento'] = $currentDate;
             $detalle['Item'] = $lnItem;
+            if ($porcentajeUtilidades > 0) {
+                $detalle['Precio'] = $detalle['Precio'] * (1 + ($porcentajeUtilidades / 100));
+            }
             $farmMovDet = FarmMovimientoDetalle::storeIngreso($detalle);
             $lnItem++;
             $newMovDetalles->push($farmMovDet);
@@ -48,11 +54,11 @@ class MovIngreso extends FarmMovimiento
         foreach ($detalles as $key => $detalle) {
             //farmMovimientoDetalleAgregar
             $saldos = $detallesWithSaldos->where('IdProducto', $detalle->idProducto)
-            ->where('IdProducto', $detalle->idProducto)
-            ->where('Lote', $detalle->Lote)
-            ->where('FechaVencimiento', $detalle->FechaVencimiento->format('Y-m-d'))
-            ->where('IdTipoSalidaBienInsumo', $detalle->IdTipoSalidaBienInsumo)
-            ->first();
+                ->where('IdProducto', $detalle->idProducto)
+                ->where('Lote', $detalle->Lote)
+                ->where('FechaVencimiento', $detalle->FechaVencimiento->format('Y-m-d'))
+                ->where('IdTipoSalidaBienInsumo', $detalle->IdTipoSalidaBienInsumo)
+                ->first();
             $saldos = $saldos['DBSaldos'];
             $fechaMinDespacho = Carbon::now()->addDays($param220);
             $saldos = $saldos->where('Lote', $detalle->Lote)->where('FechaVencimiento', $detalle->FechaVencimiento)
