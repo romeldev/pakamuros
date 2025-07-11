@@ -226,7 +226,7 @@
                                             <v-card-text v-if="selectedTab === 'PACIENTE NO GESTANTE'">
                                                 <v-row dense>
                                                     <v-row>
-                                                        <v-col cols="12" sm="6" md="2">
+                                                        <v-col cols="12" sm="6" md="3">
                                                             <v-text-field dense outlined label="F.U.R:"
                                                                 v-model="form.NoGestante.FechaUltimaMenstruacion"
                                                                 hide-details="auto" type="date" />
@@ -235,7 +235,7 @@
                                                             <v-text-field dense outlined label="G:"
                                                                 v-model="form.NoGestante.G" hide-details="auto" />
                                                         </v-col>
-                                                        <v-col cols="12" sm="6" md="3">
+                                                        <v-col cols="12" sm="6" md="2">
                                                             <v-text-field dense outlined label="Paridad:"
                                                                 v-model="form.NoGestante.Paridad" placeholder="000/000"
                                                                 hide-details="auto" />

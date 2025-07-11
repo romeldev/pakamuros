@@ -74,7 +74,7 @@
                                                     <v-col cols="6" md="4">
                                                         <v-text-field dense outlined label="Alrura Uterina"
                                                             v-model="form.Gestante.AlturaUterina" hide-details="auto"
-                                                            suffix=""></v-text-field>
+                                                             type="number"></v-text-field>
                                                     </v-col>
                                                     <v-col cols="12" sm="4">
                                                         <v-autocomplete dense outlined :items="meta.gradosEncajamiento"

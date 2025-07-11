@@ -286,6 +286,32 @@ class NotaEnfermeriaController extends Controller
             return response()->json(['msms' => 'error', 'message' => 'Error: ' . $e->getMessage()]);
         }
     }
+    public function updatenotadatossubjetivossnull($id, Request $request)
+    {
+        $campo = $request->input('campo');
+        $detalle = $request->input('DatosObjetivos'); // o cualquier otro campo que necesites actualizar
+        // $detalle = $request->input('DatosObjetivos'); // o cualquier otro campo que necesites actualizar
+        try {
+            $affectedRows = NotaEnfermeria::where('IdNota', $id)->update([$campo => $detalle, 'FechaCierre' => null]);
+            if ($affectedRows > 0) {
+                $msm = '';
+                switch ($campo) {
+                    case 'DatosSubjetivos':
+                    case 'DatosObjetivos':
+                        $msm = 'Registro Exitoso';
+                        break;
+                    default:
+                        $msm = 'Registro Exitoso';
+                        break;
+                }
+                return response()->json(['success' => true, 'message' => $msm]);
+            } else {
+                return response()->json(['error' => true, 'message' => 'Ocurrió un error al actualizar, inténtelo más tarde']);
+            }
+        } catch (\Exception $e) {
+            return response()->json(['error' => true, 'message' => 'Ocurrió un error al actualizar, inténtelo más tarde', 'details' => $e->getMessage()]);
+        }
+    }
 
     public function saveupdateEnfNotasIntervencion(Request $request)
     {
@@ -702,6 +728,27 @@ class NotaEnfermeriaController extends Controller
         $objetivos->save();
     }
 
+    // public function report(Request $request, NotaEnfermeria $reporteEnfermeria)
+    // {
+    //     $reporteEnfermeria->load(
+    //         'anamnesis',
+    //         'objetivos',
+    //         'empleados',
+    //     );
+    //     // $reporteAnestesiologo->load('programacion.reporteCirujano.reporteCirujanoDiagnosticos', 'anestesiologoProcedimientos', 'tipoAnestesia', 'cirujanos', 'anestesiologos', 'enfermeras', 'tecnicos', 'notasQuirurgicas');
+    //     $view = view('obstetricia::reports.solicitudInsumo.nota', compact('reporteEnfermeria'))->render();
+    //     if ($request->format == 'html') return $view;
+    //     $pdf = \App::make('snappy.pdf.wrapper');
+    //     $pdf->setOption('margin-top', '30mm');
+    //     $pdf->setOption('margin-left', '15mm');
+    //     $pdf->setOption('margin-right', '15mm');
+    //     $pdf->setOption('margin-bottom', '30mm');
+    //     //$pdf->setOption('footer-left', $reporteAnestesiologo->programacion->atencion->MedicoEgreso->Empleado->ApellidosNombres);
+    //     $pdf->setOption('footer-html', view('obstetricia::reports.solicitudInsumo.footer-enfermeria', compact('reporteEnfermeria'))->render());
+    //     $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
+    //     $pdf->loadHTML($view);
+    //     return $pdf->inline();
+    // }
     public function report(Request $request, NotaEnfermeria $reporteEnfermeria)
     {
         $reporteEnfermeria->load(
@@ -710,7 +757,7 @@ class NotaEnfermeriaController extends Controller
             'empleados',
         );
         // $reporteAnestesiologo->load('programacion.reporteCirujano.reporteCirujanoDiagnosticos', 'anestesiologoProcedimientos', 'tipoAnestesia', 'cirujanos', 'anestesiologos', 'enfermeras', 'tecnicos', 'notasQuirurgicas');
-        $view = view('obstetricia::reports.solicitudInsumo.nota', compact('reporteEnfermeria'))->render();
+        $view = view('obstetricia::reports.solicitudInsumo.notaObstetricia', compact('reporteEnfermeria'))->render();
         if ($request->format == 'html') return $view;
         $pdf = \App::make('snappy.pdf.wrapper');
         $pdf->setOption('margin-top', '30mm');
