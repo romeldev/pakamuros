@@ -153,7 +153,7 @@ class FarmMovimientoDetalle extends ModelSIGH
         $farmMovDet->Precio                 = $data['Precio'];
         $farmMovDet->PrecioSaldo            = $data['Precio'];
         $farmMovDet->PrecioIngresado        = $data['Precio'];
-        $farmMovDet->Total                  = $data['Total'];
+        $farmMovDet->Total                  = $data['Precio'] * $data['Cantidad'];
         $farmMovDet->RegistroSanitario      = $data['RegistroSanitario'];
         $farmMovDet->DocumentoNumero        = needle($data)->DocumentoNumero;
         $farmMovDet->Item                   = $data['Item'];
