@@ -27,7 +27,7 @@ class MovIngreso extends FarmMovimiento
         }
         $currentDate = Carbon::now()->format('d-m-Y H:i:s');
         $concepto = $this->tipoConcepto;
-        $porcentajeUtilidades = $concepto->AplicaUtilidades ? Parametro::findKey('FARMACIA.PorcentajeUtilidades') : 0;
+        $porcentajeUtilidades = $concepto->AplicaUtilidades ? (float)Parametro::findKey('FARMACIA.PorcentajeUtilidades') : 0;
         $lnItem = 1;
         $newMovDetalles = collect([]);
         foreach ($detalles as $key => $detalle) {
