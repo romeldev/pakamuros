@@ -16,10 +16,9 @@ class AddPrecioSaldoToFarmMovimientoDetalleTable extends Migration
     {
         //add raw column type money to farmMovimientoDetalle table nullable
         DB::connection('sigh')->statement('ALTER TABLE farmMovimientoDetalle ADD PrecioLote MONEY NULL');
-        DB::connection('sigh')->statement('ALTER TABLE farmMovimientoDetalle ADD PrecioIngresado MONEY NULL');
-        DB::connection('sigh')->table('farmMovimientoDetalle')->update(['PrecioLote' => DB::raw('Precio'), 'PrecioIngresado' => DB::raw('Precio')]);
+        DB::connection('sigh')->statement('ALTER TABLE farmMovimientoDetalle ADD PrecioCompraLote MONEY NULL');
+        DB::connection('sigh')->table('farmMovimientoDetalle')->update(['PrecioLote' => DB::raw('Precio'), 'PrecioCompraLote' => DB::raw('Precio')]);
         DB::connection('sigh')->statement('ALTER TABLE farmMovimientoDetalle ALTER COLUMN PrecioLote MONEY NOT NULL');
-        DB::connection('sigh')->statement('ALTER TABLE farmMovimientoDetalle ALTER COLUMN PrecioIngresado MONEY NOT NULL');
     }
 
     /**
@@ -31,7 +30,7 @@ class AddPrecioSaldoToFarmMovimientoDetalleTable extends Migration
     {
         //remove column PrecioLote from farmMovimientoDetalle table
         Schema::connection('sigh')->table('farmMovimientoDetalle', function (Blueprint $table) {
-            $table->dropColumn(['PrecioLote', 'PrecioIngresado']);
+            $table->dropColumn(['PrecioLote', 'PrecioCompraLote']);
         });
     }
 }

@@ -296,7 +296,6 @@ class DocumentController extends Controller
                 $farmMovDet->idProducto             = $detalle['IdProducto'];
                 $farmMovDet->Precio                 = $precio;
                 $farmMovDet->PrecioLote             = $saldo->Precio;
-                $farmMovDet->PrecioIngresado        = $detalle['Precio'];
                 $farmMovDet->Lote                   = $saldo->Lote;
                 $farmMovDet->FechaVencimiento       = $fechaVenc;
                 $farmMovDet->IdTipoSalidaBienInsumo = $saldo->IdTipoSalidaBienInsumo;

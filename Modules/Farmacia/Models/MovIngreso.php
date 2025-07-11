@@ -36,6 +36,7 @@ class MovIngreso extends FarmMovimiento
             $detalle['FechaMovimiento'] = $currentDate;
             $detalle['Item'] = $lnItem;
             if ($porcentajeUtilidades > 0) {
+                $detalle['PrecioCompraLote'] = $detalle['Precio'];
                 $detalle['Precio'] = $detalle['Precio'] * (1 + ($porcentajeUtilidades / 100));
             }
             $farmMovDet = FarmMovimientoDetalle::storeIngreso($detalle);
