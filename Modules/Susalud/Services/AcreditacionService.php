@@ -222,7 +222,8 @@ class AcreditacionService
             "noIpress" => $ipress->DE_IPRESSCOMERC,
             "nuAutorizacion" => $acreditacion->NRO_AUTORIZACION,
             "imgSusalud" => "http://192.168.27.20/build/img/susalud/susalud.png",
-            "imgIafas" => "https://desarrollo11.sis.gob.pe/Content/Contenedor/Imagenes/LogoInstitucion.png",
+            "imgPersona" => "http://192.168.27.20/build/img/susalud/sombra.png",
+            "imgIafas" => "http://192.168.27.20/build/img/susalud/iafas/{$iafa->CO_IAFASCODE}.png",
 
             // DATOS DE PACIENTE
             "nuAsegurado" => $bean['coAfPaciente'] ?? '',

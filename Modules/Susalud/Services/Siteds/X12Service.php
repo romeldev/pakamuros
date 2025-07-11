@@ -19,7 +19,7 @@ class X12Service
 
     private function loadBin()
     {
-        $this->baseUrl = 'http://localhost:9090/api/cli';
+        $this->baseUrl = 'http://localhost:9090/api/susalud/x12';
     }
 
     public function exec(string $action, string $txn, array $data): array

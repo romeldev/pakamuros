@@ -11,7 +11,14 @@
                     color="susalud"
                     dark
                 >
-                    <v-app-bar-nav-icon></v-app-bar-nav-icon>
+                    <!-- <v-app-bar-nav-icon></v-app-bar-nav-icon> -->
+                    <v-avatar size="36" class="mr-2">
+                        <img
+                            src="/build/img/susalud/logo.png"
+                            alt="SUSALUD"
+                        >
+                    </v-avatar>
+
                     <v-toolbar-title>{{ title }}</v-toolbar-title>
                     <v-spacer></v-spacer>
 

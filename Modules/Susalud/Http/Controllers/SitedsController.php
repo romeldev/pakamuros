@@ -54,12 +54,14 @@ class SitedsController extends Controller
 
     public function registraLog(RegistraLogRequest $request, RegistraLogService $service)
     {
-        return $service->send($request);
+        $data = $service->send($request->toArray());
+        return response()->json(['data' => $data]);
     }
 
     public function consultaCatalogos(Request $request, ConsultaCatalogosService $service)
     {
-        return $service->send($request);
+        $data = $service->send($request);
+        return response()->json(['data' => $data]);
     }
 
     

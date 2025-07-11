@@ -6,8 +6,6 @@ use Carbon\Carbon;
 use Modules\Susalud\Models\Transaction;
 use Modules\Susalud\Services\CatalogoService;
 use Modules\Susalud\Services\HydrateService;
-use PhpParser\Node\Stmt\TryCatch;
-
 abstract class TransactionService
 {
     protected X12Service $x12Service;
@@ -93,6 +91,15 @@ abstract class TransactionService
 
     abstract protected function extractDataResponse(string $body): array;
 
+    public function fetch(string $endpoint, string $soapAction, string $xmlBody)
+    {
+        return $this->soapService->send(
+            $endpoint,
+            $soapAction,
+            $xmlBody
+        );
+    }
+
     public function send(array $payload, bool $hydrate = false) : array
     {
         $this->payload = $payload;
@@ -106,12 +113,18 @@ abstract class TransactionService
             $this->setXmlRequest($xmlRequest);
 
             $this->setAttemptAt(now());
-    
-            $response = $this->soapService->send(
+
+            $response = $this->fetch(
                 $this->getSoapEndpoint(),
                 $this->getSoapAction(),
-                $this->getXmlRequest(),
+                $this->getXmlRequest()
             );
+    
+            // $response = $this->soapService->send(
+            //     $this->getSoapEndpoint(),
+            //     $this->getSoapAction(),
+            //     $this->getXmlRequest(),
+            // );
     
             if($response->failed()) {
                 throw new \RuntimeException("HTTP request failed: " . $response->status() . ' ' . $response->body());
@@ -119,7 +132,7 @@ abstract class TransactionService
     
             $xmlResponse = $response->body();
             $this->setXmlResponse($xmlResponse);
-    
+
             $data = $this->extractDataResponse($this->getXmlResponse());
     
             if (count($data) === 0) {
@@ -131,7 +144,7 @@ abstract class TransactionService
                 $errorMessage = $this->codeExceptionService->findByCode($coError);
                 throw new \RuntimeException($errorMessage);
             }
-    
+
             $beanRequest = $this->buildBeanResponse($data);
     
             if($this->hydrate) {

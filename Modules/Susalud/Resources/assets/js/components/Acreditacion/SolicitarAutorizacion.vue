@@ -8,10 +8,12 @@
         <v-card :loading="loading">
             <v-card-title>
                 <v-icon color="susalud" left>{{ icon }}</v-icon>
+
+                
+
                 <span>{{ title }}</span>
                 <v-spacer></v-spacer>
 
-                <v-btn @click="onConsultaCodigoAsegurado" small>consulta codigo</v-btn>
                 <v-btn icon @click="close()">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
@@ -37,8 +39,8 @@
                 </v-row>
             </v-card-text>
             <v-card-actions>
-                <v-btn @click="goReport" v-if="idAcreditacion">
-                    <v-icon color="red" dark>mdi-file-pdf-box</v-icon>
+                <v-btn @click="goReport" v-if="!!idAcreditacion">
+                    <v-icon color="red" dark left>mdi-file-pdf-box</v-icon>
                     Reporte
                 </v-btn>
                 
@@ -147,8 +149,6 @@ export default {
                 const {data} = await axios.post('/susalud/siteds/solicita-autorizacion', solicitud)
                 this.nuAutorizacion = data.data.nuAutorizacion
                 this.idAcreditacion = data.data.idAcreditacion
-
-                console.warn('idAcreditacion:', this.idAcreditacion)
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {

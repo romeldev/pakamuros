@@ -256006,22 +256006,21 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               data = _yield$axios$post2.data;
               _this3.nuAutorizacion = data.data.nuAutorizacion;
               _this3.idAcreditacion = data.data.idAcreditacion;
-              console.warn('idAcreditacion:', _this3.idAcreditacion);
-              _context4.next = 15;
+              _context4.next = 14;
               break;
-            case 12:
-              _context4.prev = 12;
+            case 11:
+              _context4.prev = 11;
               _context4.t0 = _context4["catch"](1);
               _this3.$toast('error', _context4.t0.message);
-            case 15:
-              _context4.prev = 15;
+            case 14:
+              _context4.prev = 14;
               _this3.saving = false;
-              return _context4.finish(15);
-            case 18:
+              return _context4.finish(14);
+            case 17:
             case "end":
               return _context4.stop();
           }
-        }, _callee4, null, [[1, 12, 15, 18]]);
+        }, _callee4, null, [[1, 11, 14, 17]]);
       }))();
     },
     goReport: function goReport() {
@@ -477896,7 +477895,17 @@ var render = function render() {
       color: "susalud",
       dark: ""
     }
-  }, [_c("v-app-bar-nav-icon"), _vm._v(" "), _c("v-toolbar-title", [_vm._v(_vm._s(_vm.title))]), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
+  }, [_c("v-avatar", {
+    staticClass: "mr-2",
+    attrs: {
+      size: "36"
+    }
+  }, [_c("img", {
+    attrs: {
+      src: "/build/img/susalud/logo.png",
+      alt: "SUSALUD"
+    }
+  })]), _vm._v(" "), _c("v-toolbar-title", [_vm._v(_vm._s(_vm.title))]), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
     attrs: {
       icon: ""
     },
@@ -478618,13 +478627,6 @@ var render = function render() {
     }
   }, [_vm._v(_vm._s(_vm.icon))]), _vm._v(" "), _c("span", [_vm._v(_vm._s(_vm.title))]), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
     attrs: {
-      small: ""
-    },
-    on: {
-      click: _vm.onConsultaCodigoAsegurado
-    }
-  }, [_vm._v("consulta codigo")]), _vm._v(" "), _c("v-btn", {
-    attrs: {
       icon: ""
     },
     on: {
@@ -478686,14 +478688,15 @@ var render = function render() {
     attrs: {
       items: ((_vm$codigo = _vm.codigo) === null || _vm$codigo === void 0 ? void 0 : _vm$codigo.detalles) || []
     }
-  })], 1)], 1)], 1), _vm._v(" "), _c("v-card-actions", [_vm.idAcreditacion ? _c("v-btn", {
+  })], 1)], 1)], 1), _vm._v(" "), _c("v-card-actions", [!!_vm.idAcreditacion ? _c("v-btn", {
     on: {
       click: _vm.goReport
     }
   }, [_c("v-icon", {
     attrs: {
       color: "red",
-      dark: ""
+      dark: "",
+      left: ""
     }
   }, [_vm._v("mdi-file-pdf-box")]), _vm._v("\n                Reporte\n            ")], 1) : _vm._e(), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
     staticClass: "susalud",

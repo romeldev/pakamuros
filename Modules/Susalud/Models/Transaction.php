@@ -19,6 +19,9 @@ class Transaction extends ModelSusalud {
     const CODE_271_SOL_AUT = '271_SOL_AUT';
     const CODE_977_RES_AUT = '977_RES_AUT';
 
+    const CODE_271_LOGACRE_INSERT = '271_LOGACRE_INSERT';
+    const CODE_271_LOG_ACRE_INSERT = '271_LOG_ACRE_INSERT';
+
     protected $fillable = [
         'REQ_CODE',
         'REQ_BEAN',
