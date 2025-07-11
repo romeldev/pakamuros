@@ -32,11 +32,6 @@ class AtencionController extends Controller
                 });
             })
 
-
-
-
-
-
             ->when($request->IdTipoServicio, function ($query) use ($request) {
                 $query->where('IdTipoServicio', $request->IdTipoServicio);
             }, function ($query) {

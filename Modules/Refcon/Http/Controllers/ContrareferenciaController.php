@@ -24,6 +24,7 @@ class ContrareferenciaController extends Controller
         $data = Contrareferencia::query()
             ->with([
                 'Atencion.Cuenta',
+                'Atencion.Paciente',
                 'IpressDestino',
                 'SolicitudPaciente',
                 'ResponsableSolicitud',
@@ -40,7 +41,7 @@ class ContrareferenciaController extends Controller
                 });
             })
             ->when($request->BuscarPor=='NumeroHistoria' && $request->BuscarTexto, function($query) use ($request){
-                $query->whereHas('Paciente', function($query) use ($request){
+                $query->whereHas('Atencion.Paciente', function($query) use ($request){
                     $query->where('NroHistoria', $request->BuscarTexto);
                 });
             })
