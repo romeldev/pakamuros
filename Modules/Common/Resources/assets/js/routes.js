@@ -199,6 +199,18 @@ export default [
          path: "/spa/common/upsigh",
          name: "common.upsigh",
          component: require('./views/upsigh.vue').default,
+     },
+     // Agrupaciones de servicios
+     {
+         path: "/spa/common/agrupaciones",
+         name: "common.agrupaciones",
+         component: require('./views/agrupaciones.vue').default,
+     },
+     // Servicios TUA
+     {
+         path: "/spa/common/serviciostua",
+         name: "common.serviciostua",
+         component: require('./views/serviciostua.vue').default,
      }
 
 ];

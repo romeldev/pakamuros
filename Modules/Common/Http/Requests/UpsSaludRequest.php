@@ -25,7 +25,7 @@ class UpsSaludRequest extends FormRequest
 
         return [
         'Denominacion' => 'required|string|max:100|unique:sigh.ServicioCatalogo,Denominacion,' . $id . ',IdServicioCatalogo',
-        'CodigoSuSalud' => 'required|string|min:2|max:10|unique:sigh.ServicioCatalogo,CodigoSuSalud,' . $id . ',IdServicioCatalogo',
+        'CodigoSuSalud' => 'required|string|min:2|max:10|regex:/^\d+$/|unique:sigh.ServicioCatalogo,CodigoSuSalud,' . $id . ',IdServicioCatalogo', //regex:/^\d+$/ para validar solo dígitos
         'Servicio' => 'required|string',
     ];
     }

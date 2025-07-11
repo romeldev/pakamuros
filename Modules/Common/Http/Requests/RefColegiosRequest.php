@@ -27,7 +27,7 @@ class RefColegiosRequest extends FormRequest
 
         return [
             'Descripcion' => 'required|string|max:100|unique:RefColegios,Descripcion,' . $id . ',Codigo',
-            'Codigo' => 'required|max:10|unique:RefColegios,Codigo,' . $id . ',Codigo',
+            'Codigo' => 'required|string|max:10|regex:/^\d+$/|unique:RefColegios,Codigo,' . $id . ',Codigo', // regex:/^\d+$/ para validar solo digitos
     ];
     }
 }

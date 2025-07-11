@@ -85,7 +85,7 @@
 export default {
     data() {
         return {
-            icon: 'mdi-medication-outline',
+            icon: 'mdi-shield-plus-outline',
             title: 'UPS SU SALUD',
             apiResource: '/common/upssalud',
             dialog: false,

@@ -67,7 +67,7 @@
 export default {
     data() {
         return {
-            icon: 'mdi-medication-outline',
+            icon: 'mdi-town-hall',
             title: 'REF COLEGIOS',
             apiResource: '/common/refcolegios',
             dialog: false,
@@ -83,8 +83,8 @@ export default {
             loadingMeta: false,
             loadedMeta: false,
 
-            };
-        },
+        };
+    },
 
         computed: {
             readonly() {

@@ -68,8 +68,8 @@
 export default {
     data() {
         return {
-            icon: 'mdi-medication-outline',
-            title: 'REF COLEGIOS',
+            icon: 'mdi-history',
+            title: 'HIS COLEGIOS',
             apiResource: '/common/hiscolegios',
             dialog: false,
             saving: false,

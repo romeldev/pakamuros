@@ -78,7 +78,7 @@
                     @change="getData()"
                 ></v-select>
             </v-col>
-            <v-col cols="12" sm="2" md="2" lg="2">
+            <v-col cols="12" sm="10" md="10" lg="10">
                 <v-pagination
                 v-model="page"
                 :length="pageCount"
@@ -162,5 +162,7 @@ export default {
         },
     }
 };
+//fuciona para obtener la fecha 
+
 </script>
 

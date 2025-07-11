@@ -23,7 +23,7 @@ class HisColegioRequest extends FormRequest
 
         return [
             'Descripcion' => 'required|string|max:100|unique:HisColegios,Descripcion,' . $id . ',IdColegio',
-            'CodigoRefcon' => 'required|max:10|unique:HisColegios,CodigoRefcon,' . $id . ',IdColegio',
+            'CodigoRefcon' => 'required|max:10|regex:/^\d+$/|unique:HisColegios,CodigoRefcon,' . $id . ',IdColegio', // regex:/^\d+$/ para validar solo dígitos
     ];
     }
 

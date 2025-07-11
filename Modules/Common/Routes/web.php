@@ -252,4 +252,9 @@ Route::prefix('common')->group(function() {
     Route::apiResource('/upsigh','UpsSighController')
     ->parameters(['upsigh', 'upsigh']);
 
+    Route::apiResource('/agrupaciones','AgrupacionesController')
+    ->parameters(['agrupacione' => 'agrupacione']);
+
+    Route::apiResource('/serviciostua','ServicioTuaController')
+        ->parameters(['serviciostua' => 'serviciostua']);
 });

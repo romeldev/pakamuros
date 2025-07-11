@@ -4,6 +4,20 @@ export default {
     clave: "KG",
     title: "General",
     items: [
+        //servicios tua
+        {
+            icon: "mdi-hospital-box-outline",
+            title: "Servicios TUA",
+            to: { name: "common.serviciostua" },
+            clave: "Especialidades",
+        },
+        // Agrupaciones de servicios
+        {
+            icon: "mdi-group",
+            title: "Agrupaciones",
+            to: {name: "common.agrupaciones"},
+            clave: "Especialidades"
+        },
         // ref colegios
         {
             icon: "mdi-town-hall",
@@ -27,7 +41,7 @@ export default {
          },
           //ups salud
         {
-            icon: "mdi-needle",
+            icon: "mdi-shield-plus-outline",
             title: "UPS Su Salud",
             to: { name: "common.upssalud" },
             clave: "Especialidades",

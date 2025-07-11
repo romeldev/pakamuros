@@ -50,7 +50,6 @@
                                             <v-btn icon small
                                                 v-bind="attrs"
                                                 v-on="on"
-                                                v-if="$canItem('Servicios', 'Consultar') || $canItem('Servicios', 'Modificar') || $canItem('Servicios', 'Eliminar')"
                                             >
                                                 <v-icon small>mdi-cog</v-icon>
                                             </v-btn>
@@ -107,7 +106,7 @@
   export default {
     data() {
     return {
-        icon: 'mdi-medication-outline',
+        icon: 'mdi-shield-plus-outline',
         title: 'UPS SU SALUD',
         apiResource: '/common/upssalud', //referencia a mi Routes/web.php
         loading: false,
