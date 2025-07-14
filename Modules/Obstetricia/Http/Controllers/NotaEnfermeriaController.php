@@ -566,81 +566,165 @@ class NotaEnfermeriaController extends Controller
         return response()->json($data);
     }
 
+    // public function saveAnamnesis(Request $request)
+    // {
+    //     //condicionMaterna===0  --->Paciente Gestante
+    //     //condicionMaterna===1  --->Paciente PUERPERA
+    //     //condicionMaterna===2  --->Paciente no Gestante
+    //     $condicionMaterna = $request->condicionMaterna;
+    //     $anamnesis =   Anamnesis::where('IdNota', $request->IdNota)->first();
+    //     // $anamnesis = NotaEnfermeria::where('IdNota', $request->IdNota)->first();
+    //     if (!$anamnesis) {
+    //         $anamnesis = new Anamnesis();
+    //         $anamnesis->IdNota = $request->IdNota;
+    //     }
+    //     if ($condicionMaterna === 0) {
+    //         $data = $request->Gestante;
+    //         $anamnesis->AlergiaMedicamentos = $data['AlergiaMedicamentos'];
+    //         $anamnesis->AntecedentesObstetricosImportantes = $data['AntecedentesObstetricosImportantes'];
+    //         $anamnesis->AntecedentesPatologicos = $data['AntecedentesPatologicos'];
+    //         $anamnesis->EdadGestacionalDias = $data['EdadGestacionalDias'];
+    //         $anamnesis->EdadGestacionalSemanas = $data['EdadGestacionalSemanas'];
+    //         $anamnesis->Establecimiento = $data['Establecimiento'];
+    //         // $anamnesis->FechaProbableParto = $data['FechaProbableParto'];
+    //         // $anamnesis->FechaUltimaMenstruacion = $data['FechaUltimaMenstruacion'];
+    //         $anamnesis->FechaUltimaMenstruacion = Carbon::parse($data['FechaUltimaMenstruacion'])->format('d-m-Y');
+    //         $anamnesis->FechaProbableParto = Carbon::parse($data['FechaProbableParto'])->format('d-m-Y');
+    //         $anamnesis->MotivoIngreso = $data['MotivoIngreso'];
+    //         $anamnesis->NroAPN = $data['NroAPN'];
+    //         $anamnesis->NroCesareas = $data['NroCesareas'];
+    //         $anamnesis->NroPartos = $data['NroPartos'];
+    //         $anamnesis->G = $data['G'];
+    //         $anamnesis->Paridad = $data['Paridad'];
+    //         $anamnesis->condicionMaterna = $condicionMaterna;
+    //     }
+    //     if ($condicionMaterna === 1) {
+    //         $data = $request->Puerpera;
+    //         $anamnesis->AlergiaMedicamentos = $data['AlergiaMedicamentos'];
+    //         $anamnesis->AntecedentesObstetricosImportantes = $data['AntecedentesObstetricosImportantes'];
+    //         $anamnesis->AntecedentesPatologicos = $data['AntecedentesPatologicos'];
+    //         // $anamnesis->Cesarea = $data['Cesarea'];
+    //         $anamnesis->Dismenorrea = $data['Dismenorrea'];
+    //         $anamnesis->Dispareunia = $data['Dispareunia'];
+    //         $anamnesis->EvolucionObstetrica = $data['EvolucionObstetrica'];
+    //         $anamnesis->NroCesareas = $data['NroCesareas'];
+    //       //  $anamnesis->FechaUltimaParto = $data['FechaUltimaParto'];
+    //         $anamnesis->FechaUltimaParto =Carbon::parse($data['FechaUltimaParto'])->format('d-m-Y');
+    //         $anamnesis->DescripcionPAP = $data['DescripcionPAP'];
+    //         // $anamnesis->FUP = $data['FUP'];
+    //         $anamnesis->G = $data['G'];
+    //         $anamnesis->Menarquia = $data['Menarquia'];
+    //     //    $anamnesis->PAP = $data['PAP'];
+    //         $anamnesis->PAP = Carbon::parse($data['PAP'])->format('d-m-Y');
+    //         $anamnesis->Paridad = $data['Paridad'];
+    //         $anamnesis->RC = $data['RC'];
+    //         $anamnesis->condicionMaterna = $condicionMaterna;
+    //     }
+
+    //     if ($condicionMaterna === 2) {
+    //         $data = $request->NoGestante;
+    //         $anamnesis->AlergiaMedicamentos = $data['AlergiaMedicamentos'];
+    //         //   $anamnesis->Cesarea = $data['Cesarea'];
+    //         $anamnesis->Dismenorrea = $data['Dismenorrea'];
+    //         $anamnesis->Dispareunia = $data['Dispareunia'];
+    //         //   $anamnesis->FUR = $data['FUR'];
+    //         $anamnesis->G = $data['G'];
+    //         $anamnesis->Menarquia = $data['Menarquia'];
+    //        // $anamnesis->PAP = $data['PAP'];
+    //         $anamnesis->PAP = Carbon::parse($data['PAP'])->format('d-m-Y');
+    //         $anamnesis->Paridad = $data['Paridad'];
+    //         $anamnesis->RC = $data['RC'];
+    //         $anamnesis->EvolucionObstetrica = $data['EvolucionObstetrica'];
+    //         $anamnesis->AntecedentesObstetricosImportantes = $data['AntecedentesObstetricosImportantes'];
+    //         $anamnesis->AntecedentesPatologicos = $data['AntecedentesPatologicos'];
+    //         $anamnesis->FechaUltimaMenstruacion = Carbon::parse($data['FechaUltimaMenstruacion'])->format('d-m-Y');
+    //         $anamnesis->NroCesareas = $data['NroCesareas'];
+    //         $anamnesis->DescripcionPAP = $data['DescripcionPAP'];
+    //         $anamnesis->condicionMaterna = $condicionMaterna;
+    //     }
+    //     $anamnesis->save();
+    // }
     public function saveAnamnesis(Request $request)
     {
-        //condicionMaterna===0  --->Paciente Gestante
-        //condicionMaterna===1  --->Paciente PUERPERA
-        //condicionMaterna===2  --->Paciente no Gestante
-        $condicionMaterna = $request->condicionMaterna;
-        $anamnesis =   Anamnesis::where('IdNota', $request->IdNota)->first();
-        // $anamnesis = NotaEnfermeria::where('IdNota', $request->IdNota)->first();
-        if (!$anamnesis) {
-            $anamnesis = new Anamnesis();
-            $anamnesis->IdNota = $request->IdNota;
-        }
-        if ($condicionMaterna === 0) {
-            $data = $request->Gestante;
-            $anamnesis->AlergiaMedicamentos = $data['AlergiaMedicamentos'];
-            $anamnesis->AntecedentesObstetricosImportantes = $data['AntecedentesObstetricosImportantes'];
-            $anamnesis->AntecedentesPatologicos = $data['AntecedentesPatologicos'];
-            $anamnesis->EdadGestacionalDias = $data['EdadGestacionalDias'];
-            $anamnesis->EdadGestacionalSemanas = $data['EdadGestacionalSemanas'];
-            $anamnesis->Establecimiento = $data['Establecimiento'];
-            // $anamnesis->FechaProbableParto = $data['FechaProbableParto'];
-            // $anamnesis->FechaUltimaMenstruacion = $data['FechaUltimaMenstruacion'];
-            $anamnesis->FechaUltimaMenstruacion = Carbon::parse($data['FechaUltimaMenstruacion'])->format('d-m-Y');
-            $anamnesis->FechaProbableParto = Carbon::parse($data['FechaProbableParto'])->format('d-m-Y');
-            $anamnesis->MotivoIngreso = $data['MotivoIngreso'];
-            $anamnesis->NroAPN = $data['NroAPN'];
-            $anamnesis->NroCesareas = $data['NroCesareas'];
-            $anamnesis->NroPartos = $data['NroPartos'];
-            $anamnesis->G = $data['G'];
-            $anamnesis->Paridad = $data['Paridad'];
-            $anamnesis->condicionMaterna = $condicionMaterna;
-        }
-        if ($condicionMaterna === 1) {
-            $data = $request->Puerpera;
-            $anamnesis->AlergiaMedicamentos = $data['AlergiaMedicamentos'];
-            $anamnesis->AntecedentesObstetricosImportantes = $data['AntecedentesObstetricosImportantes'];
-            $anamnesis->AntecedentesPatologicos = $data['AntecedentesPatologicos'];
-            // $anamnesis->Cesarea = $data['Cesarea'];
-            $anamnesis->Dismenorrea = $data['Dismenorrea'];
-            $anamnesis->Dispareunia = $data['Dispareunia'];
-            $anamnesis->EvolucionObstetrica = $data['EvolucionObstetrica'];
-            $anamnesis->NroCesareas = $data['NroCesareas'];
-            $anamnesis->FechaUltimaParto = $data['FechaUltimaParto'];
-            $anamnesis->DescripcionPAP = $data['DescripcionPAP'];
-            // $anamnesis->FUP = $data['FUP'];
-            $anamnesis->G = $data['G'];
-            $anamnesis->Menarquia = $data['Menarquia'];
-            $anamnesis->PAP = $data['PAP'];
-            $anamnesis->Paridad = $data['Paridad'];
-            $anamnesis->RC = $data['RC'];
-            $anamnesis->condicionMaterna = $condicionMaterna;
-        }
+        DB::beginTransaction();
+        try {
+            $condicionMaterna = $request->condicionMaterna;
+            $anamnesis = Anamnesis::where('IdNota', $request->IdNota)->first();
 
-        if ($condicionMaterna === 2) {
-            $data = $request->NoGestante;
-            $anamnesis->AlergiaMedicamentos = $data['AlergiaMedicamentos'];
-            //   $anamnesis->Cesarea = $data['Cesarea'];
-            $anamnesis->Dismenorrea = $data['Dismenorrea'];
-            $anamnesis->Dispareunia = $data['Dispareunia'];
-            //   $anamnesis->FUR = $data['FUR'];
-            $anamnesis->G = $data['G'];
-            $anamnesis->Menarquia = $data['Menarquia'];
-            $anamnesis->PAP = $data['PAP'];
-            $anamnesis->Paridad = $data['Paridad'];
-            $anamnesis->RC = $data['RC'];
-            $anamnesis->EvolucionObstetrica = $data['EvolucionObstetrica'];
-            $anamnesis->AntecedentesObstetricosImportantes = $data['AntecedentesObstetricosImportantes'];
-            $anamnesis->AntecedentesPatologicos = $data['AntecedentesPatologicos'];
-            $anamnesis->FechaUltimaMenstruacion = Carbon::parse($data['FechaUltimaMenstruacion'])->format('d-m-Y');
-            $anamnesis->NroCesareas = $data['NroCesareas'];
-            $anamnesis->DescripcionPAP = $data['DescripcionPAP'];
-            $anamnesis->condicionMaterna = $condicionMaterna;
+            if (!$anamnesis) {
+                $anamnesis = new Anamnesis();
+                $anamnesis->IdNota = $request->IdNota;
+            }
+
+            if ($condicionMaterna === 0) {
+                $data = $request->Gestante;
+                $anamnesis->AlergiaMedicamentos = $data['AlergiaMedicamentos'];
+                $anamnesis->AntecedentesObstetricosImportantes = $data['AntecedentesObstetricosImportantes'];
+                $anamnesis->AntecedentesPatologicos = $data['AntecedentesPatologicos'];
+                $anamnesis->EdadGestacionalDias = $data['EdadGestacionalDias'];
+                $anamnesis->EdadGestacionalSemanas = $data['EdadGestacionalSemanas'];
+                $anamnesis->Establecimiento = $data['Establecimiento'];
+                $anamnesis->FechaUltimaMenstruacion = Carbon::parse($data['FechaUltimaMenstruacion'])->format('Y-m-d');
+                $anamnesis->FechaProbableParto = Carbon::parse($data['FechaProbableParto'])->format('Y-m-d');
+                $anamnesis->MotivoIngreso = $data['MotivoIngreso'];
+                $anamnesis->NroAPN = $data['NroAPN'];
+                $anamnesis->NroCesareas = $data['NroCesareas'];
+                $anamnesis->NroPartos = $data['NroPartos'];
+                $anamnesis->G = $data['G'];
+                $anamnesis->Paridad = $data['Paridad'];
+                $anamnesis->condicionMaterna = $condicionMaterna;
+            }
+
+            if ($condicionMaterna === 1) {
+                $data = $request->Puerpera;
+                $anamnesis->AlergiaMedicamentos = $data['AlergiaMedicamentos'];
+                $anamnesis->AntecedentesObstetricosImportantes = $data['AntecedentesObstetricosImportantes'];
+                $anamnesis->AntecedentesPatologicos = $data['AntecedentesPatologicos'];
+                $anamnesis->Dismenorrea = $data['Dismenorrea'];
+                $anamnesis->Dispareunia = $data['Dispareunia'];
+                $anamnesis->EvolucionObstetrica = $data['EvolucionObstetrica'];
+                $anamnesis->NroCesareas = $data['NroCesareas'];
+                $anamnesis->FechaUltimaParto = Carbon::parse($data['FechaUltimaParto'])->format('Y-m-d');
+                $anamnesis->DescripcionPAP = $data['DescripcionPAP'];
+                $anamnesis->G = $data['G'];
+                $anamnesis->Menarquia = $data['Menarquia'];
+                $anamnesis->PAP = Carbon::parse($data['PAP'])->format('Y-m-d');
+                $anamnesis->Paridad = $data['Paridad'];
+                $anamnesis->RC = $data['RC'];
+                $anamnesis->condicionMaterna = $condicionMaterna;
+            }
+
+            if ($condicionMaterna === 2) {
+                $data = $request->NoGestante;
+                $anamnesis->AlergiaMedicamentos = $data['AlergiaMedicamentos'];
+                $anamnesis->Dismenorrea = $data['Dismenorrea'];
+                $anamnesis->Dispareunia = $data['Dispareunia'];
+                $anamnesis->G = $data['G'];
+                $anamnesis->Menarquia = $data['Menarquia'];
+                $anamnesis->PAP = Carbon::parse($data['PAP'])->format('Y-m-d');
+                $anamnesis->Paridad = $data['Paridad'];
+                $anamnesis->RC = $data['RC'];
+                $anamnesis->EvolucionObstetrica = $data['EvolucionObstetrica'];
+                $anamnesis->AntecedentesObstetricosImportantes = $data['AntecedentesObstetricosImportantes'];
+                $anamnesis->AntecedentesPatologicos = $data['AntecedentesPatologicos'];
+                $anamnesis->FechaUltimaMenstruacion = Carbon::parse($data['FechaUltimaMenstruacion'])->format('Y-m-d');
+                $anamnesis->NroCesareas = $data['NroCesareas'];
+                $anamnesis->DescripcionPAP = $data['DescripcionPAP'];
+                $anamnesis->condicionMaterna = $condicionMaterna;
+            }
+
+            $anamnesis->save();
+            DB::commit();
+            return response()->json($anamnesis, 200);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return response()->json([
+                'error' => $e->getMessage()
+            ], 500);
         }
-        $anamnesis->save();
     }
+
+
 
     public function saveObjetivos(Request $request)
     {
@@ -727,6 +811,102 @@ class NotaEnfermeriaController extends Controller
 
         $objetivos->save();
     }
+    // public function saveObjetivos(Request $request)
+    // {
+    //     DB::beginTransaction();
+    //     try {
+    //         $condicionMaterna = $request->condicionMaterna;
+    //         $objetivos = Objetivos::where('IdNota', $request->IdNota)->first();
+
+    //         if (!$objetivos) {
+    //             $objetivos = new Objetivos();
+    //             $objetivos->IdNota = $request->IdNota;
+    //         }
+
+    //         if ($condicionMaterna === 0) {
+    //             $data = $request->Gestante;
+    //             $objetivos->EstadoGeneral = $data['EstadoGeneral'];
+    //             $objetivos->PielMucosas = $data['PielMucosas'];
+    //             $objetivos->Mamas = $data['Mamas'];
+    //             $objetivos->Abdomen = $data['Abdomen'];
+    //             $objetivos->AlturaUterina = $data['AlturaUterina'];
+    //             $objetivos->IdGradoEncajamiento = $data['IdGradoEncajamiento'];
+    //             $objetivos->PF = $data['PF'];
+    //             $objetivos->SPP = $data['SPP'];
+    //             $objetivos->FCF = $data['FCF'];
+    //             $objetivos->MF = $data['MF'];
+    //             $objetivos->TonoUterino = $data['TonoUterino'];
+    //             $objetivos->DU = $data['DU'];
+    //             $objetivos->GenitalesExternos = $data['GenitalesExternos'];
+    //             $objetivos->Vagina = $data['Vagina'];
+    //             $objetivos->Cervix = $data['Cervix'];
+    //             $objetivos->Tamaño = $data['Tamaño'];
+    //             $objetivos->Posicion = $data['Posicion'];
+    //             $objetivos->Orificios = $data['Orificios'];
+    //             $objetivos->Consistencia = $data['Consistencia'];
+    //             $objetivos->Dilatacion = $data['Dilatacion'];
+    //             $objetivos->Borramiento = $data['Borramiento'];
+    //             $objetivos->AlturaP = $data['AlturaP'];
+    //             $objetivos->MembranasO = $data['MembranasO'];
+    //             $objetivos->VariedadP = $data['VariedadP'];
+    //             $objetivos->PerdidaTM = $data['PerdidaTM'];
+    //             $objetivos->PerdidaSV = $data['PerdidaSV'];
+    //             $objetivos->ProlapsoCU = $data['ProlapsoCU'];
+    //             $objetivos->IdLiquido = $data['IdLiquido'];
+    //             $objetivos->Color = $data['Color'];
+    //             $objetivos->IdOlor = $data['IdOlor'];
+    //             $objetivos->IdExtremidades = $data['IdExtremidades'];
+    //             $objetivos->Edema = $data['Edema'];
+    //             $objetivos->condicionMaterna = $condicionMaterna;
+    //         }
+
+    //         if ($condicionMaterna === 1) {
+    //             $data = $request->Puerpera;
+    //             $objetivos->EstadoGeneral = $data['EstadoGeneral'];
+    //             $objetivos->PielMucosas = $data['PielMucosas'];
+    //             $objetivos->Mamas = $data['Mamas'];
+    //             $objetivos->Abdomen = $data['Abdomen'];
+    //             $objetivos->Utero = $data['Utero'];
+    //             $objetivos->HeridaOperatoria = $data['HeridaOperatoria'];
+    //             $objetivos->GenitalesExternos = $data['GenitalesExternos'];
+    //             $objetivos->IdExtremidades = $data['IdExtremidades'];
+    //             $objetivos->Edema = $data['Edema'];
+    //             $objetivos->condicionMaterna = $condicionMaterna;
+    //         }
+
+    //         if ($condicionMaterna === 2) {
+    //             $data = $request->NoGestante;
+    //             $objetivos->EstadoGeneral = $data['EstadoGeneral'];
+    //             $objetivos->PielMucosas = $data['PielMucosas'];
+    //             $objetivos->Mamas = $data['Mamas'];
+    //             $objetivos->Abdomen = $data['Abdomen'];
+    //             $objetivos->GenitalesExternos = $data['GenitalesExternos'];
+    //             $objetivos->Vagina = $data['Vagina'];
+    //             $objetivos->Cervix = $data['Cervix'];
+    //             $objetivos->IdExtremidades = $data['IdExtremidades'];
+    //             $objetivos->Observaciones = $data['Observaciones'];
+    //             $objetivos->Edema = $data['Edema'];
+    //             $objetivos->condicionMaterna = $condicionMaterna;
+    //         }
+
+    //         $objetivos->save();
+
+    //         // Guardar los fetos si vienen en el request (solo en Gestante)
+    //         if ($condicionMaterna === 0 && !empty($data['Fetos'])) {
+    //             $objetivos->saveFetos($data['Fetos']);
+    //         }
+
+    //         DB::commit();
+    //         return response()->json($objetivos, 200);
+    //     } catch (\Exception $e) {
+    //         DB::rollBack();
+    //         return response()->json([
+    //             'error' => $e->getMessage()
+    //         ], 500);
+    //     }
+    // }
+
+
 
     // public function report(Request $request, NotaEnfermeria $reporteEnfermeria)
     // {
