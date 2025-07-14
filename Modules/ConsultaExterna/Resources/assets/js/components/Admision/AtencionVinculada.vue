@@ -40,8 +40,8 @@
                                 hide-details="auto"
                                 :error="form.errors.has('IdRecetaV')"
                                 :error-messages="form.errors.get('IdRecetaV')"
-                                type="number"
-                                min="1"
+                                @keypress="onlyNumber($event)"
+                                maxlength="10"
                                 :disabled="disabled || form.OrdenExterna || tieneProcedimientos"
                                 @keyup.enter="buscarReceta('validar')"
                             >
@@ -265,7 +265,16 @@ export default {
     },
 
     methods:{
+        onlyNumber(event) {
+            const charCode = event.which ? event.which : event.keyCode;
 
+            // Permitir números (0-9) y guion (-)
+            if (
+                (charCode < 48 || charCode > 57) // no es número
+            ) {
+                event.preventDefault();
+            }
+        },
         changeDiagnostico(data) {
 
             let dx = {

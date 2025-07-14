@@ -510,8 +510,9 @@ class Admision extends Atencion
 
     public function saveDiagnosticos($diagnosticos, $receta){
 
+        $sincronizaLab = $this->servicioIngreso->SincronizaLab == 1;
         // si es receta si punto de carga es Patología Clínica ID=2 agrega diagnostico Z01.7
-        if ($receta && $receta->IdPuntoCarga == 2) {
+        if ($receta && $receta->IdPuntoCarga == 2 || $sincronizaLab) {
             AtencionDiagnostico::create([
                 'IdAtencion'        =>$this->IdAtencion,
                 'IdClasificacionDx' => 1,
