@@ -54,6 +54,8 @@ class Anamnesis extends ModelBase {
         'IdNota' => 'integer',
         'FechaUltimaMenstruacion' => 'datetime',
         'FechaUltimaParto' => 'datetime',
+        'FechaProbableParto' =>'datetime',
+        'PAP' =>'datetime',
     ];
        public function nota()
     {

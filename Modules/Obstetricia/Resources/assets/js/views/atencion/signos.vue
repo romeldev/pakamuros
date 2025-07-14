@@ -98,10 +98,11 @@ export default {
 
         _estancias(){
             if(this.emerHosp){
-                //this.estanciasCopy.push(...this.emerHosp.Estancias.filter( item => !estancias.includes(item)))
+                //this.estanciasCopy.push(...this.emerHosp.Estancias.filter( item => !estancias.includes(item))) TieneSignosObs
                 this.estanciasX.sort((a, b) => b.IdEstancia - a.IdEstancia || b.Secuencia - a.Secuencia)
             }
-            return this.estanciasX.filter(estancia => estancia.TieneSignos > 0)
+          //  return this.estanciasX.filter(estancia => estancia.TieneSignos > 0)
+            return this.estanciasX.filter(estancia => estancia.TieneSignosObs > 0)
         }
     },
 
@@ -115,8 +116,9 @@ export default {
         submited(event){
             const estancia = this.estanciasX.find(estancia => estancia.IdEstancia == event.item.IdEstancia)
             if(event.action == 'create'){
-                estancia.TieneSignos = estancia.TieneSignos + 1
-            }else  estancia.TieneSignos = estancia.TieneSignos - 1
+               // estancia.TieneSignos = estancia.TieneSignos + 1
+                estancia.TieneSignosObs = estancia.TieneSignosObs + 1
+            }else  estancia.TieneSignosObs = estancia.TieneSignosObs - 1
 
             const index = this.estanciasX.findIndex(x => x.IdEstancia == estancia.IdEstancia)
             if(index >= 0) this.estanciasX.splice(index, 1, estancia)
