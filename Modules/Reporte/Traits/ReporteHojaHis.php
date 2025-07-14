@@ -71,7 +71,7 @@ trait ReporteHojaHis
         $fechaFin = Carbon::parse($fecha.' '.$this->HoraFin);
 
         $hisAtenciones = $this->HisAtenciones;
-        $view = view('his::reports.his.index', compact('hisAtenciones', 'params', 'servicio', 'medico', 'fechaInicio', 'fechaFin','incuyeTriaje'));
+        $view = view('reporte::hoja-his.index', compact('hisAtenciones', 'params', 'servicio', 'medico', 'fechaInicio', 'fechaFin','incuyeTriaje'));
          
 
         $pdf = mpdfclass(['margin_top' => 5, 'margin_bottom' => 5], false);

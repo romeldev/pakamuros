@@ -14,8 +14,7 @@ class HisResource extends JsonResource
      * @return array
      */
     public function toArray($request)
-    {   
-       
+    {
         return [
             'Id'                => $this->Id,
             'IdAtencion'        => $this->IdAtencion,
