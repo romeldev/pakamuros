@@ -3,8 +3,8 @@
         <v-card-subtitle class="d-flex py-2">
             <v-icon left small>{{icon}}</v-icon>
             {{ title }}
-            <v-btn x-small rounded class="primary ml-3" depressed @click="openBuscarSmi" v-if="!readonly">
-                <v-icon small>mdi-plus</v-icon>&nbsp;Nueva
+            <v-btn x-small icon class="ml-1" @click="openBuscarSmi" v-if="!readonly">
+                <v-icon color="primary" size="20">mdi-plus</v-icon>
             </v-btn>
         </v-card-subtitle>
 

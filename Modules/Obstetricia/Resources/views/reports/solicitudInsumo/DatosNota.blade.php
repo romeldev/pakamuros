@@ -52,9 +52,13 @@
                 </tr>
                 <tr>
                     <td class="items-desc" style="text-align: center;" colspan="3">
-                        {{ $anamnesis->FechaUltimaMenstruacion ?? '' }}</td>
+                        {{-- {{ $anamnesis->FechaUltimaMenstruacion ?? '' }} --}}
+                         {{ \Carbon\Carbon::parse($anamnesis->FechaUltimaMenstruacion)->format('Y-m-d') }}
+                    </td>
                     <td class="items-desc" style="text-align: center;" colspan="4">
-                        {{ $anamnesis->FechaProbableParto ?? '' }}</td>
+                        {{-- {{ $anamnesis->FechaProbableParto ?? '' }} --}}
+                          {{ \Carbon\Carbon::parse($anamnesis->FechaProbableParto)->format('Y-m-d') }}
+                    </td>
                     <td class="items-desc" style="text-align: center;" colspan="1">
                         {{ $anamnesis->EdadGestacionalSemanas ?? '' }}</td>
                     <td class="items-desc" style="text-align: center;">{{ $anamnesis->EdadGestacionalDias ?? '' }}</td>
@@ -112,8 +116,10 @@
                     <th class="datos-generales">Dispareunia</th>
                 </tr>
                 <tr>
+                    {{-- <td class="items-desc" style="text-align: center;" colspan="3">{{ $anamnesis->FechaUltimaParto }}</td> --}}
                     <td class="items-desc" style="text-align: center;" colspan="3">
-                        {{ $anamnesis->FechaUltimaParto }}</td>
+                        {{ \Carbon\Carbon::parse($anamnesis->FechaUltimaParto)->format('Y-m-d') }}
+                    </td>
                     <td class="items-desc" style="text-align: center;" colspan="4">{{ $anamnesis->G ?? '' }}</td>
                     <td class="items-desc" style="text-align: center;" colspan="1">{{ $anamnesis->Paridad ?? '' }}
                     </td>
@@ -138,7 +144,8 @@
                     <td class="items-desc" style="text-align: center;" colspan="4">
                         {{ $anamnesis->AlergiaMedicamentos ?? '' }}
                     </td>
-                    <td class="items-desc" style="text-align: center;" colspan="1">{{ $anamnesis->PAP ?? '' }}
+                    <td class="items-desc" style="text-align: center;" colspan="1">        
+                        {{ \Carbon\Carbon::parse($anamnesis->PAP)->format('Y-m-d') }}
                     </td>
                     <td class="items-desc" style="text-align: center;">{{ $anamnesis->DescripcionPAP ?? '' }}</td>
                     <td class="items-desc" style="text-align: center;">{{ $anamnesis->EvolucionObstetrica ?? '' }}
@@ -165,7 +172,9 @@
                     <th class="datos-generales">Dispareunia</th>
                 </tr>
                 <tr>
-                    <td class="items-desc" style="text-align: center;" colspan="3"> </td>
+                    <td class="items-desc" style="text-align: center;" colspan="3"> 
+                     {{ \Carbon\Carbon::parse($anamnesis->FechaUltimaMenstruacion)->format('Y-m-d') }}
+                    </td>
                     <td class="items-desc" style="text-align: center;" colspan="4">{{ $anamnesis->Gesta ?? '' }}
                     </td>
                     <td class="items-desc" style="text-align: center;" colspan="1">
@@ -191,7 +200,9 @@
                     <td class="items-desc" style="text-align: center;" colspan="4">
                         {{ $anamnesis->AlergiaMedicamentos ?? '' }}
                     </td>
-                    <td class="items-desc" style="text-align: center;" colspan="1">{{ $anamnesis->PAP ?? '' }}
+                    <td class="items-desc" style="text-align: center;" colspan="1">
+                        {{-- {{ $anamnesis->PAP ?? '' }} --}}
+                             {{ \Carbon\Carbon::parse($anamnesis->PAP)->format('Y-m-d') }}
                     </td>
                     <td class="items-desc" style="text-align: center;">{{ $anamnesis->DescripcionPAP ?? '' }}</td>
                     <td class="items-desc" style="text-align: center;">{{ $anamnesis->EvolucionObstetrica ?? '' }}
@@ -209,95 +220,95 @@
     @include('obstetricia::reports.solicitudInsumo.DatosObjetivo')
     <br>
     <table>
-    <tr>
-        <th class="datos-generales">FECHA</th>
-        <th class="datos-generales">HORA</th>
-        <th class="datos-generales"colspan="4" ></th>
-    </tr>
-   
-    <tr>
-        <th class="items-desc" ></th>
-        <th class="items-desc" ></th>
-        <th class="items-desc" colspan="4" >A (ANÁLISIS - DIAGNÓSTICOS DE OBSTETRICIA)</th>
-    </tr>
-
-    @foreach ($reporteEnfermeria->notasDiagnosticos as $item)
-        @php
-            [$fechaRegistro, $horaRegistro] = explode(' ', $item->FechaRegistro);
-        @endphp
+        <tr>
+            <th class="datos-generales">FECHA</th>
+            <th class="datos-generales">HORA</th>
+            <th class="datos-generales"colspan="4"></th>
+        </tr>
 
         <tr>
-            <td class="fecha">-</td>
-            <td class="hora">-</td>
-            <td class="items-desc" colspan="4">{{ $loop->iteration }}.- {{ $item->Descripcion }}</td>
+            <th class="items-desc"></th>
+            <th class="items-desc"></th>
+            <th class="items-desc" colspan="4">A (ANÁLISIS - DIAGNÓSTICOS DE OBSTETRICIA)</th>
         </tr>
-    @endforeach
-    <tr>
-        <th class="items-desc" ></th>
-        <th class="items-desc" ></th>
-        <th class="items-desc" colspan="4" >P (PLAN DE CUIDADOS)</th>
-    </tr>
-    @foreach ($reporteEnfermeria->notasPlanes as $item)
-        @php
-            [$fechaRegistro, $horaRegistro] = explode(' ', $item->FechaRegistro);
-        @endphp
 
+        @foreach ($reporteEnfermeria->notasDiagnosticos as $item)
+            @php
+                [$fechaRegistro, $horaRegistro] = explode(' ', $item->FechaRegistro);
+            @endphp
+
+            <tr>
+                <td class="fecha">-</td>
+                <td class="hora">-</td>
+                <td class="items-desc" colspan="4">{{ $loop->iteration }}.- {{ $item->Descripcion }}</td>
+            </tr>
+        @endforeach
         <tr>
-            <td class="fecha">-</td>
-            <td class="hora">-</td>
-            <td class="items-desc" colspan="4">{{ $loop->iteration }}.- {{ $item->Descripcion }}</td>
+            <th class="items-desc"></th>
+            <th class="items-desc"></th>
+            <th class="items-desc" colspan="4">P (PLAN DE CUIDADOS)</th>
         </tr>
-    @endforeach
+        @foreach ($reporteEnfermeria->notasPlanes as $item)
+            @php
+                [$fechaRegistro, $horaRegistro] = explode(' ', $item->FechaRegistro);
+            @endphp
 
-    @php
-    // Ordenar las intervenciones por FechaRegistro y HoraRegistro
-    $intervencionesOrdenadas = $reporteEnfermeria->notasIntervencion->sortBy(function($item) {
-        return strtotime($item->FechaRegistro);
-    });
-    @endphp
-    <tr>
-        <th class="items-desc" ></th>
-        <th class="items-desc" ></th>
-        <th class="items-desc"colspan="4" >I (INTERVENCIONES)</th>
-    </tr>
-    {{-- @foreach ($notaenfermeria->notasIntervencion as $item) --}}
-    @foreach ($intervencionesOrdenadas as $item)
-        @php
-            [$fechaRegistro, $horaRegistro] = explode(' ', $item->FechaRegistro);
-            $horaRegistro = substr($horaRegistro, 0, 5);
-        @endphp
+            <tr>
+                <td class="fecha">-</td>
+                <td class="hora">-</td>
+                <td class="items-desc" colspan="4">{{ $loop->iteration }}.- {{ $item->Descripcion }}</td>
+            </tr>
+        @endforeach
 
-        <tr>
-            <td class="fecha">{{ $fechaRegistro }}</td>
-            <td class="hora">{{ $horaRegistro }}</td>
-            <td class="items-desc" colspan="4">{{ $loop->iteration }}.- {{ $item->Descripcion }}</td>
-        </tr>
-    @endforeach
         @php
-        // Ordenar las intervenciones por FechaRegistro y HoraRegistro
-        $intervencionesOrdenadas = $reporteEnfermeria->notasEvaluacion->sortBy(function($item) {
-            return strtotime($item->FechaRegistro);
-        });
-    @endphp
-    <tr>
-        <th class="items-desc"></th>
-        <th class="items-desc" ></th>
-        <th class="items-desc" colspan="4" >E (EVALUACIÓN DE LAS INTERVENCIONES
-            EJECUTADAS)</th>
-    </tr>
-    {{-- @foreach ($notaenfermeria->notasEvaluacion as $item) --}}
-    @foreach ($intervencionesOrdenadas as $item)
-        @php
-            [$fechaRegistro, $horaRegistro] = explode(' ', $item->FechaRegistro);
-            $horaRegistro = substr($horaRegistro, 0, 5);
+            // Ordenar las intervenciones por FechaRegistro y HoraRegistro
+            $intervencionesOrdenadas = $reporteEnfermeria->notasIntervencion->sortBy(function ($item) {
+                return strtotime($item->FechaRegistro);
+            });
         @endphp
         <tr>
-            <td class="fecha">{{ $fechaRegistro }}</td>
-            <td class="hora">{{ $horaRegistro }}</td>
-            <td class="items-desc" colspan="4">{{ $loop->iteration }}.- {{ $item->Descripcion }}</td>
+            <th class="items-desc"></th>
+            <th class="items-desc"></th>
+            <th class="items-desc"colspan="4">I (INTERVENCIONES)</th>
         </tr>
-    @endforeach
-</table>
+        {{-- @foreach ($notaenfermeria->notasIntervencion as $item) --}}
+        @foreach ($intervencionesOrdenadas as $item)
+            @php
+                [$fechaRegistro, $horaRegistro] = explode(' ', $item->FechaRegistro);
+                $horaRegistro = substr($horaRegistro, 0, 5);
+            @endphp
+
+            <tr>
+                <td class="fecha">{{ $fechaRegistro }}</td>
+                <td class="hora">{{ $horaRegistro }}</td>
+                <td class="items-desc" colspan="4">{{ $loop->iteration }}.- {{ $item->Descripcion }}</td>
+            </tr>
+        @endforeach
+        @php
+            // Ordenar las intervenciones por FechaRegistro y HoraRegistro
+            $intervencionesOrdenadas = $reporteEnfermeria->notasEvaluacion->sortBy(function ($item) {
+                return strtotime($item->FechaRegistro);
+            });
+        @endphp
+        <tr>
+            <th class="items-desc"></th>
+            <th class="items-desc"></th>
+            <th class="items-desc" colspan="4">E (EVALUACIÓN DE LAS INTERVENCIONES
+                EJECUTADAS)</th>
+        </tr>
+        {{-- @foreach ($notaenfermeria->notasEvaluacion as $item) --}}
+        @foreach ($intervencionesOrdenadas as $item)
+            @php
+                [$fechaRegistro, $horaRegistro] = explode(' ', $item->FechaRegistro);
+                $horaRegistro = substr($horaRegistro, 0, 5);
+            @endphp
+            <tr>
+                <td class="fecha">{{ $fechaRegistro }}</td>
+                <td class="hora">{{ $horaRegistro }}</td>
+                <td class="items-desc" colspan="4">{{ $loop->iteration }}.- {{ $item->Descripcion }}</td>
+            </tr>
+        @endforeach
+    </table>
 
 
 </body>
