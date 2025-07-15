@@ -57,6 +57,18 @@
                         :readonly="readMode"
                     ></v-text-field>
                 </v-col>
+
+                <v-col cols="12" sm="6" md="2">
+                    <v-text-field dense outlined
+                        type="date"
+                        readonly
+                        label="Fecha Resultado Hb"
+                        v-model="form.FechaUltimoResultadoHb"
+                        hide-details="auto"
+                        :error="form.errors.has('FechaUltimoResultadoHb')"
+                        :error-messages="form.errors.get('FechaUltimoResultadoHb')"
+                    ></v-text-field>
+                </v-col>
             </v-row>
         </v-card-text>
     </v-card>

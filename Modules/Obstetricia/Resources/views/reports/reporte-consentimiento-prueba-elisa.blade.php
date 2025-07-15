@@ -82,8 +82,8 @@
     <tr>
         <td>
             <p>
-                Yo, <strong class="cqx_csnmt_dotted">{{ $datos->Paciente->ApellidosNombres }}</strong> de 
-                <strong class="cqx_csnmt_dotted">{{ $datos->EdadText }}</strong> de edad, habiendo recibido consejería e 
+                Yo, <strong class="cqx_csnmt_dotted">{{ $datos->Paciente->ApellidosNombres }}</strong> &nbsp;de&nbsp; 
+                <strong class="cqx_csnmt_dotted">{{ $datos->EdadText }}</strong> &nbsp;de&nbsp; edad, habiendo recibido consejería e 
                 información del VIH, la prueba de ELISA/PRUEBA RÁPIDA, en pleno uso de mis facultades mentales, autorizo que 
                 se me tome la muestra de sangre para el despistaje de VIH y SIDA, me comprometo a regresar para recibir 
                 la consejería Post-Test y mis resultados.

@@ -242,6 +242,9 @@ export default {
                 IdTipoCondicionAlServicio: null,
                 IdTipoCondicionALEstab: null,
 
+                FechaUltimoResultadoHb:null,
+                IdPrueba:null,
+
                 NumeroAfiliacion: null,
                 EstadoRegistro: null,
                 IdUps: null,
@@ -407,10 +410,10 @@ export default {
         fillItem(data){
             data.FechaNacimiento = this.$moment(data.FechaNacimiento).format('YYYY-MM-DD')
             data.FechaIngreso = this.$moment(data.FechaIngreso).format('YYYY-MM-DD')
-            //data.FechaIngreso = this.$moment(data.FechaIngreso).format('YYYY-MM-DDTHH:mm')
             data.PersonalAtiende.FechaNacimiento = this.$moment(data.PersonalAtiende.FechaNacimiento).format('YYYY-MM-DD')
             data.PersonalRegistra.FechaNacimiento = this.$moment(data.PersonalRegistra.FechaNacimiento).format('YYYY-MM-DD')
-            data.FechaUltimaRegla = this.$moment(data.FechaUltimaRegla).format('YYYY-MM-DD')
+            data.FechaUltimaRegla = data.FechaUltimaRegla ? this.$moment(data.FechaUltimaRegla).format('YYYY-MM-DD') : null  
+            data.FechaUltimoResultadoHb =  data.FechaUltimoResultadoHb ? this.$moment(data.FechaUltimoResultadoHb).format('YYYY-MM-DD') : null         
             this.form.fill(data)
         },
 
