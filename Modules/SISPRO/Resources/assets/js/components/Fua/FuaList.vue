@@ -17,7 +17,7 @@
         <v-divider class="ma-0"></v-divider>
         <v-card-text >
             <v-row dense>
-                <v-col cols="12" sm="6" md="5">
+                <v-col cols="12" sm="6" md="5" lg="4">
                     <v-text-field dense outlined
                         type="search" clearable
                         label="Buscar filtro"
@@ -43,10 +43,10 @@
                         </template>
                     </v-text-field>
                 </v-col>
-                <v-col cols="12" sm="6" md="4">
+                <v-col cols="12" sm="6" md="4" lg="3">
                     <CBuscadorEmpleado @selected="selected" :label="'Digitador'" />
                 </v-col>
-                <v-col cols="12" sm="6" md="3">
+                <v-col cols="12" sm="6" md="3" lg="3">
                     <v-autocomplete dense outlined clearable
                         :items="meta.mServicios"
                         label="Servicio"
@@ -58,8 +58,8 @@
                     ></v-autocomplete>
                 </v-col>
                 <!-- Estado -->
-                <v-col cols="12" sm="6" md="3">
-                    <v-select dense outlined multiple
+                <v-col cols="12" sm="6" md="3" lg="2">
+                    <v-autocomplete dense outlined multiple
                         :items="meta.fuaEstados"
                         label="Estado"
                         clearable
@@ -68,7 +68,7 @@
                         :error="form.errors.has('Estado')"
                         :error-messages="form.errors.get('Estado')"
                         @keyup.enter="getData()"
-                    ></v-select>
+                    ></v-autocomplete>
                 </v-col>
 
                 <!-- Desde -->

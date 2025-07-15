@@ -46,7 +46,7 @@
                                                                 label="Fecha Última Menstruación"
                                                                 v-model="form.Gestante.FechaUltimaMenstruacion"
                                                                 hide-details="auto" type="date" :disabled="disabled"
-                                                                :readonly="readonly">
+                                                                :readonly="readonly" clearable>
                                                                 <template #append>
                                                                     <CalcGestacional ref="calcGestacional"
                                                                         @submit="saveCalcGestacional"
@@ -57,48 +57,48 @@
 
                                                         <v-col cols="12" sm="6" md="3">
                                                             <v-text-field dense outlined type="date"
-                                                                v-model="form.Gestante.FechaProbableParto" label="FPP:"
-                                                                hide-details="auto"></v-text-field>
+                                                                v-model="form.Gestante.FechaProbableParto" label="Fecha Probable Parto:"
+                                                                hide-details="auto" clearable></v-text-field>
                                                         </v-col>
                                                         <v-col cols="12" sm="6" md="3">
                                                             <v-text-field dense outlined label="Gesta:"
                                                                 v-model="form.Gestante.G" hide-details="auto"
-                                                                type="number" />
+                                                                type="number" clearable />
                                                         </v-col>
                                                         <v-col cols="12" sm="6" md="3">
                                                             <v-text-field dense outlined label="Paridad:"
                                                                 v-model="form.Gestante.Paridad" placeholder="000/000"
-                                                                hide-details="auto" type="number" />
+                                                                hide-details="auto" type="number"  clearable/>
                                                         </v-col>
                                                     </v-row>
                                                     <v-row>
                                                         <v-col cols="12" sm="6" md="3">
                                                             <v-text-field dense outlined
                                                                 v-model="form.Gestante.EdadGestacionalSemanas"
-                                                                label="Edad Gest. Semanas:" hide-details="auto" />
+                                                                label="Edad Gest. Semanas:" hide-details="auto" clearable  type="number"/>
                                                         </v-col>
                                                         <v-col cols="12" sm="6" md="3">
                                                             <v-text-field dense outlined label="Edad Gest. Días:"
                                                                 v-model="form.Gestante.EdadGestacionalDias"
-                                                                hide-details="auto" />
+                                                                hide-details="auto"  clearable  type="number"/>
                                                         </v-col>
                                                         <v-col cols="12" sm="6" md="3">
                                                             <v-text-field dense outlined label="N° Partos:"
-                                                                hide-details="auto" v-model="form.Gestante.NroPartos" />
+                                                                hide-details="auto" v-model="form.Gestante.NroPartos" clearable />
                                                         </v-col>
                                                         <v-col cols="12" sm="6" md="3">
                                                             <v-text-field dense outlined label="N° Cesareas:"
                                                                 v-model="form.Gestante.NroCesareas"
-                                                                hide-details="auto" />
+                                                                hide-details="auto"  clearable/>
                                                         </v-col>
                                                         <v-col cols="12" sm="6" md="6">
-                                                            <v-text-field dense outlined label="N° A.P.N:"
-                                                                v-model="form.Gestante.NroAPN" hide-details="auto" />
+                                                            <v-text-field dense outlined label="N° Atención Pre Natal:"
+                                                                v-model="form.Gestante.NroAPN" hide-details="auto" clearable />
                                                         </v-col>
                                                         <v-col cols="12" sm="6" md="6">
                                                             <v-text-field dense outlined
                                                                 v-model="form.Gestante.Establecimiento"
-                                                                label="Establecimiento de salud:" hide-details="auto" />
+                                                                label="Establecimiento de salud:" hide-details="auto" clearable />
                                                         </v-col>
                                                     </v-row>
                                                     <v-row>
@@ -106,25 +106,25 @@
                                                             <v-textarea dense outlined rows="3"
                                                                 label="Motivo de ingreso:"
                                                                 v-model="form.Gestante.MotivoIngreso"
-                                                                hide-details="auto"></v-textarea>
+                                                                hide-details="auto" clearable></v-textarea>
                                                         </v-col>
                                                         <v-col cols="12" sm="6" md="6">
                                                             <v-textarea dense outlined rows="3"
                                                                 v-model="form.Gestante.AntecedentesObstetricosImportantes"
                                                                 label="Antecedentes obstetricos importantes:"
-                                                                hide-details="auto"></v-textarea>
+                                                                hide-details="auto" clearable></v-textarea>
                                                         </v-col>
                                                         <v-col cols="12" sm="6" md="6">
                                                             <v-textarea dense outlined rows="3"
                                                                 v-model="form.Gestante.AlergiaMedicamentos"
                                                                 label="Alergias a medicamentos:"
-                                                                hide-details="auto"></v-textarea>
+                                                                hide-details="auto" clearable></v-textarea>
                                                         </v-col>
                                                         <v-col cols="12" sm="6" md="6">
                                                             <v-textarea dense outlined rows="3"
                                                                 label="Antecedentes patológicos:"
                                                                 v-model="form.Gestante.AntecedentesPatologicos"
-                                                                hide-details="auto"></v-textarea>
+                                                                hide-details="auto" clearable></v-textarea>
                                                         </v-col>
                                                     </v-row>
                                                 </v-row>
@@ -136,23 +136,23 @@
                                                 <v-row dense>
                                                     <v-row>
                                                         <v-col cols="12" sm="6" md="4">
-                                                            <v-text-field dense outlined label="F.U.P:"
-                                                                v-model="form.Puerpera.FechaUltimaParto" hide-details="auto"
-                                                                 type="date" />
+                                                            <v-text-field dense outlined label="Fecha Último Parto:"
+                                                                v-model="form.Puerpera.FechaUltimaParto"
+                                                                hide-details="auto" type="date" clearable />
                                                         </v-col>
                                                         <v-col cols="12" sm="6" md="2">
-                                                            <v-text-field dense outlined label="G:"
-                                                                v-model="form.Puerpera.G" hide-details="auto" />
+                                                            <v-text-field dense outlined label="Gesta:"
+                                                                v-model="form.Puerpera.G" hide-details="auto" clearable />
                                                         </v-col>
                                                         <v-col cols="12" sm="6" md="3">
                                                             <v-text-field dense outlined label="Paridad:"
                                                                 v-model="form.Puerpera.Paridad" placeholder="000/000"
-                                                                hide-details="auto" />
+                                                                hide-details="auto"  clearable/>
                                                         </v-col>
                                                         <v-col cols="12" sm="6" md="3">
                                                             <v-text-field dense outlined label="Cesarea:"
-                                                                v-model="form.Puerpera.NroCesareas" placeholder="000/000"
-                                                                hide-details="auto" />
+                                                                v-model="form.Puerpera.NroCesareas"
+                                                                placeholder="000/000" hide-details="auto" clearable />
                                                         </v-col>
 
                                                     </v-row>
@@ -160,39 +160,39 @@
                                                         <v-col cols="12" sm="6" md="2">
                                                             <v-text-field dense outlined label="Menarquia:"
                                                                 v-model="form.Puerpera.Menarquia" placeholder="000/000"
-                                                                hide-details="auto" />
+                                                                hide-details="auto" clearable />
                                                         </v-col>
-                                                        <v-col cols="12" sm="6" md="2">
-                                                            <v-text-field dense outlined label="RC:"
-                                                                v-model="form.Puerpera.RC" hide-details="auto"
-                                                                suffix="días" />
+                                                        <v-col cols="12" sm="6" md="3">
+                                                            <v-text-field dense outlined label="Régimen Catamenial:"
+                                                                v-model="form.Puerpera.RC" hide-details="auto" clearable
+                                                                 />
                                                         </v-col>
 
 
                                                         <v-col cols="12" sm="6" md="2">
                                                             <v-text-field dense outlined label="Dispareunia:"
                                                                 v-model="form.Puerpera.Dispareunia"
-                                                                hide-details="auto" />
+                                                                hide-details="auto" clearable />
                                                         </v-col>
                                                         <v-col cols="12" sm="6" md="2">
                                                             <v-text-field dense outlined label="Dismenorrea:"
                                                                 v-model="form.Puerpera.Dismenorrea"
-                                                                hide-details="auto" />
+                                                                hide-details="auto" clearable />
                                                         </v-col>
-                                                        <v-col cols="12" sm="6" md="4">
+                                                        <v-col cols="12" sm="6" md="3">
                                                             <v-text-field dense outlined
                                                                 v-model="form.Puerpera.AlergiaMedicamentos"
-                                                                label="Alergia a medicamentos:" hide-details="auto" />
+                                                                label="Alergia a medicamentos:" hide-details="auto" clearable />
                                                         </v-col>
                                                         <v-col cols="12" sm="6" md="6">
-                                                            <v-text-field dense outlined  type="date"
-                                                                v-model="form.Puerpera.PAP" label="P.A.P:"
-                                                                hide-details="auto"></v-text-field>
+                                                            <v-text-field dense outlined type="date"
+                                                                v-model="form.Puerpera.PAP" label="Papanicolaou:"
+                                                                hide-details="auto" clearable></v-text-field>
                                                         </v-col>
                                                         <v-col cols="12" sm="6" md="6">
-                                                            <v-text-field dense outlined label="Descripción P.A.P:"
+                                                            <v-text-field dense outlined label="Descripción Papanicolaou:"
                                                                 v-model="form.Puerpera.DescripcionPAP"
-                                                                hide-details="auto" />
+                                                                hide-details="auto"  clearable/>
                                                         </v-col>
                                                     </v-row>
 
@@ -201,19 +201,19 @@
                                                             <v-textarea dense outlined rows="3"
                                                                 v-model="form.Puerpera.EvolucionObstetrica"
                                                                 label="Evolución obstetrica:"
-                                                                hide-details="auto"></v-textarea>
+                                                                hide-details="auto" clearable></v-textarea>
                                                         </v-col>
                                                         <v-col cols="12" sm="6" md="6">
                                                             <v-textarea dense outlined rows="3"
                                                                 label="Antecedentes obstetricos importamtes:"
                                                                 v-model="form.Puerpera.AntecedentesObstetricosImportantes"
-                                                                hide-details="auto"></v-textarea>
+                                                                hide-details="auto" clearable></v-textarea>
                                                         </v-col>
                                                         <v-col cols="12" sm="12" md="12">
                                                             <v-textarea dense outlined rows="3"
                                                                 label="Antecedentes patológicos:"
                                                                 v-model="form.Puerpera.AntecedentesPatologicos"
-                                                                hide-details="auto"></v-textarea>
+                                                                hide-details="auto" clearable></v-textarea>
                                                         </v-col>
 
                                                     </v-row>
@@ -226,63 +226,62 @@
                                             <v-card-text v-if="selectedTab === 'PACIENTE NO GESTANTE'">
                                                 <v-row dense>
                                                     <v-row>
-                                                        <v-col cols="12" sm="6" md="2">
-                                                            <v-text-field dense outlined label="F.U.R:"
-                                                                v-model="form.NoGestante.FechaUltimaMenstruacion" hide-details="auto" 
-                                                                 type="date"/>
-                                                        </v-col>
-                                                        <v-col cols="12" sm="6" md="2">
-                                                            <v-text-field dense outlined label="G:"
-                                                                v-model="form.NoGestante.G" hide-details="auto" />
-                                                        </v-col>
                                                         <v-col cols="12" sm="6" md="3">
+                                                            <v-text-field dense outlined label="Fecha Última Menstruación:"
+                                                                v-model="form.NoGestante.FechaUltimaMenstruacion"
+                                                                hide-details="auto" type="date" clearable />
+                                                        </v-col>
+                                                        <v-col cols="12" sm="6" md="2">
+                                                            <v-text-field dense outlined label="Gesta:"
+                                                                v-model="form.NoGestante.G" hide-details="auto" clearable />
+                                                        </v-col>
+                                                        <v-col cols="12" sm="6" md="2">
                                                             <v-text-field dense outlined label="Paridad:"
                                                                 v-model="form.NoGestante.Paridad" placeholder="000/000"
-                                                                hide-details="auto" />
+                                                                hide-details="auto" clearable />
                                                         </v-col>
                                                         <v-col cols="12" sm="6" md="3">
                                                             <v-text-field dense outlined label="Cesarea:"
-                                                                v-model="form.NoGestante.NroCesareas" placeholder="000/000"
-                                                                hide-details="auto" />
+                                                                v-model="form.NoGestante.NroCesareas"
+                                                                placeholder="000/000" hide-details="auto"  clearable/>
                                                         </v-col>
                                                         <v-col cols="12" sm="6" md="2">
                                                             <v-text-field dense outlined label="Menarquia:"
                                                                 v-model="form.NoGestante.Menarquia"
-                                                                placeholder="000/000" hide-details="auto" />
+                                                                placeholder="000/000" hide-details="auto"  clearable/>
                                                         </v-col>
                                                     </v-row>
                                                     <v-row>
                                                         <v-col cols="12" sm="6" md="3">
-                                                            <v-text-field dense outlined label="RC:"
-                                                                v-model="form.NoGestante.RC" hide-details="auto" />
+                                                            <v-text-field dense outlined label="Régimen Catamenial:"
+                                                                v-model="form.NoGestante.RC" hide-details="auto" clearable />
                                                         </v-col>
 
 
                                                         <v-col cols="12" sm="6" md="2">
                                                             <v-text-field dense outlined label="Dispareunia:"
                                                                 v-model="form.NoGestante.Dispareunia"
-                                                                hide-details="auto" />
+                                                                hide-details="auto" clearable />
                                                         </v-col>
                                                         <v-col cols="12" sm="6" md="3">
                                                             <v-text-field dense outlined label="Dismenorrea:"
                                                                 v-model="form.NoGestante.Dismenorrea"
-                                                                hide-details="auto" />
+                                                                hide-details="auto" clearable />
                                                         </v-col>
                                                         <v-col cols="12" sm="6" md="4">
-                                                            <v-text-field dense outlined
-                                                                label="Alergia a medicamentos:"
+                                                            <v-text-field dense outlined label="Alergia a medicamentos:"
                                                                 v-model="form.NoGestante.AlergiaMedicamentos"
-                                                                hide-details="auto" />
+                                                                hide-details="auto" clearable />
                                                         </v-col>
                                                         <v-col cols="12" sm="6" md="6">
                                                             <v-text-field dense outlined type="date"
-                                                                v-model="form.NoGestante.PAP" label="P.A.P:"
-                                                                hide-details="auto"></v-text-field>
+                                                                v-model="form.NoGestante.PAP" label="Papanicolaou:"
+                                                                hide-details="auto" clearable></v-text-field>
                                                         </v-col>
                                                         <v-col cols="12" sm="6" md="6">
-                                                            <v-text-field dense outlined label="Descripción P.A.P:"
+                                                            <v-text-field dense outlined label="Descripción Papanicolaou:"
                                                                 v-model="form.NoGestante.DescripcionPAP"
-                                                                hide-details="auto" />
+                                                                hide-details="auto" clearable />
                                                         </v-col>
                                                     </v-row>
 
@@ -291,19 +290,19 @@
                                                             <v-textarea dense outlined rows="3"
                                                                 label="Evolucón obstetrica:"
                                                                 v-model="form.NoGestante.EvolucionObstetrica"
-                                                                hide-details="auto"></v-textarea>
+                                                                hide-details="auto" clearable></v-textarea>
                                                         </v-col>
                                                         <v-col cols="12" sm="6" md="6">
                                                             <v-textarea dense outlined rows="3"
                                                                 label="Antecedentes obstetricos importantes:"
                                                                 v-model="form.NoGestante.AntecedentesObstetricosImportantes"
-                                                                hide-details="auto"></v-textarea>
+                                                                hide-details="auto" clearable></v-textarea>
                                                         </v-col>
                                                         <v-col cols="12" sm="12" md="12">
                                                             <v-textarea dense outlined rows="3"
                                                                 label="Antecedentes patológicos:"
                                                                 v-model="form.NoGestante.AntecedentesPatologicos"
-                                                                hide-details="auto"></v-textarea>
+                                                                hide-details="auto" clearable></v-textarea>
                                                         </v-col>
 
                                                     </v-row>
@@ -337,6 +336,10 @@ export default {
     },
     props: {
         IdNota: { type: Number },
+        anamnesisData: {
+            type: Object,
+            default: () => ({})
+        }
     },
 
 
@@ -399,8 +402,8 @@ export default {
                     G: '',
                     Paridad: '',
                     Cesarea: '',
-                     NroCesareas: '',
-                     DescripcionPAP: '',
+                    NroCesareas: '',
+                    DescripcionPAP: '',
                     Menarquia: '',
                     RC: '',
                     Dispareunia: '',
@@ -484,6 +487,19 @@ export default {
         this.form.IdNota = this.IdNota || '';
     },
 
+    // watch: {
+    //     selectedTab(newVal) {
+    //         if (newVal === 'GESTANTE') {
+    //             this.tab = 0;
+    //         } else if (newVal === 'PACIENTE PUERPERA Y/O POST OPERADA') {
+    //             this.tab = 1;
+    //         } else if (newVal === 'PACIENTE NO GESTANTE') {
+    //             this.tab = 2;
+    //         }
+    //         this.form.condicionMaterna = this.tab;
+
+    //     }
+    // }
     watch: {
         selectedTab(newVal) {
             if (newVal === 'GESTANTE') {
@@ -494,9 +510,27 @@ export default {
                 this.tab = 2;
             }
             this.form.condicionMaterna = this.tab;
+        },
 
+        anamnesisData: {
+            immediate: true,
+            handler(newVal) {
+                if (!newVal) return;
+
+                const tipo = newVal.CondicionMaterna;
+                this.form.condicionMaterna = tipo;
+
+                if (tipo === '0') {
+                    this.form.Gestante = { ...this.form.Gestante, ...newVal };
+                } else if (tipo === '1') {
+                    this.form.Puerpera = { ...this.form.Puerpera, ...newVal };
+                } else if (tipo === '2') {
+                    this.form.NoGestante = { ...this.form.NoGestante, ...newVal };
+                }
+            }
         }
     }
+
 }
 </script>
 

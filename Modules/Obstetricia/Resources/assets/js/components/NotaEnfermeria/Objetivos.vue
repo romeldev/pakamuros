@@ -7,7 +7,7 @@
                 <v-card-text>
                     <v-col cols="12" md="12">
                         <v-select :items="['GESTANTE', 'PACIENTE PUERPERA Y/O POST OPERADA', 'PACIENTE NO GESTANTE']"
-                            label="Condición Maternaaaa" outlined dense hide-details v-model="selectedTab" />
+                            label="Condición Materna" outlined dense hide-details v-model="selectedTab" />
                     </v-col>
                     <v-row>
                         <v-col cols="12">
@@ -44,20 +44,20 @@
                                                     <v-col cols="12" md="12">
                                                         <v-text-field dense outlined label="Estado General y Sensorio:"
                                                             v-model="form.Gestante.EstadoGeneral"
-                                                            hide-details="auto"></v-text-field>
+                                                            hide-details="auto" clearable></v-text-field>
                                                     </v-col>
 
                                                     <!-- Piel y Mucosas -->
                                                     <v-col cols="12" md="12">
                                                         <v-text-field dense outlined label="Piel y Mucosas:"
                                                             v-model="form.Gestante.PielMucosas" hide-details="auto"
-                                                            suffix=""></v-text-field>
+                                                            suffix="" clearable></v-text-field>
                                                     </v-col>
                                                     <!-- Mamas -->
                                                     <v-col cols="12" md="12">
                                                         <v-text-field dense outlined label="Mamas:"
                                                             v-model="form.Gestante.Mamas" hide-details="auto"
-                                                            suffix=""></v-text-field>
+                                                            suffix="" clearable></v-text-field>
                                                     </v-col>
                                                     <v-col cols="12" md="12">
                                                         <v-alert color="#b3cde0" variant="tonal"
@@ -69,28 +69,28 @@
                                                     <v-col cols="12" md="12">
                                                         <v-text-field dense outlined label="Abdomen:"
                                                             v-model="form.Gestante.Abdomen" hide-details="auto"
-                                                            suffix=""></v-text-field>
+                                                            suffix="" clearable></v-text-field>
                                                     </v-col>
                                                     <v-col cols="6" md="4">
-                                                        <v-text-field dense outlined label="A.U"
+                                                        <v-text-field dense outlined label="Alrura Uterina"
                                                             v-model="form.Gestante.AlturaUterina" hide-details="auto"
-                                                            suffix=""></v-text-field>
+                                                             type="number" clearable></v-text-field>
                                                     </v-col>
                                                     <v-col cols="12" sm="4">
                                                         <v-autocomplete dense outlined :items="meta.gradosEncajamiento"
                                                             label="Grado de encajamiento"
                                                             v-model="form.Gestante.IdGradoEncajamiento"
                                                             hide-details="auto" :readonly="readonly"
-                                                            @change="calculatePF" />
+                                                            @change="calculatePF" clearable />
                                                     </v-col>
                                                     <v-col cols="12" sm="4">
                                                         <v-text-field label="Peso Fetal (Estimado)"
                                                             v-model="form.Gestante.PFText" readonly outlined dense />
                                                     </v-col>
                                                     <v-col cols="12" md="12">
-                                                        <v-text-field dense outlined label="M.F:"
+                                                        <v-text-field dense outlined label="Movimientos Fetales:"
                                                             v-model="form.Gestante.MF" hide-details="auto"
-                                                            suffix=""></v-text-field>
+                                                            suffix="" clearable></v-text-field>
                                                     </v-col>
                                                     <!-- Selección de cantidad de fetos -->
                                                     <v-col cols="12" md="12">
@@ -152,13 +152,13 @@
                                                     <v-col cols="12" md="6">
                                                         <v-text-field dense outlined label="Tono Uterino:"
                                                             v-model="form.Gestante.TonoUterino" hide-details="auto"
-                                                            suffix=""></v-text-field>
+                                                            suffix="" clearable></v-text-field>
                                                     </v-col>
 
                                                     <v-col cols="12" md="6">
-                                                        <v-text-field dense outlined label="D.U:"
+                                                        <v-text-field dense outlined label="Dinámica Uterina:"
                                                             v-model="form.Gestante.DU" hide-details="auto"
-                                                            suffix=""></v-text-field>
+                                                            suffix="" clearable></v-text-field>
                                                     </v-col>
 
 
@@ -167,14 +167,14 @@
                                                     <v-col cols="12">
                                                         <v-text-field dense outlined label="Genitales Externos:"
                                                             v-model="form.Gestante.GenitalesExternos"
-                                                            hide-details="auto" suffix=""></v-text-field>
+                                                            hide-details="auto" suffix="" clearable></v-text-field>
                                                     </v-col>
                                                     <!-- Vagina -->
 
                                                     <v-col cols="12">
                                                         <v-text-field dense outlined label="Vagina:"
                                                             v-model="form.Gestante.Vagina" hide-details="auto"
-                                                            suffix=""></v-text-field>
+                                                            suffix="" clearable></v-text-field>
                                                     </v-col>
                                                     <!-- CERVIX:  -->
                                                     <v-col cols="12" md="12">
@@ -186,38 +186,38 @@
                                                     <v-col cols="12">
                                                         <v-text-field dense outlined label="Cervix:"
                                                             v-model="form.Gestante.Cervix" hide-details="auto"
-                                                            suffix=""></v-text-field>
+                                                            suffix="" clearable></v-text-field>
                                                     </v-col>
                                                     <v-col cols="12" md="3">
                                                         <v-text-field dense outlined label="Tamaño:"
                                                             v-model="form.Gestante.Tamaño" hide-details="auto"
-                                                            suffix=""></v-text-field>
+                                                            suffix="" clearable></v-text-field>
                                                     </v-col>
                                                     <v-col cols="12" md="3">
                                                         <v-text-field dense outlined label="Posición:"
                                                             v-model="form.Gestante.Posicion" hide-details="auto"
-                                                            suffix=""></v-text-field>
+                                                            suffix="" clearable></v-text-field>
                                                     </v-col>
                                                     <v-col cols="12" md="3">
                                                         <v-text-field dense outlined label="Orificios:"
                                                             v-model="form.Gestante.Orificios" hide-details="auto"
-                                                            suffix=""></v-text-field>
+                                                            suffix="" clearable></v-text-field>
                                                     </v-col>
                                                     <v-col cols="12" md="3">
                                                         <v-text-field dense outlined label="Consistencia:"
                                                             v-model="form.Gestante.Consistencia" hide-details="auto"
-                                                            suffix=""></v-text-field>
+                                                            suffix="" clearable></v-text-field>
                                                     </v-col>
 
                                                     <v-col cols="12" md="2">
                                                         <v-text-field dense outlined label="Dilatación:"
                                                             v-model="form.Gestante.Dilatacion" hide-details="auto"
-                                                            suffix=""></v-text-field>
+                                                            suffix="" clearable></v-text-field>
                                                     </v-col>
                                                     <v-col cols="12" md="2">
                                                         <v-text-field dense outlined label="Borramiento:"
                                                             v-model="form.Gestante.Borramiento" hide-details="auto"
-                                                            suffix=""></v-text-field>
+                                                            suffix="" clearable></v-text-field>
                                                     </v-col>
                                                     <v-col cols="12" md="2">
                                                         <v-text-field dense outlined label="Altura de P.:"
@@ -225,36 +225,36 @@
                                                             suffix=""></v-text-field>
                                                     </v-col>
                                                     <v-col cols="12" md="3">
-                                                        <v-text-field dense outlined label="Membranas O.:"
+                                                        <v-text-field dense outlined label="Membranas Ovulares.:"
                                                             v-model="form.Gestante.MembranasO" hide-details="auto"
-                                                            suffix=""></v-text-field>
+                                                            suffix="" clearable></v-text-field>
                                                     </v-col>
                                                     <!-- <v-col cols="12" md="3">
                                                         <v-text-field label="Variedad P." outlined dense hide-details />
                                                     </v-col> -->
                                                     <v-col cols="12" md="3">
-                                                        <v-text-field dense outlined label="Variedad P.:"
+                                                        <v-text-field dense outlined label="Variedad de Presentación.:"
                                                             v-model="form.Gestante.VariedadP" hide-details="auto"
-                                                            suffix=""></v-text-field>
+                                                            suffix="" clearable></v-text-field>
                                                     </v-col>
 
 
                                                     <v-col cols="12" md="3">
-                                                        <v-text-field dense outlined label="Pérdida de T. M.:"
+                                                        <v-text-field dense outlined label="Pérdida de Tapón Mucoso.:"
                                                             v-model="form.Gestante.PerdidaTM" hide-details="auto"
-                                                            suffix=""></v-text-field>
+                                                            suffix="" clearable></v-text-field>
                                                     </v-col>
 
                                                     <v-col cols="12" md="3">
-                                                        <v-text-field dense outlined label="Pérdida de S. V.:"
+                                                        <v-text-field dense outlined label="Pérdida de Sangrado Vaginal:"
                                                             v-model="form.Gestante.PerdidaSV" hide-details="auto"
-                                                            suffix=""></v-text-field>
+                                                            suffix="" clearable></v-text-field>
                                                     </v-col>
 
                                                     <v-col cols="12" md="3">
-                                                        <v-text-field dense outlined label="Prolapso C. U.:"
+                                                        <v-text-field dense outlined label="Prolapso Cordón Umbilical.:"
                                                             v-model="form.Gestante.ProlapsoCU" hide-details="auto"
-                                                            suffix=""></v-text-field>
+                                                            suffix="" clearable></v-text-field>
                                                     </v-col>
                                                     <v-col cols="12" md="12">
                                                         <v-alert color="#b3cde0" variant="tonal" icon="mdi-water"
@@ -266,13 +266,13 @@
                                                     <v-col cols="12" sm="4">
                                                         <v-autocomplete dense outlined :items="meta.liquido"
                                                             label="Liquido" v-model="form.Gestante.IdLiquido"
-                                                            hide-details="auto" :readonly="readonly"></v-autocomplete>
+                                                            hide-details="auto" :readonly="readonly" clearable></v-autocomplete>
                                                     </v-col>
 
                                                     <v-col cols="12" md="4">
                                                         <v-text-field dense outlined label="Color:"
                                                             v-model="form.Gestante.Color" hide-details="auto"
-                                                            suffix=""></v-text-field>
+                                                            suffix="" clearable></v-text-field>
                                                     </v-col>
                                                     <!-- <v-col cols="12" md="4">
                                                         <v-select :items="['Con mal olor', 'Sin mal olor']" label="Olor"
@@ -281,7 +281,7 @@
                                                     <v-col cols="12" sm="4">
                                                         <v-autocomplete dense outlined :items="meta.olor" label="Olor"
                                                             v-model="form.Gestante.IdOlor" hide-details="auto"
-                                                            :readonly="readonly"></v-autocomplete>
+                                                            :readonly="readonly" clearable></v-autocomplete>
                                                     </v-col>
                                                     <!-- Extremidades -->
                                                     <v-col cols="12" md="12">
@@ -293,12 +293,12 @@
                                                     <v-col cols="12" md="6">
                                                         <v-autocomplete dense outlined :items="meta.extremidades"
                                                             label="Extremidades" v-model="form.Gestante.IdExtremidades"
-                                                            hide-details="auto" :readonly="readonly"></v-autocomplete>
+                                                            hide-details="auto" :readonly="readonly" clearable></v-autocomplete>
                                                     </v-col>
                                                     <v-col cols="12" md="6" v-if="form.Gestante.IdExtremidades === 2">
                                                         <v-text-field label="Describir Edema" outlined dense
                                                             hide-details v-model="form.Gestante.Edema"
-                                                            :readonly="readonly" />
+                                                            :readonly="readonly" clearable/>
                                                     </v-col>
                                                 </v-row>
                                             </v-card-text>
@@ -312,48 +312,48 @@
                                                     <v-col cols="12" md="12">
                                                         <v-text-field dense outlined label="Estado General y Sensorio:"
                                                             v-model="form.Puerpera.EstadoGeneral" hide-details="auto"
-                                                            suffix=""></v-text-field>
+                                                            suffix="" clearable></v-text-field>
                                                     </v-col>
 
                                                     <!-- Piel y Mucosas -->
                                                     <v-col cols="12" md="12">
                                                         <v-text-field dense outlined label="Piel y Mucosas:"
                                                             v-model="form.Puerpera.PielMucosas" hide-details="auto"
-                                                            suffix=""></v-text-field>
+                                                            suffix="" clearable></v-text-field>
                                                     </v-col>
                                                     <!-- Mamas -->
                                                     <v-col cols="12" md="12">
                                                         <v-text-field dense outlined label="Mamas:"
                                                             v-model="form.Puerpera.Mamas" hide-details="auto"
-                                                            suffix=""></v-text-field>
+                                                            suffix="" clearable></v-text-field>
                                                     </v-col>
                                                     <v-col cols="12" md="12">
                                                         <v-text-field label="Abdomen:" v-model="form.Puerpera.Abdomen"
-                                                            outlined dense hide-details />
+                                                            outlined dense hide-details clearable />
                                                     </v-col>
                                                     <v-col cols="12" md="12">
                                                         <v-text-field label="Útero:" v-model="form.Puerpera.Utero"
-                                                            outlined dense hide-details />
+                                                            outlined dense hide-details clearable />
                                                     </v-col>
                                                     <v-col cols="12" md="12">
                                                         <v-text-field label="Herida Operatoria:"
                                                             v-model="form.Puerpera.HeridaOperatoria" outlined dense
-                                                            hide-details />
+                                                            hide-details  clearable/>
                                                     </v-col>
                                                     <v-col cols="12" md="12">
                                                         <v-text-field label="Genitales Externos:"
                                                             v-model="form.Puerpera.GenitalesExternos" outlined dense
-                                                            hide-details />
+                                                            hide-details clearable />
                                                     </v-col>
                                                     <v-col cols="12" md="6">
                                                         <v-autocomplete dense outlined :items="meta.extremidades"
                                                             label="Extremidades" v-model="form.Puerpera.IdExtremidades"
-                                                            hide-details="auto" :readonly="readonly"></v-autocomplete>
+                                                            hide-details="auto" :readonly="readonly" clearable></v-autocomplete>
                                                     </v-col>
                                                     <v-col cols="12" md="6" v-if="form.Puerpera.IdExtremidades === 2">
                                                         <v-text-field label="Describir Edema" outlined dense
                                                             hide-details v-model="form.Puerpera.Edema"
-                                                            :readonly="readonly" />
+                                                            :readonly="readonly" clearable />
                                                     </v-col>
                                                 </v-row>
                                             </v-card-text>
@@ -366,36 +366,36 @@
                                                     <v-col cols="12" md="12">
                                                         <v-text-field dense outlined label="Estado General y Sensorio:"
                                                             v-model="form.NoGestante.EstadoGeneral" hide-details="auto"
-                                                            suffix=""></v-text-field>
+                                                            suffix="" clearable></v-text-field>
                                                     </v-col>
 
                                                     <!-- Piel y Mucosas -->
                                                     <v-col cols="12" md="12">
                                                         <v-text-field label="Piel y Mucosas:"
                                                             v-model="form.NoGestante.PielMucosas" outlined dense
-                                                            hide-details />
+                                                            hide-details clearable />
                                                     </v-col>
                                                     <!-- Mamas -->
                                                     <v-col cols="12" md="12">
                                                         <v-text-field label="Mamas:" v-model="form.NoGestante.Mamas"
-                                                            outlined dense hide-details />
+                                                            outlined dense hide-details clearable />
                                                     </v-col>
                                                     <v-col cols="12" md="12">
                                                         <v-text-field label="Abdomen:" v-model="form.NoGestante.Abdomen"
-                                                            outlined dense hide-details />
+                                                            outlined dense hide-details clearable />
                                                     </v-col>
                                                     <v-col cols="12" md="12">
                                                         <v-text-field label="Genitales Externos:"
                                                             v-model="form.NoGestante.GenitalesExternos" outlined dense
-                                                            hide-details />
+                                                            hide-details clearable />
                                                     </v-col>
                                                     <v-col cols="12" md="12">
                                                         <v-text-field label="Vagina:" v-model="form.NoGestante.Vagina"
-                                                            outlined dense hide-details />
+                                                            outlined dense hide-details clearable />
                                                     </v-col>
                                                     <v-col cols="12" md="12">
                                                         <v-text-field label="Cervix:" v-model="form.NoGestante.Cervix"
-                                                            outlined dense hide-details />
+                                                            outlined dense hide-details clearable />
                                                     </v-col>
                                                     <!-- Extremidades -->
 
@@ -403,17 +403,17 @@
                                                         <v-autocomplete dense outlined :items="meta.extremidades"
                                                             label="Extremidades"
                                                             v-model="form.NoGestante.IdExtremidades" hide-details="auto"
-                                                            :readonly="readonly"></v-autocomplete>
+                                                            :readonly="readonly" clearable></v-autocomplete>
                                                     </v-col>
                                                     <v-col cols="12" md="6" v-if="form.NoGestante.IdExtremidades === 2">
                                                         <v-text-field label="Describir Edema" outlined dense
                                                             hide-details v-model="form.NoGestante.Edema"
-                                                            :readonly="readonly" />
+                                                            :readonly="readonly" clearable />
                                                     </v-col>
                                                     <v-col cols="12" md="12">
                                                         <v-text-field label="Observaciones:"
                                                             v-model="form.NoGestante.Observaciones" outlined dense
-                                                            hide-details />
+                                                            hide-details clearable />
                                                     </v-col>
                                                 </v-row>
 
@@ -441,6 +441,10 @@ export default {
     props: {
 
         IdNota: { type: Number },
+        objetivosData: {
+            type: Object,
+            default: () => ({})
+        }
     },
     data() {
         return {
@@ -497,6 +501,7 @@ export default {
                     Color: '',
                     IdOlor: '',
                     IdExtremidades: '',
+                    Edema: '',
                 },
 
                 Puerpera: {
@@ -535,7 +540,45 @@ export default {
 
         }
     },
+    // watch: {
+    //     selectedTab(newVal) {
+    //         if (newVal === 'GESTANTE') {
+    //             this.tab = 0;
+    //         } else if (newVal === 'PACIENTE PUERPERA Y/O POST OPERADA') {
+    //             this.tab = 1;
+    //         } else if (newVal === 'PACIENTE NO GESTANTE') {
+    //             this.tab = 2;
+    //         }
+    //         this.form.condicionMaterna = this.tab;
+    //     },
+    //     cantidadFetos(newVal) {
+    //         this.form.Gestante.Fetos = Array.from({ length: newVal }, (_, index) => {
+    //             return this.form.Gestante.Fetos?.[index] || {
+    //                 Spp: '',
+    //                 Fcf: ''
+    //             };
+    //         });
+    //     },
+    //     objetivosData: {
+    //         immediate: true,
+    //         handler(newVal) {
+    //             if (!newVal) return;
+
+    //             const tipo = newVal.CondicionMaterna;
+    //             this.form.condicionMaterna = tipo;
+
+    //             if (tipo === '0') {
+    //                 this.form.Gestante = { ...this.form.Gestante, ...newVal };
+    //             } else if (tipo === '1') {
+    //                 this.form.Puerpera = { ...this.form.Puerpera, ...newVal };
+    //             } else if (tipo === '2') {
+    //                 this.form.NoGestante = { ...this.form.NoGestante, ...newVal };
+    //             }
+    //         }
+    //     }
+    // },
     watch: {
+        // Cambia la pestaña visible según la selección
         selectedTab(newVal) {
             if (newVal === 'GESTANTE') {
                 this.tab = 0;
@@ -546,6 +589,8 @@ export default {
             }
             this.form.condicionMaterna = this.tab;
         },
+
+        // Sincroniza la cantidad de fetos con el número seleccionado
         cantidadFetos(newVal) {
             this.form.Gestante.Fetos = Array.from({ length: newVal }, (_, index) => {
                 return this.form.Gestante.Fetos?.[index] || {
@@ -553,31 +598,36 @@ export default {
                     Fcf: ''
                 };
             });
+        },
+
+        // Carga los datos de objetivos según la condición materna
+        objetivosData: {
+            immediate: true,
+            handler(newVal) {
+                if (!newVal) return;
+
+                const tipo = Number(newVal.CondicionMaterna);
+                this.form.condicionMaterna = tipo;
+
+                if (tipo === 0 && newVal) {
+                    this.form.Gestante = { ...this.form.Gestante, ...newVal };
+                } else if (tipo === 1 && newVal) {
+                    this.form.Puerpera = { ...this.form.Puerpera, ...newVal };
+                } else if (tipo === 2 && newVal) {
+                    this.form.NoGestante = { ...this.form.NoGestante, ...newVal };
+                }
+            }
         }
     },
+
+
     mounted() {
-        this.getMeta();
+        //  this.getMeta();
         console.log('meta', this.getMeta());
         this.form.IdNota = this.IdNota || '';
     },
     methods: {
-        // calculatePF() {
-        //     const alturauterina = parseFloat(this.form.Gestante.AlturaUterina);
-        //     const encajamientoId = parseInt(this.form.Gestante.IdGradoEncajamiento); // 1 o 2
 
-        //     if (!isNaN(alturauterina) && !isNaN(encajamientoId)) {
-        //         // Definir el valor de N según el encajamiento
-        //         const N = encajamientoId === 1 ? 11 : 12;
-
-        //         // Calcular PF base
-        //         const PF = (alturauterina - N) * 155;
-
-        //         // Mostrar el resultado como rango PF ± 100g
-        //         this.form.Gestante.PF = `${(PF - 100).toFixed(0)}g - ${(PF + 100).toFixed(0)}g`;
-        //     } else {
-        //         this.form.Gestante.PF = null;
-        //     }
-        // },
         calculatePF() {
             const alturauterina = parseFloat(this.form.Gestante.AlturaUterina);
             const encajamientoId = parseInt(this.form.Gestante.IdGradoEncajamiento); // 1 o 2

@@ -35,7 +35,6 @@ class BandejaReferidoEnviadoResource extends JsonResource
                             'IdReferencia' => $data['idReferencia'],
                             'Numero' => $data['numeroReferencia'],
                             'CodigoUpsOrigen' => $data['upsOrigen'],
-                            'UpsOrigen' => $data['descUpsOrigen'],
                             'FechaObservacion' => Carbon::createFromFormat('Ymd', $data['fechaObservado'])->format('d/m/Y'),
                             'Observacion' => $data['detalleObservacion'],
 
