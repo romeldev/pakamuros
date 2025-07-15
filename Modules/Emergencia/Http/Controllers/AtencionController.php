@@ -328,9 +328,9 @@ class AtencionController extends Controller
             // 'AtencionAlta.AtencionDiagnosticosEgreso.OrdenDx',
             // 'AtencionAlta.ServicioEgreso',
             // 'AtencionAlta.CamaEgreso',
-            'AtencionAlta.MedicoEgreso.Empleado',
-            'AtencionAlta.DestinoAtencion',
-            'AtencionAlta.TipoAlta',
+            // 'AtencionAlta.MedicoEgreso.Empleado',
+            // 'AtencionAlta.DestinoAtencion',
+            // 'AtencionAlta.TipoAlta',
         ]);
 
         return new AtencionInfoResource($atencion);
