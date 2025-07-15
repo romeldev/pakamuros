@@ -39,6 +39,7 @@ class EstanciaResource extends JsonResource
             'IdTipoServicio' => $this->Servicio->IdTipoServicio,
             'Cama' => new EstanciaCamaResource($this->Cama),
             'TieneSignos' => $this->SignosVitales ? $this->SignosVitales->count()  : 0,
+            'TieneSignosObs' => $this->SignosVitalesObs ? $this->SignosVitalesObs->count()  : 0,
             'Especialidad' => $this->Servicio->Especialidad->Nombre,
         ];
     }

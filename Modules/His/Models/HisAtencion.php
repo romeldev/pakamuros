@@ -102,6 +102,9 @@ class HisAtencion extends ModelBase
         "IdUsuarioEnvio",
         "Accion",
         "IdPaquete",
+
+        "FechaUltimoResultadoHb",
+        "IdPrueba",
     ];
 
     public $casts = [
@@ -132,6 +135,8 @@ class HisAtencion extends ModelBase
         "IdUsuarioModifica" => 'integer',
         "FechaEnvio" => 'datetime',
         "IdUsuarioEnvio" => 'integer',
+        "FechaUltimoResultadoHb" => 'date',
+        "IdPrueba" => 'integer',
     ];
 
     public static function tiposCondicion()
@@ -413,7 +418,7 @@ class HisAtencion extends ModelBase
 
 
     public function saveHis($request/*, $fill=false*/){
-        //dd($request);
+        //dd($request->all());
 
         //if($fill) $request = $this->fillRequest($request);
 
@@ -468,6 +473,9 @@ class HisAtencion extends ModelBase
         $this->IdEstablecimientoPaciente = $this->Establecimiento->IdEstablecimiento;
         $this->IdUps    = $this->Servicio->Especialidad->IdUpsHis ?? null;
         $this->Observacion = $request->Observacion ?? null;
+
+        $this->FechaUltimoResultadoHb = $request->FechaUltimoResultadoHb;
+        $this->IdPrueba = $request->IdPrueba;
 
         $this->IdCondicionGestante = $this->IdSexo == Sexo::FEMENINO ? $request->IdCondicionGestante : null;
         $this->FechaUltimaRegla = $this->IdCondicionGestante == self::GESTANTE ? $request->FechaUltimaRegla : null;
