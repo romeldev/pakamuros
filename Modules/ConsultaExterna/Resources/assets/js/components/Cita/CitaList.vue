@@ -23,7 +23,7 @@
                 {{ cita.IdCuenta }}
                 <template v-if="cita.GeneraCitaRefcon && cita.EsOrigenReferencia">
                     <v-icon small color="warning" v-if="cita.CitadoRefcon">mdi-alpha-r-circle-outline</v-icon>
-                    <v-btn @click="citarRefcon(cita)" 
+                    <v-btn @click="confirmarCitarRefcon(cita)" 
                         color="primary" dark icon small
                         :loading="sending.includes(cita.IdCita)" 
                         v-if="!cita.CitadoRefcon"
@@ -38,7 +38,7 @@
             <td class="border-bottom text-center">
                 {{ $moment(cita.FechaSolicitud).format('DD-MM-YYYY') + ' ' + cita.HoraSolicitud }}
             </td>
-            <td class="border-bottom text-center">{{ cita.UsuarioCrea }}</td>
+            <td class="border-bottom text-center" :title="cita.UsuarioCreaCompleto">{{ cita.UsuarioCrea }}</td>
             <td class="border-bottom text-center">
                 <v-btn @click="goHojaFiliacion(cita.IdPaciente)" icon small title="Hoja de filiación">
                     <v-icon color="red">mdi-file-pdf-box</v-icon>
@@ -78,7 +78,11 @@ export default {
         goHojaFiliacion(IdPaciente) {
             window.open(`/archivoclinico/pacientes/${IdPaciente}/hoja-filiacion`, '_blank')
         },
-
+        confirmarCitarRefcon(cita) {
+            if(confirm(`¿Deseas enviar la cita de ${cita.ApellidosNombres} a Referencia y Contrarreferencia?`)){
+                this.citarRefcon(cita);
+            }
+        },
         async citarRefcon(cita){
             try {
                 this.sending.push(cita.IdCita)
