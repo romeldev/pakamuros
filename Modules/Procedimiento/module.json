@@ -1,0 +1,13 @@
+{
+    "name": "Procedimiento",
+    "alias": "procedimiento",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Procedimiento\\Providers\\ProcedimientoServiceProvider"
+    ],
+    "aliases": {},
+    "files": [],
+    "requires": []
+}

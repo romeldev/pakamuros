@@ -152,7 +152,7 @@ export default {
     },
 
     created(){
-        this.getMeta()
+        //this.getMeta()
     },
 
     computed: {
@@ -225,7 +225,7 @@ export default {
             }
         },
 
-        async getMeta() {
+        /*async getMeta() {
             try {
                 const params = {service: "getMetaLabList"};
                 const { data } = await this.form.get("/externa/common", { params });
@@ -235,7 +235,7 @@ export default {
             } finally {
                 //this.loadingMeta = false;
             }
-        },
+        },*/
     }
 }
 </script>

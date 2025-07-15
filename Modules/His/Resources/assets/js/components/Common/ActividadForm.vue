@@ -1,16 +1,17 @@
 <template>
 
-    <v-dialog v-model="dialog" width="600" scrollable persistent :fullscreen="$vuetify.breakpoint.xsOnly">
+    <v-dialog v-model="dialog" width="500" scrollable persistent :fullscreen="$vuetify.breakpoint.xsOnly">
 
         <v-card :loading="loading">
             <v-card-title>
                 <v-icon left v-if="icon">{{icon}}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
-                <v-btn icon @click="close()">
+                <v-btn dark fab x-small color="error" @click="close()">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
+            <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text class="pt-1">
                 <v-row>
                     <!-- actividad  -->
@@ -40,7 +41,7 @@
                     </v-col>
 
                     <!-- LABS -->
-                    <LabForm :meta="meta" :form="form" />
+                    <LabForm :form="form" />
 
                 </v-row>
             </v-card-text>
@@ -67,12 +68,12 @@
 
 <script>
 import SelectActividad from './SelectActividad.vue';
-import LabForm from '../../../../../../ConsultaExterna/Resources/assets/js/components/Diagnostico2/LabForm.vue';
+import LabForm from '@moduleCE/components/Diagnostico2/LabForm.vue'
 
 export default {
     props: {
         items: { type: Array, default: () => [] },
-        meta: { type: Object},
+        labs: { type: Array, default: () => []},
         IdHis: { type: Number, default: null},
         tiposDx: {type: Array, default: () => []}
     },
@@ -128,8 +129,6 @@ export default {
     },
 
     mounted(){
-        //this.getMeta()
-        //console.log('meta::'+JSON.stringify(this.meta));
         
     },
 
@@ -227,7 +226,7 @@ export default {
 
         getLab(Id){
             if(!Id) return null
-            const lab =  this.meta.hisLab.find(lab => lab.value == Id)            
+            const lab =  this.labs.find(lab => lab.value == Id)            
             if(lab) return lab.data
             return null
         },

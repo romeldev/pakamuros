@@ -9,12 +9,10 @@ use App\SIGH\Models\Maestra\Pais;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Modules\Common\Models\HisProfesion;
-use Modules\ConsultaExterna\Models\HisLab;
 use Modules\His\Models\HisAtencion;
 use Modules\His\Models\HisCondicion;
 use Modules\His\Models\HisEstado;
 use Modules\His\Models\HisFinanciador;
-use Modules\His\Models\HisTipoActividad;
 use Modules\His\Models\HisTipoDocumento;
 use Modules\Maestro\Models\TipoEdad;
 use Modules\Maestro\Models\TipoSexo;
@@ -32,11 +30,11 @@ class CommonController extends Controller
         }
     }
 
-    public function getMetaLabList(){
+    /*public function getMetaLabList(){
         $meta['hisLab']       = HisLab::where('Estado','1')->displaySelect();
         $meta['TiposActividad'] = HisTipoActividad::displaySelect();
         return response()->json($meta);
-    }
+    }*/
 
     public function getMetaHisForm(){
 

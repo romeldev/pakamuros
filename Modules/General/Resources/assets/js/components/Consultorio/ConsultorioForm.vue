@@ -488,6 +488,17 @@
                                                     :readonly="readonly"
                                                 ></v-checkbox>
                                             </v-col>
+                                            <v-col cols="12" class="py-0">
+                                                <v-checkbox dense
+                                                    class="custom-checkbox"
+                                                    label="Es Procedimiento"
+                                                    v-model="form.EsProcedimiento"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('EsProcedimiento')"
+                                                    :error-messages="form.errors.get('EsProcedimiento')"
+                                                    :readonly="readonly"
+                                                ></v-checkbox>
+                                            </v-col>
                                         </v-row>
                                     </v-card-text>
                                 </v-card>
@@ -598,7 +609,9 @@ export default {
                 GeneraRecetaDU: false,
                 VigenciaReceta: 1,
                 EsAnatomiaPatologica: null,
-                GeneraCitaRefcon: false
+                GeneraCitaRefcon: false,
+
+                EsProcedimiento: false,
             }),
 
             meta: {

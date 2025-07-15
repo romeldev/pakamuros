@@ -36,7 +36,8 @@ class Solicitudes extends ModelSIGH
         'FechaRegistro',
         'IdUsuario',
         'IdBiopsiaPieza',
-        'IdEvolucion'
+        'IdEvolucion',
+        'IdOrdenProcedimiento'
     ];
 
     protected $casts = [
@@ -48,6 +49,7 @@ class Solicitudes extends ModelSIGH
         'IdBiopsiaPieza' => 'integer',
         'IdUsuario' => 'integer',
         'IdEvolucion' => 'integer',
+        'IdOrdenProcedimiento' => 'integer',
     ];
 
     public function scopeDisplaySelect($builder)

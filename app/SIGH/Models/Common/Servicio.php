@@ -77,6 +77,7 @@ class Servicio extends ModelSIGH {
         'HisProgramas',
         'TopicoAmbulatorio',
         'VigenciaReceta',
+        'EsProcedimiento',
         'GeneraCitaRefcon',
     ];
 
@@ -101,6 +102,7 @@ class Servicio extends ModelSIGH {
         'HisProgramas' => 'boolean',
         'TopicoAmbulatorio' => 'boolean',
         'VigenciaReceta' => 'integer',
+        'EsProcedimiento' => 'boolean',
         'GeneraCitaRefcon' => 'boolean',
     ];
 

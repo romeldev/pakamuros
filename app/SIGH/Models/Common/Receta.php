@@ -42,6 +42,7 @@ class Receta extends ModelSIGH {
         //'RecetaInterna',
         'IdTipoRecetaAtencion',
         'IdUsuarioCrea',
+        'IdOrdenProcedimiento', // modulo procedimientos
     ];
 
     protected $casts = [
@@ -61,6 +62,7 @@ class Receta extends ModelSIGH {
         //'RecetaInterna' => 'boolean',
         'IdTipoRecetaAtencion' => 'integer',
         'IdUsuarioCrea' => 'integer',
+        'IdOrdenProcedimiento' => 'integer',
     ];
 
     public static function puntos(): array
@@ -109,6 +111,18 @@ class Receta extends ModelSIGH {
     public function detalles()
     {
         return $this->hasMany(RecetaDetalle::class, 'idReceta', 'idReceta');
+    }
+
+    public function diagnosticos()
+    {
+        return $this->hasManyThrough(
+            Diagnostico::class,
+            RecetaDetalle::class,
+            'idReceta',
+            'IdDiagnostico',
+            'idReceta',
+            'idDiagnostico'
+        )->distinct();
     }
 
     // paciente atravez de la tabla atencion

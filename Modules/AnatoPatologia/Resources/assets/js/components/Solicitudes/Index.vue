@@ -7,6 +7,7 @@
             :Paciente="Paciente"
             :IdEvolucion="IdEvolucion"
             :evoluciones="evoluciones"
+            :IdOrdenProcedimiento="IdOrdenProcedimiento"
         />
 
         <ResourceList ref="ResourceList"
@@ -16,6 +17,7 @@
             :readMode="readMode"
             :IdEvolucion="IdEvolucion"
             :evoluciones="evoluciones"
+            :IdOrdenProcedimiento="IdOrdenProcedimiento"
         />
     </div>
 </template>
@@ -33,6 +35,7 @@ export default {
         readMode: { type: Boolean, default: false },
         IdEvolucion: { type: Number, default: null },
         evoluciones: { type: Array, default: () => [] },
+        IdOrdenProcedimiento: { type: Number, default: null },
     },
     components: {
         ResourceForm,
