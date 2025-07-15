@@ -3,6 +3,7 @@
 namespace Modules\SISPRO\Traits;
 
 use App\SIGH\Models\Common\AtencionDiagnostico;
+use App\SIGH\Models\Common\Diagnostico;
 use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Common\RecetaDetalleFarm;
 use App\SIGH\Models\Common\RecetaDetalleServ;
@@ -18,10 +19,12 @@ use Modules\SISPRO\Models\FuaProcedimiento;
 
 trait FuaSync
 {
-    public function syncDiagnosticos()
+public function syncDiagnosticos()
     {
         //diagnosticos usandos en recetas (farm, serv) apoyo dx y procedimientos
-        $atencionDiagnosticos = AtencionDiagnostico::with('Diagnostico')->whereIn('IdAtencion', $this->Atenciones->pluck('IdAtencion'))->get();
+        $atencionDiagnosticos = AtencionDiagnostico::with(['Diagnostico', 'atencion.servicioIngreso'])
+            ->whereIn('IdAtencion', $this->Atenciones->pluck('IdAtencion'))
+            ->get();
 
         $recetaDetallesFarm = RecetaDetalleFarm::whereHas('Receta', function($query) {
             $query->whereIn('idCuentaAtencion', $this->Atenciones->pluck('IdCuentaAtencion'))
@@ -35,24 +38,36 @@ trait FuaSync
         $procedimientos = AtencionProcedimiento::whereIn('IdAtencion', $this->Atenciones->pluck('IdAtencion'))->get();
 
         $items = collect([]);
-
         $counterDx = 0;
 
-        
+        // Verificar si hay que agregar el diagnóstico de laboratorio por defecto
+        $agregarDxLaboratorio = $atencionDiagnosticos->contains(function($atencionDiagnostico) {
+            return optional($atencionDiagnostico->atencion->servicioIngreso)->SincronizaLab == 1;
+        });
+        // dd($agregarDxLaboratorio);
+
+        // 2. Si SincronizaLab = 1, agregamos el DX Z01.7 (ID 15906) al inicio, sin importar si ya existe
+        if ($agregarDxLaboratorio) {
+            $diagnosticoLaboratorio = Diagnostico::find(15906); // Z01.7
+            if ($diagnosticoLaboratorio) {
+                $items->push(new FuaDiagnostico([
+                    'NumeroDx' => ++$counterDx,
+                    'CodigoDx' => $diagnosticoLaboratorio->CodigoSis,
+                    'TipoIE' => 'I', // Ajusta según necesidad
+                    'TipoDPR' => 'D', // Ajusta según necesidad
+                ]));
+            }
+        }
 
         foreach($atencionDiagnosticos as $atencionDiagnostico)
-        {
+        {   
+            // Si ya agregamos el DX 15906, lo omitimos para evitar duplicados
+            if ($agregarDxLaboratorio && $atencionDiagnostico->IdDiagnostico == 15906) {
+                continue;
+            }
             $seUsaEnProcedimientos = $procedimientos->where('IdDiagnostico', $atencionDiagnostico->IdDiagnostico)->count()>0;
-
             $seUsaEnRecetasFarm = $recetaDetallesFarm->where('idDiagnostico', $atencionDiagnostico->IdDiagnostico)->count()>0;
-
             $seUsaEnRecetasServ = $recetaDetallesServ->where('idDiagnostico', $atencionDiagnostico->IdDiagnostico)->count()>0;
-
-            // dd([
-            //     'seUsaEnProcedimientos' => $seUsaEnProcedimientos,
-            //     'seUsaEnRecetasFarm' => $seUsaEnRecetasFarm,
-            //     'seUsaEnRecetasServ' => $seUsaEnRecetasServ,
-            // ]);
 
             if($seUsaEnProcedimientos || $seUsaEnRecetasFarm || $seUsaEnRecetasServ) {
                 $counterDx++;
@@ -63,8 +78,14 @@ trait FuaSync
                     'TipoDPR' => $atencionDiagnostico->SubClasificacionDx->Codigo,
                 ]);
                 $items->push($x);
+                dd($items);
             }
         }
+
+        $this->FuaDiagnosticos()->delete();
+        $this->FuaDiagnosticos()->saveMany($items);
+        return true;
+    }
 
         // para el fua 071 evaluar si ya tiene el CodigoPrestacional 071. Si ya lo tiene asegurarse de que vaya al inicio de la lista y si no lo tiene agreagar al inicio
         // if($this->CodigoPrestacion=='071') {
@@ -85,12 +106,6 @@ trait FuaSync
         //         return $item;
         //     });
         // }
-
-        $this->FuaDiagnosticos()->delete();
-        $this->FuaDiagnosticos()->saveMany($items);
-        // dd('FuaDiagnosticos', $this->FuaDiagnosticos->toArray());
-        return true;
-    }
 
     public function syncMedicamentosInsumos()
     {
