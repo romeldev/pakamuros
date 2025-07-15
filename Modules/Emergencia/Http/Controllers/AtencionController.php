@@ -326,7 +326,7 @@ class AtencionController extends Controller
             // 'AtencionAlta.AtencionDiagnosticosEgreso.Diagnostico',
             // 'AtencionAlta.AtencionDiagnosticosEgreso.SubClasificacionDx',
             // 'AtencionAlta.AtencionDiagnosticosEgreso.OrdenDx',
-            'AtencionAlta.ServicioEgreso',
+            // 'AtencionAlta.ServicioEgreso',
             'AtencionAlta.CamaEgreso',
             'AtencionAlta.MedicoEgreso.Empleado',
             'AtencionAlta.DestinoAtencion',
