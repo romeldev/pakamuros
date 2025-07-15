@@ -323,9 +323,9 @@ class AtencionController extends Controller
 
             'EvolucionActual',
             'triajeIngreso.Ingreso.SignosVitales',
-            'AtencionAlta.AtencionDiagnosticosEgreso.Diagnostico',
-            'AtencionAlta.AtencionDiagnosticosEgreso.SubClasificacionDx',
-            'AtencionAlta.AtencionDiagnosticosEgreso.OrdenDx',
+            // 'AtencionAlta.AtencionDiagnosticosEgreso.Diagnostico',
+            // 'AtencionAlta.AtencionDiagnosticosEgreso.SubClasificacionDx',
+            // 'AtencionAlta.AtencionDiagnosticosEgreso.OrdenDx',
             'AtencionAlta.ServicioEgreso',
             'AtencionAlta.CamaEgreso',
             'AtencionAlta.MedicoEgreso.Empleado',
