@@ -346,7 +346,7 @@ export default {
 
         async goToConsulta(item) {
             // Validar si es anatomía patológica y el médico coincide
-            if (Number(item.EsAnatomiaPatologica) === 1 && item.IdMedicoIngreso === this.$user().IdMedico) {
+            if (Number(item.EsAnatomiaPatologica) === 1) {
                     
                 this.itemSelected = item;
                 await this.$refs.RecibirReferenciaPaciente.open({ 

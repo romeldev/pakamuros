@@ -3,6 +3,7 @@
 namespace Modules\SISPRO\Traits;
 
 use App\SIGH\Models\Common\AtencionDiagnostico;
+use App\SIGH\Models\Common\Diagnostico;
 use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Common\RecetaDetalleFarm;
 use App\SIGH\Models\Common\RecetaDetalleServ;

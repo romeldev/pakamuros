@@ -30,6 +30,7 @@ class EgresoRequest extends FormRequest
             // 'FechaHoraEgreso' => 'required|date|after:'. $atencion->FechaHoraIngreso->format('Y-m-d H:i'),
             'FechaHoraEgreso' => 'required|date',
             'IdDestinoAtencion' => 'required|integer',
+            'ProximaCita' => 'required_if:IdDestinoAtencion,60|nullable',
             'IdCondicionAlta' => 'required|integer',
         ];
 
@@ -44,6 +45,14 @@ class EgresoRequest extends FormRequest
         // }
 
         return $rules;
+    }
+
+    // Mensajes personalizados
+    public function messages()
+    {
+        return [
+            'ProximaCita.required_if' => 'La Fecha es obligatoria si es Citado a Consulta Externa',
+        ];
     }
 
     public function withValidator($validator)
