@@ -11,13 +11,23 @@
     <v-card-text>
         <v-row dense>
             <!--  campos para buscar por nombre -->
-            <v-col cols="8" sm="6" md="6">
+            <v-col cols="6" sm="6" md="6">
                 <v-text-field dense outlined
                     label="Nombre" clearable
                     v-model="form.Nombre"
                     hide-details
                     @keyup.enter="getData()"
                 ></v-text-field>
+            </v-col>
+            <!-- Buscar por Agrupacion con campo desplegable -->
+            <v-col cols="4" sm="4" md="4">
+                <v-autocomplete dense outlined
+                    :items="meta.GrupoServiciosTua"
+                    label="Servicio Grupo"
+                    v-model="form.IdAgrupacionServicio"
+                    hide-details
+                    @keyup.enter="getData()"
+                ></v-autocomplete>
             </v-col>
             <v-col cols="2" sm="2" md="2" class="text-left">
                     <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
@@ -102,9 +112,10 @@ export default {
             loading: false,
             headers: [
                 {text: "ID", value: 'IdServicio', width: 100, align: 'center' },
-                { text: 'Nombre', value: 'Nombre', align: 'center' },
-                { text: 'Agrupacion servicio', value: 'IdAgrupacionServicio', align: 'center' },
+                { text: 'Nombre', value: 'Nombre', align: 'left' },
                 { text: 'Hora', value: 'Hora', align: 'center' },
+                { text: 'ID Agrupacion servicio', value: 'IdAgrupacionServicio', align: 'center' },
+                { text: 'Nombre Agrupacion', value: 'NombreAgrupacion', align: 'center' },
                 { text: 'Acciones', value: 'actions', width: 100, align: 'center' },
             ],
 
@@ -119,6 +130,10 @@ export default {
             itemsPerPage: 10,
             pageCount: 0,
             page: 1,
+
+            meta: {
+                GrupoServiciosTua: [],
+            },
         };
     },
 
@@ -134,6 +149,8 @@ export default {
         async getData(resetPage = true) {
             if (resetPage) this.page = 1
             try {
+                if(!this.loadedMeta) await this.getMeta()
+
                 this.loading = true;
                 const params = {
                     ...this.form.data(),
@@ -159,6 +176,21 @@ export default {
                 this.items.splice(index, 1)
             }else{
                 this.getData()
+            }
+        },
+
+        async getMeta() {
+            try {
+                this.loadingMeta = true
+                const params = {
+                    service: 'getMetaGrupoServiciosTuaForm', // Permite capturar los metadatos
+                }
+                const {data} = await axios.get('/common', {params})
+                this.meta = data.data
+            } catch (error) {
+                this.$toast('error', error.message)
+            } finally {
+                this.loadingMeta = false
             }
         },
 

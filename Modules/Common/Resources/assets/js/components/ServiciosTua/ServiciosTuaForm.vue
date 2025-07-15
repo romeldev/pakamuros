@@ -104,42 +104,41 @@ export default {
 
             loadingMeta: false,
             loadedMeta: false,
+        };
+    },
 
-            };
+    computed: {
+        readonly() {
+            return ['delete', 'show'].includes(this.action)
+        },
+        clearable() {
+            return ['create', 'edit'].includes(this.action)
+        },
+    },
+
+    methods: {
+
+        async open({ action, item=null}) {
+            this.form.clear()
+            this.form.reset()
+            this.dialog = true
+            this.action = action
+
+            if(!this.loadedMeta) await this.getMeta()
+
+            if(this.action!=='create'){
+                const itemTmp = JSON.parse(JSON.stringify(item))
+                this.form.fill(itemTmp)
+            }
         },
 
-        computed: {
-            readonly() {
-                return ['delete', 'show'].includes(this.action)
-            },
-            clearable() {
-                return ['create', 'edit'].includes(this.action)
-            },
+        close() {
+            this.form.clear()
+            this.form.reset()
+            this.dialog = false
         },
 
-        methods: {
-
-            async open({ action, item=null}) {
-                this.form.clear()
-                this.form.reset()
-                this.dialog = true
-                this.action = action
-
-                if(!this.loadedMeta) await this.getMeta()
-
-                if(this.action!=='create'){
-                    const itemTmp = JSON.parse(JSON.stringify(item))
-                    this.form.fill(itemTmp)
-                }
-            },
-
-            close() {
-                this.form.clear()
-                this.form.reset()
-                this.dialog = false
-            },
-
-            async getMeta() {
+        async getMeta() {
             try {
                 this.loadingMeta = true
                 const params = {
@@ -149,43 +148,40 @@ export default {
                 this.meta = data.data
                 this.loadedMeta = true
 
-                //console.log(this.meta)
             } catch (error) {
-                //console.error(error.message)
                 this.$toast('error', 'Error al obtener los meta datos')
             } finally {
                 this.loadingMeta = false
             }
         },
 
-            async onSubmit() {
-                try {
-                    this.saving = true
-                    this.form.clear()
+        async onSubmit() {
+            try {
+                this.saving = true
+                this.form.clear()
 
-                    const method = this.action == 'edit' ? 'PUT' : (this.action == 'delete' ? 'DELETE' : 'POST')
-                    const url = method=='POST' ? `${this.apiResource}`: `${this.apiResource}/${this.form.IdServicio}`
+                const method = this.action == 'edit' ? 'PUT' : (this.action == 'delete' ? 'DELETE' : 'POST')
+                const url = method=='POST' ? `${this.apiResource}`: `${this.apiResource}/${this.form.IdServicio}`
 
-                    const { data } = await this.form.submit(method, url)
+                const { data } = await this.form.submit(method, url)
 
-                    if (this.action == 'create') {
-                        console.log("zzzzz")
-                        this.$toast('success', 'Registrado!')
-                        this.$emit('submited', { action: this.action, item: data.data, index: this.index, })
-                    } else if (this.action == 'edit') {
-                        this.$toast('success', ' Actualizado!')
-                        this.$emit('submited', { action: this.action, item: data.data, index: this.index, })
-                    } else if (this.action == 'delete') {
-                        this.$toast('info', 'Eliminado!');
-                        this.$emit('submited', { action: this.action, item: this.form.data(), index: this.index })
-                    }
-                    this.close() 
-                } catch (error) {
-                    this.$toast('error', error.message)
-                } finally {
-                    this.saving = false
+                if (this.action == 'create') {
+                    this.$toast('success', 'Registrado!')
+                    this.$emit('submited', { action: this.action, item: data.data, })
+                } else if (this.action == 'edit') {
+                    this.$toast('success', ' Actualizado!')
+                    this.$emit('submited', { action: this.action, item: data.data,  })
+                } else if (this.action == 'delete') {
+                    this.$toast('info', 'Eliminado!');
+                    this.$emit('submited', { action: this.action, item: this.form.data(),  })
                 }
-            },
-        }
+                this.close() 
+            } catch (error) {
+                this.$toast('error', error.message)
+            } finally {
+                this.saving = false
+            }
+        },
     }
+}
 </script>

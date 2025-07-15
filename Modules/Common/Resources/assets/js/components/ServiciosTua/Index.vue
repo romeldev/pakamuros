@@ -1,7 +1,7 @@
 <template>
     <div>
         <ResourceForm ref="ResourceForm"
-            @submitted="$refs.ResourceList.updateItem($event)"
+            @submited="$refs.ResourceList.updateItem($event)"
         />
         <ResourceList ref="ResourceList"
             @click:crud="$refs.ResourceForm.open($event)"

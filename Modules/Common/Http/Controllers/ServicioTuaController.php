@@ -12,22 +12,45 @@ use Modules\Common\Http\Resources\ServicioTuaResource;
 
 class ServicioTuaController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     * @return Renderable
-     */
+    // public function index(Request $request)
+    // {
+    //     $query = ServicioTua::query();
+
+    //     //Mostrar segun filtro Nombre
+    //     // por Nombre
+    //     if ($request->has('Nombre')) {
+    //         $query->where('Nombre', 'like', '%' . $request->Nombre . '%');
+    //     }
+
+    //     $data = $query->orderBy('IdServicio')
+    //         ->paginate($request->itemsPerPage ?? 10);
+
+    //     return ServicioTuaResource::collection($data);
+    // }
+
     public function index(Request $request)
     {
-        $query = ServicioTua::query();
+        $query = ServicioTua::select(
+                'ServicioTua.IdServicio',
+                'ServicioTua.Nombre',
+                'ServicioTua.IdAgrupacionServicio',
+                'ServicioTua.Hora',
+                'AgrupacionServicio.Nombre as NombreAgrupacion'
+            )
+            ->join('AgrupacionServicio', 'ServicioTua.IdAgrupacionServicio', '=', 'AgrupacionServicio.IdAgrupacion');
 
-        //Mostrar segun filtro Nombre
-        // por Nombre
+        // Filtro por Nombre
         if ($request->has('Nombre')) {
-            $query->where('Nombre', 'like', '%' . $request->Nombre . '%');
+            $query->where('ServicioTua.Nombre', 'like', '%' . $request->Nombre . '%');
+        }else{
+            //filtro por idAgrupacionServicio
+            if ($request->has('IdAgrupacionServicio')) {
+                $query->where('ServicioTua.IdAgrupacionServicio', $request->IdAgrupacionServicio);
+            }
         }
 
-        $data = $query->orderBy('IdServicio')
-            ->paginate($request->itemsPerPage ?? 10);
+        $data = $query->orderBy('ServicioTua.IdServicio')
+                    ->paginate($request->itemsPerPage ?? 10);
 
         return ServicioTuaResource::collection($data);
     }
