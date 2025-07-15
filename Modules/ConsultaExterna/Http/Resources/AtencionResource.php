@@ -55,6 +55,9 @@ class AtencionResource extends JsonResource
             'IdUsuarioModifica' => $this->Cuenta->IdUsuarioModifica,
             // 'UsuarioCrea' => $this->Cuenta->UsuarioCrea->ApellidosNombres,
             // 'UsuarioModifica' => $this->Cuenta->UsuarioModifica->Usuario,
+            'IdFua' => $this->Fua->IdFua?? null,
+            'IdEstadoFua' => $this->Fua->IdEstado?? null,
+            'Fua' => new AtencionFuaResource($this->Fua),
 
 
             'FechaTriaje' => $this->AtencionCe->TriajeFecha,
