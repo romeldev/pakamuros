@@ -90,6 +90,7 @@
                     </v-col-->
                     <v-col cols="12" sm="12" md="12" class="d-flex justify-start">
                         <v-checkbox label="Agregar Triaje"
+                                readonly
                                 hide-details="auto" class="custom-checkbox"
                                 v-model="form.triaje">
                         </v-checkbox>
@@ -126,7 +127,7 @@ export default {
         Turno: null,
         procedimientos: false,
         ordenes: false,
-        triaje: false,
+        triaje: true,
         FechaInicio: this.$moment().format("YYYY-MM-DD 07:30"),
         FechaFin: this.$moment().format("YYYY-MM-DD 13:59"),
       }),
