@@ -149,8 +149,9 @@
             <td colspan="6" style="text-align: center; border: none; padding-top: 60px;">
                 <div style="border-top: 1px solid #000; width: 220px; margin: 0 auto;"></div>
                 <p style="margin: 4px 0 2px 0;"> Firma y sello del profesional de la salud </p>
-                <p style="margin: 0;">Doc. Ident. N°: {{ $datos->Paciente->NroDocumento ?? '__________' }}</p>
-
+                <p style="margin: 0;">
+                    Doc. Ident. N°: {{ auth()->user()->DNI ?? '__________' }}
+                </p>
             </td>
             <td colspan="6" style="text-align: left; border: none; padding-top: 20px;">
                 <div class="huella" style="margin-left: 15px;">Huella</div>
@@ -158,11 +159,12 @@
             <!-- Firma del Consejero -->
         </tr>
     </table>
-    <h2 >
+    <h2>
         REVOCATORIA / DESAUTORIZACION DEL CONSENTIMIENTO<br>
     </h2>
     @php
-        $fecha = \Illuminate\Support\Carbon::now();
+        \Carbon\Carbon::setLocale('es');
+        $fecha = \Carbon\Carbon::now();
     @endphp
 
     <p>
@@ -170,12 +172,13 @@
             {{ $fecha->format('d') }}
         </span>
         de <span style="display: inline-block; border-bottom: 1px dotted #000; width: 160px; text-align: center;">
-            {{ $fecha->formatLocalized('%B') }}
+            {{ $fecha->translatedFormat('F') }}
         </span>
         del <span style="display: inline-block; border-bottom: 1px dotted #000; width: 80px; text-align: center;">
             {{ $fecha->format('Y') }}
         </span>
     </p>
+
     <table style="border: none; border-collapse: collapse; width: 100%;">
         <tr>
             <!-- HUELLA -->
