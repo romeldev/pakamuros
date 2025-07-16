@@ -123,8 +123,6 @@ export default {
                 this.dialog = true
                 this.action = action
 
-                // if(!this.loadedMeta) await this.getMeta()
-
                 if(this.action!=='create'){
                     const itemTmp = JSON.parse(JSON.stringify(item))
                     this.form.fill(itemTmp)
@@ -157,7 +155,7 @@ export default {
                         this.$toast('info', 'Eliminado!');
                         this.$emit('submited', { action: this.action, item: this.form.data(), index: this.itemIndex })
                     }
-                    this.close() // Asegúrate de cerrar el formulario después de la operación exitosa
+                    this.close() // Cerrar el formulario después de la operación exitosa
 
                 } catch (error) {
                     this.$toast('error', error.message)

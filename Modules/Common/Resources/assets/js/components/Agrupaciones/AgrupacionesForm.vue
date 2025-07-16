@@ -105,8 +105,6 @@ export default {
                 this.dialog = true
                 this.action = action
 
-                // if(!this.loadedMeta) await this.getMeta()
-
                 if(this.action!=='create'){
                     const itemTmp = JSON.parse(JSON.stringify(item))
                     this.form.fill(itemTmp)

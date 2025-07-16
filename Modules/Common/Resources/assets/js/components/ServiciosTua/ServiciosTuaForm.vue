@@ -45,7 +45,7 @@
                     </v-col>
 
                     <!-- campo para la hora -->
-                    <v-col cols="12" sm="12" md="12">
+                    <v-col cols="6" sm="12" md="12">
                         <v-text-field
                             dense outlined
                             type="time"
