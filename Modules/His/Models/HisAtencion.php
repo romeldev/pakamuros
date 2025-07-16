@@ -482,7 +482,7 @@ class HisAtencion extends ModelBase
         $this->save();
 
         $this->saveActividades($request->Actividades);
-        $this->savePersonalAtiendeRegistra($request->PersonalAtiende, $request->PersonalRegistra);
+        $this->savePersonalAtiendeRegistra($request->PersonalAtiende);
         
         if(!$this->FgDiag){
             $this->FgDiag = $this->Id;
@@ -494,10 +494,8 @@ class HisAtencion extends ModelBase
         
     }
 
-    public function savePersonalAtiendeRegistra($personalAtiende, $personalRegistra){
+    public function savePersonalAtiendeRegistra($personalAtiende){
 
-        $this->PersonalAtiendeRegistra->IdHis = $this->Id;
-        
         $this->PersonalAtiendeRegistra->IdEmpleadoAt = $personalAtiende['IdEmpleado'];
         $this->PersonalAtiendeRegistra->IdTipoDocumentoAt = $personalAtiende['IdTipoDocumento'];
         $this->PersonalAtiendeRegistra->NroDocumentoAt = $personalAtiende['NumeroDocumento'];
@@ -505,12 +503,27 @@ class HisAtencion extends ModelBase
         $this->PersonalAtiendeRegistra->IdProfesionAt = $personalAtiende['IdProfesion'];
         $this->PersonalAtiendeRegistra->IdCondicionAt = $personalAtiende['IdCondicion'];
 
-        $this->PersonalAtiendeRegistra->IdEmpleadoReg = $personalRegistra['IdEmpleado'];
-        $this->PersonalAtiendeRegistra->IdTipoDocumentoReg = $personalRegistra['IdTipoDocumento'];
-        $this->PersonalAtiendeRegistra->NroDocumentoReg = $personalRegistra['NumeroDocumento'];
-        $this->PersonalAtiendeRegistra->IdPaisReg = $personalRegistra['IdPais'];
-        $this->PersonalAtiendeRegistra->IdProfesionReg = $personalRegistra['IdProfesion'];
-        $this->PersonalAtiendeRegistra->IdCondicionReg = $personalRegistra['IdCondicion'];
+        $empleado = Empleado::find(auth()->id());
+        $this->PersonalAtiendeRegistra->IdEmpleadoReg = $empleado->IdEmpleado;
+        $this->PersonalAtiendeRegistra->IdTipoDocumentoReg = $empleado->TipoDocumento->CodigoHIS;
+        $this->PersonalAtiendeRegistra->NroDocumentoReg = $empleado->NroDocumento;
+        $this->PersonalAtiendeRegistra->IdPaisReg = $empleado->pais;
+        $this->PersonalAtiendeRegistra->IdProfesionReg = $empleado->TipoEmpleado->TipoEmpleadoHIS;
+        $this->PersonalAtiendeRegistra->IdCondicionReg = $empleado->CondicionEmpleado->IdCondicionHis;
+
+        $this->PersonalAtiendeRegistra->save();
+    }
+
+    public function savePersonalRegistra(){
+
+        $empleado = Empleado::find(auth()->id());
+        //$this->PersonalAtiendeRegistra->IdHis = $this->Id;
+        $this->PersonalAtiendeRegistra->IdEmpleadoReg = $empleado->IdEmpleado;
+        $this->PersonalAtiendeRegistra->IdTipoDocumentoReg = $empleado->TipoDocumento->CodigoHIS;
+        $this->PersonalAtiendeRegistra->NroDocumentoReg = $empleado->NroDocumento;
+        $this->PersonalAtiendeRegistra->IdPaisReg = $empleado->pais;
+        $this->PersonalAtiendeRegistra->IdProfesionReg = $empleado->TipoEmpleado->TipoEmpleadoHIS;
+        $this->PersonalAtiendeRegistra->IdCondicionReg = $empleado->CondicionEmpleado->IdCondicionHis;
 
         $this->PersonalAtiendeRegistra->save();
     }

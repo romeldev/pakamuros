@@ -270,7 +270,7 @@ export default {
                     IdCondicion: null,
                     FechaNacimiento: null,
                 },
-                PersonalRegistra: {
+                /*PersonalRegistra: {
                     IdEmpleado: null,
                     Empleado: null,
                     IdSexo: null,
@@ -280,7 +280,7 @@ export default {
                     IdProfesion: null,
                     IdCondicion: null,
                     FechaNacimiento: null,
-                },
+                },*/
                 Observacion: null,
                 
                 Establecimiento: null,
@@ -409,7 +409,7 @@ export default {
             data.FechaNacimiento = this.$moment(data.FechaNacimiento).format('YYYY-MM-DD')
             data.FechaIngreso = this.$moment(data.FechaIngreso).format('YYYY-MM-DD')
             data.PersonalAtiende.FechaNacimiento = this.$moment(data.PersonalAtiende.FechaNacimiento).format('YYYY-MM-DD')
-            data.PersonalRegistra.FechaNacimiento = this.$moment(data.PersonalRegistra.FechaNacimiento).format('YYYY-MM-DD')
+            //data.PersonalRegistra.FechaNacimiento = this.$moment(data.PersonalRegistra.FechaNacimiento).format('YYYY-MM-DD')
             data.FechaUltimaRegla = data.FechaUltimaRegla ? this.$moment(data.FechaUltimaRegla).format('YYYY-MM-DD') : null  
             data.FechaUltimoResultadoHb =  data.FechaUltimoResultadoHb ? this.$moment(data.FechaUltimoResultadoHb).format('YYYY-MM-DD') : null         
             this.form.fill(data)
@@ -453,8 +453,15 @@ export default {
                 if(this.form.errors.has('Actividades'))  this.$toast('error', 'No tiene actividades registradas');
 
                 if(error.response && error.response.status == 422){
-                    this.$toast('error', 'Existen campos obligatorios')
-                    this.errorTab(error.response.data.errors)
+                    if(this.form.errors.has('DuenioRegistro')){
+                        const errors = error.response.data.errors.DuenioRegistro
+                        const lis = errors.reduce((acc, item) => acc + `<li>${item}</li>`, '')
+                        this.$toast('error', `<ul>${lis}</ul>`)
+                    }else {
+                        this.$toast('error', 'Existen campos obligatorios')
+                        this.errorTab(error.response.data.errors)
+                    }  
+                    
                 }else {
                     this.$toast('error', error.message)
                 }

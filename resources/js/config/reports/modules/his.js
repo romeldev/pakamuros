@@ -4,13 +4,13 @@ export default {
     title: "His Programas",
     color: "",
     items: [
-        {
+        /*{
             icon: "mdi-file-document-multiple",
             title: "Hisear Atenciones",
             to: { name: "his.reportes.config"},
             clave: "ID_HojaHISCitados", //ID_HIS_PROGRAMAS
             color: "",
-        },
+        },*/
         {
             icon: "mdi-file-document-multiple",
             title: "Atenciones Hiseadas",
