@@ -100,9 +100,10 @@ export default {
             this.$refs.FirmaDigital.open(config)
         },
         async anularFirma(){
+
             const message = `Está seguro de anular Firma?`
-            this.$store.dispatch("SHOW_CONFIRM", {
-                title: "",
+            this.$store.dispatch("DIALOG_CONFIRM", {
+                title: "FIRMA",
                 message: message,
                 callback: () => {
                     this.anular()

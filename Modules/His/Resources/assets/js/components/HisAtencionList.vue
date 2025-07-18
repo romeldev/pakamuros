@@ -57,7 +57,7 @@
             </v-col>
             <v-col cols="2" sm="2" md="2">
               <v-btn color="primary" small fab
-                :disabled="loadingProgramacion" 
+                :disabled="loadingProgramacion || !form.IdProgramacion" 
                 @click="getData()">
                       <v-icon>mdi-magnify</v-icon>
               </v-btn>
@@ -69,42 +69,50 @@
         <v-row>
           <v-col cols="12" sm="12" md="12">
             <v-data-table :headers="headers" :items="items" disable-sort disable-filtering
-                          hide-default-footer :items-per-page="itemsPerPage" density="compact" class="mt-2 elevation-2 rounded">
+              :items-per-page="20"
+                :footer-props="{
+                  itemsPerPageOptions: pageOptions
+                }"
+                          density="compact" class="mt-2 elevation-2 rounded">
 
                 <template v-slot:[`item.FechaIngreso`]="{ item }">
                   {{ $moment(item.FechaIngreso).format('DD/MM/YYYY HH:mm') }}
                 </template>
 
-                <template v-slot:[`item.FechaCrea`]="{ item }">
+                <!--template v-slot:[`item.FechaCrea`]="{ item }">
                   {{ $moment(item.FechaCrea).format('DD/MM/YYYY HH:mm') }}
-                </template>
+                </template-->
 
                 <template v-slot:[`item.Estado`]="{ item }" >
-                    <v-chip x-small dark
-                        :color="item.Estado.Color"
-                    >{{item.Estado.Descripcion}}</v-chip>
+                    <v-chip x-small dark v-if="item.Estado?.Descripcion"
+                        :color="item.Estado?.Color"
+                    >{{item.Estado?.Descripcion}}</v-chip>
+
+                    <v-chip x-small outlined v-if="!item.Estado?.Descripcion"
+                        color="#A1887F"
+                    >Sin His</v-chip>
                 </template>
 
                 <template v-slot:[`item.actions`]="{ item }">
-                    <v-menu offset-y>
+                    <v-menu offset-y  v-if="item.Id">
                         <template v-slot:activator="{ on, attrs }">
                             <v-btn icon small v-bind="attrs" v-on="on">
                                 <v-icon small>mdi-cog</v-icon>
                             </v-btn>
                         </template>
                         <v-list dense>
-                            <v-list-item @click="clickCrud('show', item)">
+                            <v-list-item @click="$refs.HisForm.open({action :'show', item})">
                                 <v-list-item-title>
                                     <v-icon small left>mdi-eye</v-icon>
                                     Ver
                                 </v-list-item-title>
                             </v-list-item>
-                            <v-list-item v-if="!isSigned" @click="clickCrud('delete', item)">
+                            <!--v-list-item v-if="!isSigned" @click="clickCrud('delete', item)">
                                 <v-list-item-title class="error--text">
                                     <v-icon small class="error--text" left>mdi-delete</v-icon>
                                     Eliminar
                                 </v-list-item-title>
-                            </v-list-item>
+                            </v-list-item-->
                         </v-list>
                     </v-menu>
 
@@ -112,47 +120,41 @@
 
             </v-data-table>
           </v-col>
-          <v-col v-if="items.length > 0" cols="12" sm="2" md="2">
-            <v-select dense outlined v-model="itemsPerPage" :items="[10, 25, 50, 100]" label="Items por página"
-                hide-details="auto" @change="getData()">
-            </v-select>
-          </v-col>
-          <v-col v-if="items.length > 0" cols="12" sm="10" md="8">
-              <v-pagination v-model="page" :length="pageCount" total-visible="7"
-                      @input="getData(false)">
-              </v-pagination>
-              
-          </v-col>
-          <v-col v-if="items.length > 0" cols="12" sm="12" md="2" class="text-right">
-            <v-btn v-if="!isSigned" @click="deleteProgramacionHis()"
+          <v-col v-if="items.length > 0" cols="12" class="text-right">
+            <!--v-btn v-if="!isSigned" @click="deleteProgramacionHis()"
                 :loading="deleting"
                 color="red"  
                 class="mb-2 text-white"
             >
               <v-icon left>mdi-delete-empty</v-icon>
                 Eliminar Hoja His
-            </v-btn>
+            </v-btn-->
             <BtnFormatoFirmar title="Hoja His"
                               :item="item"
                               url="hoja-his"
                               :px=445
                               :py=52
-                              :disabled="deleting"
+                              :disabled="deleting || disabledFirma"
                               @submited="submited"/>
           </v-col>
         </v-row>
       </v-card-text>
+      <HisForm
+            ref="HisForm"
+        />
     </v-card>
 </template>
 
 <script>
 import { mapState } from "vuex";
 import BtnFormatoFirmar from "./Common/BtnFormatoFirmar.vue";
+import HisForm from '@moduleHis/components/Auditoria/HisForm.vue'
 
 export default {
 
   components:{
-    BtnFormatoFirmar
+    BtnFormatoFirmar,
+    HisForm,
   },
 
   data() {
@@ -175,7 +177,7 @@ export default {
       page: 1,
       pageCount: 0,
       itemsPerPage: 10,
-      pageOptions: [10, 25, 50, 100],
+      pageOptions: [10, 20, 30, 100],
 
       form: new Form({
         IdMedico: null,
@@ -196,6 +198,15 @@ export default {
       consultoriosProgramacion: [],
 
     };
+  },
+
+  watch:{
+    'form.IdMedico':{
+      handler: 'clearSearch'
+    },
+    'form.Fecha':{
+      handler: 'clearSearch'
+    }
   },
 
   created() {
@@ -225,6 +236,11 @@ export default {
 
     isSigned(){
       return this.item.Doc?.IsSigned || false
+    },
+
+    disabledFirma(){
+      if(this.isSigned) return false
+      return !this.items.every(item => item.Id != null);
     }
 
   },
@@ -250,7 +266,7 @@ export default {
           page: this.page,
           itemsPerPage: this.itemsPerPage,
         };
-        const { data } = await this.form.get("/his/atenciones-his",{ params });
+        const { data } = await this.form.get(`/his/programacion/${this.form.IdProgramacion}/atenciones`);
         this.items = data.data
         this.totalItems = data.meta.total;        
         this.pageCount = data.meta.last_page;
@@ -324,6 +340,12 @@ export default {
           this.$set(this.$refs.dataTable.records, index, updatedItem);
       }
       else this.$toast('error', 'No se encontró registro')*/ 
+    },
+
+    clearSearch(){
+      this.form.IdProgramacion = null
+      this.programaciones = []
+      this.items = []
     }
 
   },

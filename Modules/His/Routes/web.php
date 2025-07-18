@@ -19,7 +19,8 @@ Route::prefix('his')->group(function() {
         'atenciones-his' => 'his'
     ]);
 
-    Route::delete('delete/{programacion}', 'HisController@destroyProgramacion');
+    //Route::delete('delete/{programacion}', 'HisController@destroyProgramacion');
+    Route::get('programacion/{programacion}/atenciones', 'HisController@atencionesProgramacion');
 
     Route::post('atenciones-his/{his}/send', 'HisMinsaController@send');
     

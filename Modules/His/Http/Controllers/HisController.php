@@ -14,12 +14,14 @@ use Modules\His\Http\Resources\AtencionHisResource;
 use Modules\His\Models\HisAtencion;
 use App\SIGH\Models\Facturacion\CatalogoServicio;
 use App\SIGH\Models\Maestra\TipoServicio;
+use Modules\His\Http\Requests\AtencionProgramacionRequest;
 use Modules\His\Http\Requests\HisAllRequest;
 use Modules\His\Http\Requests\HisDestroyRequest;
 use Modules\His\Http\Requests\HisProgramacionDestroyRequest;
 use Modules\His\Http\Requests\HisRequest;
 use Modules\His\Http\Requests\ProgramacionMedicaRequest;
 use Modules\His\Http\Resources\ActividadResource;
+use Modules\His\Http\Resources\AtencionProgramacionResource;
 use Modules\His\Http\Resources\BuscarAtencionResource;
 use Modules\His\Http\Resources\DetalleHisResource;
 use Modules\His\Http\Resources\HisResource;
@@ -214,6 +216,30 @@ class HisController extends Controller
         return AtencionHisResource::collection($atenciones);
     }
 
+    public function atencionesProgramacion(ProgramacionMedica $programacion)
+    {  
+
+        $programacion->load([
+            'AtencionesHis' => function($query){
+                $query->where('idEstadoAtencion', '<>', EstadoAtencion::ANULADO)
+                    ->whereNotNull('FechaEgreso')
+                    ->with([
+                        'HisAtencion',
+                        'MedicoIngreso.Empleado',
+                        'ServicioIngreso',
+                        'Paciente',
+                        'Paciente.Etnia',
+                    ])
+                    ->orderBy('FechaIngreso')
+                    ->orderBy('HoraIngreso');
+                }
+            ]);
+        
+        $atenciones = $programacion->AtencionesHis;
+
+        return AtencionProgramacionResource::collection($atenciones);
+    }
+
     public function atencion(Request $request){
 
         $atencion = AtencionHis::where('IdAtencion',$request->idAtencion)
@@ -277,7 +303,7 @@ class HisController extends Controller
         }
     }
 
-    public function destroyProgramacion(HisProgramacionDestroyRequest $request,  ProgramacionMedica $programacion){
+    /*public function destroyProgramacion(HisProgramacionDestroyRequest $request,  ProgramacionMedica $programacion){
 
         DB::beginTransaction();
         try{
@@ -290,7 +316,7 @@ class HisController extends Controller
             DB::rollBack();
             return response()->json($e->getMessage(), 500);
         }
-    }
+    }*/
 
     public function searchProcedimiento(Request $request){
         $data = CatalogoServicio::where('CodigoHis','<>', null)
