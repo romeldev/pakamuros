@@ -5,6 +5,7 @@ namespace Modules\His\Http\Requests;
 use Illuminate\Foundation\Http\FormRequest;
 use Modules\His\Models\HisAtencion;
 use Modules\His\Models\HisEstado;
+use App\Models\Atencion;
 
 class HisRequest extends FormRequest
 {   
@@ -36,11 +37,11 @@ class HisRequest extends FormRequest
             //'Hb' => 'required',
             'IdTipoCondicionAlServicio' => 'required',
             'IdTipoCondicionALEstab' => 'required',
-            //'NumeroAfiliacion' => 'required', // opcional
-            //'IdUps' => 'required'
+            //'NumeroAfiliacion' => 'required',
+            'IdUps' => 'required',
             'IdCondicionGestante' => 'nullable|integer',
             'FechaUltimaRegla' => 'required_if:IdCondicionGestante,'.HisAtencion::GESTANTE,
-            'IdPais' => 'required',// opcional
+            'IdPais' => 'required',
             //'IdEstablecimiento' => 'required', ----
             //'IdEstablecimientoPaciente' => 'required', ----
 
@@ -50,14 +51,14 @@ class HisRequest extends FormRequest
             'PersonalAtiende.IdEmpleado' => 'required',
             'PersonalAtiende.IdTipoDocumento' => 'required',
             'PersonalAtiende.NumeroDocumento' => 'required',
-            'PersonalAtiende.IdPais' => 'required', // opcional
+            'PersonalAtiende.IdPais' => 'required',
             'PersonalAtiende.IdProfesion' => 'required',
             'PersonalAtiende.IdCondicion' => 'required',
 
             'PersonalRegistra.IdEmpleado' => 'required',
             'PersonalRegistra.IdTipoDocumento' => 'required',
             'PersonalRegistra.NumeroDocumento' => 'required',
-            'PersonalRegistra.IdPais' => 'required', // opcional
+            'PersonalRegistra.IdPais' => 'required',
             'PersonalRegistra.IdProfesion' => 'required',
             'PersonalRegistra.IdCondicion' => 'required',
 
@@ -80,12 +81,26 @@ class HisRequest extends FormRequest
     {
         if( !$validator->fails() ) {
             $validator->after(function ($validator) {
-
+                if( !$this->validarFirmaDigital($validator)) return;
                 //if( !$this->validarUpdateRegistro($validator)) return;
                 if( $this->validarLabsNumericos($validator));
 
             });
         }
+    }
+
+    public function validarFirmaDigital($validator){
+
+        if(!isset($this->His->Id)){
+            $atencion = Atencion::with(['Cita.Programacion.DocHojaHis'])->find($this->IdAtencion);
+            if(isset($atencion->Cita->Programacion->DocHojaHis->Firmado)){
+                $validator->errors()->add('message', 'La Hoja his de esta atención ya fue firmada');
+                return false;
+            }
+        }
+
+        return true;
+        
     }
 
     public function validarUpdateRegistro($validator)

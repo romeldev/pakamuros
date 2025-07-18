@@ -72,7 +72,7 @@ class DetalleHisResource extends JsonResource
             'FechaIngreso' => $this->FechaIngreso,
             'HoraIngreso'  => $this->HoraIngreso,
             'EstadoRegistro' => $this->EstadoRegistro,
-            'IdUps'         => $this->IdUps, //$this->Servicio->Especialidad->IdUps,
+            'IdUps'         => $this->IdUps ?? $this->Servicio->Especialidad->IdUps,
             'IdEstablecimiento' => $this->IdEstablecimiento,
             'IdEstablecimientoPaciente' => $this->IdEstablecimientoPaciente,
             'Establecimiento' => $establecimiento->Nombre,
@@ -87,7 +87,8 @@ class DetalleHisResource extends JsonResource
             'Observacion' => $this->Observacion,
             'Accion' => $this->Accion,
             'FechaUltimoResultadoHb' => $this->FechaUltimoResultadoHb,
-            'IdPrueba' => $this->IdPrueba,                        
+            'IdPrueba' => $this->IdPrueba,
+            'Doc'     => DocResource::make($this->Atencion->Cita->Programacion->DocHojaHis),                        
  
         ];
     }
