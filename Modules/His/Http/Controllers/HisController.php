@@ -167,7 +167,7 @@ class HisController extends Controller
         } else return true;
     }
 
-    public function hisearAtencion(Request $request)
+    public function hisearAtencion(Request $request) //HISEAR POR BLOQUE - PROGRAMACIÓN [DESACTIVADO]
     {  
        
         $request->validate([

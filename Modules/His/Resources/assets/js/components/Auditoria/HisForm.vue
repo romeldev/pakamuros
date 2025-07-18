@@ -60,7 +60,6 @@
                                     hide-details="auto"
                                     :error="form.errors.has('IdEstado')"
                                     :error-messages="form.errors.get('IdEstado')"
-                                    :readonly="readonly"
                                 >
 
                                     <template v-slot:selection="{ item  }">
@@ -321,7 +320,11 @@ export default {
         }),
 
         readonly() {
+            
+            if(this.form.Doc?.IsSigned) return true
+
             let estado = this.form.IdEstado == 3 || this.form.IdCitaMinsa
+
             if(this.action == 'edit'){
                 return estado
             }else if(this.action == 'update-send'){

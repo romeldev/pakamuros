@@ -79,10 +79,6 @@
                   {{ $moment(item.FechaIngreso).format('DD/MM/YYYY HH:mm') }}
                 </template>
 
-                <!--template v-slot:[`item.FechaCrea`]="{ item }">
-                  {{ $moment(item.FechaCrea).format('DD/MM/YYYY HH:mm') }}
-                </template-->
-
                 <template v-slot:[`item.Estado`]="{ item }" >
                     <v-chip x-small dark v-if="item.Estado?.Descripcion"
                         :color="item.Estado?.Color"
@@ -121,14 +117,6 @@
             </v-data-table>
           </v-col>
           <v-col v-if="items.length > 0" cols="12" class="text-right">
-            <!--v-btn v-if="!isSigned" @click="deleteProgramacionHis()"
-                :loading="deleting"
-                color="red"  
-                class="mb-2 text-white"
-            >
-              <v-icon left>mdi-delete-empty</v-icon>
-                Eliminar Hoja His
-            </v-btn-->
             <BtnFormatoFirmar title="Hoja His"
                               :item="item"
                               url="hoja-his"
@@ -240,7 +228,7 @@ export default {
 
     disabledFirma(){
       if(this.isSigned) return false
-      return !this.items.every(item => item.Id != null);
+      return !this.items.every(item => item.Id != null && ![4].includes(item?.Estado.Id));
     }
 
   },
@@ -308,26 +296,6 @@ export default {
         this.$toast("error", error.message);
       } finally{
         this.loadingProgramacion = false
-      }
-    },
-
-    async deleteProgramacionHis() {
-      try {
-        this.deleting = true
-        const { data } = await axios.delete(`/his/delete/${this.form.IdProgramacion}`)
-        if(data.success){
-          this.$toast("success", data.message);
-          this.items = []
-        }else this.$toast("info", data.message);
-        
-      } catch (error) {
-        if(error.response?.status === 422) {
-            const errors = error.response.data.errors.message
-            const lis = errors.reduce((acc, item) => acc + `<li>${item}</li>`, '')
-            this.$toast('error', `<ul>${lis}</ul>`)
-        }else console.error(error.message)
-      } finally {
-        this.deleting = false;
       }
     },
 

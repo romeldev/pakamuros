@@ -21,7 +21,7 @@
                             ></v-text-field>
                         </v-col>
                         <v-col cols="12" sm="12" md="5">
-                            <v-autocomplete dense outlined clearable
+                            <v-autocomplete dense outlined :clearable="!readonly"
                                 label="Ups"
                                 :items="meta.ups"
                                 v-model="form.IdUps"
@@ -477,7 +477,8 @@ export default {
 
         dataRegistra(){
             return [ {value: this.form.PersonalRegistra.IdEmpleado , text: this.form.PersonalRegistra.Empleado}]
-        }
+        },
+
     },
 
     methods: {
