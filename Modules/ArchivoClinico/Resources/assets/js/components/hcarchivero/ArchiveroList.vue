@@ -56,15 +56,15 @@
                                     </v-btn>
                                 </template>
                                 <v-list dense>
-                                    <v-list-item @click="clickCrud('show', item, index)">
+                                    <v-list-item @click="clickCrud('show', item)">
                                         <v-icon small left>mdi-eye</v-icon>
                                         <v-list-item-title>Ver</v-list-item-title>
                                     </v-list-item>
-                                    <v-list-item @click="clickCrud('edit', item, index)">
+                                    <v-list-item @click="clickCrud('edit', item)">
                                         <v-icon class="success--text" small left>mdi-pencil</v-icon>
                                         <v-list-item-title class="success--text">Editar</v-list-item-title>
                                     </v-list-item>
-                                    <v-list-item @click="clickCrud('delete', item, index)">
+                                    <v-list-item @click="clickCrud('delete', item)">
                                         <v-icon class="error--text" small left>mdi-delete</v-icon>
                                         <v-list-item-title class="error--text">Eliminar</v-list-item-title>
                                     </v-list-item>

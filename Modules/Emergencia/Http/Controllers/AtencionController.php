@@ -323,14 +323,14 @@ class AtencionController extends Controller
 
             'EvolucionActual',
             'triajeIngreso.Ingreso.SignosVitales',
-            'AtencionAlta.AtencionDiagnosticosEgreso.Diagnostico',
-            'AtencionAlta.AtencionDiagnosticosEgreso.SubClasificacionDx',
-            'AtencionAlta.AtencionDiagnosticosEgreso.OrdenDx',
-            'AtencionAlta.ServicioEgreso',
-            'AtencionAlta.CamaEgreso',
-            'AtencionAlta.MedicoEgreso.Empleado',
-            'AtencionAlta.DestinoAtencion',
-            'AtencionAlta.TipoAlta',
+            'AtencionAlta.Atencion.AtencionDiagnosticosEgreso.Diagnostico',
+            'AtencionAlta.Atencion.AtencionDiagnosticosEgreso.SubClasificacionDx',
+            'AtencionAlta.Atencion.AtencionDiagnosticosEgreso.OrdenDx',
+            'AtencionAlta.Atencion.ServicioEgreso',
+            'AtencionAlta.Atencion.CamaEgreso',
+            'AtencionAlta.Atencion.MedicoEgreso.Empleado',
+            'AtencionAlta.Atencion.DestinoAtencion',
+            'AtencionAlta.Atencion.TipoAlta',
         ]);
 
         return new AtencionInfoResource($atencion);
