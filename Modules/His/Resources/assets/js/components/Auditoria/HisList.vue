@@ -195,7 +195,7 @@
                                         </v-list-item-title>
                                     </v-list-item>
 
-                                    <v-list-item @click="clickCrud('delete', item, index)" v-if="auditorEliminar && !(item.Estado.Id == estadoEnviado || item.IdCitaMinsa) /*&& !item.Doc.IsSigned*/">
+                                    <v-list-item @click="clickCrud('delete', item, index)" v-if="auditorEliminar && !(item.Estado.Id == estadoEnviado || item.IdCitaMinsa) && !item.Doc.IsSigned">
                                         <v-list-item-title class="error--text">
                                             <v-icon small class="error--text" left>mdi-delete</v-icon>
                                             Eliminar
