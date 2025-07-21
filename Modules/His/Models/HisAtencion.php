@@ -3,6 +3,7 @@
 namespace Modules\His\Models;
 
 use App\Models\ModelBase;
+use App\SIGH\Models\Common\Cita;
 use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\Servicio;
@@ -15,6 +16,7 @@ use App\SIGH\Models\Maestra\Pais;
 use App\SIGH\Models\Maestra\Sexo;
 use Carbon\Carbon;
 use Modules\Common\Models\Empleado;
+use Modules\Common\Models\UpsHis;
 use Modules\His\Traits\HisBuilder;
 
 class HisAtencion extends ModelBase
@@ -137,6 +139,7 @@ class HisAtencion extends ModelBase
         "IdUsuarioEnvio" => 'integer',
         "FechaUltimoResultadoHb" => 'date',
         "IdPrueba" => 'integer',
+        'IdUps' => 'integer',
     ];
 
     public static function tiposCondicion()
@@ -198,6 +201,10 @@ class HisAtencion extends ModelBase
     public function etnia()
     {
         return $this->belongsTo(Etnia::class, 'IdEtnia', 'IdEtniaSis')->withDefault();
+    }
+
+    public function ups(){
+        return $this->belongsTo(UpsHis::class, 'IdUps', 'Id');
     }
 
     public function estado()
@@ -268,6 +275,11 @@ class HisAtencion extends ModelBase
     public function tipoDocumento()
     {
         return $this->belongsTo(HisTipoDocumento::class,'IdTipoDoc','IdDocHis');
+    }
+
+    public function cita()
+    {
+        return $this->belongsTo(Cita::class, 'IdAtencion', 'IdAtencion');
     }
 
     public function getActividadesAttribute()
@@ -418,9 +430,6 @@ class HisAtencion extends ModelBase
 
 
     public function saveHis($request/*, $fill=false*/){
-        //dd($request->all());
-
-        //if($fill) $request = $this->fillRequest($request);
 
         $this->IdAtencion       = $request->IdAtencion;
         $this->IdPaciente       = $request->IdPaciente;
@@ -471,7 +480,7 @@ class HisAtencion extends ModelBase
         $this->EstadoRegistro = "A";
         $this->IdEstablecimiento = $this->Establecimiento->IdEstablecimiento;
         $this->IdEstablecimientoPaciente = $this->Establecimiento->IdEstablecimiento;
-        $this->IdUps    = $this->Servicio->Especialidad->IdUpsHis ?? null;
+        $this->IdUps    = $request->IdUps;
         $this->Observacion = $request->Observacion ?? null;
 
         $this->FechaUltimoResultadoHb = $request->FechaUltimoResultadoHb;
@@ -570,13 +579,14 @@ class HisAtencion extends ModelBase
         $this->Procedimientos()->saveMany($arCp);
     }
 
-    public function fillRequest($request){
+    public function fillRequest($request, $IdUps=null){
 
         return (Object)[
             'IdAtencion'       => $request['IdAtencion'],
             'IdPaciente'       => $request['IdPaciente'],
             'NumeroAfiliacion' => $request['NumeroAfiliacion'],
             'IdServicio'       => $request['IdServicioIngreso'],
+            'IdUps'            => $IdUps, 
             'IdMedico'         => $request['IdMedicoIngreso'],
             'IdTipoServicio'   => $request['IdTipoServicio'],
             'ApellidoPaterno'  => $request['Paciente']['ApellidoPaterno'],

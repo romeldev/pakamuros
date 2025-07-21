@@ -29,10 +29,22 @@ class HisDestroyRequest extends FormRequest
         if( !$validator->fails() ) {
             $validator->after(function ($validator) {
 
+                //if( !$this->validarFirmaDigital($validator)) return;
                 if( !$this->validarEstadoRegistro($validator)) return;
 
             });
         }
+    }
+
+    public function validarFirmaDigital($validator){
+
+        if(isset($this->His->Atencion->Cita->Programacion->DocHojaHis->Firmado)){
+            $validator->errors()->add('message', 'La Hoja his de esta atención ya fue firmada');
+            return false;
+        }
+
+        return true;
+        
     }
 
     public function validarEstadoRegistro($validator)

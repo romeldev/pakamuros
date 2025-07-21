@@ -4,7 +4,7 @@
             <v-card-title>
                 <v-icon left v-if="icon">{{icon}}</v-icon>
                 {{ title }} - CUENTA: {{ form.Cuenta }}
-
+                 <v-icon color="firma" v-if="form.Doc?.IsSigned">mdi-seal-variant</v-icon>
                 <span class="error--text text-caption ml-2 font-weight-bold"
                     v-if="form.errors.has('IdAtencion')"
                 >
@@ -60,7 +60,6 @@
                                     hide-details="auto"
                                     :error="form.errors.has('IdEstado')"
                                     :error-messages="form.errors.get('IdEstado')"
-                                    :readonly="readonly"
                                 >
 
                                     <template v-slot:selection="{ item  }">
@@ -285,6 +284,7 @@ export default {
                 
                 Establecimiento: null,
                 Accion: null,
+                Doc: null,
 
             }),
 
@@ -301,6 +301,7 @@ export default {
                 profesiones: [],
                 hisEstados: [],
                 condicionesGestante: [],
+                ups: [],
             },
             loadingMeta: false,
             loadedMeda: false,
@@ -319,7 +320,11 @@ export default {
         }),
 
         readonly() {
+            
+            if(this.form.Doc?.IsSigned) return true
+
             let estado = this.form.IdEstado == 3 || this.form.IdCitaMinsa
+
             if(this.action == 'edit'){
                 return estado
             }else if(this.action == 'update-send'){
@@ -462,6 +467,8 @@ export default {
                         this.errorTab(error.response.data.errors)
                     }  
                     
+                    this.$toast('error', error.message)
+                    this.errorTab(error.response.data.errors)
                 }else {
                     this.$toast('error', error.message)
                 }

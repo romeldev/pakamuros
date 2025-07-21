@@ -13,17 +13,17 @@ export default {
         },*/
         {
             icon: "mdi-file-document-multiple",
-            title: "Atenciones Hiseadas",
+            title: "Imprime Hoja HIS",
             to: { name: "his.reportes.atenciones"},
             clave: "ID_HojaHISCitados",
             color: "",
         },
-        {
+        /*{
             icon: "mdi-file-document",
             title: "Imprime Formato HIS",
             to: { name: "his.reportes"},
             clave: "ID_HojaHISCitados",
             color: "",
-        },
+        },*/
     ],
 };

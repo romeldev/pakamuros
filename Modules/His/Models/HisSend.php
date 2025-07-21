@@ -62,7 +62,7 @@ class HisSend extends HisAtencion
         
         $data = [
             'fecAtencion' => (string) $this->FechaIngreso->format('Ymd'),
-            'idUPS' => (string) optional($this->Servicio->Especialidad->UpsHis)->Codigo,
+            'idUPS' => (string) optional($this->Ups)->Codigo,
             "codRenipress" => param('DATOS_GENERALES.COD_RENIPRESS'),
             'idTurno' => (string) $this->Turno->Codigo,
             'idFinanciador' => (string )$this->IdFinanciamiento,

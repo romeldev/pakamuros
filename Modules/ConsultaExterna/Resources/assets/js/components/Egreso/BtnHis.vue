@@ -25,11 +25,16 @@
                 title="Generar"
                 @click="open('create')"
                 color="blue"
-                v-if="!_hasIdHis && EsAutor"
+                v-if="!_hasIdHis && EsAutor && !_isSigned"
                 class="heartbeat"
             >
                 <v-icon small class="text-white">mdi-auto-fix</v-icon>
             </v-btn>
+
+            <v-icon color="firma"
+                v-if="_isSigned"
+                title="Hoja His firmada"
+            >mdi-seal-variant</v-icon>
 
 
             <v-menu offset-y>
@@ -114,9 +119,9 @@ export default {
             return this.His.IsSent===true
         },
 
-        /*_isSigned() {
-            return this.Fua.IsSigned===true
-        },*/
+        _isSigned() {
+            return this.His.Doc.IsSigned===true
+        },
 
         _hisAbierto() {
             return this.His.Estado.Id === 1 
@@ -144,16 +149,28 @@ export default {
                     Id: item.Id,
                     IdCitaMinsa: item.IdCitaMinsa,
                     IsSent: item.Estado.Id === 4,
-                    //IsSigned: false,
                     Estado: {
                         Id: item.Estado.Id,
                         Descripcion: item.Estado.Descripcion,
                         Color: item.Estado.Color,
                     },
+                    Doc: item.Doc
                 }
                 this.$store.commit('externa/atencion/SET_HIS', data)
             }else if(action === 'delete') {
-                this.$store.commit('externa/atencion/SET_HIS', {})
+                const data = {
+                    Id: null,
+                    IdCitaMinsa: item.IdCitaMinsa,
+                    IsSent: false,
+                    Estado: {
+                        Id: null,
+                        Descripcion: null,
+                        Color: null,
+                    },
+                    Doc: item.Doc
+                }
+                this.$store.commit('externa/atencion/SET_HIS', data)
+                
             }
         },
 

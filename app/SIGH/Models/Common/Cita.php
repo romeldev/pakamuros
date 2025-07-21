@@ -12,7 +12,7 @@ use Modules\Refcon\Models\RecibirCita;
 
 class Cita extends ModelSIGH {
 
-    protected $table = 'Citas';
+    protected $table = 'SIGH.dbo.Citas';
 
     protected $primaryKey = 'IdCita';
 
