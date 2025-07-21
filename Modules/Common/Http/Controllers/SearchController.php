@@ -273,8 +273,6 @@ class SearchController extends Controller
         // return response()->json($data);
         return ServicioResource::collection($data);
     }
-
-
     //PARA FCTURA CATALOGO PAQUETE -------------------------------------------------------------
     public function medicamentosPaquetes(Request $request)
     {
