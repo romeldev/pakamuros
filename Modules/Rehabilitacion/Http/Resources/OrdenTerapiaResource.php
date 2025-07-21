@@ -34,6 +34,7 @@ class OrdenTerapiaResource extends JsonResource
                     'IdProcedimiento' => $item->IdProcedimiento,
                     'Codigo' => $item->Codigo,
                     'Descripcion' => $item->Descripcion,
+                    'Precio' => $item->pivot->Precio,
                     'Indicaciones' => $item->pivot->Indicaciones,
                 ];
             }),

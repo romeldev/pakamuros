@@ -9,6 +9,7 @@
                 ref="BuscarServicioDialog"
                 @select="handleBuscarServicio"
                 :close-after-select="false"
+                :datosform="form" :idFuenteFinanciamiento="form.idFuenteFinanciamiento"
                 v-if="!readonly"
             />
         </v-card-subtitle>

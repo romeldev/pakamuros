@@ -5,10 +5,10 @@
         <tr>
             <th style="font-weight: bold; width: 12px;">Fecha Cita</th>
             <th style="font-weight: bold; width: 8px;">Hora Cita</th>
-            <th style="font-weight: bold; width: 8px;">N° H.C.</th>
+            <th style="font-weight: bold; width: 8px;">N° Archivo</th>
             <th style="font-weight: bold; width: 30px;">Paciente</th>
             <th style="font-weight: bold; width: 30px;">N° Cuenta</th>
-            <th style="font-weight: bold; width: 12px;">N° Documento</th>
+            <th style="font-weight: bold; width: 12px;">N° Historia</th>
             <th style="font-weight: bold; width: 8px;">Edad</th>
             <th style="font-weight: bold; width: 12px;">Teléfono</th>
             <th style="font-weight: bold; width: 25px;">Consultorio</th>
