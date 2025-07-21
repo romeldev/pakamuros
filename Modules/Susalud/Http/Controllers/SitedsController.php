@@ -10,6 +10,8 @@ use Modules\Susalud\Http\Requests\ConsultaRegafiRequest;
 use Modules\Susalud\Http\Requests\IdentificaEntidadRequest;
 use Modules\Susalud\Http\Requests\RegistraLogRequest;
 use Modules\Susalud\Http\Requests\SolicitaAutorizacionRequest;
+use Modules\Susalud\Http\Resources\AcreditacionResource;
+use Modules\Susalud\Models\Acreditacion;
 use Modules\Susalud\Services\Siteds\ConsultaAseguradoCodigoService;
 use Modules\Susalud\Services\Siteds\ConsultaAseguradoService;
 use Modules\Susalud\Services\Siteds\ConsultaCatalogosService;
@@ -44,12 +46,29 @@ class SitedsController extends Controller
         return response()->json(['data' => $data]);
     }
 
-    public function solicitaAutorizacion(SolicitaAutorizacionRequest $request, SolicitaAutorizacionService $service, AcreditacionService $acreditacionService)
-    {
+    public function solicitaAutorizacion(
+        SolicitaAutorizacionRequest $request,
+        SolicitaAutorizacionService $service,
+        AcreditacionService $acreditacionService
+    ) {
         $data = $service->send($request->toArray(), true);
-        $acreditacion = $acreditacionService->registerFromBean($data, $request->meta);
-        $data['idAcreditacion'] = $acreditacion->ID; 
-        return response()->json(['data' => $data]);
+
+        if($request->idAcreditacion) {
+            // se envia una acreditacion supervisada
+            $acreditacionReq = Acreditacion::find($request->idAcreditacion);
+        }else {
+            // crear solicitud de acreditacion a partir de la solicitud de autorizacion
+            $acreditacionReq = $acreditacionService->registerRequestFormSol($request->toArray());
+        }
+
+        // registrar respuesta de acreditacion
+        $acreditacionRes = $acreditacionService->registerResponse(
+            $acreditacionReq->ID,
+            $data,
+            $request->toArray()
+        );
+
+        return new AcreditacionResource($acreditacionRes);
     }
 
     public function registraLog(RegistraLogRequest $request, RegistraLogService $service)
@@ -63,6 +82,4 @@ class SitedsController extends Controller
         $data = $service->send($request);
         return response()->json(['data' => $data]);
     }
-
-    
 }

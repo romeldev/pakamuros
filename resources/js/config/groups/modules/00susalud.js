@@ -1,5 +1,5 @@
 export default {
-    icon: "mdi-bank",
+    icon: "img-susalud",
     clave: "SUSALUD",
     title: "SUSALUD",
     items: [

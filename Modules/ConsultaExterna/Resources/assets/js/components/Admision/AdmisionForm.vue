@@ -1057,6 +1057,22 @@ export default {
         window.addEventListener('beforeunload', this.handleBeforeUnload);
     },
 
+    mounted() {
+        this.open({
+            action: 'create',
+            item: {
+                "IdCita": null,
+                "IdProgramacion": 82544,
+                "Fecha": "2025-07-30",
+                "HoraInicio": "15:00",
+                "HoraFin": "15:15",
+                "IdMedico": 3113,
+                "IdServicio": 289,
+                "IdEspecialidad": 1
+            }
+        })
+    },
+
     computed: {
         ...mapState({
             config: state => state.system.config,
@@ -1300,7 +1316,7 @@ export default {
         },
 
         async open({action, item=null}) {
-            //console.warn('AdmisionForm.vue > open', action, item)
+            console.warn('AdmisionForm.vue > open', action, item)
             this.form.clear()
             this.form.reset()
             this.dialog = true

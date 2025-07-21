@@ -4,14 +4,27 @@ Route::prefix('susalud')->group(function() {
     Route::get('/test', 'TestController');
 
     Route::get('common', 'CommonController@index');
+    Route::get('buscar-pacientes', 'SusaludController@buscarPacientes');
 
     Route::apiResource('/iafas', 'IafasController')
         ->parameters(['iafas' => 'iafas']);
 
-    Route::post('/consulta-paciente-regafi', 'SusaludController@consultaPacienteRegafi');
+    Route::post('/consulta-regafi-asegurado', 'SusaludController@consultaAseguradoRegafi');
+    Route::post('/consulta-regafi-paciente', 'SusaludController@consultaPacienteRegafi');
 
     Route::get('/acreditaciones', 'AcreditacionController@index');
+    Route::get('/acreditaciones/{acreditacion}', 'AcreditacionController@show');
+    Route::delete('/acreditaciones/{acreditacion}', 'AcreditacionController@destroy');
     Route::get('/acreditaciones/{acreditacion}/reporte', 'AcreditacionController@reporte');
+    Route::post('/acreditaciones/{acreditacion}/genera-autorizacion', 'AcreditacionController@generaAutorizacion');
+    Route::post('/acreditaciones/{acreditacion}/vincular-paciente', 'AcreditacionController@vincularPaciente');
+
+
+    Route::post('/autorizacion/build-req-cod-from-aseg', 'AutorizacionController@buildReqCodFromAseg');
+    Route::post('/autorizacion/build-req-sol-from-aseg', 'AutorizacionController@buildReqSolFromAseg');
+
+
+
     Route::post('/siteds/consulta-regafi', 'SitedsController@consultaRegafi');;
     Route::post('/siteds/consulta-asegurado', 'SitedsController@consultaAsegurado');
     Route::post('/siteds/consulta-asegurado-codigo', 'SitedsController@consultaAseguradoCodigo');

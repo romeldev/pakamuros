@@ -2,9 +2,10 @@
 
 namespace Modules\Susalud\Services;
 
+use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\Paciente;
 use Carbon\Carbon;
-use Illuminate\Support\Facades\Http;
-use Illuminate\Support\Facades\Response;
+use Illuminate\Support\Facades\Log;
 use Modules\Susalud\Models\Acreditacion;
 use Modules\Susalud\Models\Transaction;
 
@@ -17,293 +18,215 @@ class AcreditacionService
         $this->catalogoService = $catalogoService;
     }
 
-    public function registerFromTransaction(Transaction $transaction, array $meta = []): Acreditacion
+    public function findByDocumento(string $coAseguradora, Carbon $fechaAtencion, string $tiDocumento,  string $nuDocumento, bool $autorizado = false): ?Acreditacion
     {
-        $reqBean = $transaction->REQ_BEAN ?? [];
-        $resBean = $transaction->RES_BEAN ?? [];
+        return Acreditacion::where('CO_ASEGURADORA', $coAseguradora)
+            ->whereDate('FECHA_ATENCION', $fechaAtencion)
+            ->where('ID_TIPO_DOCUMENTO', $tiDocumento)
+            ->where('NRO_DOCUMENTO', $nuDocumento)
+            ->when($autorizado === true, function ($query) {
+                $query->whereNotNull('NRO_AUTORIZACION');
+            })
+            ->first();
+    }
+
+    public function findByApellidosNombres(string $coAseguradora, Carbon $fechaAtencion, string $paterno,  string $materno, string $nombres, bool $autorizado = false): ?Acreditacion
+    {
+        return Acreditacion::where('CO_ASEGURADORA', $coAseguradora)
+            ->whereDate('FECHA_ATENCION', $fechaAtencion)
+            ->where('APELLIDO_PATERNO', $paterno)
+            ->where('APELLIDO_MATERNO', $materno)
+            ->where('NOMBRES', $nombres)
+            ->when($autorizado === true, function ($query) {
+                $query->whereNotNull('NRO_AUTORIZACION');
+            })
+            ->first();
+    }
+
+    public function dailyRequestAcreditacion(int $idPaciente, Carbon $fechaAtencion, string $coAseguradora): ?Acreditacion
+    {
+        return Acreditacion::where('ID_PACIENTE', $idPaciente)
+            ->whereDate('FECHA_ATENCION', $fechaAtencion)
+            ->where('CO_ASEGURADORA', $coAseguradora)
+            ->first();
+    }
+
+    public function findPacientByDocumento(string $idTipoDocumento, string $nroDocumento): ?Paciente
+    {
+        return Paciente::where('NroDocumento', $nroDocumento)
+            ->where('IdDocIdentidad', $idTipoDocumento)
+            ->first();
+    }
+
+
+    public function registerRequestFormSol(array $data): Acreditacion
+    {
+        // buscar paciente por documento
+        $paciente = $this->findPacientByDocumento(
+            $data['tiDoPaciente'],
+            $data['nuDoPaciente']
+        );
+
+        return $this->registerRequest(
+            $data['idReceptor'],
+            now(),
+            $data['tiDoPaciente'],
+            $data['nuDoPaciente'],
+            $data['apPaternoPaciente'],
+            $data['apMaternoPaciente'],
+            $data['noPaciente'],
+            $paciente->IdPaciente ?? null, // ID_PACIENTE no disponible en este contexto
+            auth()->id() // ID_REGISTRADOR
+        );
+    }
+
+    public function registerRequest(
+        string $coAseguradora,
+        Carbon $fechaAtencion,
+        string $idTipoDocumento,
+        string $nroDocumento,
+        string $apellidoPaterno,
+        string $apellidoMaterno,
+        string $nombres,
+        ?int $idPaciente,
+        ?int $idRegistrador
+    ): Acreditacion {
+
+        $apellidosNombres = Common::buildApellidosNombres(
+            $apellidoPaterno,
+            $apellidoMaterno,
+            $nombres
+        );
 
         $acreditacion = new Acreditacion();
-        $acreditacion->NRO_AUTORIZACION = $resBean['nuAutorizacion'];
-        $acreditacion->ID_TIPO_DOCUMENTO = $reqBean['tiDoPaciente'];
-        $acreditacion->NUMERO_DOCUMENTO = $reqBean['nuDoPaciente'];
-        $acreditacion->APELLIDO_PATERNO = $reqBean['apPaternoPaciente'];
-        $acreditacion->APELLIDO_MATERNO = $reqBean['apMaternoPaciente'];
-        $acreditacion->NOMBRES = $reqBean['noPaciente'];
-        $acreditacion->CO_IAFAS = $resBean['idRemitente'];
-        $acreditacion->CO_AFILIACION = $reqBean['coAfTitular'];
-        $acreditacion->ID_PACIENTE = null;
-        $acreditacion->ID_TRANSACTION = $transaction->ID;
-        $acreditacion->ID_REGISTRADOR = auth()->id();
-        $acreditacion->REQ_META = $meta;
+        $acreditacion->STATUS = Acreditacion::STATUS_PENDIENTE;
+        $acreditacion->TYPE = Acreditacion::TYPE_API;
+        $acreditacion->CO_ASEGURADORA = $coAseguradora;
+        $acreditacion->FECHA_ATENCION = $fechaAtencion;
+        $acreditacion->ID_TIPO_DOCUMENTO = $idTipoDocumento;
+        $acreditacion->NRO_DOCUMENTO = $nroDocumento;
+        $acreditacion->APELLIDO_PATERNO = $apellidoPaterno;
+        $acreditacion->APELLIDO_MATERNO = $apellidoMaterno;
+        $acreditacion->NOMBRES = $nombres;
+        $acreditacion->ID_PACIENTE = $idPaciente;
+        $acreditacion->ID_REGISTRADOR = $idRegistrador;
+        $acreditacion->APELLIDOS_NOMBRES = $apellidosNombres;
+        $acreditacion->save();
+        return $acreditacion;
+    }
+
+    public function registerResponse(
+        $acreditacion,
+        array $response,
+        array $request
+    ): Acreditacion {
+
+        if (!$acreditacion instanceof Acreditacion) {
+            $acreditacion = Acreditacion::find($acreditacion);
+            if (!$acreditacion) {
+                throw new \Exception("Acreditacion not found with ID: {$acreditacion}");
+            }
+        }
+
+        $coError = $response['coError'] ?? null;
+        if ($coError === 'A') {
+            $feAutorizacion = Carbon::createFromFormat('YmdHis', $response['feTransaccion'] . $response['hoTransaccion']);
+            $acreditacion->STATUS = Acreditacion::STATUS_AUTORIZADA;
+            $acreditacion->NRO_AUTORIZACION = $response['nuAutorizacion'];
+            $acreditacion->FECHA_AUTORIZACION = $feAutorizacion->format('Y-m-d');
+            $acreditacion->HORA_AUTORIZACION = $feAutorizacion->format('h:i:s');
+            $acreditacion->CO_AFILIACION = $request['coAfPaciente'];
+        } else {
+            $acreditacion->STATUS = Acreditacion::STATUS_ERROR;
+            $acreditacion->STATUS_MESSAGE = $resAuth['coError'] ?? 'Error desconocido';
+        }
+
+        $acreditacion->ID_TRANSACTION = (int) $response['idCorrelativo'];
+        $acreditacion->REQ_SOL = $request;
         $acreditacion->save();
 
         return $acreditacion;
     }
 
-    public function registerFromBean(array $bean, array $meta = []): Acreditacion
+    public function registerFromPaciente(int $idPaciente, Carbon $fechaAtencion, string $coAseguradora, int $idRegistrador): ?Acreditacion
     {
-        $idCorrelativo = (int) $bean['idCorrelativo'];
-        $transaction = Transaction::find($idCorrelativo);
-        return $this->registerFromTransaction($transaction, $meta);
+        $paciente = Paciente::where('IdPaciente', $idPaciente)->first();
+
+        if ($paciente === null) {
+            throw new \Exception("Paciente not found with ID: {$idPaciente}");
+        }
+
+        // verificar si ya existe una "solicitud de acreditacion" en la ASEGURADORA para el PACIENTE en la FECHA DE ATENCION
+        $exists = $this->dailyRequestAcreditacion($idPaciente, $fechaAtencion, $coAseguradora,);
+
+        if ($exists) return null;
+
+        return $this->registerRequest(
+            $coAseguradora,
+            $fechaAtencion,
+            $paciente->IdDocIdentidad,
+            $paciente->NroDocumento,
+            $paciente->ApellidoPaterno,
+            $paciente->ApellidoMaterno,
+            $paciente->Nombres,
+            $paciente->IdPaciente,
+            $idRegistrador // ID_REGISTRADOR
+        );
     }
 
-    public function reporte(Acreditacion $acreditacion)
+    public function registerFromAtencion(int $idAtencion, int $idRegistrador): ?Acreditacion
     {
-        $tx = $acreditacion->transaction;
-        $bean = $tx->REQ_BEAN ?? [];
-        $beanRes = $tx->RES_BEAN ?? [];
+        $atencion = Atencion::where('IdAtencion', $idAtencion)->first();
 
-
-        $iafa = $this->catalogoService->getIafasByCodigo($bean['idReceptor']);
-        $ipress = $this->catalogoService->getIpressByCodigo($bean['idRemitente']);
-
-        $noPaciente = implode(' ', [
-            $bean['apPaternoPaciente'] ?? '',
-            $bean['apMaternoPaciente'] ?? '',
-            $bean['noPaciente'] ?? '',
-        ]);
-
-        $_genero = $bean['genero'] ?? '';
-        if(trim($_genero) !== '') {
-            $item = $this->catalogoService->getGeneroByCodigo($_genero);
-            $_genero = $item->NO_GENAME ?? '';
+        if ($atencion === null) {
+            throw new \Exception("Atencion not found with ID: {$idAtencion}");
         }
 
-        $_tiDoPaciente = $bean['tiDoPaciente'] ?? '';
-        if(trim($_tiDoPaciente) !== '') {
-            $item = $this->catalogoService->getTipoDocumentoByCodigo($_tiDoPaciente);
-            $_tiDoPaciente = $item->DE_NOMCORTO ?? '';
+        // Determinar la IAFAS según la fuente de financiamiento de la atencion
+        $financiamiento = $atencion->idFuenteFinanciamiento;
+        $coIafas = null;
+        if ($financiamiento === 3) { // SIS
+            $coIafas = '10001';
+        } elseif ($financiamiento === 7) { // ESALUD
+            $coIafas = '10002';
+        } elseif ($financiamiento === 6) { // SALUDPOL
+            $coIafas = '10005';
+        } else {
+            Log::warning("No se registro la acreditacion para la atencion {$idAtencion}, porque no se pudo determinar el coIafas");
         }
 
-        $_edad = '';
-        $_feNaPaciente = $bean['feNacimiento'] ?? '';
-        if(trim($_feNaPaciente) !== '') {
-            $_feNaPaciente = Carbon::createFromFormat('Ymd', $_feNaPaciente);
-            $_edad = $_feNaPaciente->diffInYears($acreditacion->CREATED_AT);
-            $_feNaPaciente = $_feNaPaciente->format('d/m/Y');
+        if ($coIafas === null) return null;
+
+        return $this->registerFromPaciente(
+            $atencion->IdPaciente,
+            $atencion->FechaIngreso,
+            $coIafas,
+            $idRegistrador
+        );
+    }
+
+    public function registerResponseAutorization(Acreditacion $acreditacion, array $response, ?array $meta = []): Acreditacion
+    {
+        $idCorrelativo = (int) $response['idCorrelativo'];
+
+        $acreditacion->STATUS = Acreditacion::STATUS_AUTORIZADA;
+        $acreditacion->ID_TRANSACTION = $idCorrelativo;
+        $acreditacion->NRO_AUTORIZACION = $response['nuAutorizacion'] ?? '';
+        $acreditacion->FECHA_AUTORIZACION = Carbon::createFromFormat('YmdHis', $response['feTransaccion'] . $response['hoTransaccion']);
+        $acreditacion->CO_AFILIACION = $response['coAfTitular'] ?? '';
+        $acreditacion->REQ_META = $meta;
+        $acreditacion->save();
+        return $acreditacion;
+    }
+
+    public function delete(Acreditacion $acreditacion): Acreditacion
+    {
+        if ($acreditacion->NRO_AUTORIZACION) {
+            throw new Exception('No se puede eliminar una acreditación con autorización registrada.');
         }
 
-        $_feIniVigencia = $bean['feIniVigencia'] ?? '';
-        if(trim($_feIniVigencia) !== '') {
-            $_feIniVigencia = Carbon::createFromFormat('Ymd', $_feIniVigencia)->format('d/m/Y');
-        }
-        
-        $_feFinVigencia = $bean['feFinVigencia'] ?? '';
-        if(trim($_feFinVigencia) !== '') {
-            $_feFinVigencia = Carbon::createFromFormat('Ymd', $_feFinVigencia)->format('d/m/Y');
-        }
-
-        $_coParentesco = $bean['coParentesco'] ?? '';
-        if(trim($_coParentesco) !== '') {
-            $item = $this->catalogoService->getFiliacionByCodigo($_coParentesco);
-            $_coParentesco = $item->NO_NAMEFILIACION ?? '';
-        }
-
-        $_coEsPaciente = $bean['coEsPaciente'] ?? '';
-        if(trim($_coEsPaciente) !== '') {
-            $item = $this->catalogoService->getEstadoByCodigo($_coEsPaciente);
-            $_coEsPaciente = $item->NO_ESTADONAME ?? '';
-        }
-
-        $_esMarital = $bean['esMarital'] ?? '';
-        if(trim($_esMarital) !== '') {
-            $item = $this->catalogoService->getEstadoCivilByCodigo($_esMarital);
-            $_esMarital = $item->NO_ESCIVIL ?? '';
-        }
-
-        $_coMoneda = $bean['coMoneda'] ?? '';
-        if(trim($_coMoneda) !== '') {
-            $item = $this->catalogoService->getTipoMonedaByCodigo($_coMoneda);
-            $_coMoneda = $item->NO_MONENAME ?? 'SOLES';
-        }
-
-        $_noTitular = implode(' ', [
-            $bean['noPaTitular'] ?? '',
-            $bean['noMaTitular'] ?? '',
-            $bean['noTitular'] ?? '',
-        ]);
-
-        $_tiPlanSalud = $bean['tiPlanSalud'] ?? '';
-        if(trim($_tiPlanSalud) !== '') {
-            $item = $this->catalogoService->getTipoPlanByCodigo($_tiPlanSalud);
-            $_tiPlanSalud = $item->NO_TIPOPLAN ?? '';
-        }
-
-        $_tiDoTitular = $bean['tiDoTitular'] ?? '';
-        if(trim($_tiDoTitular) !== '') {
-            $item = $this->catalogoService->getTipoDocumentoByCodigo($_tiDoTitular);
-            $_tiDoTitular = $item->DE_NOMCORTO ?? '';
-        }
-
-        $_tiDoTitular = $bean['tiDoTitular'] ?? '';
-        if(trim($_tiDoTitular) !== '') {
-            $item = $this->catalogoService->getTipoDocumentoByCodigo($_tiDoTitular);
-            $_tiDoTitular = $item->DE_NOMCORTO ?? '';
-        }
-
-        $_coTiPolizaAfiliacion = $bean['coTiPolizaAfiliacion'] ?? '';
-        if(trim($_coTiPolizaAfiliacion) !== '') {
-            $item = $this->catalogoService->getTipoAfiliacionByCodigo($_coTiPolizaAfiliacion);
-            $_coTiPolizaAfiliacion  = $item->NO_AFINAME ?? 'Unknown';
-        }
-
-        $_noContratante = implode(' ', [
-            $bean['noPaContratante'] ?? '',
-            $bean['noMaContratante'] ?? '',
-            $bean['noContratante'] ?? '',
-        ]);
-
-        $_feFinCarencia = $bean['feFinCarencia'] ?? '';
-        if(trim($_feFinCarencia) !== '') {
-            $_feFinCarencia = Carbon::createFromFormat('Ymd', $_feFinCarencia)->format('d/m/Y');
-        }
-
-
-        $msgObsCon = [];
-        if( trim($bean['msgObsPre']) !== '' ) $msgObsCon[] = $bean['msgObsPre'];
-        if( trim($bean['msgConEspeciales']) !== '' ) $msgObsCon[] = $bean['msgConEspeciales'];
-        $_msgObsCon = implode(' - ', $msgObsCon);
-
-        $_coCobertura = ($bean['coTiCobertura'] ?? '') . "" .($bean['coSubTiCobertura'] ?? '');
-
-        
-        $_coTiMoneda = $bean['coTiMoneda'] ?? '';
-        if(trim($_coTiMoneda) !== '') {
-            $item = $this->catalogoService->getTipoMonedaByCodigo($_coTiMoneda);
-            $_coTiMoneda = $item->NO_MONENAME ?? '';
-        }
-
-        $_coPagoFijo = $bean['coPagoFijo'] ?? '';
-        if(trim($_coPagoFijo) !== '') {
-            $_coPagoFijo = "{$_coPagoFijo} {$_coTiMoneda} POR SERVICIO";
-        }
-
-        $_coPagoVariable = $bean['coPagoVariable'] ?? '';
-        if(trim($_coPagoVariable) !== '') {
-            $_coPagoVariable = "CUBIERTO AL {$_coPagoVariable}%";
-        }
-
-        $_coTiMoneda = $bean['coTiMoneda'] ?? '';
-        if(trim($_coTiMoneda) !== '') {
-            $item = $this->catalogoService->getTipoMonedaByCodigo($_coTiMoneda);
-            $_coTiMoneda = $item->NO_MONENAME ?? '';
-        }
-
-        $_noRegafi = implode(' ', [
-            $bean['noPaRegafi'] ?? '',
-            $bean['noMaRegafi'] ?? '',
-            $bean['noRegafi'] ?? '',
-        ]);
-
-        $_feNaRegafi = $bean['feNaRegafi'] ?? '';
-        if(trim($_feNaRegafi) !== '') {
-            $_feNaRegafi = Carbon::createFromFormat('Ymd', $_feNaRegafi)->format('d/m/Y');
-        }
-
-        $_geRegafi = $bean['geRegafi'] ?? '';
-        if(trim($_geRegafi) !== '') {
-            $item = $this->catalogoService->getGeneroByCodigo($_geRegafi);
-            $_geRegafi = $item->NO_GENAME ?? '';
-        }
-
-        $feHoAutoriazacion = Carbon::createFromFormat('YmdHis', $beanRes['feTransaccion'] . $beanRes['hoTransaccion']);
-        $_feHoAutoriazacion = $feHoAutoriazacion->format('d/m/Y H:i');
-
-        $registradorPor = $acreditacion->registrador->IdEmpleado ? $acreditacion->registrador->FullName : 'SISTEMA PAKAMUROS';
-
-        $_coInRestriccion = $acreditacion->REQ_META['codigo']['detalles'][0]['_coInRestriccion'] ?? '';
-
-        $_noEsRegafi = $acreditacion->REQ_META['regafi']['esPaciente'] ?? '';
-
-        $params = [
-            // HEADER
-            "noIafas" => $iafa->NO_IAFASNAME,
-            "coIpress" => $ipress->CO_RENIPRESS,
-            "noIpress" => $ipress->DE_IPRESSCOMERC,
-            "nuAutorizacion" => $acreditacion->NRO_AUTORIZACION,
-            "imgSusalud" => "http://192.168.27.20/build/img/susalud/susalud.png",
-            "imgPersona" => "http://192.168.27.20/build/img/susalud/sombra.png",
-            "imgIafas" => "http://192.168.27.20/build/img/susalud/iafas/{$iafa->CO_IAFASCODE}.png",
-
-            // DATOS DE PACIENTE
-            "nuAsegurado" => $bean['coAfPaciente'] ?? '',
-            "noProducto" => $bean['deProducto'] ?? '',
-            "noPaciente" => $noPaciente,
-            "noGePaciente" => $_genero,
-            "edadPaciente" => $_edad,
-            "tiDoPaciente" => $_tiDoPaciente,
-            "inicioVigencia" => $_feIniVigencia,
-            "nuSolOrigen" => "",
-            "feNaPaciente" => $_feNaPaciente,
-            "nuDecAccidente" => $bean['nuDecAccidente'] ?? '',
-            "noParentesco" => $_coParentesco,
-            "nuDoPaciente" => $bean['nuDoPaciente'] ?? '',
-            "finVigencia" => $_feFinVigencia,
-            "noEsPaciente" => $_coEsPaciente,
-            "noEsMarital" => $_esMarital,
-            "nuPoliza" => $bean['nuPoliza'] ?? '',
-            "noMoneda" => $_coMoneda,
-
-            // DATOS DEL TITULAR
-            "noTitular" => $_noTitular,
-            "noTiDoTitular" => $_tiDoTitular,
-            "nuDoTitular" => $bean['nuDoTitular'] ?? '',
-            "noTiAfiliacion" => $_coTiPolizaAfiliacion,
-            "nuPlan" => $bean['nuPlan'] ?? '',
-            "noPlanSalud" => $_tiPlanSalud,
-            "noContratante" => $_noContratante,
-
-            "noEspecialidad" => $bean['coEspecialidad'] ?? '',
-            "feAutorizacion" => $_feHoAutoriazacion,
-            "feImpresion" => now()->format('d/m/Y H:i'),
-            "noRegistrador" => $registradorPor,
-
-            // COBERTURA
-            "noTiCobertura" => $_coCobertura,
-            "noSubTiCobertura" => $bean['deflagCG'] ?? '',
-            "noInRestriccion" => $_coInRestriccion,
-            "noCoPagoFijo" => $_coPagoFijo,
-            "noCoPagoVariable" => $_coPagoVariable,
-            "feFinCarencia" => $_feFinCarencia,
-            "msgConEspeciales" => $_msgObsCon,
-
-            "obsAsegurado" => $bean['msgObs'] ?? '',
-            "obsAdicionales" => '',
-
-            // Datos Registro Afiliados
-            "nuDoRegafi" => $bean['nuDoRegafi'] ?? '',
-            "noGeRegafi" => $_geRegafi,
-            "feNaRegafi" => $_feNaRegafi,
-            "noEsRegafi" => $_noEsRegafi,
-            "noRegafi" => $_noRegafi,
-            "noIpressAdscrita" => "",
-            // "noIpressAdscrita" => "00004236 - COLASAY, CALLE CALLE SANTA ROSA S/N NÚMERO S/N DISTRITO COLASAY PROVINCIA JAEN DEPARTAMENTO CAJAMARCA",
-
-            // Footer
-            "noImpresor" => auth()->user()->FullName ?? 'Sistema Pakamuros',
-            "noSoftware" => "PAKAMUROS SOFT",
-            "noOrigen" => "ACREDITA SALUD",
-            "noDepartamento" => $ipress->DEPARTAMENTO,
-            "noProvincia" => $ipress->PROVINCIA,
-            "noDistrito" => $ipress->DISTRITO,
-            "noDireccion" => $ipress->DIRECCION
-        ];
-
-        $response = Http::asJson()
-            ->withHeaders(['Accept' => 'application/pdf'])
-            ->post('http://localhost:9090/api/report', $params);
-
-        if ($response->successful()) {
-            return Response::make(
-                $response->body(),
-                200,
-                [
-                    'Content-Type' => 'application/pdf',
-                    'Content-Disposition' => 'inline; filename="reporte.pdf"',
-                ]
-            );
-        }
-
-        return response()->json(['error' => 'No se pudo generar el PDF'], 500);
+        $acreditacion->STATUS = Acreditacion::STATUS_CANCELADO;
+        $acreditacion->save();
+        return $acreditacion;
     }
 }

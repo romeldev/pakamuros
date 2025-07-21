@@ -13,22 +13,22 @@
                     </v-chip>
                 </v-col>
                 <v-col cols="12" sm="4">
-                    Código de asegurado: {{ codigo.coAfPaciente }}
+                    Código de asegurado: {{ solicitud.coAfPaciente }}
                 </v-col>
                 <v-col cols="12" sm="4">
                     N° declaración accidente: 
                 </v-col>
                 <v-col cols="12" sm="4">
-                    Poliza /Contrato: {{ codigo.nuContratoPaciente }}
+                    Poliza /Contrato: {{ solicitud.nuContratoPaciente }}
                 </v-col>
                 <v-col cols="12" sm="4">
-                    Certificado: {{ codigo.nuCertificado }}
+                    Certificado: {{ solicitud.nuCertificado }}
                 </v-col>
                 <v-col cols="12" sm="4">
                     N° codigo origen: 
                 </v-col>
                 <v-col cols="12" sm="4">
-                    Producto: {{ codigo.deProducto }}
+                    Producto: {{ solicitud.deProducto }}
                 </v-col>
             </v-row>
         </v-card-text>
@@ -39,7 +39,7 @@
 
 export default {
     props: {
-        codigo: {
+        solicitud: {
             type: Object,
         },
         nuAutorizacion: {

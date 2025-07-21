@@ -3,6 +3,7 @@
 namespace Modules\Susalud\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Modules\Susalud\Services\AcreditacionService;
 
 class ConsultaAseguradoRequest extends FormRequest
 {
@@ -37,5 +38,38 @@ class ConsultaAseguradoRequest extends FormRequest
     public function authorize()
     {
         return true;
+    }
+
+    public function withValidator($validator)
+    {
+        if( !$validator->fails() ) {
+            $validator->after(function ($validator) {
+                // $acreditacionService = app(AcreditacionService::class);
+                // if($this->tiDocumento) {
+                //     $acreditacion = $acreditacionService->findByDocumento(
+                //         $this->idReceptor,
+                //         now(),
+                //         $this->tiDocumento,
+                //         $this->nuDocumento,
+                //         false
+                //     );
+                //     if($acreditacion) {
+                //         $validator->errors()->add('nuDocumento', 'Ya existe una acreditación para este documento el día de hoy.');
+                //     }   
+                // } else {
+                //     $acreditacion = $acreditacionService->findByApellidosNombres(
+                //         $this->idReceptor,
+                //         now(),
+                //         $this->apPaternoPaciente,
+                //         $this->apMaternoPaciente,
+                //         $this->noPaciente,
+                //         false
+                //     );
+                //     if($acreditacion) {
+                //         $validator->errors()->add('noPaciente', 'Ya existe una acreditación con estos datos el día de hoy.');
+                //     }  
+                // }
+            });
+        }
     }
 }

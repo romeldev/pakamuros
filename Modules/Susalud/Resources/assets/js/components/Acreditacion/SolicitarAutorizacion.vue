@@ -8,50 +8,60 @@
         <v-card :loading="loading">
             <v-card-title>
                 <v-icon color="susalud" left>{{ icon }}</v-icon>
-
-                
-
                 <span>{{ title }}</span>
                 <v-spacer></v-spacer>
 
+                <!-- <v-btn @click="buildSolicitud" small>consultar</v-btn> -->
                 <v-btn icon @click="close()">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-            <v-divider class="my-0"></v-divider>
+            <!-- <v-divider class="my-0"></v-divider> -->
             <v-card-text>
                 <v-row dense>
                     <v-col cols="12">
-                        <InfoGeneral :codigo="codigo || {}" :nuAutorizacion="nuAutorizacion" />
+                        <InfoGeneral :solicitud="solicitud || {}" :nuAutorizacion="acreditacion?.nroAutorizacion" />
                     </v-col>
                     <v-col cols="12">
-                        <InfoPaciente :codigo="codigo || {}"/>
+                        <InfoPaciente :solicitud="solicitud || {}"/>
                     </v-col>
                     <v-col cols="12">
-                        <InfoRegAfi :codigo="codigo || {}" ref="InfoRegAfi"  :regafi.sync="regafi" />
+                        <InfoRegAfi :solicitud="solicitud || {}"/>
                     </v-col>
                     <v-col cols="12">
-                        <InfoTitular :codigo="codigo || {}"/>
+                        <InfoTitular :solicitud="solicitud || {}"/>
                     </v-col>
                     <v-col cols="12">
-                        <InfoBeneficios :items="codigo?.detalles || []"/>
+                        <InfoBeneficios :solicitud="solicitud || {}"/>
                     </v-col>
                 </v-row>
             </v-card-text>
             <v-card-actions>
-                <v-btn @click="goReport" v-if="!!idAcreditacion">
+                
+                <v-chip v-if="!!acreditacion?.id" label outlined color="info">
+                    {{ acreditacion?.nroDocumento }} - {{ acreditacion?.apellidoPaterno }} {{ acreditacion?.apellidoMaterno }} {{ acreditacion?.nombre }}
+                </v-chip>
+                
+                <v-spacer></v-spacer>
+                <v-btn @click="goReport" v-if="hasAutorizacion">
                     <v-icon color="red" dark left>mdi-file-pdf-box</v-icon>
                     Reporte
                 </v-btn>
-                
-                <v-spacer></v-spacer>
                 <v-btn class="susalud"
                     :loading="saving"
                     @click="solicitarAutorizacion"
                     :disabled="!enableAutorizar"
+                    v-if="!hasAutorizacion"
                 >
                     <v-icon color="green" dark>mdi-check-bold</v-icon>
                     Autorizar
+                </v-btn>
+                <v-btn class="susalud"
+                    v-if="hasAutorizacion"
+                    @click="onAcept"
+                >
+                    <v-icon color="green" dark>mdi-check-bold</v-icon>
+                    Aceptar
                 </v-btn>
             </v-card-actions>
         </v-card>
@@ -81,11 +91,10 @@ export default {
             saving: false,
             loading: false,
             solicitud: null,
+            acreditacion: null,
 
-            codigo: {},
-            regafi: {},
-            nuAutorizacion: null,
-            idAcreditacion: null,
+            idReceptor: null,
+            asegurado: null,
         }
     },
 
@@ -95,60 +104,50 @@ export default {
 
     computed: {
         enableAutorizar() {
-            return !!this.codigo.coAfPaciente && !!this.regafi.coPaciente
+            return !!this.solicitud?.nuDoRegafi
+        },
+
+        hasAutorizacion() {
+            return !!this.acreditacion?.nroAutorizacion
         }
     },
 
     methods: {
-        async open(idReceptor, asegurado) {
+        onAcept() {
+            this.$emit('click:accept', this.acreditacion)
+            this.close()
+        },
+
+        async open(idReceptor, asegurado, acreditacion = null) {
             this.dialog = true
-            const reqConsultaCodigo = this.buildRequestConsultaAseguradoCodigo(idReceptor, asegurado)
-            this.onConsultaCodigoAsegurado(reqConsultaCodigo)
-            // this.onConsultaCodigoAsegurado(this.demoRequestConsultaAseguradoCodigo())
+            this.idReceptor = idReceptor
+            this.asegurado = asegurado
+            this.acreditacion = acreditacion || null
+            this.buildSolicitud()
+        },
+
+        async buildSolicitud() {
+            this.loading = true
+            const reqSol = await this.buildReqSolFromAseg(this.idReceptor, this.asegurado)
+            this.loading = false
+            this.solicitud = reqSol
         },
 
         close() {
             this.dialog = false
-            this.codigo = {}
-            this.regafi = {}
-            this.nuAutorizacion = null
-            this.idAcreditacion = null
-        },
-
-        async onConsultaCodigoAsegurado(data) {
-            this.loading = true
-
-            // consult codigo de asegurado a la iafa
-            const resCodigo = await this.consultaAseguradoCodigo(data)
-
-            // consultar paciente al regafi
-            this.$refs.InfoRegAfi.consultaPacienteRegafi({
-                nuDocumento: resCodigo.nuDoPaciente,
-                tiDocumento: resCodigo.tiDoPaciente,
-            });
-
-            this.loading = false
-            this.codigo = resCodigo
-        },
-
-        async consultaAseguradoCodigo(body) {
-            let response = null
-            try {
-                const {data} = await axios.post('/susalud/siteds/consulta-asegurado-codigo', body)
-                response = data.data
-            } catch (error) {
-                console.log('error', error.message)
-            }
-            return response;
+            this.idReceptor = null
+            this.asegurado = null
+            this.solicitud = null
+            this.acreditacion = null
         },
 
         async solicitarAutorizacion() {
-            let solicitud = this.buildSolicitud(this.codigo, this.regafi)
             try {
                 this.saving = true
-                const {data} = await axios.post('/susalud/siteds/solicita-autorizacion', solicitud)
-                this.nuAutorizacion = data.data.nuAutorizacion
-                this.idAcreditacion = data.data.idAcreditacion
+                this.solicitud.idAcreditacion = this.acreditacion?.id || null
+                const {data} = await axios.post('/susalud/siteds/solicita-autorizacion', this.solicitud)
+                this.acreditacion = data.data
+                this.$emit('requested', this.acreditacion)
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {
@@ -157,199 +156,15 @@ export default {
         },
 
         goReport() {
-            window.open(`/susalud/acreditaciones/${this.idAcreditacion}/reporte`, '_blank')
-        },
-        
-        buildSolicitud(codigo, regafi) {
-
-            const detalle = codigo.detalles[0] || {}
-
-            const solicitud = {
-                // Afiliacion
-                'idReceptor': codigo.idRemitente,
-                'apPaternoPaciente': codigo.apPaternoPaciente,
-                'noPaciente': codigo.noPaciente,
-                'coAfPaciente': codigo.coAfPaciente,
-                'apMaternoPaciente': codigo.apMaternoPaciente,
-                'coEsPaciente': codigo.coEsPaciente,
-                'tiDoPaciente': codigo.tiDoPaciente,
-                'nuDoPaciente': codigo.nuDoPaciente,
-                'nuIdenEmpleador': codigo.nuIdenEmpleador,
-                'nuContratoPaciente': codigo.nuContratoPaciente,
-                'nuPoliza': codigo.nuPoliza,
-                'nuCertificado': codigo.nuCertificado,
-                'coTiPolizaAfiliacion': codigo.coTiPoliza,
-                'coProducto': codigo.coProducto,
-                'deProducto': codigo.deProducto,
-                'nuPlan': codigo.nuPlan,
-                'tiPlanSalud': codigo.tiPlanSalud,
-                'coMoneda': codigo.coMoneda,
-                'coParentesco': codigo.coParentesco,
-                'soBeneficio': codigo.soBeneficio,
-                'nuSoBeneficio': codigo.nuSoBeneficio,
-                'coEspecialidad': codigo.coEspecialidad,
-                'feNacimiento': codigo.feNacimiento,
-                'genero': codigo.genero,
-                'esMarital': codigo.esMarital,
-                'feIniVigencia': codigo.feIniVigencia,
-                'feFinVigencia': codigo.feFinVigencia,
-
-                // Accidente
-                'esCobertura': codigo.coEsPaciente,
-                'nuDecAccidente': '',
-                'idInfAccidente': '',
-                'deTiAccidente': '',
-                'feAfiliacion': '',
-                'feOcuAccidente': '',
-
-                // derivación de farmacia
-                'nuAtencion': '',
-                'idDerFarmacia': '',
-                'tiProducto': '',
-                'deProductoDeFarmacia': '',
-                'feAtencion': '',
-
-                // Cobertura
-                'nuCobertura': detalle.nuCobertura,
-                'obsCobertura': '',
-                'msgObs': '',
-                'msgConEspeciales': '',
-                
-                // Contratante
-                'caContratante': codigo.tiCaContratante,
-                'noPaContratante': codigo.noPaContratante,
-                'noContratante': codigo.noContratante,
-                'noMaContratante': codigo.noMaContratante,
-                'tiDoContratante': codigo.tiDoContratante,
-                'idReContratante': codigo.idReContratante,
-                'coReContratante': codigo.coReContratante,
-
-                // Titular
-                'caTitular': codigo.caTitular,
-                'noPaTitular': codigo.noPaTitular,
-                'noTitular': codigo.noTitular,
-                'coAfTitular': codigo.coAfTitular,
-                'noMaTitular': codigo.noMaTitular,
-                'tiDoTitular': codigo.tiDoTitular,
-                'idReTitular': codigo.idReTitular || '', // no found
-                'nuDoTitular': codigo.nuDoTitular,
-                'feIncTitular': codigo.feInsTitular,
-            
-                // Coberturas/PreExistencias
-                'nuCobPreExistencia': detalle.nuCobertura,
-                'beMaxInicial': detalle.beMaxInicial,
-                'canServicio': detalle.canServicio,
-                'idDeProducto': detalle.idProducto,
-                'coTiCobertura': detalle.coTiCobertura,
-                'coSubTiCobertura': detalle.coSubTiCobertura,
-                'msgObsPre': detalle.msgObs,
-                'msgConEspecialesPre': detalle.msgConEspeciales,
-                'coTiMoneda': detalle.coTiMoneda,
-                'coPagoFijo': detalle.coPagoFijo,
-                'coCalServicio': detalle.coCalServicio,
-                'canCalServicio': detalle.canCalServicio,
-                'coPagoVariable': detalle.coPagoVariable,
-                'flagCG': detalle.flagCaGarantia,
-                'deflagCG': detalle.deflagCaGarantia,
-                'feFinCarencia': detalle.feFinCarencia,
-                'feFinEspera': detalle.feFinEspera,
-                
-                // Regafi
-                'caRegafi': regafi.caPaciente || '',
-                'noPaRegafi': regafi.apPaternoPaciente || '',
-                'noRegafi': regafi.noPaciente || '',
-                'coAfRegafi': regafi.coPaciente || '',
-                'noMaRegafi': regafi.apMaternoPaciente || '',
-                'tiDoRegafi': regafi.tiDocumentoPaciente || '',
-                'idReRegafi': regafi.idReContratante || 'XX5',
-                'nuDoRegafi': regafi.nuDocumentoPaciente || '',
-                'feNaRegafi': regafi.feNacePaciente || '',
-                'geRegafi': regafi.gePaciente || '',
-                'coPaisRegafi': regafi.coPaisPaciente || '',
-            }
-
-            solicitud.meta = {
-                codigo,
-                regafi
-            }
-
-            return solicitud;
+            window.open(`/susalud/acreditaciones/${this.acreditacion.id}/reporte`, '_blank')
         },
 
-        buildRequestConsultaAseguradoCodigo(idReceptor, asegurado)
-        {
-            const data = {
-                "idReceptor": idReceptor,
-                "apPaternoPaciente": asegurado.apPaternoPaciente,
-                "noPaciente": asegurado.noPaciente,
-                "coAfPaciente": asegurado.coAfPaciente,
-                "apMaternoPaciente": asegurado.apMaternoPaciente,
-                "tiDocumento": asegurado.tiDoPaciente,
-                "nuDocumento": asegurado.nuDoPaciente,
-                "coProducto": asegurado.coProducto,
-                "deProducto": asegurado.coDescripcion,
-                "coInProducto": "",
-                "nuCobertura": "",
-                "deCobertura": "",
-                "caServicio": "",
-                "coCalservicio": "",
-                "beMaxInicial": "",
-                "coTiCobertura": "",
-                "coSuTiCobertura": "",
-                "coAplicativoTx": "",
-                "coEspecialidad": "",
-                "coParentesco": asegurado.coParentesco,
-                "nuPlan": asegurado.nuPlan,
-                "nuAutOrigen": "",
-                "tiAccidente": "",
-                "feAccidente": "",
-                "tiCaContratante": asegurado.tiCaContratante || '',
-                "noPaContratante": asegurado.noPaContratante,
-                "noContratante":asegurado.noContratante,
-                "noMaContratante": asegurado.noMaContratante,
-                "tiDoContratante": asegurado.tiDoContratante,
-                "idReContratante": asegurado.idReContratante,
-                "coReContratante": asegurado.coReContratante
-            }
-
+        async buildReqSolFromAseg(idReceptor, asegurado) {
+            const { data } = await axios.post('/susalud/autorizacion/build-req-sol-from-aseg', {
+                idReceptor,
+                asegurado
+            })
             return data;
-        },
-
-        demoRequestConsultaAseguradoCodigo()
-        {
-            return {
-                "idReceptor": "10001",
-                "apPaternoPaciente": "CHAVEZ",
-                "noPaciente": "JOSE DAVID",
-                "coAfPaciente": "2-71949473",
-                "apMaternoPaciente": "RODRIGUEZ",
-                "tiDocumento": "1",
-                "nuDocumento": "71949473",
-                "coProducto": "01",
-                "deProducto": "SIS GRATUITO",
-                "coInProducto": "",
-                "nuCobertura": "",
-                "deCobertura": "",
-                "caServicio": "",
-                "coCalservicio": "",
-                "beMaxInicial": "",
-                "coTiCobertura": "",
-                "coSuTiCobertura": "",
-                "coAplicativoTx": "",
-                "coEspecialidad": "",
-                "coParentesco": "1",
-                "nuPlan": "2",
-                "nuAutOrigen": "",
-                "tiAccidente": "",
-                "feAccidente": "",
-                "tiCaContratante": "",
-                "noPaContratante": "CHAVEZ",
-                "noContratante": "JOSE DAVID",
-                "noMaContratante": "RODRIGUEZ",
-                "tiDoContratante": "1",
-                "idReContratante": "XX5",
-                "coReContratante": "71949473"
-            }
         },
     },
 }

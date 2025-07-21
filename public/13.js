@@ -9,33 +9,30 @@
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _moduleSusalud_components_Acreditacion_ConsultaAsegurado_vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @moduleSusalud/components/Acreditacion/ConsultaAsegurado.vue */ "./Modules/Susalud/Resources/assets/js/components/Acreditacion/ConsultaAsegurado.vue");
+
 /* harmony default export */ __webpack_exports__["default"] = ({
+  components: {
+    ConsultaAsegurado: _moduleSusalud_components_Acreditacion_ConsultaAsegurado_vue__WEBPACK_IMPORTED_MODULE_0__["default"]
+  },
   data: function data() {
     return {
-      items: [],
-      headers: [{
-        text: 'Código',
-        value: 'coTiCobertura'
-      }, {
-        text: 'Beneficios',
-        value: 'coSubTiCobertura'
-      }, {
-        text: 'Restricciones',
-        value: '_coInRestriccion'
-      }, {
-        text: 'Copago fijo',
-        value: 'coPagoFijo'
-      }, {
-        text: 'Copago variable',
-        value: 'coPagoVariable'
-      }, {
-        text: 'Fin.Carencia',
-        value: 'feFinCarencia'
-      }, {
-        text: 'Cond.Especial/Obs',
-        value: 'msgConEspeciales'
-      }]
+      admision: new Form({
+        IdAtencion: null,
+        IdPaciente: null,
+        Acreditacion: null
+        // Acreditacion: {
+        //     NroAutorizacion: '12345678',
+        //     FechaAutorizacion: '2025-07-14T12:05',
+        // },
+      })
     };
+  },
+
+  methods: {
+    onConsultaAsegurado: function onConsultaAsegurado() {
+      this.$refs.consultaAsegurado.open();
+    }
   }
 });
 
@@ -56,30 +53,13 @@ var render = function render() {
   var _vm = this,
     _c = _vm._self._c;
   return _c("div", {
-    staticClass: "ma-3"
+    staticClass: "d-flex align-center justify-center mt-5"
   }, [_c("v-btn", {
-    staticClass: "susalud"
-  }, [_vm._v("susalud button")]), _vm._v(" "), _c("v-data-table", {
-    staticClass: "susalud-data-table",
-    attrs: {
-      dense: "",
-      headers: _vm.headers,
-      items: _vm.items,
-      "disable-sort": "",
-      "disable-filtering": "",
-      "disable-pagination": "",
-      "hide-default-footer": ""
+    on: {
+      click: _vm.onConsultaAsegurado
     }
-  }), _vm._v(" "), _c("v-data-table", {
-    attrs: {
-      dense: "",
-      headers: _vm.headers,
-      items: _vm.items,
-      "disable-sort": "",
-      "disable-filtering": "",
-      "disable-pagination": "",
-      "hide-default-footer": ""
-    }
+  }, [_vm._v("consulta asegurado")]), _vm._v(" "), _c("ConsultaAsegurado", {
+    ref: "ConsultaAsegurado"
   })], 1);
 };
 var staticRenderFns = [];

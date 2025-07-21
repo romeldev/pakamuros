@@ -7,34 +7,34 @@
         <v-card-text class="pb-2">
             <v-row no-gutters>
                 <v-col cols="12">
-                    Apellidos y Nombres: {{ codigo.noPaTitular }} {{ codigo.noMaTitular }} {{ codigo.noTitular }}
+                    Apellidos y Nombres: {{ solicitud._noPaTitular }}
                 </v-col>
 
                 <v-col cols="12" sm="4">
-                    T. Documento: {{ codigo._tiDoTitular }}
+                    T. Documento: {{ solicitud._tiDoTitular }}
                 </v-col>
                 <v-col cols="12" sm="4">
-                    N° Documento: {{ codigo.nuDoTitular }}
+                    N° Documento: {{ solicitud.nuDoTitular }}
                 </v-col>
                 <v-col cols="12" sm="4">
-                    Moneda: {{ codigo._coMoneda }}
+                    Moneda: {{ solicitud._coMoneda }}
                 </v-col>
 
                 <v-col cols="12">
-                    Nombre Contratante: {{ codigo.noPaContratante }} {{ codigo.noMaContratante }} {{ codigo.noContratante }}
+                    Nombre Contratante: {{ solicitud._noContratante }}
                 </v-col>
                 <v-col cols="12" sm="6">
-                    T. Documento (contratante): {{ codigo._tiDoContratante }}
+                    T. Documento (contratante): {{ solicitud._tiDoContratante }}
                 </v-col>
                 <v-col cols="12" sm="6">
-                    N° Documento (contratante): {{ codigo.coReContratante }}
+                    N° Documento (contratante): {{ solicitud.coReContratante }}
                 </v-col>
 
                 <v-col cols="12" sm="6">
-                    Tipo de afiliación: {{ codigo._coTiPoliza }}
+                    Tipo de afiliación: {{ solicitud._coTiPolizaAfiliacion }}
                 </v-col>
                 <v-col cols="12" sm="6">
-                    Fecha de afiliacion: {{ codigo._feInsTitular }}
+                    Fecha de afiliacion: {{ solicitud._feIncTitular }}
                 </v-col>
             </v-row>
         </v-card-text>
@@ -45,7 +45,7 @@
 
 export default {
     props: {
-        codigo: {
+        solicitud: {
             type: Object,
         },
     },

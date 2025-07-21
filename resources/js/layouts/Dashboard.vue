@@ -134,6 +134,8 @@
                 </v-chip>
             </template>
 
+            
+
             <GestionCama ref="GestionCama"/>
             <!-- Botón para pantallas extra pequeñas (xsOnly) -->
             <v-btn v-if="$vuetify.breakpoint.xsOnly && $canItem('GestionCama', 'Consultar')" class="mr-1"
@@ -141,12 +143,23 @@
                     <v-icon size="16">mdi-bed</v-icon> <!-- Tamaño de icono más pequeño -->
             </v-btn>
 
+            
+
             <!-- Botón para pantallas más grandes (sm y superiores) -->
             <v-btn v-else-if="$canItem('GestionCama', 'Consultar')" icon @click="$refs.GestionCama.open()" title="Gestión de camas">
                 <v-avatar class="orange" size="38">
                     <v-icon color="white">mdi-bed</v-icon> <!-- Tamaño de icono estándar -->
                 </v-avatar>
             </v-btn>
+
+            <ConsultaAsegurado ref="ConsultaAsegurado" />
+            <btn-tool
+                class="mr-1"
+                label="SU"
+                title="Consulta SUSALUD"
+                color="susalud"
+                @click="$refs.ConsultaAsegurado.open()"
+            ></btn-tool>
 
             <MedicamentosStocks ref="MedicamentosStocks" />
             <ConsultaReniec ref="ConsultaReniec" :show-open-btn="false" hide-button-accept />
@@ -275,9 +288,11 @@ import { reportOptions } from '../config/reports';
 import { mapState } from 'vuex';
 
 import GestionCama from '@moduleCommon/components/GestionCama/GestionCama.vue';
+import ConsultaAsegurado from '@moduleSusalud/components/Acreditacion/ConsultaAsegurado.vue';
 
 import Tema from "./Tema.vue";
 import Clock from "./Clock.vue";
+import BtnTool from "./BtnTool.vue";
 
 export default {
     components: {
@@ -286,8 +301,10 @@ export default {
         notifications,
         NavegationDrawerRight,
         GestionCama,
+        ConsultaAsegurado,
         Clock,
         Tema,
+        BtnTool,
     },
     props: ["user"],
     data() {

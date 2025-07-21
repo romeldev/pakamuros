@@ -4,7 +4,6 @@ import '@mdi/font/css/materialdesignicons.css'
 // import 'vuetify/dist/vuetify.css'
 import './customVuetify.css'
 
-
 Vue.use(Vuetify)
 
 // Translation provided by Vuetify (javascript)
@@ -37,7 +36,7 @@ export default new Vuetify({
                 // susalud: '#687580',
                 susalud: '#546E7A',
             },
-            
+
         },
     },
 })

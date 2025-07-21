@@ -11,3 +11,6 @@
 .v-btn:not(.v-btn--outlined).hospitalizacion {
     color: #FFFFFF;
 }
+.v-btn:not(.v-btn--outlined).susalud {
+    color: #FFFFFF;
+}

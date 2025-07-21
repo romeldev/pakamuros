@@ -7,43 +7,43 @@
         <v-card-text class="pb-2">
             <v-row no-gutters>
                 <v-col cols="12">
-                    Apellidos y Nombres: {{ codigo.apPaternoPaciente }} {{ codigo.apMaternoPaciente }} {{ codigo.noPaciente }}
+                    Apellidos y Nombres: {{ solicitud._noPaciente }}
                 </v-col>
                 <v-col cols="12" sm="4">
-                    Genero: {{ codigo._genero }}
+                    Genero: {{ solicitud._genero }}
                 </v-col>
                 <v-col cols="12" sm="4">
-                    F. Nacimiento: {{ codigo._feNacimiento }}
+                    F. Nacimiento: {{ solicitud._feNacimiento }}
                 </v-col>
                 <v-col cols="12" sm="4">
-                    Parentesco: {{ codigo._coParentesco }}
+                    Parentesco: {{ solicitud._coParentesco }}
                 </v-col>
                 <v-col cols="12" sm="4">
-                    T. Documento: {{ codigo._tiDoPaciente }}
+                    T. Documento: {{ solicitud._tiDoPaciente }}
                 </v-col>
                 <v-col cols="12" sm="4">
-                    N° Documento: {{ codigo.nuDoPaciente }}
+                    N° Documento: {{ solicitud.nuDoPaciente }}
                 </v-col>
                 <v-col cols="12" sm="4">
-                    Edad: {{ codigo._edad }}
+                    Edad: {{ solicitud._edad }}
                 </v-col>
                 <v-col cols="12" sm="4">
-                    Inicio Vigencia: {{ codigo._feIniVigencia }}
+                    Inicio Vigencia: {{ solicitud._feIniVigencia }}
                 </v-col>
                 <v-col cols="12" sm="4">
-                    Fin Vigencia: {{ codigo._feFinVigencia }}
+                    Fin Vigencia: {{ solicitud._feFinVigencia }}
                 </v-col>
                 <v-col cols="12" sm="4">
-                    Estado civil: {{ codigo._esMarital }}
+                    Estado civil: {{ solicitud._esMarital }}
                 </v-col>
                 <v-col cols="12" sm="4">
-                    Plan de salud: {{ codigo._tiPlanSalud }}
+                    Plan de salud: {{ solicitud._tiPlanSalud }}
                 </v-col>
                 <v-col cols="12" sm="4">
-                    N° Plan: {{ codigo.nuPlan }}
+                    N° Plan: {{ solicitud.nuPlan }}
                 </v-col>
                 <v-col cols="12" sm="4">
-                    Estado: {{ codigo._coEsPaciente }}
+                    Estado: {{ solicitud._coEsPaciente }}
                 </v-col>
             </v-row>
         </v-card-text>
@@ -54,7 +54,7 @@
 
 export default {
     props: {
-        codigo: {
+        solicitud: {
             type: Object,
         },
     },

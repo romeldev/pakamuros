@@ -7,7 +7,7 @@
         <v-card-text class="pa-0">
             <v-data-table dense
                 :headers="headers"
-                :items="items"
+                :items="[solicitud]"
                 disable-sort
                 disable-filtering
                 disable-pagination
@@ -37,26 +37,45 @@
 
 export default {
     props: {
-        items: {
-            type: Array,
-            default: () => [],
+        solicitud: {
+            type: Object,
         },
     },
     data() {
         return {
             title: 'LISTADO DE BENEFICIOS',
 
-
             headers: [
                 { text: 'Código', value: '_coCobertura' },
-                { text: 'Beneficios', value: 'deflagCaGarantia' },
+                { text: 'Beneficios', value: 'deflagCG' },
                 { text: 'Restricciones', value: '_coInRestriccion' },
                 { text: 'Copago fijo', value: '_coPagoFijo' },
                 { text: 'Copago variable', value: '_coPagoVariable' },
-                { text: 'Fin.Carencia', value: 'feFinCarencia' },
-                { text: 'Cond.Especial/Obs', value: '_obs' },
+                { text: 'Fin.Carencia', value: '_feFinCarencia' },
+                { text: 'Observacion/Cond.Esp', value: '_msgObsEsp' },
             ],
         }
     },
+
+    methods: {
+        async onSearch(resetPage=true) {
+            if(resetPage) this.page = 1
+            try {
+                this.loading = true
+                const params = {
+                    ...this.form.data(),
+                    itemsPerPage: this.itemsPerPage,
+                    page: this.page,
+                }
+                const {data} = await axios.get(`${this.apiResource}`, {params})
+                this.items = data.data
+                this.pageCount = data.data.length==0? 0: data.meta.last_page
+            } catch (error) {
+                this.$toast('error', error.message)
+            } finally {
+                this.loading = false
+            }
+        }
+    }
 }
 </script>

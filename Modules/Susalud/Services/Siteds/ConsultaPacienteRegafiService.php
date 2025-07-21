@@ -26,5 +26,16 @@ class ConsultaPacienteRegafiService
         }
 
         return $paciente;
-    } 
+    }
+
+    public function findByDocumentoAndIafas(string $tiDocumento, string $nuDocumento, string $coAseguradora, bool $hydrate = true): ?array
+    {
+        $payload = [
+            'tiDocumento' => $tiDocumento,
+            'nuDocumento' => $nuDocumento,
+        ];
+        $res = $this->consultaRegafiService->send($payload, $hydrate);
+        $regafi = collect($res['detalles'] ?? [])->where('coAseguradora', $coAseguradora)->first();
+        return $regafi;
+    }
 }

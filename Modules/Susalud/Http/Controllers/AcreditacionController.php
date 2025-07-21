@@ -3,34 +3,78 @@
 namespace Modules\Susalud\Http\Controllers;
 
 use Illuminate\Routing\Controller;
-use Illuminate\Support\Facades\Request;
+use Illuminate\Http\Request;
 use Modules\Susalud\Http\Resources\AcreditacionResource;
 use Modules\Susalud\Models\Acreditacion;
+use Modules\Susalud\Services\AcreditacionReportService;
 use Modules\Susalud\Services\AcreditacionService;
+use Modules\Susalud\Services\AutorizacionService;
 
 class AcreditacionController extends Controller
 {
     protected AcreditacionService $acreditacionService;
+    protected AcreditacionReportService $acreditacionReportService;
+    protected AutorizacionService $autorizacionService;
 
-    public function __construct(AcreditacionService $acreditacionService)
+    public function __construct(AcreditacionService $acreditacionService, AcreditacionReportService $acreditacionReportService, AutorizacionService $autorizacionService)
     {
         $this->acreditacionService = $acreditacionService;
+        $this->acreditacionReportService = $acreditacionReportService;
+        $this->autorizacionService = $autorizacionService;
     }
 
     public function index(Request $request)
     {
         $data = Acreditacion::query()
             ->with([
-                'Iafas',
+                'Aseguradora',
+                'TipoDocumento',
             ])
+            ->when($request->buscarPor == 'documento' && $request->buscarTexto, function ($query) use ($request) {
+                return $query->where('NRO_DOCUMENTO', $request->buscarTexto);
+            })
+            ->when($request->buscarPor == 'apellidos' && $request->buscarTexto, function ($query) use ($request) {
+                return $query->where('APELLIDOS_NOMBRES', 'like', "%{$request->buscarTexto}%");
+            })
+            ->when($request->status && $request->status !== 'TODOS', function ($query) use ($request) {
+                return $query->where('STATUS', $request->status);
+            })
+            ->when($request->fechaAtencion, function ($query, $value) {
+                return $query->whereDate('FECHA_ATENCION', $value);
+            })
             ->orderBy('CREATED_AT', 'desc')
             ->paginate($request->itemsPerPage ?? 10);
 
         return AcreditacionResource::collection($data);
     }
 
+    public function show(Acreditacion $acreditacion)
+    {
+        return new AcreditacionResource($acreditacion);
+    }
+
+    public function destroy(Acreditacion $acreditacion)
+    {
+        $this->acreditacionService->delete($acreditacion);
+        return new AcreditacionResource($acreditacion);
+    }
+
     public function reporte(Acreditacion $acreditacion)
     {
-        return $this->acreditacionService->reporte($acreditacion);
+        return $this->acreditacionReportService->reporte($acreditacion);
+    }
+
+    public function generaAutorizacion(Acreditacion $acreditacion)
+    {
+        $this->autorizacionService->generate($acreditacion);
+        return new AcreditacionResource($acreditacion);
+    }
+
+    public function vincularPaciente(Request $request, Acreditacion $acreditacion)
+    {
+        $acreditacion->update([
+            'ID_PACIENTE' => $request->idPaciente,
+        ]);
+        return new AcreditacionResource($acreditacion);
     }
 }

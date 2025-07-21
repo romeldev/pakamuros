@@ -131,37 +131,60 @@
                             <template v-slot:[`item.paciente`]="{ item }" >
                                 {{ item.apPaternoPaciente }} {{ item.apMaternoPaciente }} {{ item.noPaciente }}
                             </template>
-                            <template v-slot:[`item.actions`]="{ item }" >
+                            <template v-slot:[`item._estado`]="{ item }" >
+                                <EstadoAsegurado :text="item._estado" />
+
+                                <v-btn
+                                    class="susalud mt-1" small
+                                    @click="goAcreditar(item)"
+                                    :loading="loadingCodigo"
+                                    v-if="!!form.idReceptor && form.idReceptor !== 'SUSALUD'"
+                                    :disabled="item._estado != 'VIGENTE'"
+                                >Acreditar</v-btn>
+                                <v-btn
+                                    class="susalud mt-1" small
+                                    @click="onConsultaSeguro(item)"
+                                    :loading="loadingCodigo"
+                                    v-if="!!form.idReceptor && form.idReceptor == 'SUSALUD'"
+                                >Consultar</v-btn>
+                            </template>
+                            <!-- <template v-slot:[`item.actions`]="{ item }" >
                                 <v-btn
                                     class="warning" small
                                     :loading="loadingCodigo"
                                     v-if="form.idReceptor === 'SUSALUD'"
                                     @click="onConsultaSeguro(item)"
                                 >Consulta seguro</v-btn>
-
-                                <v-btn
-                                    class="primary" small
-                                    @click="goAcreditar(item)"
-                                    :loading="loadingCodigo"
-                                    v-if="!!form.idReceptor && form.idReceptor !== 'SUSALUD'"
-                                >Acreditar</v-btn>
-                            </template>
+                            </template> -->
                         </v-data-table>
                     </v-card-text>
                 </v-card>
             </v-card-text>
+            
+            <v-card-actions>
+                <div v-if="!!acreditacion">
+                    <v-chip label outlined color="info" @click="onSearchAcreditacion(acreditacion, 'documento')">
+                        {{ acreditacion.idTipoDocumento }} - {{ acreditacion.nroDocumento }}
+                    </v-chip>
+                    <v-chip label outlined color="info" @click="onSearchAcreditacion(acreditacion, 'nombre')">
+                        {{ `${acreditacion.apellidoPaterno} ${acreditacion.apellidoMaterno}, ${acreditacion.nombre}` }}
+                    </v-chip>
+                </div>
+            </v-card-actions>
         </v-card>
 
-        <SolicitarAutorizacion ref="SolicitarAutorizacion" />
+        <SolicitarAutorizacion ref="SolicitarAutorizacion" @click:accept="handleAcceptAutorization" />
     </v-dialog>
 </template>
 
 <script>
 import SolicitarAutorizacion from './SolicitarAutorizacion.vue'
+import EstadoAsegurado from './EstadoAsegurado.vue'
 export default {
 
     components: {
         SolicitarAutorizacion,
+        EstadoAsegurado,
     },
 
     data() {
@@ -211,20 +234,21 @@ export default {
                 { text: 'Paciente', value: 'paciente' },
                 { text: 'Parentesco', value: '_parentesco' },
                 { text: 'Contratante', value: '_contratante' },
-                { text: 'Estado', value: '_estado' },
+                { text: 'Estado', value: '_estado', align: 'center' },
                 { text: 'Codigo(aseg)', value: '_codigoAsegurado' },
                 { text: 'Nacimiento', value: '_nacimiento' },
                 { text: 'Genero', value: '_genero' },
-                { text: '', value: 'actions' },
+                // { text: '', value: 'actions' },
             ],
 
             loadingCodigo: false,
 
+            acreditacion: null,
         }
     },
 
     mounted() {
-        this.open()
+        // this.open()
     },
 
     computed: {
@@ -242,8 +266,32 @@ export default {
 
     methods: {
 
+        onSearchAcreditacion(acreditacion, tipoConsulta) {
+            this.tipoConsulta = tipoConsulta
+            this.form.tiDocumento = null
+            this.form.nuDocumento = null
+            this.form.apPaternoPaciente = null
+            this.form.apMaternoPaciente = null
+            this.form.noPaciente = null
+
+            if(tipoConsulta === 'documento') {
+                this.form.tiDocumento = acreditacion.idTipoDocumento
+                this.form.nuDocumento = acreditacion.nroDocumento
+            } else if(tipoConsulta === 'nombre') {
+                this.form.apPaternoPaciente = acreditacion.apellidoPaterno
+                this.form.apMaternoPaciente = acreditacion.apellidoMaterno
+                this.form.noPaciente = acreditacion.nombre
+            }
+            this.onSearch()
+        },
+
+        handleAcceptAutorization(data) {
+            this.$emit('click:accept', { action: 'create', item: data })
+            this.close()
+        },
+
         async goAcreditar(asegurado) {
-            this.$refs.SolicitarAutorizacion.open(this.form.idReceptor, asegurado)
+            this.$refs.SolicitarAutorizacion.open(this.form.idReceptor, asegurado, this.acreditacion)
         },
 
         onConsultaSeguro(regafi) {
@@ -267,15 +315,18 @@ export default {
             this.consultaAsegurado();
         },
 
-        async open() {
+        async open(data = null) {
             this.dialog = true
             if(!this.loadedMeta) this.getMeta()
+            this.acreditacion = data?.item || null
         },
 
         close() {
             this.form.clear()
             this.form.reset()
             this.dialog = false
+            this.items = []
+            this.acreditacion = null
         },
 
         async getMeta() {
@@ -304,7 +355,6 @@ export default {
 
             if( this.tipoConsulta === 'documento' ) {
                 this.form.tiDocumento = '1' // DNI
-                this.form.nuDocumento = '72918104'
             }
         },
 
@@ -351,7 +401,8 @@ export default {
                 if( error.response?.status === 422 ) {
                     this.form.errors.set(error.response.data.errors)
                 }else {
-                    this.$toast('error', error.message)
+                    const errorMessage = error.response.data.message || error.message
+                    this.$toast('error', errorMessage)
                 }
             } finally {
                 this.loading = false

@@ -60,6 +60,12 @@ class HydrateService
             $detalle['_genero'] = $genero->NO_GENAME ?? 'Unknown';
             $detalle['_aseguradora'] = $aseguradora->NO_SHORTNAME ?? 'Unknown';
 
+            $detalle['_noPaciente'] = $this->buildApellidosNombres(
+                $detalle['apPaternoPaciente'] ?? '',
+                $detalle['apMaternoPaciente'] ?? '',
+                $detalle['noPaciente'] ?? ''
+            );
+
             return $detalle;
 
         }, $data['detalles'] ?? []);
@@ -192,7 +198,7 @@ class HydrateService
             }
 
             $detalle['_coInRestriccion'] = '';
-            if(trim($detalle['coTiMoneda']) !== '') {
+            if(trim($detalle['coInRestriccion']) !== '') {
                 $coInRestriccion = $this->catalogoService->getIndiRestricByCodigo($detalle['coInRestriccion']);
                 $detalle['_coInRestriccion']  = $coInRestriccion->NO_INRESTRIC ?? 'Unknown';
             }
@@ -215,7 +221,6 @@ class HydrateService
             if(trim($detalle['msgConEspeciales']) !== '') {
                 $detalle['_obs'][] = $detalle['msgConEspeciales'];
             }
-
             $detalle['_obs'] = implode(" \n ", $detalle['_obs']);
 
             $detalle['_coCobertura'] = $detalle['coTiCobertura']."".$detalle['coSubTiCobertura'];
@@ -227,4 +232,18 @@ class HydrateService
         return $data;
     }
 
+
+    public function buildApellidosNombres(string $paterno, string $materno, string $nombres): string
+    {
+        $paterno = trim($paterno);
+        $materno = trim($materno);
+        $nombres = trim($nombres);
+
+        $value = implode(' ', [
+            $paterno,
+            $materno,
+            $nombres,
+        ]);
+        return trim($value);
+    }
 }

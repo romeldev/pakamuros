@@ -137,6 +137,7 @@
                 { text: 'ID', value: 'id', width: 100, align: 'center' },
                 { text: 'Codigo', value: 'codigo' },
                 { text: 'Nombre', value: 'nombre' },
+                { text: 'Descripcion', value: 'descripcion' },
                 { text: 'RUC', value: 'ruc' },
                 { text: 'HOST', value: 'host' },
                 { text: 'CONVENIO', value: 'convenio', align: 'center' },
