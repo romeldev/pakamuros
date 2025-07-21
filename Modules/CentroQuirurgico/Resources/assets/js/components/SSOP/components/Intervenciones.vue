@@ -6,7 +6,8 @@
             </span>
 
             <BuscarServicioDialog ref="BuscarServicioDialog" @select="handleBuscarServicio" :close-after-select="false"
-                v-if="!readonly" />
+                :datosform="form" :idFuenteFinanciamiento="form.idFuenteFinanciamiento" v-if="!readonly"
+            />
         </v-card-subtitle>
         <v-card-text class="pa-0">
             <v-data-table dense :headers="headers" :items="items" disable-filtering disable-sort disable-pagination

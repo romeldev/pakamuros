@@ -85,6 +85,7 @@ class SOPSolicitudListResource extends JsonResource
             'Atencion' =>  [
                 'IdAtencion' => $this->AtencionMaster->IdAtencion,
                 'IdCuenta' => $this->AtencionMaster->IdCuenta,
+                'idFuenteFinanciamiento' => $this->AtencionMaster->idFuenteFinanciamiento,
                 'Fecha' => $this->AtencionMaster->FechaHoraIngreso,
                 'Servicio' => $this->AtencionMaster->ServicioIngreso->Nombre,
                 'IdMedico' => $this->AtencionMaster->IdMedico,
