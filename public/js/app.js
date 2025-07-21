@@ -244692,7 +244692,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     return {
       icon: 'mdi-human-male',
       title: 'DATOS OBSTETRICOS',
-      obstetricos: {} // 👈 aquí guardarás los datos
+      obstetricos: {},
+      loading: false
     };
   },
   mounted: function mounted() {
@@ -244778,7 +244779,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       // o true si quieres que inicie en modo lectura
       today: new Date().toISOString().substr(0, 10),
       // Formato YYYY-MM-DD
-
+      disabled: false,
       form: new Form({
         IdDatoObstetrico: null,
         IdPaciente: null,
@@ -244800,6 +244801,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       meta: {
         condicionMaterna: []
       },
+      ingreso: {},
       loadingMeta: false,
       loadedMeta: false,
       action: null,
@@ -246546,6 +246548,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       dateevolucion: null,
       horaintervencion: null,
       horaevaluacion: null,
+      readMode: false,
       today: this.getTodayDate(),
       form: new Form({
         FechaApertura: null,
@@ -247840,8 +247843,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
             case 3:
               _yield$axios$get = _context21.sent;
               data = _yield$axios$get.data;
-              console.log('🧪 Datos de anamnesis:', data);
-
+              //console.log('🧪 Datos de anamnesis:', data);
               // Asignar datos al formulario si lo necesitas
               _this21.form.IdAnamnesis = data.IdAnamnesis;
               _this21.form.IdAtencion = data.IdAtencion;
@@ -247861,18 +247863,18 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               //     this.form.IdCondicionMaterna = data.condicion_materna.Descripcion;
 
               // }
-              _context21.next = 17;
+              _context21.next = 16;
               break;
-            case 13:
-              _context21.prev = 13;
+            case 12:
+              _context21.prev = 12;
               _context21.t0 = _context21["catch"](0);
               console.error('❌ Error al obtener datos de anamnesis:', _context21.t0);
               (_this21$$toast = _this21.$toast) === null || _this21$$toast === void 0 || _this21$$toast.error('Error al cargar los datos de anamnesis');
-            case 17:
+            case 16:
             case "end":
               return _context21.stop();
           }
-        }, _callee21, null, [[0, 13]]);
+        }, _callee21, null, [[0, 12]]);
       }))();
     },
     open2: function open2(_ref) {
@@ -247910,8 +247912,9 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               _this22.form.IdResponsable = item.IdResponsable;
               _this22.form.IdNota = item.IdNota;
               _this22.DescripcionEvolList = [];
-              _this22.form.Objetivos = item.Objetivos || {};
-              console.log('🧪 Datos de Objetivos cargados:', _this22.form.Objetivos);
+              // this.form.Objetivos = item.Objetivos || {};
+              _this22.form.Objetivos = Array.isArray(item.Objetivos) ? item.Objetivos : [];
+              // console.log('🧪 Datos de Objetivos cargados:', this.form.Objetivos);
               item.notaEvaluacion.forEach(function (ev) {
                 _this22.contanalisis++;
                 _this22.DescripcionEvolList.push({
@@ -247965,7 +247968,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               _this22.validofechaaperturaevolucion();
               _this22.sortIntervenciones();
               _this22.sortEvoluciones();
-            case 35:
+            case 34:
             case "end":
               return _context22.stop();
           }
@@ -249208,9 +249211,11 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       type: Number
     },
     objetivosData: {
-      type: Object,
+      // type: Object,
+      // default: () => ({})
+      type: Array,
       "default": function _default() {
-        return {};
+        return [];
       }
     }
   },
@@ -249278,7 +249283,11 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
           Color: '',
           IdOlor: '',
           IdExtremidades: '',
-          Edema: ''
+          Edema: '',
+          IdPosicion: '',
+          IdOrificios: '',
+          IdConsistencia: '',
+          IdMembrana: ''
         },
         Puerpera: {
           EstadoGeneral: '',
@@ -474091,6 +474100,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
 var render = function render() {
+  var _vm$obstetricos$pacie, _vm$obstetricos$pacie2, _vm$obstetricos$pacie3, _vm$obstetricos$pacie4, _vm$obstetricos$condi;
   var _vm = this,
     _c = _vm._self._c;
   return _c("v-card", {
@@ -474104,7 +474114,7 @@ var render = function render() {
     attrs: {
       size: "20"
     }
-  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v(" " + _vm._s(_vm.title) + "\n    ")], 1), _vm._v(" "), _c("v-card-text", [_vm._v("\n        Nombres Completos:  "), _c("strong", [_vm._v(_vm._s(_vm.obstetricos.paciente.ApellidoPaterno) + " " + _vm._s(_vm.obstetricos.paciente.ApellidoMaterno) + " " + _vm._s(_vm.obstetricos.paciente.PrimerNombre || "-"))]), _vm._v(" "), _c("br"), _vm._v("\n        Fecha Nac. : "), _c("strong", [_vm._v(_vm._s(_vm._f("moment")(_vm.obstetricos.paciente.FechaNacimiento, "DD/MM/YYYY") || "-"))]), _vm._v(" "), _c("br"), _vm._v("\n        Condición Materna: "), _c("strong", [_vm._v(_vm._s(_vm.obstetricos.condicion_materna.Descripcion || "-"))]), _vm._v(" "), _c("br"), _vm._v("\n        Fecha Última Menstruación: "), _c("strong", [_vm._v(_vm._s(_vm._f("moment")(_vm.obstetricos.FechaUltimaMenstruacion, "DD/MM/YYYY") || "-"))]), _vm._v(" "), _c("br"), _vm._v("\n        Fecha Probable Parto: "), _c("strong", [_vm._v(_vm._s(_vm._f("moment")(_vm.obstetricos.FechaProbableParto, "DD/MM/YYYY") || "-"))]), _vm._v(" "), _c("br"), _vm._v("\n        Edad Gest. Seman. : "), _c("strong", [_vm._v(_vm._s(_vm.obstetricos.EdadGestacionalSemanas || "-"))]), _vm._v(" "), _c("br"), _vm._v("\n        Edad Gest. Días. : "), _c("strong", [_vm._v(_vm._s(_vm.obstetricos.EdadGestacionalDias || "-"))]), _c("br"), _vm._v("\n        Gesta: "), _c("strong", [_vm._v(_vm._s(_vm.obstetricos.Gesta || "-"))]), _vm._v(" "), _c("br"), _vm._v("\n        Paridad: "), _c("strong", [_vm._v(_vm._s(_vm.obstetricos.Paridad || "-"))]), _vm._v(" "), _c("br"), _vm._v("\n        Partos: "), _c("strong", [_vm._v(_vm._s(_vm.obstetricos.NroPartos || "-"))]), _vm._v(" "), _c("br"), _vm._v("\n        Cesáreas: "), _c("strong", [_vm._v(_vm._s(_vm.obstetricos.NroCesareas || "-"))]), _vm._v(" "), _c("br"), _vm._v("\n        Fecha Última Parto: "), _c("strong", [_vm._v(_vm._s(_vm._f("moment")(_vm.obstetricos.FechaUltimaParto, "DD/MM/YYYY") || "-"))]), _vm._v(" "), _c("br")])], 1);
+  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v(" " + _vm._s(_vm.title) + "\n    ")], 1), _vm._v(" "), _c("v-card-text", [_vm._v("\n        Nombres Completos:  "), _c("strong", [_vm._v(_vm._s((_vm$obstetricos$pacie = _vm.obstetricos.paciente) === null || _vm$obstetricos$pacie === void 0 ? void 0 : _vm$obstetricos$pacie.ApellidoPaterno) + " " + _vm._s((_vm$obstetricos$pacie2 = _vm.obstetricos.paciente) === null || _vm$obstetricos$pacie2 === void 0 ? void 0 : _vm$obstetricos$pacie2.ApellidoMaterno) + " " + _vm._s(((_vm$obstetricos$pacie3 = _vm.obstetricos.paciente) === null || _vm$obstetricos$pacie3 === void 0 ? void 0 : _vm$obstetricos$pacie3.PrimerNombre) || "-"))]), _vm._v(" "), _c("br"), _vm._v("\n        Fecha Nac. : "), _c("strong", [_vm._v(_vm._s(_vm._f("moment")((_vm$obstetricos$pacie4 = _vm.obstetricos.paciente) === null || _vm$obstetricos$pacie4 === void 0 ? void 0 : _vm$obstetricos$pacie4.FechaNacimiento, "DD/MM/YYYY") || "-"))]), _vm._v(" "), _c("br"), _vm._v("\n        Condición Materna: "), _c("strong", [_vm._v(_vm._s(((_vm$obstetricos$condi = _vm.obstetricos.condicion_materna) === null || _vm$obstetricos$condi === void 0 ? void 0 : _vm$obstetricos$condi.Descripcion) || "-"))]), _vm._v(" "), _c("br"), _vm._v("\n        Fecha Última Menstruación: "), _c("strong", [_vm._v(_vm._s(_vm._f("moment")(_vm.obstetricos.FechaUltimaMenstruacion, "DD/MM/YYYY") || "-"))]), _vm._v(" "), _c("br"), _vm._v("\n        Fecha Probable Parto: "), _c("strong", [_vm._v(_vm._s(_vm._f("moment")(_vm.obstetricos.FechaProbableParto, "DD/MM/YYYY") || "-"))]), _vm._v(" "), _c("br"), _vm._v("\n        Edad Gest. Seman. : "), _c("strong", [_vm._v(_vm._s(_vm.obstetricos.EdadGestacionalSemanas || "-"))]), _vm._v(" "), _c("br"), _vm._v("\n        Edad Gest. Días. : "), _c("strong", [_vm._v(_vm._s(_vm.obstetricos.EdadGestacionalDias || "-"))]), _c("br"), _vm._v("\n        Gesta: "), _c("strong", [_vm._v(_vm._s(_vm.obstetricos.Gesta || "-"))]), _vm._v(" "), _c("br"), _vm._v("\n        Paridad: "), _c("strong", [_vm._v(_vm._s(_vm.obstetricos.Paridad || "-"))]), _vm._v(" "), _c("br"), _vm._v("\n        Partos: "), _c("strong", [_vm._v(_vm._s(_vm.obstetricos.NroPartos || "-"))]), _vm._v(" "), _c("br"), _vm._v("\n        Cesáreas: "), _c("strong", [_vm._v(_vm._s(_vm.obstetricos.NroCesareas || "-"))]), _vm._v(" "), _c("br"), _vm._v("\n        Fecha Última Parto: "), _c("strong", [_vm._v(_vm._s(_vm._f("moment")(_vm.obstetricos.FechaUltimaParto, "DD/MM/YYYY") || "-"))]), _vm._v(" "), _c("br")])], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;

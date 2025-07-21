@@ -233,8 +233,8 @@
                                                     </v-col>
                                                     <v-col cols="12" md="3">
                                                         <v-select dense outlined :items="meta.membranas"
-                                                            label="Membranas Ovulares" v-model="form.Gestante.IdMembrana"
-                                                            hide-details="auto"
+                                                            label="Membranas Ovulares"
+                                                            v-model="form.Gestante.IdMembrana" hide-details="auto"
                                                             :error="form.errors.has('IdMembrana')"
                                                             :error-messages="form.errors.get('IdMembrana')"></v-select>
                                                     </v-col>
@@ -455,8 +455,10 @@ export default {
 
         IdNota: { type: Number },
         objetivosData: {
-            type: Object,
-            default: () => ({})
+            // type: Object,
+            // default: () => ({})
+            type: Array,
+            default: () => []
         }
     },
     data() {
@@ -515,6 +517,10 @@ export default {
                     IdOlor: '',
                     IdExtremidades: '',
                     Edema: '',
+                    IdPosicion: '',
+                    IdOrificios: '',
+                    IdConsistencia: '',
+                    IdMembrana: '',
                 },
 
                 Puerpera: {

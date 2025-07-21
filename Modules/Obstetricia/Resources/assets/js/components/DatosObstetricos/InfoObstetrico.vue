@@ -4,9 +4,9 @@
             <v-icon size="20">{{ icon }}</v-icon>&nbsp;{{ title }}
         </v-card-subtitle>
         <v-card-text>
-            Nombres Completos:  <strong>{{ obstetricos.paciente.ApellidoPaterno }} {{ obstetricos.paciente.ApellidoMaterno  }} {{ obstetricos.paciente.PrimerNombre || '-' }}</strong> <br>
-            Fecha Nac. : <strong>{{ obstetricos.paciente.FechaNacimiento | moment('DD/MM/YYYY') || '-' }}</strong> <br>
-            Condición Materna: <strong>{{ obstetricos.condicion_materna.Descripcion || '-' }}</strong> <br>
+            Nombres Completos:  <strong>{{ obstetricos.paciente?.ApellidoPaterno }} {{ obstetricos.paciente?.ApellidoMaterno  }} {{ obstetricos.paciente?.PrimerNombre || '-' }}</strong> <br>
+            Fecha Nac. : <strong>{{ obstetricos.paciente?.FechaNacimiento | moment('DD/MM/YYYY') || '-' }}</strong> <br>
+            Condición Materna: <strong>{{ obstetricos.condicion_materna?.Descripcion || '-' }}</strong> <br>
             Fecha Última Menstruación: <strong>{{ obstetricos.FechaUltimaMenstruacion | moment('DD/MM/YYYY') || '-' }}</strong> <br>
             Fecha Probable Parto: <strong>{{ obstetricos.FechaProbableParto | moment('DD/MM/YYYY') || '-' }}</strong> <br>
             Edad Gest. Seman. : <strong>{{ obstetricos.EdadGestacionalSemanas  || '-' }}</strong> <br>
@@ -31,7 +31,8 @@ export default {
         return {
             icon: 'mdi-human-male',
             title: 'DATOS OBSTETRICOS',
-            obstetricos: {}, // 👈 aquí guardarás los datos
+            obstetricos: {}, 
+            loading: false,
         }
     },
     mounted() {

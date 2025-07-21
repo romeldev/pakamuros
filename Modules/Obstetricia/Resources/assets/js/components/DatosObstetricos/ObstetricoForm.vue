@@ -154,6 +154,7 @@ export default {
             readonly: false, // o true, según lo que necesites
             readMode: false, // o true si quieres que inicie en modo lectura
             today: new Date().toISOString().substr(0, 10), // Formato YYYY-MM-DD
+            disabled: false,
 
             form: new Form({
                 IdDatoObstetrico: null,
@@ -177,6 +178,7 @@ export default {
             meta: {
                 condicionMaterna: [],
             },
+              ingreso: {},
 
             loadingMeta: false,
             loadedMeta: false,

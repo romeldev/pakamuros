@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class AddIdPosicionObsObjetivosTable extends Migration
+class AddIdOrificiosObsObjetivosTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,11 +13,12 @@ class AddIdPosicionObsObjetivosTable extends Migration
      */
     public function up()
     {
-         Schema::table('ObsObjetivos', function (Blueprint $table) {
-               $table->foreignId('IdPosicion')->nullable();
-               $table->foreignId('IdOrificios')->nullable();
-               $table->foreignId('IdConsistencia')->nullable();
-               $table->foreignId('IdMembrana')->nullable();
+        Schema::table('ObsObjetivos', function (Blueprint $table) {
+            $table->foreignId('IdPosicion')->nullable();
+            $table->foreignId('IdOrificios')->nullable();
+            $table->foreignId('IdConsistencia')->nullable();
+            $table->foreignId('IdMembrana')->nullable();
+            $table->foreignId('IdCondicionMaterna')->nullable();
         });
     }
 
@@ -28,11 +29,12 @@ class AddIdPosicionObsObjetivosTable extends Migration
      */
     public function down()
     {
-       Schema::table('ObsObjetivos', function (Blueprint $table) {
+           Schema::table('ObsObjetivos', function (Blueprint $table) {
               $table->dropColumn('IdPosicion');
               $table->dropColumn('IdOrificios');
               $table->dropColumn('IdConsistencia');
               $table->dropColumn('IdMembrana');
+              $table->dropColumn('IdCondicionMaterna');
 
         });
     }

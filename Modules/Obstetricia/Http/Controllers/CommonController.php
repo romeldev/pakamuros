@@ -265,26 +265,26 @@ class CommonController extends Controller
         $data['valoresCampoList'] = ValorCampo::where('IdCampo', $campoId)->get(); // Filtrar por IdCampo
         return response()->json($data);
     }
-    private function getMetaGradoEncajamientoForm(Request $request)
-    {
-        $meta['gradosEncajamiento'] = GradoEncajamiento::displaySelect();
-        return response()->json($meta);
-    }
-    private function getMetaLiquidoForm(Request $request)
-    {
-        $meta['liquido'] = Liquido::displaySelect();
-        return response()->json($meta);
-    }
-    private function getMetaOlorForm(Request $request)
-    {
-        $meta['olor'] = Olor::displaySelect();
-        return response()->json($meta);
-    }
-    private function getMetaExtremidadesForm(Request $request)
-    {
-        $meta['extremidades'] = Extremidades::displaySelect();
-        return response()->json($meta);
-    }
+    // private function getMetaGradoEncajamientoForm(Request $request)
+    // {
+    //     $meta['gradosEncajamiento'] = GradoEncajamiento::displaySelect();
+    //     return response()->json($meta);
+    // }
+    // private function getMetaLiquidoForm(Request $request)
+    // {
+    //     $meta['liquido'] = Liquido::displaySelect();
+    //     return response()->json($meta);
+    // }
+    // private function getMetaOlorForm(Request $request)
+    // {
+    //     $meta['olor'] = Olor::displaySelect();
+    //     return response()->json($meta);
+    // }
+    // private function getMetaExtremidadesForm(Request $request)
+    // {
+    //     $meta['extremidades'] = Extremidades::displaySelect();
+    //     return response()->json($meta);
+    // }
     public function getMetaCondicionMaternaForm($request)
     {
         $data['condicionMaterna'] = ObsCondicionMaterna::displaySelect();
@@ -297,7 +297,11 @@ class CommonController extends Controller
         $data['orificios'] = ObsOrificios::displaySelect();
         $data['consistencias'] = ObsConsistencia::displaySelect();
         $data['membranas'] = ObsMembranasOvulares::displaySelect();
-
+        
+        $data['extremidades'] = Extremidades::displaySelect();
+        $data['olor'] = Olor::displaySelect();
+        $data['liquido'] = Liquido::displaySelect();
+        $data['gradosEncajamiento'] = GradoEncajamiento::displaySelect();
         return response()->json($data);
     }
 }

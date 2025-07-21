@@ -470,6 +470,7 @@ export default {
             dateevolucion: null,
             horaintervencion: null,
             horaevaluacion: null,
+            readMode: false, 
             today: this.getTodayDate(),
             form: new Form({
                 FechaApertura: null,
@@ -1356,8 +1357,7 @@ export default {
         async obtenerDatosAnamnesis(idAtencion) {
             try {
                 const { data } = await axios.get(`/obstetricia/obtener-datosAnamnesis/${idAtencion}`);
-                console.log('🧪 Datos de anamnesis:', data);
-
+                //console.log('🧪 Datos de anamnesis:', data);
                 // Asignar datos al formulario si lo necesitas
                 this.form.IdAnamnesis = data.IdAnamnesis;
                 this.form.IdAtencion = data.IdAtencion;
@@ -1410,8 +1410,9 @@ export default {
             this.form.IdResponsable = item.IdResponsable;
             this.form.IdNota = item.IdNota;
             this.DescripcionEvolList = [];
-            this.form.Objetivos = item.Objetivos || {};
-            console.log('🧪 Datos de Objetivos cargados:', this.form.Objetivos);
+           // this.form.Objetivos = item.Objetivos || {};
+           this.form.Objetivos = Array.isArray(item.Objetivos) ? item.Objetivos : [];
+           // console.log('🧪 Datos de Objetivos cargados:', this.form.Objetivos);
             item.notaEvaluacion.forEach(ev => {
                 this.contanalisis++;
                 this.DescripcionEvolList.push({

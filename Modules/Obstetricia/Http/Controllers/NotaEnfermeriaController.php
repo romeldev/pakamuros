@@ -613,6 +613,10 @@ class NotaEnfermeriaController extends Controller
             $objetivos->IdOlor = $data['IdOlor'];
             $objetivos->IdExtremidades = $data['IdExtremidades'];
             $objetivos->Edema = $data['Edema'];
+            $objetivos->IdPosicion = $data['IdPosicion'];
+            $objetivos->IdOrificios = $data['IdOrificios'];
+            $objetivos->IdConsistencia = $data['IdConsistencia'];
+            $objetivos->IdMembrana = $data['IdMembrana'];
             //   $objetivos->Edema = $data['Edema'];
             $objetivos->condicionMaterna = $condicionMaterna;
         }
