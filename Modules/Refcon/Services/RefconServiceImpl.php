@@ -185,6 +185,27 @@ class RefconServiceImpl
         
     }
 
+    public function consultarEstadoReferencia($codRenipressOrigen, $nroReferencia, $anio)
+    {  
+        try {
+            $res = $this->refconService->consultarEstadoReferencia($codRenipressOrigen, $nroReferencia, $anio);
+            $success = $res['codigo'] == '0000';
+            return [
+                'success' => $success,
+                'code' => $res['codigo'],
+                'message' => $res['mensaje'],
+                'data' => $res['datos'],
+            ];
+        } catch (\Exception $e) {
+            return [
+				'success' => false,
+				'code' => $e->getCode(),
+				'message' => 'Exception '.$e->getMessage()
+			];
+        } 
+        
+    }
+
 
     public function collectionConsultas($data)
 	{

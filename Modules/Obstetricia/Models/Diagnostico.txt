@@ -1,0 +1,29 @@
+<?php
+
+namespace Modules\Enfermeria\Models;
+
+use App\Models\ModelBase;
+
+class Diagnostico extends ModelBase {
+
+    protected $table = 'enf_diagnosticos';
+
+    protected $primaryKey = 'IdDiagnostico';
+
+    public $timestamps = false;
+
+    protected $fillable = [
+        'IdClase',
+        'Nombre',
+    ];
+
+    protected $appends = [
+        'Codigo',
+    ];
+
+    public function getCodigoAttribute()
+    {
+        return substr('00000'.$this->attributes['IdDiagnostico'], -5);
+    }
+}
+

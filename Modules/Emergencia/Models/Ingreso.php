@@ -151,26 +151,36 @@ class Ingreso extends ModelBase {
 
     public function saveData($request)
     {
-        $this->FechaRegistro = $request->FechaRegistro;
-        $this->IdServicioTriaje = $request->IdServicioTriaje;
-        $this->IdOrigenAtencion = $request->IdOrigenAtencion;
-        $this->IdSiaSis = $request->IdSiaSis;
-        // PACIENTE
-        $this->IdDocIdentidad = $request->IdDocIdentidad;
-        // $this->IdDocIdentidad = 1;
-        $this->NroDocumento = $request->NroDocumento;
-        $this->ApellidoPaterno = $request->ApellidoPaterno;
-        $this->ApellidoMaterno = $request->ApellidoMaterno;
-        $this->Nombres = $request->Nombres;
-        $this->IdTipoEdad = $request->IdTipoEdad;
-        $this->IdTipoSexo = $request->IdTipoSexo;
-        $this->Edad = $request->Edad;
-        $this->FechaNacimiento = $request->FechaNacimiento;
-        $this->Telefono = $request->Telefono;
-        $this->AcompanianteNombre = $request->AcompanianteNombre;
-        $this->AcompanianteParentesco = $request->AcompanianteParentesco;
-        $this->IdUsuario = auth()->id();
+        // Asignar todos los valores
+        $this->fill([
+            'FechaRegistro' => $request->FechaRegistro,
+            'IdServicioTriaje' => $request->IdServicioTriaje,
+            'IdOrigenAtencion' => $request->IdOrigenAtencion,
+            'IdSiaSis' => $request->IdSiaSis,
+            'IdDocIdentidad' => $request->IdDocIdentidad,
+            'ApellidoPaterno' => $request->ApellidoPaterno,
+            'ApellidoMaterno' => $request->ApellidoMaterno,
+            'Nombres' => $request->Nombres,
+            'IdTipoEdad' => $request->IdTipoEdad,
+            'IdTipoSexo' => $request->IdTipoSexo,
+            'Edad' => $request->Edad,
+            'FechaNacimiento' => $request->FechaNacimiento,
+            'Telefono' => $request->Telefono,
+            'AcompanianteNombre' => $request->AcompanianteNombre,
+            'AcompanianteParentesco' => $request->AcompanianteParentesco,
+            'IdUsuario' => auth()->id(),
+            'NroDocumento' => ($request->IdDocIdentidad == 0) ? null : $request->NroDocumento
+        ]);
+
+        // Guardar siempre primero
         $this->save();
+
+        // Si es documento tipo 0, actualizar con el ID generado
+        if ($this->IdDocIdentidad == 0) {
+            $this->NroDocumento = $this->IdIngreso;
+            $this->save();
+        }
+
         return $this;
     }
 

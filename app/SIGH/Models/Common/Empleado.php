@@ -6,7 +6,8 @@ use App\Models\ModelSIGH;
 use App\SIGH\Models\Maestra\DocIdentidad;
 use App\SIGH\Models\Maestra\TipoEmpleado;
 
-class Empleado extends ModelSIGH {
+class Empleado extends ModelSIGH
+{
 
     protected $table = 'Empleados';
 
@@ -58,6 +59,16 @@ class Empleado extends ModelSIGH {
             ];
         });
     }
+    public function scopeDisplayObstetras($builder)
+    {
+        return $builder->where('esActivo', true)->get()->transform(function ($item) {
+            return [
+                'value' => $item->IdEmpleado,
+                'text'  => $item->ApellidosNombres,
+            ];
+        });
+    }
+
 
     public function scopeDisplaySelectHc($builder)
     {
@@ -133,10 +144,10 @@ class Empleado extends ModelSIGH {
 
         $values[] = " ";
 
-        if($this->ApellidoPaterno) {
+        if ($this->ApellidoPaterno) {
             $values[] = substr($this->ApellidoPaterno, 0, 1);
         }
-        if($this->ApellidoMaterno) {
+        if ($this->ApellidoMaterno) {
             $values[] = substr($this->ApellidoMaterno, 0, 1);
         }
 

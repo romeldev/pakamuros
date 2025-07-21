@@ -40,6 +40,7 @@ use App\SIGH\Models\Maestra\DestinoAtencion;
 use App\SIGH\Models\ConsultaExterna\TriajeCe;
 use App\SIGH\Models\Facturacion\ServicioPago;
 use Modules\Enfermeria\Models\NotaEnfermeria;
+use Modules\Obstetricia\Models\NotaEnfermeria as NotaObstetricia;
 use Modules\Reporte\Traits\ReporteHistoriaCe;
 use App\SIGH\Models\Facturacion\OrdenServicio;
 use App\SIGH\Models\Maestra\EstadoFacturacion;
@@ -73,6 +74,7 @@ use Modules\Refcon\Models\Referencia;
 use Modules\Reporte\Traits\ReporteTopico;
 // use Modules\Topico\Models\DiagnosticoTopico;
 use Modules\Topico\Models\MotivoTopico;
+use Modules\Common\Models\Empleado as ModelsEmpleado;
 
 class Atencion extends ModelSIGH
 {
@@ -260,6 +262,10 @@ class Atencion extends ModelSIGH
     public function Orden()
     {
         return $this->belongsTo(Orden::class, 'id_atencion', 'IdAtencion');
+    }
+      public function responsable()
+    {
+        return $this->belongsTo(ModelsEmpleado::class, 'IdUsuario', 'IdEmpleado')->withDefault();
     }
 
 
@@ -670,6 +676,10 @@ class Atencion extends ModelSIGH
     public function notaEnfermeria()
     {
         return $this->hasMany(NotaEnfermeria::class, 'IdAtencion', 'IdAtencion');
+    }
+      public function notaObstetrica()
+    {
+        return $this->hasMany(NotaObstetricia::class, 'IdAtencion', 'IdAtencion');
     }
 
     public function atencionDiagnosticos(): HasMany

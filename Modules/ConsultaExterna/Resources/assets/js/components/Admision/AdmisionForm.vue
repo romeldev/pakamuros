@@ -1124,7 +1124,7 @@ export default {
     methods: {
 
         watcherReferencia(){
-            if(this.form.IdFuenteFinanciamiento == 3){
+            if( !this.form.IdAtencion && this.form.IdFuenteFinanciamiento == 3){
                 if(!this.esDeNuestroEstab){
                     if(this.RupturaAdscripcion == 1) this.form.IdOrigenAtencion = 10 // Casa
                     else{

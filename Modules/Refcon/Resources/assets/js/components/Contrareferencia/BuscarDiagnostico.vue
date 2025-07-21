@@ -88,7 +88,7 @@ export default {
 
             headers: [
                 { text: 'Seleccionar', value: 'select', width: 40, align: 'center' },
-                { text: 'Código', value: 'CodigoSinPto', width: 100, align: 'center' },
+                { text: 'Código', value: 'CodigoHis', width: 100, align: 'center' },
                 { text: 'Descripción', value: 'Descripcion' },
             ],
 

@@ -63,6 +63,9 @@
                 <template #Estado="{ item }">
                     <v-chip :color="item.EstadoColor" label outlined small>{{ item.Estado }}</v-chip>
                 </template>
+                <template  #EstadoRecepcion="{ item }">
+                    <v-chip v-if="!isNull(item.EstadoRecepcion)" :color="item.EstadoRecepcionColor" label outlined small>{{ item.EstadoRecepcion }}</v-chip>
+                </template>
                 <template #actions="{ item }">
                     <CDataActionsDial hiddeEdit :hiddeDelete="item.EstadoId == 0" @click="$emit('click:crud', $event, item)"
                         :permissions="permissions">
@@ -86,6 +89,7 @@
 </template>
 
 <script>
+import { isNull } from 'lodash';
 import moment from 'moment';
 import { mapState, mapActions } from "vuex";
 export default {
@@ -112,6 +116,7 @@ export default {
             { text: 'Tipo Doc.', value: 'TipoDocAbreviatura' },
             { text: 'N° Documento', value: 'DocumentoNumero' },
             { text: 'Estado', value: 'Estado' },
+            { text: 'EstadoRecepcion', value: 'EstadoRecepcion' },
             { text: 'Concepto', value: 'TipoConcepto' },
             { text: 'Total', value: 'Total' },
             { text: 'Fecha', value: 'FechaCreacion' },

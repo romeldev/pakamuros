@@ -28,6 +28,7 @@ export default new Vuetify({
                 emergencia: '#C05461',
                 hospitalizacion: '#20A187',
                 enfermeria: '#19c3d5',
+                obstetricia: '#9E1B32',
                 anatoPato: '#c39cf5',
                 topico: '#d1ae95',
                 cqx: '#2CBDB7',

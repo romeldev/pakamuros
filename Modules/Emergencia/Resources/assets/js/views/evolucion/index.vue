@@ -179,9 +179,6 @@ export default {
 
             navigationLoading: state => state.config.navigationLoading,
             navigationIdEvolucion: state => state.config.navigationIdEvolucion,
-            //emerhospi: state => state.emergencia.atencion.atencion.EmerHosp,
-            estanciasEmerH: state => state.emergencia.atencion.atencion.EmerHosp?.Estancias,
-            evolucionesEmerH: state => state.emergencia.atencion.atencion.EmerHosp?.Evoluciones
         }),
         menusFiltrados() {
             const estancia = this.atencionPadre.estancias?.[0];

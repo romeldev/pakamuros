@@ -32,6 +32,8 @@ class DestinoAtencion extends ModelSIGH {
                 'value' => $item->IdDestinoAtencion,
                 'text'  => $item->Descripcion,
                 'text2'  => $item->Codigo.' - '.$item->Descripcion,
+                'IdTipoServicio' => $item->IdTipoServicio,
+                'Codigo' => $item->Codigo
             ];
         });
     }

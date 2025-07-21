@@ -61,13 +61,14 @@ class SearchController extends Controller
     public function smis(Request $request)
     {
         $data = Preventivo::query()
+            ->where('Estado', 1)
             ->when($request->Descripcion, function($q, $value) {
                 $q->where('Descripcion', 'like', "%{$value}%");
             })
             ->when($request->Codigo, function($q, $value) {
                 $q->where('Codigo', 'like', "%{$value}%");
             })
-            ->orderBy('Descripcion')
+            ->orderBy('Codigo')
             ->paginate($request->itemsPerPage ?? 10);
 
         return PreventivoResource::collection($data);

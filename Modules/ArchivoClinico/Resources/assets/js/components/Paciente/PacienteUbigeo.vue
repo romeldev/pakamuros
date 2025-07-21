@@ -1,6 +1,6 @@
 <template>
 <v-card outlined>
-    <v-tabs dense v-model="tab">
+    <v-tabs dense v-model="tab" dark background-color="#144c6f" class="white--text">
         <v-tab href="#tab-domicilio">Datos domicilio</v-tab>
         <v-tab href="#tab-procedencia">Datos procedencia</v-tab>
         <v-tab href="#tab-nacimiento">Datos nacimiento</v-tab>
@@ -12,7 +12,7 @@
                 <!-- IdDistritoDomicilio -->
                 <v-col cols="12" sm="6">
                     <v-text-field dense readonly
-                        label="Distrito"
+                        label="Distrito" outlined
                         v-model="form.DistritoDomicilio"
                         hide-details="auto"
                         :error="form.errors.has('IdDistritoDomicilio')"
@@ -26,7 +26,7 @@
                 <!-- IdCentroPobladoDomicilio -->
                 <v-col cols="12" sm="6">
                     <v-text-field dense readonly
-                        label="Centro poblado"
+                        label="Centro poblado" outlined
                         v-model="form.CentroPobladoDomicilio"
                         hide-details="auto"
                         :error="form.errors.has('IdCentroPobladoDomicilio')"
@@ -41,7 +41,7 @@
                 <v-col cols="12" sm="6">
                     <v-autocomplete dense
                         :items="paises"
-                        label="País"
+                        label="País" outlined
                         v-model="form.IdPaisDomicilio"
                         hide-details="auto"
                         :error="form.errors.has('IdPaisDomicilio')"
@@ -55,7 +55,7 @@
                     <v-text-field dense
                         label="Dirección"
                         v-model="form.DireccionDomicilio"
-                        hide-details="auto"
+                        hide-details="auto" outlined
                         :error="form.errors.has('DireccionDomicilio')"
                         :error-messages="form.errors.get('DireccionDomicilio')"
                         :readonly="readonly"
@@ -70,7 +70,7 @@
                 <!-- IdDistritoProcedencia -->
                 <v-col cols="12" sm="6">
                     <v-text-field dense readonly
-                        label="Distrito"
+                        label="Distrito" outlined
                         v-model="form.DistritoProcedencia"
                         hide-details="auto"
                         :error="form.errors.has('IdDistritoProcedencia')"
@@ -84,7 +84,7 @@
                 <!-- IdCentroPobladoProcedencia -->
                 <v-col cols="12" sm="6">
                     <v-text-field dense readonly
-                        label="Centro poblado"
+                        label="Centro poblado" outlined
                         v-model="form.CentroPobladoProcedencia"
                         hide-details="auto"
                         :error="form.errors.has('IdCentroPobladoProcedencia')"
@@ -99,7 +99,7 @@
                 <v-col cols="12" sm="6">
                     <v-autocomplete dense
                         :items="paises"
-                        label="País"
+                        label="País" outlined
                         v-model="form.IdPaisProcedencia"
                         hide-details="auto"
                         :error="form.errors.has('IdPaisProcedencia')"
@@ -122,7 +122,7 @@
                 <!-- IdDistritoNacimiento -->
                 <v-col cols="12" sm="6">
                     <v-text-field dense readonly
-                        label="Distrito"
+                        label="Distrito" outlined
                         v-model="form.DistritoNacimiento"
                         hide-details="auto"
                         :error="form.errors.has('IdDistritoNacimiento')"
@@ -138,7 +138,7 @@
                     <v-text-field dense readonly
                         label="Centro poblado"
                         v-model="form.CentroPobladoNacimiento"
-                        hide-details="auto"
+                        hide-details="auto" outlined
                         :error="form.errors.has('IdCentroPobladoNacimiento')"
                         :error-messages="form.errors.get('IdCentroPobladoNacimiento')"
                         append-icon="mdi-magnify"
@@ -151,7 +151,7 @@
                 <v-col cols="12" sm="6">
                     <v-autocomplete dense
                         :items="paises"
-                        label="País"
+                        label="País" outlined
                         v-model="form.IdPaisNacimiento"
                         hide-details="auto"
                         :error="form.errors.has('IdPaisNacimiento')"

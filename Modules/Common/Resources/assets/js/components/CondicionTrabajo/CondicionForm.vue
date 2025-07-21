@@ -58,6 +58,21 @@
                         :readonly="action !='edit'"
                     ></v-switch>
                 </v-col>
+
+                <v-col cols="12" md="12">
+                    <v-autocomplete
+                    dense outlined
+                    :clearable="clearable"
+                    label="Condición Laboral His"
+                    v-model="form.IdCondicionHis"
+                    :items="meta.CondicionesHis"
+                    hide-details="auto"
+                    :error="form.errors.has('IdCondicionHis')"
+                    :error-messages="form.errors.get('IdCondicionHis')"
+                    :loading="loadingMeta"
+                    :readonly="readonly"
+                    ></v-autocomplete>
+                </v-col>
                 <!-- IdRegimenLaboral -->
                 <v-col cols="12" sm="12" md="12">
                         <v-autocomplete dense outlined
@@ -124,10 +139,12 @@ export default {
             // IdCondicionHis: null,
             Estado: true,
             IdRegimenLaboral: null,
+            IdCondicionHis: null,
         }),
         action: null,
         meta: {
                 TipoRegimen: [],
+                CondicionesHis: [],
                 },
         loadingMeta: false,
         loadedMeta: false,

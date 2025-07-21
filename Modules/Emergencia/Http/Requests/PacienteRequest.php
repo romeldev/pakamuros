@@ -41,7 +41,7 @@ class PacienteRequest extends FormRequest
 
         $rules = [
             'IdTipoNumeracion' => 'required',
-            'FechaNacimiento' => 'required|date',
+            'FechaNacimiento' => 'required|date|before_or_equal:today',
             'Email' => 'nullable|email',
 
             'FactorRh' => 'nullable|in:-,+',
