@@ -20,6 +20,8 @@ class SeguimientoController extends Controller
                                         'MedicoIngreso.Empleado',
                                         'AtencionCe',
                                         'CondicionAlta',
+                                        'AtencionDiagnosticos.Diagnostico',
+                                        'AtencionDiagnosticos.SubClasificacionDx',
                                         'AtencionDiagnosticosIngreso.Diagnostico',
                                         'AtencionDiagnosticosIngreso.SubClasificacionDx',
                                         'AtencionDiagnosticosEgreso.Diagnostico',
@@ -40,8 +42,7 @@ class SeguimientoController extends Controller
 
     public function getPaciente(Request $request){
 
-        $data = Paciente::with(['datosAdicionales','tipoNumeracion'])
-                                ->when($request->BuscarPor == 'NroDocumento' && $request->BuscarTexto, function ($query) use ($request) {
+        $data = Paciente::when($request->BuscarPor == 'NroDocumento' && $request->BuscarTexto, function ($query) use ($request) {
                                     return $query->where('NroDocumento', $request->BuscarTexto);
                                 })
                                 ->when($request->BuscarPor == 'NroHistoriaClinica' && $request->BuscarTexto, function ($query) use ($request) {
@@ -51,15 +52,6 @@ class SeguimientoController extends Controller
                                     $ApellidosNombres = str_replace(" ", "", $request->BuscarTexto);
                                     return $query->whereRaw("CONCAT(Pacientes.ApellidoPaterno, Pacientes.ApellidoMaterno, Pacientes.PrimerNombre) like '%$ApellidosNombres%'");
                                 })
-                                /*->when($request->PacienteId, function($q, $value){
-                                    $q->where('IdPaciente', $value);
-                                })
-                                ->when($request->NroHistoria, function($q, $value){
-                                    $q->where('NroDocumento', $value);
-                                })
-                                ->when($request->NroArchivo, function($q, $value){
-                                    $q->where('NroHistoriaClinica', $value);
-                                })*/
                                 ->whereIn('IdTipoNumeracion',[1,2,3])
                                 ->first();
 
