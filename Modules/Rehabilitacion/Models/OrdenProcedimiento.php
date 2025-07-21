@@ -3,6 +3,7 @@
 namespace Modules\Rehabilitacion\Models;
 
 use App\Models\ModelBase;
+use App\SIGH\Models\Common\FactCatalogoServicio;
 
 class OrdenProcedimiento extends ModelBase {
 
@@ -16,11 +17,14 @@ class OrdenProcedimiento extends ModelBase {
         'IdOrdenTerapia',
         'IdProcecimiento',
         'Indicaciones',
+        'IdProducto',
+        'Precio'
     ];
 
     protected $casts = [
         'IdOrden' => 'integer',
         'IdProcecimiento' => 'integer',
+        'IdProducto' => 'integer',
     ];
 
     public function ordenTerapia()
@@ -32,5 +36,10 @@ class OrdenProcedimiento extends ModelBase {
     {
         return $this->belongsTo(Procedimiento::class, 'IdProcecimiento', 'IdProcecimiento');
     }
+    public function producto()
+    {
+        return $this->belongsTo(FactCatalogoServicio::class, 'IdProducto', 'IdProducto');
+    }
+
 }
 

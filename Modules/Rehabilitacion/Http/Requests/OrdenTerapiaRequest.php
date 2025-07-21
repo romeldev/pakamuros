@@ -38,6 +38,7 @@ class OrdenTerapiaRequest extends FormRequest
             'IdTerapia' => "required|integer|unique:$table,IdTerapia,$id,IdOrdenTerapia,IdAtencion,$this->IdAtencion",
             'Procedimientos' => "required|array|min:1",
             'Procedimientos.*.IdProcedimiento' => "required|integer|gt:0",
+            'Procedimientos.*.Precio' => "required|numeric|gt:0",
         ];
 
         return $rules;

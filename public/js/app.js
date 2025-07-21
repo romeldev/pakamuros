@@ -259085,6 +259085,9 @@ __webpack_require__.r(__webpack_exports__);
     IdMedico: {
       type: Number
     },
+    IdTipoFinanciamiento: {
+      type: Number
+    },
     items: {
       type: Array,
       "default": function _default() {
@@ -259133,6 +259136,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       "default": function _default() {
         return [];
       }
+    },
+    IdTipoFinanciamiento: {
+      type: Number
     }
   },
   data: function data() {
@@ -259172,6 +259178,10 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       }, {
         text: 'Procedimiento',
         value: 'Descripcion'
+      }, {
+        text: 'Precio',
+        value: 'Precio',
+        align: 'center'
       }, {
         text: 'Acciones',
         value: 'action',
@@ -259214,7 +259224,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         IdProcedimiento: item.IdProcedimiento,
         Codigo: item.Codigo,
         Descripcion: item.Descripcion,
-        Indicaciones: null
+        Indicaciones: null,
+        Precio: item.Precio
       });
       this.$refs.BuscarProcedimiento.reset();
     },
@@ -259248,7 +259259,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 break;
               }
               _context.next = 9;
-              return _this.getMeta();
+              return _this.getMeta(_this.IdTipoFinanciamiento);
             case 9:
             case "end":
               return _context.stop();
@@ -259274,7 +259285,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               _context2.prev = 0;
               _this2.loadingMeta = true;
               params = {
-                service: 'getMetaOrdenTerapiaForm'
+                service: 'getMetaOrdenTerapiaForm',
+                idTipoFinanciamiento: _this2.IdTipoFinanciamiento
               };
               _context2.next = 5;
               return axios.get("/rehabilitacion/common", {
@@ -386157,7 +386169,8 @@ var render = function render() {
       IdMedico: _vm.atencion.IdMedicoIngreso,
       items: _vm.ordenesTerapias,
       Diagnosticos: _vm.diagnosticos,
-      readMode: _vm.readonly
+      readMode: _vm.readonly,
+      IdTipoFinanciamiento: _vm.atencion.IdTipoFinanciamiento
     }
   })], 1) : _vm._e(), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -491893,7 +491906,8 @@ var render = function render() {
   return _c("div", [_c("ResourceForm", {
     ref: "ResourceForm",
     attrs: {
-      Diagnosticos: _vm.Diagnosticos
+      Diagnosticos: _vm.Diagnosticos,
+      IdTipoFinanciamiento: _vm.IdTipoFinanciamiento
     },
     on: {
       submited: function submited($event) {
@@ -491959,7 +491973,7 @@ var render = function render() {
     attrs: {
       left: ""
     }
-  }, [_vm._v(_vm._s(_vm.icon))]) : _vm._e(), _vm._v("\n            " + _vm._s(_vm.title) + "\n            "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
+  }, [_vm._v(_vm._s(_vm.icon))]) : _vm._e(), _vm._v("\n            " + _vm._s(_vm.title) + " - " + _vm._s(_vm.IdTipoFinanciamiento) + "\n            "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
     attrs: {
       dark: "",
       fab: "",
@@ -492151,10 +492165,15 @@ var render = function render() {
               return x.IdTerapia == _vm.form.IdTerapia;
             }),
             "item-value": "IdProcedimiento",
-            "item-text": "Descripcion",
+            "item-text": function itemText(item) {
+              return "[".concat(item.Codigo, "] - ").concat(item.Descripcion);
+            },
             label: "Buscar procedimientos",
             "hide-details": "auto",
             "return-object": "",
+            "menu-props": {
+              maxWidth: 500
+            },
             readonly: _vm.readonly,
             clearable: _vm.clearable
           },
