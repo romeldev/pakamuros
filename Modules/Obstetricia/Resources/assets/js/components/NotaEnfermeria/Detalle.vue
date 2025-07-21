@@ -1,9 +1,11 @@
 <template>
-    <v-dialog v-model="dialog" width="1000" scrollable persistent :fullscreen="$vuetify.breakpoint.xsOnly">
+    <v-dialog v-model="dialog" width="1050" scrollable persistent :fullscreen="$vuetify.breakpoint.xsOnly">
         <v-card :loading="loading">
             <v-card-title>
                 <v-icon left v-if="icon">{{ icon }}</v-icon>
-                {{ title }}
+                {{ title }}<v-chip  class="ma-2" small  style="background-color: #9E1B32; color: white;" text-color="white" >
+                    NOMBRES PACIENTE: {{ atencion.paciente.ApellidosNombres }}
+                </v-chip>
                 <v-spacer></v-spacer>
                 <v-btn dark fab x-small color="error" @click="close()">
                     <v-icon>mdi-close</v-icon>
@@ -34,13 +36,162 @@
                 </ul>
                 <div class="tab-content">
                     <div id="tab1" class="tab-pane fade show active">
-                        <!-- <Anamnesis :IdNota="form.IdNota" @submited="onAnamnesisSubmited" class="ma-2" /> -->
-                        <Anamnesis :IdNota="form.IdNota" :anamnesisData="form.Anamnesis" @submited="onAnamnesisSubmited"
-                            class="ma-2" />
-                    </div>
+                        <!-- <v-card class="pa-3">
+                            <v-icon class="mr-2 font-weight-bold">mdi-file-edit-outline</v-icon>
+                            <span class="font-weight-bold">Funciones Biológicas</span>
+                            <v-card-text>
+                                <div>
+                                    <v-col cols="12" sm="8">
+                                        <v-row>
+                                            <v-col cols="12">
+                                                <v-select dense outlined :items="meta.condicionMaterna"
+                                                    label="Condición Materna" v-model="form.IdCondicionMaterna"
+                                                    hide-details="auto" :error="form.errors.has('IdCondicionMaterna')"
+                                                    :error-messages="form.errors.get('IdCondicionMaterna')"></v-select>
+                                            </v-col>
+                                            <v-col cols="12" sm="4" md="4">
+                                                <v-textarea dense outlined rows="2" label="Apetito:" hide-details="auto"
+                                                    clearable></v-textarea>
+                                            </v-col>
+                                            <v-col cols="12" sm="4" md="4">
+                                                <v-textarea dense outlined rows="2" label="Sed:" hide-details="auto"
+                                                    clearable></v-textarea>
+                                            </v-col>
+                                            <v-col cols="12" sm="4" md="4">
+                                                <v-textarea dense outlined rows="2" label="Sueño:" hide-details="auto"
+                                                    clearable></v-textarea>
+                                            </v-col>
+                                            <v-col cols="12" sm="4" md="4">
+                                                <v-textarea dense outlined rows="2" label="Orina:" hide-details="auto"
+                                                    clearable></v-textarea>
+                                            </v-col>
+                                            <v-col cols="12" sm="4" md="4">
+                                                <v-textarea dense outlined rows="2" label="Deposiciones:"
+                                                    hide-details="auto" clearable></v-textarea>
+                                            </v-col>
+                                            <v-col cols="12" sm="4" md="4">
+                                                <v-textarea dense outlined rows="2" label="Peso Fetal:"
+                                                    hide-details="auto" clearable></v-textarea>
+                                            </v-col>
+                                        </v-row>
+                                    </v-col>
+                                    <v-col cols="12" sm="4">
+                                        <v-row>
+                                            <v-col cols="12">
+                                                <InfoObstetrico :loading="loading" />
+                                            </v-col>
+                                        </v-row>
+                                    </v-col>
 
+                                </div>
+                            </v-card-text>
+                            <v-divider class="ma-0 mb-2"></v-divider>
+                            <v-row class="mb-2 " align="center">
+                                <v-col cols="12" sm="6" md="6">
+                                    <v-textarea dense outlined rows="3" label="Motivo de ingreso:" hide-details="auto"
+                                        clearable></v-textarea>
+                                </v-col>
+                                <v-col cols="12" sm="6" md="6">
+                                    <v-textarea dense outlined rows="3" label="Evolución Obstétrica:"
+                                        hide-details="auto" clearable></v-textarea>
+                                </v-col>
+                            </v-row>
+                        </v-card> -->
+                        <v-card-text class="pt-3">
+                            <v-row dense>
+                                <!-- DATOS PACIENTE -->
+                                <v-col cols="12" class="mt-2">
+                                    <v-card outlined>
+                                        <v-divider class="ma-0"></v-divider>
+                                        <v-card-text>
+                                            <v-row>
+                                                <v-col cols="12" sm="7">
+                                                    <v-row>
+                                                        <!-- Fecha Ultima Menstruacion -->
+                                                        <v-col cols="12">
+                                                            <v-select dense outlined :items="meta.condicionMaterna"
+                                                                label="Condición Materna"
+                                                                v-model="form.IdCondicionMaterna" hide-details="auto"
+                                                                :error="form.errors.has('IdCondicionMaterna')"
+                                                                :error-messages="form.errors.get('IdCondicionMaterna')"></v-select>
+                                                        </v-col>
+                                                        <!-- Fecha Probable Parto -->
+                                                        <v-col cols="12" sm="6">
+                                                            <v-textarea dense outlined rows="2" label="Apetito:"
+                                                                v-model="form.Apetito" hide-details="auto"
+                                                                clearable></v-textarea>
+
+                                                        </v-col>
+                                                        <!-- Edad Gestacional Semanas -->
+                                                        <v-col cols="12" sm="6">
+                                                            <v-textarea dense outlined rows="2" label="Sed:"
+                                                                v-model="form.Sed" hide-details="auto"
+                                                                clearable></v-textarea>
+                                                        </v-col>
+                                                        <!-- Edad Gestancional DIas -->
+                                                        <v-col cols="12" sm="6">
+                                                            <v-textarea dense outlined rows="2" label="Sueño:"
+                                                                v-model="form.Sueño" hide-details="auto"
+                                                                clearable></v-textarea>
+                                                        </v-col>
+                                                        <!-- Gesta -->
+                                                        <v-col cols="12" sm="6">
+                                                            <v-textarea dense outlined rows="2" label="Orina:"
+                                                                v-model="form.Orina" hide-details="auto"
+                                                                clearable></v-textarea>
+                                                        </v-col>
+
+                                                        <!-- Paridad -->
+                                                        <v-col cols="12" sm="6">
+                                                            <v-textarea dense outlined rows="2" label="Deposiciones:"
+                                                                v-model="form.Deposiciones" hide-details="auto"
+                                                                clearable></v-textarea>
+                                                        </v-col>
+                                                        <!-- FechaNacimiento -->
+                                                        <v-col cols="12" sm="6">
+                                                            <v-textarea dense outlined rows="2" label="Peso Fetal:"
+                                                                v-model="form.PesoFetal" hide-details="auto"
+                                                                clearable></v-textarea>
+                                                        </v-col>
+                                                    </v-row>
+                                                </v-col>
+                                                <v-col cols="12" sm="5">
+                                                    <v-row>
+                                                        <v-col cols="12">
+                                                            <InfoObstetrico :loading="loading"
+                                                                :idAtencion="atencion.IdAtencion" />
+                                                        </v-col>
+                                                    </v-row>
+                                                </v-col>
+                                            </v-row>
+                                            <!-- <v-divider class="ma-0 mb-2"></v-divider> -->
+                                            <v-row class="mb-2 " align="center">
+                                                <v-col cols="12" sm="6" md="6">
+                                                    <v-textarea dense outlined rows="3" label="Motivo de ingreso:"
+                                                        v-model="form.MotivoIngreso" hide-details="auto"
+                                                        clearable></v-textarea>
+                                                </v-col>
+                                                <v-col cols="12" sm="6" md="6">
+                                                    <v-textarea dense outlined rows="3" label="Evolución Obstétrica:"
+                                                        v-model="form.EvolucionObstetrica" hide-details="auto"
+                                                        clearable></v-textarea>
+                                                </v-col>
+                                            </v-row>
+                                        </v-card-text>
+                                    </v-card>
+                                    <v-card-actions>
+                                        <v-spacer></v-spacer>
+                                        <template v-if="!readMode">
+                                            <v-btn class="flash" color="primary"
+                                                @click="addRegSanitario('anamnesis')">Guardar</v-btn>
+                                        </template>
+                                    </v-card-actions>
+                                </v-col>
+                            </v-row>
+                        </v-card-text>
+                    </div>
                     <div id="tab2" class="tab-pane fade">
-                        <Objetivos :IdNota="form.IdNota"  :objetivosData="form.Objetivos"  class="ma-2" />
+                        <Objetivos :IdNota="form.IdNota" :objetivosData="form.Objetivos" class="ma-2" />
                     </div>
 
                     <div id="tab3" class="tab-pane fade">
@@ -284,15 +435,14 @@
 
 import { mapState } from 'vuex'
 import moment from "moment";
-import Anamnesis from './Anamnesis.vue'
 import Objetivos from './Objetivos.vue'
+import InfoObstetrico from '../DatosObstetricos/InfoObstetrico.vue'
 
 
 export default {
     components: {
-
-        Anamnesis,
-        Objetivos
+        Objetivos,
+        InfoObstetrico,
 
     },
     data() {
@@ -337,9 +487,27 @@ export default {
                 HoraApertura: this.obtenghoraactual(),
                 horaintervencion: this.obtenghoraactual(),
                 horaevaluacion: this.obtenghoraactual(),
-                Anamnesis: [],
                 Objetivos: [],
+
+
+                IdFuncionesBiologicas: null,
+                IdAnamnesis: null,
+                IdCondicionMaterna: null,
+                Apetito: null,
+                Sed: null,
+                Sueño: null,
+                Orina: null,
+                Deposiciones: null,
+                PesoFetal: null,
+                MotivoIngreso: null,
+                EvolucionObstetrica: null,
             }),
+
+
+            meta: {
+                condicionMaterna: [],
+            },
+
             fechaInvalida: false,
             index: null,
             action: null,
@@ -359,6 +527,7 @@ export default {
     computed: {
         ...mapState({
             triajeValoresNormales: state => state.repo.maestras.triajeValoresNormales,
+            atencion: (state) => state.obstetricia.atencion,
         }),
 
         edadDias() {
@@ -391,6 +560,7 @@ export default {
         },
     },
     mounted() {
+     console.log('atencionnnnn', this.atencion);
     },
 
     methods: {
@@ -716,6 +886,9 @@ export default {
             if (tipo == 'analisis') {
                 this.saveAnalisis();
             }
+            if (tipo == 'anamnesis') {
+                this.saveAnamnesis();
+            }
             if (tipo == 'plan') {
                 this.savePlan();
             }
@@ -771,6 +944,46 @@ export default {
                 this.removeEvaluacion(item);
             }
         },
+        async saveAnamnesis() {
+            // Validación obligatoria de la condición materna
+            // if (!this.form.IdCondicionMaterna) {
+            //     this.$toast('error', 'Debe seleccionar una condición materna antes de guardar.')
+            //     return;
+            // }
+            const data = {
+                IdAnamnesis: this.form.IdAnamnesis ?? null,
+                IdCondicionMaterna: this.form.IdCondicionMaterna,
+                MotivoIngreso: this.form.MotivoIngreso,
+                EvolucionObstetrica: this.form.EvolucionObstetrica,
+                IdFuncionesBiologicas: this.form.IdFuncionesBiologicas,
+                IdAtencion: this.atencion.IdAtencion,
+                Apetito: this.form.Apetito,
+                Sed: this.form.Sed,
+                Sueño: this.form.Sueño,
+                Orina: this.form.Orina,
+                Deposiciones: this.form.Deposiciones,
+                PesoFetal: this.form.PesoFetal,
+                IdNota: this.form.IdNota,
+            };
+            try {
+                const response = await axios.post('/obstetricia/guardar-datosAnamnesis', data);
+                // Actualiza el formulario con el IdPatologico recibido
+                this.form.IdAnamnesis = response.data.IdAnamnesis;
+                this.form.IdFuncionesBiologicas = response.data.IdFuncionesBiologicas;
+                this.$emit('submited', {
+                    action: 'edit',
+                    item: {
+                        ...this.form,
+                    }
+                });
+                this.$toast('success', 'Datos guardados correctamente.');
+                // this.close();
+            } catch (error) {
+                this.$toast.error('Hubo un error al guardar los datos');
+                console.error(error);
+            }
+        },
+
 
         async editarIntervenciones(item) {
             // console.log('editointervenciones', item)
@@ -1140,6 +1353,37 @@ export default {
                 return dateB - dateA;
             });
         },
+        async obtenerDatosAnamnesis(idAtencion) {
+            try {
+                const { data } = await axios.get(`/obstetricia/obtener-datosAnamnesis/${idAtencion}`);
+                console.log('🧪 Datos de anamnesis:', data);
+
+                // Asignar datos al formulario si lo necesitas
+                this.form.IdAnamnesis = data.IdAnamnesis;
+                this.form.IdAtencion = data.IdAtencion;
+                this.form.MotivoIngreso = data.MotivoIngreso;
+                this.form.EvolucionObstetrica = data.EvolucionObstetrica;
+
+                // Funciones biológicas (relación cargada)
+                if (data.funciones_biologicas) {
+                    this.form.Apetito = data.funciones_biologicas.Apetito;
+                    this.form.Sed = data.funciones_biologicas.Sed;
+                    this.form.Sueño = data.funciones_biologicas.Sueño;
+                    this.form.Orina = data.funciones_biologicas.Orina;
+                    this.form.Deposiciones = data.funciones_biologicas.Deposiciones;
+                    this.form.PesoFetal = data.funciones_biologicas.PesoFetal;
+                }
+                // if (data.condicion_materna) {
+                //     this.form.IdCondicionMaterna = data.condicion_materna.Descripcion;
+                   
+                // }
+
+            } catch (error) {
+                console.error('❌ Error al obtener datos de anamnesis:', error);
+                this.$toast?.error('Error al cargar los datos de anamnesis');
+            }
+        },
+
 
         async open2({ action = 'create', item = null, index = null, mensaje }) {
             this.currentAction = action;
@@ -1150,30 +1394,22 @@ export default {
             this.form.reset()
             this.dialog = true
             this.action = action
+            if (!this.loadedMeta) this.getMeta();
             if (action === 'edit') {
                 this.validarbtnvereditar = true
             } else {
                 this.validarbtnvereditar = false
             }
-          //  console.log('editoooooo==>', item.IdResponsable)
+            if (item?.IdAtencion) {
+                await this.obtenerDatosAnamnesis(item.IdAtencion);
+            }
+
+            //  console.log('editoooooo==>', item.IdResponsable)
             this.form.FechaApertura = item.FechaApertura
             this.form.HoraApertura = item.HoraApertura
             this.form.IdResponsable = item.IdResponsable;
             this.form.IdNota = item.IdNota;
             this.DescripcionEvolList = [];
-            this.form.Anamnesis = item.Anamnesis || {};
-            if (this.form.Anamnesis.FechaUltimaMenstruacion) {
-                this.form.Anamnesis.FechaUltimaMenstruacion = this.$moment(this.form.Anamnesis.FechaUltimaMenstruacion).format('YYYY-MM-DD');
-            }
-            if (this.form.Anamnesis.FechaProbableParto) {
-                this.form.Anamnesis.FechaProbableParto = this.$moment(this.form.Anamnesis.FechaProbableParto).format('YYYY-MM-DD');
-            }
-            if (this.form.Anamnesis.FechaUltimaParto) {
-                this.form.Anamnesis.FechaUltimaParto = this.$moment(this.form.Anamnesis.FechaUltimaParto).format('YYYY-MM-DD');
-            }
-            if (this.form.Anamnesis.PAP) {
-                this.form.Anamnesis.PAP = this.$moment(this.form.Anamnesis.PAP).format('YYYY-MM-DD');
-            }
             this.form.Objetivos = item.Objetivos || {};
             console.log('🧪 Datos de Objetivos cargados:', this.form.Objetivos);
             item.notaEvaluacion.forEach(ev => {
@@ -1221,7 +1457,7 @@ export default {
                     idnotadiagnostico: diag.IdNotaDiagnostico || ''
                 });
             });
-            this.anamnesisData = item.Anamnesis || {};
+            // this.anamnesisData = item.Anamnesis || {};
             this.objetivosData = item.Objetivos || {};
             this.form.horaintervencion = this.obtenghoraactual();
             this.form.horaevaluacion = this.obtenghoraactual();
@@ -1259,6 +1495,19 @@ export default {
             this.index = null
             this.dialog = false
             this.ingreso = {}
+        },
+        async getMeta() {
+            try {
+                this.loadingMeta = true
+                const params = { service: 'getMetaCondicionMaternaForm' }
+                const { data } = await this.form.get('/obstetricia/common', { params })
+                this.meta = data
+                this.loadedMeta = true
+            } catch (error) {
+                this.$toast('error', error.message)
+            } finally {
+                this.loadingMeta = false
+            }
         },
 
         async onSubmit() {
@@ -1425,6 +1674,17 @@ export default {
     box-shadow: 0px 6px 6px rgba(0, 0, 0, 0.1);
     /* Sombra más pronunciada */
 }
+
+.custom-checkbox>>>.v-label {
+    margin: 0px !important;
+}
+
+.custom-checkbox {
+    margin: 0px !important;
+}
+
+
+
 
 @keyframes flash-animation {
 

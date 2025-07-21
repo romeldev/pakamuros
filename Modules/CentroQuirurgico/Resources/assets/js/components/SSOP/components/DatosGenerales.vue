@@ -99,7 +99,9 @@ export default {
             this.form.reset();
         },
         handleCuenta(data) {
+            //console.log('Datos recibidos en handleCuenta:', data);
             this.form.PacienteId = data.IdPaciente;
+            this.form.idFuenteFinanciamiento = data.idFuenteFinanciamiento;
             this.form.ServicioId = data.IdServicioIngreso;
             this.form.AtencionId = data.IdAtencion;
             this.form.TipoEdadId = data.IdTipoEdad;

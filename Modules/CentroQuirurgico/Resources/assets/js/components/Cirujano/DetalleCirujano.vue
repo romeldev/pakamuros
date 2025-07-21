@@ -348,6 +348,7 @@ export default {
                 IdTipoRecuentoGasa: null,
                 RecuentoGasasObservacion: null,
                 TieneMuestraQuirurgica: false,
+                idFuenteFinanciamiento: null,
                 Observaciones: null,
                 Cirujanos: [],
                 Anestesiologos: [],

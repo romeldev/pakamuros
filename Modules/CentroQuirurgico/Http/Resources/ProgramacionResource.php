@@ -29,6 +29,7 @@ class ProgramacionResource extends JsonResource
             'Paciente' => $this->Atencion->Paciente->ApellidosNombres,
             'NumeroArchivo' => $this->Atencion->Paciente->NumeroArchivo,
             'NumeroHistoria' => $this->Atencion->Paciente->NumeroHistoria,
+            'idFuenteFinanciamiento' =>  $this->Atencion->idFuenteFinanciamiento,
             'Edad' => $this->Atencion->EdadText,
             'Especialidad' => $this->Especialidad->Descripcion,
             'TipoAnestesia' => $this->TipoAnestesia->Descripcion,

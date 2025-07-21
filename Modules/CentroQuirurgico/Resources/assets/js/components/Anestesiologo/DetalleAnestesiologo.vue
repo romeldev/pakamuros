@@ -291,6 +291,7 @@ export default {
                 IdDestinoPaciente: null,
                 IdServicioDestino: null,
                 OtroDestinoPaciente: null,
+                idFuenteFinanciamiento: null,
 
 
                 InicioAnestesia: null,

@@ -6,7 +6,7 @@
             </span>
 
             <BuscarServicioDialog ref="BuscarServicioDialog" @select="handleBuscarServicio" :close-after-select="false"
-                v-if="!readonly" />
+                :datosform="form" :idFuenteFinanciamiento="form.idFuenteFinanciamiento" v-if="!readonly" />
         </v-card-subtitle>
         <v-card-text class="pa-0">
             <v-data-table dense :headers="headers" :items="items" disable-filtering disable-sort disable-pagination
@@ -18,7 +18,7 @@
                     }" :disabled="readonly">
                         <option v-for="(dx, key) in diagnosticos" :key="key">
                             {{ dx.CodigoCIE10 }}
-                            
+
                         </option>
                     </select>
                 </template>
@@ -92,7 +92,9 @@ export default {
             ]
         }
     },
+    mounted() {
 
+    },
     computed: {
         items() {
             return this.form[this.formKey]

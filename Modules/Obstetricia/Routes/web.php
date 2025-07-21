@@ -185,9 +185,17 @@ Route::prefix('obstetricia')->group(function() {
     Route::apiResource('valorcampo', 'ValorCampoController')->parameters([
         'valorcampo' => 'valorcampo'
     ]);
-    // PARA DETALLE DE CADA ESCALA
-    // Route::apiResource('escalas', 'EscalasController')->parameters([
-    //     'escalas' => 'escalas'
-    // ]);
+
+   /// ANTECEDENTES
+    Route::post('guardar-datosPatologicos', 'AntecedentesObstetricosController@registrarDatosPatologicos');
+    Route::get('obtener-datos/{idAtencion}/{idPaciente}', 'AntecedentesObstetricosController@obtenerDatosPatologicos');
+    Route::post('guardar-datosFisiologicos', 'AntecedentesObstetricosController@registrarDatosFisiologicos');
+    Route::post('guardar-datosGenerales', 'AntecedentesObstetricosController@registrarDatosGeneralesPaciente');
+    Route::post('guardar-datosObstetricos', 'DatosObstetricosController@registrarDatosObstetricos');
+    Route::get('obtener-datosObstetricos/{idAtencion}', 'DatosObstetricosController@obtenerDatosObstetricos');
+    Route::post('guardar-datosAnamnesis', 'NotaEnfermeriaController@registrarDatosAnamnesis');
+    Route::get('obtener-datosAnamnesis/{idAtencion}', 'NotaEnfermeriaController@obtenerDatosAnamnesis');
+
+
 
 });

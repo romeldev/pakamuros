@@ -31,6 +31,7 @@ class AtencionSSOPShowResource extends JsonResource
             'CuentaColor'               => $this->Cuenta->Estado->Color,
             'IdSiaSis'                  => $this->DatosAdicionales->IdSiaSis,
             'IdTipoFinanciamiento'      => $this->IdTipoFinanciamiento,
+            'idFuenteFinanciamiento'      => $this->idFuenteFinanciamiento,
             //PACIENTE
             'NroHistoriaClinica'        => $this->Paciente->NroHistoriaClinica,
             'ApellidosNombres'          => $this->Paciente->ApellidosNombres,

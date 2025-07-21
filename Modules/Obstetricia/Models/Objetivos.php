@@ -56,7 +56,11 @@ class Objetivos extends ModelBase
         'Utero',
         'HeridaOperatoria',
         'Observaciones',
-        'CondicionMaterna'
+        'CondicionMaterna',
+        'IdPosicion',
+        'IdOrificios',
+        'IdConsistencia',
+        'IdMembrana',
     ];
 
     protected $casts = [
@@ -65,6 +69,10 @@ class Objetivos extends ModelBase
         'IdOlor' => 'integer',
         'IdExtremidades' => 'integer',
         'IdGradoEncajamiento' => 'integer',
+        'IdPosicion' => 'integer',
+        'IdOrificios' => 'integer',
+        'IdConsistencia' => 'integer',
+        'IdMembrana' => 'integer',
         'CondicionMaterna' => 'integer',
     ];
 

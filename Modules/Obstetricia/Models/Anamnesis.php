@@ -7,7 +7,8 @@ use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Empleado;
 use App\SIGH\Models\Common\Estancia;
 
-class Anamnesis extends ModelBase {
+class Anamnesis extends ModelBase
+{
 
     use \Awobaz\Compoships\Compoships;
 
@@ -16,7 +17,7 @@ class Anamnesis extends ModelBase {
     protected $primaryKey = 'IdAnamnesis';
 
     public $timestamps = false;
-    
+
 
     protected $fillable = [
         'IdNota',
@@ -44,27 +45,37 @@ class Anamnesis extends ModelBase {
         'CondicionMaterna',
         'FechaUltimaParto',
         'DescripcionPAP',
+        'IdCondicionMaterna',
+        'IdAtencion'
 
 
 
-   
+
     ];
 
     protected $casts = [
         'IdNota' => 'integer',
+        'IdCondicionMaterna' => 'integer',
+        'IdAtencion' => 'integer',
         'FechaUltimaMenstruacion' => 'datetime',
         'FechaUltimaParto' => 'datetime',
-        'FechaProbableParto' =>'datetime',
-        'PAP' =>'datetime',
+        'FechaProbableParto' => 'datetime',
+        'PAP' => 'datetime',
     ];
-       public function nota()
+    public function nota()
     {
         return $this->belongsTo(NotaEnfermeria::class, 'IdNota', 'IdNota')->withDefault();
     }
-
-   
-
-    
-   
+    public function atencion()
+    {
+        return $this->belongsTo(Atencion::class, 'IdAtencion', 'IdAtencion');
+    }
+    public function funcionesBiologicas()
+    {
+        return $this->belongsTo(ObsFuncionesBiologicas::class, 'IdAnamnesis', 'IdAnamnesis')->withDefault();
+    }
+    public function condicionMaterna()
+    {
+        return $this->belongsTo(ObsCondicionMaterna::class, 'IdCondicionMaterna', 'IdCondicionMaterna')->withDefault();
+    }
 }
-

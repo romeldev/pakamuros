@@ -32,7 +32,12 @@ use Modules\Enfermeria\Models\NicIntervencion;
 use App\SIGH\Models\Maestra\CondicionOcupacion;
 use Modules\Enfermeria\Models\NandaDiagnostico;
 use Modules\Obstetricia\Models\GradoEncajamiento;
+use Modules\Obstetricia\Models\ObsCondicionMaterna;
 use Modules\Obstetricia\Models\BalanceHidricoParametro;
+use Modules\Obstetricia\Models\ObsConsistencia;
+use Modules\Obstetricia\Models\ObsMembranasOvulares;
+use Modules\Obstetricia\Models\ObsOrificios;
+use Modules\Obstetricia\Models\ObsPosicion;
 
 class CommonController extends Controller
 {
@@ -279,5 +284,20 @@ class CommonController extends Controller
     {
         $meta['extremidades'] = Extremidades::displaySelect();
         return response()->json($meta);
+    }
+    public function getMetaCondicionMaternaForm($request)
+    {
+        $data['condicionMaterna'] = ObsCondicionMaterna::displaySelect();
+
+        return response()->json($data);
+    }
+    public function getMetaObstetricosForm($request)
+    {
+        $data['posiciones'] = ObsPosicion::displaySelect();
+        $data['orificios'] = ObsOrificios::displaySelect();
+        $data['consistencias'] = ObsConsistencia::displaySelect();
+        $data['membranas'] = ObsMembranasOvulares::displaySelect();
+
+        return response()->json($data);
     }
 }

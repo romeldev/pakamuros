@@ -198,6 +198,7 @@ export default {
             IdCuenta: null,
             IdTipoFinanciamiento: null,
             SIS: null,
+            //     idFuenteFinanciamiento: null,
             NroHistoriaClinica: null,
             ApellidosNombres: null,
             TipoDocIdentidad: null,
@@ -214,6 +215,7 @@ export default {
             ComplicacionesIds: [],
             TratamientosAlt: [],
             FuenteFinanciamiento: null,
+            idFuenteFinanciamiento: null,
             Sexo: null,
         }),
         // paciente: new Form({
@@ -243,6 +245,7 @@ export default {
     computed: {
         ...mapState({
             servicios: state => state.repo.maestras.servicios,
+            atencion: state => state.cqx.atencion.data,
         }),
         readonly() {
             return this.action === "delete" || this.action === "show";
@@ -270,6 +273,7 @@ export default {
     created() {
         this.fetchMeta();
     },
+
     methods: {
         ...mapActions({
             fetchCQXCommon: "cqx/config/FETCH_TO_COMMON",

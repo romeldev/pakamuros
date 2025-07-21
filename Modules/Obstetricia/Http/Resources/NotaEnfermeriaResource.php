@@ -95,9 +95,7 @@ class NotaEnfermeriaResource extends JsonResource
 
       'Usuario' => $this->Responsable->UserAbrev,
       'Servicio' => $this->Estancia->Servicio->Nombre ?? '',
-      'NroCesareas' => $this->Anamnesis->NroCesareas?? '',
       'Mamas' => $this->Objetivos->Mamas?? '',
-      'Anamnesis' => $this->whenLoaded('Anamnesis'),
       'Objetivos' => $this->whenLoaded('Objetivos'),
       //  'IdEstancia' => $this->IdEstanciaHospitalaria,
 

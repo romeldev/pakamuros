@@ -22,6 +22,7 @@ class ReporteAnestesiologoResource extends JsonResource
             'IdProgramacion' => $this->IdProgramacion,
             'IdNota' => $this->IdNota,
              'IdAtencion' =>  $this->Programacion->IdAtencion,
+             'idFuenteFinanciamiento' =>  $this->Programacion->Atencion->idFuenteFinanciamiento,
            // 'IdNota' => $this->NotasQuirurgicas->IdNota,
            // 'IdNota' => $this->NotasQuirurgicas->pluck('IdNota'),
             'InicioAnestesia' => $this->InicioAnestesia,
