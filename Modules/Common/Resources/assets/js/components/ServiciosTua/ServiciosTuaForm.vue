@@ -43,22 +43,6 @@
                             :clearable="clearable"
                         ></v-autocomplete>
                     </v-col>
-
-                    <!-- campo para la hora -->
-                    <v-col cols="6" sm="12" md="12">
-                        <v-text-field
-                            dense outlined
-                            type="time"
-                            label="Hora"
-                            v-model="form.Hora"
-                            hide-details="auto"
-                            :error="form.errors.has('Hora')"
-                            :error-messages="form.errors.get('Hora')"
-                            :loading="loadingMeta"
-                            :readonly="readonly"
-                            :clearable="clearable"
-                        ></v-text-field>
-                    </v-col>
                      
                 </v-row>
             </v-card-text>

@@ -18,7 +18,6 @@ class ServicioTuaRequest extends FormRequest
         return [
             'Nombre' => 'required|string|min:5|max:100|unique:ServicioTua,Nombre,' . $id . ',IdServicio',
             'IdAgrupacionServicio' => 'required|integer',
-            'Hora' => 'required|date_format:H:i',
         ];
 
     }
