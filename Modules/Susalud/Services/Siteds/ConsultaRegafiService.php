@@ -78,7 +78,13 @@ class ConsultaRegafiService extends TransactionService
 
     protected function buildBeanResponse(array $data): array
     {
+        // dd($data);
         $x12Response = $data['txRespuesta'] ?? null;
+
+        if (!$x12Response) { // TODO: 41070414 este documento responde con  0000  pero no trae ningun dato 
+            return [];
+        }
+
         return $this->x12Service->decode($this->getTxnCodeResponse(), $x12Response);
     }
 }

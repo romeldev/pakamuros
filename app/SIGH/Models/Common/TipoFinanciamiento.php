@@ -25,7 +25,7 @@ class TipoFinanciamiento extends ModelSIGH {
         'GeneraPago',
         'idTipoConcepto',
         'PorcPrecio',
-
+        'CodigoIafas',
     ];
 
     protected $casts = [
@@ -40,6 +40,7 @@ class TipoFinanciamiento extends ModelSIGH {
         'GeneraPago'                => 'integer',
         'idTipoConcepto'            => 'integer',
         'activo'                    => 'boolean',
+        'CodigoIafas'               => 'string',
     ];
 
     public function getGeneraReciboPagoAttribute()

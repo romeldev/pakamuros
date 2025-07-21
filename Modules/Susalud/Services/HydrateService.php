@@ -81,8 +81,8 @@ class HydrateService
             $aseguradora = $this->catalogoService->getIafasByCodigo($idRemitente);
         }
 
-        $data['detalles'] = array_map(function ($detalle) use ($aseguradora) {
-
+        $data['detalles'] = array_map(function ($detalle) use ($idRemitente, $aseguradora) {
+            $detalle['coAseguradora'] = $idRemitente;
             $parentesco = $this->catalogoService->getFiliacionByCodigo($detalle['coParentesco']);
             $estado = $this->catalogoService->getEstadoByCodigo($detalle['coEsPaciente']);
             $genero = $this->catalogoService->getGeneroByCodigo($detalle['genero']);

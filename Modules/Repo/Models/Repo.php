@@ -21,6 +21,7 @@ use App\SIGH\Models\Maestra\OrigenAtencion;
 use App\SIGH\Models\Maestra\SubClasificacionDx;
 use App\SIGH\Models\Maestra\TipoInterconsulta;
 use App\SIGH\Models\Maestra\TipoServicio;
+use Modules\Common\Models\TipoDocumento;
 use Modules\ConsultaExterna\Models\HisLab;
 use Modules\Emergencia\Models\FuncionBiologica;
 use Modules\Emergencia\Models\TriajeValorNormal;
@@ -108,6 +109,7 @@ class Repo extends ModelBase {
         $data['funcionesBiologicas'] = RepoFuncionesBiologicasResource::collection(FuncionBiologica::with(['Valores','Valores.Categoria'])->where('Activo',true)
                                                         ->get());
 
+        $data['tiposDocumentos'] = TipoDocumento::all();
 
         return $data;
     }

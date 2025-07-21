@@ -19,6 +19,7 @@ export default {
         tiposCondicionPaciente: [],
         condicionesAlta: [],
         funcionesBiologicas: [],
+        tiposDocumentos: [],
         loadedData: false
     },
 
@@ -144,6 +145,14 @@ export default {
 
             state.tiposEdad = data.tiposEdad
             state.labList = data.labList
+
+            state.tiposDocumentos = data.tiposDocumentos.map(item => {
+                return {
+                    ...item,
+                    value: item.IdDocIdentidad,
+                    text: item.Descripcion,
+                }
+            })
 
             state.loadedData = true
         },

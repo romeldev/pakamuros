@@ -4,7 +4,6 @@ namespace Modules\Susalud\Services;
 
 use Carbon\Carbon;
 use Exception;
-use Modules\Susalud\Models\Acreditacion;
 use Modules\Susalud\Services\Siteds\ConsultaAseguradoCodigoService;
 use Modules\Susalud\Services\Siteds\ConsultaAseguradoService;
 use Modules\Susalud\Services\Siteds\ConsultaPacienteRegafiService;
@@ -12,7 +11,6 @@ use Modules\Susalud\Services\Siteds\SolicitaAutorizacionService;
 
 class AutorizacionService
 {
-    protected AcreditacionService $acreditacionService;
     protected ConsultaAseguradoService $consultaAseguradoService;
     protected ConsultaAseguradoCodigoService $consultaAseguradoCodigoService;
     protected ConsultaPacienteRegafiService $consultaPacienteRegafiService;
@@ -20,14 +18,12 @@ class AutorizacionService
     protected CatalogoService $catalogoService;
 
     public function __construct(
-        AcreditacionService $acreditacionService,
         ConsultaAseguradoService $consultaAseguradoService,
         ConsultaAseguradoCodigoService $consultaAseguradoCodigoService,
         ConsultaPacienteRegafiService $consultaPacienteRegafiService,
         SolicitaAutorizacionService $solicitaAutorizacionService,
         CatalogoService $catalogoService
     ) {
-        $this->acreditacionService = $acreditacionService;
         $this->consultaAseguradoService = $consultaAseguradoService;
         $this->consultaAseguradoCodigoService = $consultaAseguradoCodigoService;
         $this->consultaPacienteRegafiService = $consultaPacienteRegafiService;
@@ -35,20 +31,14 @@ class AutorizacionService
         $this->catalogoService = $catalogoService;
     }
 
-    public function generate(Acreditacion $acreditacion)
+    public function generate(string $idReceptor, string $tiDocumento, string $nuDocumento): array
     {
         try {
-            // if ($acreditacion->NRO_AUTORIZACION) {
-            //     throw new Exception('La acreditación ya tiene una autorización registrada.');
-            // }
-
-            $idReceptor = $acreditacion->CO_ASEGURADORA;
-
             // 1. consulta asegurado por numero de documento
             $reqAsegurado = [
                 'idReceptor' => $idReceptor,
-                'tiDocumento' => $acreditacion->ID_TIPO_DOCUMENTO,
-                'nuDocumento' => $acreditacion->NRO_DOCUMENTO,
+                'tiDocumento' => $tiDocumento,
+                'nuDocumento' => $nuDocumento,
             ];
 
             $resAsegurado = $this->consultaAseguradoService->send($reqAsegurado, true);
@@ -64,16 +54,21 @@ class AutorizacionService
             $reqSol = $this->buildReqSolFromAseg($idReceptor, $asegurado);
             $resAuth = $this->solicitaAutorizacionService->send($reqSol, true);
 
-            return $this->acreditacionService->registerResponse(
-                $acreditacion,
-                $resAuth,
-                $reqSol
-            );
+            return [
+                'status' => true,
+                'resAuth' => $resAuth,
+                'reqSol' => $reqSol,
+            ];
+
         } catch (\Throwable $th) {
-            $acreditacion->STATUS = Acreditacion::STATUS_ERROR;
-            $acreditacion->STATUS_MESSAGE = $th->getMessage();
-            $acreditacion->save();
-            return $acreditacion;
+            // $acreditacion->STATUS = Acreditacion::STATUS_ERROR;
+            // $acreditacion->STATUS_MESSAGE = $th->getMessage();
+            // $acreditacion->save();
+            // return $acreditacion;
+            return [
+                'status' => false,
+                'error' => $th->getMessage(),
+            ];
         }
     }
 

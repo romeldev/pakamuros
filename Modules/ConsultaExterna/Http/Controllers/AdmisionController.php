@@ -26,16 +26,18 @@ use Modules\ConsultaExterna\Models\AdmisionProcedimiento;
 use Modules\ConsultaExterna\Models\CuposTemp;
 use Modules\Laboratorio\Models\v1\Orden;
 use Modules\SISPRO\Models\Rc\Rc24;
+use Modules\Susalud\Services\AcreditacionService;
 
 class AdmisionController extends Controller
 {
 
-    public function store(AdmisionRequest $request)
+    public function store(AdmisionRequest $request, AcreditacionService $acreditacionService)
     {
 
         DB::connection('sigh')->beginTransaction();
         try {
             $admision = (new Admision())->saveAdmision($request);
+            $acreditacionService->registerFromAtencion($admision->IdAtencion, auth()->id());
 
             $cita = $admision->Cita->load('Atencion.Cuenta');
             CitaAsignadaJob::dispatch($cita->IdCita);
@@ -46,6 +48,8 @@ class AdmisionController extends Controller
             if ($admision->servicioIngreso->SincronizaLab) {
                 Orden::storeInCita($admision->IdCuentaAtencion, $admision->IdRecetaV, $cita->IdEmpleadoPrueba, $cita->EsPrograma);
             }
+
+
             return new AdmisionResource($admision);
         } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();

@@ -7,15 +7,16 @@ use App\SIGH\Models\Common\Paciente;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Log;
 use Modules\Susalud\Models\Acreditacion;
-use Modules\Susalud\Models\Transaction;
 
 class AcreditacionService
 {
     protected CatalogoService $catalogoService;
+    protected AutorizacionService $autorizacionService;
 
-    public function __construct(CatalogoService $catalogoService)
+    public function __construct(CatalogoService $catalogoService, AutorizacionService $autorizacionService)
     {
         $this->catalogoService = $catalogoService;
+        $this->autorizacionService = $autorizacionService;
     }
 
     public function findByDocumento(string $coAseguradora, Carbon $fechaAtencion, string $tiDocumento,  string $nuDocumento, bool $autorizado = false): ?Acreditacion
@@ -157,9 +158,8 @@ class AcreditacionService
         }
 
         // verificar si ya existe una "solicitud de acreditacion" en la ASEGURADORA para el PACIENTE en la FECHA DE ATENCION
-        $exists = $this->dailyRequestAcreditacion($idPaciente, $fechaAtencion, $coAseguradora,);
-
-        if ($exists) return null;
+        // $exists = $this->dailyRequestAcreditacion($idPaciente, $fechaAtencion, $coAseguradora,);
+        // if ($exists) return null;
 
         return $this->registerRequest(
             $coAseguradora,
@@ -182,27 +182,39 @@ class AcreditacionService
             throw new \Exception("Atencion not found with ID: {$idAtencion}");
         }
 
-        // Determinar la IAFAS según la fuente de financiamiento de la atencion
-        $financiamiento = $atencion->idFuenteFinanciamiento;
-        $coIafas = null;
-        if ($financiamiento === 3) { // SIS
-            $coIafas = '10001';
-        } elseif ($financiamiento === 7) { // ESALUD
-            $coIafas = '10002';
-        } elseif ($financiamiento === 6) { // SALUDPOL
-            $coIafas = '10005';
-        } else {
+        $coAseguradora = $atencion->tipoFinanciamiento->CodigoIafas ?? null;
+        if (!$coAseguradora) {
             Log::warning("No se registro la acreditacion para la atencion {$idAtencion}, porque no se pudo determinar el coIafas");
         }
 
-        if ($coIafas === null) return null;
-
-        return $this->registerFromPaciente(
+        $acreditacion = $this->registerFromPaciente(
             $atencion->IdPaciente,
             $atencion->FechaIngreso,
-            $coIafas,
+            $coAseguradora,
             $idRegistrador
         );
+
+        if($atencion->FechaIngreso->isToday()) {
+            $result = $this->autorizacionService->generate(
+                $acreditacion->CO_ASEGURADORA,
+                $acreditacion->ID_TIPO_DOCUMENTO,
+                $acreditacion->NRO_DOCUMENTO
+            );
+
+            if ($result['status']) {
+                $acreditacion = $this->registerResponse(
+                    $acreditacion,
+                    $result['resAuth'],
+                    $result['reqSol']
+                );
+            } else {
+                $acreditacion->STATUS = Acreditacion::STATUS_ERROR;
+                $acreditacion->STATUS_MESSAGE = $result['error'];
+                $acreditacion->save();
+            }
+        }
+
+        return $acreditacion;
     }
 
     public function registerResponseAutorization(Acreditacion $acreditacion, array $response, ?array $meta = []): Acreditacion

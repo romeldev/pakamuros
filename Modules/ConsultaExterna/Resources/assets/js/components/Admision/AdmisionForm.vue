@@ -263,16 +263,24 @@
                                         <b>FINANCIAMIENTO</b>
 
                                         <v-spacer></v-spacer>
-                                        <div 
-                                        :style="{ pointerEvents: action !== 'create' ? 'none' : 'auto', opacity: action !== 'create' ? 0.5 : 1 }">
-                                        <ConsultaFiliacionSis class="font-weight-bold" style="border-color: rgb(51, 157, 191); color: rgb(51, 157, 191); font-size: 12px"
-                                            ref="ConsultaFiliacion"
-                                            @click:accept="handleConsultaFiliacion"
-                                            show-open-btn
-                                            :disabled="action !='create'"
-                                           
+
+                                        <ConsultaAseguradoSusalud
+                                            class="mr-2"
+                                            ref="ConsultaAseguradoSusalud"
+                                            @select="handleSelectAseguradoSusalud"
+                                            :IdDocIdentidad="form.Paciente.IdDocIdentidad"
+                                            :NroDocumento="form.Paciente.NroDocumento"
                                         />
-                                    </div>
+                                        
+                                        <div :style="{ pointerEvents: action !== 'create' ? 'none' : 'auto', opacity: action !== 'create' ? 0.5 : 1 }">
+                                            <ConsultaFiliacionSis class="font-weight-bold" style="border-color: rgb(51, 157, 191); color: rgb(51, 157, 191); font-size: 12px"
+                                                ref="ConsultaFiliacion"
+                                                @click:accept="handleConsultaFiliacion"
+                                                show-open-btn
+                                                :disabled="action !='create'"
+                                            
+                                            />
+                                        </div>
                                     </v-card-subtitle>
                                     <v-divider class="my-0"></v-divider>
                                     <v-card-text>
@@ -318,61 +326,6 @@
                                                     v-html="form.errors.get('Filiacion.IdSiaSis')"
                                                 ></span>
                                             </v-col>
-                                            <!-- <v-col cols="12" sm="6" v-if="action !== 'create'">
-                                                <v-text-field dense outlined
-                                                    label="Cuenta"
-                                                    v-model="form.IdCuenta"
-                                                    hide-details="auto"
-                                                    :error="form.errors.has('IdCuenta')"
-                                                    :error-messages="form.errors.get('IdCuenta')"
-                                                    disabled
-                                                ></v-text-field>
-                                            </v-col>
-                                            <v-col cols="12" sm="6" v-if="action !== 'create'">
-                                                <v-text-field dense outlined
-                                                    label="Orden de pago"
-                                                    v-model="form.IdOrdenPago"
-                                                    hide-details="auto"
-                                                    :error="form.errors.has('IdOrdenPago')"
-                                                    :error-messages="form.errors.get('IdOrdenPago')"
-                                                    show-open-btn
-                                                    disabled
-                                                ></v-text-field>
-                                            </v-col> -->
-
-                                            <!-- IdCuenta -->
-                                            <!--v-col cols="12" sm="6">
-                                                <v-text-field dense outlined
-                                                    label="Cuenta"
-                                                    v-model="form.IdCuenta"
-                                                    hide-details="auto"
-                                                    :error="form.errors.has('IdCuenta')"
-                                                    :error-messages="form.errors.get('IdCuenta')"
-                                                    disabled
-                                                ></v-text-field>
-                                            </v-col-->
-                                            <!-- IdOrdenPago -->
-                                            <!--v-col cols="12" sm="6">
-                                                <v-text-field dense outlined
-                                                    label="Orden de pago"
-                                                    v-model="form.IdOrdenPago"
-                                                    hide-details="auto"
-                                                    :error="form.errors.has('IdOrdenPago')"
-                                                    :error-messages="form.errors.get('IdOrdenPago')"
-                                                    disabled
-                                                ></v-text-field>
-                                            </v-col-->
-                                            <!-- NroExpediente -->
-                                            <!--v-col cols="12">
-                                                <v-text-field dense outlined
-                                                    label="N° Expediente (Casos Especiales)"
-                                                    v-model="form.NroExpediente"
-                                                    hide-details="auto"
-                                                    :error="form.errors.has('NroExpediente')"
-                                                    :error-messages="form.errors.get('NroExpediente')"
-
-                                                    ></v-text-field>
-                                            </v-col-->
                                         </v-row>
                                     </v-card-text>
                                 </v-card>
@@ -474,54 +427,7 @@
                                     </v-card-text>
                                 </v-card>
                             </v-col>
-
-                            <!-- Tipo atencion -->
-                            <!-- <v-col cols="12">
-                                <v-card outlined>
-                                    <v-card-subtitle class="d-flex py-2">
-                                        <b>TIPO ATENCIÓN</b>
-                                    </v-card-subtitle>
-                                    <v-divider class="my-0"></v-divider>
-                                    <v-card-text class="pt-0">
-                                        <v-row class="align-center">
-                                            <v-col md="6">
-                                                <v-radio-group class="mt-2 custom-label"
-                                                    outlined
-                                                    hide-details="auto"
-                                                    v-model="form.IntraExtraMural"
-                                                    column
-                                                    :error="form.errors.has('IntraExtraMural')"
-                                                    :error-messages="form.errors.get('IntraExtraMural')"
-                                                    >
-                                                    <v-radio
-                                                        label="Intra mural"
-                                                        value="I"
-                                                        :disabled="action !='create'"
-                                                    ></v-radio>
-                                                    <v-radio
-                                                        label="Extra mural"
-                                                        value="E"
-                                                        :disabled="action !='create'"
-                                                    ></v-radio>
-                                                </v-radio-group>
-
-                                            </v-col>
-                                            <v-col md="4">
-                                                <v-checkbox dense
-                                                    v-if="form.IntraExtraMural == 'I'"
-                                                    class="custom-label"
-                                                    outlined
-                                                    hide-details="auto"
-                                                    v-model="form.Interconsulta"
-                                                    label="Interconsulta"
-                                                    :disabled="action !='create'"
-                                                    color="indigo"
-                                                ></v-checkbox>
-                                            </v-col>
-                                        </v-row>
-                                    </v-card-text>
-                                </v-card>
-                            </v-col> -->
+   
                              <!-- DATOS SOLICITANTE -->
                              <v-col cols="12">
                                 <v-card outlined>
@@ -570,7 +476,6 @@
                                     </v-card-text>
                                 </v-card>
                             </v-col>
-
                         </v-row>
                     </v-col>
                 </v-row>
@@ -885,6 +790,7 @@ import RecetaVinculada from './RecetaVinculada.vue'
 
 import SelectProcedimiento from '@moduleCE/components/Procedimiento/SelectProcedimiento.vue'
 import SelectDx from '@moduleCommon/components/Select/SelectDx.vue'
+import ConsultaAseguradoSusalud from './ConsultaAseguradoSusalud.vue'
 
 export default {
     components: {
@@ -896,7 +802,8 @@ export default {
         AdmisionHistorial,
         RecetaVinculada,
         SelectProcedimiento,
-        SelectDx
+        SelectDx,
+        ConsultaAseguradoSusalud,
     },
     data() {
         return {
@@ -1062,13 +969,13 @@ export default {
             action: 'create',
             item: {
                 "IdCita": null,
-                "IdProgramacion": 82544,
-                "Fecha": "2025-07-30",
-                "HoraInicio": "15:00",
-                "HoraFin": "15:15",
-                "IdMedico": 3113,
-                "IdServicio": 289,
-                "IdEspecialidad": 1
+                "IdProgramacion": 81121,
+                "Fecha": "2025-07-21",
+                "HoraInicio": "08:00",
+                "HoraFin": "08:15",
+                "IdMedico": 174,
+                "IdServicio": 169,
+                "IdEspecialidad": 5
             }
         })
     },
@@ -1077,6 +984,8 @@ export default {
         ...mapState({
             config: state => state.system.config,
             origenesAtencion: (state) => state.repo.maestras.origenesAtencion,
+            tiposFinanciamiento: (state) => state.repo.maestras.tiposFinanciamiento,
+            fuentesFinanciamiento: (state) => state.repo.maestras.fuentesFinanciamiento,
         }),
 
         _codigoEstab() {
@@ -1122,6 +1031,31 @@ export default {
     },
 
     methods: {
+
+        handleSelectAseguradoSusalud({querySource, item}) {
+            console.log('handleSelectAseguradoSusalud', item, tipoFinanciamiento)
+            const coAseguradora = item.coAseguradora || null;
+
+            const tipoFinanciamiento = this.tiposFinanciamiento.find(x => x.CodigoIafas == coAseguradora)
+
+
+
+            if(tipoFinanciamiento) {
+
+                const fuenteFinanciamiento = this.fuentesFinanciamiento.filter(fuente => {
+                    return  fuente.esActivo == 1 && fuente.tarifas.some(tarifa => tarifa.idTipoFinanciamiento == tipoFinanciamiento.IdTipoFinanciamiento)
+                })[0] || null
+
+                if(fuenteFinanciamiento) {
+                    this.form.IdTipoFinanciamiento = tipoFinanciamiento.value;
+                    this.form.IdFuenteFinanciamiento = fuenteFinanciamiento.value;
+                }
+
+                if(fuenteFinanciamiento.value === 3 && this.form.Paciente.IdPaciente) { // SIS
+                    this.consultaFiliacionSis(this.form.Paciente.IdPaciente)
+                }
+            }
+        },
 
         watcherReferencia(){
             if( !this.form.IdAtencion && this.form.IdFuenteFinanciamiento == 3){
@@ -1309,7 +1243,10 @@ export default {
 
                 this.form.IdFuenteFinanciamiento = null
                 this.form.IdTipoFinanciamiento = null
-                this.consultaFiliacionSis(this.form.Paciente.IdPaciente)
+
+
+                this.$refs.ConsultaAseguradoSusalud.search(data.IdDocIdentidad, data.NroDocumento)
+                // this.consultaFiliacionSis(this.form.Paciente.IdPaciente)
             }
 
             this.getHistorial(this.form.Paciente.IdPaciente)

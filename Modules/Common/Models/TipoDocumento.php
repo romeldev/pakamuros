@@ -21,6 +21,7 @@ class TipoDocumento extends ModelSIGH
         'CodigoSIS',
         'CodigoRefcon',
         'CodigoDiabetes',
+        'CodigoSuSalud',
     ];
 
     protected $casts = [

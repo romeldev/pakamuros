@@ -32,14 +32,13 @@
                     <v-card-title>
                         <span>BUSQUEDA DEL ASEGURADO</span>
                         <v-spacer></v-spacer>
-
                         <v-btn class="susalud" dark icon @click="onSearch" :loading="loading">
                             <v-icon>mdi-magnify</v-icon>
                         </v-btn>
                     </v-card-title>
                     <v-card-text>
                         <v-row>
-                            <v-col cols="12">
+                            <v-col cols="12" sm="6">
                                 <v-autocomplete dense outlined
                                     :items="_iafas"
                                     label="IAFAS"
@@ -47,7 +46,18 @@
                                     hide-details="auto"
                                     :error="form.errors.has('idReceptor')"
                                     :error-messages="form.errors.get('idReceptor')"
+                                    :disabled="querySource !== 'iafas'"
                                 ></v-autocomplete>
+                            </v-col>
+                            <v-col cols="12" sm="6">
+                                <v-checkbox dense
+                                    v-model="querySource"
+                                    hide-details="auto"
+                                    label="Registro de afiliados AUS"
+                                    true-value="regafi"
+                                    false-value="iafas"
+                                    @change="changeQuerySource"
+                                ></v-checkbox>
                             </v-col>
         
                             <v-col cols="12" sm="6" md="4">
@@ -119,7 +129,7 @@
                 <v-card outlined tile class="mt-3">
                     <v-card-text class="pa-0">
                         <v-data-table
-                            :headers="headers"
+                            :headers="_headers"
                             :items="items"
                             disable-sort
                             disable-filtering
@@ -128,6 +138,11 @@
                             :loading="loading"
                             class="susalud-data-table"
                         >
+                            <template v-slot:[`item.select`]="{ item }" >
+                                <v-btn icon color="susalud" title="Seleccionar" @click="onSelect(item)">
+                                    <v-icon>mdi-cursor-pointer</v-icon>
+                                </v-btn>
+                            </template>
                             <template v-slot:[`item.paciente`]="{ item }" >
                                 {{ item.apPaternoPaciente }} {{ item.apMaternoPaciente }} {{ item.noPaciente }}
                             </template>
@@ -138,7 +153,7 @@
                                     class="susalud mt-1" small
                                     @click="goAcreditar(item)"
                                     :loading="loadingCodigo"
-                                    v-if="!!form.idReceptor && form.idReceptor !== 'SUSALUD'"
+                                    v-if="!modeSearch && !!form.idReceptor && form.idReceptor !== 'SUSALUD'"
                                     :disabled="item._estado != 'VIGENTE'"
                                 >Acreditar</v-btn>
                                 <v-btn
@@ -187,6 +202,17 @@ export default {
         EstadoAsegurado,
     },
 
+    props: {
+        isLoading: {
+            type: Boolean,
+            default: false,
+        },
+        modeSearch: {
+            type: Boolean,
+            default: true,
+        },
+    },
+
     data() {
         return {
             icon: 'mdi-file-document',
@@ -210,6 +236,8 @@ export default {
             loadingMeta: false,
             loadedMeta: false,
 
+
+            querySource: 'regafi', // regafi, iafas
             tipoConsulta: 'documento',
             tiposConsulta: [
                 { text: 'Documento', value: 'documento' },
@@ -222,8 +250,7 @@ export default {
                 apPaternoPaciente: null,
                 apMaternoPaciente: null,
                 noPaciente: null,
-                // idReceptor: 'SUSALUD', // requerido consulta asegurado
-                idReceptor: '10001', // requerido consulta asegurado
+                idReceptor: null,
             }),
 
             items: [],
@@ -244,6 +271,8 @@ export default {
             loadingCodigo: false,
 
             acreditacion: null,
+
+
         }
     },
 
@@ -258,13 +287,45 @@ export default {
 
         _iafas() {
             return [
-                { text: 'Consulta general al registro de afiliados', value: 'SUSALUD' },
                 ...this.meta.iafas
             ]
         },
+
+        _headers() {
+            if (this.modeSearch) {
+                return [
+                    { text: 'Select', value: 'select' },
+                    ...this.headers,
+                ]
+            }else {
+                return this.headers
+            }
+        },
+
+        coAseguradoraDefault() {
+            return '10001'
+        },
     },
 
+
     methods: {
+
+        changeQuerySource() {
+            if(this.querySource === 'iafas') {
+                this.form.idReceptor = this.coAseguradoraDefault
+            }else {
+                this.form.idReceptor = null
+            }
+        },
+
+        onSelect(item) {
+            const data = {
+                querySource: this.querySource,
+                item: item,
+            }
+            this.$emit('select', data);
+            this.close();
+        },
 
         onSearchAcreditacion(acreditacion, tipoConsulta) {
             this.tipoConsulta = tipoConsulta
@@ -359,21 +420,24 @@ export default {
         },
 
         onSearch() {
-            if(this.form.idReceptor === 'SUSALUD') {
-                this.items = []
+            this.items = []
+            if(this.querySource === 'regafi') {
                 this.consultaRegafi()
             } else {
-                this.items = []
                 this.consultaAsegurado()
             }
         },
 
         async consultaRegafi() {
             try {
-                this.loading = true
+                this.setLoading(true)
                 this.form.clear()
                 const params = {
-                    ...this.form.data()
+                    tiDocumento: this.form.tiDocumento,
+                    nuDocumento: this.form.nuDocumento,
+                    apPaternoPaciente: this.form.apPaternoPaciente,
+                    apMaternoPaciente: this.form.apMaternoPaciente,
+                    noPaciente: this.form.noPaciente,
                 }
                 const {data} = await axios.post('/susalud/siteds/consulta-regafi', params)
                 this.items = data.data.detalles ?? []
@@ -384,13 +448,13 @@ export default {
                     this.$toast('error', error.message)
                 }
             } finally {
-                this.loading = false
+                this.setLoading(false)
             }
         },
 
         async consultaAsegurado() {
             try {
-                this.loading = true
+                this.setLoading(true)
                 this.form.clear()
                 const params = {
                     ...this.form.data()
@@ -405,8 +469,13 @@ export default {
                     this.$toast('error', errorMessage)
                 }
             } finally {
-                this.loading = false
+                this.setLoading(false)
             }
+        },
+
+        setLoading(value) {
+            this.loading = value
+            this.$emit('update:isLoading', value)
         },
 
     },
