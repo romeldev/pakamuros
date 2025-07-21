@@ -14,7 +14,7 @@ class UpdateFactCatalogoBienesInsumosTable extends Migration
      */
     public function up()
     {
-        DB::connection('sigh')->statement("DROP INDEX Ind_Codigo ON FactCatalogoBienesInsumos;");
+        // DB::connection('sigh')->statement("DROP INDEX Ind_Codigo ON FactCatalogoBienesInsumos;");
         DB::connection('sigh')->statement("CREATE UNIQUE INDEX Ind_Codigo ON FactCatalogoBienesInsumos (Codigo);");
     }
 
@@ -26,6 +26,6 @@ class UpdateFactCatalogoBienesInsumosTable extends Migration
     public function down()
     {
         DB::connection('sigh')->statement("DROP INDEX Ind_Codigo ON FactCatalogoBienesInsumos;");
-        DB::connection('sigh')->statement("CREATE INDEX Ind_Codigo ON FactCatalogoBienesInsumos (Codigo);");
+        // DB::connection('sigh')->statement("CREATE INDEX Ind_Codigo ON FactCatalogoBienesInsumos (Codigo);");
     }
 }

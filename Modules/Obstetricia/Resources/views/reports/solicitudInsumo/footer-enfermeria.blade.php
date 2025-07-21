@@ -129,7 +129,7 @@
 
         @endphp
                 <table>
-                    <td class="items-desc" style="height: 90px; width: 30%;" colspan="8">
+                    <td class="items-desc" style="height: 50px; width: 30%;" colspan="8">
                         {{ $reporteEnfermeria !== null ? ucwords(strtolower($reporteEnfermeria->Empleados->ApellidoPaterno . ' ' . $reporteEnfermeria->Empleados->ApellidoMaterno . ' ' . $reporteEnfermeria->Empleados->Nombres)) : '' }}
                     </td>
                     <td colspan="4" style="text-align: center; vertical-align: bottom;">

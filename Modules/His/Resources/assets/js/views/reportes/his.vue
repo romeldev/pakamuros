@@ -14,13 +14,12 @@
                         <v-autocomplete
                         outlined
                         dense
-                        :items="meta.medicos"
+                        :items="_medicos"
                         v-model="form.IdMedico"
                         label="Médico"
                         hide-details="auto"
                         :error="form.errors.has('IdMedico')"
                         :error-messages="form.errors.get('IdMedico')"
-                        :loading="loadingMeta"
                         ></v-autocomplete>
                     </v-col>
                     <!-- IdServicio -->
@@ -28,13 +27,12 @@
                         <v-autocomplete
                         outlined
                         dense
-                        :items="meta.servicios"
+                        :items="_serviciosCe"
                         v-model="form.IdServicio"
                         label="Consultorio CE"
                         hide-details="auto"
                         :error="form.errors.has('IdServicio')"
                         :error-messages="form.errors.get('IdServicio')"
-                        :loading="loadingMeta"
                         ></v-autocomplete>
                     </v-col>
                     <!-- Turno -->
@@ -90,6 +88,7 @@
                     </v-col-->
                     <v-col cols="12" sm="12" md="12" class="d-flex justify-start">
                         <v-checkbox label="Agregar Triaje"
+                                readonly
                                 hide-details="auto" class="custom-checkbox"
                                 v-model="form.triaje">
                         </v-checkbox>
@@ -126,29 +125,36 @@ export default {
         Turno: null,
         procedimientos: false,
         ordenes: false,
-        triaje: false,
+        triaje: true,
         FechaInicio: this.$moment().format("YYYY-MM-DD 07:30"),
         FechaFin: this.$moment().format("YYYY-MM-DD 13:59"),
       }),
 
-      meta: {
+      /*meta: {
         servicios: [],
         servicios: [],
       },
       loadingMeta: false,
-      loadedMeta: false,
+      loadedMeta: false,*/
     };
   },
 
   computed: {
     ...mapState({
-      printers: (state) => state.printer.printers,
-      connections: (state) => state.printer.connections,
+      medicos: state => state.repo.maestras.medicos,
+      servicios: state => state.repo.maestras.servicios,
     }),
+
+    _medicos(){
+      return this.medicos.filter(item => item.esActivo)
+    },
+
+    _serviciosCe(){
+      return this.servicios.filter(item => item.IdTipoServicio == 1)
+    }
   },
 
   mounted() {
-    this.getMeta();
     this.autoSelectMedico();
     this.autoSelectTurno();
   },
@@ -237,7 +243,7 @@ export default {
       }
     },
 
-    async getMeta() {
+    /*async getMeta() {
       try {
         this.loadingMeta = true;
         const params = {
@@ -251,7 +257,7 @@ export default {
       } finally {
         this.loadingMeta = false;
       }
-    },
+    },*/
   },
 };
 </script>

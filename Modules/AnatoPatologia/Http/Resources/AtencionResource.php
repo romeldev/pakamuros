@@ -2,6 +2,7 @@
 
 namespace Modules\AnatoPatologia\Http\Resources;
 
+use App\SIGH\Models\Maestra\OrigenAtencion;
 use Carbon\Carbon;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -50,8 +51,13 @@ class AtencionResource extends JsonResource
             'FechaEgreso' => $this->FechaEgreso,
 
             'IdServicioActual' => $this->IdServicioEgreso,
+            'EsAnatomiaPatologica' => $this->servicioIngreso->EsAnatomiaPatologica ?? null,
+            'EsOrigenReferencia' => $this->IdOrigenAtencion == OrigenAtencion::CONSULTA_EXTERNA_REFERENCIA,
             'IdEspecialidadActual' => $this->ServicioEgreso->IdEspecialidad,
             'ServicioActual' => $this->ServicioEgreso->Nombre ?? $this->servicioIngreso->Nombre,
+            'MedicoIngreso' => $this->MedicoIngreso->Empleado->ApellidosNombres,
+            'IdMedicoIngreso' => $this->IdMedicoIngreso,
+            'EstadoHis' =>  $this->HisAtencion->Estado,
 
             'TipoNumeracion' => $this->Paciente->TipoNumeracion->Descripcion,
             'Plan' => $this->FuenteFinanciamiento->Descripcion,

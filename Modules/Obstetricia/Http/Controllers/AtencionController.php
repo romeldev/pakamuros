@@ -32,11 +32,6 @@ class AtencionController extends Controller
                 });
             })
 
-
-
-
-
-
             ->when($request->IdTipoServicio, function ($query) use ($request) {
                 $query->where('IdTipoServicio', $request->IdTipoServicio);
             }, function ($query) {
@@ -160,7 +155,6 @@ class AtencionController extends Controller
 
     public function reportDocencia(Request $request, Atencion $reporteConsentimientoDocencia)
     {
-
         // $reporteConsentimientoDocencia->load('programacion.reporteCirujano.reporteCirujanoDiagnosticos', 'anestesiologoProcedimientos', 'tipoAnestesia', 'cirujanos', 'anestesiologos', 'enfermeras', 'tecnicos', 'notasQuirurgicas');
         $view = view('obstetricia::reports.reporte-conocimiento-actividades', compact('reporteConsentimientoDocencia'))->render();
         if ($request->format == 'html') return $view;

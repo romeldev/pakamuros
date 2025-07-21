@@ -31,6 +31,7 @@ class IngresoRequest extends FormRequest
             'IdTipoEdad' => 'required',
             'IdTipoSexo' => 'required',
             'Edad' => 'required|integer',
+            'NroDocumento' => 'required|string',
 
             'ApellidoPaterno' => 'required',
             'ApellidoMaterno' => 'required',

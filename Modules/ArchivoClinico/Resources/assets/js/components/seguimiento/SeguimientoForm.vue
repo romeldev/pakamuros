@@ -41,7 +41,7 @@
             </v-row>   
             <v-row>
                 <v-col cols="12" sm="12">
-                    <v-card outlined :loading="loading">
+                    <v-card outlined :loading="loadingPaciente" loading-color="white">
                         <v-card-subtitle class="d-flex py-2" :class="{ 'background-active': Paciente.ApellidosNombre !== null }">
                             <b :class="{ 'white--text': Paciente.ApellidosNombre !== null }">DATOS DEL PACIENTE</b>
                             
@@ -242,6 +242,7 @@ export default {
             icon: "mdi-compare",
             title: "HISTORIA CLÍNICA INDIVIDUAL",
             loading: false,
+            loadingPaciente: false,
             form: new Form({
                 BuscarPor: 'NroDocumento',
                 BuscarTexto: null,
@@ -366,6 +367,7 @@ export default {
         async getPaciente(){
             try {
                 this.limpiarPaciente()
+                this.loadingPaciente = true
                 const params = {
                     ...this.form.data()
                 }
@@ -376,6 +378,8 @@ export default {
             } catch (error) {
                 const message = error.response?.data?.message || error.message;
                 this.$toast('error', message);
+            } finally{
+                this.loadingPaciente = false
             }
         }
 
