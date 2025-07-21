@@ -247,6 +247,11 @@ class HisAtencion extends ModelBase
         return $this->belongsTo(Empleado::class, 'IdUsuarioCrea','IdEmpleado');
     }
 
+    public function usuarioEnvia()
+    {
+        return $this->belongsTo(Empleado::class, 'IdUsuarioEnvio','IdEmpleado');
+    }
+
     public function atencionCe()
     {
         return $this->hasOne(AtencionCe::class, 'idAtencion','IdAtencion');

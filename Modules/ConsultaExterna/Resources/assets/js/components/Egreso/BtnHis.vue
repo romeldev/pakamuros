@@ -53,13 +53,13 @@
                     </v-btn>
                 </template>
                 <v-list dense class="py-0">
-                    <v-list-item @click="open('delete')" v-if="_hasIdHis && !_isSent && _hisAbierto && EsAutor">
+                    <v-list-item @click="open('delete')" v-if="_hasIdHis && !_isSent && _hisAbierto && EsAutor && !_isSigned">
                         <v-list-item-title class="error--text">
                             <v-icon small class="error--text" left>mdi-delete</v-icon>
                             Eliminar
                         </v-list-item-title>
                     </v-list-item>
-                    <v-list-item @click="open('edit')" v-if="_hasIdHis && !_isSent && (_hisAbierto || _hisObservado) && EsAutor">
+                    <v-list-item @click="open('edit')" v-if="_hasIdHis && !_isSent && (_hisAbierto || _hisObservado) && EsAutor && !_isSigned">
                         <v-list-item-title class="success--text">
                             <v-icon small class="success--text" left>mdi-pencil</v-icon>
                             Editar

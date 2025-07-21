@@ -16,50 +16,55 @@
             <!-- IdMedico -->
             <v-col cols="12" sm="12" md="4">
                 <v-autocomplete
-                outlined
-                dense clearable
-                :items="_medicos"
-                v-model="form.IdMedico"
-                label="Profesional de la Salud"
-                hide-details="auto"
-                :error="form.errors.has('IdMedico')"
-                :error-messages="form.errors.get('IdMedico')"
+                  outlined
+                  dense clearable
+                  :items="_medicos"
+                  v-model="form.IdMedico"
+                  label="Profesional de la Salud"
+                  hide-details="auto"
+                  :error="form.errors.has('IdMedico')"
+                  :error-messages="form.errors.get('IdMedico')"
                 ></v-autocomplete>
             </v-col>
             <!-- Fecha -->
             <v-col cols="12" sm="12" md="2">
                 <v-text-field
-                outlined
-                dense clearable
-                type="date"
-                v-model="form.Fecha"
-                label="Fecha"
-                hide-details="auto"
-                @keyup.enter="getProgramacion"
-                :error="form.errors.has('Fecha')"
-                :error-messages="form.errors.get('Fecha')"
+                  outlined
+                  dense clearable
+                  type="date"
+                  v-model="form.Fecha"
+                  label="Fecha"
+                  hide-details="auto"
+                  @keyup.enter="getProgramacion"
+                  :error="form.errors.has('Fecha')"
+                  :error-messages="form.errors.get('Fecha')"
                 >
+                <template v-slot:append>
+                  <v-icon @click="getProgramacion" title="Listar Programaciones" style="cursor: pointer">
+                    mdi-magnify
+                  </v-icon>
+                </template>
               </v-text-field>
             </v-col>
             <!-- Programaciones -->
             <v-col cols="12" sm="12" md="4">
                 <v-autocomplete
-                outlined
-                dense clearable
-                :items="programaciones"
-                v-model="form.IdProgramacion"
-                label="Programación"
-                hide-details="auto"
-                :error="form.errors.has('IdProgramacion')"
-                :error-messages="form.errors.get('IdProgramacion')"
-                :loading="loadingProgramacion"
+                  outlined
+                  dense clearable
+                  :items="programaciones"
+                  v-model="form.IdProgramacion"
+                  label="Programación"
+                  hide-details="auto"
+                  :error="form.errors.has('IdProgramacion')"
+                  :error-messages="form.errors.get('IdProgramacion')"
+                  :loading="loadingProgramacion"
                 ></v-autocomplete>
             </v-col>
             <v-col cols="2" sm="2" md="2">
-              <v-btn color="primary" small fab
+              <v-btn color="primary" title="Listar Hoja His" small fab
                 :disabled="loadingProgramacion || !form.IdProgramacion" 
                 @click="getData()">
-                      <v-icon>mdi-magnify</v-icon>
+                  <v-icon>mdi-magnify</v-icon>
               </v-btn>
             </v-col>
         </v-row>
@@ -97,18 +102,18 @@
                             </v-btn>
                         </template>
                         <v-list dense>
-                            <v-list-item @click="$refs.HisForm.open({action :'show', item})">
-                                <v-list-item-title>
-                                    <v-icon small left>mdi-eye</v-icon>
-                                    Ver
-                                </v-list-item-title>
-                            </v-list-item>
-                            <!--v-list-item v-if="!isSigned" @click="clickCrud('delete', item)">
-                                <v-list-item-title class="error--text">
-                                    <v-icon small class="error--text" left>mdi-delete</v-icon>
-                                    Eliminar
-                                </v-list-item-title>
-                            </v-list-item-->
+                          <v-list-item @click="$refs.HisForm.open({action :'show', item})">
+                              <v-list-item-title>
+                                  <v-icon small left>mdi-eye</v-icon>
+                                  Ver
+                              </v-list-item-title>
+                          </v-list-item>
+                          <!--v-list-item v-if="!isSigned" @click="clickCrud('delete', item)">
+                              <v-list-item-title class="error--text">
+                                  <v-icon small class="error--text" left>mdi-delete</v-icon>
+                                  Eliminar
+                              </v-list-item-title>
+                          </v-list-item-->
                         </v-list>
                     </v-menu>
 
@@ -117,18 +122,19 @@
             </v-data-table>
           </v-col>
           <v-col v-if="items.length > 0" cols="12" class="text-right">
-            <BtnFormatoFirmar title="Hoja His"
-                              :item="item"
-                              url="hoja-his"
-                              :px=445
-                              :py=52
-                              :disabled="deleting || disabledFirma"
-                              @submited="submited"/>
+            <BtnFormatoFirmar 
+              title="Hoja His"
+              :item="item"
+              url="hoja-his"
+              :px=445
+              :py=52
+              :disabled="deleting || disabledFirma"
+              @submited="submited"/>
           </v-col>
         </v-row>
       </v-card-text>
       <HisForm
-            ref="HisForm"
+        ref="HisForm"
         />
     </v-card>
 </template>
