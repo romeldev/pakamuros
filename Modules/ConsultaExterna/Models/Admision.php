@@ -6,9 +6,11 @@ use App\Models\Configuracion\SubclasificacionDiagnostico;
 use App\Models\HistoriaClinica\HistoriaClinica;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\AtencionDiagnostico;
+use App\SIGH\Models\Common\FactCatalogoServicio;
 use App\SIGH\Models\Common\Parametro;
 use App\SIGH\Models\Common\Receta;
 use App\SIGH\Models\Common\RecetaDetalle;
+use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\Maestra\OrigenAtencion;
 use App\SIGH\Models\Maestra\SubClasificacionDx;
 use App\SIGH\Models\Maestra\TipoReferencia;
@@ -25,6 +27,7 @@ use Modules\Facturacion\Models\ServicioPago;
 use Modules\Procedimiento\Models\Orden;
 use Modules\Refcon\Models\Maestro\Estado;
 use Modules\Refcon\Models\RecibirCita;
+use Modules\Rehabilitacion\Models\OrdenTerapia;
 use Modules\SISPRO\Models\Rc\Rc24;
 
 class Admision extends Atencion
@@ -194,7 +197,13 @@ class Admision extends Atencion
         $this->HoraIngreso = $request->HoraInicio;
         $this->IdTipoCondicionAlServicio = null; //TODO: calcular
         $this->IdTipoCondicionALEstab = null; //TODO: calcular
-        $this->IdServicioIngreso = $request->IdServicioIngreso;
+        $this->IdServicioIngreso = $request->IdServicioIngreso; 
+        $servicioIngreso = Servicio::find($request->IdServicioIngreso);
+        $esTerapia = $servicioIngreso && (bool)$servicioIngreso->EsTerapia;
+        if ($esTerapia) {
+            $this->IdOrdenTerapia = $request->IdRecetaV;
+            // dd($esTerapia);
+        }
         $this->IdMedicoIngreso = $request->IdMedicoIngreso;
         $this->IdEspecialidadMedico = $request->IdEspecialidad;
         $this->IdOrigenAtencion = $request->IdOrigenAtencion;
@@ -630,62 +639,189 @@ class Admision extends Atencion
         }
     }
 
-    public function getRecetaAtencionVinculada($request){
+    public function getRecetaAtencionVinculada($request)
+    {
+        $servicioIngreso = Servicio::find($request->IdServicioIngreso);
+        $esTerapia = $servicioIngreso && (bool)$servicioIngreso->EsTerapia;
 
+        if ($esTerapia) {
+            return $this->getTerapiaVinculada($request);
+        }
+        
+        return $this->getRecetaNormalVinculada($request);
+    }
+
+    private function getRecetaNormalVinculada($request)
+    {
         $receta = Receta::find($request->IdRecetaV);
-
-        $atencion = Atencion::firstWhere('IdCuentaAtencion',$receta->idCuentaAtencion);
-        // Caso especial: Fuente de financiamiento 1
+        $atencion = Atencion::firstWhere('IdCuentaAtencion', $receta->idCuentaAtencion);
+        
         if ($atencion->idFuenteFinanciamiento == 1) {
             return $this->recetaParticular($request, $atencion);
         }
-        $atencionCodigosPrestacion = $atencion->ServicioIngreso->CodigosPrestacionales->pluck('FuaCodigoPrestacion')->toArray();
-        $aplicaRC24 = count(array_intersect($atencionCodigosPrestacion, ['056', '906', '908'])) > 0;
+        
+        $codigosPrestacion = $atencion->servicioIngreso->codigosPrestacionales
+            ->pluck('FuaCodigoPrestacion')
+            ->toArray();
+        
+        $aplicaRC24 = count(array_intersect($codigosPrestacion, ['056', '906', '908'])) > 0;
         $data = [];
 
         if ($aplicaRC24) {
+            $detalle = RecetaDetalle::where('idReceta', $request->IdRecetaV)
+                ->whereHas('producto', function($q) {
+                    $q->whereNotIn('Codigo', Rc24::pluck('CodigoCpms')->toArray());
+                });
 
-            // Obtengo los productos que no esten en la tabla Rc24
-            $detalle = RecetaDetalle::where('idReceta',$request->IdRecetaV)
-                                        ->whereHas('producto', function($q){
-                                            $q->whereNotIn('Codigo',Rc24::pluck('CodigoCpms')->toArray());
-                                        });
+            $data['Procedimientos'] = $detalle->get()->map(function($item) {
+                return [
+                    'IdProducto' => $item->idItem,
+                    'IdDiagnostico' => $item->idDiagnostico,
+                    'Cantidad' => $item->CantidadPedida,
+                    'Nombre' => $item->producto->Codigo.' '.$item->producto->Nombre,
+                    'Precio' => $item->Precio,
+                ];
+            });
 
-            $data['Procedimientos'] = $detalle->get()->map(function($item){
-                                        return [
-                                            'IdProducto' => $item->idItem,
-                                            'IdDiagnostico' => $item->idDiagnostico,
-                                            'Cantidad' => $item->CantidadPedida,
-                                            'Nombre' => $item->Producto->Codigo.' '.$item->Producto->Nombre
-                                        ];
-                                    });
+            $diagnosticos = AtencionDiagnostico::where('IdAtencion', $atencion->IdAtencion)
+                ->whereIn('IdDiagnostico', $detalle->distinct()->pluck('idDiagnostico')->toArray())
+                ->get();
 
-            // obtengo solo los diagnosticos del detalle
-            $diagnosticos = AtencionDiagnostico::where('IdAtencion',$atencion->IdAtencion)
-                            ->whereIn('IdDiagnostico',$detalle->distinct()->pluck('idDiagnostico')->toArray())
-                            ->get();
-
-            $data['Diagnosticos'] = $diagnosticos->map(function($item){
-
-                                        $subClasificacionDx   = $item->subClasificacionDx;
-                                        // si DX es Definitivo pasa a Repetitivo
-                                        if(trim($item->subClasificacionDx->Codigo) == 'D'){
-                                            $subClasificacion = SubclasificacionDiagnostico::where('IdClasificacionDx',$item->IdClasificacionDx)
-                                                                            ->where('Codigo','R')
-                                                                            ->first();
-                                            if($subClasificacion) $subClasificacionDx = $subClasificacion;
-                                        }
-                                            return [
-                                                'IdDiagnostico' => $item->IdDiagnostico,
-                                                'IdSubClasificacionDx' => $subClasificacionDx->IdSubclasificacionDx,
-                                                'Nombre' => $item->Diagnostico->Codigo.' '.$item->Diagnostico->Descripcion
-                                            ];
-                                    });
+            $data['Diagnosticos'] = $diagnosticos->map(function($item) {
+                $subClasificacionDx = $item->subClasificacionDx;
+                
+                if (trim($item->subClasificacionDx->Codigo) == 'D') {
+                    $subClasificacion = SubclasificacionDiagnostico::where('IdClasificacionDx', $item->IdClasificacionDx)
+                        ->where('Codigo', 'R')
+                        ->first();
+                    if ($subClasificacion) {
+                        $subClasificacionDx = $subClasificacion;
+                    }
+                }
+                
+                return [
+                    'IdDiagnostico' => $item->IdDiagnostico,
+                    'IdSubClasificacionDx' => $subClasificacionDx->IdSubclasificacionDx,
+                    'Nombre' => $item->diagnostico->Codigo.' '.$item->diagnostico->Descripcion
+                ];
+            });
         }
         
         return $data;
     }
 
+    private function getTerapiaVinculada($request)
+    {
+        $ordenTerapia = OrdenTerapia::with([
+                'procedimientos',
+                'atencion.servicioIngreso.codigosPrestacionales',
+                'atencion.atencionDiagnosticos.subClasificacionDx',
+                'atencion.atencionDiagnosticos.diagnostico',
+                'atencion.procedimientos' // AÑADIR ESTA RELACIÓN CRUCIAL
+            ])->find($request->IdRecetaV);
+
+        if (!$ordenTerapia) {
+            return [];
+        }
+
+        $atencion = $ordenTerapia->atencion;
+
+        // Obtener procedimientos de la atención indexados por IdProducto
+        $procedimientosAtencion = $atencion->procedimientos->keyBy('IdProducto');
+
+        if ($atencion->idFuenteFinanciamiento == 1) {
+            return $this->terapiaParticular($ordenTerapia, $atencion, $procedimientosAtencion);
+        }
+
+        $codigosPrestacion = $atencion->servicioIngreso->codigosPrestacionales
+            ->pluck('FuaCodigoPrestacion')
+            ->toArray();
+        
+        $aplicaRC24 = count(array_intersect($codigosPrestacion, ['056', '906', '908'])) > 0;
+        $data = [];
+
+        if ($aplicaRC24) {
+            $codigosRc24 = Rc24::pluck('CodigoCpms')->toArray();
+            $idsProductosFiltrados = FactCatalogoServicio::whereNotIn('Codigo', $codigosRc24)
+                ->pluck('IdProducto')
+                ->toArray();
+
+            $procedimientosFiltrados = $ordenTerapia->procedimientos
+                ->filter(function ($proc) use ($idsProductosFiltrados) {
+                    return in_array($proc->pivot->IdProducto, $idsProductosFiltrados);
+                });
+
+            $data['Procedimientos'] = $procedimientosFiltrados->map(function ($proc) use ($procedimientosAtencion) {
+                $primerDiagnostico = $procedimientosAtencion->pluck('IdProducto', 'IdDiagnostico')->keys()->first();
+                
+                return [
+                    'IdProducto' => $proc->pivot->IdProducto,
+                    'IdDiagnostico' => $primerDiagnostico ?? null,
+                    'Cantidad' => 1,
+                    'Nombre' => $proc->Codigo.' '.$proc->Descripcion,
+                    'Precio' => $proc->pivot->Precio,
+                ];
+            });
+
+            $data['Diagnosticos'] = $atencion->atencionDiagnosticos->map(function ($item) {
+                $subClasificacionDx = $item->subClasificacionDx;
+                
+                if (trim($item->subClasificacionDx->Codigo) == 'D') {
+                    $subClasificacion = SubclasificacionDiagnostico::where('IdClasificacionDx', $item->IdClasificacionDx)
+                        ->where('Codigo', 'R')
+                        ->first();
+                    if ($subClasificacion) {
+                        $subClasificacionDx = $subClasificacion;
+                    }
+                }
+                
+                return [
+                    'IdDiagnostico' => $item->IdDiagnostico,
+                    'IdSubClasificacionDx' => $subClasificacionDx->IdSubclasificacionDx,
+                    'Nombre' => $item->diagnostico->Codigo.' '.$item->diagnostico->Descripcion
+                ];
+            });
+        }
+        
+        return $data;
+    }
+
+    private function terapiaParticular($ordenTerapia, $atencion, $procedimientosAtencion)
+    {   
+        // dd($procedimientosAtencion);
+        return [
+            
+            'Procedimientos' => $ordenTerapia->procedimientos->map(function ($proc) use ($procedimientosAtencion) {
+                $primerDiagnostico = $procedimientosAtencion->pluck('IdProducto', 'IdDiagnostico')->keys()->first();
+
+                return [
+                    'IdProducto' => $proc->pivot->IdProducto,
+                    'IdDiagnostico' => $primerDiagnostico ?? null,
+                    'Cantidad' => 1,
+                    'Nombre' => $proc->Codigo.' '.$proc->Descripcion,
+                    'Precio' => $proc->pivot->Precio,
+                ];
+            }),
+            'Diagnosticos' => $atencion->atencionDiagnosticos->map(function ($item) {
+                $subClasificacionDx = $item->subClasificacionDx;
+                
+                if (trim($item->subClasificacionDx->Codigo) == 'D') {
+                    $subClasificacion = SubclasificacionDiagnostico::where('IdClasificacionDx', $item->IdClasificacionDx)
+                        ->where('Codigo', 'R')
+                        ->first();
+                    if ($subClasificacion) {
+                        $subClasificacionDx = $subClasificacion;
+                    }
+                }
+                
+                return [
+                    'IdDiagnostico' => $item->IdDiagnostico,
+                    'IdSubClasificacionDx' => $subClasificacionDx->IdSubclasificacionDx,
+                    'Nombre' => $item->diagnostico->Codigo.' '.$item->diagnostico->Descripcion
+                ];
+            })
+        ];
+    }
     // Función auxiliar para fuente de financiamiento 1
     private function recetaParticular($request, $atencion)
     {
@@ -699,7 +835,8 @@ class Admision extends Atencion
                 'IdProducto' => $item->idItem,
                 'IdDiagnostico' => $item->idDiagnostico,
                 'Cantidad' => $item->CantidadPedida,
-                'Nombre' => $item->Producto->Codigo.' '.$item->Producto->Nombre
+                'Nombre' => $item->Producto->Codigo.' '.$item->Producto->Nombre,
+                'Precio' => $item->Precio,
             ];
         });
 

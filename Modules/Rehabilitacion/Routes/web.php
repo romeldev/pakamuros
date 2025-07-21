@@ -20,12 +20,33 @@ Route::prefix('rehabilitacion')->group(function() {
         'ordenes-terapias' => 'ordenTerapia'
     ]);
 
+    Route::apiResource('procedimientos-terapias', 'ProcedimientoTerapiaController')->parameters([
+        'procedimientos-terapias' => 'procterapia'
+    ]);
+
+    Route::apiResource('atenciones', 'AtencionRehController')->only(['index', 'show'])->parameters(['atenciones' => 'atencion']);
+    Route::apiResource('procedimiento-rehabilitacion', 'ProcedimientoTerapiaController')->parameters([
+        'procedimiento-rehabilitacion' => 'atencionProcedimiento'
+    ]);
+    Route::apiResource('diagnostico-rehabilitacion', 'DiagnosticoTerapiaController')->parameters([
+        'diagnostico-rehabilitacion' => 'atencionDiagnostico'
+    ]);
+    Route::put('diagnostico-rehabilitacion/{atencionDiagnostico}/sub-clasificacion', 'DiagnosticoTerapiaController@updateSubClasificacion');
+    Route::post('diagnostico-guardar', 'DiagnosticoTerapiaController@store');
+    Route::put('atenciones/{atencion}/consulta', 'AtencionRehController@saveConsulta');
+    Route::get('atenciones/{atencion}/consulta', 'AtencionRehController@getConsulta');
+    Route::put('atenciones/{atencion}/egreso', 'AtencionRehController@saveEgreso');
+    Route::delete('atenciones/{atencion}/egreso', 'AtencionRehController@deleteEgreso');
+
+
+
     Route::get('ordenes-terapias/{ordenTerapia}/hoja-medico', 'OrdenTerapiaController@hojaMedico');
     Route::get('ordenes-terapias/{ordenTerapia}/ticket-medico', 'OrdenTerapiaController@ticketMedico');
     Route::get('ordenes-terapias/{ordenTerapia}/hoja-tecnologo', 'OrdenTerapiaController@hojaTecnologo');
 
     Route::put('ordenes-terapias/{ordenTerapia}/estado', 'OrdenTerapiaController@updateEstado');
-    Route::get('ordenes/terapias', 'OrdenTerapiaController@ordenes');
+    Route::get('ordenes/terapias', 'OrdenTerapiaController@ordenes'); //antiguo pero aun en uso
+    Route::get('ordenes/terapiasNuevo', 'OrdenTerapiaController@ordenesTerapia'); //nuevo 
     Route::get('ordenes-terapias/{ordenTerapia}/triaje-ce', 'OrdenTerapiaController@triajeCE');
 
     Route::apiResource('sesiones-terapias', 'SesionTerapiaController')->parameters([

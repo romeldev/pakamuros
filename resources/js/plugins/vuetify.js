@@ -30,6 +30,7 @@ export default new Vuetify({
                 obstetricia: '#9E1B32',
                 anatoPato: '#c39cf5',
                 topico: '#d1ae95',
+                rehabilitacion: '#2fca7a',
                 cqx: '#2CBDB7',
                 // refcon: '#69C2E9',
                 // refcon: '#3C6B8E',

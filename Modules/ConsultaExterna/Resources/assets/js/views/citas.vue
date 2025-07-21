@@ -36,29 +36,29 @@
                 <v-col cols="12">
                     <v-btn @click="clear()" color="error" block><v-icon>mdi-broom</v-icon>LIMPIAR FILTROS</v-btn>
                 </v-col>
-                <v-col cols="12">
+                <v-col cols="12" class="d-flex align-center justify-center">
                     <v-alert dense text type="warning">
                         <!-- <template v-slot:prepend-inner>
                             <v-icon>mdi-information</v-icon>
                         </template> -->
-                        <v-row>
-                            <v-col cols="12">
+                        <!-- <v-row>
+                            <v-col cols="12"> -->
                                 <template v-if="form.Fecha">
-                                    <span>FECHA: </span>{{ $moment(form.Fecha).format('DD-MM-YYYY') }} <br>
+                                    <span>FECHA: {{ $moment(form.Fecha).format('DD-MM-YYYY') }} </span><br>
                                 </template>
                                 <template v-if="form.IdProgramacion">
                                     <template v-if="!form.Fecha">
-                                        <span>FECHA: </span>{{ programacion.Fecha ? $moment(programacion?.Fecha).format('DD-MM-YYYY'): '' }} <br>
+                                        <span>FECHA: {{ programacion.Fecha ? $moment(programacion?.Fecha).format('DD-MM-YYYY'): '' }}</span> <br>
                                     </template>
-                                    <span>HORA INICIO: </span>{{ programacion?.HoraInicio }} <br>
-                                    <span>HORA FIN: </span>{{ programacion?.HoraFin }} <br>
-                                    <span>P. de la Salud: </span>{{ medicos.find(x => x.IdMedico ==
-                        programacion.IdMedico)?.ApellidosNombres }} <br>
-                                    <span>Consultorio: </span>{{ servicios.find(x => x.IdServicio ==
-                        programacion.IdServicio)?.Nombre }}
+                                    <span>HORA INICIO: {{ programacion?.HoraInicio }} </span><br>
+                                    <span>HORA FIN: {{ programacion?.HoraFin }}</span> <br>
+                                    <span>P. de la Salud: {{ medicos.find(x => x.IdMedico ==
+                        programacion.IdMedico)?.ApellidosNombres }}</span> <br>
+                                    <span>Consultorio: {{ servicios.find(x => x.IdServicio ==
+                        programacion.IdServicio)?.Nombre }} </span>
                                 </template>
-                            </v-col>
-                        </v-row>
+                            <!-- </v-col>
+                        </v-row> -->
                     </v-alert>
                 </v-col>
             </v-row>

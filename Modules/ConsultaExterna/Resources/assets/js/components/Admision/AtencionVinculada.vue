@@ -1,7 +1,7 @@
 <template>
     <v-card outlined :loading="loading">
         <v-card-subtitle class="d-flex py-2">
-            <b>ATENCIÓN VINCULADA</b>
+            <b>ATENCIÓN VINCULADA</b> {{ form.IdServicioIngreso }}
             <!--v-btn color="info" x-small
                 @click="buscarReceta('ver')"
                 v-if="disabled && form.IdRecetaV"
@@ -46,8 +46,8 @@
                                 @keyup.enter="buscarReceta('validar')"
                             >
                                 <template #append>
-                                    <v-icon @click="buscarReceta('validar')" v-if="!tieneProcedimientos && !form.OrdenExterna" :disabled="disabled">mdi-magnify</v-icon>
-                                    <v-icon @click="resetReceta()" v-if="tieneProcedimientos && !disabled">mdi-delete-empty-outline</v-icon>
+                                    <v-icon @click="buscarReceta('validar')" v-if="!tieneProcedimientos && !form.OrdenExterna" :disabled="disabled" color="primary">mdi-magnify</v-icon>
+                                    <v-icon @click="resetReceta()" v-if="tieneProcedimientos && !disabled" small color="error">mdi-delete</v-icon>
                                 </template>
                             </v-text-field>
                         </v-col>
@@ -250,6 +250,7 @@ export default {
                 { text: "Procedimiento", value: "Nombre" },
                 { text: "Diagnóstico", value: "IdDiagnostico", align: "center" },
                 { text: "Cant. Solicitada", value: "Cantidad", align: "center" },
+                { text: "Precio", value: "Precio", align: "center" },
                 { text: "Acciones", value: "delete", align: "center" },
             ],
 
@@ -379,11 +380,13 @@ export default {
                     IdRecetaV: this.form.IdRecetaV,
                     IdPaciente: this.form.Paciente.IdPaciente,
                     IdAtencion: this.form.IdAtencion,
+                    IdServicioIngreso: this.form.IdServicioIngreso,
                     action: action
                 }
                 const {data} = await this.form.get(`/externa/receta-vinculada`, {params})
                 this.form.Diagnosticos.push(...data.Diagnosticos || [])
                 this.form.Procedimientos.push(...data.Procedimientos || [])
+                console.log('Se cargaron', data.Procedimientos)
                 if(data.Procedimientos.length > 0){
                     this.tab = 2
                     this.$toast('success', 'Orden extraida')

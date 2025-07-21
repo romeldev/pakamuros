@@ -139,7 +139,8 @@ class Atencion extends ModelSIGH
         'IdCuentaOrigen',
         'IdTriajeIngreso',
         'IntraExtraMural',
-        'Interconsulta'
+        'Interconsulta',
+        'IdOrden'
     ];
 
     protected $casts = [
@@ -191,6 +192,7 @@ class Atencion extends ModelSIGH
         'IdCuentaOrigen' => 'integer',
         'IdTriajeIngreso' => 'integer',
         'Interconsulta' => 'boolean',
+        'IdOrdenTerapia' => 'integer',
     ];
 
     protected $appends = [
@@ -777,6 +779,10 @@ class Atencion extends ModelSIGH
     public function atencionV()
     {
         return $this->belongsTo(Atencion::class, 'IdAtencionV', 'IdAtencion')->withDefault();
+    }
+    public function ordenTerapia()
+    {
+        return $this->belongsTo(OrdenTerapia::class, 'IdOrdenTerapia', 'IdOrdenTerapia')->withDefault();
     }
 
     // Interconsultas
