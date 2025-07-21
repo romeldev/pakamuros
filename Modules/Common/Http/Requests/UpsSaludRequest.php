@@ -24,9 +24,9 @@ class UpsSaludRequest extends FormRequest
         $id = ($model = $this->route('upssalud')) ? $model->IdServicioCatalogo : 'NULL';
 
         return [
-        'Denominacion' => 'required|string|max:100|unique:sigh.ServicioCatalogo,Denominacion,' . $id . ',IdServicioCatalogo',
-        'CodigoSuSalud' => 'required|string|min:2|max:10|regex:/^\d+$/|unique:sigh.ServicioCatalogo,CodigoSuSalud,' . $id . ',IdServicioCatalogo', //regex:/^\d+$/ para validar solo dígitos
-        'Servicio' => 'required|string',
+        'Denominacion' => 'required|string|min:5|max:150|unique:sigh.ServicioCatalogo,Denominacion,' . $id . ',IdServicioCatalogo',
+        'CodigoSuSalud' => 'required|string|regex:/^\d+$/|min:2|max:15|unique:sigh.ServicioCatalogo,CodigoSuSalud,' . $id . ',IdServicioCatalogo', //regex:/^\d+$/ para validar solo dígitos
+        'Servicio' => 'required|string|min:5|max:150',
     ];
     }
 }

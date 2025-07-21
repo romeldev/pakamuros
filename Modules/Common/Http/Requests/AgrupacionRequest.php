@@ -16,8 +16,8 @@ class AgrupacionRequest extends FormRequest
         $id = ($model = $this->route('agrupacione')) ? $model->IdAgrupacion : 'NULL';
         
         return [
-            'Abreviatura' => 'required|string|max:10|unique:AgrupacionServicio,Abreviatura,' . $id . ',IdAgrupacion',
-            'Nombre' => 'required|string|max:100|unique:AgrupacionServicio,Nombre,' . $id . ',IdAgrupacion',
+            'Abreviatura' => 'required|string|min:2|max:10|unique:AgrupacionServicio,Abreviatura,' . $id . ',IdAgrupacion',
+            'Nombre' => 'required|string|min:5|max:100|unique:AgrupacionServicio,Nombre,' . $id . ',IdAgrupacion',
         ];
 
     }

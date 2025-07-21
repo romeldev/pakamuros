@@ -19,7 +19,7 @@
                         <v-text-field
                             dense outlined
                             type="text"
-                            label="Denominacion"
+                            label="Denominación"
                             v-model="form.Denominacion"
                             hide-details="auto"
                             :error="form.errors.has('Denominacion')"
@@ -34,7 +34,7 @@
                         <v-text-field
                             dense outlined
                             type="text"
-                            label="Codigo Su Salud"
+                            label="Código Su Salud"
                             v-model="form.CodigoSuSalud"
                             hide-details="auto"
                             :error="form.errors.has('CodigoSuSalud')"
@@ -141,7 +141,12 @@ export default {
                     }
                     this.close() 
                 } catch (error) {
-                    this.$toast('error', error.message)
+                    //Si el error tiene codigo 422, significa que hay un error de validación
+                    if (error.response && error.response.status === 422) {
+                        this.$toast('error', error.response.data.message)
+                    } else {
+                        this.$toast('error', error.message)
+                    }
                 } finally {
                     this.saving = false
                 }

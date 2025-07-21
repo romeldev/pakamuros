@@ -14,7 +14,7 @@
             <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text class="pt-2">
                 <v-row>
-                    
+                    <!-- Campo para la denominación -->
                     <v-col cols="12" sm="12" md="12">
                         <v-text-field
                             dense outlined
@@ -29,6 +29,21 @@
                             :clearable="clearable"
                         ></v-text-field>
                     </v-col>  
+                    <!--CodigoSis -->
+                    <v-col cols="12" sm="12" md="12">
+                        <v-text-field
+                            dense outlined
+                            type="text"
+                            label="Codigo Sis"
+                            v-model="form.CodigoSis"
+                            hide-details="auto"
+                            :error="form.errors.has('CodigoSis')"
+                            :error-messages="form.errors.get('CodigoSis')"
+                            :loading="loadingMeta"
+                            :readonly="readonly"
+                            :clearable="clearable"
+                        ></v-text-field>
+                    </v-col>
 
                     <v-col cols="12" sm="12" md="12">
                         <v-text-field
@@ -142,7 +157,12 @@ export default {
                     }
                     this.close() 
                 } catch (error) {
-                    this.$toast('error', error.message)
+                    //Si el error tiene codigo 422, significa que hay un error de validación
+                    if (error.response && error.response.status === 422) {
+                        this.$toast('error', error.response.data.message)
+                    } else {
+                        this.$toast('error', error.message)
+                    }
                 } finally {
                     this.saving = false
                 }

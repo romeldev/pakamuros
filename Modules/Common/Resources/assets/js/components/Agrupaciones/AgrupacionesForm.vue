@@ -19,21 +19,6 @@
                         <v-text-field
                             dense outlined
                             type="text"
-                            label="Abreviatura"
-                            v-model="form.Abreviatura"
-                            hide-details="auto"
-                            :error="form.errors.has('Abreviatura')"
-                            :error-messages="form.errors.get('Abreviatura')"
-                            :loading="loadingMeta"
-                            :readonly="readonly"
-                            :clearable="clearable"
-                        ></v-text-field>
-                    </v-col>  
-
-                    <v-col cols="12" sm="12" md="12">
-                        <v-text-field
-                            dense outlined
-                            type="text"
                             label="Nombre"
                             v-model="form.Nombre"
                             hide-details="auto"
@@ -44,7 +29,21 @@
                             :clearable="clearable"
                         ></v-text-field>
                     </v-col> 
-                     
+                     <v-col cols="12" sm="12" md="12">
+                        <v-text-field
+                            dense outlined
+                            type="text"
+                            label="Abreviatura"
+                            v-model="form.Abreviatura"
+                            hide-details="auto"
+                            :error="form.errors.has('Abreviatura')"
+                            :error-messages="form.errors.get('Abreviatura')"
+                            :loading="loadingMeta"
+                            :readonly="readonly"
+                            :clearable="clearable"
+                        ></v-text-field>
+                    </v-col>  
+ 
                 </v-row>
             </v-card-text>
 
@@ -139,7 +138,12 @@ export default {
                     }
                     this.close() 
                 } catch (error) {
-                    this.$toast('error', error.message)
+                    //Si el error tiene codigo 422, significa que hay un error de validación
+                    if (error.response && error.response.status === 422) {
+                        this.$toast('error', error.response.data.message)
+                    } else {
+                        this.$toast('error', error.message)
+                    }
                 } finally {
                     this.saving = false
                 }

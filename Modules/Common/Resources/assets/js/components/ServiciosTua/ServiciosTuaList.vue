@@ -11,7 +11,7 @@
     <v-card-text>
         <v-row dense>
             <!--  campos para buscar por nombre -->
-            <v-col cols="6" sm="6" md="6">
+            <v-col cols="12" sm="12" md="6">
                 <v-text-field dense outlined
                     label="Nombre" clearable
                     v-model="form.Nombre"
@@ -20,10 +20,10 @@
                 ></v-text-field>
             </v-col>
             <!-- Buscar por Agrupacion con campo desplegable -->
-            <v-col cols="4" sm="4" md="4">
+            <v-col cols="12" sm="10" md="4">
                 <v-autocomplete dense outlined
                     :items="meta.GrupoServiciosTua"
-                    label="Servicio Grupo"
+                    label="Servicio Grupo" clearable
                     v-model="form.IdAgrupacionServicio"
                     hide-details
                     @keyup.enter="getData()"
@@ -114,8 +114,8 @@ export default {
                 {text: "ID", value: 'IdServicio', width: 100, align: 'center' },
                 { text: 'Nombre', value: 'Nombre', align: 'left' },
                 { text: 'Hora', value: 'Hora', align: 'center' },
-                { text: 'ID Agrupacion servicio', value: 'IdAgrupacionServicio', align: 'center' },
-                { text: 'Nombre Agrupacion', value: 'NombreAgrupacion', align: 'center' },
+                // { text: 'ID Agrupacion servicio', value: 'IdAgrupacionServicio', align: 'center' },
+                { text: 'Nombre Agrupación', value: 'NombreAgrupacion', align: 'center' },
                 { text: 'Acciones', value: 'actions', width: 100, align: 'center' },
             ],
 

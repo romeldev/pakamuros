@@ -12,22 +12,6 @@ use Modules\Common\Http\Resources\ServicioTuaResource;
 
 class ServicioTuaController extends Controller
 {
-    // public function index(Request $request)
-    // {
-    //     $query = ServicioTua::query();
-
-    //     //Mostrar segun filtro Nombre
-    //     // por Nombre
-    //     if ($request->has('Nombre')) {
-    //         $query->where('Nombre', 'like', '%' . $request->Nombre . '%');
-    //     }
-
-    //     $data = $query->orderBy('IdServicio')
-    //         ->paginate($request->itemsPerPage ?? 10);
-
-    //     return ServicioTuaResource::collection($data);
-    // }
-
     public function index(Request $request)
     {
         $query = ServicioTua::select(
@@ -49,7 +33,7 @@ class ServicioTuaController extends Controller
             }
         }
 
-        $data = $query->orderBy('ServicioTua.IdServicio')
+        $data = $query->orderBy('ServicioTua.IdServicio', 'desc')
                     ->paginate($request->itemsPerPage ?? 10);
 
         return ServicioTuaResource::collection($data);

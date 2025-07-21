@@ -12,7 +12,7 @@
     <v-card-text>
         <v-row dense>
 
-            <v-col cols="8" sm="6" md="5">
+            <v-col cols="10" sm="8" md="5">
                 <v-text-field dense outlined
                     label="Descripción" clearable
                     v-model="form.Descripcion"
@@ -103,8 +103,8 @@ export default {
             headers: [
                 { text: 'ID', value: 'IdColegio', width: 100, align: 'center' },
                 { text: 'Descripción', value: 'Descripcion', align: 'center' },
-                { text: 'Codigo Sis', value: 'CodigoSis', align: 'center' },
-                { text: 'Codigo Refcon', value: 'CodigoRefcon', align: 'center' },
+                { text: 'Código Sis', value: 'CodigoSis', align: 'center' },
+                { text: 'Código Refcon', value: 'CodigoRefcon', align: 'center' },
                 { text: 'Acciones', value: 'actions', width: 100, align: 'center' },
             ],
 

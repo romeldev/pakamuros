@@ -16,9 +16,9 @@ class UpsSighRequest extends FormRequest
         $id = ($model = $this->route('upsigh')) ? $model->IdUps : 'NULL';
 
         return [
-        'Denominacion' => 'required|string|max:100|unique:sigh.Ups,Denominacion,' . $id . ',IdUps',
-        'CodigoSuSalud' => 'required|string|min:2|max:10|regex:/^\d+$/|unique:sigh.Ups,CodigoSuSalud,' . $id . ',IdUps', // regex:/^\d+$/ para validar solo dígitos
-    ];
+        'Denominacion' => 'required|string|min:5|max:100|unique:sigh.Ups,Denominacion,' . $id . ',IdUps',
+        'CodigoSuSalud' => 'required|string|min:2|max:15|regex:/^\d+$/|unique:sigh.Ups,CodigoSuSalud,' . $id . ',IdUps', // regex:/^\d+$/ para validar solo dígitos
+        ];
     }
 
     /**

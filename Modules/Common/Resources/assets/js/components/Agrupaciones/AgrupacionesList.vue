@@ -11,7 +11,7 @@
     <v-card-text>
         <v-row dense>
             <!--  campos para buscar por abreviatura o nombre -->
-            <v-col>
+            <v-col cols="12" sm="12" md="6">
                 <v-text-field dense outlined
                     label="Abreviatura" clearable
                     v-model="form.Abreviatura"
@@ -19,7 +19,7 @@
                     @keyup.enter="getData()"
                 ></v-text-field>
             </v-col>
-            <v-col>
+            <v-col cols="12" sm="10" md="4">
                 <v-text-field dense outlined
                     label="Nombre" clearable
                     v-model="form.Nombre"
@@ -111,7 +111,7 @@ export default {
             headers: [
                 {text: "ID", value: 'IdAgrupacion', width: 100, align: 'center' },
                 { text: 'Abreviatura', value: 'Abreviatura', align: 'center' },
-                { text: 'Nombre', value: 'Nombre', align: 'center' },
+                { text: 'Nombre', value: 'Nombre', align: 'left' },
                 { text: 'Acciones', value: 'actions', width: 100, align: 'center' },
             ],
 

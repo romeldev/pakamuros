@@ -24,10 +24,30 @@ class RefColegiosRequest extends FormRequest
     public function rules()
     {
         $id = ($model = $this->route('refcolegio')) ? $model->Codigo : 'NULL';
-
+        // Esto regex:/^(0[1-9]|[1-9][0-9])$/ es para validar que el campo Codigo acepte valores como "01", "02", etc.
+    
         return [
-            'Descripcion' => 'required|string|max:100|unique:RefColegios,Descripcion,' . $id . ',Codigo',
-            'Codigo' => 'required|string|max:10|regex:/^\d+$/|unique:RefColegios,Codigo,' . $id . ',Codigo', // regex:/^\d+$/ para validar solo digitos
+        'Descripcion' => [
+            'required',
+            'string',
+            'min:5',
+            'max:200',
+            'unique:RefColegios,Descripcion,' . $id . ',Codigo'
+        ],
+        'Codigo' => [
+            'required',
+            'string',
+            'regex:/^(0[1-9]|[1-9][0-9])$/',
+            'max:2',
+            'unique:RefColegios,Codigo,' . $id . ',Codigo'
+        ],
     ];
+    }
+
+    public function messages()
+    {
+        return [
+            'Codigo.regex' => 'El campo Código debe ser un número entre 01 y 99.',
+        ];
     }
 }

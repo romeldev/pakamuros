@@ -109,8 +109,8 @@ export default {
             loading: false,
             headers: [
                 { text: 'ID', value: 'IdUps', width: 100, align: 'center' },
-                { text: 'Denominacion', value: 'Denominacion', align: 'center' },
-                { text: 'Codigo Su Salud', value: 'CodigoSuSalud', align: 'center' },
+                { text: 'Denominación', value: 'Denominacion', align: 'center' },
+                { text: 'Código Su Salud', value: 'CodigoSuSalud', align: 'center' },
                 { text: 'Acciones', value: 'actions', width: 100, align: 'center' },
             ],
 
@@ -157,12 +157,13 @@ export default {
             if (action === 'create') {
                 this.items.unshift(item)
             } else if (action === 'delete') {
-                const foundIndex = this.items.findIndex(x => x.Codigo === item.IdUps)
+
+                const foundIndex = this.items.findIndex(x => x.IdUps === item.IdUps)
                 // if (foundIndex !== -1) {
                 this.items.splice(foundIndex, 1)
                 // }
             } else if (action === 'edit') {
-                const foundIndex = this.items.findIndex(x => x.Codigo === item.IdUps);
+                const foundIndex = this.items.findIndex(x => x.IdUps === item.IdUps);
                 // if (foundIndex !== -1) {
                 this.items.splice(foundIndex, 1, item);
             }
