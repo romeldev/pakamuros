@@ -28,7 +28,7 @@
                                 hide-details="auto"
                                 :error="form.errors.has('IdUps')"
                                 :error-messages="form.errors.get('IdUps')"
-                                :readonly="readonly"
+                                readonly
                             ></v-autocomplete>
                         </v-col>
                         <v-col cols="12" sm="4" md="3"><!-- datetime-local -->

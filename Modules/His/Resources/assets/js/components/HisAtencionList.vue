@@ -193,12 +193,16 @@ export default {
       handler: 'clearSearch'
     },
     'form.Fecha':{
-      handler: 'clearSearch'
+      handler(newVal){
+        this.clearSearch()
+        if(this.$route.query.Fecha !== newVal) this.$router.replace({ query: { ...this.$route.query, Fecha: this.form.Fecha } })
+      }
     }
   },
 
   created() {
-    this.autoSelectMedico()
+    if(this.$route.query.Fecha) this.form.Fecha =  this.$route.query.Fecha
+    this.autoSelectMedico() 
   },
 
   computed:{
@@ -213,7 +217,7 @@ export default {
     },
 
     _medicos(){
-      const IdMedico = this.$user().medico?.IdMedico
+      const IdMedico = this.$user().IdMedico
       if(IdMedico)return this.medicos.filter(medico => medico.value == IdMedico)
       return this.medicos
     },
@@ -227,8 +231,9 @@ export default {
     },
 
     disabledFirma(){
+      if(this.item.IdMedico != this.$user().IdMedico) return true
       if(this.isSigned) return false
-      return !this.items.every(item => item.Id != null && ![4].includes(item?.Estado.Id));
+      return !this.items.every(item => item.Id != null && ![4].includes(item?.Estado.Id))
     }
 
   },
@@ -242,7 +247,10 @@ export default {
 
     autoSelectMedico() {
       const IdMedico = this.$user().medico?.IdMedico
-      if(IdMedico) this.form.IdMedico = IdMedico
+      if(IdMedico){
+        this.form.IdMedico = IdMedico
+        if(this.form.Fecha) this.getProgramacion()
+      }
     },
 
     async getData(resetPage=true){

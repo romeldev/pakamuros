@@ -29,7 +29,7 @@ class HisDestroyRequest extends FormRequest
         if( !$validator->fails() ) {
             $validator->after(function ($validator) {
 
-                if( !$this->validarFirmaDigital($validator)) return;
+                //if( !$this->validarFirmaDigital($validator)) return;
                 if( !$this->validarEstadoRegistro($validator)) return;
 
             });
