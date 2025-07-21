@@ -87,6 +87,15 @@
 export default {
 
     props: {
+         datosform: {
+            type: Object,
+            required: true
+        },
+        idFuenteFinanciamiento: {
+            type: Number,
+            required: true
+        },
+    
         width: { type: Number, default: 500 },
         closeAfterSelect: { type: Boolean, default: false },
     },
@@ -167,26 +176,35 @@ export default {
             this.canFetch = false
         },
 
-        async getData(resetPage=true) {
-            if(this.canFetch==false) return this.canFetch=true
+  
+         async getData(resetPage = true) {
+            console.log("HOLAAAAA")
+                    console.log("recibiendo parametro",this.idFuenteFinanciamiento)
 
-            if(resetPage) this.page = 1
+            if (!this.canFetch) {
+                this.canFetch = true;
+                return;
+            }
+            if (resetPage) this.page = 1;
 
             try {
-                this.loading = true
-                this.form.clear()
+                this.loading = true;
+                this.form.clear();
+
+                // Incluye aquí tu idFuente en el payload
                 const params = {
                     ...this.form.data(),
                     page: this.page,
-                }
+                    idFuenteFinanciamiento: this.idFuenteFinanciamiento   // ← aquí
+                };
 
-                const {data} = await this.form.get(`${this.apiResource}`, {params})
-                this.items = data.data
-                this.pageCount = data.meta.last_page
+                const { data } = await this.form.get(this.apiResource, { params });
+                this.items = data.data;
+                this.pageCount = data.meta.last_page;
             } catch (error) {
-                this.$toast('error', error.message)
+                this.$toast('error', error.message);
             } finally {
-                this.loading = false
+                this.loading = false;
             }
         },
     }
