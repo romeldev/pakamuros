@@ -1,7 +1,7 @@
 <template>
     <div>
         <ResourceForm ref="ResourceForm" @submited="$refs.ResourceList.updateItem($event)"
-            :Diagnosticos="Diagnosticos"
+            :Diagnosticos="Diagnosticos" :IdTipoFinanciamiento="IdTipoFinanciamiento"
         />
 
         <ResourceList ref="ResourceList" @click:crud="$refs.ResourceForm.open($event)"
@@ -26,7 +26,7 @@ export default {
         IdAtencion: { type: Number },
         IdServicio: { type: Number },
         IdMedico: { type: Number },
-
+        IdTipoFinanciamiento: { type: Number },
         items: { type: Array, default: () => [] },
         loading: { type: Boolean },
 
