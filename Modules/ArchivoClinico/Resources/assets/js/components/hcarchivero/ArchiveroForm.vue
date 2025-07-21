@@ -188,12 +188,12 @@ export default {
     };
   },
   computed: {
-        readonly() {
-            return !['create', 'edit'].includes(this.action)
-        },
-        clearable() {
-            return ['create', 'edit'].includes(this.action) && !this.identidadConsultada
-        },
+    readonly() {
+        return !['create', 'edit'].includes(this.action)
+    },
+    clearable() {
+        return ['create', 'edit'].includes(this.action)
+    },
     _servicios(){
       return this.meta.servicioOptions.filter(x =>
         (!this.form.IdTipoServicio || x.IdTipoServicio == this.form.IdTipoServicio) &&
@@ -366,7 +366,7 @@ export default {
         this.form.reset()
         this.action = null
         this.item   = null
-        this.index  = null
+        //this.index  = null
         this.dialog = false
     }, 
     

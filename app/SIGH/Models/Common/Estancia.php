@@ -8,6 +8,7 @@ use Awobaz\Compoships\Compoships;
 use Carbon\Carbon;
 use Modules\Emergencia\Events\EstanciaEvent;
 use Modules\Enfermeria\Models\SignoVital;
+use Modules\Obstetricia\Models\SignoVital as SignoVitalObstetricia;
 
 class Estancia extends ModelSIGH {
 
@@ -82,6 +83,10 @@ class Estancia extends ModelSIGH {
     public function signosVitales()
     {
         return $this->hasMany(SignoVital::class, 'IdEstanciaHospitalaria' );
+    }
+     public function signosVitalesObs()
+    {
+        return $this->hasMany(SignoVitalObstetricia::class, 'IdEstanciaHospitalaria' );
     }
 
     public function getIdEstanciaAttribute()

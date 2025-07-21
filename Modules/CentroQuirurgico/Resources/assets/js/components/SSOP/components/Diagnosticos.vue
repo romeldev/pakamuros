@@ -61,7 +61,7 @@ export default {
         return {
 
             headers: [
-                { text: 'Código', value: 'CodigoCIE10', width: 100, align: 'center' },
+                { text: 'Código', value: 'CodigoCIE10', width: 100, align: 'center'},
                 { text: 'Descripción', value: 'Descripcion' },
                 { text: 'Acciones', value: 'actions', width: 50, align: 'center' }
             ],

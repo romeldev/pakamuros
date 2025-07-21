@@ -9,6 +9,9 @@
         :search-input.sync="search"
         hide-details="auto"
         :error="error"
+        :menu-props="{
+            maxWidth: '820px',   // Ancho mínimo del menú
+        }"
         :error-messages="errorMessages"
         @change="$emit('change', $event)"
         :return-object="returnObject"

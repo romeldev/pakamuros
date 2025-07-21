@@ -92,6 +92,14 @@ class RefconService implements RefconServiceInterface
         return $res;
     }
 
+    public function consultarEstadoReferencia($codRenipressOrigen, $nroReferencia, $anio){
+        $slug = "servicio/v1.0.0/consultaEstadoReferencia/{$codRenipressOrigen}/{$nroReferencia}/{$anio}";
+        $url = $this->url.'/'.$slug;
+        $res = $this->http('post', $url, null);
+      
+        return $res;
+    }
+
     public function http($method, $url, $payload)
     {     
         $response =  Http::withHeaders([

@@ -6,6 +6,7 @@ use App\Http\Resources\CBasicSeguroSisResource;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Modules\CentroQuirurgico\Models\RQConfigLab;
 use Modules\Common\Http\Resources\ResultadoLabResource;
+use Modules\ConsultaExterna\Http\Resources\AtencionDiagnosticoResource;
 use Modules\Laboratorio\Models\v1\Examen;
 
 class AtencionSSOPShowResource extends JsonResource
@@ -47,6 +48,7 @@ class AtencionSSOPShowResource extends JsonResource
             'SIS'                       => optional($this->DatosAdicionales->SeguroSis)->SisText,
             'IdSiaSis'                  => optional($this->DatosAdicionales->SeguroSis)->idNumReg,
             //Lab
+            'Diagnosticos'              => AtencionDiagnosticoResource::collection($this->AtencionDiagnosticos),
             'Hemoglobina'               => ResultadoLabResource::make($this->Paciente->ultimoResultadoLab('85018')) ?? null,
             'GrupoSanguineo'            => ResultadoLabResource::make($this->Paciente->ultimoResultadoLab('86900')) ?? null,
             'FactorRH'                  => ResultadoLabResource::make($this->Paciente->ultimoResultadoLab('86901')) ?? null,

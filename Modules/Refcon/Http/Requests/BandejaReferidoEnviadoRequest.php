@@ -23,7 +23,7 @@ class BandejaReferidoEnviadoRequest extends FormRequest
     {
         $rules = [
             'CodigoIpressOrigen' => 'required',
-            'CodigoUpsOrigen' => 'required',
+            //'CodigoUpsOrigen' => 'required',
             'FechaInicio' => 'required',
             'FechaFin' => 'required',
             'Limite' => 'required',

@@ -193,12 +193,13 @@ export default {
             TipoDocumento: null,
             DireccionDomicilio: null,
             Sexo: null,
+            Procedimientos: [],
             FuenteFinanciamiento: null,
         }),
         RespHeaders: [
             { text: "CIE10", value: "CodigoCIE10", sortable: false, width: "8rem" },
             { text: "Nombre", value: "Descripcion", sortable: false },
-            { text: "", value: "actions", sortable: false, width: "5rem" },
+            { text: "Acciones", value: "actions", sortable: false, width: "5rem" },
         ],
     }),
     computed: {
@@ -255,7 +256,7 @@ export default {
             this.form.busy = false;
         },
         handleCuenta(data) {
-            console.log(data);
+            // console.log(data);
             this.form.IdCuenta = data.IdCuenta;
             this.form.AtencionId = data.IdAtencion;
             this.form.PacienteId = data.IdPaciente;
@@ -270,6 +271,16 @@ export default {
             this.form.DireccionDomicilio = data.DireccionDomicilio;
             this.form.FuenteFinanciamiento = data.FuenteFinanciamiento;
             this.form.Sexo = data.Sexo;
+            if (data.Diagnosticos && Array.isArray(data.Diagnosticos)) {
+                this.form.Diagnosticos = data.Diagnosticos.map(item => ({
+                    IdDiagnostico: item.IdDiagnostico,
+                    CodigoCIE10: item.Codigo,
+                    // CORREGIR: Usar 'Diagnostico' en lugar de 'Descripcion'
+                    Descripcion: item.Diagnostico // Asegúrate que el campo se llama 'Diagnostico'
+                }));
+            } else {
+                this.form.Diagnosticos = [];
+            }
         },
         async getCamasDisponibles() {
             const { data } = await this.fetchHospCommon("getCamasDisponibles");

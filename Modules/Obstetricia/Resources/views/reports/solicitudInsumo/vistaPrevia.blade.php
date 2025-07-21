@@ -1,366 +1,868 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <h1 class="header">NOTAS DE OBSTETRICIA</h1>
-    <style scoped>
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-        th,
-        td {
-            border: 1px solid black;
-            padding: 8px;
-        }
-        th {
-            background-color: #f2f2f2;
-        }
-        .header {
-            text-align: center;
-            font-weight: bold;
-        }
-        .items-title {
-            font-weight: bold;
-        }
-        .items-foter {
-            width: 10%;
-            /* Establece un ancho menor para Fecha y Hora */
-            text-align: center;
-        }
-        .long-cell {
-            width: 20%;
-            height: 200px;
-            /* Ajusta el ancho al deseado */
-            text-align: left;
-            /* Si prefieres alinear el texto a la izquierda */
-        }
-        body {
-            font-family: 'Verdana', sans-serif;
-            margin: 0;
-            padding: 0;
-        }
-        .datos-generales {
-            font-family: 'Verdana', sans-serif;
-            margin-bottom: 20px;
-            font-size: 16px;
-            /* Reduce font size */
-        }
-        th.datos-generales,
-      
-        .datos-generales td {
-            font-weight: normal;
-        }
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>HISTORIA - CE</title>
 
-        .datos-generales .row {
-            display: block;
-        }
-        .datos-generales .row>div {
-            display: inline-block;
-            margin-right: 20px;
-            /* Espacio entre elementos */
-            vertical-align: top;
-        }
-        .datos-generales strong {
-            font-weight: bold;
-        }
-        .datos-generales div {
-            margin-bottom: 5px;
-        }
-        .container {
-            position: absolute;
-            width: 100%;
-        }
-        .content {
-            padding-bottom: 100px;
-            /* Asegura que haya espacio para el footer */
-        }
-        .datos-generales {
-            margin: 0;
-            padding: 0;
-        }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-        th,
-        td {
-            border: 1px solid black;
-            padding: 8px;
-        }
-        body {
-            display: flex;
-            flex-direction: column;
-            height: 100vh;
-            margin: 0;
-        }
-        .container {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-        .content {
-            flex: 1;
-        }
-        .footer {
-            position: absolute;
-            bottom: 0;
-            width: 100%;
-            text-align: right;
-        }
-        .datos-generales {
-            margin: 0;
-            padding: 0;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-        th,
-        td {
-            border: 1px solid black;
-            padding: 8px;
-            text-align: center;
-        }
-  
-        .items-desc {
-            /* font-family: 'Verdana', sans-serif; */
-            margin-bottom: 20px;
-            font-size: 16px;
-            text-align: left;
-
-            /* Reduce font size */
-        }
-        th.items-desc {
-            /* font-family: 'Verdana', sans-serif; */
-            text-transform: uppercase;
-            
-            /* margin-bottom: 20px; */
-            padding: 3px;
-            font-size: 13px;
-            background-color: #ffffff;
-            /* Reduce font size */
-        }
-        td.items-desc {
-            /* font-family: 'Verdana', sans-serif; */
-            font-family:'Verdana', sans-serif;
-            /* text-transform: uppercase; */
-            border: 1px solid rgb(90, 88, 88);
-            background-color: #ffffff;
-            
-            /* margin-bottom: 20px; ancho del renglon*/
-            padding: 3px;
-            font-size: 14px;
-            /* Reduce font size */
-        }
-        .hora {
-            width: 5%;
-            /* Reducir el ancho a 5% para la hora */
-            text-align: center;
-        }
-        td.hora {
-            /* text-transform: uppercase; */
-            font-family:'Verdana', sans-serif;
-            padding: 3px;
-            border: 1px solid rgb(90, 88, 88);
-            font-size: 14px;
-        }
-        th.hora {
-            text-transform: uppercase;
-            padding: 3px;
-            border: 1px solid rgb(90, 88, 88);
-            font-size: 14px;
-            background-color: #c1bcbc;
-        }
-        /* Mantén el ancho de la columna de fecha */
-        .fecha {
-            width: 15%;
-            font-family: 'Verdana', sans-serif;
-            /* Mantén un ancho más generoso para la fecha */
-            text-align: center;
-
-        }
-        td.fecha {
-            /* text-transform: uppercase; */
-            font-family:'Verdana', sans-serif;
-            padding: 3px;
-            font-size: 14px;
-        }
-        th.fecha {
-            text-transform: uppercase;
-            padding: 3px;
-            font-size: 14px;
-            background-color: #c1bcbc;
-        }
-        .items-nota {            
-            font-family: 'Verdana', sans-serif;
-            margin-bottom: 20px;
-            font-size: 16px;
-            /* Reduce font size */
-        }
-        th.items-nota {
-            text-transform: uppercase;
-            /* font-weight: bold; */
-            padding: 5px;
-            /* border: 1px solid rgb(90, 88, 88); */
-            font-size: 12px;
-            /* Reduce font size */
-            background-color: #c1bcbc;
-        }
-        .items-nota {
-            width: 80%;
-            text-align: left;
-        };
-
-    </style>
+    {{-- <link rel="stylesheet" href="{{ asset('css/oficio.css') }}"> --}}
+    {!! cssInLine('css/oficio.css') !!}
 </head>
-{!! $watermark ?? '' !!}
 
-@php
-    use Carbon\Carbon;
-    $fechaApertura = new Carbon($notaenfermeria->FechaApertura);
-    $fechaNacimiento = new Carbon($atencion->paciente->FechaNacimiento);
-    $edad = $fechaNacimiento->diffInYears($fechaApertura);
-
-    [$fechaApertura, $horaApertura] = explode(' ', $notaenfermeria->FechaApertura);
-    // [$fechaCierre, $horaCierre] = explode(' ', $notaenfermeria->FechaCierre);
-    $horaApertura = substr($horaApertura, 0, 5);
-    // $horaCierre = substr($horaCierre, 0, 5);
-@endphp
-{{-- <body>
-    <div class="datos-generales">
-        <strong> DATOS GENERALES</strong>
-        <br><br>
-        <div class="row">
-            <div><strong>PACIENTE:</strong> {{ strtoupper($atencion->paciente->ApellidosNombres) }}</div>
-            <div><strong>EDAD:</strong> {{ strtoupper($edad) }}</div>
-            <div><strong>SEXO:</strong> {{ strtoupper($sexopaciente->sexo->Descripcion) }}</div>
-            <div><strong>N° H.C:</strong> {{ strtoupper($atencion->paciente->NroDocumento) }}</div>
-            <div><strong>N° ARCHIVO:</strong> {{ strtoupper($atencion->paciente->NroHistoriaClinica) }}</div>
-        </div>
-    </div>
-</body> --}}
-
-<br>
-<table>
-    <tr>
-        <th class="fecha" style="text-transform: uppercase;">Fecha</th>
-        <th class="hora"style="text-transform: uppercase;">Hora</th>
-        <th class="items-nota" colspan="4" style="text-transform: uppercase;"></th>
-        
-    </tr>
-    <tr>
-        <th class="items-desc" style="text-transform: uppercase;"></th>
-        <th class="items-desc"style="text-transform: uppercase;"></th>
-        <th class="items-desc" colspan="4" style="text-transform: uppercase;">S (Datos Subjetivos)</th>
-        
-    </tr>
-    <tr>
-        
-        <td class="fecha">{{ $fechaApertura }}</td>
-        <td class="hora">{{ $horaApertura }}</td>
-        <td class="items-desc" colspan="4">{{ $notaenfermeria->DatosSubjetivos }}</td>
-    </tr>
-    <tr>
-        <th class="items-desc" style="text-transform: uppercase;"></th>
-        <th class="items-desc" style="text-transform: uppercase;"></th>
-        <th class="items-desc" colspan="4" style="text-transform: uppercase;">O (Datos Objetivos)</th>
-    </tr>
-    <tr>
-        <td class="fecha">{{ $fechaApertura }}</td>
-        <td class="hora">{{ $horaApertura }}</td>
-        <td class="items-desc" colspan="4">{{ $notaenfermeria->DatosObjetivos }}</td>
-    </tr>
-    <tr>
-        <th class="items-desc" style="text-transform: uppercase;"></th>
-        <th class="items-desc" style="text-transform: uppercase;"></th>
-        <th class="items-desc" colspan="4" style="text-transform: uppercase;">A (Análisis - Diagnósticos de
-            Obstetricia)</th>
-    </tr>
-
-    @foreach ($notaenfermeria->notasDiagnosticos as $item)
-        @php
-            [$fechaRegistro, $horaRegistro] = explode(' ', $item->FechaRegistro);
-        @endphp
-
-        <tr>
-            <td class="fecha">-</td>
-            <td class="hora">-</td>
-            <td class="items-desc" colspan="4">{{ $loop->iteration }}.- {{ $item->Descripcion }}</td>
-        </tr>
-    @endforeach
-    <tr>
-        <th class="items-desc" style="text-transform: uppercase;"></th>
-        <th class="items-desc" style="text-transform: uppercase;"></th>
-        <th class="items-desc" colspan="4" style="text-transform: uppercase;">P (Plan de Cuidados)</th>
-    </tr>
-    @foreach ($notaenfermeria->notasPlanes as $item)
-        @php
-            [$fechaRegistro, $horaRegistro] = explode(' ', $item->FechaRegistro);
-        @endphp
-
-        <tr>
-            <td class="fecha">-</td>
-            <td class="hora">-</td>
-            <td class="items-desc" colspan="4">{{ $loop->iteration }}.- {{ $item->Descripcion }}</td>
-        </tr>
-    @endforeach
-
+<body>
     @php
-        // Ordenar las intervenciones por FechaRegistro y HoraRegistro
-        $intervencionesOrdenadas = $notaenfermeria->notasIntervencion->sortBy(function($item) {
-            return strtotime($item->FechaRegistro);
-        });
+        $anamnesis = $reportePrevia->Anamnesis;
+        $atencion = $reportePrevia->Atencion;
+        $paciente = $atencion->Paciente;
+        $filiacion = $atencion->DatosAdicionales->SisFiliacion;
+        $datosAdicionales = $atencion->DatosAdicionales;
+        $objetivos = $reportePrevia->Objetivos;
+        // $edad = $atencion->Paciente->FechaNacimiento;
+        $edad = date('Y-m-d', strtotime($atencion->Paciente->FechaNacimiento));
+
     @endphp
-    <tr>
-        <th class="items-desc" style="text-transform: uppercase;"></th>
-        <th class="items-desc" style="text-transform: uppercase;"></th>
-        <th class="items-desc"colspan="4" style="text-transform: uppercase;">I (Intervenciones)</th>
-    </tr>
-    {{-- @foreach ($notaenfermeria->notasIntervencion as $item) --}}
-    @foreach ($intervencionesOrdenadas as $item)
-        @php
-            [$fechaRegistro, $horaRegistro] = explode(' ', $item->FechaRegistro);
-            $horaRegistro = substr($horaRegistro, 0, 5);
-        @endphp
+     <div class="watermark">VISTA PREVIA</div>
 
-        <tr>
-            <td class="fecha">{{ $fechaRegistro }}</td>
-            <td class="hora">{{ $horaRegistro }}</td>
-            <td class="items-desc" colspan="4">{{ $loop->iteration }}.- {{ $item->Descripcion }}</td>
-        </tr>
-    @endforeach
+    {{-- TITULO --}}
+    <div class="text-center">
+        <div style="font-size: 22px;" class="text-bold">REPORTE OBSTETRICIA</div>
+    </div>
 
-        @php
-        // Ordenar las intervenciones por FechaRegistro y HoraRegistro
-        $intervencionesOrdenadas = $notaenfermeria->notasEvaluacion->sortBy(function($item) {
-            return strtotime($item->FechaRegistro);
-        });
-    @endphp
-    <tr>
-        <th class="items-desc"style="text-transform: uppercase;"></th>
-        <th class="items-desc" style="text-transform: uppercase;"></th>
-        <th class="items-desc" colspan="4" style="text-transform: uppercase;">E (Evaluación de las intervenciones
-            ejecutadas)</th>
-    </tr>
-    {{-- @foreach ($notaenfermeria->notasEvaluacion as $item) --}}
-    @foreach ($intervencionesOrdenadas as $item)
+    <ol class="list list-bold-marker">
+        {{-- FILIACION --}}
+        <li>
+            <div class="text-bold">FILIACIÓN</div>
+            <div>
+                <table border="0" width="100%">
+                    <tr>
+                        <td width="50%">
+                            <table class="table table-condensed">
+                                <tr>
+                                    <td class="text-bold" width="100px;">Paciente:</td>
+                                    <td>{{ $paciente->ApellidosNombres }}</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-bold">Fecha Nac:</td>
+                                    <td>{{ $paciente->FechaNacimiento->format('d/m/Y') }}</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-bold">Financ:</td>
+                                    <td>{{ $atencion->FuenteFinanciamiento->Descripcion }}</td>
+                                </tr>
 
-        @php
-            [$fechaRegistro, $horaRegistro] = explode(' ', $item->FechaRegistro);
-            $horaRegistro = substr($horaRegistro, 0, 5);
-        @endphp
-        <tr>
-            <td class="fecha">{{ $fechaRegistro }}</td>
-            <td class="hora">{{ $horaRegistro }}</td>
-            <td class="items-desc" colspan="4">{{ $loop->iteration }}.- {{ $item->Descripcion }}</td>
-        </tr>
-    @endforeach
+                            </table>
+                        </td>
+                        <td width="50%">
+                            <table class="table table-condensed">
+                                <tr>
+                                    <td class="text-bold">N° Historia:</td>
+                                    <td>
 
-</table>
+                                        {{ $paciente->NumeroHistoria }}
+                                        <span style="padding-left: 20px">
+                                            <b>N° Archivo:</b>
+                                            {{ $paciente->NumeroArchivo }}
+                                        </span>
+
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="text-bold">Sexo:</td>
+                                    <td>
+                                        {{ $paciente->Sexo->Descripcion }}
+                                        <span style="padding-left: 20px">
+                                            <b>Edad:</b>
+                                            {{ $atencion->EdadYmdText }}
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="text-bold">Afiliación:</td>
+                                    <td>{{ $filiacion->CodigoAsegurado }}</td>
+                                </tr>
+
+                            </table>
+                        </td>
+                    </tr>
+
+                </table>
+            </div>
+        </li>
+
+        {{-- DATOS DE LA ATENCION --}}
+        <li style="margin-top: 12px;">
+            <div class="text-bold">DATOS DE LA ATENCIÓN</div>
+            <table border="0" width="100%">
+                <tr>
+                    <td width="50%">
+                        <table class="table table-condensed">
+                            <tr>
+                                <td class="text-bold" width="100px;">Cuenta:</td>
+                                <td>{{ $atencion->IdCuenta }}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-bold">Consultorio:</td>
+                                <td>{{ $atencion->ServicioIngreso->Nombre }}</td>
+                            </tr>
+
+                        </table>
+                    </td>
+                    <td width="50%">
+                        <table class="table table-condensed">
+                            <tr>
+                                <td class="text-bold">Fecha y hora:</td>
+                                <td>{{ $atencion->FechaHoraIngreso2 ?? '' }}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-bold"></td>
+                                <td></td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+
+                @if ($atencion->Origen->Codigo === 'R')
+                    <tr>
+                        <td colspan="2">
+                            <label>
+                                <strong>Establecimiento de referencia:</strong>
+                                <span>{{ $datosAdicionales->EstablecimientoOrigen->Nombre }}</span>
+                            </label>
+                            <label style="margin-left: 20px;">
+                                <strong>N° de referencia:</strong>
+                                <span>{{ $datosAdicionales->NroReferenciaOrigen }}</span>
+                            </label>
+                        </td>
+                    </tr>
+                @endif
+            </table>
+        </li>
+
+        {{-- ANAMNESIS --}}
+        <li style="margin-top: 12px;">
+            <div class="text-bold">DATOS ANAMNESIS</div>
+            @if ($anamnesis)
+                <div>
+                    <div>
+                        @if ($anamnesis->CondicionMaterna == 0)
+                            <b>(X)</b>
+                        @else
+                            <b>(&nbsp;)</b>
+                        @endif
+                        GESTANTE
+
+                        @if ($anamnesis->CondicionMaterna == 1)
+                            <b>(X)</b>
+                        @else
+                            <b>( )</b>
+                        @endif
+                        PUERPERA
+                        @if ($anamnesis->CondicionMaterna == 2)
+                            <b>(X)</b>
+                        @else
+                            <b>( )</b>
+                        @endif
+                        NO GESTANTE
+                    </div>
+                </div>
+                <div>
+                    @if ($anamnesis->CondicionMaterna == 0)
+                        @if (filled(\Carbon\Carbon::parse($anamnesis->FechaUltimaMenstruacion)->format('Y-m-d')))
+                            <div>
+                                {{-- consicion para evaluar el tipo de consultorio --}}
+                                <b>Fecha Última Menstruación:</b>
+                                {{ \Carbon\Carbon::parse($anamnesis->FechaUltimaMenstruacion)->format('Y-m-d') }}
+                            </div>
+                        @endif
+                        @if (filled(\Carbon\Carbon::parse($anamnesis->FechaProbableParto)->format('Y-m-d')))
+                            <div>
+                                <b>Fecha Problable Parto:</b>
+                                {{ \Carbon\Carbon::parse($anamnesis->FechaProbableParto)->format('Y-m-d') }}
+                            </div>
+                        @endif
+                        @if (filled($anamnesis->EdadGestacionalSemanas ?? ''))
+                            <div>
+                                <b>Edad Gestacionel Semanas:</b> {{ $anamnesis->EdadGestacionalSemanas ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($anamnesis->EdadGestacionalDias ?? ''))
+                            <div>
+                                <b>Edad Gestacional Días:</b> {{ $anamnesis->EdadGestacionalDias ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($anamnesis->G ?? ''))
+                            <div>
+                                <strong>Gesta:</strong> {{ $anamnesis->G ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($anamnesis->Paridad ?? ''))
+                            <div>
+                                <strong>Paridad:</strong> {{ $anamnesis->Paridad ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($anamnesis->NroPartos ?? ''))
+                            <div>
+                                <strong>N° Partos:</strong> {{ $anamnesis->NroPartos ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($anamnesis->NroCesareas ?? ''))
+                            <div>
+                                <strong>N° Cesareas:</strong> {{ $anamnesis->NroCesareas ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($anamnesis->NroAPN ?? ''))
+                            <div>
+                                <strong>N° Atención Pre Natal:</strong> {{ $anamnesis->NroAPN ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($anamnesis->Establecimiento ?? ''))
+                            <div>
+                                <strong>Establecimiento de Salud:</strong> {{ $anamnesis->Establecimiento ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($anamnesis->MotivoIngreso ?? ''))
+                            <div>
+                                <strong>Motivo de Ingreso:</strong> {{ $anamnesis->MotivoIngreso ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($anamnesis->AntecedentesObstetricosImportantes ?? ''))
+                            <div>
+                                <strong>Antecedentes Obstetricos:</strong>
+                                {{ $anamnesis->AntecedentesObstetricosImportantes ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($anamnesis->AlergiaMedicamentos ?? ''))
+                            <div>
+                                <strong>Alergias a Medicamentos:</strong>
+                                {{ $anamnesis->AlergiaMedicamentos ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($anamnesis->AntecedentesPatologicos ?? ''))
+                            <div>
+                                <strong>Antecedentes Patológicos:</strong>
+                                {{ $anamnesis->AntecedentesPatologicos ?? '' }}
+                            </div>
+                        @endif
+                    @endif
+                </div>
+                <div>
+                    @if ($anamnesis->CondicionMaterna == 1)
+                        @if (filled(\Carbon\Carbon::parse($anamnesis->FechaUltimaParto)->format('Y-m-d')))
+                            <div>
+                                <b>Fecha Última Parto:</b>
+                                {{ \Carbon\Carbon::parse($anamnesis->FechaUltimaParto)->format('Y-m-d') }}
+                            </div>
+                        @endif
+                        @if (filled($anamnesis->G ?? ''))
+                            <div>
+                                <b>Gesta:</b>
+                                {{ $anamnesis->G ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($anamnesis->Paridad ?? ''))
+                            <div>
+                                <b>Paridad:</b> {{ $anamnesis->Paridad ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($anamnesis->NroCesareas ?? ''))
+                            <div>
+                                <b>N° Cesareas:</b> {{ $anamnesis->NroCesareas ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($anamnesis->Menarquia ?? ''))
+                            <div>
+                                <strong>Menarquia:</strong> {{ $anamnesis->Menarquia ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($anamnesis->RC ?? ''))
+                            <div>
+                                <strong>Régimen Catamenial:</strong> {{ $anamnesis->RC ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($anamnesis->Dispareunia ?? ''))
+                            <div>
+                                <strong>Dispareunia:</strong> {{ $anamnesis->Dispareunia ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($anamnesis->Dismenorrea ?? ''))
+                            <div>
+                                <strong>Dismenorrea:</strong> {{ $anamnesis->Dismenorrea ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($anamnesis->AlergiaMedicamentos ?? ''))
+                            <div>
+                                <strong>Alergia a medicamentos:</strong> {{ $anamnesis->AlergiaMedicamentos ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled(\Carbon\Carbon::parse($anamnesis->PAP)->format('Y-m-d')))
+                            <div>
+                                <strong>Papanicolaou:</strong>
+                                {{ \Carbon\Carbon::parse($anamnesis->PAP)->format('Y-m-d') }}
+                            </div>
+                        @endif
+                        @if (filled($anamnesis->DescripcionPAP ?? ''))
+                            <div>
+                                <strong>Descripción Papanicolaou:</strong> {{ $anamnesis->DescripcionPAP ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($anamnesis->EvolucionObstetrica ?? ''))
+                            <div>
+                                <strong>Evolución Obstetrica:</strong>
+                                {{ $anamnesis->EvolucionObstetrica ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($anamnesis->AntecedentesObstetricosImportantes ?? ''))
+                            <div>
+                                <strong>Antecedentes Obstetricos.</strong>
+                                {{ $anamnesis->AntecedentesObstetricosImportantes ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($anamnesis->AntecedentesPatologicos ?? ''))
+                            <div>
+                                <strong>Antecedentes Patológicos:</strong>
+                                {{ $anamnesis->AntecedentesPatologicos ?? '' }}
+                            </div>
+                        @endif
+                    @endif
+                </div>
+                <div>
+                    @if ($anamnesis->CondicionMaterna == 2)
+                        @if (filled(\Carbon\Carbon::parse($anamnesis->FechaUltimaMenstruacion)->format('Y-m-d')))
+                            <div>
+                                <b>Fecha Última Menstruación:</b>
+                                {{ \Carbon\Carbon::parse($anamnesis->FechaUltimaMenstruacion)->format('Y-m-d') }}
+                            </div>
+                        @endif
+                        @if (filled($anamnesis->G ?? ''))
+                            <div>
+                                <b>Gesta:</b>
+                                {{ $anamnesis->G ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($anamnesis->Paridad ?? ''))
+                            <div>
+                                <b>Paridad:</b> {{ $anamnesis->Paridad ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($anamnesis->NroCesareas ?? ''))
+                            <div>
+                                <b>N° Cesareas:</b> {{ $anamnesis->NroCesareas ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($anamnesis->Menarquia ?? ''))
+                            <div>
+                                <strong>Menarquia:</strong> {{ $anamnesis->Menarquia ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($anamnesis->RC ?? ''))
+                            <div>
+                                <strong>Régimen Catamenial:</strong> {{ $anamnesis->RC ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($anamnesis->Dispareunia ?? ''))
+                            <div>
+                                <strong>Dispareunia:</strong> {{ $anamnesis->Dispareunia ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($anamnesis->Dismenorrea ?? ''))
+                            <div>
+                                <strong>Dismenorrea:</strong> {{ $anamnesis->Dismenorrea ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($anamnesis->AlergiaMedicamentos ?? ''))
+                            <div>
+                                <strong>Alergia a medicamentos:</strong> {{ $anamnesis->AlergiaMedicamentos ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled(\Carbon\Carbon::parse($anamnesis->PAP)->format('Y-m-d')))
+                            <div>
+                                <strong>Papanicolaou:</strong>
+                                {{ \Carbon\Carbon::parse($anamnesis->PAP)->format('Y-m-d') }}
+                            </div>
+                        @endif
+                        @if (filled($anamnesis->DescripcionPAP ?? ''))
+                            <div>
+                                <strong>Descripción Papanicolaou:</strong> {{ $anamnesis->DescripcionPAP ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($anamnesis->EvolucionObstetrica ?? ''))
+                            <div>
+                                <strong>Evolución Obstetrica:</strong>
+                                {{ $anamnesis->EvolucionObstetrica ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($anamnesis->AntecedentesObstetricosImportantes ?? ''))
+                            <div>
+                                <strong>Antecedentes Obstetricos.</strong>
+                                {{ $anamnesis->AntecedentesObstetricosImportantes ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($anamnesis->AntecedentesPatologicos ?? ''))
+                            <div>
+                                <strong>Antecedentes Patológicos:</strong>
+                                {{ $anamnesis->AntecedentesPatologicos ?? '' }}
+                            </div>
+                        @endif
+                    @endif
+                @else
+                    <div class="text-center" style="margin-top: 10px;">
+                        <i>No se han registrado datos de anamnesis.</i>
+                    </div>
+            @endif
+            </div>
+        </li>
+        {{-- OBJETIVOS --}}
+        {{-- ANAMNESIS --}}
+        <li style="margin-top: 12px;">
+            <div class="text-bold">DATOS OBJETIVOS</div>
+            @if ($objetivos)
+                <div>
+                    <div>
+                        @if ($objetivos->CondicionMaterna == 0)
+                            <b>(X)</b>
+                        @else
+                            <b>(&nbsp;)</b>
+                        @endif
+                        GESTANTE
+
+                        @if ($objetivos->CondicionMaterna == 1)
+                            <b>(X)</b>
+                        @else
+                            <b>( )</b>
+                        @endif
+                        PUERPERA
+                        @if ($objetivos->CondicionMaterna == 2)
+                            <b>(X)</b>
+                        @else
+                            <b>( )</b>
+                        @endif
+                        NO GESTANTE
+                    </div>
+                </div>
+                <div>
+                    @if ($objetivos->CondicionMaterna == 0)
+                        @if (filled($objetivos->EstadoGeneral ?? ''))
+                            <div>
+                                <b>Estado General y Sensorio:</b> {{ $objetivos->EstadoGeneral ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($objetivos->PielMucosas ?? ''))
+                            <div>
+                                <b>Piel y Mucosas:</b>
+                                {{ $objetivos->PielMucosas ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($objetivos->Mamas ?? ''))
+                            <div>
+                                <b>Mamas:</b> {{ $objetivos->Mamas ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($objetivos->Abdomen ?? ''))
+                            <div>
+                                <b>Abdomen:</b> {{ $objetivos->Abdomen ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($objetivos->AlturaUterina ?? ''))
+                            <div>
+                                <strong>ltura Uterina:</strong> {{ $objetivos->AlturaUterina ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($objetivos->gradoEncajamiento->Descripcion ?? ''))
+                            <div>
+                                <strong>Grado de
+                                    Encajamiento:</strong>{{ $objetivos->gradoEncajamiento->Descripcion ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($objetivos->PF ?? ''))
+                            <div>
+                                <strong>Peso Fetal:</strong> {{ $objetivos->PF ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($objetivos->MF ?? ''))
+                            <div>
+                                <strong>Movimientos Fetales:</strong> {{ $objetivos->MF ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($objetivos->TonoUterino ?? ''))
+                            <div>
+                                <strong>Tono Uterino:</strong> {{ $objetivos->TonoUterino ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($objetivos->DU ?? ''))
+                            <div>
+                                <strong>Dinámica Uterin.:</strong> {{ $objetivos->DU ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($objetivos->GenitalesExternos ?? ''))
+                            <div>
+                                <strong>Genitales Externos:</strong> {{ $objetivos->GenitalesExternos }}
+                            </div>
+                        @endif
+                        @if (filled($objetivos->Vagina ?? ''))
+                            <div>
+                                <strong>Vagina:</strong>
+                                {{ $objetivos->Vagina ?? '' }}
+                            </div>
+                        @endif
+                        {{-- @foreach ($objetivos->Fetos as $feto)
+                        <div>
+                            <strong>SPP:</strong>
+                            {{ $feto->Spp }}
+                        </div>
+                        <div>
+                            <strong>FCF:</strong>
+                            {{ $feto->Fcf }}
+                        </div>
+                    @endforeach --}}
+                        @if (!empty($objetivos->Fetos) && count($objetivos->Fetos) > 0)
+                            @foreach ($objetivos->Fetos as $index => $feto)
+                                <div style="margin-bottom: 10px; padding-left: 15px;">
+                                    <strong>Feto {{ $index + 1 }}:</strong>
+                                    <div>• <strong>SPP:</strong> {{ $feto->Spp ?? '-' }}</div>
+                                    <div>• <strong>FCF:</strong> {{ $feto->Fcf ?? '-' }}</div>
+                                </div>
+                            @endforeach
+                        @else
+                            <div>
+                                <strong>Fetos:</strong> No se registraron datos de fetos.
+                            </div>
+                        @endif
+
+                        @if (filled($objetivos->Cervix ?? ''))
+                            <div>
+                                <strong>Cervix:</strong>
+                                {{ $objetivos->Cervix ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($objetivos->Tamaño ?? ''))
+                            <div>
+                                <strong>Tamaño:</strong>
+                                {{ $objetivos->Tamaño ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($objetivos->Posicion ?? ''))
+                            <div>
+                                <strong>Posición:</strong>
+                                {{ $objetivos->Posicion ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($objetivos->Orificios ?? ''))
+                            <div>
+                                <strong>Orificios:</strong>
+                                {{ $objetivos->Orificios ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($objetivos->Consistencia ?? ''))
+                            <div>
+                                <strong>Consistencia:</strong>
+                                {{ $objetivos->Consistencia ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($objetivos->Dilatacion ?? ''))
+                            <div>
+                                <strong>Dilatación:</strong>
+                                {{ $objetivos->Dilatacion ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($objetivos->Borramiento ?? ''))
+                            <div>
+                                <strong>Borramiento:</strong>
+                                {{ $objetivos->Borramiento ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($objetivos->AlturaP ?? ''))
+                            <div>
+                                <strong>Altura P.:</strong>
+                                {{ $objetivos->AlturaP ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($objetivos->MembranasO ?? ''))
+                            <div>
+                                <strong>Membranas Ovulares.:</strong>
+                                {{ $objetivos->MembranasO ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($objetivos->VariedadP ?? ''))
+                            <div>
+                                <strong>Variedad de Presentación.:</strong>
+                                {{ $objetivos->VariedadP ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($objetivos->PerdidaTM ?? ''))
+                            <div>
+                                <strong>Pérdidad de Tapón Mucoso:</strong>
+                                {{ $objetivos->PerdidaTM ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($objetivos->PerdidaSV ?? ''))
+                            <div>
+                                <strong>Pérdida de Sangrado Vaginal:</strong>
+                                {{ $objetivos->PerdidaSV ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($objetivos->ProlapsoCU ?? ''))
+                            <div>
+                                <strong>Prolapso Cordón Umbilical:</strong>
+                                {{ $objetivos->ProlapsoCU ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($objetivos->liquido->Descripcion ?? ''))
+                            <div>
+                                <strong>Liquido:</strong>
+                                {{ $objetivos->liquido->Descripcion ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($objetivos->Color ?? ''))
+                            <div>
+                                <strong>Color:</strong>
+                                {{ $objetivos->Color ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($objetivos->Olor->Descripcion ?? ''))
+                            <div>
+                                <strong>Olor:</strong>
+                                {{ $objetivos->Olor->Descripcion ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($objetivos->Extremidades->Descripcion ?? ''))
+                            <div>
+                                <strong>Extremidades:</strong>
+                                {{ $objetivos->Extremidades->Descripcion ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($objetivos->Edema ?? ''))
+                            <div>
+                                <strong>Descricpción Edema:</strong>
+                                {{ $objetivos->Edema ?? '' }}
+                            </div>
+                        @endif
+                    @endif
+                </div>
+                <div>
+                    @if ($objetivos->CondicionMaterna == 1)
+
+                        @if (filled($objetivos->EstadoGeneral ?? ''))
+                            <div>
+                                <b>Estado General y Sensorio:</b>
+                                {{ $objetivos->EstadoGeneral ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($objetivos->PielMucosas ?? ''))
+                            <div>
+                                <b>Piel y Mucosas:</b>
+                                {{ $objetivos->PielMucosas ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($objetivos->Mamas ?? ''))
+                            <div>
+                                <b>Mamas:</b> {{ $objetivos->Mamas ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($objetivos->Abdomen ?? ''))
+                            <div>
+                                <b>Abdomen:</b> {{ $objetivos->Abdomen ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($objetivos->Utero ?? ''))
+                            <div>
+                                <strong>Utero:</strong> {{ $objetivos->Utero ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($objetivos->HeridaOperatoria ?? ''))
+                            <div>
+                                <strong>Herida Operatoia:</strong> {{ $objetivos->HeridaOperatoria ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($objetivos->GenitalesExternos ?? ''))
+                            <div>
+                                <strong>Genitales Externos:</strong> {{ $objetivos->GenitalesExternos ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($objetivos->Extremidades->Descripcion ?? ''))
+                            <div>
+                                <strong>Extremidades:</strong> {{ $objetivos->Extremidades->Descripcion ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($objetivos->Edema ?? ''))
+                            <div>
+                                <strong>Descripción Edema:</strong> {{ $objetivos->Edema ?? '' }}
+                            </div>
+                        @endif
+                    @endif
+                </div>
+                <div>
+                    @if ($objetivos->CondicionMaterna == 2)
+                        @if (filled($objetivos->EstadoGeneral ?? ''))
+                            <div>
+                                <b>Estado General y Sensorio:</b>
+                                {{ $objetivos->EstadoGeneral ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($objetivos->PielMucosas ?? ''))
+                            <div>
+                                <b>Piel y Mucosas:</b>
+                                {{ $objetivos->PielMucosas ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($objetivos->Mamas ?? ''))
+                            <div>
+                                <b>Mamas:</b> {{ $objetivos->Mamas ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($objetivos->Abdomen ?? ''))
+                            <div>
+                                <b>Abdomen:</b> {{ $objetivos->Abdomen ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($objetivos->GenitalesExternos ?? ''))
+                            <div>
+                                <strong>Genitales Externos:</strong> {{ $objetivos->GenitalesExternos ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($objetivos->Vagina ?? ''))
+                            <div>
+                                <strong>Vagina:</strong> {{ $objetivos->Vagina ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($objetivos->Cervix ?? ''))
+                            <div>
+                                <strong>Cervix:</strong> {{ $objetivos->Cervix ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($objetivos->Observaciones ?? ''))
+                            <div>
+                                <strong>Observaciones:</strong> {{ $objetivos->Observaciones ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($objetivos->Extremidades->Descripcion ?? ''))
+                            <div>
+                                <strong>Extremidades:</strong> {{ $objetivos->Extremidades->Descripcion ?? '' }}
+                            </div>
+                        @endif
+                        @if (filled($objetivos->Edema ?? ''))
+                            <div>
+                                <strong>Descripción Edema:</strong> {{ $objetivos->Edema ?? '' }}< </div>
+                            </div>
+                        @endif
+                    @endif
+                @else
+                    <div class="text-center" style="margin-top: 10px;">
+                        <i>No se han registrado datos de objetivos.</i>
+                    </div>
+            @endif
+        </li>
+        </ul>
+        </div>
+        </li>
+        {{-- PLAN --}}
+        <li style="margin-top: 12px;">
+            <div class="text-bold">I.D.(IMPRESIÓN DIAGNÓSTICA)</div>
+            <div>
+                <ul class="list">
+                    @foreach ($reportePrevia->notasDiagnosticos as $item)
+                        @php
+                            [$fechaRegistro, $horaRegistro] = explode(' ', $item->FechaRegistro);
+                        @endphp
+                        <li>
+                            {{ $item->Descripcion }}</td>
+                            <span></span>
+                        </li>
+                    @endforeach
+                </ul>
+            </div>
+        </li>
+        {{-- DIAGNOSTICOS --}}
+        <li style="margin-top: 12px;">
+            <div class="text-bold">P (PLAN)</div>
+            <div>
+                <ul class="list">
+                    @foreach ($reportePrevia->notasPlanes as $item)
+                        @php
+                            [$fechaRegistro, $horaRegistro] = explode(' ', $item->FechaRegistro);
+                        @endphp
+                        <li>
+                            {{ $item->Descripcion }}</td>
+                            <span></span>
+                        </li>
+                    @endforeach
+                </ul>
+            </div>
+        </li>
+        {{-- I (INTERVENCIONES) --}}
+        <li style="margin-top: 12px;">
+            <div class="text-bold">I (INTERVENCIONES)</div>
+            @php
+                // Ordenar las intervenciones por FechaRegistro y HoraRegistro
+                $intervencionesOrdenadas = $reportePrevia->notasIntervencion->sortBy(function ($item) {
+                    return strtotime($item->FechaRegistro);
+                });
+            @endphp
+            <div>
+                <ul class="list">
+                    @foreach ($intervencionesOrdenadas as $item)
+                        @php
+                            [$fechaRegistro, $horaRegistro] = explode(' ', $item->FechaRegistro);
+                            $horaRegistro = substr($horaRegistro, 0, 5);
+                        @endphp
+                        <li>
+                            <strong> Fecha:</strong> {{ $fechaRegistro }}
+                            <strong> Hora:</strong> {{ $horaRegistro }}
+                            <strong> Descripción:</strong> {{ $loop->iteration }}.- {{ $item->Descripcion }}
+                            <span></span>
+                        </li>
+                    @endforeach
+                </ul>
+            </div>
+        </li>
+        {{-- I (INTERVENCIONES) --}}
+        <li style="margin-top: 12px;">
+            <div class="text-bold">E (EVALUACIÓN DE LAS INTERVENCIONES EJECUTADAS)</div>
+            @php
+                // Ordenar las intervenciones por FechaRegistro y HoraRegistro
+                $intervencionesOrdenadas = $reportePrevia->notasEvaluacion->sortBy(function ($item) {
+                    return strtotime($item->FechaRegistro);
+                });
+            @endphp
+            <div>
+                <ul class="list">
+                    @foreach ($intervencionesOrdenadas as $item)
+                        @php
+                            [$fechaRegistro, $horaRegistro] = explode(' ', $item->FechaRegistro);
+                            $horaRegistro = substr($horaRegistro, 0, 5);
+                        @endphp
+                        <li>
+                            <strong> Fecha: </strong>{{ $fechaRegistro }}
+                            <strong> Hora: </strong>{{ $horaRegistro }}
+                            <strong> Descripción:</strong> {{ $loop->iteration }}.- {{ $item->Descripcion }}
+                            <span></span>
+                        </li>
+                    @endforeach
+                </ul>
+            </div>
+        </li>
+    </ol>
 
 </body>
 
 </html>
+<style scoped>
+    tr {
+        page-break-inside: avoid;
+    }
+     .watermark {
+        position: fixed;
+        top: 35%;
+        left: 25%;
+        font-size: 80px;
+        color: rgba(0, 0, 0, 0.1);
+        transform: rotate(-30deg);
+        z-index: 9999;
+        pointer-events: none;
+        width: 100%;
+        text-align: center;
+    }
+</style>
+
