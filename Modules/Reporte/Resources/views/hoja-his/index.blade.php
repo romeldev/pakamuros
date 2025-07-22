@@ -45,16 +45,16 @@
                 //dd($his);
             @endphp
 
-            @include('his::reports.his.his0')
+            @include('reporte::hoja-his.his0')
             <tr><td colspan="28" class="nb">&nbsp;</td></tr>
 
-            @include('his::reports.his.his1')
+            @include('reporte::hoja-his.his1')
             <tr><td colspan="28" class="nb">&nbsp;</td></tr>
 
-            @include('his::reports.his.his2')
+            @include('reporte::hoja-his.his2')
             <tr><td colspan="28" class="nb">&nbsp;</td></tr>
         </thead>
-        @include('his::reports.his.his3')
+        @include('reporte::hoja-his.his3')
     </table>
 </body>
 </html>
