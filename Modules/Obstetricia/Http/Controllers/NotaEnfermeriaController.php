@@ -567,189 +567,188 @@ class NotaEnfermeriaController extends Controller
         return response()->json($data);
     }
 
-    public function saveObjetivos(Request $request)
-    {
-        //condicionMaterna===0  --->Paciente Gestante
-        //condicionMaterna===1  --->Paciente PUERPERA
-        //condicionMaterna===2  --->Paciente no Gestant
-        $condicionMaterna = $request->condicionMaterna;
-        $objetivos =   Objetivos::where('IdNota', $request->IdNota)->first();
-        // $anamnesis = NotaEnfermeria::where('IdNota', $request->IdNota)->first();
-        if (!$objetivos) {
-            $objetivos =  new Objetivos();
-            $objetivos->IdNota = $request->IdNota;
-        }
-        if ($condicionMaterna === 0) {
-            $data = $request->Gestante;
-            $objetivos->EstadoGeneral = $data['EstadoGeneral'];
-            $objetivos->PielMucosas = $data['PielMucosas'];
-            $objetivos->Mamas = $data['Mamas'];
-            $objetivos->Abdomen = $data['Abdomen'];
-            $objetivos->AlturaUterina = $data['AlturaUterina'];
-            $objetivos->IdGradoEncajamiento = $data['IdGradoEncajamiento'];
-            $objetivos->PF = $data['PF'];
-            $objetivos->SPP = $data['SPP'];
-            $objetivos->FCF = $data['FCF'];
-            $objetivos->MF = $data['MF'];
-            $objetivos->TonoUterino = $data['TonoUterino'];
-            $objetivos->DU = $data['DU'];
-            $objetivos->GenitalesExternos = $data['GenitalesExternos'];
-            $objetivos->Vagina = $data['Vagina'];
-            $objetivos->Cervix = $data['Cervix'];
-            $objetivos->Tamaño = $data['Tamaño'];
-            $objetivos->Posicion = $data['Posicion'];
-            $objetivos->Orificios = $data['Orificios'];
-            $objetivos->Consistencia = $data['Consistencia'];
-            $objetivos->Dilatacion = $data['Dilatacion'];
-            $objetivos->Borramiento = $data['Borramiento'];
-            $objetivos->AlturaP = $data['AlturaP'];
-            $objetivos->MembranasO = $data['MembranasO'];
-            $objetivos->VariedadP = $data['VariedadP'];
-            $objetivos->PerdidaTM = $data['PerdidaTM'];
-            $objetivos->PerdidaSV = $data['PerdidaSV'];
-            $objetivos->ProlapsoCU = $data['ProlapsoCU'];
-            $objetivos->IdLiquido = $data['IdLiquido'];
-            $objetivos->Color = $data['Color'];
-            $objetivos->IdOlor = $data['IdOlor'];
-            $objetivos->IdExtremidades = $data['IdExtremidades'];
-            $objetivos->Edema = $data['Edema'];
-            $objetivos->IdPosicion = $data['IdPosicion'];
-            $objetivos->IdOrificios = $data['IdOrificios'];
-            $objetivos->IdConsistencia = $data['IdConsistencia'];
-            $objetivos->IdMembrana = $data['IdMembrana'];
-            //   $objetivos->Edema = $data['Edema'];
-            $objetivos->condicionMaterna = $condicionMaterna;
-        }
-        $objetivos->save();
-        //  Guardar los fetos si vienen en el request
-        if (!empty($data['Fetos'])) {
-            $objetivos->saveFetos($data['Fetos']); // 👈 Aquí llamamos al método
-        }
-        if ($condicionMaterna === 1) {
-            $data = $request->Puerpera;
-            $objetivos->EstadoGeneral = $data['EstadoGeneral'];
-            $objetivos->PielMucosas = $data['PielMucosas'];
-            $objetivos->Mamas = $data['Mamas'];
-            $objetivos->Abdomen = $data['Abdomen'];
-            $objetivos->Utero = $data['Utero'];
-            $objetivos->HeridaOperatoria = $data['HeridaOperatoria'];
-            $objetivos->GenitalesExternos = $data['GenitalesExternos'];
-            $objetivos->IdExtremidades = $data['IdExtremidades'];
-            $objetivos->Edema = $data['Edema'];
-            $objetivos->condicionMaterna = $condicionMaterna;
-        }
-
-        if ($condicionMaterna === 2) {
-            $data = $request->NoGestante;
-            $objetivos->EstadoGeneral = $data['EstadoGeneral'];
-            $objetivos->PielMucosas = $data['PielMucosas'];
-            $objetivos->Mamas = $data['Mamas'];
-            $objetivos->Abdomen = $data['Abdomen'];
-            $objetivos->GenitalesExternos = $data['GenitalesExternos'];
-            $objetivos->Vagina = $data['Vagina'];
-            $objetivos->Cervix = $data['Cervix'];
-            $objetivos->IdExtremidades = $data['IdExtremidades'];
-            $objetivos->Observaciones = $data['Observaciones'];
-            $objetivos->Edema = $data['Edema'];
-            $objetivos->condicionMaterna = $condicionMaterna;
-        }
-
-        $objetivos->save();
-    }
     // public function saveObjetivos(Request $request)
     // {
-    //     DB::beginTransaction();
-    //     try {
-    //         $condicionMaterna = $request->condicionMaterna;
-    //         $objetivos = Objetivos::where('IdNota', $request->IdNota)->first();
-
-    //         if (!$objetivos) {
-    //             $objetivos = new Objetivos();
-    //             $objetivos->IdNota = $request->IdNota;
-    //         }
-
-    //         if ($condicionMaterna === 0) {
-    //             $data = $request->Gestante;
-    //             $objetivos->EstadoGeneral = $data['EstadoGeneral'];
-    //             $objetivos->PielMucosas = $data['PielMucosas'];
-    //             $objetivos->Mamas = $data['Mamas'];
-    //             $objetivos->Abdomen = $data['Abdomen'];
-    //             $objetivos->AlturaUterina = $data['AlturaUterina'];
-    //             $objetivos->IdGradoEncajamiento = $data['IdGradoEncajamiento'];
-    //             $objetivos->PF = $data['PF'];
-    //             $objetivos->SPP = $data['SPP'];
-    //             $objetivos->FCF = $data['FCF'];
-    //             $objetivos->MF = $data['MF'];
-    //             $objetivos->TonoUterino = $data['TonoUterino'];
-    //             $objetivos->DU = $data['DU'];
-    //             $objetivos->GenitalesExternos = $data['GenitalesExternos'];
-    //             $objetivos->Vagina = $data['Vagina'];
-    //             $objetivos->Cervix = $data['Cervix'];
-    //             $objetivos->Tamaño = $data['Tamaño'];
-    //             $objetivos->Posicion = $data['Posicion'];
-    //             $objetivos->Orificios = $data['Orificios'];
-    //             $objetivos->Consistencia = $data['Consistencia'];
-    //             $objetivos->Dilatacion = $data['Dilatacion'];
-    //             $objetivos->Borramiento = $data['Borramiento'];
-    //             $objetivos->AlturaP = $data['AlturaP'];
-    //             $objetivos->MembranasO = $data['MembranasO'];
-    //             $objetivos->VariedadP = $data['VariedadP'];
-    //             $objetivos->PerdidaTM = $data['PerdidaTM'];
-    //             $objetivos->PerdidaSV = $data['PerdidaSV'];
-    //             $objetivos->ProlapsoCU = $data['ProlapsoCU'];
-    //             $objetivos->IdLiquido = $data['IdLiquido'];
-    //             $objetivos->Color = $data['Color'];
-    //             $objetivos->IdOlor = $data['IdOlor'];
-    //             $objetivos->IdExtremidades = $data['IdExtremidades'];
-    //             $objetivos->Edema = $data['Edema'];
-    //             $objetivos->condicionMaterna = $condicionMaterna;
-    //         }
-
-    //         if ($condicionMaterna === 1) {
-    //             $data = $request->Puerpera;
-    //             $objetivos->EstadoGeneral = $data['EstadoGeneral'];
-    //             $objetivos->PielMucosas = $data['PielMucosas'];
-    //             $objetivos->Mamas = $data['Mamas'];
-    //             $objetivos->Abdomen = $data['Abdomen'];
-    //             $objetivos->Utero = $data['Utero'];
-    //             $objetivos->HeridaOperatoria = $data['HeridaOperatoria'];
-    //             $objetivos->GenitalesExternos = $data['GenitalesExternos'];
-    //             $objetivos->IdExtremidades = $data['IdExtremidades'];
-    //             $objetivos->Edema = $data['Edema'];
-    //             $objetivos->condicionMaterna = $condicionMaterna;
-    //         }
-
-    //         if ($condicionMaterna === 2) {
-    //             $data = $request->NoGestante;
-    //             $objetivos->EstadoGeneral = $data['EstadoGeneral'];
-    //             $objetivos->PielMucosas = $data['PielMucosas'];
-    //             $objetivos->Mamas = $data['Mamas'];
-    //             $objetivos->Abdomen = $data['Abdomen'];
-    //             $objetivos->GenitalesExternos = $data['GenitalesExternos'];
-    //             $objetivos->Vagina = $data['Vagina'];
-    //             $objetivos->Cervix = $data['Cervix'];
-    //             $objetivos->IdExtremidades = $data['IdExtremidades'];
-    //             $objetivos->Observaciones = $data['Observaciones'];
-    //             $objetivos->Edema = $data['Edema'];
-    //             $objetivos->condicionMaterna = $condicionMaterna;
-    //         }
-
-    //         $objetivos->save();
-
-    //         // Guardar los fetos si vienen en el request (solo en Gestante)
-    //         if ($condicionMaterna === 0 && !empty($data['Fetos'])) {
-    //             $objetivos->saveFetos($data['Fetos']);
-    //         }
-
-    //         DB::commit();
-    //         return response()->json($objetivos, 200);
-    //     } catch (\Exception $e) {
-    //         DB::rollBack();
-    //         return response()->json([
-    //             'error' => $e->getMessage()
-    //         ], 500);
+    //     //condicionMaterna===0  --->Paciente Gestante
+    //     //condicionMaterna===1  --->Paciente PUERPERA
+    //     //condicionMaterna===2  --->Paciente no Gestant
+    //     $condicionMaterna = $request->condicionMaterna;
+    //     $objetivos =   Objetivos::where('IdNota', $request->IdNota)->first();
+    //     // $anamnesis = NotaEnfermeria::where('IdNota', $request->IdNota)->first();
+    //     if (!$objetivos) {
+    //         $objetivos =  new Objetivos();
+    //         $objetivos->IdNota = $request->IdNota;
     //     }
+    //     if ($condicionMaterna === 0) {
+    //         $data = $request->Gestante;
+    //         $objetivos->EstadoGeneral = $data['EstadoGeneral'];
+    //         $objetivos->PielMucosas = $data['PielMucosas'];
+    //         $objetivos->Mamas = $data['Mamas'];
+    //         $objetivos->Abdomen = $data['Abdomen'];
+    //         $objetivos->AlturaUterina = $data['AlturaUterina'];
+    //         $objetivos->IdGradoEncajamiento = $data['IdGradoEncajamiento'];
+    //         $objetivos->PF = $data['PF'];
+    //         $objetivos->SPP = $data['SPP'];
+    //         $objetivos->FCF = $data['FCF'];
+    //         $objetivos->MF = $data['MF'];
+    //         $objetivos->TonoUterino = $data['TonoUterino'];
+    //         $objetivos->DU = $data['DU'];
+    //         $objetivos->GenitalesExternos = $data['GenitalesExternos'];
+    //         $objetivos->Vagina = $data['Vagina'];
+    //         $objetivos->Cervix = $data['Cervix'];
+    //         $objetivos->Tamaño = $data['Tamaño'];
+    //         $objetivos->Posicion = $data['Posicion'];
+    //         $objetivos->Orificios = $data['Orificios'];
+    //         $objetivos->Consistencia = $data['Consistencia'];
+    //         $objetivos->Dilatacion = $data['Dilatacion'];
+    //         $objetivos->Borramiento = $data['Borramiento'];
+    //         $objetivos->AlturaP = $data['AlturaP'];
+    //         $objetivos->MembranasO = $data['MembranasO'];
+    //         $objetivos->VariedadP = $data['VariedadP'];
+    //         $objetivos->PerdidaTM = $data['PerdidaTM'];
+    //         $objetivos->PerdidaSV = $data['PerdidaSV'];
+    //         $objetivos->ProlapsoCU = $data['ProlapsoCU'];
+    //         $objetivos->IdLiquido = $data['IdLiquido'];
+    //         $objetivos->Color = $data['Color'];
+    //         $objetivos->IdOlor = $data['IdOlor'];
+    //         $objetivos->IdExtremidades = $data['IdExtremidades'];
+    //         $objetivos->Edema = $data['Edema'];
+    //         $objetivos->IdPosicion = $data['IdPosicion'];
+    //         $objetivos->IdOrificios = $data['IdOrificios'];
+    //         $objetivos->IdConsistencia = $data['IdConsistencia'];
+    //         $objetivos->IdMembrana = $data['IdMembrana'];
+    //         //   $objetivos->Edema = $data['Edema'];
+    //         $objetivos->condicionMaterna = $condicionMaterna;
+    //     }
+    //     $objetivos->save();
+    //     //  Guardar los fetos si vienen en el request
+    //     if (!empty($data['Fetos'])) {
+    //         $objetivos->saveFetos($data['Fetos']); // 👈 Aquí llamamos al método
+    //     }
+    //     if ($condicionMaterna === 1) {
+    //         $data = $request->Puerpera;
+    //         $objetivos->EstadoGeneral = $data['EstadoGeneral'];
+    //         $objetivos->PielMucosas = $data['PielMucosas'];
+    //         $objetivos->Mamas = $data['Mamas'];
+    //         $objetivos->Abdomen = $data['Abdomen'];
+    //         $objetivos->Utero = $data['Utero'];
+    //         $objetivos->HeridaOperatoria = $data['HeridaOperatoria'];
+    //         $objetivos->GenitalesExternos = $data['GenitalesExternos'];
+    //         $objetivos->IdExtremidades = $data['IdExtremidades'];
+    //         $objetivos->Edema = $data['Edema'];
+    //         $objetivos->condicionMaterna = $condicionMaterna;
+    //     }
+
+    //     if ($condicionMaterna === 2) {
+    //         $data = $request->NoGestante;
+    //         $objetivos->EstadoGeneral = $data['EstadoGeneral'];
+    //         $objetivos->PielMucosas = $data['PielMucosas'];
+    //         $objetivos->Mamas = $data['Mamas'];
+    //         $objetivos->Abdomen = $data['Abdomen'];
+    //         $objetivos->GenitalesExternos = $data['GenitalesExternos'];
+    //         $objetivos->Vagina = $data['Vagina'];
+    //         $objetivos->Cervix = $data['Cervix'];
+    //         $objetivos->IdExtremidades = $data['IdExtremidades'];
+    //         $objetivos->Observaciones = $data['Observaciones'];
+    //         $objetivos->Edema = $data['Edema'];
+    //         $objetivos->condicionMaterna = $condicionMaterna;
+    //     }
+
+    //     $objetivos->save();
     // }
+    public function saveObjetivos(Request $request)
+    {
+        DB::beginTransaction();
+        try {
+            $condicionMaterna = $request->condicionMaterna;
+            $objetivos = Objetivos::where('IdNota', $request->IdNota)->first();
+            if (!$objetivos) {
+                $objetivos = new Objetivos();
+                $objetivos->IdNota = $request->IdNota;
+            }
+            if ($condicionMaterna === 0) {
+                $data = $request->Gestante;
+                $objetivos->EstadoGeneral = $data['EstadoGeneral'];
+                $objetivos->PielMucosas = $data['PielMucosas'];
+                $objetivos->Mamas = $data['Mamas'];
+                $objetivos->Abdomen = $data['Abdomen'];
+                $objetivos->AlturaUterina = $data['AlturaUterina'];
+                $objetivos->IdGradoEncajamiento = $data['IdGradoEncajamiento'];
+                $objetivos->PF = $data['PF'];
+                $objetivos->SPP = $data['SPP'];
+                $objetivos->FCF = $data['FCF'];
+                $objetivos->MF = $data['MF'];
+                $objetivos->TonoUterino = $data['TonoUterino'];
+                $objetivos->DU = $data['DU'];
+                $objetivos->GenitalesExternos = $data['GenitalesExternos'];
+                $objetivos->Vagina = $data['Vagina'];
+                $objetivos->Cervix = $data['Cervix'];
+                $objetivos->Tamaño = $data['Tamaño'];
+                $objetivos->Posicion = $data['Posicion'];
+                $objetivos->Orificios = $data['Orificios'];
+                $objetivos->Consistencia = $data['Consistencia'];
+                $objetivos->Dilatacion = $data['Dilatacion'];
+                $objetivos->Borramiento = $data['Borramiento'];
+                $objetivos->AlturaP = $data['AlturaP'];
+                $objetivos->MembranasO = $data['MembranasO'];
+                $objetivos->VariedadP = $data['VariedadP'];
+                $objetivos->PerdidaTM = $data['PerdidaTM'];
+                $objetivos->PerdidaSV = $data['PerdidaSV'];
+                $objetivos->ProlapsoCU = $data['ProlapsoCU'];
+                $objetivos->IdLiquido = $data['IdLiquido'];
+                $objetivos->Color = $data['Color'];
+                $objetivos->IdOlor = $data['IdOlor'];
+                $objetivos->IdExtremidades = $data['IdExtremidades'];
+                $objetivos->Edema = $data['Edema'];
+                $objetivos->IdPosicion = $data['IdPosicion'];
+                $objetivos->IdOrificios = $data['IdOrificios'];
+                $objetivos->IdConsistencia = $data['IdConsistencia'];
+                $objetivos->IdMembrana = $data['IdMembrana'];
+                $objetivos->condicionMaterna = $condicionMaterna;
+            }
+
+            if ($condicionMaterna === 1) {
+                $data = $request->Puerpera;
+                $objetivos->EstadoGeneral = $data['EstadoGeneral'];
+                $objetivos->PielMucosas = $data['PielMucosas'];
+                $objetivos->Mamas = $data['Mamas'];
+                $objetivos->Abdomen = $data['Abdomen'];
+                $objetivos->Utero = $data['Utero'];
+                $objetivos->HeridaOperatoria = $data['HeridaOperatoria'];
+                $objetivos->GenitalesExternos = $data['GenitalesExternos'];
+                $objetivos->IdExtremidades = $data['IdExtremidades'];
+                $objetivos->Edema = $data['Edema'];
+                $objetivos->condicionMaterna = $condicionMaterna;
+            }
+
+            if ($condicionMaterna === 2) {
+                $data = $request->NoGestante;
+                $objetivos->EstadoGeneral = $data['EstadoGeneral'];
+                $objetivos->PielMucosas = $data['PielMucosas'];
+                $objetivos->Mamas = $data['Mamas'];
+                $objetivos->Abdomen = $data['Abdomen'];
+                $objetivos->GenitalesExternos = $data['GenitalesExternos'];
+                $objetivos->Vagina = $data['Vagina'];
+                $objetivos->Cervix = $data['Cervix'];
+                $objetivos->IdExtremidades = $data['IdExtremidades'];
+                $objetivos->Observaciones = $data['Observaciones'];
+                $objetivos->Edema = $data['Edema'];
+                $objetivos->condicionMaterna = $condicionMaterna;
+            }
+            $objetivos->save();
+            // Guardar los fetos si vienen en el request (solo en Gestante)
+            if ($condicionMaterna === 0 && !empty($data['Fetos'])) {
+                $objetivos->saveFetos($data['Fetos']);
+            }
+            DB::commit();
+            return response()->json($objetivos, 200);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return response()->json([
+                'error' => $e->getMessage()
+            ], 500);
+        }
+    }
 
 
 

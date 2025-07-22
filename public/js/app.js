@@ -247849,7 +247849,6 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               _this21.form.IdAtencion = data.IdAtencion;
               _this21.form.MotivoIngreso = data.MotivoIngreso;
               _this21.form.EvolucionObstetrica = data.EvolucionObstetrica;
-
               // Funciones biológicas (relación cargada)
               if (data.funciones_biologicas) {
                 _this21.form.Apetito = data.funciones_biologicas.Apetito;
@@ -247861,7 +247860,6 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               }
               // if (data.condicion_materna) {
               //     this.form.IdCondicionMaterna = data.condicion_materna.Descripcion;
-
               // }
               _context21.next = 16;
               break;
@@ -247912,8 +247910,11 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               _this22.form.IdResponsable = item.IdResponsable;
               _this22.form.IdNota = item.IdNota;
               _this22.DescripcionEvolList = [];
+              console.log('🧐 Datos crudos de Objetivos recibidos:', item.Objetivos); // <--- Aquí
+              _this22.form.Objetivos = item.Objetivos || {};
+              _this22.objetivosData = item.Objetivos || {};
               // this.form.Objetivos = item.Objetivos || {};
-              _this22.form.Objetivos = Array.isArray(item.Objetivos) ? item.Objetivos : [];
+              // this.form.Objetivos = Array.isArray(item.Objetivos) ? item.Objetivos : [];
               // console.log('🧪 Datos de Objetivos cargados:', this.form.Objetivos);
               item.notaEvaluacion.forEach(function (ev) {
                 _this22.contanalisis++;
@@ -247968,7 +247969,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               _this22.validofechaaperturaevolucion();
               _this22.sortIntervenciones();
               _this22.sortEvoluciones();
-            case 34:
+            case 36:
             case "end":
               return _context22.stop();
           }
@@ -249211,11 +249212,9 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       type: Number
     },
     objetivosData: {
-      // type: Object,
-      // default: () => ({})
-      type: Array,
+      type: Object,
       "default": function _default() {
-        return [];
+        return {};
       }
     }
   },
@@ -249325,43 +249324,6 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       }
     };
   },
-  // watch: {
-  //     selectedTab(newVal) {
-  //         if (newVal === 'GESTANTE') {
-  //             this.tab = 0;
-  //         } else if (newVal === 'PACIENTE PUERPERA Y/O POST OPERADA') {
-  //             this.tab = 1;
-  //         } else if (newVal === 'PACIENTE NO GESTANTE') {
-  //             this.tab = 2;
-  //         }
-  //         this.form.condicionMaterna = this.tab;
-  //     },
-  //     cantidadFetos(newVal) {
-  //         this.form.Gestante.Fetos = Array.from({ length: newVal }, (_, index) => {
-  //             return this.form.Gestante.Fetos?.[index] || {
-  //                 Spp: '',
-  //                 Fcf: ''
-  //             };
-  //         });
-  //     },
-  //     objetivosData: {
-  //         immediate: true,
-  //         handler(newVal) {
-  //             if (!newVal) return;
-
-  //             const tipo = newVal.CondicionMaterna;
-  //             this.form.condicionMaterna = tipo;
-
-  //             if (tipo === '0') {
-  //                 this.form.Gestante = { ...this.form.Gestante, ...newVal };
-  //             } else if (tipo === '1') {
-  //                 this.form.Puerpera = { ...this.form.Puerpera, ...newVal };
-  //             } else if (tipo === '2') {
-  //                 this.form.NoGestante = { ...this.form.NoGestante, ...newVal };
-  //             }
-  //         }
-  //     }
-  // },
   watch: {
     // Cambia la pestaña visible según la selección
     selectedTab: function selectedTab(newVal) {
@@ -249402,11 +249364,19 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
           this.form.NoGestante = _objectSpread(_objectSpread({}, this.form.NoGestante), newVal);
         }
       }
+    },
+    IdNota: {
+      immediate: true,
+      handler: function handler(newVal) {
+        console.log('🛰️ IdNota cambió en hijo:', newVal);
+        this.form.IdNota = newVal || '';
+      }
     }
   },
   mounted: function mounted() {
     //  this.getMeta();
     console.log('meta', this.getMeta());
+    console.log('🚀 IdNota recibida del padre:', this.IdNota);
     this.form.IdNota = this.IdNota || '';
   },
   methods: {
@@ -249450,7 +249420,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
           while (1) switch (_context.prev = _context.next) {
             case 0:
               data = _this2.form;
-              console.log('📦 Data que se enviará al backend:', data);
+              console.log('Datos que se enviarán al backend:', data);
               _context.prev = 2;
               _context.next = 5;
               return axios.post('/obstetricia/saveobjetivos', data);

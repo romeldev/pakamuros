@@ -452,13 +452,10 @@
 <script>
 export default {
     props: {
-
         IdNota: { type: Number },
         objetivosData: {
-            // type: Object,
-            // default: () => ({})
-            type: Array,
-            default: () => []
+            type: Object,
+            default: () => ({})
         }
     },
     data() {
@@ -563,43 +560,7 @@ export default {
 
         }
     },
-    // watch: {
-    //     selectedTab(newVal) {
-    //         if (newVal === 'GESTANTE') {
-    //             this.tab = 0;
-    //         } else if (newVal === 'PACIENTE PUERPERA Y/O POST OPERADA') {
-    //             this.tab = 1;
-    //         } else if (newVal === 'PACIENTE NO GESTANTE') {
-    //             this.tab = 2;
-    //         }
-    //         this.form.condicionMaterna = this.tab;
-    //     },
-    //     cantidadFetos(newVal) {
-    //         this.form.Gestante.Fetos = Array.from({ length: newVal }, (_, index) => {
-    //             return this.form.Gestante.Fetos?.[index] || {
-    //                 Spp: '',
-    //                 Fcf: ''
-    //             };
-    //         });
-    //     },
-    //     objetivosData: {
-    //         immediate: true,
-    //         handler(newVal) {
-    //             if (!newVal) return;
 
-    //             const tipo = newVal.CondicionMaterna;
-    //             this.form.condicionMaterna = tipo;
-
-    //             if (tipo === '0') {
-    //                 this.form.Gestante = { ...this.form.Gestante, ...newVal };
-    //             } else if (tipo === '1') {
-    //                 this.form.Puerpera = { ...this.form.Puerpera, ...newVal };
-    //             } else if (tipo === '2') {
-    //                 this.form.NoGestante = { ...this.form.NoGestante, ...newVal };
-    //             }
-    //         }
-    //     }
-    // },
     watch: {
         // Cambia la pestaña visible según la selección
         selectedTab(newVal) {
@@ -612,7 +573,6 @@ export default {
             }
             this.form.condicionMaterna = this.tab;
         },
-
         // Sincroniza la cantidad de fetos con el número seleccionado
         cantidadFetos(newVal) {
             this.form.Gestante.Fetos = Array.from({ length: newVal }, (_, index) => {
@@ -622,7 +582,6 @@ export default {
                 };
             });
         },
-
         // Carga los datos de objetivos según la condición materna
         objetivosData: {
             immediate: true,
@@ -640,6 +599,13 @@ export default {
                     this.form.NoGestante = { ...this.form.NoGestante, ...newVal };
                 }
             }
+        },
+        IdNota: {
+            immediate: true,
+            handler(newVal) {
+                console.log('🛰️ IdNota cambió en hijo:', newVal);
+                this.form.IdNota = newVal || '';
+            }
         }
     },
 
@@ -647,6 +613,7 @@ export default {
     mounted() {
         //  this.getMeta();
         console.log('meta', this.getMeta());
+        console.log('🚀 IdNota recibida del padre:', this.IdNota);
         this.form.IdNota = this.IdNota || '';
     },
     methods: {
@@ -686,7 +653,7 @@ export default {
         // },
         async onSave() {
             let data = this.form;
-            console.log('📦 Data que se enviará al backend:', data);
+            console.log('Datos que se enviarán al backend:', data);
             try {
                 const response = await axios.post('/obstetricia/saveobjetivos', data);
                 // Suponiendo que el backend retorna response.data.idnota

@@ -3,7 +3,8 @@
         <v-card :loading="loading">
             <v-card-title>
                 <v-icon left v-if="icon">{{ icon }}</v-icon>
-                {{ title }}<v-chip  class="ma-2" small  style="background-color: #9E1B32; color: white;" text-color="white" >
+                {{ title }}<v-chip class="ma-2" small style="background-color: #9E1B32; color: white;"
+                    text-color="white">
                     NOMBRES PACIENTE: {{ atencion.paciente.ApellidosNombres }}
                 </v-chip>
                 <v-spacer></v-spacer>
@@ -470,7 +471,7 @@ export default {
             dateevolucion: null,
             horaintervencion: null,
             horaevaluacion: null,
-            readMode: false, 
+            readMode: false,
             today: this.getTodayDate(),
             form: new Form({
                 FechaApertura: null,
@@ -561,7 +562,7 @@ export default {
         },
     },
     mounted() {
-     console.log('atencionnnnn', this.atencion);
+        console.log('atencionnnnn', this.atencion);
     },
 
     methods: {
@@ -1363,7 +1364,6 @@ export default {
                 this.form.IdAtencion = data.IdAtencion;
                 this.form.MotivoIngreso = data.MotivoIngreso;
                 this.form.EvolucionObstetrica = data.EvolucionObstetrica;
-
                 // Funciones biológicas (relación cargada)
                 if (data.funciones_biologicas) {
                     this.form.Apetito = data.funciones_biologicas.Apetito;
@@ -1375,9 +1375,7 @@ export default {
                 }
                 // if (data.condicion_materna) {
                 //     this.form.IdCondicionMaterna = data.condicion_materna.Descripcion;
-                   
                 // }
-
             } catch (error) {
                 console.error('❌ Error al obtener datos de anamnesis:', error);
                 this.$toast?.error('Error al cargar los datos de anamnesis');
@@ -1410,9 +1408,12 @@ export default {
             this.form.IdResponsable = item.IdResponsable;
             this.form.IdNota = item.IdNota;
             this.DescripcionEvolList = [];
-           // this.form.Objetivos = item.Objetivos || {};
-           this.form.Objetivos = Array.isArray(item.Objetivos) ? item.Objetivos : [];
-           // console.log('🧪 Datos de Objetivos cargados:', this.form.Objetivos);
+            console.log('🧐 Datos crudos de Objetivos recibidos:', item.Objetivos); // <--- Aquí
+            this.form.Objetivos = item.Objetivos || {};
+            this.objetivosData = item.Objetivos || {};
+            // this.form.Objetivos = item.Objetivos || {};
+            // this.form.Objetivos = Array.isArray(item.Objetivos) ? item.Objetivos : [];
+            // console.log('🧪 Datos de Objetivos cargados:', this.form.Objetivos);
             item.notaEvaluacion.forEach(ev => {
                 this.contanalisis++;
                 this.DescripcionEvolList.push({
