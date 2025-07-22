@@ -328,8 +328,10 @@ class ReporteAnestesiologoController extends Controller
         $data = DB::table('vw_ServiciosFinanciamiento')
             ->where('idFuenteFinanciamiento', $idFuente)
             ->when($request->search, function ($q, $search) {
-                $q->where('Nombre', 'like', "%{$search}%")
-                    ->orWhere('Codigo', 'like', "%{$search}%");
+                $q->where(function ($subquery) use ($search) {
+                    $subquery->where('Nombre', 'like', "%{$search}%")
+                        ->orWhere('Codigo', 'like', "%{$search}%");
+                });
             })
             ->paginate($perPage);
         return ServicioResource::collection($data);
