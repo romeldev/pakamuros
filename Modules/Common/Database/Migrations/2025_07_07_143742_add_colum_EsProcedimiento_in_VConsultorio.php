@@ -50,6 +50,7 @@ class AddColumEsProcedimientoInVConsultorio extends Migration
                 VigenciaReceta,
                 EsAnatomiaPatologica,
                 GeneraCitaRefcon,
+                EsTerapia,
                 EsProcedimiento
                 
             FROM
@@ -103,7 +104,8 @@ class AddColumEsProcedimientoInVConsultorio extends Migration
                 TopicoAmbulatorio,
                 VigenciaReceta,
                 EsAnatomiaPatologica,
-                GeneraCitaRefcon
+                GeneraCitaRefcon,
+                EsTerapia
                 
             FROM
                 dbo.Servicios'
