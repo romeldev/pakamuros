@@ -2,26 +2,28 @@
 
 namespace Modules\His\Http\Requests;
 
+use App\Models\Atencion;
+use App\SIGH\Models\Common\Servicio;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule;
 use Modules\His\Models\HisAtencion;
-use Modules\His\Models\HisEstado;
 
 class HisAllRequest extends FormRequest
 {   
     public $His;
+    public $Atencion;
 
     public function prepareForValidation()
-    {
+    {   
+        $servicio = Servicio::with(['Especialidad'])->find($this[0]['IdServicioIngreso']);
+        $IdUps = $servicio->Especialidad->IdUpsHis;
         $formatted = [];
         foreach ($this->all() as $item) {
-            $registro= (new HisAtencion())->fillRequest($item);
+            $registro= (new HisAtencion())->fillRequest($item, $IdUps);
             $formatted[] = json_decode(json_encode($registro), true);
         }
         $this->replace([
             'registros' => $formatted
         ]);
-        //$this->merge($formatted);
     }
 
     public function rules()
@@ -94,25 +96,22 @@ class HisAllRequest extends FormRequest
         if( !$validator->fails() ) {
             $validator->after(function ($validator) {
 
-                //if( !$this->validarUpdateRegistro($validator)) return;
+                if( !$this->validarFirmaDigital($validator)) return;
 
             });
         }
     }
 
-    public function validarUpdateRegistro($validator)
-    {   
-        if(optional($this->His)->IdEstado == HisEstado::ENVIADO || optional($this->His)->IdCitaMinsa){
-            $message = "El registro ya fue enviado a HISMINSA";
-            $validator->errors()->add('message', $message);
-            return false;
-        }/*else if($this->His->IdEstado == HisEstado::CERRADO){
-            $message = "El registro ya está cerrado";
-            $validator->errors()->add('message', $message);
-            return false;
-        }*/
-        return true;
-    }
+    public function validarFirmaDigital($validator){
 
+        $this->Atencion = Atencion::with(['Cita.Programacion.DocHojaHis'])->find($this->registros[0]['IdAtencion']);
+        if(isset($this->Atencion->Cita->Programacion->DocHojaHis->Firmado)){
+            $validator->errors()->add('message', 'La Hoja his de esta programación ya fue firmada');
+            return false;
+        }
+
+        return true;
+        
+    }
 
 }

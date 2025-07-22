@@ -13,9 +13,9 @@
                         hide-details="auto"
                         :error="form.errors.has('Observacion')"
                         :error-messages="form.errors.get('Observacion')"
+                        :disabled="!auditorModificar"
                         maxlength="250"
                         counter
-                        :readonly="readonly"
                     ></v-textarea>
                 </v-col>
             </v-row>
@@ -35,6 +35,12 @@ export default {
             icon: 'mdi-eye',
             title: 'OBSERVACIONES',
         }
+    },
+
+    computed:{
+        auditorModificar(){
+            return this.$canItem('HisAuditor', 'Modificar')
+        },
     }
 }
 </script>
