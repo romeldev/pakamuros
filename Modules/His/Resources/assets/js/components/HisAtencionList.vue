@@ -126,8 +126,8 @@
               title="Hoja His"
               :item="item"
               url="hoja-his"
-              :px=20
-              :py=800
+              :px=445
+              :py=52
               :disabled="deleting || disabledFirma"
               @submited="submited"/>
           </v-col>
