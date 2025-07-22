@@ -15,7 +15,7 @@ class ServicioResource extends JsonResource
     public function toArray($request)
     {
         return [
-            'IdProducto' => $this->IdProducto,
+            'IdProducto' => $this->IdProducto ?? null,
             'Codigo' => $this->Codigo,
             'Nombre' => $this->Nombre,
         ];

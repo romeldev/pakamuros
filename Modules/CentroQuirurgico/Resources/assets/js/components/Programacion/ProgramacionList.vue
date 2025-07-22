@@ -3,11 +3,10 @@
         <v-card-title class="d-flex py-2">
             <v-icon left>{{ icon }}</v-icon>
             <b class="mt-1">{{ title }}</b>
-            <v-btn small icon color="primary" class="ml-1" @click="clickCrud()"
+            <!-- <v-btn small icon color="primary" class="ml-1" @click="clickCrud()"
                 v-if="$canItem('ProgramacionCqx', 'Agregar')">
                 <v-icon>mdi-plus</v-icon>
-                <!-- <v-icon left>mdi-plus</v-icon> -->
-            </v-btn>
+            </v-btn> -->
 
             <v-spacer></v-spacer>
 

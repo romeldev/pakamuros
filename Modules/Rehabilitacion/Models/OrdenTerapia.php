@@ -4,6 +4,7 @@ namespace Modules\Rehabilitacion\Models;
 
 use App\Models\ModelBase;
 use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\FactCatalogoServicio;
 use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Common\Servicio;
 
@@ -113,7 +114,7 @@ class OrdenTerapia extends ModelBase {
         return $this->belongsToMany(
             Procedimiento::class, 'reh_ordenes_procedimientos', 'IdOrdenTerapia', 'IdProcedimiento')
             ->withPivot([
-                'Indicaciones',
+                'Indicaciones', 'Precio', 'IdProducto'
             ]);
     }
 
@@ -137,15 +138,38 @@ class OrdenTerapia extends ModelBase {
 
     public function saveProcedimientos($data)
     {
-        $data = collect($data);
-        $data = $data->mapWithKeys(function($row){
-            return [
-                $row['IdProcedimiento'] => [
-                    'Indicaciones' => $row['Indicaciones'],
-                ]
-            ];
-        })->toArray();
-        return $this->Procedimientos()->sync($data);
+        // Recopilar todos los códigos únicos
+        $codigos = collect($data)->pluck('Codigo')->filter()->unique()->values();
+        
+        // Buscar los IdProducto correspondientes
+        $servicios = FactCatalogoServicio::whereIn('Codigo', $codigos)->get();
+        $mapaCodigoAId = $servicios->pluck('IdProducto', 'Codigo')->all();
+
+        // Construir array para sync
+        $syncData = [];
+
+        foreach ($data as $row) {
+            $codigo = $row['Codigo'] ?? null;
+            
+            if ($codigo && isset($mapaCodigoAId[$codigo])) {
+                $idProducto = $mapaCodigoAId[$codigo];
+                
+                $syncData[$row['IdProcedimiento']] = [
+                    'Indicaciones' => $row['Indicaciones'] ?? null,
+                    'Precio' => $row['Precio'] ?? null,
+                    'IdProducto' => $idProducto // Guardar IdProducto adicional
+                ];
+            } else {
+                // Mantener los datos aunque no encuentre el código
+                $syncData[$row['IdProcedimiento']] = [
+                    'Indicaciones' => $row['Indicaciones'] ?? null,
+                    'Precio' => $row['Precio'] ?? null,
+                    'IdProducto' => null
+                ];
+            }
+        }
+
+        return $this->procedimientos()->sync($syncData);
     }
 
     public function removeData()

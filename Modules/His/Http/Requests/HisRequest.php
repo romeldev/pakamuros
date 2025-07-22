@@ -3,8 +3,10 @@
 namespace Modules\His\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\MessageBag;
+use Illuminate\Validation\ValidationException;
 use Modules\His\Models\HisAtencion;
-use Modules\His\Models\HisEstado;
+use Modules\Common\Models\Empleado;
 use App\Models\Atencion;
 
 class HisRequest extends FormRequest
@@ -55,12 +57,12 @@ class HisRequest extends FormRequest
             'PersonalAtiende.IdProfesion' => 'required',
             'PersonalAtiende.IdCondicion' => 'required',
 
-            'PersonalRegistra.IdEmpleado' => 'required',
+            /*'PersonalRegistra.IdEmpleado' => 'required',
             'PersonalRegistra.IdTipoDocumento' => 'required',
             'PersonalRegistra.NumeroDocumento' => 'required',
             'PersonalRegistra.IdPais' => 'required',
             'PersonalRegistra.IdProfesion' => 'required',
-            'PersonalRegistra.IdCondicion' => 'required',
+            'PersonalRegistra.IdCondicion' => 'required',*/
 
             'Actividades' => 'required|array',
             'Actividades.*.Codigo' => 'required',
@@ -69,11 +71,37 @@ class HisRequest extends FormRequest
             'Actividades.*.Orden' => 'required',
 
         ];
+
         return $rules;
     }
 
     public function authorize()
-    {
+    {   
+        $empleado = Empleado::with(['PaisProcedencia','TipoDocumento','TipoEmpleado','CondicionEmpleado'])->find(auth()->id());
+
+        $errors = new MessageBag();
+
+        if (!isset($empleado->TipoDocumento->CodigoHIS)) {
+            $errors->add('DuenioRegistro', 'Debe asignar el código HIS al tipo de documento del dueño del registro.');
+        }
+
+        if (!$empleado->pais) {
+            $errors->add('DuenioRegistro', 'Debe asignar el País del dueño del registro.');
+        }
+
+        if (!isset($empleado->TipoEmpleado->TipoEmpleadoHIS)) {
+            $errors->add('DuenioRegistro', 'Debe asignar el tipo de empleado HIS al dueño del registro.');
+        }
+
+        if (!isset($empleado->CondicionEmpleado->IdCondicionHis)) {
+            $errors->add('DuenioRegistro', 'Debe asignar la condición HIS del dueño del registro.');
+        }
+
+        if ($errors->isNotEmpty()) {
+            throw ValidationException::withMessages($errors->toArray());
+        }
+
+
         return true;
     }
 

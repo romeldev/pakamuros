@@ -14,7 +14,7 @@
                         hide-details="auto"
                         :error="form.errors.has('Peso')"
                         :error-messages="form.errors.get('Peso')"
-                        :readonly="readMode"
+                        :readonly="readonly"
                     ></v-text-field>
                 </v-col>
                 <v-col cols="6" sm="4" md="3">
@@ -24,7 +24,7 @@
                         hide-details="auto"
                         :error="form.errors.has('Talla')"
                         :error-messages="form.errors.get('Talla')"
-                        :readonly="readMode"
+                        :readonly="readonly"
                     ></v-text-field>
                 </v-col>
                 <v-col cols="6" sm="4" md="2">
@@ -34,7 +34,7 @@
                         hide-details="auto"
                         :error="form.errors.has('Hb')"
                         :error-messages="form.errors.get('Hb')"
-                        :readonly="readMode"
+                        :readonly="readonly"
                     ></v-text-field>
                 </v-col>
                 <v-col cols="6" sm="6" md="2">
@@ -44,7 +44,7 @@
                         hide-details="auto"
                         :error="form.errors.has('Pc')"
                         :error-messages="form.errors.get('Pc')"
-                        :readonly="readMode"
+                        :readonly="readonly"
                     ></v-text-field>
                 </v-col>
                 <v-col cols="12" sm="6" md="2">
@@ -54,7 +54,7 @@
                         hide-details="auto"
                         :error="form.errors.has('Pab')"
                         :error-messages="form.errors.get('Pab')"
-                        :readonly="readMode"
+                        :readonly="readonly"
                     ></v-text-field>
                 </v-col>
 
@@ -89,9 +89,7 @@ export default {
     },
 
     computed:{
-        readMode(){
-            return this.readonly || this.form.Doc?.IsSigned
-        },
+
     }
 
     

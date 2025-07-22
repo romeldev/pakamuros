@@ -26,6 +26,8 @@
     $_Talla = $_Talla?? '';
     $_Hb = $_Hb?? '';
 
+    $_FECHA_RESULTADO_HB = $_FECHA_RESULTADO_HB??'';
+
     $_CondicionS = $_CondicionS?? '';
     $_CondicionE = $_CondicionE?? '';
     $_detalles = $_detalles?? collect([]);
@@ -55,7 +57,7 @@
     {{-- <td>15</td> --}}
     {{-- <td>16</td> --}}
     {{-- <td>17</td> --}}
-    <td colspan="4" class="text-left">FECHA ÚLTIMO RESULTADO Hb:</td>
+    <td colspan="4" class="text-left">FECHA ÚLTIMO RESULTADO Hb:{{ $_FECHA_RESULTADO_HB}}</td>
     {{-- <td>19</td> --}}
     {{-- <td>20</td> --}}
     {{-- <td>21</td> --}}

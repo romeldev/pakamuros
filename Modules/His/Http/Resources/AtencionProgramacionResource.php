@@ -24,6 +24,7 @@ class AtencionProgramacionResource extends JsonResource
             'Servicio'          => $this->ServicioIngreso->Nombre,
             'Estado'            => optional($this->HisAtencion)->Estado,
             'IdCitaMinsa'       => optional($this->HisAtencion)->IdCitaMinsa,
+            'IdMedico'          => $this->HisAtencion->IdMedico,
             'Doc'               => DocResource::make($this->Cita->Programacion->DocHojaHis),
         ];
     }

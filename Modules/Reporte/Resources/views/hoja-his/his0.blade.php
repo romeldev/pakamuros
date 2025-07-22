@@ -58,6 +58,6 @@
     <td class="nb" colspan="3"></td>
     <td class="nb" colspan="14">&nbsp;</td>
     <td class="nb" colspan="7">
-        {{ $hisAtenciones[0]->Turno->Nombre }}
+        {{ isset($hisAtenciones[0]) ? $hisAtenciones[0]->Turno->Nombre : '' }}
     </td>
 </tr>

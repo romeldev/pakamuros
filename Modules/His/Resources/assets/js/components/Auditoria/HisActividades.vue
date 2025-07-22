@@ -6,13 +6,14 @@
             <v-btn class="ml-2" color="info" dark rounded x-small 
                 v-if="auditorModificar"
                 @click="$refs.ActividadForm.open({})"
-                :disabled="readMode"
+                :disabled="readonly"
                 >
                 <v-icon small>mdi-plus</v-icon>
                 &nbsp;Nueva
             </v-btn>
             <v-btn class="ml-2" x-small icon
-                :loading="loadedActiviades"   
+                :loading="loadedActiviades"
+                :disabled="readonly"   
                 @click="getDataAtencion(form?.IdAtencion)">
                 <v-icon color="primary" small>
                     mdi-sync
@@ -68,7 +69,7 @@
                 </template>
 
                 <template v-slot:[`item.Actions`]="{ item, index }">
-                    <v-btn small icon :disabled="readMode">
+                    <v-btn small icon :disabled="readonly">
                         <v-icon @click="removeItem(item, index)" color="error" small>mdi-delete</v-icon>
                     </v-btn>
                     <v-btn small icon v-if="action=='delete-actividad'">
@@ -141,10 +142,6 @@ export default {
             SubClasificacionesDx: state => state.repo.maestras.subclasificacionesDx,
             labs: (state) => state.externa.atencion.labs,
         }),
-
-        readMode(){
-            return this.readonly || this.form.Doc?.IsSigned
-        },
 
         tiposDx(){
             return this.SubClasificacionesDx.filter( sub => sub.IdClasificacionDx == 1 ).map(sub =>{
