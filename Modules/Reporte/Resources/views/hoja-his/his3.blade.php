@@ -31,18 +31,20 @@
         $TipoEdad = $his->TipoEdad->Codigo;
         $TipoSexo = $his->Sexo->IdTipoSexo;
 
-        if ($incuyeTriaje) {
+        /*if ($incuyeTriaje) {
             $Triaje = $his->AtencionCe;
-        }
+        }*/
         
 
 
-        $PC = $Triaje->TriajePerimCefalico ?? '';
-        $Pab = $Triaje->TriajePab ?? '';;
+        $PC = $his->Pc; //$Triaje->TriajePerimCefalico ?? '';
+        $Pab = $his->Pab; //$Triaje->TriajePab ?? '';;
         $P_Pa = '';
-        $Peso = $Triaje->TriajePeso ?? '';
-        $Talla = $Triaje->TriajeTalla ?? '';
-        $Hb = '';
+        $Peso = $his->Peso; //$Triaje->TriajePeso ?? '';
+        $Talla = $his->Talla; // $Triaje->TriajeTalla ?? '';
+        $Hb = $his->Hb;
+
+        $FECHA_RESULTADO_HB = $his->FechaUltimoResultadoHb ? $his->FechaUltimoResultadoHb->format('d/m/Y') : null;
 
 
         $CondicionS = $his->IdTipoCondicionAlServicio;
@@ -88,6 +90,7 @@
                 '_Peso' => $Peso,
                 '_Talla' => $Talla,
                 '_Hb' => $Hb,
+                '_FECHA_RESULTADO_HB' => $FECHA_RESULTADO_HB,
         
                 '_CondicionS' => $CondicionS,
                 '_CondicionE' => $CondicionE,
