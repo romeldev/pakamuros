@@ -10,8 +10,8 @@ class ProductividadResource extends JsonResource
     public function toArray($request)
     {
         return [
-            'Auditor' => $this->UsuarioEnvia->ApellidosNombres ?? 'SIN REGISTRO',
-            'Total' => $this->Total,
+            'Auditor' => $this->UsuarioEnvia->ApellidosPrimerNombre ?? 'SIN REGISTRO',
+            'Total' => (integer)$this->Total,
         ];
     }
 }

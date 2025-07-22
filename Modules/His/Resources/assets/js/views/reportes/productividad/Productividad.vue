@@ -33,9 +33,10 @@ export default {
                 labels: [],
                 datasets: [
                     {
-                        label: "ATENCIONES ENVIADAS - SETISIS",
+                        label: "ATENCIONES ENVIADAS - HISMINSA",
                         backgroundColor: "#00609A",
                         data: [],
+                        minBarLength: 5,
                     },
                 ],
             },
@@ -46,7 +47,7 @@ export default {
                     datalabels: {
                         color: 'white',
                     }
-                },
+                }
             },
         };
     },

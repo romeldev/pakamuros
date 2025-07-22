@@ -18,7 +18,7 @@ export default [
     { // REPORTE PRODUCTIVIDAD
         path: "/spa/his/reportes/productividad",
         name: "his.reportes.productividad",
-        component: require('@moduleHis/views/reportes/productividad.vue').default,
+        component: require('@moduleHis/views/reportes/productividad/Index.vue').default,
     },
     { 
         path: "/spa/his/auditoria/index",

@@ -50,18 +50,10 @@
     </v-card-subtitle>
     <v-card-text>
         <v-row class="ma-0">
-            <v-col cols="12" md="6">
+            <v-col cols="12" md="12">
                 <Productividad ref="Productividad" :loading="loading" />
             </v-col>
-            <v-col cols="12" md="6"> </v-col>
         </v-row>
-        <!--v-row>
-            <v-col cols="12" sm="12" md="12">
-                <v-data-table :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering
-                   :items-per-page="10" class="elevation-2 rounded" >
-                </v-data-table>
-            </v-col>
-        </v-row-->
     </v-card-text>
     </v-card>
 
@@ -70,6 +62,10 @@
   <script>
 import Productividad from "./Productividad.vue";
   export default {
+    components:{
+        Productividad
+    },
+
     data: () => ({
         icon: "mdi-clipboard-account",
         title: "PRODUCTIVIDAD",
@@ -144,14 +140,12 @@ import Productividad from "./Productividad.vue";
                     }
                 })              
                 this.items = data.data
-                /*let dataset = [];
+                let dataset = [];
                 let labels = [];
-
-                Object.keys(data).forEach((key) => {
-                    const item = data[key];
-                    labels.push(key);
-                    dataset.push(item.atenciones);
-                });*/
+                this.items.forEach((item) => {
+                    labels.push(item.Auditor);
+                    dataset.push(item.Total);
+                })
 
                 this.$refs.Productividad.setData(labels, dataset);
             } catch (error) {

@@ -149,6 +149,12 @@ class Empleado extends ModelSIGH implements JWTSubject
         return trim(implode(" ", [$this->ApellidoPaterno, $this->ApellidoMaterno]));
     }
 
+    public function getApellidosPrimerNombreAttribute()
+    {   
+        $nombres = explode(" ", $this->Nombres);
+        return trim(implode(" ", [$this->ApellidoPaterno, $this->ApellidoMaterno,  $nombres[0]]));
+    }
+
     // public function getNroDocumentoAttribute()
     // {
     //     return trim($this->attributes['DNI']) ?? null;
