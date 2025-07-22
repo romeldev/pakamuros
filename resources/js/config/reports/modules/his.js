@@ -18,13 +18,13 @@ export default {
             clave: "ID_HojaHISCitados",
             color: "",
         },
-        {
+        /*{
             icon: "mdi-file-document-multiple",
             title: "Productividad",
             to: { name: "his.reportes.productividad"},
             clave: "ID_HojaHISCitados",
             color: "",
-        },
+        },*/
         /*{
             icon: "mdi-file-document",
             title: "Imprime Formato HIS",
