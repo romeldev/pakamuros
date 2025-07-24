@@ -220,7 +220,7 @@ export default {
                 // { text: 'C.Estado', value: 'EstadoCuenta', align: 'center' },
                 { text: 'Estado Atención', value: 'Estado', align: 'center' },
                 { text: 'Financiamiento', value: 'Plan', align: 'center' },
-                { text: 'Consultorio', value: 'ServicioIngreso' },
+                { text: 'Consultorio', value: 'ServicioIngreso', align: 'center' },
                 { text: 'Profesional de la Salud', value: 'MedicoIngreso' },
                 { text: 'Atendido', value: 'TieneAlta', align: 'center' },
                 { text: 'Triaje', value: 'FechaTriaje', align: 'center' },
