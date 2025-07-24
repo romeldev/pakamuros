@@ -11,13 +11,11 @@ class ServicioTua extends ModelBase
     protected $fillable = [
         'Nombre',
         'IdAgrupacionServicio',
-        'Hora',
     ];
     
     protected $casts = [
         'IdServicio' => 'integer',
         'IdAgrupacionServicio' => 'integer',
-        'Hora' => 'datetime',
     ];
 
     // Método para guardar (crear o actualizar)

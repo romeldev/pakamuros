@@ -19,8 +19,6 @@ class ServicioTuaResource extends JsonResource
             'Nombre' => $this->Nombre,
             'IdAgrupacionServicio' => $this->IdAgrupacionServicio,
             'NombreAgrupacion' => $this->NombreAgrupacion,
-            //trasformar la hora a formato H:i
-            'Hora' => $this->Hora ? $this->Hora->format('H:i') : null,
         ];
     }
 }

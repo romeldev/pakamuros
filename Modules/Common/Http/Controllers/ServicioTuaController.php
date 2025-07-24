@@ -18,7 +18,6 @@ class ServicioTuaController extends Controller
                 'ServicioTua.IdServicio',
                 'ServicioTua.Nombre',
                 'ServicioTua.IdAgrupacionServicio',
-                'ServicioTua.Hora',
                 'AgrupacionServicio.Nombre as NombreAgrupacion'
             )
             ->join('AgrupacionServicio', 'ServicioTua.IdAgrupacionServicio', '=', 'AgrupacionServicio.IdAgrupacion');

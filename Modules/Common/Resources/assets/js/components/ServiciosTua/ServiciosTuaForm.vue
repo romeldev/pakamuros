@@ -78,7 +78,6 @@ export default {
                 IdServicio: null,
                 Nombre: null,
                 IdAgrupacionServicio: null,
-                Hora: null,
             }),
             action: null,
 

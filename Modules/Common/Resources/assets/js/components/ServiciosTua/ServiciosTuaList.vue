@@ -113,7 +113,6 @@ export default {
             headers: [
                 {text: "ID", value: 'IdServicio', width: 100, align: 'center' },
                 { text: 'Nombre', value: 'Nombre', align: 'left' },
-                { text: 'Hora', value: 'Hora', align: 'center' },
                 // { text: 'ID Agrupacion servicio', value: 'IdAgrupacionServicio', align: 'center' },
                 { text: 'Nombre Agrupación', value: 'NombreAgrupacion', align: 'center' },
                 { text: 'Acciones', value: 'actions', width: 100, align: 'center' },
@@ -123,7 +122,6 @@ export default {
                 IdServicio: null,
                 Nombre: null,
                 IdAgrupacionServicio: null,
-                Hora: null,
             }),
 
             items: [],
@@ -170,7 +168,7 @@ export default {
         updateItem({ action, item }) {
             if(action=='edit'){
                 const index = this.items.findIndex(x => x.IdServicio==item.IdServicio)
-                this.items.splice(index, 1, item)
+                this.getData()
             } else if(action=='delete'){
                 const index = this.items.findIndex(x => x.IdServicio==item.IdServicio)
                 this.items.splice(index, 1)
