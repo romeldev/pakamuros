@@ -16,6 +16,7 @@ use Modules\Programacion\Models\Consultorio;
 use Modules\Programacion\Models\Medico;
 use Modules\Programacion\Models\PeriodoProgramacion;
 use App\SIGH\Models\Maestra\Especialidad;
+use Modules\Common\Models\ServicioTua as Actividades;
 
 
 class CommonController extends Controller
@@ -61,7 +62,8 @@ class CommonController extends Controller
         // $data['turnoOptions'] = Turno::displaySelect();
         $data['turnoOptions'] = Turno::where([['Estado', 1]])->DisplaySelect();
         $data['medicoOptions'] = Medico::activosDisplaySelect();
-        $data['consultorioOptions'] = Consultorio::displaySelect();     
+        $data['consultorioOptions'] = Consultorio::displaySelect();
+        $data['actividadesOptions'] = Actividades::displaySelect();    
         return response()->json($data);
     }
     public function getMetaReporteProg($request){
@@ -70,6 +72,4 @@ class CommonController extends Controller
         $data['servicios']= Consultorio::DisplaySelectPc();
         return response()->json($data);
     }
-
-
 }

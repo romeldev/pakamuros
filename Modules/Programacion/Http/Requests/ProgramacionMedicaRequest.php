@@ -49,9 +49,18 @@ class ProgramacionMedicaRequest extends FormRequest
             'TiempoPromedioAtencion'=> 'required|integer',
             'HoraFinProgramacion'=> 'required',
             'Fechas' => 'required|array|min:1',
-            'Fechas.*' => 'date|date_format:Y-m-d|after_or_equal:today'
+            'Fechas.*' => 'date|date_format:Y-m-d|after_or_equal:today',
+            //nuevo campo
+            'IdActividad' => 'required|integer',
         ]; 
         return $rules;
+    }
+
+    public function messages()
+    {
+        return [
+            'IdActividad.required' => 'El campo actividad es obligatorio.'
+        ];
     }
 
     /**

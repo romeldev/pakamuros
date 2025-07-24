@@ -142,6 +142,7 @@ export default {
         IdTipoServicio: null,
         Citas: [],
         Color: null,
+        IdActividad: null,
 
       }),
       meta: {
@@ -482,6 +483,8 @@ export default {
             IdEspecialidad: this.form.IdEspecialidad,
             IdTipoServicio: this.form.IdTipoServicio,
             Citas: data[i].Citas,
+            // Nuevo campo agregado
+            IdActividad: data[i].IdActividad,
           });
         }
       }

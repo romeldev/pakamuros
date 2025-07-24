@@ -47,7 +47,8 @@ class ProgramacionMedicaResource extends JsonResource
             'NombreMedico'=>$this->Medico->DatoMedico,
             'Citas'=>$this->Citas,
             'Color'=>$this->Servicios->Color,
-
+            //nuevo campo
+            'IdActividad' =>$this->IdActividad,
         ];
     }
 }

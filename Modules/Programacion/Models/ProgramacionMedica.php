@@ -28,7 +28,7 @@ class ProgramacionMedica extends ModelSIGH
         'TiempoPromedioAtencion',
         'HoraFinProgramacion',        
         'IdPeriodoProgramacion',
-        
+        'IdActividad',
     ];
     protected $casts = [
         'IdProgramacionAsistencial' => 'integer',
@@ -37,7 +37,8 @@ class ProgramacionMedica extends ModelSIGH
         'IdTurno'=>'integer',       
         'IdPeriodoProgramacion'=>'integer',         
         'Fecha'=>'datetime',    
-        'FechaReg'=>'datetime',  
+        'FechaReg'=>'datetime', 
+        'IdActividad' => 'integer',
     ];
 
     public function Servicios(){
@@ -86,7 +87,8 @@ class ProgramacionMedica extends ModelSIGH
         $this->FechaReg=now();        
         $this->TiempoPromedioAtencion=$request->TiempoPromedioAtencion;
         $this->HoraFinProgramacion=$request->HoraFinProgramacion;  
-        $this->IdPeriodoProgramacion=$request->IdPeriodoProgramacion;        
+        $this->IdPeriodoProgramacion=$request->IdPeriodoProgramacion;    
+        $this->IdActividad = $request->IdActividad;   
         $this->save();   
         return $this;
     } 
