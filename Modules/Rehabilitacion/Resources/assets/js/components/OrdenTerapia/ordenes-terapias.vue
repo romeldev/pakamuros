@@ -3,7 +3,7 @@
         <v-card outlined>
             <v-card-subtitle class="d-flex py-2">
                 <v-icon size="20" left>{{icon}}</v-icon>
-                <b class="mt-1">{{ title }}</b> {{ IdCuentaAsociada }}
+                <b class="mt-1">{{ title }}</b> <!-- {{ IdCuentaAsociada }} -->
                 <v-spacer></v-spacer>
             </v-card-subtitle>
             <v-divider class="ma-0"></v-divider>

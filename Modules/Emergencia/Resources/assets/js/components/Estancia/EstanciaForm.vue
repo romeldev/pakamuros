@@ -45,15 +45,28 @@
                     <!-- IdServicio -->
                     <v-col cols="12">
                         <v-autocomplete dense outlined
-                            :items="serviciosEmergencia"
+                            :items="serviciosConCamasDetalle"
                             :label="`Servicio Recibe ${form.IdServicio||''}`"
                             v-model="form.IdServicio"
                             hide-details="auto"
+                            item-text="textoConCamas"
+                            item-value="IdServicio"
                             :error="form.errors.has('IdServicio')"
                             :error-messages="form.errors.get('IdServicio')"
                             :readonly="readonly"
                             :clearable="clearable"
-                        ></v-autocomplete>
+                        ><template v-slot:item="{ item }">
+                            <v-list-item-content>
+                                <v-list-item-title>{{ item.textoConCamas }}</v-list-item-title>
+                                <v-list-item-subtitle v-if="item.TieneCamas">
+                                    {{ item.CamasDisponibles }} Camas libres de {{ item.TotalCamas }}
+                                </v-list-item-subtitle>
+                                <v-list-item-subtitle v-else>
+                                    Servicio sin camas asignadas
+                                </v-list-item-subtitle>
+                            </v-list-item-content>
+                        </template>
+                        </v-autocomplete>
                         <!-- Mensaje de error personalizado -->
                         <v-alert
                             v-if="errorMessage"
@@ -157,9 +170,25 @@ export default {
 
         serviciosEmergencia() {
             //return this.servicios.filter(servicio => servicio.IdTipoServicio==2)
-            return this.servicios.filter(servicio => servicio.IdTipoServicio==this.estanciaActual.IdTipoServicio)
+            return this.servicios.filter(servicio => servicio.IdTipoServicio==this.estanciaActual.IdTipoServicio &&
+            servicio.TieneCamas) // Solo servicios con camas
         },
-
+        serviciosConCamasDetalle() {
+            return this.serviciosEmergencia.map(servicio => {
+                // Crear texto descriptivo con información de camas
+                const texto = servicio.TieneCamas 
+                    ? `${servicio.Nombre}`
+                    : servicio.Nombre;
+                    
+                return {
+                    ...servicio,
+                    textoConCamas: texto,
+                    TieneCamas: servicio.TieneCamas || false,
+                    CamasDisponibles: servicio.CamasDisponibles || 0,
+                    TotalCamas: servicio.TotalCamas || 0
+                };
+            });
+        },
         ...mapGetters({
             evolucionActual: 'emergencia/atencion/GET_EVOLUCION_ACTUAL',
         }),

@@ -103,6 +103,11 @@
             </v-card-text>
             <v-card-actions>
                 <!-- <BtnFormatoCe /> -->
+                <div class="text-center mt-3" v-if="form.TieneEgreso && $user().IdMedico === Atencion.IdMedicoIngreso">
+                <v-alert type="warning" dense text>
+                    <b>SE REQUIERE FIRMAR LA HISTORIA</b>
+                </v-alert>
+                </div>
                 <v-spacer></v-spacer>
                 <v-btn
                     @click="onDelete()"

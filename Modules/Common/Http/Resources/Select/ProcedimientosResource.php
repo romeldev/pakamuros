@@ -18,7 +18,9 @@ class ProcedimientosResource extends JsonResource
             'IdProducto' => $this->IdProducto,
             'Codigo' => $this->Codigo,
             'Nombre' => $this->Nombre,
-            'Precios' => $this->Precios,
+            'Precio' => $this->precios
+                ->where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento)
+                ->first()->PrecioUnitario ?? null
         ];
     }
 }

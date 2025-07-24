@@ -1,7 +1,7 @@
 <template>
     <v-dialog
         v-model="dialog"
-        scrollable width="900"
+        scrollable width="1250"
         persistent
         :fullscreen="$vuetify.breakpoint.smAndDown"
     >
@@ -62,12 +62,18 @@
 
                                             </v-btn>
                                         </div>
+                                        <v-btn icon x-small class="mb-0 mt-0 pt-0" dense hide-details
+                                            @click="citaSectionVisible = !citaSectionVisible"
+                                        >
+                                            <v-icon small color="error" v-if="citaSectionVisible">mdi-eye-off</v-icon>
+                                            <v-icon v-else small color="success">mdi-eye</v-icon>
+                                        </v-btn>
                                     </v-card-subtitle>
                                     <v-divider class="my-0"></v-divider>
-                                    <v-card-text>
+                                    <v-card-text v-if="citaSectionVisible">
                                         <v-row>
                                             <!-- IdTipoServicio -->
-                                            <v-col cols="12" sm="6" md="12">
+                                            <v-col cols="12" sm="6" md="6">
                                                 <v-select dense outlined
                                                     :items="meta.tiposServicios"
                                                     label="Tipo de servicio"
@@ -79,7 +85,7 @@
                                                 ></v-select>
                                             </v-col>
                                             <!-- IdOrigenAtencion -->
-                                            <v-col cols="12" sm="6" md="12">
+                                            <v-col cols="12" sm="6" md="6">
                                                 <v-select dense outlined
                                                     :items="meta.origenesAtencion"
                                                     label="Origen de atención"
@@ -91,7 +97,7 @@
                                                 ></v-select>
                                             </v-col>
                                             <!-- IdEspecialidad -->
-                                            <v-col cols="12" sm="6" md="12">
+                                            <v-col cols="12" sm="6" md="6">
                                                 <v-select dense outlined
                                                     :items="meta.especialidades"
                                                     label="Servicio"
@@ -103,7 +109,7 @@
                                                 ></v-select>
                                             </v-col>
                                             <!-- IdServicioIngreso -->
-                                            <v-col cols="12" sm="6" md="12">
+                                            <v-col cols="12" sm="6" md="6">
                                                 <v-select dense outlined
                                                     :items="meta.servicios"
                                                     label="Consultorio"
@@ -127,7 +133,7 @@
                                                 ></v-autocomplete>
                                             </v-col>
                                             <!-- FechaIngreso -->
-                                            <v-col cols="6" sm="6">
+                                            <v-col cols="12" sm="6" md="4">
                                                 <v-text-field dense outlined
                                                     type="date"
                                                     label="Fecha"
@@ -139,7 +145,7 @@
                                                 ></v-text-field>
                                             </v-col>
                                             <!-- HoraInicio -->
-                                            <v-col cols="6" sm="6">
+                                            <v-col cols="6" sm="6" md="4">
                                                 <v-text-field dense outlined
                                                     type="time"
                                                     label="Hora Inicio"
@@ -151,7 +157,7 @@
                                                 ></v-text-field>
                                             </v-col>
                                             <!-- HoraFin -->
-                                            <v-col cols="12" sm="6">
+                                            <v-col cols="6" sm="6" md="4">
                                                 <v-text-field dense outlined
                                                     type="time"
                                                     label="Hora Fin"
@@ -202,7 +208,7 @@
                                 </v-card>
                                 
                             </v-col>
-                            <v-col cols="12">
+                            <v-col cols="12" v-if="citaSectionVisible">
                                 <v-card outlined>
                                     <v-card-subtitle class="d-flex py-2">
                                         <b>TIPO ATENCIÓN</b>
@@ -275,7 +281,7 @@
                                     </div>
                                     </v-card-subtitle>
                                     <v-divider class="my-0"></v-divider>
-                                    <v-card-text>
+                                    <v-card-text v-if="citaSectionVisible">
                                         <v-row>
                                             <!-- IdFuenteFinanciamiento -->
                                             <v-col cols="6">
@@ -523,7 +529,7 @@
                                 </v-card>
                             </v-col> -->
                              <!-- DATOS SOLICITANTE -->
-                             <v-col cols="12">
+                             <v-col cols="12" v-if="citaSectionVisible">
                                 <v-card outlined>
                                     <v-card-subtitle class="d-flex py-2">
                                         <b>SOLICITANTE</b>
@@ -531,7 +537,7 @@
                                     <v-divider class="my-0"></v-divider>
                                     <v-card-text >
                                         <v-row class="align-center">
-                                            <v-col cols="12" sm="6" md="12">
+                                            <v-col cols="12" sm="6" md="8">
                                                 <v-text-field dense outlined
                                                    type="text"
                                                     label="Nombres Completos"
@@ -543,7 +549,7 @@
                                                     :disabled="action !='create'"
                                                 ></v-text-field>
                                             </v-col>
-                                            <v-col cols="12" sm="6" md="12">
+                                            <v-col cols="12" sm="6" md="4">
                                                 <v-text-field dense outlined
                                                     v-mask="'############'"
                                                     label="Teléfono"
@@ -696,6 +702,7 @@ export default {
             dialog: false,
             saving: false,
             loading: false,
+            citaSectionVisible: true,
 
             form: new Form({
                 IdAtencion: null,
@@ -1299,5 +1306,8 @@ export default {
 </script>
 
 <style scoped>
+    .custom-label >>> .v-label {
+        margin-bottom: 0 !important;
+    }
 </style>
 

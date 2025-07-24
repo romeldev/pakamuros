@@ -94,7 +94,7 @@
                                 ref="SelectDx"
                                 :IdFuenteFinanciamiento="form.IdFuenteFinanciamiento"
                                 @change="changeDiagnostico"
-                                return-object
+                                return-object :itemsPerPage="this.itemsPerPage"
                                 :readonly="disabled"
 
                             />
@@ -102,7 +102,7 @@
                         </v-col>
                         <v-col cols="12">
                             <v-data-table disable-sort disable-filtering hide-default-footer
-                                v-if="form.Diagnosticos.length > 0"
+                                
                                 :headers="headersDx" dense
                                 :items="form.Diagnosticos"
                                 :items-per-page="20"
@@ -152,15 +152,15 @@
                                 :IdTipoFinanciamiento="form.IdTipoFinanciamiento"
                                 :IdServicioIngreso="form.IdServicioIngreso"
                                 @change="changeProcedimiento"
-                                return-object
+                                return-object :itemsPerPage="this.itemsPerPage"
                                 :readonly="disabled"
                             />
                             <error-message class="ml-2" :message="this.form.errors.get('Procedimientos')"></error-message>
                         </v-col>
                         <v-col cols="12">
                             <v-data-table disable-sort disable-filtering hide-default-footer
-                                v-if="form.Procedimientos.length > 0"
-                                :headers="headersProc" dense
+                                dense
+                                :headers="headersProc"
                                 :items="form.Procedimientos"
                                 :items-per-page="20"
                                 class="rounded elevation-2">
@@ -240,6 +240,7 @@ export default {
         return {
             tab: 0,
             loading: false,
+            itemsPerPage: 4,
 
             headersDx: [
                 { text: "Diagnóstico", value: "Nombre" },
@@ -317,6 +318,7 @@ export default {
                 }
                 proc.IdProducto = data.IdProducto
                 proc.Nombre = data.Codigo+' '+data.Nombre
+                proc.Precio = data.Precio
                 this.form.Procedimientos.push(proc)
             }
             this.$refs.SelectProcedimiento.$refs.autocomplete.internalValue = null

@@ -78,7 +78,7 @@ export default {
     data() {
         return {
             icon: 'mdi-file-document-outline',
-            title: 'REPORTE TÓPICO',
+            title: 'REPORTE REH',
             signing: false,
         }
     },

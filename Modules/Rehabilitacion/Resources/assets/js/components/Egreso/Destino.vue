@@ -135,10 +135,10 @@
                         {{ form.errors.get('Diagnosticos') }}
                     </v-alert>
                 <!-- <BtnFormatoCe /> -->
-                <v-btn color="rehabilitacion" v-if="form.TieneEgreso" @click="generateHojaAtencion()">
+                <!-- <v-btn color="rehabilitacion" v-if="form.TieneEgreso" @click="generateHojaAtencion()">
                     <v-icon left>mdi-printer</v-icon>
                     REPORTE
-                </v-btn>
+                </v-btn> -->
                 <v-spacer></v-spacer>
                 <v-btn
                     @click="onDelete()"

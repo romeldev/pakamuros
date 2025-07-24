@@ -245,13 +245,15 @@ export default {
 
         async onSubmit() {
             try {
-                if (this.form.NuevaCantidadSoli != this.form.CantidadSolicitada && this.form.NuevaCantidadSoli != '') {
-                    this.$toast('warning','Las cantidades solicitadas deben coincidir')
-                    return
-                }
-                if (this.form.NuevaCantidadEje != this.form.CantidadEjecutada && this.form.NuevaCantidadEje != '') {
-                    this.$toast('warning','Las cantidades ejecutadas deben coincidir')
-                    return
+                if (this.action != 'delete') {
+                    if (this.form.NuevaCantidadSoli != this.form.CantidadSolicitada && this.form.NuevaCantidadSoli != '') {
+                        this.$toast('warning','Las cantidades solicitadas deben coincidir')
+                        return
+                    }
+                    if (this.form.NuevaCantidadEje != this.form.CantidadEjecutada && this.form.NuevaCantidadEje != '') {
+                        this.$toast('warning','Las cantidades ejecutadas deben coincidir')
+                        return
+                    }
                 }
                 this.saving = true
                 this.form.clear()

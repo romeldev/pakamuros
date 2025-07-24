@@ -276,7 +276,7 @@
                     @click="onSubmit()"
                     v-if="action=='delete'"
                     :loading="saving"
-                    :disabled="loadingForm || atencion.IdCondicionAlta != null"
+                    :disabled="loadingForm || atencion.FechaEgreso != null"
                 >Eliminar</v-btn>
             </v-card-actions>
         </v-card>

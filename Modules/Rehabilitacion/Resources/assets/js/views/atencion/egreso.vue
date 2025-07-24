@@ -39,7 +39,7 @@
                 :EsAutor="_esAutor"
             />
 
-            <BtnHistoriaCe
+            <!-- <BtnHistoriaCe
                 class="mt-3"
                 v-show="_tieneEgreso"
                 :IdCuenta="atencion.IdCuenta"
@@ -47,7 +47,7 @@
                 :ReporteReh="reporteReh"
                 ref="BtnHistoriaCe"
                 :EsAutor="_esAutor"
-            />
+            /> -->
         </v-col>
     </v-row>
 </template>

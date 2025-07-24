@@ -15,10 +15,10 @@
                 <!-- <BtnFormatoCe /> -->
 
 
-                <v-btn color="rehabilitacion" v-if="atencion.Egreso.TieneEgreso == true" @click="generateHojaAtencion()">
+                <!-- <v-btn color="rehabilitacion" v-if="atencion.Egreso.TieneEgreso == true" @click="generateHojaAtencion()">
                     <v-icon left>mdi-printer</v-icon>
                     REPORTE
-                </v-btn>
+                </v-btn> -->
 
                 <v-btn color="info" class="ml-2" @click="openFua()" v-if="atencion.IdFua">
                     <v-icon left>mdi-format-line-style</v-icon>

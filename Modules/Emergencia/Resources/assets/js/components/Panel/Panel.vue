@@ -7,7 +7,7 @@
                             <v-icon>mdi-arrow-left-bold</v-icon>
                         </v-btn>
                         <v-chip class="mr-2"
-                            color="white"
+                            color="white" style="min-width: 90px;"
                             label small
                             title="Cuenta"
                         >
@@ -22,7 +22,7 @@
                         </v-btn>
                         <v-chip class="mr-2"
                             color="white"
-                            label small
+                            label small style="min-width: 90px;"
                             title="Cuenta"
                         >
                             <v-icon left>mdi-cash</v-icon>

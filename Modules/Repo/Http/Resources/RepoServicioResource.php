@@ -31,6 +31,10 @@ class RepoServicioResource extends JsonResource
             'GeneraFuaEnBuzon' => $this->GeneraFuaEnBuzon,
             'GeneraFuaEnCita' => $this->GeneraFuaEnCita,
             'IdDepartamento' => $this->Especialidad? $this->Especialidad->IdDepartamento: null,
+
+            'TieneCamas' => $this->camasDisp()->exists(), // Nueva propiedad
+            'TotalCamas' => $this->camasDisp()->count(),  // Total de camas
+            'CamasDisponibles' => $this->camasDisp()->where('IdEstadoCama', '1')->count(),
         ];
     }
 }
