@@ -171,6 +171,7 @@ export default {
                     },
                 }
                 this.$store.commit('externa/atencion/SET_FUA', data)
+                this.$emit('submited', {action, item})
             }else if(action === 'delete') {
                 this.$store.commit('externa/atencion/SET_FUA', {})
             }

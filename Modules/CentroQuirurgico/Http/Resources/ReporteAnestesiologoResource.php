@@ -27,6 +27,7 @@ class ReporteAnestesiologoResource extends JsonResource
             'InicioAnestesia' => $this->InicioAnestesia,
             'FinAnestesia' => $this->FinAnestesia,
             'InicioCirugia' => $this->InicioCirugia,
+            'idFuenteFinanciamiento' =>  $this->Programacion->Atencion->idFuenteFinanciamiento,
             'FinCirugia' => $this->FinCirugia,
             'UltimoAnestEnSala' => $this->UltimoAnestEnSala,
             'IdUltimoAnestesiologo' => $this->IdUltimoAnestesiologo,

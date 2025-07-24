@@ -27,7 +27,6 @@ export default {
         IdServicio: { type: Number },
         IdMedico: { type: Number },
         IdTipoFinanciamiento: { type: Number },
-
         items: { type: Array, default: () => [] },
         loading: { type: Boolean },
 

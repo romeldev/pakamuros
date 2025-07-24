@@ -6,9 +6,9 @@ use App\Http\Controllers\Controller;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Maestra\Etnia;
 use App\SIGH\Models\Maestra\Pais;
-use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Modules\Common\Models\HisProfesion;
+use Modules\Common\Models\UpsHis;
 use Modules\ConsultaExterna\Models\HisLab;
 use Modules\His\Models\HisAtencion;
 use Modules\His\Models\HisCondicion;
@@ -18,7 +18,6 @@ use Modules\His\Models\HisTipoActividad;
 use Modules\His\Models\HisTipoDocumento;
 use Modules\Maestro\Models\TipoEdad;
 use Modules\Maestro\Models\TipoSexo;
-use Modules\Programacion\Models\ProgramacionMedica;
 
 class CommonController extends Controller
 {
@@ -51,6 +50,7 @@ class CommonController extends Controller
         $data['condicionesEmpleado'] = HisCondicion::where('Estado','1')->DisplaySelect();
         $data['hisEstados'] = HisEstado::DisplaySelect();
         $data['condicionesGestante'] = HisAtencion::CondicionesGestante();
+        $data['ups'] = UpsHis::DisplaySelect();
         return response()->json($data);
     }
 
@@ -60,25 +60,4 @@ class CommonController extends Controller
         return response()->json($data);
     }
 
-    public function getConsultoriosMedico(Request $request){
-
-        if( !$request->IdMedico || !$request->FechaInicio || !$request->FechaFin )
-            return response()->json([]);
-        
-        $fechaInicio = Carbon::parse($request->FechaInicio);
-        $fechaFin    = Carbon::parse($request->FechaFin);
-
-        $data = ProgramacionMedica::where('IdMedico', $request->IdMedico)
-                            ->whereDate('Fecha', '>=', $fechaInicio->format('Y-m-d'))
-                            ->whereDate('Fecha', '<=', $fechaFin->format('Y-m-d'))
-                            ->whereTime('HoraInicio', '>=', $fechaInicio->format('H:i'))
-                            ->whereTime('HoraInicio', '<=', $fechaFin->format('H:i'))
-                            ->pluck('IdServicio')
-                            ->unique()
-                            ->values()
-                            ->toArray();
-                 
-        return response()->json($data);
-
-    }
 }

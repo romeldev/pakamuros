@@ -14,8 +14,8 @@
             </legend>
             <v-row dense>
                 <!-- IdMedico -->
-                <v-col cols="12" sm="5" md="4">
-                    <v-autocomplete
+                <v-col cols="12" sm="12" md="4">
+                  <v-autocomplete
                     outlined
                     dense clearable
                     :items="_medicos"
@@ -24,60 +24,36 @@
                     hide-details="auto"
                     :error="form.errors.has('IdMedico')"
                     :error-messages="form.errors.get('IdMedico')"
-                    ></v-autocomplete>
+                  ></v-autocomplete>
                 </v-col>
-                <!-- IdServicio -->
-                <v-col cols="12" sm="4" md="4">
+                <!-- Fecha -->
+                <v-col cols="12" sm="12" md="2">
+                  <v-text-field
+                    outlined
+                    dense clearable
+                    type="date"
+                    v-model="form.Fecha"
+                    label="Fecha"
+                    hide-details="auto"
+                    @keyup.enter="getProgramacion"
+                    :error="form.errors.has('Fecha')"
+                    :error-messages="form.errors.get('Fecha')"
+                    >
+                  </v-text-field>
+                </v-col>
+                <!-- Programaciones -->
+                <v-col cols="12" sm="12" md="4">
                     <v-autocomplete
                     outlined
                     dense clearable
-                    :items="_servicios"
-                    v-model="form.IdServicio"
-                    label="Consultorio CE"
+                    :items="programaciones"
+                    v-model="form.IdProgramacion"
+                    label="Programación"
                     hide-details="auto"
-                    :error="form.errors.has('IdServicio')"
-                    :error-messages="form.errors.get('IdServicio')"
+                    :error="form.errors.has('IdProgramacion')"
+                    :error-messages="form.errors.get('IdProgramacion')"
                     :loading="loadingMeta"
                     ></v-autocomplete>
-                </v-col>
-                <!-- Turno -->
-                <v-col cols="12" sm="3" md="4">
-                    <v-select
-                    outlined
-                    dense
-                    :items="turnos"
-                    v-model="form.Turno"
-                    label="Turno"
-                    hide-details="auto"
-                    :error="form.errors.has('Turno')"
-                    :error-messages="form.errors.get('Turno')"
-                    @change="changeTurno()"
-                    ></v-select>
-                </v-col>
-                <!-- Fecha -->
-                <v-col cols="12" sm="5" md="4">
-                    <v-text-field
-                    outlined
-                    dense clearable
-                    type="datetime-local"
-                    v-model="form.FechaInicio"
-                    label="Fecha Inicio"
-                    hide-details="auto"
-                    :error="form.errors.has('FechaInicio')"
-                    :error-messages="form.errors.get('FechaInicio')"
-                    ></v-text-field>
-                </v-col>
-                <v-col cols="10" sm="5" md="4">
-                    <v-text-field
-                    outlined
-                    dense clearable
-                    type="datetime-local"
-                    v-model="form.FechaFin"
-                    label="Fecha Fin"
-                    hide-details="auto"
-                    :error="form.errors.has('FechaFin')"
-                    :error-messages="form.errors.get('FechaFin')"
-                    ></v-text-field>
                 </v-col>
                 <v-col cols="2" sm="2" md="2">
                   <v-btn color="primary" small fab
@@ -145,13 +121,6 @@
                   </tr>
                   <tr v-for="(det, indexDet) in item.Actividades" :key="indexDet" class="hover-row">
                     <td class="text-left pl-1" style="width: 1000px;">
-                      <!--input
-                          :class="{
-                              'input-cell': true,
-                          }"
-                          :value="det.Descripcion"
-                          @input="onFieldChange($event,item.IdAtencion, det)"
-                        -->
                         {{ det.Descripcion }}
                     </td>
                     <td :class="[!det.TipoDx ? 'custom-row': '' , 'text-center']" style="width: 20px;">{{ det.TipoDx == 'P' ? 'X' : '' }}</td>
@@ -185,6 +154,10 @@
             </div>
           </v-col>
           <v-col class="text-right">
+            <v-btn v-if="items.length>0" color="primary" @click="confirmar(true)">
+              <v-icon color="white">mdi-draw</v-icon>
+                Registrar y Firmar
+            </v-btn>
             <v-btn v-if="items.length>0" color="primary" @click="confirmar()">
                 Registrar
             </v-btn>
@@ -192,12 +165,19 @@
         </v-row>
         
       </v-card-text>
+
       <v-overlay :value="isSending" relative>
         <div>
             <v-progress-circular indeterminate size="40" color="primary"></v-progress-circular>
             <p>Registrando datos...</p>
         </div>
       </v-overlay>
+
+      <firma-digital
+            ref="FirmaDigital"
+            @signature:ok="handleSignatureOk"
+        />
+
     </v-card>
     
 </template>
@@ -224,12 +204,12 @@ export default {
 
       form: new Form({
         IdMedico: null,
-        IdServicio: null,
-        Turno: null,
-        FechaInicio: this.$moment().format("YYYY-MM-DD 07:30"),
-        FechaFin: this.$moment().format("YYYY-MM-DD 13:59"),
+        Fecha: this.$moment().format("YYYY-MM-DD"),
+        IdProgramacion: null,
       }),
       sinActividad: [],
+
+      programaciones: [],
 
       meta: {
         servicios: [],
@@ -250,19 +230,8 @@ export default {
     };
   },
 
-  watch:{
-    'form.IdMedico': {
-      handler: 'getConsultoriosMedico',
-      immediate: true
-    },
-    'form.FechaInicio': 'getConsultoriosMedico',
-    'form.FechaFin': 'getConsultoriosMedico'
-  },
-
-
   created() {
     this.autoSelectMedico()
-    this.autoSelectTurno()
   },
 
   computed:{
@@ -314,7 +283,7 @@ export default {
 
     },
 
-    confirmar(){
+    confirmar(firmar = false){
       const actividades = this.validarData()
       this.sinActividad = actividades.filter(actividad => !actividad.Actividades || actividad.Actividades.length === 0 )
                                       .map(item => item.IdAtencion)      
@@ -327,13 +296,13 @@ export default {
           title: "",
           message: message,
           callback: async () => {
-              await this.registrar();
+              await this.registrar(firmar);
           },
       });
 
     },
 
-    async registrar(){
+    async registrar(firmar = false){
       try{
         this.errors = {};
         this.isSending = true
@@ -344,12 +313,19 @@ export default {
         if (data.message) {
           this.items = []
           this.isSending = false
-          this.generaReporte();
+          if(firmar) this.firmar()
+          else this.generaReporte();
         } else this.$toast("info", 'Las atenciones no le pertenecen')
         
       }catch (error) {
-        this.$toast("error", error.message)
         this.errors = error.response.data.errors;
+        if(error.response?.status === 422) {
+            const message = error.response.data.errors.message
+            this.$toast('error', message ?? error.message)
+        }else {
+            console.error(error.message)
+            this.$toast("error", error.message)
+        }
       } finally {
         this.isSending = false
       }
@@ -369,38 +345,9 @@ export default {
       if(IdMedico) this.form.IdMedico = IdMedico
 
     },
-
-    autoSelectTurno() {
-      // establecer el turno en mañana o tarde dependiendo de la hora actual
-      const hora = this.$moment().format("HH:mm");
-      if (hora >= "07:30" && hora <= "13:59") {
-        this.form.Turno = "M";
-      } else {
-        this.form.Turno = "T";
-        this.changeTurno();
-      }
-    },
-
-    changeTurno() {
-      if (this.form.Turno == "M") {
-        this.form.FechaInicio = this.$moment().format("YYYY-MM-DD 07:30");
-        this.form.FechaFin = this.$moment().format("YYYY-MM-DD 13:59");
-      } else {
-        this.form.FechaInicio = this.$moment().format("YYYY-MM-DD 14:00");
-        this.form.FechaFin = this.$moment().format("YYYY-MM-DD 23:59");
-      }
-    },
-
-    generaReporte(){
-      const params = [
-        `IdMedico=${this.form.IdMedico}`,
-        `IdServicio=${this.form.IdServicio}`,
-        `Turno=${this.form.Turno}`,
-        `FechaFin=${this.form.FechaFin}`,
-        `FechaInicio=${this.form.FechaInicio}`,
-        `Triaje=true`,
-      ].join("&");
-      window.open(`/his/reporte/pdf?${params}`, "_blank");
+  
+    generaReporte() {
+      window.open(`/reporte/hoja-his/${this.form.IdProgramacion}`, '_blank')
     },
 
     async getData(){
@@ -441,53 +388,82 @@ export default {
       }
     },
 
-    async getConsultoriosMedico(){
+    async getProgramacion(){
       try {
-
-        this.form.IdServicio = null
-        this.consultoriosProgramacion = []
         this.loadingMeta = true
+        this.programaciones = []
         const params = {
-          'service' : "getConsultoriosMedico",
-          'IdMedico' : this.form.IdMedico,
-          'FechaInicio' : this.form.FechaInicio,
-          'FechaFin' : this.form.FechaFin
+          ...this.form.data()
         }
+        const {data} = await this.form.get("/his/medico/programacion",{ params })
 
-        const { data } = await axios.get("/his/common", { params })
-        this.consultoriosProgramacion = data
+        this.programaciones = data.data
+        if(data.data.length == 1)this.form.IdProgramacion = data.data[0].value       
         
       } catch (error) {
         this.$toast("error", error.message);
       } finally{
         this.loadingMeta = false
       }
-      
-    }
+    },
+
+    firmar() {
+      const originUrl = window.location.origin
+      const config = {
+          onSignature: true,
+          token: {
+              meta: {
+                  docs: [
+                      { TipoReporte: 'HOJA_HIS', IdReporte: this.form.IdProgramacion, Source: `${originUrl}/reporte/hoja-his/${this.form.IdProgramacion}` },
+                  ]
+              },
+              param: {
+                  certificationSignature: true, // Unico firmante
+
+                  visiblePosition : false,
+                  positionx: 445,
+                  positiony: 52,
+
+                  stampWordWrap: 60,
+              }
+          }
+      }
+
+      this.$refs.FirmaDigital.open(config)
+    },
+    
+    handleSignatureOk({docs}) {
+      const IdDoc = docs[0].IdDoc
+      if(IdDoc){
+        this.$refs.FirmaDigital.close()
+        this.generaReporte()
+      }
+    },
+
   },
 };
 </script>
 
 <style scoped>
-table, td.nb {
-  border-color: #c5c5c3;
-}
-.hover-row:hover {
-  background-color: #f1f1f1;
-}
-.input-cell {
-  width: 100% !important;
-  outline: 0 !important;
-}
+  table, td.nb {
+    border-color: #c5c5c3;
+  }
+  .hover-row:hover {
+    background-color: #f1f1f1;
+  }
+  .input-cell {
+    width: 100% !important;
+    outline: 0 !important;
+  }
 
-.head{
-  background-color: #124a71;
-  color: white;
-}
-.p-color{
-  background-color: #e5e5e5;
-}
-.custom-row {
-  border: 1px solid red;
-}
+  .head{
+    background-color: #124a71;
+    color: white;
+  }
+  .p-color{
+    background-color: #e5e5e5;
+  }
+  .custom-row {
+    border: 1px solid red;
+  }
 </style>

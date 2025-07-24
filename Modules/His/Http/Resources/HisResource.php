@@ -14,8 +14,7 @@ class HisResource extends JsonResource
      * @return array
      */
     public function toArray($request)
-    {   
-       
+    {
         return [
             'Id'                => $this->Id,
             'IdAtencion'        => $this->IdAtencion,
@@ -30,6 +29,7 @@ class HisResource extends JsonResource
             'Servicio'          => $this->Servicio->Nombre,
             'Estado'            => $this->Estado,
             'IdCitaMinsa'       => $this->IdCitaMinsa,
+            'Doc'               => DocResource::make($this->Atencion->Cita->Programacion->DocHojaHis),
         ];
     }
 }
