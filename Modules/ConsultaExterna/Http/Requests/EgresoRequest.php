@@ -70,7 +70,13 @@ class EgresoRequest extends FormRequest
                 }
                 // validar que la atencion tenga algun tipo de recurso consumido (medicamentos, apoyo_dx, solicitudes_procedimientos, solicitudes)
 
-
+                if($this->IdDestinoAtencion){
+                    $this->atencion->IdDestinoAtencion = $this->IdDestinoAtencion;
+                    if ($this->atencion->DestinoAtencion->Codigo == 'R' && ($this->atencion->RecetasServ->count() > 0 || $this->atencion->SolicitudesAnato->count() > 0)) {
+                        $validator->errors()->add('Diagnosticos', 'La atención con destino referencia no debe contener solicitudes');
+                    }
+                }
+                
             });
         }
     }

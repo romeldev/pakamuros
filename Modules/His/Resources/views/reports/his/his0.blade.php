@@ -58,6 +58,6 @@
     <td class="nb" colspan="3"></td>
     <td class="nb" colspan="14">&nbsp;</td>
     <td class="nb" colspan="7">
-        {{ $turno }}
+        {{ $hisAtenciones[0]->Turno->Nombre }}
     </td>
 </tr>
