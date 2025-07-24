@@ -13,7 +13,7 @@ class FirmaResource extends JsonResource
             'IdDoc' => $this->IdDoc,
             'TipoReporte' => $this->TipoReporte,
             'IdReporte' => $this->IdReporte,
-            'EstaFirmado' => $this->Firmado ? true : false,
+            'IsSigned' => $this->Firmado ? true : false,
 
         ];
     }

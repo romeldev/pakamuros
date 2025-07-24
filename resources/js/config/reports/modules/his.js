@@ -1,7 +1,7 @@
 export default {
     icon: "mdi-file-document",
-    clave: "CONSULTA EXTERNA",
-    title: "His Programas",
+    clave: "HIS",
+    title: "HIS",
     color: "",
     items: [
         /*{
@@ -13,17 +13,24 @@ export default {
         },*/
         {
             icon: "mdi-file-document-multiple",
-            title: "Atenciones Hiseadas",
+            title: "Hoja HIS",
             to: { name: "his.reportes.atenciones"},
-            clave: "ID_HojaHISCitados",
+            clave: "ID_HojaHIS",
             color: "",
         },
         {
+            icon: "mdi-file-document-multiple",
+            title: "Productividad",
+            to: { name: "his.reportes.productividad"},
+            clave: "ID_ProductividadHIS",
+            color: "",
+        },
+        /*{
             icon: "mdi-file-document",
             title: "Imprime Formato HIS",
             to: { name: "his.reportes"},
             clave: "ID_HojaHISCitados",
             color: "",
-        },
+        },*/
     ],
 };
