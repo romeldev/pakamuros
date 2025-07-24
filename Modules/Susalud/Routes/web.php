@@ -9,6 +9,8 @@ Route::prefix('susalud')->group(function() {
     Route::apiResource('/iafas', 'IafasController')
         ->parameters(['iafas' => 'iafas']);
 
+    Route::put('/iafas/{iafas}/convenio', 'IafasController@saveConvenio');
+
     Route::post('/consulta-regafi-asegurado', 'SusaludController@consultaAseguradoRegafi');
     Route::post('/consulta-regafi-paciente', 'SusaludController@consultaPacienteRegafi');
 

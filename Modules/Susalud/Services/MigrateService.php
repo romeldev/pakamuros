@@ -12,12 +12,7 @@ class MigrateService
 {
     public function exec()
     {
-        
-
         $config = $this->loadConfig();
-
-
-
     }
 
     private function loadConfig()

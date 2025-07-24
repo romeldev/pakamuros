@@ -15,7 +15,8 @@ class CreateSusaludAcreditacionesTable extends Migration
     {
         Schema::create('SUSALUD_ACREDITACIONES', function (Blueprint $table) {
             $table->id('ID');
-            $table->string('TYPE');
+            $table->string('TIPO');
+            $table->string('PRIORIDAD');
 
             $table->string('CO_ASEGURADORA')->nullable();
             $table->date('FECHA_ATENCION')->nullable();
@@ -32,11 +33,11 @@ class CreateSusaludAcreditacionesTable extends Migration
             $table->string('HORA_AUTORIZACION')->nullable();
             $table->string('NRO_AUTORIZACION')->nullable();
 
-            $table->foreignId('ID_TRANSACTION')->nullable()->constrained('SUSALUD_TRANSACTIONS', 'ID')->nullOnDelete();
+            $table->foreignId('ID_TRANSACCION')->nullable()->constrained('SUSALUD_TRANSACCIONES', 'ID')->nullOnDelete();
             $table->foreignId('ID_REGISTRADOR')->nullable();
             $table->json('REQ_SOL')->nullable();
-            $table->string('STATUS')->nullable();
-            $table->text('STATUS_MESSAGE')->nullable();
+            $table->string('ESTADO')->nullable();
+            $table->text('ESTADO_MENSAJE')->nullable();
             $table->timestamp('CREATED_AT', 7)->nullable();
             $table->timestamp('UPDATED_AT', 7)->nullable();
 

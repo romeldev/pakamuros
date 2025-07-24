@@ -28,14 +28,13 @@ class AcreditacionResource extends JsonResource
             'nroAutorizacion'  => $this->NRO_AUTORIZACION,
             'coAfiliacion'  => $this->CO_AFILIACION,
             'idPaciente'  => $this->ID_PACIENTE,
-            'idTransaction'  => $this->ID_TRANSACTION,
+            'idTransaction'  => $this->ID_TRANSACCION,
             'fullname'  => $this->APELLIDOS_NOMBRES,
             'noAseguradora'  => $this->Aseguradora->NO_SHORTNAME,
 
-            'type'  => $this->TYPE,
-            'status'  => $this->STATUS,
-            'statusMessage'  => $this->STATUS_MESSAGE,
-
+            'tipo'  => $this->TIPO,
+            'estado'  => $this->ESTADO,
+            'estadoMensaje'  => $this->ESTADO_MENSAJE,
             'noTiDocumento'  => $this->TipoDocumento->DE_NOMCORTO,
         ];
     }

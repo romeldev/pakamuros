@@ -138,9 +138,29 @@
                             :loading="loading"
                             class="susalud-data-table"
                         >
-                            <template v-slot:[`item.select`]="{ item }" >
+                            <template v-slot:[`item.actions`]="{ item }" >
                                 <v-btn icon color="susalud" title="Seleccionar" @click="onSelect(item)">
                                     <v-icon>mdi-cursor-pointer</v-icon>
+                                </v-btn>
+
+                                <v-btn icon small
+                                    color="susalud"
+                                    title="Consultar asegurado"
+                                    @click="onConsultaSeguro(item)"
+                                    :disabled="!hasConvenio(item)"
+                                    v-if="querySource === 'regafi'"
+                                >
+                                    <v-icon>mdi-magnify</v-icon>
+                                </v-btn>
+
+                                <v-btn icon small
+                                    color="susalud"
+                                    title="Solicitar autorización"
+                                    @click="goAcreditar(item)"
+                                    :disabled="!canSolicitarAutorizacion(item)"
+                                    v-if="querySource === 'iafas'"
+                                >
+                                    <v-icon>mdi-play</v-icon>
                                 </v-btn>
                             </template>
                             <template v-slot:[`item.paciente`]="{ item }" >
@@ -148,29 +168,7 @@
                             </template>
                             <template v-slot:[`item._estado`]="{ item }" >
                                 <EstadoAsegurado :text="item._estado" />
-
-                                <v-btn
-                                    class="susalud mt-1" small
-                                    @click="goAcreditar(item)"
-                                    :loading="loadingCodigo"
-                                    v-if="!modeSearch && !!form.idReceptor && form.idReceptor !== 'SUSALUD'"
-                                    :disabled="item._estado != 'VIGENTE'"
-                                >Acreditar</v-btn>
-                                <v-btn
-                                    class="susalud mt-1" small
-                                    @click="onConsultaSeguro(item)"
-                                    :loading="loadingCodigo"
-                                    v-if="!!form.idReceptor && form.idReceptor == 'SUSALUD'"
-                                >Consultar</v-btn>
                             </template>
-                            <!-- <template v-slot:[`item.actions`]="{ item }" >
-                                <v-btn
-                                    class="warning" small
-                                    :loading="loadingCodigo"
-                                    v-if="form.idReceptor === 'SUSALUD'"
-                                    @click="onConsultaSeguro(item)"
-                                >Consulta seguro</v-btn>
-                            </template> -->
                         </v-data-table>
                     </v-card-text>
                 </v-card>
@@ -211,6 +209,10 @@ export default {
             type: Boolean,
             default: true,
         },
+
+        enableSelect: {
+            type: Boolean,
+        }
     },
 
     data() {
@@ -294,7 +296,7 @@ export default {
         _headers() {
             if (this.modeSearch) {
                 return [
-                    { text: 'Select', value: 'select' },
+                    { text: 'Acciones', value: 'actions', width: '100px' },
                     ...this.headers,
                 ]
             }else {
@@ -310,7 +312,24 @@ export default {
 
     methods: {
 
+        hasConvenio(item) {
+            if (this.querySource !== 'regafi') return false
+            const iafas = this.meta.iafas.find(iafas => iafas.value === item.coAseguradora)
+            return !!iafas
+        },
+
+        canConsultarAsegurado(item) {
+            const coAseguradora = item.coAseguradora
+            const iafas = this.meta.iafas.find(iafas => iafas.value === coAseguradora)
+            return this.querySource === 'regafi' && !!iafas
+        },
+
+        canSolicitarAutorizacion(item) {
+            return  this.querySource === 'iafas' && item.coEsPaciente === '1'
+        },
+
         changeQuerySource() {
+            this.items = []
             if(this.querySource === 'iafas') {
                 this.form.idReceptor = this.coAseguradoraDefault
             }else {
@@ -356,22 +375,29 @@ export default {
         },
 
         onConsultaSeguro(regafi) {
-            this.form.idReceptor = regafi.coAseguradora
             this.items = []
+            this.querySource = 'iafas'
+            this.form.idReceptor = regafi.coAseguradora
+            this.form.tiDocumento = regafi.tiDocumentoPaciente
+            this.form.nuDocumento = regafi.nuDocumentoPaciente
+
+            console.log(regafi)
+
+            // TODO: AGREGAR EL BOTON DE PLAY EN LA CELDA DE ACCIONES PARA PASAR A GENERAR EL CODIGO DE AUTORIZACION OCUANDO ESTAN  QUE QUERYsOURCE = IAFAS
             
             // verificar si tiene appelidos y nombres configurar busqueda por nombre
-            if(regafi.apMaternoPaciente && regafi.apPaternoPaciente && regafi.noPaciente) {
-                this.tipoConsulta = 'nombre'
-                this.form.apPaternoPaciente = regafi.apPaternoPaciente
-                this.form.apMaternoPaciente = regafi.apMaternoPaciente
-                this.form.noPaciente = regafi.noPaciente
-                this.form.tiDocumento = null
-                this.form.nuDocumento = null
-            } else {
-                this.tipoConsulta = 'documento'
-                this.form.tiDocumento = regafi.tiDoPaciente || '1'
-                this.form.nuDocumento = regafi.nuDoPaciente
-            }
+            // if(regafi.apMaternoPaciente && regafi.apPaternoPaciente && regafi.noPaciente) {
+            //     this.tipoConsulta = 'nombre'
+            //     this.form.apPaternoPaciente = regafi.apPaternoPaciente
+            //     this.form.apMaternoPaciente = regafi.apMaternoPaciente
+            //     this.form.noPaciente = regafi.noPaciente
+            //     this.form.tiDocumento = null
+            //     this.form.nuDocumento = null
+            // } else {
+            //     this.tipoConsulta = 'documento'
+            //     this.form.tiDocumento = regafi.tiDoPaciente || '1'
+            //     this.form.nuDocumento = regafi.nuDoPaciente
+            // }
 
             this.consultaAsegurado();
         },

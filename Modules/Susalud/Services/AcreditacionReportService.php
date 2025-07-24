@@ -19,7 +19,7 @@ class AcreditacionReportService
     public function reporte(Acreditacion $acreditacion)
     {
         $reqSol = $acreditacion->REQ_SOL ?? [];
-        $reqBean = $acreditacion->Transaction->REQ_BEAN ?? [];
+        $reqBean = $acreditacion->Transaccion->REQ_BEAN ?? [];
         $ipress = $this->catalogoService->getIpressByCodigo($reqBean['idRemitente']);
         $aseguradora = $acreditacion->Aseguradora;
 
@@ -122,7 +122,7 @@ class AcreditacionReportService
 
     public function reporte2(Acreditacion $acreditacion)
     {
-        $tx = $acreditacion->transaction;
+        $tx = $acreditacion->transaccion;
         $bean = $tx->REQ_BEAN ?? [];
         $beanRes = $tx->RES_BEAN ?? [];
 

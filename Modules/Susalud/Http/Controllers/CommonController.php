@@ -31,6 +31,7 @@ class CommonController extends Controller
             });
 
         $data['iafas'] = Iafas::where('CO_STATEASOC', '1')
+            ->where('HAY_CONVENIO', true)
             ->get()
             ->map(function ($item) {
                 return [

@@ -12,7 +12,7 @@
         <v-divider class="ma-0"></v-divider>
         <v-card-text>
             <v-row dense>
-                <v-col cols="10" sm="6">
+                <v-col cols="10" sm="6" md="4">
                     <v-select field dense outlined
                         :items="searchByOptions"
                         label="Buscar por"
@@ -20,7 +20,7 @@
                         hide-details
                     ></v-select>
                 </v-col>
-                <v-col cols="10" sm="6">
+                <v-col cols="10" sm="6" md="4">
                     <v-text-field dense outlined
                         label="Buscar"
                         v-model="form.searchText"
@@ -28,17 +28,20 @@
                         @keyup.enter="getData()"
                     ></v-text-field>
                 </v-col>
-                <v-col cols="10" sm="6">
+                <v-col cols="10" sm="6" md="4">
                     <v-checkbox dense outlined
                         label="Solo convenios"
                         v-model="form.soloConvenios"
                         hide-details
                         class="ma-0"
                         color="green"
-                    ></v-checkbox>
-                </v-col>
-                <v-col cols="2" sm="2" md="2" class="text-left">
-                    <v-btn icon class="susalud" dark @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
+                        :true-value="1"
+                        :false-value="0"
+                    >
+                        <template #append>
+                            <v-btn icon class="susalud" dark @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>    
+                        </template>
+                    </v-checkbox>
                 </v-col>
                 <v-col cols="12" class="mb-2 mt-2">
                     <v-data-table
@@ -62,8 +65,12 @@
                             </v-btn>
                         </template>
                         <template v-slot:[`item.convenio`]="{ item }" >
-                            <v-icon v-if="item.convenio" color="green">mdi-check-bold</v-icon>
-                            <!-- <v-icon>mdi-close</v-icon> -->
+                            <v-switch dense
+                                v-model="item.convenio"
+                                color="green"
+                                @change="saveConvenio(item)"
+                                :loading="savingConvenio.includes(item.id)"
+                            ></v-switch>
                         </template>
                         <template v-slot:[`item.actions`]="{ item }" >
                             <v-menu offset-y>
@@ -147,7 +154,7 @@
             form: new Form({
                 searchBy: 'nombre',
                 searchText: null,
-                soloConvenios: true,
+                soloConvenios: 1,
             }),
 
             items: [],
@@ -159,7 +166,9 @@
                 { text: 'NOMBRE', value: 'nombre' },
                 { text: 'CODIGO', value: 'codigo' },
                 { text: 'RUC', value: 'ruc' },
-            ]
+            ],
+
+            savingConvenio: [],
         }
     },
     
@@ -213,7 +222,28 @@
             } else {
                 this.$toast('warning', 'No hay host configurado para esta IAFAS');
             }
-        }
+        },
+
+        async saveConvenio(item) {
+            const idIafas = item.id
+            const status = item.convenio
+            this.savingConvenio.push(idIafas)
+            try {
+                const response = await axios.put(`${this.apiResource}/${idIafas}/convenio`, { status })
+                // this.setConvenio(idIafas, status)
+            } catch (error) {
+                this.setConvenio(idIafas, !status)
+                const errorMessage = error.response?.data?.message || error.response?.data || error.message
+                this.$toast('error', errorMessage)
+            } finally {
+                this.savingConvenio = this.savingConvenio.filter(id => id !== idIafas)
+            }
+        },
+
+        setConvenio(idIafas, status) {
+            var item = this.items.find(x => x.id === idIafas);
+            item.convenio = status;
+        },
     } 
 };
 </script>

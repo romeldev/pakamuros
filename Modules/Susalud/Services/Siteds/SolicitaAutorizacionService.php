@@ -2,7 +2,7 @@
 
 namespace Modules\Susalud\Services\Siteds;
 
-use Modules\Susalud\Models\Transaction;
+use Modules\Susalud\Models\Transaccion;
 
 class SolicitaAutorizacionService extends TransactionService
 {
@@ -18,12 +18,12 @@ class SolicitaAutorizacionService extends TransactionService
 
     protected function getTxnCodeRequest(): string
     {
-        return Transaction::CODE_271_SOL_AUT;
+        return Transaccion::CODE_271_SOL_AUT;
     }
 
     protected function getTxnCodeResponse(): string
     {
-        return Transaction::CODE_977_RES_AUT;
+        return Transaccion::CODE_977_RES_AUT;
     }
 
     protected function buildBeanRequest(): array

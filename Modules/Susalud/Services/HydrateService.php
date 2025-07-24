@@ -3,17 +3,17 @@
 namespace Modules\Susalud\Services;
 
 use Carbon\Carbon;
-use Modules\Susalud\Models\Transaction;
+use Modules\Susalud\Models\Transaccion;
 
 class HydrateService
 {
     protected CatalogoService $catalogoService;
 
     protected array $hydrators = [
-        Transaction::CODE_271_REGAFI => 'consultaRegafi',
-        Transaction::CODE_271_CON_NOM => 'consultaAsegurado',
-        Transaction::CODE_271_CON_COD => 'consultaAseguradoCodigo',
-        Transaction::CODE_977_RES_AUT => 'solicitaAutorizacion',
+        Transaccion::CODE_271_REGAFI => 'consultaRegafi',
+        Transaccion::CODE_271_CON_NOM => 'consultaAsegurado',
+        Transaccion::CODE_271_CON_COD => 'consultaAseguradoCodigo',
+        Transaccion::CODE_977_RES_AUT => 'solicitaAutorizacion',
     ];
 
     public function __construct(CatalogoService $catalogoService)

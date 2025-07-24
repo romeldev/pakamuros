@@ -13,16 +13,17 @@ class Acreditacion extends ModelSusalud {
 
     protected $table = 'SUSALUD_ACREDITACIONES';
 
-    const TYPE_API = 'API';
-    const TYPE_MANUAL = 'MANUAL';
+    const TIPO_API = 'API';
+    const TIPO_MANUAL = 'MANUAL';
 
-    const STATUS_PENDIENTE = 'PENDIENTE';
-    const STATUS_AUTORIZADA = 'AUTORIZADA';
-    const STATUS_ERROR = 'ERROR';
-    const STATUS_CANCELADO = 'CANCELADO';
+    const ESTADO_PENDIENTE = 'PENDIENTE';
+    const ESTADO_AUTORIZADA = 'AUTORIZADA';
+    const ESTADO_ERROR = 'ERROR';
+    const ESTADO_CANCELADO = 'CANCELADO';
 
     protected $fillable = [
-        'TYPE',
+        'TIPO',
+        'PRIORIDAD',
         'FECHA_AUTORIZACION',
         'NRO_AUTORIZACION',
         'ID_TIPO_DOCUMENTO',
@@ -33,19 +34,19 @@ class Acreditacion extends ModelSusalud {
         'CO_ASEGURADORA',
         'CO_AFILIACION',
         'ID_PACIENTE',
-        'ID_TRANSACTION',
+        'ID_TRANSACCION',
         'ID_REGISTRADOR',
         'REQ_SOL',
         'FECHA_ATENCION',
-        'STATUS',
-        'STATUS_MESSAGE',
+        'ESTADO',
+        'ESTADO_MENSAJE',
         'APELLIDOS_NOMBRES',
     ];
 
     protected $casts = [
         'FECHA_AUTORIZACION' => 'datetime',
         'ID_PACIENTE' => 'integer',
-        'ID_TRANSACTION' => 'integer',
+        'ID_TRANSACCION' => 'integer',
         'ID_REGISTRADOR' => 'integer',
         'REQ_SOL' => 'array',
         'FECHA_ATENCION' => 'date',
@@ -62,8 +63,8 @@ class Acreditacion extends ModelSusalud {
         }
     }
 
-    public function transaction() {
-        return $this->belongsTo(Transaction::class, 'ID_TRANSACTION', 'ID');
+    public function transaccion() {
+        return $this->belongsTo(Transaccion::class, 'ID_TRANSACCION', 'ID');
     }
 
     public function registrador() {

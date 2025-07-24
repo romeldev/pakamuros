@@ -94,18 +94,6 @@
                             :readonly="readonly"
                         ></v-textarea>
                     </v-col>
-                    <v-col cols="12">
-                        <v-switch
-                            dense inset color="green"
-                            label="Activar convenio"
-                            v-model="form.convenio"
-                            hide-details="auto"
-                            :error="form.errors.has('convenio')"
-                            :error-messages="form.errors.get('convenio')"
-                            :readonly="readonly"
-                            class="ma-0"
-                        ></v-switch>
-                    </v-col>
                 </v-row>
             </v-card-text>
 
@@ -147,7 +135,6 @@ export default {
                 direccion: null,
                 host: null,
                 hostContingencia: null,
-                convenio: false,
             }),
 
             loadingMeta: false,

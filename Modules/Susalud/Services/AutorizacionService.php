@@ -61,7 +61,7 @@ class AutorizacionService
             ];
 
         } catch (\Throwable $th) {
-            // $acreditacion->STATUS = Acreditacion::STATUS_ERROR;
+            // $acreditacion->STATUS = Acreditacion::ESTADO_ERROR;
             // $acreditacion->STATUS_MESSAGE = $th->getMessage();
             // $acreditacion->save();
             // return $acreditacion;

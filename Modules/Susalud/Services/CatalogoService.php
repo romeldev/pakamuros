@@ -91,7 +91,7 @@ class CatalogoService
 
     public function getErrorSolicitudByTipoAndCodigo(string $tipo, string $codigo): ?ErrorSolicitud
     {
-        if( trim($codigo) === '' )  return null;
+        if( trim($codigo) === '' && trim($tipo) === '' )  return null;
         return ErrorSolicitud::where('CO_ERRORTIPO', $tipo)->where('CO_ERRORCODE', $codigo)->first();
     }
 

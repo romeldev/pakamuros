@@ -22,27 +22,27 @@ class AutorizarAcreditacion extends Command
 
     public function handle()
     {
-        $acreditaciones = Acreditacion::where('status', Acreditacion::STATUS_PENDIENTE)
+        $acreditaciones = Acreditacion::where('status', Acreditacion::ESTADO_PENDIENTE)
             // ->limit(10)
             ->get();
 
-        foreach ($acreditaciones as $acreditacion) {
-            $id = $acreditacion->ID;
-            $this->line("Procesando acreditación ID: {$id}");
-            try {
-                $this->autorizacionService->generate($acreditacion);
+        // foreach ($acreditaciones as $acreditacion) {
+        //     $id = $acreditacion->ID;
+        //     $this->line("Procesando acreditación ID: {$id}");
+        //     try {
+        //         $this->autorizacionService->generate($acreditacion);
 
-                $status = $acreditacion->STATUS;
+        //         $status = $acreditacion->STATUS;
 
-                if ($status === Acreditacion::STATUS_AUTORIZADA) {
-                    $this->info("Acreditación ID: {$id} autorizada exitosamente. Nro Autorización: {$acreditacion->NRO_AUTORIZACION}");
-                } else {
-                    $this->error("No se pudo autorizar la acreditación ID: {$id}. Status: {$status}. Error: {$acreditacion->STATUS_MESSAGE}");
-                    continue;
-                }
-            } catch (\Exception $e) {
-                $this->error("Error al autorizar acreditación ID: {$id}. Mensaje: {$e->getMessage()}");
-            }
-        }
+        //         if ($status === Acreditacion::ESTADO_AUTORIZADA) {
+        //             $this->info("Acreditación ID: {$id} autorizada exitosamente. Nro Autorización: {$acreditacion->NRO_AUTORIZACION}");
+        //         } else {
+        //             $this->error("No se pudo autorizar la acreditación ID: {$id}. Status: {$status}. Error: {$acreditacion->STATUS_MESSAGE}");
+        //             continue;
+        //         }
+        //     } catch (\Exception $e) {
+        //         $this->error("Error al autorizar acreditación ID: {$id}. Mensaje: {$e->getMessage()}");
+        //     }
+        // }
     }
 }

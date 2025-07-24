@@ -2,7 +2,7 @@
 
 namespace Modules\Susalud\Services\Siteds;
 
-use Modules\Susalud\Models\Transaction;
+use Modules\Susalud\Models\Transaccion;
 
 class ConsultaRegafiService extends TransactionService
 {
@@ -18,12 +18,12 @@ class ConsultaRegafiService extends TransactionService
 
     protected function getTxnCodeRequest(): string
     {
-        return Transaction::CODE_270_REGAFI;
+        return Transaccion::CODE_270_REGAFI;
     }
 
     protected function getTxnCodeResponse(): string
     {
-        return Transaction::CODE_271_REGAFI;
+        return Transaccion::CODE_271_REGAFI;
     }
 
     protected function buildBeanRequest(): array

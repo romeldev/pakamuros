@@ -2,9 +2,9 @@
 
 namespace Modules\Susalud\Models;
 
-class Transaction extends ModelSusalud {
+class Transaccion extends ModelSusalud {
 
-    protected $table = 'SUSALUD_TRANSACTIONS';
+    protected $table = 'SUSALUD_TRANSACCIONES';
 
     const CODE_278_CON_ENT_VINC = '278_CON_ENT_VINC';
     const CODE_278_RES_ENT_VINC = '278_RES_ENT_VINC';

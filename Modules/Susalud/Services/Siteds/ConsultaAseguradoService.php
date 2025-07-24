@@ -2,7 +2,7 @@
 
 namespace Modules\Susalud\Services\Siteds;
 
-use Modules\Susalud\Models\Transaction;
+use Modules\Susalud\Models\Transaccion;
 
 class ConsultaAseguradoService extends TransactionService
 {
@@ -13,12 +13,12 @@ class ConsultaAseguradoService extends TransactionService
 
     protected function getTxnCodeRequest(): string
     {
-        return Transaction::CODE_270_CON_ASE;
+        return Transaccion::CODE_270_CON_ASE;
     }
 
     protected function getTxnCodeResponse(): string
     {
-        return Transaction::CODE_271_CON_NOM;
+        return Transaccion::CODE_271_CON_NOM;
     }
 
     protected function buildBeanRequest(): array

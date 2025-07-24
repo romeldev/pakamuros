@@ -3,7 +3,7 @@
 namespace Modules\Susalud\Services\Siteds;
 
 use Illuminate\Support\Facades\Http;
-use Modules\Susalud\Models\Transaction;
+use Modules\Susalud\Models\Transaccion;
 
 class RegistraLogService extends TransactionService
 {
@@ -14,7 +14,7 @@ class RegistraLogService extends TransactionService
 
     protected function getTxnCodeRequest(): string
     {
-        return Transaction::CODE_271_LOGACRE_INSERT;
+        return Transaccion::CODE_271_LOGACRE_INSERT;
     }
 
     protected function getTxnCodeResponse(): string

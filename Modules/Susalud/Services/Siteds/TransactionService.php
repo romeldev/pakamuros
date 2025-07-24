@@ -3,7 +3,7 @@
 namespace Modules\Susalud\Services\Siteds;
 
 use Carbon\Carbon;
-use Modules\Susalud\Models\Transaction;
+use Modules\Susalud\Models\Transaccion;
 use Modules\Susalud\Services\CatalogoService;
 use Modules\Susalud\Services\HydrateService;
 abstract class TransactionService
@@ -15,11 +15,10 @@ abstract class TransactionService
     protected HydrateService $hydrateService;
     protected CatalogoService $catalogoService;
 
-
     protected array $payload = [];
     protected bool $hydrate = false;
 
-    protected Transaction $transaction;
+    protected Transaccion $transaccion;
 
     protected array $beanRequest = [];
 
@@ -43,15 +42,15 @@ abstract class TransactionService
         $this->credentialService = $credentialService;
         $this->hydrateService = $hydrateService;
         $this->catalogoService = $catalogoService;
-        $this->transaction = new Transaction();
+        $this->transaccion = new Transaccion();
     }
 
     public function generateCorrelative(): string
     {
-        $this->transaction->REQ_CODE = $this->getTxnCodeRequest();
-        $this->transaction->RES_CODE = $this->getTxnCodeResponse();
-        $this->transaction->save();
-        return $this->transaction->correlative;
+        $this->transaccion->REQ_CODE = $this->getTxnCodeRequest();
+        $this->transaccion->RES_CODE = $this->getTxnCodeResponse();
+        $this->transaccion->save();
+        return $this->transaccion->correlative;
     }
 
     public function getPayload($key = null, $default = '')
@@ -152,58 +151,58 @@ abstract class TransactionService
             }
 
             $this->setBeanResponse($beanRequest);
-            $this->transaction->save();
+            $this->transaccion->save();
 
             return $beanRequest;
         } catch (\Throwable $e) {
-            $this->transaction->ERROR = $e->getMessage();
-            $this->transaction->save();
+            $this->transaccion->ERROR = $e->getMessage();
+            $this->transaccion->save();
             throw $e;
         }
     }
 
     public function setAttemptAt(Carbon $attemptAt): void
     {
-        $this->transaction->ATTEMPT_AT = $attemptAt;
+        $this->transaccion->ATTEMPT_AT = $attemptAt;
     }
 
     public function setBeanRequest(array $bean): void
     {
-        $this->transaction->REQ_BEAN = $bean;
+        $this->transaccion->REQ_BEAN = $bean;
     }
 
     public function getBeanRequest(): array
     {
-        return $this->transaction->REQ_BEAN;
+        return $this->transaccion->REQ_BEAN;
     }
 
     public function setXmlRequest(string $xml): void
     {
-        $this->transaction->REQ_XML = $xml;
+        $this->transaccion->REQ_XML = $xml;
     }
 
     public function getXmlRequest(): string
     {
-        return $this->transaction->REQ_XML;
+        return $this->transaccion->REQ_XML;
     }
 
     public function setBeanResponse(array $bean): void
     {
-        $this->transaction->RES_BEAN = $bean;
+        $this->transaccion->RES_BEAN = $bean;
     }
 
     public function getBeanResponse(): array
     {
-        return $this->transaction->RES_BEAN;
+        return $this->transaccion->RES_BEAN;
     }
 
     public function setXmlResponse(string $xml): void
     {
-        $this->transaction->RES_XML = $xml;
+        $this->transaccion->RES_XML = $xml;
     }
 
     public function getXmlResponse(): string
     {
-        return $this->transaction->RES_XML;
+        return $this->transaccion->RES_XML;
     }
 }

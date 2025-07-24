@@ -36,8 +36,8 @@ class AcreditacionController extends Controller
             ->when($request->buscarPor == 'apellidos' && $request->buscarTexto, function ($query) use ($request) {
                 return $query->where('APELLIDOS_NOMBRES', 'like', "%{$request->buscarTexto}%");
             })
-            ->when($request->status && $request->status !== 'TODOS', function ($query) use ($request) {
-                return $query->where('STATUS', $request->status);
+            ->when($request->estado && $request->estado !== 'TODOS', function ($query) use ($request) {
+                return $query->where('ESTADO', $request->estado);
             })
             ->when($request->fechaAtencion, function ($query, $value) {
                 return $query->whereDate('FECHA_ATENCION', $value);
@@ -66,7 +66,25 @@ class AcreditacionController extends Controller
 
     public function generaAutorizacion(Acreditacion $acreditacion)
     {
-        $this->autorizacionService->generate($acreditacion);
+        $data = $this->autorizacionService->generate(
+            $acreditacion->CO_ASEGURADORA,
+            $acreditacion->ID_TIPO_DOCUMENTO,
+            $acreditacion->NRO_DOCUMENTO,
+        );
+
+        if($data['status']) {
+            $acreditacion = $this->acreditacionService->registerResponse(
+                $acreditacion->ID,
+                $data['resAuth'],
+                $data['reqSol']
+            );
+        }else {
+            $acreditacion = $this->acreditacionService->registerError(
+                $acreditacion->ID,
+                $data['error'],
+            );
+        }
+
         return new AcreditacionResource($acreditacion);
     }
 

@@ -55,7 +55,9 @@ class AcreditacionService
     public function findPacientByDocumento(string $idTipoDocumento, string $nroDocumento): ?Paciente
     {
         return Paciente::where('NroDocumento', $nroDocumento)
-            ->where('IdDocIdentidad', $idTipoDocumento)
+            ->whereHas('DocIdentidad', function ($query) use ($idTipoDocumento) {
+                $query->where('CodigoSuSalud', $idTipoDocumento);
+            })
             ->first();
     }
 
@@ -83,25 +85,51 @@ class AcreditacionService
 
     public function registerRequest(
         string $coAseguradora,
-        Carbon $fechaAtencion,
+        $fechaAtencion,
         string $idTipoDocumento,
         string $nroDocumento,
         string $apellidoPaterno,
         string $apellidoMaterno,
         string $nombres,
-        ?int $idPaciente,
-        ?int $idRegistrador
+        ?int $idPaciente = null,
+        ?int $idRegistrador = null,
+        ?int $prioridad = null
     ): Acreditacion {
-
+        
         $apellidosNombres = Common::buildApellidosNombres(
             $apellidoPaterno,
             $apellidoMaterno,
             $nombres
         );
 
+
+        if (!$prioridad) {
+            $prioridad = 1;
+        }
+
+        if (!$idRegistrador) {
+            if (auth()->check()) {
+                $idRegistrador = auth()->id();
+            }
+        }
+
+        if (!$idPaciente) {
+            dd("No se ha proporcionado un ID de paciente, ni se ha encontrado un paciente por documento.");
+            $paciente = $this->findPacientByDocumento($idTipoDocumento, $nroDocumento);
+            if ($paciente) {
+                $idPaciente = $paciente->IdPaciente;
+            }
+        }
+
+        // verificar si fechaAtencion es una instancia de carbon
+        if (!$fechaAtencion instanceof Carbon) {
+            $fechaAtencion = Carbon::parse($fechaAtencion);
+        }
+
         $acreditacion = new Acreditacion();
-        $acreditacion->STATUS = Acreditacion::STATUS_PENDIENTE;
-        $acreditacion->TYPE = Acreditacion::TYPE_API;
+        $acreditacion->PRIORIDAD = $prioridad;
+        $acreditacion->ESTADO = Acreditacion::ESTADO_PENDIENTE;
+        $acreditacion->TIPO = Acreditacion::TIPO_API;
         $acreditacion->CO_ASEGURADORA = $coAseguradora;
         $acreditacion->FECHA_ATENCION = $fechaAtencion;
         $acreditacion->ID_TIPO_DOCUMENTO = $idTipoDocumento;
@@ -129,32 +157,63 @@ class AcreditacionService
             }
         }
 
-        $coError = $response['coError'] ?? null;
-        if ($coError === 'A') {
+        $error = $this->catalogoService->getErrorSolicitudByTipoAndCodigo(
+            $response['coError'] ?? null,
+            $response['inCoErrorEncontrado'] ?? null
+        );
+
+        if ($error['CO_ERRORTIPO'] == 'A') {
             $feAutorizacion = Carbon::createFromFormat('YmdHis', $response['feTransaccion'] . $response['hoTransaccion']);
-            $acreditacion->STATUS = Acreditacion::STATUS_AUTORIZADA;
+            $acreditacion->ESTADO = Acreditacion::ESTADO_AUTORIZADA;
+            $acreditacion->ESTADO_MENSAJE = $error['DE_ERRORACRE'];
             $acreditacion->NRO_AUTORIZACION = $response['nuAutorizacion'];
             $acreditacion->FECHA_AUTORIZACION = $feAutorizacion->format('Y-m-d');
             $acreditacion->HORA_AUTORIZACION = $feAutorizacion->format('h:i:s');
             $acreditacion->CO_AFILIACION = $request['coAfPaciente'];
         } else {
-            $acreditacion->STATUS = Acreditacion::STATUS_ERROR;
-            $acreditacion->STATUS_MESSAGE = $resAuth['coError'] ?? 'Error desconocido';
+            $this->registerError(
+                $acreditacion,
+                $error['DE_ERRORACRE'] ?? 'Error desconocido'
+            );
         }
 
-        $acreditacion->ID_TRANSACTION = (int) $response['idCorrelativo'];
+        $acreditacion->ID_TRANSACCION = (int) $response['idCorrelativo'];
         $acreditacion->REQ_SOL = $request;
         $acreditacion->save();
 
         return $acreditacion;
     }
 
-    public function registerFromPaciente(int $idPaciente, Carbon $fechaAtencion, string $coAseguradora, int $idRegistrador): ?Acreditacion
+
+    public function registerError(
+        $acreditacion,
+        string $mensaje
+    ): Acreditacion {
+
+        if (!$acreditacion instanceof Acreditacion) {
+            $acreditacion = Acreditacion::find($acreditacion);
+            if (!$acreditacion) {
+                throw new \Exception("Acreditacion no encontrada con ID: {$acreditacion}");
+            }
+        }
+
+        $acreditacion->ESTADO = Acreditacion::ESTADO_ERROR;
+        $acreditacion->ESTADO_MENSAJE = $mensaje;
+        $acreditacion->save();
+
+        return $acreditacion;
+    }
+
+    public function registerFromPaciente(string $coAseguradora, $fechaAtencion, int $idPaciente, ?int $idRegistrador = null, ?int $prioridad = null): Acreditacion
     {
         $paciente = Paciente::where('IdPaciente', $idPaciente)->first();
 
         if ($paciente === null) {
-            throw new \Exception("Paciente not found with ID: {$idPaciente}");
+            throw new \Exception("Paciente no encontrado con ID: {$idPaciente}");
+        }
+
+        if(!$paciente->DocIdentidad->CodigoSuSalud) {
+            throw new \Exception("El IdDocIdentidad ({$paciente->IdDocIdentidad}) del paciente no tiene un código válido en SUSALUD");
         }
 
         // verificar si ya existe una "solicitud de acreditacion" en la ASEGURADORA para el PACIENTE en la FECHA DE ATENCION
@@ -170,11 +229,12 @@ class AcreditacionService
             $paciente->ApellidoMaterno,
             $paciente->Nombres,
             $paciente->IdPaciente,
-            $idRegistrador // ID_REGISTRADOR
+            $idRegistrador,
+            $prioridad
         );
     }
 
-    public function registerFromAtencion(int $idAtencion, int $idRegistrador): ?Acreditacion
+    public function registerFromAtencion(int $idAtencion, ?int $idRegistrador = null, ?int $prioridad = null): ?Acreditacion
     {
         $atencion = Atencion::where('IdAtencion', $idAtencion)->first();
 
@@ -185,34 +245,54 @@ class AcreditacionService
         $coAseguradora = $atencion->tipoFinanciamiento->CodigoIafas ?? null;
         if (!$coAseguradora) {
             Log::warning("No se registro la acreditacion para la atencion {$idAtencion}, porque no se pudo determinar el coIafas");
+            return null;
+        }
+
+        if(!$prioridad) {
+            // obtener la prioridad por el tipo de servicio de la atencion
+            $tipoServicio = $atencion->IdTipoServicio;
+            switch($tipoServicio) {
+                case 1: // consulta externa
+                    $prioridad = 3;
+                    break;
+                case 2: // emergencia
+                    $prioridad = 1;
+                    break;
+                case 3: // hospitalizacion
+                    $prioridad = 2;
+                    break;
+                default:
+                    $prioridad = null;
+            }
         }
 
         $acreditacion = $this->registerFromPaciente(
-            $atencion->IdPaciente,
-            $atencion->FechaIngreso,
             $coAseguradora,
-            $idRegistrador
+            $atencion->FechaIngreso,
+            $atencion->IdPaciente,
+            $idRegistrador,
+            $prioridad
         );
 
-        if($atencion->FechaIngreso->isToday()) {
-            $result = $this->autorizacionService->generate(
-                $acreditacion->CO_ASEGURADORA,
-                $acreditacion->ID_TIPO_DOCUMENTO,
-                $acreditacion->NRO_DOCUMENTO
-            );
+        // if($atencion->FechaIngreso->isToday()) {
+        //     $result = $this->autorizacionService->generate(
+        //         $acreditacion->CO_ASEGURADORA,
+        //         $acreditacion->ID_TIPO_DOCUMENTO,
+        //         $acreditacion->NRO_DOCUMENTO
+        //     );
 
-            if ($result['status']) {
-                $acreditacion = $this->registerResponse(
-                    $acreditacion,
-                    $result['resAuth'],
-                    $result['reqSol']
-                );
-            } else {
-                $acreditacion->STATUS = Acreditacion::STATUS_ERROR;
-                $acreditacion->STATUS_MESSAGE = $result['error'];
-                $acreditacion->save();
-            }
-        }
+        //     if ($result['status']) {
+        //         $acreditacion = $this->registerResponse(
+        //             $acreditacion,
+        //             $result['resAuth'],
+        //             $result['reqSol']
+        //         );
+        //     } else {
+        //         $acreditacion->ESTADO = Acreditacion::ESTADO_ERROR;
+        //         $acreditacion->ESTADO_MESSAGE = $result['error'];
+        //         $acreditacion->save();
+        //     }
+        // }
 
         return $acreditacion;
     }
@@ -221,8 +301,8 @@ class AcreditacionService
     {
         $idCorrelativo = (int) $response['idCorrelativo'];
 
-        $acreditacion->STATUS = Acreditacion::STATUS_AUTORIZADA;
-        $acreditacion->ID_TRANSACTION = $idCorrelativo;
+        $acreditacion->ESTADO = Acreditacion::ESTADO_AUTORIZADA;
+        $acreditacion->ID_TRANSACCION = $idCorrelativo;
         $acreditacion->NRO_AUTORIZACION = $response['nuAutorizacion'] ?? '';
         $acreditacion->FECHA_AUTORIZACION = Carbon::createFromFormat('YmdHis', $response['feTransaccion'] . $response['hoTransaccion']);
         $acreditacion->CO_AFILIACION = $response['coAfTitular'] ?? '';
@@ -237,7 +317,7 @@ class AcreditacionService
             throw new Exception('No se puede eliminar una acreditación con autorización registrada.');
         }
 
-        $acreditacion->STATUS = Acreditacion::STATUS_CANCELADO;
+        $acreditacion->ESTADO = Acreditacion::ESTADO_CANCELADO;
         $acreditacion->save();
         return $acreditacion;
     }

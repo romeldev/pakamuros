@@ -50,9 +50,9 @@
             </v-col>
             <v-col cols="12" sm="6" md="3">
                 <v-select dense outlined
-                    :items="statuses"
+                    :items="estados"
                     label="Estado"
-                    v-model="form.status"
+                    v-model="form.estado"
                     hide-details="auto"
                     class="input-append-btn"
                 >
@@ -88,8 +88,8 @@
                         Vincular
                     </v-btn>
                 </template>
-                <template v-slot:[`item.status`]="{ item }" >
-                    <AcreditacionStatus :text="item.status" :title="item.statusMessage" />
+                <template v-slot:[`item.estado`]="{ item }" >
+                    <AcreditacionEstado :text="item.estado" :title="item.estadoMessage" />
                 </template>
                 <template v-slot:[`item.actions`]="{ item }" >
                     <v-btn icon
@@ -103,27 +103,17 @@
                         @click="generaAutorizacion(item.id)"
                         title="Autorización automática"
                         :loading="generating.includes(item.id)"
-                        v-if="item.status !== 'CANCELADO' && !item.nroAutorizacion"
+                        v-if="item.estado !== 'CANCELADO' && !item.nroAutorizacion"
                     >
                         <v-icon>mdi-send</v-icon>
                     </v-btn>
                     <v-btn icon color="info"
                         @click="clickCrud('create', item)"
                         title="Autorización supervisada"
-                        v-if="item.status !== 'CANCELADO' && !item.nroAutorizacion"
+                        v-if="item.estado !== 'CANCELADO' && !item.nroAutorizacion"
                     >
                         <v-icon>mdi-invoice-text-send</v-icon>
                     </v-btn>
-                    <!-- <v-btn icon color="red lighten-2"
-                        @click="onDelete(item.id)"
-                        title="Anular"
-                        :loading="deleting.includes(item.id)"
-                        v-if="item.status !== 'CANCELADO' && !item.nroAutorizacion"
-                    >
-                        <v-icon>mdi-delete</v-icon>
-                    </v-btn> -->
-
-                    
                 </template>
             </v-data-table>
         </v-card-text>
@@ -153,10 +143,10 @@
 </template>
 
 <script>
-import AcreditacionStatus from './AcreditacionStatus.vue'
+import AcreditacionEstado from './AcreditacionEstado.vue'
 export default {
     components: {
-        AcreditacionStatus,
+        AcreditacionEstado,
     },
     data() {
         return {
@@ -175,7 +165,7 @@ export default {
                 { text: 'AUTORIZACION', value: 'nroAutorizacion' },
                 { text: 'AFILIACION', value: 'coAfiliacion' },
                 { text: 'TX', value: 'idTransaction' },
-                { text: 'ESTADO', value: 'status', align: 'center' },
+                { text: 'ESTADO', value: 'estado', align: 'center' },
                 { text: '', value: 'actions', width: 200, align: 'center' },
             ],
 
@@ -183,7 +173,7 @@ export default {
                 buscarPor: 'documento',
                 buscarTexto: null,
                 IdEstado: null,
-                status: 'TODOS',
+                estado: 'TODOS',
                 fechaAtencion: this.$moment().format('YYYY-MM-DD'),
             }),
 
@@ -202,7 +192,7 @@ export default {
             generating: [],
             deleting: [],
 
-            statuses: [
+            estados: [
                 { text: 'TODOS', value: 'TODOS' },
                 { text: 'PENDIENTE', value: 'PENDIENTE' },
                 { text: 'AUTORIZADA', value: 'AUTORIZADA' },

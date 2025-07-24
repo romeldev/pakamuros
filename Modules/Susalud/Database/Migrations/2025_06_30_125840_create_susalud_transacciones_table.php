@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateSusaludTransactionsTable extends Migration
+class CreateSusaludTransaccionesTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,7 +13,7 @@ class CreateSusaludTransactionsTable extends Migration
      */
     public function up()
     {
-        Schema::create('SUSALUD_TRANSACTIONS', function (Blueprint $table) {
+        Schema::create('SUSALUD_TRANSACCIONES', function (Blueprint $table) {
             $table->id('ID');
             $table->string('REQ_CODE')->nullable();
             $table->json('REQ_BEAN')->nullable();
@@ -38,6 +38,6 @@ class CreateSusaludTransactionsTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('SUSALUD_TRANSACTIONS');
+        Schema::dropIfExists('SUSALUD_TRANSACCIONES');
     }
 }

@@ -2,8 +2,7 @@
 
 namespace Modules\Susalud\Services\Siteds;
 
-use Modules\Susalud\Models\Transaction;
-use Modules\Susalud\Services\CatalogoService;
+use Modules\Susalud\Models\Transaccion;
 
 class IdentificaEntidadService extends TransactionService
 {
@@ -14,12 +13,12 @@ class IdentificaEntidadService extends TransactionService
 
     protected function getTxnCodeRequest(): string
     {
-        return Transaction::CODE_278_CON_ENT_VINC;
+        return Transaccion::CODE_278_CON_ENT_VINC;
     }
 
     protected function getTxnCodeResponse(): string
     {
-        return Transaction::CODE_278_RES_ENT_VINC;
+        return Transaccion::CODE_278_RES_ENT_VINC;
     }
 
     protected function buildBeanRequest(): array
