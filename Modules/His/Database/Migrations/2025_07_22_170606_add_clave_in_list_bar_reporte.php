@@ -1,8 +1,6 @@
 <?php
 
 use Illuminate\Database\Migrations\Migration;
-use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\Schema;
 use Modules\Common\Models\BarReporte;
 
 class AddClaveInListBarReporte extends Migration
@@ -15,11 +13,18 @@ class AddClaveInListBarReporte extends Migration
             'id_MenuReporte' => 'ID_ProductividadHIS',
             'MODULO' => 'HIS'
         ]);
+
+        BarReporte::create([
+            'Reporte'   => 'Hoja His',
+            'id_MenuReporte' => 'ID_HojaHIS',
+            'MODULO' => 'HIS'
+        ]);
     }
 
 
     public function down()
     {
         BarReporte::where('id_MenuReporte', 'ID_ProductividadHIS')->delete();
+        BarReporte::where('id_MenuReporte', 'ID_HojaHIS')->delete();
     }
 }
