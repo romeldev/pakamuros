@@ -10,7 +10,7 @@
                 <v-divider class="ma-0"></v-divider>
                 <v-card-text>
                     <v-row dense>
-                        <v-col cols="12" sm="8" md="6">
+                        <v-col cols="12" sm="12" md="4">
                             <v-text-field dense outlined
                                 label="Establecimiento"
                                 v-model="form.Establecimiento"
@@ -19,6 +19,17 @@
                                 :error-messages="form.errors.get('IpressRenaes')"
                                 :readonly="readonly"
                             ></v-text-field>
+                        </v-col>
+                        <v-col cols="12" sm="12" md="5">
+                            <v-autocomplete dense outlined :clearable="!readonly"
+                                label="Ups"
+                                :items="meta.ups"
+                                v-model="form.IdUps"
+                                hide-details="auto"
+                                :error="form.errors.has('IdUps')"
+                                :error-messages="form.errors.get('IdUps')"
+                                readonly
+                            ></v-autocomplete>
                         </v-col>
                         <v-col cols="12" sm="4" md="3"><!-- datetime-local -->
                             <v-text-field dense outlined
@@ -241,7 +252,7 @@
             </v-card>
         </v-col>
         <!-- PERSONAL QUE ATIENDE -->
-        <v-col cols="12" sm="12" md="6">
+        <v-col cols="12" sm="12" md="12">
             <v-card outlined>
                 <v-card-subtitle class="d-flex py-1">
                     <b>PERSONAL QUE ATIENDE</b>
@@ -263,7 +274,7 @@
                                 :readonly="readonly"
                             ></v-select>
                         </v-col>
-                        <v-col cols="12" sm="6">
+                        <v-col cols="12" sm="4">
                             <v-select dense outlined
                                 :items="meta.tiposDocumento"
                                 label="Tipo Doc."
@@ -275,7 +286,7 @@
                                 @change="changeTipoDoc"
                             ></v-select>
                         </v-col>
-                        <v-col cols="6" sm="6">
+                        <v-col cols="6" sm="4">
                             <v-text-field dense outlined
                                 label="N° Documento"
                                 v-model="form.PersonalAtiende.NumeroDocumento"
@@ -285,7 +296,7 @@
                                 :readonly="readonly"
                             ></v-text-field>
                         </v-col>
-                        <v-col cols="6" sm="6">
+                        <v-col cols="6" sm="4">
                             <v-text-field dense outlined
                                 type="date"
                                 label="F. Nacimiento"
@@ -296,7 +307,7 @@
                                 :readonly="readonly"
                             ></v-text-field>
                         </v-col>
-                        <v-col cols="12" sm="6">
+                        <v-col cols="12" sm="4">
                             <v-autocomplete dense outlined
                                 :items="meta.paises"
                                 label="País"
@@ -307,7 +318,7 @@
                                 :readonly="readonly"
                             ></v-autocomplete>
                         </v-col>
-                        <v-col cols="12" sm="6">
+                        <v-col cols="12" sm="4">
                             <v-autocomplete dense outlined
                                 :items="meta.profesiones"
                                 label="Profesión"
@@ -318,7 +329,7 @@
                                 :readonly="readonly"
                             ></v-autocomplete>
                         </v-col>
-                        <v-col cols="12" sm="6">
+                        <v-col cols="12" sm="4">
                             <v-autocomplete dense outlined
                                 :items="meta.condicionesEmpleado"
                                 label="Condición Laboral"
@@ -335,7 +346,7 @@
         </v-col>
 
          <!-- PERSONAL QUE REGISTRA -->
-         <v-col cols="12" sm="12" md="6">
+         <!--v-col cols="12" sm="12" md="6">
             <v-card outlined>
                 <v-card-subtitle class="d-flex py-1">
                     <b>PERSONAL QUE REGISTRA</b>
@@ -344,7 +355,7 @@
                 <v-card-text>
                     <v-row dense>
                         <v-col cols="12" sm="8">
-                            <BuscadorEmpleado ref="BuscadorEmpleado" @selected="selectedRegistra" :empleado="dataRegistra" :disabled="readonly"/>
+                            <BuscadorEmpleado ref="BuscadorEmpleado" @selected="selectedRegistra" :empleado="dataRegistra" :disabled="true"/>
                         </v-col>
                         <v-col cols="12" sm="4">
                             <v-select dense outlined
@@ -354,7 +365,7 @@
                                 hide-details="auto"
                                 :error="form.errors.has('PersonalRegistra.IdSexo')"
                                 :error-messages="form.errors.get('PersonalRegistra.IdSexo')"
-                                :readonly="readonly"
+                                readonly
                             ></v-select>
                         </v-col>
                         <v-col cols="12" sm="6">
@@ -365,7 +376,7 @@
                                 hide-details="auto"
                                 :error="form.errors.has('PersonalRegistra.IdTipoDocumento')"
                                 :error-messages="form.errors.get('PersonalRegistra.IdTipoDocumento')"
-                                :readonly="readonly"
+                                readonly
                                 @change="changeTipoDoc"
                             ></v-select>
                         </v-col>
@@ -376,7 +387,7 @@
                                 hide-details="auto"
                                 :error="form.errors.has('PersonalRegistra.NumeroDocumento')"
                                 :error-messages="form.errors.get('PersonalRegistra.NumeroDocumento')"
-                                :readonly="readonly"
+                                readonly
                             ></v-text-field>
                         </v-col>
                         <v-col cols="6" sm="6">
@@ -387,7 +398,7 @@
                                 hide-details="auto"
                                 :error="form.errors.has('PersonalRegistra.FechaNacimiento')"
                                 :error-messages="form.errors.get('PersonalRegistra.FechaNacimiento')"
-                                :readonly="readonly"
+                                readonly
                             ></v-text-field>
                         </v-col>
                         <v-col cols="12" sm="6">
@@ -398,7 +409,7 @@
                                 hide-details="auto"
                                 :error="form.errors.has('PersonalRegistra.IdPais')"
                                 :error-messages="form.errors.get('PersonalRegistra.IdPais')"
-                                :readonly="readonly"
+                                readonly
                             ></v-select>
                         </v-col>
                         <v-col cols="12" sm="6">
@@ -409,7 +420,7 @@
                                 hide-details="auto"
                                 :error="form.errors.has('PersonalRegistra.IdProfesion')"
                                 :error-messages="form.errors.get('PersonalRegistra.IdProfesion')"
-                                :readonly="readonly"
+                                readonly
                             ></v-select>
                         </v-col>
                         <v-col cols="12" sm="6">
@@ -420,13 +431,13 @@
                                 hide-details="auto"
                                 :error="form.errors.has('PersonalRegistra.IdCondicion')"
                                 :error-messages="form.errors.get('PersonalRegistra.IdCondicion')"
-                                :readonly="readonly"
+                                readonly
                             ></v-select>
                         </v-col>
                     </v-row>
                 </v-card-text>
             </v-card>
-        </v-col>
+        </v-col-->
 
     </v-row>
 </template>
@@ -466,7 +477,8 @@ export default {
 
         dataRegistra(){
             return [ {value: this.form.PersonalRegistra.IdEmpleado , text: this.form.PersonalRegistra.Empleado}]
-        }
+        },
+
     },
 
     methods: {

@@ -14,7 +14,7 @@ class HisMinsaController extends Controller
 {   
     public function send(HisSendRequest $request, HisSend $his){
         try {
-
+            $his->savePersonalRegistra();
             $trama = $his->trama();
             $resp = ServicioHisMinsa::registrarAtencion($trama);
             $response = $his->saveResponse($resp, $trama, HisAtencion::ACCION_NUEVO);
@@ -73,7 +73,7 @@ class HisMinsaController extends Controller
 
     public function viewTrama(HisSend $his){
         try {
-            $trama = $his->trama();
+            $trama = $his->trama(true);
             return response()->json($trama);
         } catch (\Exception $e) {
             return response()->json($e->getMessage(),500);

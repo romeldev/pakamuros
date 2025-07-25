@@ -26,6 +26,8 @@ class ProgramacionShowResource extends JsonResource
             'Orden' => $this->Orden,
             'TiempoHoras' => $this->TiempoHoras,
             'Observaciones' => $this->Observaciones,
+            'idFuenteFinanciamiento' =>  $this->Atencion->idFuenteFinanciamiento,
+
 
             'Diagnosticos' => $this->ProgramacionDiagnosticos->map(function($item) {
                 return [

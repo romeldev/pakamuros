@@ -298,10 +298,10 @@ class AtencionController extends Controller
             'EstanciaActual.MedicoRecibe.Empleado',
             'EstanciaActual.MedicoEnvia.Empleado',
             'EstanciaActual.Cama.ServicioActual.Especialidad',
-            'EmerHosp.Evoluciones',
+            /*'EmerHosp.Evoluciones',
             'EmerHosp.Estancias',
             'EmerHosp.AtencionH',
-            'EmerHosp.AtencionE',
+            'EmerHosp.AtencionE',*/
 
             // Datos adicionales y sus relaciones
             'DatosAdicionales.EstablecimientoOrigen',
