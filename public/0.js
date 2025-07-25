@@ -1661,7 +1661,7 @@ var render = function render() {
     }
   }, [_vm._v("mdi-bed")])], 1)], 1) : _vm._e(), _vm._v(" "), _c("ConsultaAsegurado", {
     ref: "ConsultaAsegurado"
-  }), _vm._v(" "), _c("btn-tool", {
+  }), _vm._v(" "), _vm.$canItem("SuAcreditacion", "Consultar") ? _c("btn-tool", {
     staticClass: "mr-1",
     attrs: {
       label: "SU",
@@ -1673,7 +1673,7 @@ var render = function render() {
         return _vm.$refs.ConsultaAsegurado.open();
       }
     }
-  }), _vm._v(" "), _c("MedicamentosStocks", {
+  }) : _vm._e(), _vm._v(" "), _c("MedicamentosStocks", {
     ref: "MedicamentosStocks"
   }), _vm._v(" "), _c("ConsultaReniec", {
     ref: "ConsultaReniec",

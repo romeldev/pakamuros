@@ -5,7 +5,7 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 use Modules\Common\Models\AdminPermission;
 
-class AddPermisoSusaludIafas extends Migration
+class AddPermisoSuTransaccion extends Migration
 {
     /**
      * Run the migrations.
@@ -14,7 +14,7 @@ class AddPermisoSusaludIafas extends Migration
      */
     public function up()
     {
-        AdminPermission::createItem('SUSALUD.IAFAS', "IAFAS");
+        AdminPermission::createItem('SU.SuTransaccion', "Transaccion");
     }
 
     /**
@@ -24,6 +24,6 @@ class AddPermisoSusaludIafas extends Migration
      */
     public function down()
     {
-        AdminPermission::deleteItem('SUSALUD.IAFAS', true);
+        AdminPermission::deleteItem('SU.SuTransaccion', true);
     }
 }

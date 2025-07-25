@@ -3,38 +3,35 @@
         <v-card-title>
             <v-icon left>{{icon}}</v-icon>
             <b>{{ title }}</b>
-            <v-btn small icon color="susalud" class="ml-1"
-                @click="clickCrud()"
-            >
-                <v-icon>mdi-plus</v-icon>
-            </v-btn>
         </v-card-title>
         <v-divider class="ma-0"></v-divider>
         <v-card-text>
             <v-row dense>
                 <v-col cols="10" sm="6" md="4">
-                    <v-select field dense outlined
-                        :items="searchByOptions"
-                        label="Buscar por"
-                        v-model="form.searchBy"
+                    <v-select dense outlined clearable
+                        :items="operaciones"
+                        label="Operacion"
+                        v-model="form.reqCode"
                         hide-details
+                        @change="getData()"
                     ></v-select>
                 </v-col>
                 <v-col cols="10" sm="6" md="4">
                     <v-text-field dense outlined
-                        label="Buscar"
-                        v-model="form.searchText"
+                        type="date"
+                        label="Fecha"
+                        v-model="form.createdAt"
                         hide-details
                         @keyup.enter="getData()"
                     ></v-text-field>
                 </v-col>
                 <v-col cols="10" sm="6" md="4">
                     <v-checkbox dense outlined
-                        label="Solo convenios"
-                        v-model="form.soloConvenios"
+                        label="Solo errores"
+                        v-model="form.soloErrores"
                         hide-details
                         class="ma-0"
-                        color="green"
+                        color="error"
                         :true-value="1"
                         :false-value="0"
                     >
@@ -43,6 +40,8 @@
                         </template>
                     </v-checkbox>
                 </v-col>
+
+                
                 <v-col cols="12" class="mb-2 mt-2">
                     <v-data-table
                         :headers="headers"
@@ -54,57 +53,20 @@
                         :loading="loading"
                         class="susalud-data-table"
                     >
-                        <template v-slot:[`item.host`]="{ item }" >
-                            <v-btn icon
-                                color="susalud"
-                                @click="goHost(item.host)"
-                                :title="item.host"
-                                :disabled="!item.host"
-                            >
-                                <v-icon>mdi-web</v-icon>
-                            </v-btn>
+                        <template v-slot:[`item.createdAt`]="{ item }" >
+                            {{ item.createdAt ? $moment(item.createdAt).format('DD/MM/YYYY HH:mm:ss.SSS') : '' }}
                         </template>
-                        <template v-slot:[`item.convenio`]="{ item }" >
-                            <v-switch dense
-                                v-model="item.convenio"
-                                color="green"
-                                @change="saveConvenio(item)"
-                                :loading="savingConvenio.includes(item.id)"
-                            ></v-switch>
+                        <template v-slot:[`item.error`]="{ item }" >
+                            <v-icon v-if="!!item.error" color="error">mdi-alert-circle</v-icon>
                         </template>
                         <template v-slot:[`item.actions`]="{ item }" >
-                            <v-menu offset-y>
-                                <template v-slot:activator="{ on, attrs }">
-                                    <v-btn icon small
-                                        v-bind="attrs"
-                                        v-on="on"
-                                        v-if="$canItem('Servicios', 'Consultar') || $canItem('Servicios', 'Modificar') || $canItem('Servicios', 'Eliminar')"
-                                    >
-                                        <v-icon small>mdi-cog</v-icon>
-                                    </v-btn>
-                                </template>
-
-                                <v-list dense>
-                                    <v-list-item @click="clickCrud('show', item)">
-                                        <v-list-item-title>
-                                            <v-icon small left>mdi-eye</v-icon>
-                                            Ver
-                                        </v-list-item-title>
-                                    </v-list-item>
-                                    <v-list-item @click="clickCrud('edit', item)">
-                                        <v-list-item-title class="success--text">
-                                            <v-icon small class="success--text" left>mdi-pencil</v-icon>
-                                            Editar
-                                        </v-list-item-title>
-                                    </v-list-item>
-                                    <v-list-item @click="clickCrud('delete', item)">
-                                        <v-list-item-title class="error--text">
-                                            <v-icon small class="error--text" left>mdi-delete</v-icon>
-                                            Eliminar
-                                        </v-list-item-title>
-                                    </v-list-item>
-                                </v-list>
-                            </v-menu>
+                            <v-btn icon
+                                @click="clickCrud('show', item)" 
+                                v-if="$canItem('SuTransaccion', 'Consultar')"
+                                color="susalud"
+                            >
+                                <v-icon >mdi-eye</v-icon>
+                            </v-btn>
                         </template>
                     </v-data-table>
                 </v-col>
@@ -136,25 +98,22 @@
   export default {
     data() {
         return {
-            icon: 'mdi-bank',
-            title: 'IAFAS',
-            apiResource: '/susalud/iafas',
+            icon: 'mdi-cube-outline',
+            title: 'TRANSACCIONES',
+            apiResource: '/susalud/transacciones',
             loading: false,
             headers: [
                 { text: 'ID', value: 'id', width: 100, align: 'center' },
-                { text: 'Codigo', value: 'codigo' },
-                { text: 'Nombre', value: 'nombre' },
-                { text: 'Descripcion', value: 'descripcion' },
-                { text: 'RUC', value: 'ruc' },
-                { text: 'HOST', value: 'host' },
-                { text: 'CONVENIO', value: 'convenio', align: 'center' },
+                { text: 'FECHA', value: 'createdAt' },
+                { text: 'CODIGO', value: 'reqCode' },
+                { text: '', value: 'error', width: 60, align: 'center' },
                 { text: 'Acciones', value: 'actions', width: 100, align: 'center' },
             ],
 
             form: new Form({
-                searchBy: 'nombre',
-                searchText: null,
-                soloConvenios: 1,
+                reqCode: null,
+                createdAt: null,
+                soloErrores: 0,
             }),
 
             items: [],
@@ -162,10 +121,18 @@
             pageCount: 0,
             page: 1,
 
-            searchByOptions: [
-                { text: 'NOMBRE', value: 'nombre' },
-                { text: 'CODIGO', value: 'codigo' },
-                { text: 'RUC', value: 'ruc' },
+            operaciones: [
+                '278_CON_ENT_VINC',
+                // '278_RES_ENT_VINC',
+                '270_REGAFI',
+                // '271_REGAFI',
+                '270_CON_ASE',
+                // '271_CON_NOM',
+                '271_CON_COD',
+                '271_SOL_AUT',
+                // '977_RES_AUT',
+                '271_LOGACRE_INSERT',
+                '271_LOG_ACRE_INSERT',
             ],
 
             savingConvenio: [],

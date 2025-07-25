@@ -11,8 +11,8 @@
 
 <script>
 
-import ResourceForm from './IafasForm.vue'
-import ResourceList from './IafasList.vue'
+import ResourceForm from './TransaccionForm.vue'
+import ResourceList from './TransaccionList.vue'
 
 export default {
     components: {

@@ -42,11 +42,11 @@ abstract class TransactionService
         $this->credentialService = $credentialService;
         $this->hydrateService = $hydrateService;
         $this->catalogoService = $catalogoService;
-        $this->transaccion = new Transaccion();
     }
 
     public function generateCorrelative(): string
     {
+        $this->transaccion = new Transaccion(); // se crea justo aquí
         $this->transaccion->REQ_CODE = $this->getTxnCodeRequest();
         $this->transaccion->RES_CODE = $this->getTxnCodeResponse();
         $this->transaccion->save();

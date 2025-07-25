@@ -36,6 +36,7 @@ class AcreditacionResource extends JsonResource
             'estado'  => $this->ESTADO,
             'estadoMensaje'  => $this->ESTADO_MENSAJE,
             'noTiDocumento'  => $this->TipoDocumento->DE_NOMCORTO,
+            'prioridad'  => $this->PRIORIDAD,
         ];
     }
 }

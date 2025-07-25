@@ -4,7 +4,7 @@ namespace Modules\Susalud\Console;
 
 use Illuminate\Console\Command;
 use Modules\Susalud\Models\Acreditacion;
-use Modules\Susalud\Services\AutorizacionService;
+use Modules\Susalud\Services\AcreditacionService;
 
 class AutorizarAcreditacion extends Command
 {
@@ -12,37 +12,39 @@ class AutorizarAcreditacion extends Command
 
     protected $description = 'Autorizar acreditaciones SUSALUD pendientes';
 
-    protected AutorizacionService $autorizacionService;
+    protected AcreditacionService $acreditacionService;
 
-    public function __construct(AutorizacionService $autorizacionService)
+    public function __construct(AcreditacionService $acreditacionService)
     {
         parent::__construct();
-        $this->autorizacionService = $autorizacionService;
+        $this->acreditacionService = $acreditacionService;
     }
 
     public function handle()
     {
-        $acreditaciones = Acreditacion::where('status', Acreditacion::ESTADO_PENDIENTE)
+        $acreditaciones = Acreditacion::where('ESTADO', Acreditacion::ESTADO_PENDIENTE)
             // ->limit(10)
             ->get();
 
-        // foreach ($acreditaciones as $acreditacion) {
-        //     $id = $acreditacion->ID;
-        //     $this->line("Procesando acreditación ID: {$id}");
-        //     try {
-        //         $this->autorizacionService->generate($acreditacion);
+        // dd($acreditaciones->count());
 
-        //         $status = $acreditacion->STATUS;
+        foreach ($acreditaciones as $acreditacion) {
+            $id = $acreditacion->ID;
+            $this->line("Procesando acreditación ID: {$id}");
+            try {
+                $this->acreditacionService->generateAutorizacion($acreditacion);
 
-        //         if ($status === Acreditacion::ESTADO_AUTORIZADA) {
-        //             $this->info("Acreditación ID: {$id} autorizada exitosamente. Nro Autorización: {$acreditacion->NRO_AUTORIZACION}");
-        //         } else {
-        //             $this->error("No se pudo autorizar la acreditación ID: {$id}. Status: {$status}. Error: {$acreditacion->STATUS_MESSAGE}");
-        //             continue;
-        //         }
-        //     } catch (\Exception $e) {
-        //         $this->error("Error al autorizar acreditación ID: {$id}. Mensaje: {$e->getMessage()}");
-        //     }
-        // }
+                $estado = $acreditacion->ESTADO;
+
+                if ($estado === Acreditacion::ESTADO_AUTORIZADA) {
+                    $this->info("Acreditación ID: {$id} autorizada exitosamente. Nro Autorización: {$acreditacion->NRO_AUTORIZACION}");
+                } else {
+                    $this->error("No se pudo autorizar la acreditación ID: {$id}. Status: {$estado}. Error: {$acreditacion->ESTADO_MENSAJE}");
+                    continue;
+                }
+            } catch (\Exception $e) {
+                $this->error("Error al autorizar acreditación ID: {$id}. Mensaje: {$e->getMessage()}");
+            }
+        }
     }
 }

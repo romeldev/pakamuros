@@ -14,7 +14,7 @@ class AddGrupoPermisoSusalud extends Migration
      */
     public function up()
     {
-        AdminPermission::createGroup('SUSALUD', 'SUSALUD', 0);
+        AdminPermission::createGroup('SU', 'SUSALUD', 0);
     }
 
     /**
@@ -24,6 +24,6 @@ class AddGrupoPermisoSusalud extends Migration
      */
     public function down()
     {
-        AdminPermission::deleteGroup('SUSALUD');
+        AdminPermission::deleteGroup('SU');
     }
 }

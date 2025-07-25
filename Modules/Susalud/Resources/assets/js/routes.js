@@ -5,8 +5,13 @@ export default [
         component: require('./views/acreditaciones.vue').default,
     },
     {
-        path: "/spa/susalud/iafas",
-        name: "susalud.iafas",
-        component: require('./views/iafas.vue').default,
+        path: "/spa/susalud/aseguradoras",
+        name: "susalud.aseguradoras",
+        component: require('./views/aseguradoras.vue').default,
+    },
+    {
+        path: "/spa/susalud/transacciones",
+        name: "susalud.transacciones",
+        component: require('./views/transacciones.vue').default,
     },
 ];

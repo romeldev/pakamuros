@@ -325,7 +325,7 @@ export default {
         },
 
         canSolicitarAutorizacion(item) {
-            return  this.querySource === 'iafas' && item.coEsPaciente === '1'
+            return  this.querySource === 'iafas' && item.coEsPaciente === '1' && this.$canItem('SuAcreditacion', 'Agregar') === true
         },
 
         changeQuerySource() {

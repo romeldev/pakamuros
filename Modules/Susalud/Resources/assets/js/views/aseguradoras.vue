@@ -1,12 +1,12 @@
 <template>
-    <Iafas/>
+    <Aseguradora/>
 </template>
 
 <script>
-import Iafas from '../components/Iafas/Index.vue';
+import Aseguradora from '../components/Aseguradora/Index.vue';
 export default {
     components: {
-        Iafas
+        Aseguradora
     },
 }
 </script>

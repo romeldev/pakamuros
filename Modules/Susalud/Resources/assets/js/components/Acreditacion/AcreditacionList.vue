@@ -7,7 +7,7 @@
             <v-spacer></v-spacer>
             <v-btn icon  dark class="susalud elevation-3"
                 @click="clickCrud()"
-                v-if="$canItem('Contrareferencias', 'Agregar')"
+                v-if="$canItem('SuAcreditacion', 'Agregar')"
             >
                 <v-icon>mdi-plus</v-icon>
             </v-btn>
@@ -15,7 +15,7 @@
         <v-divider class="ma-0"></v-divider>
 
         <v-row class="ma-3">
-            <v-col cols="12" sm="6" md="3">
+            <v-col cols="12" sm="6" md="3" lg="2">
                 <v-select dense outlined
                     :items="filtros"
                     label="Filtro"
@@ -26,7 +26,7 @@
                     @search="getData()"
                 ></v-select>
             </v-col>
-            <v-col cols="12" sm="6" md="3">
+            <v-col cols="12" sm="6" md="3" lg="2">
                 <v-text-field dense outlined
                     type="search" clearable
                     label="Buscar"
@@ -37,7 +37,7 @@
                     @keyup.enter="getData()"
                 ></v-text-field>
             </v-col>
-            <v-col cols="12" sm="6" md="3">
+            <v-col cols="12" sm="6" md="3" lg="2">
                 <v-text-field dense outlined
                     type="date" clearable
                     label="Fecha de atención"
@@ -48,7 +48,15 @@
                     @keyup.enter="getData()"
                 ></v-text-field>
             </v-col>
-            <v-col cols="12" sm="6" md="3">
+            <v-col cols="12" sm="6" md="3" lg="2">
+                <v-select dense outlined clearable
+                    :items="[1,2,3]"
+                    label="Prioridad"
+                    v-model="form.prioridad"
+                    hide-details="auto"
+                ></v-select>
+            </v-col>
+            <v-col cols="12" sm="6" md="3" lg="2">
                 <v-select dense outlined
                     :items="estados"
                     label="Estado"
@@ -76,6 +84,7 @@
                 :loading="loading"
                 class="susalud-data-table"
             >
+                
                 <template v-slot:[`item.fechaAtencion`]="{ item }" >
                     {{ item.fechaAtencion? $moment(item.fechaAtencion).format('DD/MM/YYYY'): null }}
                 </template>
@@ -84,18 +93,28 @@
                 </template>
                 <template v-slot:[`item.idPaciente`]="{ item }" >
                     <span v-if="!!item.idPaciente">{{ item.idPaciente }}</span>
-                    <v-btn v-else x-small dark color="susalud" @click="$emit('click:link', item)">
+                    <v-btn v-else x-small dark color="susalud"
+                        @click="$emit('click:link', item)"
+                        :disabled="!$canItem('SuAcreditacion', 'Modificar')"
+                    >
                         Vincular
                     </v-btn>
                 </template>
                 <template v-slot:[`item.estado`]="{ item }" >
-                    <AcreditacionEstado :text="item.estado" :title="item.estadoMessage" />
+                    <AcreditacionEstado :text="item.estado" :title="item.estadoMensaje" />
+                </template>
+
+                <template v-slot:[`item.idTransaction`]="{ item }" >
+                    <v-btn depressed x-small
+                        v-if="!!item.idTransaction"
+                        @click="showTransaction(item.idTransaction)"
+                    >{{ item.idTransaction }}</v-btn>
                 </template>
                 <template v-slot:[`item.actions`]="{ item }" >
                     <v-btn icon
                         color="susalud"
                         @click="onReport(item.id)"
-                        v-if="!!item.nroAutorizacion"
+                        v-if="!!item.nroAutorizacion && $canItem('SuAcreditacion', 'Consultar')"
                     >
                         <v-icon>mdi-file-account</v-icon>
                     </v-btn>
@@ -103,14 +122,14 @@
                         @click="generaAutorizacion(item.id)"
                         title="Autorización automática"
                         :loading="generating.includes(item.id)"
-                        v-if="item.estado !== 'CANCELADO' && !item.nroAutorizacion"
+                        v-if="item.estado !== 'CANCELADO' && !item.nroAutorizacion && $canItem('SuAcreditacion', 'Modificar')"
                     >
                         <v-icon>mdi-send</v-icon>
                     </v-btn>
                     <v-btn icon color="info"
                         @click="clickCrud('create', item)"
                         title="Autorización supervisada"
-                        v-if="item.estado !== 'CANCELADO' && !item.nroAutorizacion"
+                        v-if="item.estado !== 'CANCELADO' && !item.nroAutorizacion && $canItem('SuAcreditacion', 'Modificar')"
                     >
                         <v-icon>mdi-invoice-text-send</v-icon>
                     </v-btn>
@@ -139,14 +158,18 @@
                 </v-col>
             </v-row>
         </v-card-actions>
+
+        <TransaccionForm ref="TransaccionForm" />
     </v-card>
 </template>
 
 <script>
 import AcreditacionEstado from './AcreditacionEstado.vue'
+import TransaccionForm from './../Transaccion/TransaccionForm.vue'
 export default {
     components: {
         AcreditacionEstado,
+        TransaccionForm,
     },
     data() {
         return {
@@ -166,6 +189,7 @@ export default {
                 { text: 'AFILIACION', value: 'coAfiliacion' },
                 { text: 'TX', value: 'idTransaction' },
                 { text: 'ESTADO', value: 'estado', align: 'center' },
+                { text: 'PRIORIDAD', value: 'prioridad', align: 'center' },
                 { text: '', value: 'actions', width: 200, align: 'center' },
             ],
 
@@ -173,6 +197,7 @@ export default {
                 buscarPor: 'documento',
                 buscarTexto: null,
                 IdEstado: null,
+                prioridad: null,
                 estado: 'TODOS',
                 fechaAtencion: this.$moment().format('YYYY-MM-DD'),
             }),
@@ -207,6 +232,10 @@ export default {
     },
 
     methods: {
+        showTransaction(id) {
+            this.$refs.TransaccionForm.open({ action: 'show', item: { id } })
+        },
+
         clickCrud(action='create', item=null){
             this.$emit('click:crud',{action, item})
         },

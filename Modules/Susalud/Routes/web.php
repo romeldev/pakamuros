@@ -33,4 +33,10 @@ Route::prefix('susalud')->group(function() {
     Route::post('/siteds/solicita-autorizacion', 'SitedsController@solicitaAutorizacion');
     // Route::post('/siteds/registra-log', 'SitedsController@registraLog');
     // Route::post('/siteds/consulta-catalogos', 'SitedsController@consultaCatalogos');
+
+
+
+    Route::get('/transacciones', 'TransaccionController@index');
+    Route::get('/transacciones/{transaccion}', 'TransaccionController@show');
+
 });

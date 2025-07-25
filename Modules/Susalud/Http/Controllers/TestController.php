@@ -64,21 +64,21 @@ class TestController extends Controller
         //     2
         // );
 
-        $acreditacion = $this->acreditacionService->registerFromAtencion(
-            1072033 // consulta externa
-        );
+        // $acreditacion = $this->acreditacionService->registerFromAtencion(
+        //     1072033 // consulta externa
+        // );
 
-        $acreditacion = $this->acreditacionService->registerFromAtencion(
-            1072265 // emergencia
-        );
+        // $acreditacion = $this->acreditacionService->registerFromAtencion(
+        //     1072265 // emergencia
+        // );
         
-        $acreditacion = $this->acreditacionService->registerFromAtencion(
-            1072266, // hospitalizacion,
-            null,
-            5
-        );
+        // $acreditacion = $this->acreditacionService->registerFromAtencion(
+        //     1072266, // hospitalizacion,
+        //     null,
+        //     5
+        // );
 
-        dd('ok');
+        // dd('ok');
 
 
 
@@ -94,15 +94,16 @@ class TestController extends Controller
 
 
 
-        // $atenciones = Atencion::where('idFuenteFinanciamiento', 3)
-        //     ->where('idEstadoAtencion', 1)
-        //     ->whereDate('fechaIngreso', '=', '2025-07-18')
-        //     // ->limit(20)
-        //     ->get();
+        $atenciones = Atencion::query()
+            // ->where('idFuenteFinanciamiento', 3)
+            ->where('idEstadoAtencion', 1)
+            ->whereDate('fechaIngreso', '=', '2025-07-25')
+            // ->limit(20)
+            ->get();
 
-        // foreach ($atenciones as $atencion) {
-        //     $this->acreditacionService->registerFromAtencion($atencion->IdAtencion, 4792);
-        // }
-        // dd('solicitudes registradas!');
+        foreach ($atenciones as $atencion) {
+            $this->acreditacionService->registerFromAtencion($atencion->IdAtencion, 4792);
+        }
+        dd('solicitudes registradas!');
     }
 }

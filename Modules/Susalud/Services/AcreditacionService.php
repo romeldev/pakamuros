@@ -61,7 +61,6 @@ class AcreditacionService
             ->first();
     }
 
-
     public function registerRequestFormSol(array $data): Acreditacion
     {
         // buscar paciente por documento
@@ -184,7 +183,6 @@ class AcreditacionService
         return $acreditacion;
     }
 
-
     public function registerError(
         $acreditacion,
         string $mensaje
@@ -204,8 +202,7 @@ class AcreditacionService
         return $acreditacion;
     }
 
-    public function registerFromPaciente(string $coAseguradora, $fechaAtencion, int $idPaciente, ?int $idRegistrador = null, ?int $prioridad = null): Acreditacion
-    {
+    public function registerFromPaciente(string $coAseguradora, $fechaAtencion, int $idPaciente, ?int $idRegistrador = null, ?int $prioridad = null): Acreditacion {
         $paciente = Paciente::where('IdPaciente', $idPaciente)->first();
 
         if ($paciente === null) {
@@ -319,6 +316,30 @@ class AcreditacionService
 
         $acreditacion->ESTADO = Acreditacion::ESTADO_CANCELADO;
         $acreditacion->save();
+        return $acreditacion;
+    }
+
+    public function generateAutorizacion(Acreditacion $acreditacion): Acreditacion
+    {
+        $data = $this->autorizacionService->generate(
+            $acreditacion->CO_ASEGURADORA,
+            $acreditacion->ID_TIPO_DOCUMENTO,
+            $acreditacion->NRO_DOCUMENTO
+        );
+
+        if ($data['status']) {
+            $acreditacion = $this->registerResponse(
+                $acreditacion,
+                $data['resAuth'],
+                $data['reqSol']
+            );
+        } else {
+            $acreditacion = $this->registerError(
+                $acreditacion,
+                $data['error']
+            );
+        }
+
         return $acreditacion;
     }
 }

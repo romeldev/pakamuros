@@ -119,7 +119,7 @@ export default {
     data() {
         return {
             icon: 'mdi-bank',
-            title: 'IAFAS',
+            title: 'ASEGURADORAS',
             apiResource: '/susalud/iafas',
             dialog: false,
             saving: false,

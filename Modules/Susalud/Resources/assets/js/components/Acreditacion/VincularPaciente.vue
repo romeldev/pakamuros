@@ -60,37 +60,40 @@
                             </template>
                         </v-text-field>
                     </v-col>
+
+                    <v-col cols="12">
+                        <v-data-table
+                            :headers="headers"
+                            :items="items"
+                            disable-filtering
+                            disable-pagination
+                            disable-sort
+                            hide-default-footer
+                            :loading="loading"
+                            class="susalud-data-table mt-3"
+                        >
+                            <template v-slot:[`item.fechaAtencion`]="{ item }" >
+                                {{ item.fechaAtencion? $moment(item.fechaAtencion).format('DD/MM/YYYY'): null }}
+                            </template>
+                            <template v-slot:[`item.actions`]="{ item }" >
+                                <v-btn icon
+                                    color="susalud"
+                                    title="Seleccionar"
+                                    :disabled="!!selecting && selecting != item.idPaciente"
+                                    :loading="selecting == item.idPaciente"
+                                    @click="onSelect(item.idPaciente)"
+                                >
+                                    <v-icon>mdi-cursor-pointer</v-icon>
+                                </v-btn>
+                            </template>
+                        </v-data-table>
+                    </v-col>
                 </v-row>
 
-                <v-data-table
-                    :headers="headers"
-                    :items="items"
-                    disable-filtering
-                    disable-pagination
-                    disable-sort
-                    hide-default-footer
-                    :loading="loading"
-                    class="susalud-data-table mt-3"
-                >
-                    <template v-slot:[`item.fechaAtencion`]="{ item }" >
-                        {{ item.fechaAtencion? $moment(item.fechaAtencion).format('DD/MM/YYYY'): null }}
-                    </template>
-                    <template v-slot:[`item.actions`]="{ item }" >
-                        <v-btn icon
-                            color="susalud"
-                            title="Seleccionar"
-                            :disabled="!!selecting && selecting != item.idPaciente"
-                            :loading="selecting == item.idPaciente"
-                            @click="onSelect(item.idPaciente)"
-                        >
-                            <v-icon>mdi-cursor-pointer</v-icon>
-                        </v-btn>
-                    </template>
-                </v-data-table>
             </v-card-text>
             <v-card-actions>
-                <v-row>
-                    <v-col cols="12" sm="2" md="2">
+                <v-row class="ma-0">
+                    <v-col cols="12" sm="2" md="3">
                         <v-select dense outlined
                             v-model="itemsPerPage"
                             :items="[10, 25, 50, 100]"
@@ -99,7 +102,7 @@
                             @change="onSearch()"
                         ></v-select>
                     </v-col>
-                    <v-col cols="12" sm="10" md="10">
+                    <v-col cols="12" sm="10" md="9">
                         <v-pagination class="mx-auto"
                             v-model="page"
                             :length="pageCount"

@@ -5,7 +5,7 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 use Modules\Common\Models\AdminPermission;
 
-class AddPermisoAcreditacion extends Migration
+class AddPermisoSuAcreditacion extends Migration
 {
     /**
      * Run the migrations.
@@ -14,7 +14,7 @@ class AddPermisoAcreditacion extends Migration
      */
     public function up()
     {
-        AdminPermission::createItem('SUSALUD.ACREDITACION', "Acreditación");
+        AdminPermission::createItem('SU.SuAcreditacion', "Acreditación");
     }
 
     /**
@@ -24,6 +24,6 @@ class AddPermisoAcreditacion extends Migration
      */
     public function down()
     {
-        AdminPermission::deleteItem('SUSALUD.ACREDITACION', true);
+        AdminPermission::deleteItem('SU.SuAcreditacion', true);
     }
 }

@@ -159,6 +159,7 @@
                 title="Consulta SUSALUD"
                 color="susalud"
                 @click="$refs.ConsultaAsegurado.open()"
+                v-if="$canItem('SuAcreditacion', 'Consultar')"
             ></btn-tool>
 
             <MedicamentosStocks ref="MedicamentosStocks" />
