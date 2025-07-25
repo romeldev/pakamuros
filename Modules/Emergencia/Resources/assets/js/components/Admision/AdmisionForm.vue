@@ -144,6 +144,7 @@
                                             :label="`Profesional de la Salud ${form.IdMedicoIngreso||''}`"
                                             v-model="form.IdMedicoIngreso"
                                             hide-details="auto"
+                                            :value="form.Medico"
                                             :error="form.errors.has('IdMedicoIngreso')"
                                             :error-messages="form.errors.get('IdMedicoIngreso')"
                                             :loading="loadingMedicos"
@@ -725,7 +726,10 @@ export default {
     },
 
     methods: {
-
+        handleBuscadorMedico(medico) {
+            this.form.IdMedico = medico.IdMedico
+            this.form.Medico = medico.ApellidosNombres
+        },
         // TODO: verificar 3 metodos
         openBuscarReferencia() {
             const payload = {
@@ -922,6 +926,11 @@ export default {
             this.$nextTick( () => {
                 this.$refs.AtencionCausasEM.resetCombos()
             })
+            //asignar medico automatico
+            if(this.$user().IdMedico){
+                this.form.IdMedico = this.$user().IdMedico
+                this.form.Medico = this.$user().ApellidosNombres
+            }
 
             if(action!='create'){
                 this.IdAtencion = item.IdAtencion
