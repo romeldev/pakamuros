@@ -93,6 +93,7 @@ export default {
             this.form.SolicitudSop.ServicioOrigen = data.ServicioOrigen
             this.form.SolicitudSop.IdCirujano = data.IdCirujano
             this.form.SolicitudSop.Cirujano = data.Cirujano
+            this.form.Atencion.idFuenteFinanciamiento = data.idFuenteFinanciamiento
 
             this.form.TiempoHoras = this.convertMinutesToHours(data.TiempoHoras*60)
             this.form.Diagnosticos = data.Diagnosticos
