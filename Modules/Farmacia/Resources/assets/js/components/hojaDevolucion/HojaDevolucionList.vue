@@ -170,7 +170,7 @@ export default {
   },
   data: () => ({
     apiUrl: "/farmacia/nota/ingreso",
-    title: "DEVOLUCIÓN DE ENFERMERIA",
+    title: "HOJAS DE DEVOLUCIÓN",
     icon: "mdi-clipboard-arrow-down-outline",
     permissions: "NIF",
     form: new Form({

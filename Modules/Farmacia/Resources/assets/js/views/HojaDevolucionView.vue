@@ -6,8 +6,8 @@
 </template>
 
 <script>
-import DevolucionList from "@moduleFarm/components/devolucion/DevolucionList.vue"
-import DevolucionForm from "@moduleFarm/components/devolucion/DevolucionForm.vue"
+import DevolucionList from "@moduleFarm/components/hojaDevolucion/HojaDevolucionList.vue"
+import DevolucionForm from "@moduleFarm/components/hojaDevolucion/HojaDevolucionForm.vue"
 export default {
     components: {
         DevolucionList,

@@ -5,9 +5,8 @@ namespace Modules\Farmacia\Models;
 use App\Models\ModelSIGH;
 use App\SIGH\Models\Common\CuentaAtencion;
 use App\SIGH\Models\Common\Paciente;
-use Carbon\Carbon;
 
-class Programa extends ModelSIGH
+class HojaDevolucion extends ModelSIGH
 {
     protected $table        = "FarmHojaDevoluciones";
     protected $primaryKey   = 'IdDevolucion';

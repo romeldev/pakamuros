@@ -12,9 +12,10 @@ use Modules\Farmacia\Http\Requests\DonacionStoreRequest;
 use Modules\Farmacia\Http\Resources\Donacion\DonacionResource;
 use Modules\Farmacia\Http\Resources\Donacion\DonacionShowResource;
 use Modules\Farmacia\Models\Donacion;
+use Modules\Farmacia\Models\HojaDevolucion;
 use Modules\Farmacia\Models\NotaSalida;
 
-class DevolucionController extends Controller
+class HojaDevolucionController extends Controller
 {
     public function index(Request $request)
     {
@@ -101,24 +102,23 @@ class DevolucionController extends Controller
 
     private function getData($request): \Illuminate\Database\Eloquent\Builder
     {
-        $query = NotaSalida::query()
-            ->where('idTipoConcepto', 27)
-            ->whereHas('donacion')
+        $query = HojaDevolucion::query()
             ->with([
-                'estado',
-                'tipoConcepto',
-                'tipoDocumento',
-                'origen',
-                'destino',
-                'donacion.paciente',
+                'Estado',
+                'Paciente',
+                'Origen',
+                'Destino',
             ])
-            ->orderBy('FechaCreacion', 'desc');
+            ->orderBy('FechaDevolucion', 'desc');
 
-        isset($request->fechaInicio) && $query->whereDate('fechaCreacion', '>=', $request->fechaInicio);
-        isset($request->fechaFin) && $query->whereDate('fechaCreacion', '<=', $request->fechaFin);
-        isset($request->almacenId) && $query->where('idAlmacenOrigen', $request->almacenId);
-        isset($request->movNumero) && $query->where('MovNumero', $request->movNumero);
-        isset($request->documentoNumero) && $query->whereNroDocumento($request->documentoNumero);
+        isset($request->fechaInicio) && $query->whereDate('FechaDevolucion', '>=', $request->fechaInicio);
+        isset($request->fechaFin) && $query->whereDate('FechaDevolucion', '<=', $request->fechaFin);
+        isset($request->almacenId) && $query->where(function ($q) use ($request) {
+            $q->where('IdAlmacenOrigen', $request->almacenId)
+                ->orWhere('IdAlmacenDestino', $request->almacenId);
+        });
+        isset($request->estadoId) && $query->where('IdEstadoDevolucion', $request->estadoId);
+        isset($request->cuentaId) && $query->where('IdCuenta', $request->cuentaId);
 
         return $query;
     }
