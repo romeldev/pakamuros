@@ -143,6 +143,21 @@
                             :clearable="clearable"
                         ></v-text-field>
                     </v-col>
+                    <v-col cols="6" sm="6" md="6">
+                        <v-text-field
+                            dense outlined
+                            type="text"
+                            label="Código SuSalud"
+                            v-model="form.CodigoSuSalud"
+                            hide-details="auto"
+                            :error="form.errors.has('CodigoSuSalud')"
+                            :error-messages="form.errors.get('CodigoSuSalud')"
+                            :loading="loadingMeta"
+                            :readonly="readonly"
+                            :clearable="clearable"
+                        ></v-text-field>
+
+                    </v-col>
                 </v-row>
             </v-card-text>
 
@@ -184,6 +199,7 @@ export default {
                 CodigoRefcon: null,
                 CodigoDiabetes: null,
                 CodigoPKC: null,
+                CodigoSuSalud: null,
             }),
             action: null,
 

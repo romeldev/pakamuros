@@ -1,3 +1,4 @@
+
 export default [
     {
         path: "/spa/common/seguridad/empleados",
@@ -177,5 +178,39 @@ export default [
         //component: require('./views/paquetes-medicamentos.vue').default,
        component: require('./views/nuevonuevo.vue').default,
     },
+
+    {
+        path: "/spa/common/upssalud",
+        name: "common.upssalud",
+        component: require('./views/upssalud.vue').default,
+    },
+    //modulos para trabajar CRUD
+    {
+        path: "/spa/common/refcolegios",
+        name: "common.refcolegios",
+        component: require('./views/refcolegios.vue').default,
+    },
+    {
+        path: "/spa/common/hiscolegios",
+        name: "common.hiscolegios",
+        component: require('./views/hiscolegios.vue').default,
+    },
+     {
+         path: "/spa/common/upsigh",
+         name: "common.upsigh",
+         component: require('./views/upsigh.vue').default,
+     },
+     // Agrupaciones de servicios
+     {
+         path: "/spa/common/agrupaciones",
+         name: "common.agrupaciones",
+         component: require('./views/agrupaciones.vue').default,
+     },
+     // Servicios TUA
+     {
+         path: "/spa/common/serviciostua",
+         name: "common.serviciostua",
+         component: require('./views/serviciostua.vue').default,
+     }
 
 ];
