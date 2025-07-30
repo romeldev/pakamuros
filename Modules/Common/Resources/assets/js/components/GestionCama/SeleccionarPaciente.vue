@@ -1,9 +1,9 @@
 <template>
     <v-dialog
         v-model="dialog"
-        scrollable width="1000"
+        scrollable width="1260"
         persistent
-        :fullscreen="$vuetify.breakpoint.xsOnly"
+        :fullscreen="$vuetify.breakpoint.mdAndDown"
     >
         <v-card outlined>
             <v-card-title>
@@ -84,9 +84,9 @@
                                 <v-btn @click="getData()" fab small hide-details="auto" dark class="primary" title="BUSCAR"><v-icon>mdi-magnify</v-icon></v-btn>
                             </v-col>
 
-                    <!-- Atenciones -->
-                    <v-col cols="12" sm="12">
-                                <v-data-table dense
+                            <!-- Atenciones -->
+                            <v-col cols="12" sm="12">
+                                <v-data-table
                                     :headers="headers"
                                     :items="items"
                                     :loading="loading"
@@ -95,7 +95,163 @@
                                     disable-sort
                                     class="elevation-2 rounded"
                                     hide-default-footer
-                                >
+                                >   
+                                    <template v-slot:[`item.ConOxigeno`]="{ item }">
+                                        <div class="d-flex align-center justify-center">
+                                            <v-radio-group row dense
+                                                v-model="item.ConOxigeno" 
+                                                hide-details 
+                                                class="mt-0 pt-0 pr-0 mr-n2"
+                                                :error="form.errors.has('ConOxigeno')"
+                                                :error-messages="form.errors.get('ConOxigeno')"
+                                                @change="updateOxigeno(item)"
+                                            >
+                                                <v-radio class="custom-checkbox"
+                                                    :value="true" label="Sí" color="primary"
+                                                ></v-radio>
+                                                <v-radio class="custom-checkbox"
+                                                    :value="false" label="No" color="primary"
+                                                ></v-radio>
+                                            </v-radio-group>
+                                            <div style="width: 120px;" v-if="item.ConOxigeno == true">
+                                                <v-select
+                                                    v-model="item.IdCamasConOxigeno"
+                                                    :items="conOxi"
+                                                    item-text="siglas"
+                                                    item-value="value"
+                                                    dense outlined hide-details
+                                                    class="mt-1" label="Tipo"
+                                                    :error="form.errors.has('IdCamasConOxigeno')"
+                                                    :error-messages="form.errors.get('IdCamasConOxigeno')"
+                                                    @change="updateOxigeno(item)"
+                                                >
+                                                    <template v-slot:item="{ item }">
+                                                        <v-tooltip bottom>
+                                                            <template v-slot:activator="{ on, attrs }">
+                                                                <span v-bind="attrs" v-on="on">{{ item.siglas }}</span>
+                                                            </template>
+                                                            <span>{{ item.text }}</span>
+                                                        </v-tooltip>
+                                                    </template>
+                                                    <template v-slot:selection="{ item }">
+                                                        <v-tooltip bottom>
+                                                            <template v-slot:activator="{ on, attrs }">
+                                                                <span v-bind="attrs" v-on="on">{{ item.siglas }}</span>
+                                                            </template>
+                                                            <span>{{ item.text }}</span>
+                                                        </v-tooltip>
+                                                    </template>
+                                                </v-select>
+                                            </div>
+                                        </div>
+                                    </template>
+
+                                    <template v-slot:[`item.ConVentilador`]="{ item }">
+                                        <div class="d-flex align-center justify-center">
+                                            <v-radio-group 
+                                                v-model="item.ConVentilador" 
+                                                hide-details row dense
+                                                class="mt-0 pt-0 pr-0 mr-n2"
+                                                :error="form.errors.has('ConVentilador')"
+                                                :error-messages="form.errors.get('ConVentilador')"
+                                                @change="updateVentilador(item)"
+                                            >
+                                                <v-radio :value="true" color="primary"
+                                                    label="Sí" class="custom-checkbox"
+                                                ></v-radio>
+                                                <v-radio :value="false" color="primary"
+                                                    label="No" class="custom-checkbox"
+                                                ></v-radio>
+                                            </v-radio-group>
+                                            <div style="width: 120px;" v-if="item.ConVentilador == true">
+                                                <v-select
+                                                    v-model="item.IdCamasConVentilador"
+                                                    :items="conVenti"
+                                                    item-text="siglas"
+                                                    item-value="value"
+                                                    dense outlined hide-details
+                                                    class="mt-1" label="Tipo"
+                                                    :error="form.errors.has('IdCamasConVentilador')"
+                                                    :error-messages="form.errors.get('IdCamasConVentilador')"
+                                                    @change="updateVentilador(item)"
+                                                >
+                                                    <template v-slot:item="{ item }">
+                                                        <v-tooltip bottom>
+                                                            <template v-slot:activator="{ on, attrs }">
+                                                                <span v-bind="attrs" v-on="on">{{ item.siglas }}</span>
+                                                            </template>
+                                                            <span>{{ item.text }}</span>
+                                                        </v-tooltip>
+                                                    </template>
+                                                    <template v-slot:selection="{ item }">
+                                                        <v-tooltip bottom>
+                                                            <template v-slot:activator="{ on, attrs }">
+                                                                <span v-bind="attrs" v-on="on">{{ item.siglas }}</span>
+                                                            </template>
+                                                            <span>{{ item.text }}</span>
+                                                        </v-tooltip>
+                                                    </template>
+                                                </v-select>
+                                            </div>
+                                        </div>
+                                    </template>
+                                    <template v-slot:[`item.EquipoMulti`]="{ item }">
+                                        <div class="d-flex align-center justify-center">
+                                            <v-radio-group row dense
+                                                v-model="item.EquipoMulti" 
+                                                hide-details 
+                                                class="mt-0 pt-0"
+                                                :error="form.errors.has('EquipoMulti')"
+                                                :error-messages="form.errors.get('EquipoMulti')"
+                                                @change="updateEquipoMulti(item)"
+                                            >
+                                                <v-radio class="custom-checkbox"
+                                                    :value="true" label="Sí" color="primary"
+                                                ></v-radio>
+                                                <v-radio class="custom-checkbox"
+                                                    :value="false" label="No" color="primary"
+                                                ></v-radio>
+                                            </v-radio-group>
+                                        </div>
+                                    </template>
+                                    <template v-slot:[`item.MonitorFetal`]="{ item }">
+                                        <div class="d-flex align-center justify-center">
+                                            <v-radio-group row dense
+                                                v-model="item.MonitorFetal" 
+                                                hide-details 
+                                                class="mt-0 pt-0"
+                                                :error="form.errors.has('MonitorFetal')"
+                                                :error-messages="form.errors.get('MonitorFetal')"
+                                                @change="updateMonitorFetal(item)"
+                                            >
+                                                <v-radio class="custom-checkbox"
+                                                    :value="true" label="Sí" color="primary"
+                                                ></v-radio>
+                                                <v-radio class="custom-checkbox"
+                                                    :value="false" label="No" color="primary"
+                                                ></v-radio>
+                                            </v-radio-group>
+                                        </div>
+                                    </template>
+                                    <template v-slot:[`item.BombaInfusion`]="{ item }">
+                                        <div class="d-flex align-center justify-center">
+                                            <v-radio-group row dense
+                                                v-model="item.BombaInfusion" 
+                                                hide-details 
+                                                class="mt-0 pt-0"
+                                                :error="form.errors.has('BombaInfusion')"
+                                                :error-messages="form.errors.get('BombaInfusion')"
+                                                @change="updateBombaInfusion(item)"
+                                            >
+                                                <v-radio class="custom-checkbox"
+                                                    :value="true" label="Sí" color="primary"
+                                                ></v-radio>
+                                                <v-radio class="custom-checkbox"
+                                                    :value="false" label="No" color="primary"
+                                                ></v-radio>
+                                            </v-radio-group>
+                                        </div>
+                                    </template>
                                     <template v-slot:[`item.ApellidosNombres`]="{ item }" >
                                         {{ `${item.NumeroHistoria} - ${item.ApellidosNombres}` }}
                                     </template>
@@ -137,6 +293,14 @@ export default {
             type: Array,
             default: () => [],
         },
+        conOxi: {
+            type: Array,
+            default: () => [],
+        },
+        conVenti: {
+            type: Array,
+            default: () => [],
+        },
     },
 
     data() {
@@ -152,6 +316,14 @@ export default {
                 IdCuenta: null,
                 Historia: null,
                 CambiarCama: 0,
+
+                ConOxigeno: null,
+                ConVentilador: null,
+                EquipoMulti: null,
+                MonitorFetal: null,
+                BombaInfusion: null,
+                IdCamasConOxigeno: null,
+                IdCamasConVentilador: null,
 
                 BuscarPor: 'Cuenta',
                 BuscarTexto: null,
@@ -173,12 +345,17 @@ export default {
             loadedMeta: false,
             loadingMeta: false,
 
-            headers: [
-                { text: 'Seleccionar', value: 'actions', width: '60', align: 'center' },
-                { text: 'F. Registro', value: 'FechaRegistro', width: '150', align: 'center' },
-                { text: 'N° Cuenta', value: 'IdCuenta', width: '100', align: 'center' },
+            headers: [ 
+                { text: 'F. Registro', value: 'FechaRegistro', width: '100', align: 'center' },
+                { text: 'N° Cuenta', value: 'IdCuenta', width: '80', align: 'center' },
                 { text: 'Paciente', value: 'ApellidosNombres' },
-                { text: 'Cama', value: 'Cama', align: 'center' },
+                { text: 'Cama', value: 'Cama', align: 'center', width: '60' },
+                { text: 'Con Oxígeno', value: 'ConOxigeno', width: '100', align: 'center' },
+                { text: 'Con Ventilador', value: 'ConVentilador', width: '100', align: 'center' },
+                { text: 'Equipo Multiparámetro', value: 'EquipoMulti', width: '100', align: 'center' },
+                { text: 'Monitor Fetal Elec', value: 'MonitorFetal', width: '100', align: 'center' },
+                { text: 'Bomba Infusión', value: 'BombaInfusion', width: '100', align: 'center' },
+                { text: 'Asignar', value: 'actions', width: '60', align: 'center' },
             ],
 
             cama: null,
@@ -204,7 +381,8 @@ export default {
             this.dialog = true
             this.cama = cama
 
-            const servicio = this.servicios.find(x => x.IdServicio === cama.IdServicioPropietario)
+            const servicio = this.servicios.find(x => x.IdServicio === cama.IdServicioActual)
+            //const servicio = this.servicios.find(x => x.IdServicio === cama.IdServicioPropietario)
             if(servicio) {
                 this.form.IdTipoServicio = servicio.IdTipoServicio
                 this.form.IdServicio = servicio.IdServicio
@@ -238,27 +416,75 @@ export default {
                 this.loading = false
             }
         },
-
-        async onSubmit(estancia) {
+        updateOxigeno(item) {
+            // Actualizar los valores en el formulario
+            this.form.ConOxigeno = item.ConOxigeno;
+            
+            // Resetear IdCamasConOxigeno si ConOxigeno es false
+            if (item.ConOxigeno == false) {
+                item.IdCamasConOxigeno = null;
+                this.form.IdCamasConOxigeno = null;
+            } else {
+                this.form.IdCamasConOxigeno = item.IdCamasConOxigeno;
+            }
+            
+            // Forzar actualización de la UI si es necesario
+            this.$forceUpdate();
+        },
+        updateVentilador(item) {
+            // Actualizar los valores en el formulario
+            this.form.ConVentilador = item.ConVentilador;
+            
+            // Resetear IdCamasConVentilador si ConVentilador es false
+            if (item.ConVentilador == false) {
+                item.IdCamasConVentilador = null;
+                this.form.IdCamasConVentilador = null;
+            } else {
+                this.form.IdCamasConVentilador = item.IdCamasConVentilador;
+            }
+            
+            // Forzar actualización de la UI si es necesario
+            this.$forceUpdate();
+        },
+        updateEquipoMulti(item) {
+            this.form.EquipoMulti = item.EquipoMulti;
+        },
+        updateMonitorFetal(item) {
+            this.form.MonitorFetal = item.MonitorFetal;
+        },
+        updateBombaInfusion(item) {
+            this.form.BombaInfusion = item.BombaInfusion;
+        },
+        async onSubmit(item) {
             try {
-                this.saving.push(estancia.IdEstancia)
+                this.saving.push(item.IdEstancia)
                 const params = {
-                    IdEstancia: estancia.IdEstancia,
+                    IdEstancia: item.IdEstancia,
                     IdCama: this.cama.IdCama,
+                    ConOxigeno: item.ConOxigeno,
+                    ConVentilador: item.ConVentilador,
+                    EquipoMulti: item.EquipoMulti,
+                    MonitorFetal: item.MonitorFetal,
+                    BombaInfusion: item.BombaInfusion,
+                    IdCamasConOxigeno: item.ConOxigeno ? item.IdCamasConOxigeno : null,
+                    IdCamasConVentilador: item.ConVentilador ? item.IdCamasConVentilador : null,
                 }
                 const { data } = await axios.post('/common/camas/recibir/estancias', params)
                 this.$emit('submited', data.data)
                 this.close()
             } catch (error) {
+                this.form.errors.set(error.response.data.errors);
                 this.$toast('error', 'Error al recepcionar el paciente en la cama')
             } finally {
-                this.saving = this.saving.filter(x => x !== estancia.IdEstancia)
+                this.saving = this.saving.filter(x => x !== item.IdEstancia)
             }
         },
     }
 }
 </script>
 
-<style>
-
+<style scoped>
+  .custom-checkbox >>> .v-label {
+      margin-bottom: 0 !important;
+  }
 </style>

@@ -2,12 +2,10 @@
 
 namespace Modules\Refcon\Models;
 
-use App\Services\ServicioRefcon;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\ConsultaExterna\Establecimiento;
 use App\SIGH\Models\Maestra\TipoServicio;
 use Carbon\Carbon;
-use Modules\Almacen\Models\EstadoSolicitud;
 use Modules\Common\Models\Ups;
 use Modules\Refcon\Models\Maestro\Estado;
 use Modules\Refcon\Services\RefconServiceImpl;
@@ -29,6 +27,11 @@ class Referencia extends Solicitud {
         static::addGlobalScope('Referencia', function ($query) {
             $query->where('Tipo', Solicitud::TIPO_REFERENCIA);
         });
+    }
+
+    public function getIsSignedAttribute()
+    {
+        return !!$this->reporteHojaReferencia->IdDoc && !!$this->reporteHojaReferencia->Firmado;
     }
 
     public function responsableSolicitud()
@@ -291,11 +294,35 @@ class Referencia extends Solicitud {
             ];
         })->toArray();
 
-        $data['cpt'] = $this->SolicitudProcedimientos->isEmpty() ? (Object)[] : $this->SolicitudProcedimientos->values()->mapWithKeys(function($pro, $index){
-            return [(string) 'cpt_'.($index + 1) => $pro->Codigo];
-        })->toArray();
+        $data['cpt'] = $this->SolicitudProcedimientos->isEmpty() ? (Object)[] : $this->getProcedimientos();
 
         return $data;
+    }
+
+    public function getProcedimientos(){
+
+        $grupos = [
+            'P' => 1,
+            'L' => 7,
+            'I' => 13,
+        ];
+
+        $result = [];
+
+        foreach ($grupos as $grupo => $start) {
+            $items = $this->SolicitudProcedimientos
+                    ->where('Grupo', $grupo)
+                    ->values()
+                    ->take(6)
+                    ->mapWithKeys(function ($pro, $index) use ($start) {
+                        return ['cpt_' . ($index + $start) => $pro->Codigo];
+                    })
+                    ->toArray();
+
+            $result = array_merge($result, $items);
+        }
+
+        return $result;
     }
 
     public function enviar()
@@ -313,6 +340,7 @@ class Referencia extends Solicitud {
             $this->ResEnvio = $data['res'];
             $this->FechaEnvio = now();
             $this->IdEstado = Estado::PENDIENTE;
+            $this->saveReporteHojaReferencia();
             $this->save();
         }
 

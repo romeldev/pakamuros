@@ -25,24 +25,16 @@ use Modules\Common\Models\Parametro as ModelsParametro;
 use Modules\ConsultaExterna\Http\Requests\EgresoRequest;
 use Modules\ConsultaExterna\Http\Resources\EgresoResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionResource;
-use Modules\ConsultaExterna\Http\Resources\ConsultaResource;
-use Modules\Laboratorio\Http\Resources\v1\OrdenListResources;
 use Modules\ConsultaExterna\Http\Requests\AnularEgresoRequest;
-use Modules\ConsultaExterna\Http\Requests\ConsultaSaveRequest;
-use Modules\ConsultaExterna\Http\Resources\AtencionHisResource;
-use Modules\ConsultaExterna\Http\Resources\AtencionShowResource;
-
+use Modules\Topico\Http\Resources\AtencionShowResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionesLabResource;
-use Modules\ConsultaExterna\Http\Requests\OdontoEvaluacionRequest;
-use Modules\ConsultaExterna\Http\Resources\AtencionConsultaResource;
-
 use Modules\ConsultaExterna\Http\Resources\AtencionHistorialResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionProcedimientoResource;
 use Modules\ConsultaExterna\Models\TiempoAtencion;
-use Modules\Odonto\Http\Resources\EvaluacionShowResource as OdontoEvaluacionResource;
+use Modules\Topico\Http\Requests\ConsultaSaveRequest;
 use Modules\Topico\Http\Requests\MotivoTopicoRequest;
+use Modules\Topico\Http\Resources\ConsultaResource;
 use Modules\Topico\Http\Resources\MotivoTopicoResource;
-use Modules\Topico\Models\MotivoTopico;
 
 class AtencionTopicoController extends Controller
 {
@@ -130,17 +122,6 @@ class AtencionTopicoController extends Controller
     public function show(Atencion $atencion)
     {
         $atencion->load([
-            'Estancias',
-            'Estancias.Servicio',
-            'Estancias.Diagnostico',
-            'Estancias.MedicoRecibe.Empleado',
-            'Estancias.MedicoEnvia.Empleado',
-            'Estancias.Cama',
-            'Estancias.Cama.ServicioPropietario',
-            'Estancias.Cama.ServicioUbicacionActual',
-            'Estancias.Cama.TipoCama',
-            'Estancias.Cama.EstadoCama',
-
             'AtencionDiagnosticos',
             'AtencionDiagnosticos.Diagnostico',
             'AtencionDiagnosticos.SubClasificacionDx',
@@ -156,47 +137,44 @@ class AtencionTopicoController extends Controller
             'RecetasServ.PuntoCarga',
             'RecetasServ.Detalles.Item',
 
-            'SolicitudesProcedimientos.Producto',
-            'SolicitudesProcedimientos.Diagnostico',
-
-            'AtencionInterconsultas.EspecialidadSolicitada',
-            'AtencionInterconsultas.MotivoInterconsulta',
-            'AtencionInterconsultas.InterconsultaDiagnosticos.Diagnostico',
-
-            'OrdenesTerapias.Terapia',
-            'OrdenesTerapias.Procedimientos',
-
             'Procedimientos.Producto',
             'Procedimientos.Diagnostico',
-            'odontoEvaluaciones',
         ]);
-
-        // if(request()->ria) {
-        //     TiempoAtencion::registraInicio(TiempoAtencion::TIPO_RECURSO_ATENCION, $atencion->IdAtencion, auth()->id());
-        // }
 
         return new AtencionShowResource($atencion);
     }
-    public function saveConsulta(MotivoTopicoRequest $request, Atencion $atencion)
+    // public function saveConsulta(MotivoTopicoRequest $request, Atencion $atencion)
+    // {
+    //     DB::connection('sigh')->beginTransaction();
+    //     try {
+    //         // Busca el MotivoTopico relacionado (o lo crea si no existe)
+    //         $motivo = $atencion->topicoMotivo()->firstOrCreate([]);
+    //         $motivo->saveData($request); // Asumo que saveData() es un método personalizado
+            
+    //         DB::connection('sigh')->commit();
+    //         return new MotivoTopicoResource($motivo);
+    //     } catch (\Exception $e) {
+    //         DB::connection('sigh')->rollBack();
+    //         return response()->json(['error' => $e->getMessage()], 500);
+    //     }
+    // }
+    public function saveConsulta(ConsultaSaveRequest $request, Atencion $atencion)
     {
         DB::connection('sigh')->beginTransaction();
         try {
-            // Busca el MotivoTopico relacionado (o lo crea si no existe)
-            $motivo = $atencion->topicoMotivo()->firstOrCreate([]);
-            $motivo->saveData($request); // Asumo que saveData() es un método personalizado
-            
+            $atencion->saveConsulta($request);
+            // return new ConsultaResource($atencion);
             DB::connection('sigh')->commit();
-            return new MotivoTopicoResource($motivo);
+            return new ConsultaResource($atencion);
         } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();
-            return response()->json(['error' => $e->getMessage()], 500);
+            return response()->json($e->getMessage(), 500);
         }
     }
 
     public function getConsulta(Atencion $atencion)
     {
-        $motivo = $atencion->topicoMotivo; // Asume que tienes esta relación definida
-        return new MotivoTopicoResource($motivo);
+        return new MotivoTopicoResource($atencion);
     }
 
     public function hojaAtencion(Atencion $atencion)
@@ -455,5 +433,30 @@ class AtencionTopicoController extends Controller
             DB::rollBack();
             return response()->json($e->getMessage(), 500);
         }
+    }
+    public function informe(Atencion $atencion, Request $request)
+    {
+        // Obtener los datos con sus relaciones
+        $atencion = $atencion->load([
+            'topicoMotivo' // Cargar
+        ]);
+    
+        // Renderizar la vista dinámica
+        $view = view('topico::reports.topico', compact('atencion'))->render();
+    
+        // Si el formato es HTML, devolver la vista
+        if ($request->format == 'html') return $view;
+    
+        // Generar el PDF
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '30mm');
+        $pdf->setOption('margin-left', '15mm');
+        $pdf->setOption('margin-right', '15mm');
+        $pdf->setOption('margin-bottom', '30mm');
+        $pdf->setOption('footer-left', $atencion->MedicoEgreso->Empleado->ApellidosNombres);
+        $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
+        $pdf->loadHTML($view);
+    
+        return $pdf->inline();
     }
 }

@@ -548,7 +548,7 @@ class CommonController extends Controller
     public function getMetaAltaForm($request)
     {
         $data['tiposReferencia'] = TipoReferencia::displaySelect();
-        $data['destinosAtencion'] = DestinoAtencion::where('IdTipoServicio', 2)->displaySelect();
+        $data['destinosAtencion'] = DestinoAtencion::whereIn('IdTipoServicio', [2,3])->displaySelect();
         $data['tiposAlta'] = TipoAlta::displaySelect();
         $data['condicionesAlta'] = CondicionAlta::displaySelect();
 

@@ -72,6 +72,7 @@ class AtencionShowResource extends JsonResource
             'UsaFUA' => $this->ServicioIngreso->UsaFUA,
             'UsaGalenHos' => $this->ServicioIngreso->UsaGalenHos,
             'UsaModuloMaterno' => $this->ServicioIngreso->UsaModuloMaterno,
+            'EsAnatomiaPatologica' => $this->ServicioIngreso->EsAnatomiaPatologica,
             'UsaModuloOdontologico' => $this->ServicioIngreso->UsaModuloOdontologico,
             'RegistraCondicionMaterna' => $this->ServicioIngreso->RegistraCondicionMaterna,
             'TieneDatosAdicionales' => $this->DatosAdicionales->idAtencion != null,
@@ -158,10 +159,12 @@ class AtencionShowResource extends JsonResource
             'IdReporteHistoriaCe' => $this->ReporteHistoriaCe->Firmado? $this->ReporteHistoriaCe->IdDoc: null,
 
             'Contrareferencia' => new AtencionContrareferenciaResource($this->Contrareferencia),
+            'Referencia' => new AtencionReferenciaResource($this->Referencia),
             'Fua' => new AtencionFuaResource($this->Fua),
             'HistoriaCe' => new AtencionHistoriaCeResource($this),
 
             'NroReferenciaOrigen' => $this->DatosAdicionales->NroReferenciaOrigen,
+            'His' => new AtencionHisResource($this->HisAtencion),
         ];
     }
 

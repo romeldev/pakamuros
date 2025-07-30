@@ -1,3 +1,4 @@
+
 export default [
     {
         path: "/spa/common/seguridad/empleados",
@@ -19,14 +20,27 @@ export default [
         name: "common.seguridad.auditoria",
         component: require('./views/seguridad/auditoria.vue').default,
     },
-
+    {
+        path: "/spa/common/cortecama",
+        name: "cortecama",
+        component: require('./views/report/cortecama').default,
+    },
 
     {
         path: "/spa/common/ups",
         name: "common.ups",
         component: require('./views/ups.vue').default,
     },
-
+    {
+        path: "/spa/common/gestioncamas",
+        name: "common.camas",
+        component: require('./views/camas.vue').default,
+    },
+    {
+        path: "/spa/common/camasprestamo",
+        name: "common.camasprestamo",
+        component: require('./views/camasprestamo.vue').default,
+    },
 
     {
         path: "/spa/common/servicio",
@@ -97,6 +111,11 @@ export default [
         component: require('./views/tipocargo.vue').default,
     },
     {
+        path: "/spa/common/tipocama",
+        name: "common.tipocama",
+        component: require('./views/tipocama.vue').default,
+    },
+    {
         path: "/spa/common/tipodocumento",
         name: "common.tipodocumento",
         component: require('./views/tipodocumento.vue').default,
@@ -159,5 +178,39 @@ export default [
         //component: require('./views/paquetes-medicamentos.vue').default,
        component: require('./views/nuevonuevo.vue').default,
     },
+
+    {
+        path: "/spa/common/upssalud",
+        name: "common.upssalud",
+        component: require('./views/upssalud.vue').default,
+    },
+    //modulos para trabajar CRUD
+    {
+        path: "/spa/common/refcolegios",
+        name: "common.refcolegios",
+        component: require('./views/refcolegios.vue').default,
+    },
+    {
+        path: "/spa/common/hiscolegios",
+        name: "common.hiscolegios",
+        component: require('./views/hiscolegios.vue').default,
+    },
+     {
+         path: "/spa/common/upsigh",
+         name: "common.upsigh",
+         component: require('./views/upsigh.vue').default,
+     },
+     // Agrupaciones de servicios
+     {
+         path: "/spa/common/agrupaciones",
+         name: "common.agrupaciones",
+         component: require('./views/agrupaciones.vue').default,
+     },
+     // Servicios TUA
+     {
+         path: "/spa/common/serviciostua",
+         name: "common.serviciostua",
+         component: require('./views/serviciostua.vue').default,
+     }
 
 ];

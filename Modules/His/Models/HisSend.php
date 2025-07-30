@@ -2,6 +2,7 @@
 
 namespace Modules\His\Models;
 
+use Modules\Common\Models\Empleado;
 use Modules\His\Http\Resources\HisResource;
 
 class HisSend extends HisAtencion
@@ -13,13 +14,13 @@ class HisSend extends HisAtencion
         $this->codigoEstablecimiento = (String) param('DATOS_GENERALES.CODIGO_ESTABL_HIS'); //*/"99990001";
     }
 
-    public function trama(){
+    public function trama($view = false){
         $data =  [
             'idEntidad' => $this->codigoEstablecimiento, //código de Ipress
             'fecEnvio'  => now()->format('Ymd'),
             'tipoEnvio' => "1",
-            'accion'    => "1",
-            'registro'  => [$this->registro()],
+            'accion'    => $this->Accion == "2" ? "2" :  "1",
+            'registro'  => [$this->registro($view)],
         ];
 
         return $data;
@@ -44,13 +45,13 @@ class HisSend extends HisAtencion
         return $trama;
     }
 
-    public function registro(){
+    public function registro($view){
         return [
             'idSecuencial'  => "1",
             'idExterno'     => (string) $this->Fgdiag,
             'idCita'        => $this->IdCitaMinsa,
             'paciente'      => $this->paciente(),
-            'personalRegistra'  => $this->personalRegistra(),
+            'personalRegistra'  => $view ? $this->personalRegistraViewTrama() : $this->personalRegistra(),
             'personalAtiende'   => $this->personalAtiende(),
             'cita'          => $this->cita(),
 
@@ -61,7 +62,7 @@ class HisSend extends HisAtencion
         
         $data = [
             'fecAtencion' => (string) $this->FechaIngreso->format('Ymd'),
-            'idUPS' => (string) optional($this->Servicio->Especialidad->UpsHis)->Codigo,
+            'idUPS' => (string) optional($this->Ups)->Codigo,
             "codRenipress" => param('DATOS_GENERALES.COD_RENIPRESS'),
             'idTurno' => (string) $this->Turno->Codigo,
             'idFinanciador' => (string )$this->IdFinanciamiento,
@@ -116,9 +117,27 @@ class HisSend extends HisAtencion
             'nombres' => (string) $this->PersonalAtiendeRegistra->EmpleadoRegistra->Nombres,
             'fecNacimiento' => (string) $this->PersonalAtiendeRegistra->EmpleadoRegistra->FechaNacimiento->format('Ymd'),
             'idGenero' => (string) $this->PersonalAtiendeRegistra->EmpleadoRegistra->TipoSexo->CodigoHis,
-            'idPais' => (string) $this->PersonalAtiendeRegistra->PaisReg->Codigo,
+            'idPais' => (string) optional($this->PersonalAtiendeRegistra->PaisReg)->Codigo,
             'idProfesion' => (string) str_pad($this->PersonalAtiendeRegistra->IdProfesionReg, 2, '0', STR_PAD_LEFT),
             'idCondicion' => (string) $this->PersonalAtiendeRegistra->IdCondicionReg, 
+            
+        ];
+        
+    }
+
+    public function personalRegistraViewTrama(){
+        $empleado = Empleado::with(['PaisProcedencia','TipoDocumento','CondicionEmpleado'])->find(auth()->id());
+        return [
+            'idTipoDoc' => (string) optional($empleado->TipoDocumento)->CodigoHIS,
+            'numeroDoc' => (string) $empleado->NroDocumento,
+            'apePaterno' => (string) $empleado->ApellidoPaterno,
+            'apeMaterno' => (string) $empleado->ApellidoMaterno,
+            'nombres' => (string) $empleado->Nombres,
+            'fecNacimiento' => (string) $empleado->FechaNacimiento->format('Ymd'),
+            'idGenero' => (string) optional($empleado->TipoSexo)->CodigoHis,
+            'idPais' => (string) optional($empleado->PaisProcedencia)->Codigo,
+            'idProfesion' => (string) str_pad(optional($empleado->TipoEmpleado)->TipoEmpleadoHIS, 2, '0', STR_PAD_LEFT),
+            'idCondicion' => (string) optional($empleado->CondicionEmpleado)->IdCondicionHis, 
             
         ];
         
@@ -178,6 +197,7 @@ class HisSend extends HisAtencion
 
         $data = $response['res']['data'][0] ?? null;
         $citaMinsa = $data['idCita'] ?? null;
+        $idPaquete = $response['res']['idPaquete'] ?? null;
         if($response['success'] /*&& $response['data']['estado']=='2'*/ && $citaMinsa ){ // estado 2 => migrado
 
             HisRespuesta::create([
@@ -189,13 +209,24 @@ class HisSend extends HisAtencion
                 'Fecha' => now(),
             ]);
 
-            if($action == HisRespuesta::ELIMINADO){
+            if($action == HisAtencion::ACCION_ELIMINAR){
+
                 $this->IdCitaMinsa = null;
                 $this->IdEstado = HisEstado::CERRADO;
-            }else{
+                $this->IdPaquete = null;
+
+            }else {
+
                 $this->IdCitaMinsa = $citaMinsa;
                 $this->IdEstado = HisEstado::ENVIADO;
+                $this->IdPaquete = $idPaquete;
+
             }
+
+            $this->FechaEnvio = now();
+            $this->IdUsuarioEnvio = userId();
+            $this->Accion = $action;
+
             $this->save();
             $response['His'] = new HisResource($this);
         }else{

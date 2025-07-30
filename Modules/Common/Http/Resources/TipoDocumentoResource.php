@@ -24,7 +24,7 @@ class TipoDocumentoResource extends JsonResource
             'CodigoDiabetes' => $this->CodigoDiabetes,
             'Codigo' => $this->Codigo,
             'CodigoPKC' => $this->CodigoPKC,
-
+            'CodigoSuSalud' => $this->CodigoSuSalud, // Nuevo campo opcional
         ];
     }
 }

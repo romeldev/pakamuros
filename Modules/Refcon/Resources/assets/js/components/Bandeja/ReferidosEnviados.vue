@@ -17,7 +17,7 @@
             <v-divider class="ma-0"></v-divider>
             <v-card-text class="pt-3">
                 <v-row dense>
-                    <v-col cols="12">
+                    <!--v-col cols="12">
                         <v-text-field dense outlined
                             :label="`Servicio de origen ${form.CodigoUpssOrigen? `(${form.CodigoUpssOrigen})`: ''}`"
                             v-model="form.UpssOrigenDescripcion"
@@ -27,7 +27,7 @@
                             :append-icon="'mdi-magnify'"
                             @click:append="openBuscarServicios('Origen')"
                         ></v-text-field>
-                    </v-col>
+                    </v-col-->
                     <v-col cols="12" sm="5">
                         <v-text-field dense outlined clearable
                             type="date"
@@ -110,8 +110,8 @@ export default {
                 UpssOrigenDescripcion: null,
                 CodigoUpsOrigen: null,
                 CodigoIpressOrigen: null,
-                FechaInicio: '2024-05-30',
-                FechaFin: '2024-07-31',
+                FechaInicio: this.$moment().subtract(30, 'days').format('YYYY-MM-DD'),
+                FechaFin: this.$moment().format('YYYY-MM-DD'),
 
             }),
 
@@ -120,7 +120,6 @@ export default {
             headers: [
                 { text: 'ID Referencia', value: 'IdReferencia', align: 'center' },
                 { text: 'N° Referencia', value: 'Numero', align: 'center' },
-                { text: 'Upss Origen', value: 'UpsOrigen' },
                 { text: 'Estado', value: 'Estado', align: 'center' },
                 { text: 'Fecha Observado', value: 'FechaObservacion', align: 'center' },
                 { text: 'Observación', value: 'Observacion' },

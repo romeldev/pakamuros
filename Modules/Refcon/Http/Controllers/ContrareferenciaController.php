@@ -2,7 +2,6 @@
 
 namespace Modules\Refcon\Http\Controllers;
 
-use App\Services\ServicioRefcon;
 use App\SIGH\Models\Common\Atencion;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -24,6 +23,7 @@ class ContrareferenciaController extends Controller
         $data = Contrareferencia::query()
             ->with([
                 'Atencion.Cuenta',
+                'Atencion.Paciente',
                 'IpressDestino',
                 'SolicitudPaciente',
                 'ResponsableSolicitud',
@@ -40,8 +40,8 @@ class ContrareferenciaController extends Controller
                 });
             })
             ->when($request->BuscarPor=='NumeroHistoria' && $request->BuscarTexto, function($query) use ($request){
-                $query->whereHas('SolicitudPaciente', function($query) use ($request){
-                    $query->where('NroDocumento', $request->BuscarTexto);
+                $query->whereHas('Atencion.Paciente', function($query) use ($request){
+                    $query->where('NroHistoria', $request->BuscarTexto);
                 });
             })
             ->when(trim($request->IdEstado)!=='', function($query) use ($request){

@@ -7,7 +7,7 @@ use Modules\Refcon\Models\RecibirCita;
 
 class RecibirCitaRequest extends FormRequest
 {   
-    public $cita;
+    public $atencion;
     /**
      * Determina si el usuario tiene autorización
      * @return bool
@@ -23,8 +23,9 @@ class RecibirCitaRequest extends FormRequest
      */
     public function rules()
     {   
-        $this->cita = RecibirCita::where('IdCuenta',$this->IdCuenta)->first();
+        
         $rules = [
+            'IdAtencion' => 'required|integer',
             'IdReferenciaOrigen' => 'required',
             'CodigoIpressOrigen' => 'required',
             'IdServicio' => 'required',
@@ -51,9 +52,12 @@ class RecibirCitaRequest extends FormRequest
         if( !$validator->fails() ) {
             $validator->after(function ($validator) {
 
-                if($this->cita) {
-                    $validator->errors()->add('IdCuenta', 'La cuenta ya fue registrada');
+                $citaRefcon = RecibirCita::where('IdReferencia', $this->IdReferenciaOrigen)->first();
+
+                if($citaRefcon){
+                    $validator->errors()->add('IdReferenciaOrigen', 'El IdReferencia ya fue enviada a refcon');
                 }
+
             });
         }
     }

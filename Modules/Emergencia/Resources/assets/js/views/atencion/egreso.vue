@@ -1,8 +1,13 @@
 <template>
-    <v-card outlined width="765" class="mx-auto">
+    <v-card outlined width="850" class="mx-auto">
         <v-card-title>
             <v-icon left>{{ icon }}</v-icon>
             <span>{{ trasladoHospi ? 'TRANSFERENCIA' : title }}</span>
+            <v-spacer></v-spacer>
+            <v-btn icon small title="Historial de reversiones" @click="$refs.HistoryReversionAlta.open(atencion.IdAtencion)">
+                <v-icon right>mdi-history</v-icon>
+            </v-btn>
+            
         </v-card-title>
             <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text class="pt-3">
@@ -70,7 +75,7 @@
                 <!-- IdDestino -->
                 <v-col cols="12" sm="6">
                     <v-autocomplete dense rows="2" outlined
-                        :items="meta.destinosAtencion"
+                        :items="destinosAtencion"
                         label="Destino"
                         v-model="form.IdDestino"
                         hide-details="auto"
@@ -112,6 +117,7 @@
                         hide-details="auto"
                         :error="form.errors.has('NroActaDef')"
                         :error-messages="form.errors.get('NroActaDef')"
+                        :disabled="!esDestinoMorgue"
                         :readonly="readonly || !registraAlta"
                     ></v-text-field>
                 </v-col>
@@ -219,13 +225,22 @@
             <v-btn class="success" :loading="saving" @click="onSave()" v-if="!readonly" :disabled="!registraAlta">{{ btn }}</v-btn>
             <v-btn class="error" :loading="saving" @click="onDelete()" v-else :disabled="!registraAlta">{{ btn }}</v-btn>
         </v-card-actions>
+        <RevertirAlta ref="RevertirAlta" />
+        <HistoryReversionAlta ref="HistoryReversionAlta" />
     </v-card>
 </template>
 
 <script>
 import { mapState, mapGetters } from 'vuex';
+import RevertirAlta from './components/RevertirAlta.vue';
+import HistoryReversionAlta from './components/HistoryReversionAlta.vue';
 
 export default {
+
+    components:{
+        RevertirAlta,
+        HistoryReversionAlta
+    },
 
     data() {
         return {
@@ -277,7 +292,7 @@ export default {
             //evoluciones: state => state.emergencia.atencion.evoluciones || [],
             alta: state => state.emergencia.atencion.alta,
             estanciaActual: state => state.emergencia.atencion.estanciaActual,
-            estanciasEmerH: state => state.emergencia.atencion.atencion.EmerHosp?.Estancias,
+            estanciasEmerH: state => state.emergencia.atencion.emerHospi?.Estancias
         }),
 
         ...mapGetters({
@@ -297,6 +312,10 @@ export default {
                 return this.form.IdTipo == 6 ? 'REVERTIR TRANSFERENCIA' : 'REVERTIR ALTA'
             }
             
+        },
+
+        destinosAtencion(){
+            return this.meta.destinosAtencion.filter(item => item.IdTipoServicio == this.estanciaActual.IdTipoServicio)
         },
          
         recibidoHospi(){
@@ -319,8 +338,11 @@ export default {
             return this.estanciaActual.IdTipoServicio === 3
         },
 
-        enfermedadActual(){
-
+        esDestinoMorgue(){
+            const destino =  this.destinosAtencion.find(item => item.value == this.form.IdDestino)
+            const esMorgue = destino?.Codigo.trim() == 'M'
+            if(!esMorgue) this.form.NroActaDef = null
+            return esMorgue
         }
 
     },
@@ -332,7 +354,7 @@ export default {
             handler(value) {
                 this.form.reset()
                 if(value) {
-                    console.log('actualiza alta form', value)
+                    //console.log('actualiza alta form', value)
                     this.form.fill(value)
                 }else {
                     // console.log('calcular los datos por defaul del alta')
@@ -416,7 +438,9 @@ export default {
                     message: "El Paciente ya fue recibido en Hospitalización"
                 });
             }
-            var comentario = prompt("Por favor, introduce un comentario para confirmar la operación:");
+            this.$refs.RevertirAlta.open(this.atencion.IdAtencion, this.evolucionActual.IdEvolucion)
+            /*var comentario = prompt("Por favor, introduce un comentario para confirmar la operación:");
+
             if(comentario===null) return
             if(comentario.trim()==='') {
                 this.$toast('error', 'Debe ingresar un comentario para revertir el alta')
@@ -434,7 +458,7 @@ export default {
                 this.$toast('error', 'Ocurrió un error al revertir el alta')
             } finally {
                 this.deleting = false
-            }
+            }*/
         },
 
         generatePapeleta() {

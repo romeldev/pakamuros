@@ -27,7 +27,7 @@ class TiposDocHIS extends Model
         return $builder->get()->transform(function ($item) {
             return [
                 'value' => $item->IdDocHis,
-                'text'  => $item->Codigo
+                'text'  => $item->Descripcion
             ];
         });
     }

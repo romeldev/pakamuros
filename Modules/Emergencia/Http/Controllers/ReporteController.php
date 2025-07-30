@@ -116,25 +116,42 @@ class ReporteController extends Controller
         $hastaFecha = Carbon::parse($request->hastaFecha);
 
         $triajes = Triaje::with([
-            'Atencion.Paciente',
+            'ingreso',
             'Ingreso.Usuario',
             'Ingreso.SisFiliacion',
             'Servicio',
             'Usuario',
+            'atencion',
             'TriajeDiagnosticos.Diagnostico',
             'TriajeDiagnosticos.SubclasificacionDx',
             'TriajeDiagnosticos.OrdenDx',
         ])
         ->where('FechaCreacion', '>=', $desdeFecha->format('d-m-Y H:i'))
         ->where('FechaCreacion', '<=', $hastaFecha->format('d-m-Y H:i'))
-        ->orderBy('FechaCreacion')
+        ->when($request->BuscarPor == 'ApellidosNombres' && $request->BuscarTexto, function($q) use ($request) {
+                $q->whereHas('ingreso', function($subQuery) use ($request) {
+                    $value = str_replace(' ', '', $request->BuscarTexto);
+                    $subQuery->whereRaw("REPLACE(CONCAT(ApellidoPaterno, ApellidoMaterno, Nombres), ' ', '') LIKE ?", ["%{$value}%"]);
+                });
+            })
+            ->when($request->BuscarPor == 'NroDocumento' && $request->BuscarTexto, function($q) use ($request) {
+                $q->whereHas('ingreso', function($subQuery) use ($request) {
+                    $subQuery->where('NroDocumento', 'like', '%' . $request->BuscarTexto . '%');
+                });
+            })
+            ->when($request->BuscarPor == 'NroCuenta' && $request->BuscarTexto, function($q) use ($request) {
+                $q->whereHas('atencion', function($subQuery) use ($request) {
+                    $subQuery->where('IdCuentaAtencion', 'like', '%' . $request->BuscarTexto . '%');
+                });
+            })
+        ->orderByDesc('FechaCreacion')
         ->get();
 
         if($request->format=='pdf'){
             $view = view('emergencia::reports.ingresos', ['triajes' => $triajes]);
             // return $view;
 
-            return Excel::download(new TriajeExport($view), 'triajes.xlsx');
+            return Excel::download(new TriajeExport($view), 'Triajes_Emergencia.xlsx');
 
         }else {
             return ReporteTriajeResource::collection($triajes);

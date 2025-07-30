@@ -14,17 +14,15 @@ class RefconService implements RefconServiceInterface
     private $username;
     private $password;
     private $url;
-
-    //private $urlContra = 'https://pidesalud.minsa.gob.pe/mcs-sihce-refcon/refcon/integracion/v1.0/contrareferencia/saveContrareferencia';   // PROD
-    //private $urlContra =                     'https://dservicios.minsa.gob.pe/mcs-servicios-refcon/servicio/v1.0.0/saveContrareferencia'; // DEMO    
+  
 
     public function __construct($real=true)
     {
         $this->real = $real;
-        $this->ipcliente = param('REFCON.IP_CLIENT'); //*/'190.119.93.164';
-        $this->username = param('REFCON.USERNAME'); //*/'USR_00004210';
-        $this->password = param('REFCON.PASSWORD'); //*/'demo@2025@';
-        $this->url = param('REFCON.URL_INTEGRA'); //*/'https://dservicios.minsa.gob.pe/mcs-servicios-refcon';
+        $this->ipcliente = param('REFCON.IP_CLIENT');
+        $this->username = param('REFCON.USERNAME');
+        $this->password = param('REFCON.PASSWORD');
+        $this->url = param('REFCON.URL_INTEGRA');
 
         if(!$this->real) $this->configFakeServices();
     }
@@ -50,7 +48,11 @@ class RefconService implements RefconServiceInterface
 	}
 
     public function consultaReferencia($data)
-    {
+    {   
+        // consultar a produccion 
+        #$this->url = 'https://servicios.minsa.gob.pe/mcs-servicios-refcon';
+        #$this->password = '';
+
         $slug = 'servicio/v1.0.0/consultaReferencia';
         $url = $this->url.'/'.$slug;
         $res = $this->http('post', $url, $data);
@@ -88,6 +90,14 @@ class RefconService implements RefconServiceInterface
         $slug = 'servicio/v1.0.0/recibirReferenciaPaciente';
         $url = $this->url.'/'.$slug;
         $res = $this->http('post', $url, $data);
+      
+        return $res;
+    }
+
+    public function consultarEstadoReferencia($codRenipressOrigen, $nroReferencia, $anio){
+        $slug = "servicio/v1.0.0/consultaEstadoReferencia/{$codRenipressOrigen}/{$nroReferencia}/{$anio}";
+        $url = $this->url.'/'.$slug;
+        $res = $this->http('post', $url, null);
       
         return $res;
     }

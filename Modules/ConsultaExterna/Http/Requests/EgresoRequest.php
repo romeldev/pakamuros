@@ -30,6 +30,7 @@ class EgresoRequest extends FormRequest
             // 'FechaHoraEgreso' => 'required|date|after:'. $atencion->FechaHoraIngreso->format('Y-m-d H:i'),
             'FechaHoraEgreso' => 'required|date',
             'IdDestinoAtencion' => 'required|integer',
+            'ProximaCita' => 'required_if:IdDestinoAtencion,60|nullable',
             'IdCondicionAlta' => 'required|integer',
         ];
 
@@ -44,6 +45,14 @@ class EgresoRequest extends FormRequest
         // }
 
         return $rules;
+    }
+
+    // Mensajes personalizados
+    public function messages()
+    {
+        return [
+            'ProximaCita.required_if' => 'La Fecha es obligatoria si es Citado a Consulta Externa',
+        ];
     }
 
     public function withValidator($validator)
@@ -61,7 +70,13 @@ class EgresoRequest extends FormRequest
                 }
                 // validar que la atencion tenga algun tipo de recurso consumido (medicamentos, apoyo_dx, solicitudes_procedimientos, solicitudes)
 
-
+                if($this->IdDestinoAtencion){
+                    $this->atencion->IdDestinoAtencion = $this->IdDestinoAtencion;
+                    if ($this->atencion->DestinoAtencion->Codigo == 'R' && ($this->atencion->RecetasServ->count() > 0 || $this->atencion->SolicitudesAnato->count() > 0)) {
+                        $validator->errors()->add('Diagnosticos', 'La atención con destino referencia no debe contener solicitudes');
+                    }
+                }
+                
             });
         }
     }

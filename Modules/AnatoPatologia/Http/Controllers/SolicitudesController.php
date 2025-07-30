@@ -23,20 +23,28 @@ class SolicitudesController extends Controller
 {
     public function index(Request $request)
     {
-        $data = Solicitudes::query()
-            // ->where('Estado', 0)
-            ->when($request->IdSolicitud, function ($query) use ($request) {
-                return $query->where('IdSolicitud', $request->IdSolicitud);
-            })
-            ->when(!$request->IdSolicitud && $request->IdAtencion, function ($query) use ($request) {
-                return $query->where('IdAtencion', $request->IdAtencion);
-            })
-            ->orderBy('Estado', 'asc')
-            ->paginate($request->itemsPerPage ?? 10);
+        $query = Solicitudes::query();
+
+        if ($request->IdSolicitud) {
+            $query->where('IdSolicitud', $request->IdSolicitud);
+        } else {
+            if ($request->has('IdEvolucion') && $request->IdEvolucion !== null) {
+                $query->where('IdAtencion', $request->IdAtencion)
+                    ->where(function ($q) use ($request) {
+                        $q->where('IdEvolucion', $request->IdEvolucion)
+                            ->orWhereNull('IdEvolucion');
+                    });
+            } else {
+                $query->where('IdAtencion', $request->IdAtencion);
+            }
+        }
+
+        $query->orderBy('Estado', 'asc');
+
+        $data = $query->paginate($request->itemsPerPage ?? 10);
 
         return SolicitudesResource::collection($data);
     }
-
 
     public function store(SolicitudesRequest $request)
     {
@@ -51,11 +59,12 @@ class SolicitudesController extends Controller
             $solicitud->IdBiopsiaPieza = $request->IdBiopsiaPieza;
             $solicitud->IdProcedimiento = $request->IdProcedimiento;
             $solicitud->IdDiagnostico = $request->IdDiagnostico;
+            $solicitud->IdEvolucion = $request->IdEvolucion;
             $solicitud->Cantidad = $request->Cantidad;
             $solicitud->Estado = $request->Estado;
             $solicitud->FechaRegistro = now()->format('Y-m-d H:i');
             $idServicio = $request->IdServicioIngreso;
-            if ($idServicio == 324) {
+            if ($idServicio == 1) {
                 $solicitud->IdUsuario = $request->IdUsuario;
             } else {
                 $solicitud->IdUsuario = auth()->id();
@@ -147,6 +156,7 @@ class SolicitudesController extends Controller
             $solicitude->IdBiopsiaPieza = $request->IdBiopsiaPieza;
             $solicitude->IdDiagnostico = $request->IdDiagnostico;
             $solicitude->Cantidad = $request->Cantidad;
+            $solicitude->IdEvolucion = $request->IdEvolucion;
             $solicitude->Estado = $request->Estado;
             $solicitude->save();
 
@@ -360,18 +370,27 @@ class SolicitudesController extends Controller
     }
     public function buscarPorCodigo(Request $request)
     {
-        // Obtén el código de barras desde la solicitud
         $codigo = $request->query('codigo');
+        $correlativo = $request->query('correlativo');
 
-        \Log::info('Código recibido:', ['codigo' => $codigo]); // Para depuración
+        \Log::info('Parámetros recibidos:', [
+            'codigo' => $codigo,
+            'correlativo' => $correlativo
+        ]);
 
-        if (empty($codigo)) {
-            return response()->json(['error' => 'El código no puede estar vacío'], 400);
+        if (empty($codigo) && empty($correlativo)) {
+            return response()->json(['error' => 'Debe proporcionar un código o correlativo'], 400);
         }
 
-        $solicitud = DB::table('sigh.dbo.AnatoSolicitudes')
-            ->where('CodigoMuestra', $codigo)
-            ->first();
+        $query = DB::table('sigh.dbo.AnatoSolicitudes');
+
+        if ($codigo) {
+            $query->where('CodigoMuestra', $codigo);
+        } elseif ($correlativo) {
+            $query->where('Correlativo', $correlativo);
+        }
+
+        $solicitud = $query->first();
 
         if ($solicitud) {
             return response()->json($solicitud);

@@ -14,15 +14,18 @@ class Doc extends BaseModel
 
     const HISTORIA_CE = 'HISTORIA_CE';
 
-    const RECETA_MEDICAMENTOS = 'RECETA_MEDICAMENTOS';
-    const RECETA_INDICACIONES = 'RECETA_INDICACIONES';
-    const CONTRAREFERENCIA = 'CONTRAREFERENCIA';
-    const REFERENCIA = 'REFERENCIA';
-    const SOLICITUD_SOP       = 'SOLICITUD_SOP';
-    const SOLICITUD_HOSP      = 'SOLICITUD_HOSP';
+    const RECETA_MEDICAMENTOS     = 'RECETA_MEDICAMENTOS';
+    const RECETA_INDICACIONES     = 'RECETA_INDICACIONES';
+    const CONTRAREFERENCIA        = 'CONTRAREFERENCIA';
+    const REFERENCIA              = 'REFERENCIA';
+    const SOLICITUD_SOP           = 'SOLICITUD_SOP';
+    const SOLICITUD_HOSP          = 'SOLICITUD_HOSP';
 
-    const SOLICITUD_ANATO      = 'SOLICITUD_ANATO';
-    const INFORME_ANATO      = 'INFORME_ANATO';
+    const SOLICITUD_ANATO         = 'SOLICITUD_ANATO';
+    const INFORME_ANATO           = 'INFORME_ANATO';
+    const REPORTE_TOPICO          = 'REPORTE_TOPICO';
+
+    const HOJA_HIS      = 'HOJA_HIS';
 
     protected $fillable = [
         'TipoReporte',

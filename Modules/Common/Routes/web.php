@@ -101,6 +101,23 @@ Route::prefix('common')->group(function() {
     Route::apiResource('/ups','UpsDepartamentoHospitalController')
     ->parameters(['ups' => 'UpsDepartamentoHospital']);
 
+    Route::apiResource('/gestioncamas','GestionCamasController')
+    ->parameters(['gestioncamas' => 'gestioncama']);
+    Route::get('/camas-por-servicio', 'GestionCamasController@camasPorServicio');
+    Route::post('/gestioncamas/generarCorte', 'GestionCamasController@generarCorte');
+    Route::apiResource('/cortecama','CorteCamaController')
+    ->parameters(['cortecama' => 'cortecama']);
+    Route::get('cortecama/excel/{cortecama}/generar-excel', 'CorteCamaController@excel');
+    Route::get('cortecama/pdf/{cortecama}/generar-pdf', 'CorteCamaController@generarPdf');
+
+    Route::get('/camas-detalle/{idServicio}', 'GestionCamasController@detalleCamasPorServicio');
+    Route::get('/histmovimientos', 'GestionCamasController@historialMovimientos');
+    Route::get('/gestioncamas/{id}/movimientos', 'GestionCamasController@historialDetallado');
+
+
+    Route::apiResource('/camasprestamo','GestionCamasPrestamoController')
+    ->parameters(['camasprestamo' => 'camasprestamo']);
+
     Route::apiResource('/departamento','DepartamentoHospitalController')
     ->parameters(['departamento' => 'UpsDepartamentoHospital']);
 
@@ -177,6 +194,9 @@ Route::prefix('common')->group(function() {
     Route::apiResource('/tipocargo','TipoCargoController')
     ->parameters(['tipocargo' => 'tipocargo']);
 
+    Route::apiResource('/tipocama','TipoCamaController')
+    ->parameters(['tipocama' => 'tipocama']);
+
     Route::apiResource('/tipodocumento','TipoDocumentoController')
     ->parameters(['tipodocumento' => 'tipodocumento']);
 
@@ -219,5 +239,22 @@ Route::prefix('common')->group(function() {
 
     Route::post('ws/chat', 'ChatController@store')->middleware('auth');
 
+    // Nuevos Modulos
+    Route::apiResource('/upssalud','UpsSaludController')
+    ->parameters(['upssalud' => 'upssalud']);
 
+    Route::apiResource('/refcolegios','RefColegiosController')
+    ->parameters(['refcolegio', 'refcolegio']);
+
+    Route::apiResource('/hiscolegios','HisColegiosController')
+    ->parameters(['hiscolegio', 'hiscolegio']);
+
+    Route::apiResource('/upsigh','UpsSighController')
+    ->parameters(['upsigh', 'upsigh']);
+
+    Route::apiResource('/agrupaciones','AgrupacionesController')
+    ->parameters(['agrupacione' => 'agrupacione']);
+
+    Route::apiResource('/serviciostua','ServicioTuaController')
+        ->parameters(['serviciostua' => 'serviciostua']);
 });

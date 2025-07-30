@@ -1,7 +1,7 @@
 <template>
     <v-dialog
         v-model="dialog"
-        scrollable width="900"
+        scrollable width="950"
         persistent
         :fullscreen="$vuetify.breakpoint.smAndDown"
     >
@@ -100,8 +100,8 @@
                                     <h5><b>{{ servicio.Nombre }} ({{ servicio.Camas.length }} camas)</b></h5>
                                     </v-expansion-panel-header>
                                     <v-expansion-panel-content>
-                                        <div class="pr-3 pb-3" style="max-height: 470px; overflow-y: auto;">
-                                        <v-row>
+                                        <div class="pr-2 pb-2" style="max-height: 480px; overflow-y: auto;">
+                                        <v-row dense>
                                             <v-col cols="12" sm="6" md="4" v-for="(cama, j) in servicio.Camas" :key="j">
                                             <Cama 
                                                 :cama="cama"
@@ -125,6 +125,8 @@
             @submited="handleSeleccionarPaciente"
             :tiposServicios="meta.tiposServicios"
             :servicios="meta.servicios"
+            :conOxi="meta.conOxigeno"
+            :conVenti="meta.conVentilador"
         />
     </v-dialog>
 </template>
@@ -176,6 +178,8 @@ export default {
                 estados: [],
                 servicios: [],
                 tiposServicios: [],
+                conOxigeno: [],
+                conVentilador: []
             },
             loadedMeta: false,
             loadingMeta: false,
@@ -215,12 +219,14 @@ export default {
 
         _serviciosYCamas() {
             // let IdServicios = this.items.flatMap(cama => [cama.IdServicioPropietario, cama.IdServicioActual]);
-            let IdServicios = this.items.flatMap(cama => cama.IdServicioPropietario);
+            //let IdServicios = this.items.flatMap(cama => cama.IdServicioPropietario);
+            let IdServicios = this.items.flatMap(cama => cama.IdServicioActual);
 
             let servicios = [...new Set(IdServicios)].map(IdServicio => {
                 let servicio =  this.meta.servicios.find(x => x.IdServicio === IdServicio)
                 if(servicio) {
-                    let camas = this.items.filter(cama => cama.IdServicioPropietario === IdServicio)
+                    //let camas = this.items.filter(cama => cama.IdServicioPropietario === IdServicio)
+                    let camas = this.items.filter(cama => cama.IdServicioActual === IdServicio)
                     servicio.Camas = camas
                     return servicio
                 }else {

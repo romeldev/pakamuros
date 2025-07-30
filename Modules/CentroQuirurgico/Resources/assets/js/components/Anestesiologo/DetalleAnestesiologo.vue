@@ -1,5 +1,5 @@
 <template>
-    <v-dialog v-model="dialog" width="1200" scrollable persistent :fullscreen="$vuetify.breakpoint.xsOnly">
+    <v-dialog v-model="dialog" width="1000" scrollable persistent :fullscreen="$vuetify.breakpoint.xsOnly">
         <v-card :loading="loading">
             <v-card-title>
                 <v-icon left v-if="icon">{{ icon }}</v-icon>
@@ -11,262 +11,200 @@
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-            <v-card-text>
+
+            <v-card-text class="pt-3">
                 <v-row>
-
                     <v-col cols="12">
-                        <v-row align="center">
-                            <v-card-text class="pt-3 pa-0">
+                        <v-tabs v-model="tab" class="pa-0 custom-tabs" background-color="#f0e47a">
+                            <v-tab class="custom-tab" active-class="active-tab">
+                                <span class="text-body-2 font-weight-bold">Fechas</span>
+                            </v-tab>
+                            <v-tab class="custom-tab" active-class="active-tab">
+                                <span class="text-body-2 font-weight-bold">Profesionales de la Salud</span>
+                            </v-tab>
+                            <v-tab class="custom-tab" active-class="active-tab">
+                                <span class="text-body-2 font-weight-bold">Diagnósticos/Cirugías</span>
+                            </v-tab>
+                        </v-tabs>
 
-                                <v-col cols="12" sm="12">
-                                    <v-tabs v-model="tab" background-color="#fff7b1" dark class="pa-0">
-                                        <!-- Tab 1:  -->
-                                        <v-tab>
-                                            <div class="d-flex align-center">
-                                                <span class="text-body-2 font-weight-bold"
-                                                    style="color: black;">Fechas</span>
-                                            </div>
-                                        </v-tab>
-                                        <v-tab>
-                                            <div class="d-flex align-center">
-                                                <span class="text-body-2 font-weight-bold"
-                                                    style="color: black;">Profesionales de la Salud</span>
-                                            </div>
-                                        </v-tab>
-                                        <v-tab>
-                                            <div class="d-flex align-center">
-                                                <span class="text-body-2 font-weight-bold"
-                                                    style="color: black;">Diagnósticos/Cirugías</span>
-                                            </div>
-                                        </v-tab>
-                                    </v-tabs>
-                                </v-col>
-                                <!-- Contenido de las pestañas -->
-                                <v-tabs-items v-model="tab">
-                                    <!-- Contenido Tab 2: Fecha de Anestesiologia -->
-                                    <v-tab-item>
-                                        <v-card-text>
-                                            <v-row dense>
-                                                <v-col cols="12 " class="pt-0">
-                                                    <v-row align="center" class="pa-4 " elevation="2">
-                                                        <!-- Anestesia - Inicio -->
-                                                        <v-col cols="12" sm="6">
-                                                            <v-text-field dense outlined type="datetime-local"
-                                                                label="Anestesia - Inicio"
-                                                                v-model="form.InicioAnestesia" 
-                                                                @change="enableInicioCirugia"
-                                                                :error="form.errors.has('InicioAnestesia')"
-                                                                :error-messages="form.errors.get('InicioAnestesia')"></v-text-field>
-                                                        </v-col>
+                        <v-tabs-items v-model="tab">
+                            <!-- Tab 1: Fechas -->
+                            <v-tab-item>
+                                <v-card-text>
+                                    <v-row dense class="pa-4">
+                                        <v-col cols="12" sm="6" >
+                                            <v-text-field dense outlined type="datetime-local"
+                                                label="Anestesia - Inicio" v-model="form.InicioAnestesia"
+                                                @change="enableInicioCirugia"
+                                                :error="form.errors.has('InicioAnestesia')"
+                                                :error-messages="form.errors.get('InicioAnestesia')" :readonly="readonly"  />
+                                        </v-col>
+                                        <v-col cols="12" sm="6">
+                                            <v-text-field dense outlined type="datetime-local" label="Cirugía - Inicio"
+                                                v-model="form.InicioCirugia" :error="form.errors.has('InicioCirugia')"
+                                                :error-messages="form.errors.get('InicioCirugia')" :readonly="readonly" />
+                                        </v-col>
+                                        <v-col cols="12" sm="6">
+                                            <v-text-field dense outlined type="datetime-local" label="Cirugía - Fin"
+                                                v-model="form.FinCirugia" :error="form.errors.has('FinCirugia')"
+                                                :error-messages="form.errors.get('FinCirugia')" :readonly="readonly" />
+                                        </v-col>
+                                        <v-col cols="12" sm="6">
+                                            <v-text-field dense outlined type="datetime-local" label="Anestesia - Fin"
+                                                v-model="form.FinAnestesia" :error="form.errors.has('FinAnestesia')"
+                                                :error-messages="form.errors.get('FinAnestesia')"  :readonly="readonly"/>
+                                        </v-col>
+                                        <v-col cols="12" class="text-right mt-4" v-if="!readMode">
+                                            <v-btn class="flash" color="primary"
+                                                @click="addRegSanitario('fechas')">Guardar</v-btn>
+                                        </v-col>
+                                    </v-row>
+                                </v-card-text>
+                            </v-tab-item>
 
-                                                        <!-- Cirugía - Inicio -->
-                                                        <v-col cols="12" sm="6">
-                                                            <v-text-field dense outlined type="datetime-local"
-                                                                label="Cirugía - Inicio" v-model="form.InicioCirugia"
-                                                                hide-details="auto"
-                                                                :error="form.errors.has('InicioCirugia')"
-                                                                :error-messages="form.errors.get('InicioCirugia')"
-                                                                 :disabled="true"></v-text-field>
-                                                        </v-col>
+                            <!-- Tab 2: Profesionales -->
+                            <v-tab-item>
+                                <v-card-text>
+                                    <v-row dense>
+                                        <v-col cols="12" sm="6">
+                                            <Cirujanos :form="form" :IdCuenta="atencion.IdCuenta"
+                                                :IdProgramacion="atencion.IdProgramacion" :Cirujanos="form.Cirujanos"
+                                                formKey="Cirujanos" />
+                                            <div class="red--text text-caption ml-3" v-if="form.errors.has('Cirujanos')"
+                                                v-html="form.errors.get('Cirujanos')"></div>
+                                        </v-col>
+                                        <v-col cols="12" sm="6">
+                                            <Anestesiologos :form="form" :IdCuenta="atencion.IdCuenta"
+                                                formKey="Anestesiologos" :readonly="readonly" />
+                                            <div class="red--text text-caption ml-3"
+                                                v-if="form.errors.has('Anestesiologos')"
+                                                v-html="form.errors.get('Anestesiologos')"  ></div>
+                                        </v-col>
+                                        <v-col cols="12" sm="6">
+                                            <Enfermeras :form="form" :IdCuenta="atencion.IdCuenta"
+                                                :IdProgramacion="atencion.IdProgramacion" :Enfermeras="form.Enfermeras"
+                                                formKey="Enfermeras" />
+                                            <div class="red--text text-caption ml-3"
+                                                v-if="form.errors.has('Enfermeras')"
+                                                v-html="form.errors.get('Enfermeras')"></div>
+                                        </v-col>
+                                        <v-col cols="12" sm="6">
+                                            <Tecnicos :form="form" :IdCuenta="atencion.IdCuenta"
+                                                :IdProgramacion="atencion.IdProgramacion" :Tecnicos="form.Tecnicos"
+                                                formKey="Tecnicos" />
+                                            <div class="red--text text-caption ml-3" v-if="form.errors.has('Tecnicos')"
+                                                v-html="form.errors.get('Tecnicos')"></div>
+                                        </v-col>
+                                        <v-col cols="12" class="text-right mt-4" v-if="!readMode" >
+                                            <v-btn class="flash" color="primary"  
+                                                @click="addRegSanitario('profesionales')">Guardar</v-btn>
+                                        </v-col>
+                                    </v-row>
+                                </v-card-text>
+                            </v-tab-item>
 
-                                                        <!-- Cirugía - Fin -->
-                                                          <v-col cols="12" sm="6">
-                                                            <v-text-field dense outlined type="datetime-local"
-                                                                label="Cirugía - Fin" v-model="form.FinCirugia"
-                                                                hide-details="auto"
-                                                                :error="form.errors.has('FinCirugia')"
-                                                                :error-messages="form.errors.get('FinCirugia')"
-                                                                 :disabled="true"></v-text-field>
-                                                        </v-col>
+                            <!-- Tab 3: Diagnósticos y Cirugías -->
+                            <v-tab-item>
+                                <v-card-text>
+                                    <v-row dense>
+                                        <v-col cols="12" sm="12">
+                                            <v-alert color="#BFE3CE" variant="tonal" icon="mdi-doctor">
+                                                DIAGNÓSTICOS Y PROCEDIMIENTOS REGISTRADOS POR CIRUJANO
+                                            </v-alert>
+                                        </v-col>
+                                        <v-col cols="12" sm="6">
+                                            <DiagnosticosC :form="form" :IdCuenta="atencion.IdCuenta"
+                                                :IdProgramacion="atencion.IdProgramacion"
+                                                :DiagnosticosCirujanos="form.DiagnosticosCirujanos"
+                                                formKey="DiagnosticosC" />
+                                            <div class="red--text text-caption ml-3"
+                                                v-if="form.errors.has('DiagnosticosC')"
+                                                v-html="form.errors.get('DiagnosticosC')"></div>
+                                        </v-col>
+                                        <v-col cols="12" sm="6">
+                                            <ProcedimientosC :form="form" :IdCuenta="atencion.IdCuenta"
+                                                :IdProgramacion="atencion.IdProgramacion"
+                                                :ProcedimientosCirujanos="form.ProcedimientosCirujanos"
+                                                formKey="ProcedimientosC" />
+                                            <div class="red--text text-caption ml-3"
+                                                v-if="form.errors.has('ProcedimientosC')"
+                                                v-html="form.errors.get('ProcedimientosC')"></div>
+                                        </v-col>
+                                        <v-col cols="12" sm="12">
+                                            <v-alert color="#f0e47a" variant="tonal" icon="mdi-doctor">
+                                                DIAGNÓSTICOS Y PROCEDIMIENTOS REGISTRADOS POR ANESTESIÓLOGO
+                                            </v-alert>
+                                        </v-col>
+                                        <v-col cols="12">
+                                            <Diagnosticos :form="form" formKey="Diagnosticos" :readonly="readonly" />
+                                            <div class="red--text text-caption ml-3"
+                                                v-if="form.errors.has('Diagnosticos')"
+                                                v-html="form.errors.get('Diagnosticos')"  ></div>
+                                        </v-col>
+                                        <v-col cols="12">
+                                            <Procedimientos :form="form" formKey="Procedimientos" :readonly="readonly" />
+                                            <div class="red--text text-caption ml-3"
+                                                v-if="form.errors.has('Procedimientos')"
+                                                v-html="form.errors.get('Procedimientos')" ></div>
+                                        </v-col>
+                                        <v-col cols="12">
+                                            <v-select dense outlined :items="tiposAnestesia" label="Anestesia aplicada" hide-details="auto"
+                                                v-model="form.IdTipoAnestesiaAplicada"
+                                                :error="form.errors.has('IdTipoAnestesiaAplicada')"
+                                                :error-messages="form.errors.get('IdTipoAnestesiaAplicada')" 
+                                                 class="custom-textarea" :readonly="readonly" />
+                                        </v-col>
+                                        <v-col cols="12" sm="6">
+                                            <v-textarea dense outlined rows="2" label="Inducción" hide-details="auto"
+                                                v-model="form.Induccion" :error="form.errors.has('Induccion')"
+                                                :error-messages="form.errors.get('Induccion')"
+                                                class="custom-textarea" :readonly="readonly" />
+                                        </v-col>
+                                        <v-col cols="12" sm="6">
+                                            <v-textarea dense outlined rows="2" label="Mantenimiento" hide-details="auto"
+                                                v-model="form.Mantenimiento" :error="form.errors.has('Mantenimiento')"
+                                                :error-messages="form.errors.get('Mantenimiento')"
+                                                class="custom-textarea"  :readonly="readonly"/>
+                                        </v-col>
+                                        <v-col cols="12" sm="6">
+                                            <v-textarea dense outlined rows="2" label="Indicaciones" hide-details="auto"
+                                                v-model="form.Indicaciones" :error="form.errors.has('Indicaciones')"
+                                                :error-messages="form.errors.get('Indicaciones')"
+                                                class="custom-textarea" :readonly="readonly" />
+                                        </v-col>
+                                        <v-col cols="12" sm="6">
+                                            <v-textarea dense outlined rows="2" label="Recuperación post anestésica" hide-details="auto"
+                                                v-model="form.RecuperacionPostAnestesica"
+                                                :error="form.errors.has('RecuperacionPostAnestesica')"
+                                                :error-messages="form.errors.get('RecuperacionPostAnestesica')" 
+                                                class="custom-textarea" :readonly="readonly"/>
+                                        </v-col>
+                                        <v-col cols="12" sm="12">
+                                            <v-textarea dense outlined rows="2" label="Condiciones al abandonar SOP" hide-details="auto"
+                                                v-model="form.CondicionAbandonarSop"
+                                                :error="form.errors.has('CondicionAbandonarSop')"
+                                                :error-messages="form.errors.get('CondicionAbandonarSop')"
+                                                class="custom-textarea" :readonly="readonly" />
+                                        </v-col>
+                                        <v-col cols="12" sm="12"  v-if="!readMode">
+                                            <Estancia :IdAtencion="atencion.IdAtencion" ref="Estancia" />
+                                        </v-col>
+                                        <v-col cols="12" class="text-right mt-4" v-if="!readMode">
+                                            <v-btn class="flash" color="primary"
+                                                @click="addRegSanitario('datos')" >Guardar</v-btn> </v-col>
 
-                                                        <!-- Anestesia - Fin -->
-                                                        <v-col cols="12" sm="6">
-                                                            <v-text-field dense outlined type="datetime-local"
-                                                                label="Anestesia - Fin" v-model="form.FinAnestesia"
-                                                                :error="form.errors.has('FinAnestesia')"
-                                                                :error-messages="form.errors.get('FinAnestesia')"></v-text-field>
-                                                        </v-col>
-
-                                                    </v-row>
-                                                    <v-row justify="end" class="mt-4">
-                                                        <div class="d-flex justify-end">
-                                                            <v-btn class="flash" color="primary"
-                                                                @click="addRegSanitario('fechas')">Guardar</v-btn>
-                                                        </div>
-                                                    </v-row>
-                                                </v-col>
-                                            </v-row>
-                                        </v-card-text>
-                                    </v-tab-item>
-                                    <v-tab-item>
-                                        <v-card-text>
-                                            <v-row dense>
-                                                <v-col cols="12 " class="pt-0">
-                                                    <v-row>
-                                                        <v-col cols="12" sm="6">
-                                                            <Cirujanos :form="form" :IdCuenta="atencion.IdCuenta"
-                                                                :IdProgramacion="atencion.IdProgramacion"
-                                                                :Cirujanos="form.Cirujanos" formKey="Cirujanos" />
-                                                            <div class="red--text text-caption ml-3"
-                                                                v-if="form.errors.has('Cirujanos')"
-                                                                v-html="form.errors.get('Cirujanos')">
-                                                            </div>
-                                                        </v-col>
-                                                        <v-col cols="12" sm="6" class="pt-0">
-                                                            <Anestesiologos :form="form" :IdCuenta="atencion.IdCuenta"
-                                                                formKey="Anestesiologos" />
-                                                            <div class="red--text text-caption ml-3"
-                                                                v-if="form.errors.has('Anestesiologos')"
-                                                                v-html="form.errors.get('Anestesiologos')">
-                                                            </div>
-                                                        </v-col>
-                                                        <v-col cols="12" sm="6">
-                                                            <Enfermeras :form="form" :IdCuenta="atencion.IdCuenta"
-                                                                :IdProgramacion="atencion.IdProgramacion"
-                                                                :Enfermeras="form.Enfermeras" formKey="Enfermeras" />
-                                                            <div class="red--text text-caption ml-3"
-                                                                v-if="form.errors.has('Enfermeras')"
-                                                                v-html="form.errors.get('Enfermeras')">
-                                                            </div>
-                                                        </v-col>
-                                                        <v-col cols="12" sm="6">
-                                                            <Tecnicos :form="form" :IdCuenta="atencion.IdCuenta"
-                                                                :IdProgramacion="atencion.IdProgramacion"
-                                                                :Tecnicos="form.Tecnicos" formKey="Tecnicos" />
-                                                            <div class="red--text text-caption ml-3"
-                                                                v-if="form.errors.has('Tecnicos')"
-                                                                v-html="form.errors.get('Tecnicos')">
-                                                            </div>
-                                                        </v-col>
-                                                    </v-row>
-                                                    <v-row justify="end" class="mt-4">
-                                                        <div class="d-flex justify-end">
-                                                            <v-btn class="flash" color="primary"
-                                                                @click="addRegSanitario('profesionales')">Guardar</v-btn>
-                                                        </div>
-                                                    </v-row>
-                                                </v-col>
-                                            </v-row>
-                                        </v-card-text>
-                                    </v-tab-item>
-                                    <v-tab-item>
-                                        <v-card-text>
-                                            <v-row dense>
-                                                <v-col cols="12 " class="pt-0">
-                                                    <v-row>
-                                                        <v-col cols="12" sm="6">
-                                                            <Diagnosticos :form="form" :IdCuenta="atencion.IdCuenta"
-                                                                :IdProgramacion="atencion.IdProgramacion"
-                                                                :DiagnosticosCirujanos="form.DiagnosticosCirujanos"
-                                                                formKey="Diagnosticos" />
-                                                            <div class="red--text text-caption ml-3"
-                                                                v-if="form.errors.has('Diagnosticos')"
-                                                                v-html="form.errors.get('Diagnosticos')">
-                                                            </div>
-                                                        </v-col>
-                                                        <v-col cols="12" sm="6">
-                                                            <Procedimientos :form="form" :IdCuenta="atencion.IdCuenta"
-                                                                :IdProgramacion="atencion.IdProgramacion"
-                                                                :ProcedimientosCirujanos="form.ProcedimientosCirujanos"
-                                                                formKey="Diagnosticos" />
-                                                            <div class="red--text text-caption ml-3"
-                                                                v-if="form.errors.has('Procedimientos')"
-                                                                v-html="form.errors.get('Procedimientos')">
-                                                            </div>
-                                                        </v-col>
-                                                        <v-col cols="12">
-                                                            <v-select dense outlined :items="tiposAnestesia"
-                                                                label="Anestesia aplicada"
-                                                                v-model="form.IdTipoAnestesiaAplicada"
-                                                                hide-details="auto"
-                                                                :error="form.errors.has('IdTipoAnestesiaAplicada')"
-                                                                :error-messages="form.errors.get('IdTipoAnestesiaAplicada')"></v-select>
-                                                        </v-col>
-                                                        <v-col cols="12" sm="6">
-                                                            <v-textarea dense outlined rows="2" label="Inducción"
-                                                                v-model="form.Induccion" hide-details="auto"
-                                                                :error="form.errors.has('Induccion')"
-                                                                :error-messages="form.errors.get('Induccion')"></v-textarea>
-                                                        </v-col>
-                                                        <v-col cols="12" sm="6">
-                                                            <v-textarea dense outlined rows="2" label="Mantenimiento"
-                                                                v-model="form.Mantenimiento" hide-details="auto"
-                                                                :error="form.errors.has('Mantenimiento')"
-                                                                :error-messages="form.errors.get('Mantenimiento')"></v-textarea>
-                                                        </v-col>
-                                                        <v-col cols="12" sm="6">
-                                                            <v-textarea dense outlined rows="2" label="Indicaciones"
-                                                                v-model="form.Indicaciones" hide-details="auto"
-                                                                :error="form.errors.has('Indicaciones')"
-                                                                :error-messages="form.errors.get('Indicaciones')"></v-textarea>
-                                                        </v-col>
-                                                        <v-col cols="12" sm="6">
-                                                            <v-textarea dense outlined rows="2"
-                                                                label="Recuperación post anestésica"
-                                                                v-model="form.RecuperacionPostAnestesica"
-                                                                hide-details="auto"
-                                                                :error="form.errors.has('RecuperacionPostAnestesica')"
-                                                                :error-messages="form.errors.get('RecuperacionPostAnestesica')"></v-textarea>
-                                                        </v-col>
-                                                        <v-col cols="12" sm="6">
-                                                            <v-textarea dense outlined rows="2"
-                                                                label="Condiciones al abandonar SOP"
-                                                                v-model="form.CondicionAbandonarSop" hide-details="auto"
-                                                                :error="form.errors.has('CondicionAbandonarSop')"
-                                                                :error-messages="form.errors.get('CondicionAbandonarSop')"></v-textarea>
-                                                        </v-col>
-                                                        <!-- <v-col cols="12" sm="3">
-                                                            <v-select dense outlined :items="destinosPaciente"
-                                                                label="Destino del paciente"
-                                                                v-model="form.IdDestinoPaciente" hide-details="auto"
-                                                                :error="form.errors.has('IdDestinoPaciente')"
-                                                                :error-messages="form.errors.get('IdDestinoPaciente')"
-                                                                @change="() => {
-                                                                    form.IdServicioDestino = null
-                                                                    form.OtroDestinoPaciente = null
-                                                                }"></v-select>
-                                                            <v-col cols="12">
-                                                            </v-col>
-                                                        </v-col> -->
-                                                        <v-col cols="12" sm="6">
-                                                            <Estancia :IdAtencion="atencion.IdAtencion"
-                                                                ref="Estancia" />
-                                                        </v-col>
-                                                    </v-row>
-                                                    <v-row justify="end" class="mt-4">
-                                                        <div class="d-flex justify-end">
-                                                            <v-btn class="flash" color="primary"
-                                                                @click="addRegSanitario('datos')">Guardar</v-btn>
-                                                        </div>
-                                                        <!-- <v-btn color="green" dark @click="goReport(form)"
-                                                            v-if="form.IdReporteAnestesiologo">
-                                                            Documento
-                                                        </v-btn> -->
-                                                    </v-row>
-                                                </v-col>
-                                            </v-row>
-                                        </v-card-text>
-                                    </v-tab-item>
-                                </v-tabs-items>
-                            </v-card-text>
-                        </v-row>
+                                    </v-row>
+                                </v-card-text>
+                            </v-tab-item>
+                        </v-tabs-items>
                     </v-col>
                 </v-row>
-                <v-row>
-                </v-row>
             </v-card-text>
+
             <v-card-actions>
                 <v-spacer></v-spacer>
-                <!-- <v-btn color="success" @click="onUpdate()" :loading="saving"
-                    v-if="form.IdReporteAnestesiologo">Actualizar</v-btn>  -->
-                <!-- <v-btn color="primary" dark @click="onSave()" :loading="saving"
-                    v-if="!form.IdReporteAnestesiologo">Guardar</v-btn>  -->
-
                 <v-btn color="error" @click="onSubmit()" v-if="action == 'delete'" :loading="saving"
                     :disabled="loadingForm">Eliminar</v-btn>
-                <!-- <v-btn color="success" @click="onUpdate()" v-if="action == 'edit'" :loading="saving"
-                    :disabled="loadingForm">Actualizar</v-btn> -->
-
             </v-card-actions>
         </v-card>
     </v-dialog>
@@ -280,7 +218,9 @@ import Anestesiologos from '../ReporteAnestesiologo/Anestesiologo.vue'
 import Enfermeras from '../ReporteAnestesiologo/Enfermeros.vue'
 import Tecnicos from '../ReporteAnestesiologo//TecEnfermeros.vue'
 import Diagnosticos from '../ReporteAnestesiologo/Diagnosticos.vue'
+import DiagnosticosC from '../ReporteAnestesiologo/DiagnosticosC.vue'
 import Procedimientos from '../ReporteAnestesiologo/Procedimientos.vue'
+import ProcedimientosC from '../ReporteAnestesiologo/ProcedimientosC.vue'
 import Derivacion from '@moduleEmer/components/Estancia/Index.vue'
 //import Estancia from './EstanciaForm.vue'
 import Estancia from '../Estancia/Index.vue'
@@ -313,7 +253,9 @@ export default {
         Enfermeras,
         Tecnicos,
         Diagnosticos,
+        DiagnosticosC,
         Procedimientos,
+        ProcedimientosC,
         Estancia,
         Derivacion
         //  NotaIngreso,
@@ -349,6 +291,8 @@ export default {
                 IdDestinoPaciente: null,
                 IdServicioDestino: null,
                 OtroDestinoPaciente: null,
+                idFuenteFinanciamiento: null,
+
 
 
                 InicioAnestesia: null,
@@ -360,7 +304,9 @@ export default {
                 Cirujanos: [],
                 Anestesiologos: [],
                 Procedimientos: [],
+                ProcedimientosC: [],
                 Diagnosticos: [],
+                DiagnosticosC: [],
                 DiagnosticosCirujanos: [],
 
             }),
@@ -384,6 +330,9 @@ export default {
 
         }
     },
+    mounted() {
+  console.log('🔍 readMode recibido:', this.readMode)
+},
     computed: {
         ...mapState({
             reporteAnestesiologo: state => state.cqx.atencion.reporteAnestesiologo,
@@ -409,34 +358,34 @@ export default {
     },
 
     methods: {
-            async obtenerUltimaFecha() {
-            // console.log('Obteniendo última fecha...');
+        // async obtenerUltimaFecha() {
+        //     // console.log('Obteniendo última fecha...');
 
 
-            try {
-                const response = await axios.get('/cqx/ultima-fecha-anestesiologo');
-                let registro = response.data.data;
-                if (registro) {
-                    const itemTmp = {
-                  
-                        InicioCirugia: this.$moment(registro.InicioCirugia).isValid()
-                            ? this.$moment(registro.InicioCirugia).format('YYYY-MM-DDTHH:mm')
-                            : null,
-                        FinCirugia: this.$moment(registro.FinCirugia).isValid()
-                            ? this.$moment(registro.FinCirugia).format('YYYY-MM-DDTHH:mm')
-                            : null,
-                    };
-                    this.form.InicioCirugia = itemTmp.InicioCirugia;
-                    this.form.FinCirugia = itemTmp.FinCirugia;
-                    //  console.log('Fechas asignadas:', itemTmp);
-                } else {
-                    this.$toast.error('No se encontró registro válido');
-                }
-            } catch (error) {
-                this.$toast.error('Hubo un error al obtener la última fecha');
-                console.error(error);
-            }
-        },
+        //     try {
+        //         const response = await axios.get('/cqx/ultima-fecha-anestesiologo');
+        //         let registro = response.data.data;
+        //         if (registro) {
+        //             const itemTmp = {
+
+        //                 InicioCirugia: this.$moment(registro.InicioCirugia).isValid()
+        //                     ? this.$moment(registro.InicioCirugia).format('YYYY-MM-DDTHH:mm')
+        //                     : null,
+        //                 FinCirugia: this.$moment(registro.FinCirugia).isValid()
+        //                     ? this.$moment(registro.FinCirugia).format('YYYY-MM-DDTHH:mm')
+        //                     : null,
+        //             };
+        //             this.form.InicioCirugia = itemTmp.InicioCirugia;
+        //             this.form.FinCirugia = itemTmp.FinCirugia;
+        //             //  console.log('Fechas asignadas:', itemTmp);
+        //         } else {
+        //             this.$toast.error('No se encontró registro válido');
+        //         }
+        //     } catch (error) {
+        //         this.$toast.error('Hubo un error al obtener la última fecha');
+        //         console.error(error);
+        //     }
+        // },
         goReport(item) {
             console.log('Item recibido en goReport:', item); // Aquí inspeccionas el objeto completo
 
@@ -459,7 +408,7 @@ export default {
                 'Indicaciones',
                 'RecuperacionPostAnestesica',
                 'CondicionAbandonarSop',
-               // 'IdDestinoPaciente',
+                // 'IdDestinoPaciente',
                 'DiagnosticosCirujanos',
                 'ProcedimientosCirujanos',
                 'Cirujanos',
@@ -502,8 +451,8 @@ export default {
         async saveFechas() {
             const data = {
                 InicioAnestesia: this.form.InicioAnestesia,
-                // InicioCirugia: this.form.InicioCirugia,
-                // FinCirugia: this.form.FinCirugia,
+                InicioCirugia: this.form.InicioCirugia,
+                FinCirugia: this.form.FinCirugia,
                 FinAnestesia: this.form.FinAnestesia,
                 IdReporteAnestesiologo: this.form.IdReporteAnestesiologo
             };
@@ -559,12 +508,14 @@ export default {
         async saveDatos() {
             const data = {
                 IdTipoAnestesiaAplicada: this.form.IdTipoAnestesiaAplicada,
+                Procedimientos: this.form.Procedimientos,
+                Diagnosticos: this.form.Diagnosticos,
                 Induccion: this.form.Induccion,
                 Mantenimiento: this.form.Mantenimiento,
                 Indicaciones: this.form.Indicaciones,
                 RecuperacionPostAnestesica: this.form.RecuperacionPostAnestesica,
                 CondicionAbandonarSop: this.form.CondicionAbandonarSop,
-             //   IdDestinoPaciente: this.form.IdDestinoPaciente,
+                //   IdDestinoPaciente: this.form.IdDestinoPaciente,
                 IdReporteAnestesiologo: this.form.IdReporteAnestesiologo
             };
             try {
@@ -612,7 +563,7 @@ export default {
             this.dialog = true
             this.action = action
             if (action === 'edit') {
-                  this.obtenerUltimaFecha()
+                //this.obtenerUltimaFecha()
             }
             const itemTmp = { ...item };
             itemTmp.InicioAnestesia = this.$moment(itemTmp.InicioAnestesia).isValid()
@@ -622,8 +573,15 @@ export default {
             itemTmp.FinAnestesia = this.$moment(itemTmp.FinAnestesia).isValid()
                 ? this.$moment(itemTmp.FinAnestesia).format('YYYY-MM-DDTHH:mm')
                 : null;
+            itemTmp.InicioCirugia = this.$moment(itemTmp.InicioCirugia).isValid()
+                ? this.$moment(itemTmp.InicioCirugia).format('YYYY-MM-DDTHH:mm')
+                : null;
 
-          
+            itemTmp.FinCirugia = this.$moment(itemTmp.FinCirugia).isValid()
+                ? this.$moment(itemTmp.FinCirugia).format('YYYY-MM-DDTHH:mm')
+                : null;
+
+
             Object.assign(this.form, itemTmp);
             this.formProgramacion = JSON.parse(JSON.stringify(this.form))
 
@@ -640,8 +598,8 @@ export default {
                 const datos = {
                     InicioAnestesia: this.form.InicioAnestesia,
                     FinAnestesia: this.form.FinAnestesia,
-                    // InicioCirugia: this.form.InicioCirugia,
-                    // FinCirugia: this.form.FinCirugia
+                    InicioCirugia: this.form.InicioCirugia,
+                    FinCirugia: this.form.FinCirugia
                 };
                 localStorage.setItem('datosCirugia', JSON.stringify(datos));
                 this.$toast('success', 'Reporte anestesiólogo Registrados!')
@@ -662,8 +620,8 @@ export default {
                 const datos = {
                     InicioAnestesia: this.form.InicioAnestesia,
                     FinAnestesia: this.form.FinAnestesia,
-                    // InicioCirugia: this.form.InicioCirugia,
-                    // FinCirugia: this.form.FinCirugia
+                    InicioCirugia: this.form.InicioCirugia,
+                    FinCirugia: this.form.FinCirugia
                 };
                 localStorage.setItem('datosCirugia', JSON.stringify(datos));
 
@@ -747,5 +705,42 @@ export default {
 
 .big-icon-button .v-icon {
     font-size: 36px;
+}
+
+/* Estilo base para todas las pestañas */
+
+
+.custom-tabs .v-tabs-slider {
+    background-color: #f0e47a !important;
+    /* Color de la línea activa */
+    border-bottom-color: transparent;
+}
+
+.custom-tab {
+    color: black !important;
+    /* Color de texto normal */
+    border-bottom-color: transparent;
+}
+
+.active-tab {
+    background-color: white !important;
+    /* Fondo del tab activo */
+    color: black !important;
+    /* Color del texto activo */
+    border-bottom-color: transparent;
+}
+
+.v-tab.v-tab--active {
+    color: black !important;
+    background-color: white !important;
+    /* opcional */
+    border-bottom-color: transparent;
+}
+.custom-textarea {
+    background-color: white;
+    border-radius: 4px;
+    border: 1px solid #BDBDBD;
+
+
 }
 </style>

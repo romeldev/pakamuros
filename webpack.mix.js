@@ -31,6 +31,7 @@ mix.webpackConfig({
             '@moduleCaja': path.resolve(__dirname, 'Modules/Caja/Resources/assets/js'),
             '@moduleFarm': path.resolve(__dirname, 'Modules/Farmacia/Resources/assets/js'),
             '@moduleEnfermeria': path.resolve(__dirname, 'Modules/Enfermeria/Resources/assets/js'),
+            '@moduleObstetricia': path.resolve(__dirname, 'Modules/Obstetricia/Resources/assets/js'),
             '@moduleCommon': path.resolve(__dirname, 'Modules/Common/Resources/assets/js'),
             '@moduleSIS': path.resolve(__dirname, 'Modules/SISPRO/Resources/assets/js'),
             '@moduleReh': path.resolve(__dirname, 'Modules/Rehabilitacion/Resources/assets/js'),

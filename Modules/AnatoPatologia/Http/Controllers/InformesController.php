@@ -21,15 +21,9 @@ class InformesController extends Controller
                 'informeMacro', // Cargar informeMacro si existe
             ])
             ->where('EstadoPro', 1)
-            // ->whereHas('solicitudes.solicitudAnato', function ($query) {
-            //     $query->where('IdTipoSolicitud', '!=', 3); // Excluir IdTipoSolicitud = 3
-            // })
             ->when($request->IdInforme, function ($query) use ($request) {
                 return $query->where('IdInforme', $request->IdInforme); // Corregido
             })
-            // ->when(!$request->IdSolicitud && $request->IdAtencion, function ($query) use ($request) {
-            //     return $query->where('IdAtencion', $request->IdAtencion);
-            // })
             ->when($request->IdAtencion, function ($query) use ($request) {
                 // Filtra los informes que pertenecen a las solicitudes de la atención especificada
                 return $query->whereHas('solicitudes', function ($subQuery) use ($request) {
@@ -118,11 +112,6 @@ class InformesController extends Controller
                     $informe->informeMacro->delete();
                 }
             }
-
-            // $informe->update(['EstadoPro' => 0]);
-            // // Cambiar el estado de la solicitud asociada a 0 (pendiente)
-            // $informe->solicitudes->Estado = 0; // Cambiar el estado a 0 (pendiente)
-            // $informe->solicitudes->save();
 
             DB::connection('sigh')->commit();
 

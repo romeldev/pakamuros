@@ -21,12 +21,6 @@
                 <v-icon left>mdi-calendar-outline</v-icon>
                 Consultar Periodo
             </v-btn>
-            <!-- <v-btn small color="primary" rounded class="ml-3"
-                @click="$refs.SeleccionarAtencion.open()"
-            >
-                <v-icon left>mdi-plus</v-icon>
-                Nuevo
-            </v-btn> -->
 
         </v-card-title>
         <v-divider class="ma-0"></v-divider>
@@ -146,10 +140,16 @@
                         hide-default-footer
                         :loading="loading"
                         class="elevation-2 rounded mb-2 mt-2"
-                    >
+                    >   
+                        <template v-slot:[`item.Cuenta`]="{ item }" >
+                            {{ item.Cuenta }}
+                            <v-icon color="firma" v-if="item.Doc.IsSigned">mdi-seal-variant</v-icon>
+                        </template>
+
                         <template v-slot:[`item.FechaIngreso`]="{ item }" >
                             {{ item.FechaIngreso | moment('DD/MM/YYYY HH:mm') }}
                         </template>
+
                         <template v-slot:[`item.FechaCrea`]="{ item }" >
                             {{ item.FechaCrea | moment('DD/MM/YYYY HH:mm') }}
                         </template>
@@ -195,7 +195,7 @@
                                         </v-list-item-title>
                                     </v-list-item>
 
-                                    <v-list-item @click="clickCrud('delete', item, index)" v-if="auditorEliminar && !(item.Estado.Id == estadoEnviado || item.IdCitaMinsa)">
+                                    <v-list-item @click="clickCrud('delete', item, index)" v-if="auditorEliminar && !(item.Estado.Id == estadoEnviado || item.IdCitaMinsa) && !item.Doc.IsSigned">
                                         <v-list-item-title class="error--text">
                                             <v-icon small class="error--text" left>mdi-delete</v-icon>
                                             Eliminar
@@ -209,12 +209,12 @@
                                         </v-list-item-title>
                                     </v-list-item>
 
-                                    <!--v-list-item @click="clickCrud('update-send', item, index)" v-if="auditorEliminar && item.Estado.Id == estadoEnviado && item.IdCitaMinsa">
-                                        <v-list-item-title>
-                                            <v-icon left>mdi mdi-folder-edit</v-icon>
-                                            Modificar Envío a His
+                                    <v-list-item @click="clickCrud('update-send', item, index)" v-if="auditorEliminar && item.Estado.Id == estadoEnviado && item.IdCitaMinsa">
+                                        <v-list-item-title class="success--text">
+                                            <v-icon small left class="success--text">mdi mdi-folder-edit</v-icon>
+                                            Actualizar Envío a HISMINSA
                                         </v-list-item-title>
-                                    </v-list-item-->
+                                    </v-list-item>
 
                                 </v-list>
                             </v-menu>
@@ -284,7 +284,6 @@ export default {
                 FechaInicio: null,
                 FechaFin: this.$moment().format('YYYY-MM-DD'),
                 IdEstado: null,
-                FormatoManual: 0,
                 IdServicio: null,
                 IdMedico: null,
                 IdTipoServicio: null,
@@ -293,14 +292,15 @@ export default {
             }),
 
             headers: [
-                { text: 'ID', value: 'Id', align: 'center' },
+                //{ text: 'ID', value: 'Id', align: 'center' },
+                { text: 'N° Cuenta', value: 'Cuenta', align: 'center' },
                 { text: 'Fecha Atención', value: 'FechaIngreso', align: 'center' },
                 { text: 'Consultorio', value: 'Servicio' },
                 { text: 'Asegurado', value: 'Paciente' },
                 { text: 'F. Creación', value: 'FechaCrea', align: 'center' },
                 //{ text: 'Digitador', value: 'UsuarioCrea' },
                 { text: 'Usuario Atiende', value: 'Atiende' },
-                { text: 'N° Cuenta', value: 'Cuenta', align: 'center' },
+                
                 { text: 'ID Cita Minsa', value: 'IdCitaMinsa', align: 'center'},
                 { text: 'Estado', value: 'Estado', align: 'center' },
                 { text: 'Acciones', value: 'actions', width: 100, align: 'center' },
@@ -452,8 +452,8 @@ export default {
 
         sendConfirm(item){
             const message = `¿Está seguro de realizar el envío a HISMINSA?`
-                this.$store.dispatch("SHOW_CONFIRM", {
-                    title: "",
+                this.$store.dispatch("DIALOG_CONFIRM", {
+                    title: "Envío a HISMINSA",
                     message: message,
                     callback: () => {
                         this.send(item)

@@ -4,11 +4,20 @@
             <v-icon left :size="20">{{icon}}</v-icon>
             {{ title }}
             <v-btn class="ml-2" color="info" dark rounded x-small 
+                v-if="auditorModificar"
                 @click="$refs.ActividadForm.open({})"
                 :disabled="readonly"
                 >
                 <v-icon small>mdi-plus</v-icon>
                 &nbsp;Nueva
+            </v-btn>
+            <v-btn class="ml-2" x-small icon
+                :loading="loadedActiviades"
+                :disabled="readonly"   
+                @click="getDataAtencion(form?.IdAtencion)">
+                <v-icon color="primary" small>
+                    mdi-sync
+                </v-icon>
             </v-btn>
         </v-card-subtitle>
 
@@ -30,13 +39,18 @@
                 <template v-slot:[`item.TipoItem`]="{ item, index }" >
                     <input
                         v-model="item.TipoItem"
-                        :readonly="true"
+                        :readMode="true"
                         :class="{
                             'input-cell': true,
                             'input-invalid': form.errors.has(`Actividades.${index}.TipoItem`)
                         }"
                     >
                     </input>
+                </template>
+
+                <template v-slot:[`item.TipoDx`]="{ item, index }" >
+                    {{ item.TipoDx }}
+                    <error-message class="ml-2" :message="form.errors.get(`Actividades.${index}.TipoDx`)"></error-message>
                 </template>
 
                 <template v-slot:[`item.Lab1`]="{ item, index }" >
@@ -66,7 +80,7 @@
 
             <error-message :message="form.errors.get('Diagnosticos')" class="ml-2" />
             <br>
-            <ActividadesEliminar ref="actividadEliminar" :meta="meta" :form="form"/>
+            <!--ActividadesEliminar ref="actividadEliminar" :meta="meta" :form="form"/-->
         </v-card-text>
         <ActividadForm ref="ActividadForm" :IdHis="form.Id" @selected="selected" :meta="meta" :tiposDx="tiposDx" />
 
@@ -76,12 +90,12 @@
 <script>
 import ActividadForm from '../Common/ActividadForm.vue';
 import { mapState } from 'vuex'
-import ActividadesEliminar from './ActividadesEliminar.vue';
+//import ActividadesEliminar from './ActividadesEliminar.vue';
 export default {
 
     components:{
         ActividadForm,
-        ActividadesEliminar
+        //ActividadesEliminar
     },
 
     props: {
@@ -115,6 +129,7 @@ export default {
                 TiposActividad: []
             },
             LAB_NUMERIC: 999999,
+            loadedActiviades: false,
         }
     },
 
@@ -135,6 +150,10 @@ export default {
                 }
                     
             })
+        },
+
+        auditorModificar(){
+            return this.$canItem('HisAuditor', 'Modificar')
         },
 
     },
@@ -161,7 +180,7 @@ export default {
         },
 
         selected(data){
-
+            
             const actividad = this.items.find(item => item.Codigo === data.Codigo)
             if(actividad) {
                 this.$toast('warning', `La actividad ${actividad.Descripcion} ya esta agregada.`)
@@ -207,6 +226,24 @@ export default {
             } finally {
                 this.loadingMeta = false
                 this.loadedMeta = false
+            }
+        },
+
+        async getDataAtencion(idAtencion){
+            try{
+                this.loadedActiviades = true
+                const params = {
+                    'idAtencion' : idAtencion
+                };
+                const { data } = await this.form.get("/his/atencion",{ params })
+                if (data) {
+                    this.form.Actividades =  data.data.Actividades
+                }
+                this.$toast('info','Se revirtieron los cambios')
+            }catch (error) {
+                this.$toast("error", error.message);
+            } finally {
+                this.loadedActiviades = false
             }
         },
     }

@@ -14,6 +14,9 @@
         :return-object="returnObject"
         :readonly="readonly"
         :clearable="clearable"
+        :menu-props="{
+            maxWidth: '820px',   // Ancho mínimo del menú
+        }"
     >
         <template #append>
             <v-icon>mdi-magnify</v-icon>

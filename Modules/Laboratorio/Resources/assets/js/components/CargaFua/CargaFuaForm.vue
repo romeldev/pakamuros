@@ -5,149 +5,148 @@
                 <v-icon left v-if="icon">{{ icon }}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
-                <v-btn icon @click="close()">
+                <v-btn fab dark x-small color="error" @click="close()">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
+            <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text class="pt-3">
-                <v-row class="pt-3">
-                    <v-col class="flex" md="6">
+                <v-row>
+                    <v-col cols="4" sm="4">
                         <v-text-field dense outlined
                             type="search"
-                            label="Codigo"
+                            label="ID"
                             v-model="form.IdExamenPlantilla"
                             hide-details
                             readonly
                            >
                         </v-text-field>
                     </v-col>
-                    <v-col class="flex" md="6">
+                    <v-col cols="8" sm="8">
                         <v-text-field dense outlined
                             type="search"
-                            label="Codigo"
+                            label="Código"
                             v-model="form.codigo"
                             hide-details
                             readonly
                            >
                         </v-text-field>
                     </v-col>
-                    <v-col class="flex" md="12">
-                        <v-text-field  dense outlined
-                            type="search"
+                    <v-col cols="12">
+                        <v-textarea auto-grow dense outlined
+                            type="search" rows="2"
                             label="Examen"
                             v-model="form.Descripcion"
                             hide-details
                             readonly
                            >
-                        </v-text-field>
+                        </v-textarea>
                     </v-col>
-                </v-row>
-                <v-divider></v-divider>
-                <v-row>
-                    <v-col class="d-flex" cols="6" md="6">
-                        <v-autocomplete :loading="loading" :items="meta.pruebaOptions" label="Selecciona Prueba" hide-details="auto"
-                        v-model="form.IdPruebaPlantilla" dense outlined clearable :error="form.errors.has('IdPruebaPlantilla')"
-                        :error-messages="form.errors.get('IdPruebaPlantilla')" >
-                        </v-autocomplete>
-                    </v-col>
-                    <v-col class="d-flex" cols="6" md="6">
-                        <v-text-field
-                            dense outlined clearable
-                            :loading="loading"
-                            type="number"
-                            v-model="form.OrdenFua"
-                            label="Orden Fua"
-                            hide-details="auto"
-                            min="0"
-                            :error="form.errors.has('OrdenFua')"
-                            :error-messages="form.errors.get('OrdenFua')"
-                        >
-                        </v-text-field>
-                    </v-col>
-                    <v-col class="d-flex" cols="6" md="6">
-                        <v-checkbox dense outlined clearable
-                            :loading="loading"
-                            v-model="form.MuestraResultado"
-                            hide-details="auto"
-                            label="Muestra Resultado"
-                            :error="form.errors.has('MuestraResultado')"
-                            :error-messages="form.errors.get('MuestraResultado')" >
-                        </v-checkbox>
-                    </v-col>
-                    <v-col class="d-flex" cols="6" md="3">
-                        <v-checkbox dense outlined clearable
-                            :loading="loading"
-                            v-model="form.Estado"
-                            hide-details="auto"
-                            label="Estado"
-                            :error="form.errors.has('Estado')"
-                            :error-messages="form.errors.get('Estado')" >
-                        </v-checkbox>
-                    </v-col>
-                    <v-col class="d-flex" cols="6" md="3">
-                        <v-btn dense outlined
-                            rounded
-                            :loading="saving"
-                            :disabled="loadingForm"
-                            hide-details="auto"
-                            color="primary"
-                            @click="onSubmit('create',null)"
-                            >Agregar
-                        </v-btn>
-                    </v-col>
-                </v-row>
-                <v-divider></v-divider>
-                <v-data-table
-                    :headers="headers"
-                    :items="_items"
-                    :loading="loading"
-                    disable-sort
-                    disable-filtering
-                    hide-default-footer
-                    :items-per-page="itemsPerPage"
-                    mobile-breakpoint="0"
-                >
+                    </v-row>
+                    <v-divider class="mt-4 mb-4"></v-divider>
+                    <v-row dense>
+                                <v-col cols="12" sm="6">
+                                    <v-autocomplete :loading="loading" :items="meta.pruebaOptions" label="Selecciona Prueba" hide-details="auto"
+                                    v-model="form.IdPruebaPlantilla" dense outlined clearable :error="form.errors.has('IdPruebaPlantilla')"
+                                    :error-messages="form.errors.get('IdPruebaPlantilla')" >
+                                    </v-autocomplete>
+                                </v-col>
+                                <v-col cols="6" sm="6">
+                                    <v-text-field
+                                        dense outlined clearable
+                                        :loading="loading"
+                                        type="number"
+                                        v-model="form.OrdenFua"
+                                        label="Orden Fua"
+                                        hide-details="auto"
+                                        min="0"
+                                        :error="form.errors.has('OrdenFua')"
+                                        :error-messages="form.errors.get('OrdenFua')"
+                                    >
+                                    </v-text-field>
+                                </v-col>
+                                <v-col cols="6" sm="6">
+                                    <v-checkbox dense outlined clearable
+                                        :loading="loading"
+                                        v-model="form.MuestraResultado"
+                                        hide-details="auto" class="custom-checkbox mt-0"
+                                        label="Muestra Resultado"
+                                        :error="form.errors.has('MuestraResultado')"
+                                        :error-messages="form.errors.get('MuestraResultado')" >
+                                    </v-checkbox>
+                                </v-col>
+                                <v-col cols="auto">
+                                    <v-checkbox dense outlined clearable
+                                        :loading="loading"
+                                        v-model="form.Estado"
+                                        hide-details="auto"
+                                        label="Estado" class="custom-checkbox mt-0"
+                                        :error="form.errors.has('Estado')"
+                                        :error-messages="form.errors.get('Estado')" >
+                                    </v-checkbox>
+                                </v-col>
+                                <v-col cols="auto">
+                                    <v-btn dense small style="width: 28px; height: 28px;" 
+                                        fab color="primary" dark
+                                        :loading="saving" class="ml-2"
+                                        :disabled="loadingForm"
+                                        hide-details="auto"
+                                        @click="onSubmit('create',null)"
+                                        >
+                                        <v-icon>mdi-plus</v-icon>
+                                    </v-btn>
+                                </v-col>
+                                <v-col cols="12" class="mt-2 mb-2">
+                                    <v-data-table
+                                        :headers="headers"
+                                        :items="_items"
+                                        :loading="loading"
+                                        disable-sort dense
+                                        disable-filtering
+                                        hide-default-footer
+                                        class="elevation-2 rounded"
+                                        :items-per-page="itemsPerPage"
+                                    >
 
-                    <template v-slot:[`item.MuestraResultado`]="{item}" >
-                        <template >
-                            <v-icon :color="item.MuestraResultado ? 'success' : 'red'">
-                                {{ item.MuestraResultado ? 'mdi-check' : 'mdi-cancel' }}
-                            </v-icon>
-                        </template>
-                    </template>
+                                        <template v-slot:[`item.MuestraResultado`]="{item}" >
+                                            <template >
+                                                <v-icon :color="item.MuestraResultado ? 'success' : 'red'">
+                                                    {{ item.MuestraResultado ? 'mdi-check' : 'mdi-cancel' }}
+                                                </v-icon>
+                                            </template>
+                                        </template>
 
-                    <template v-slot:[`item.Estado`]="{item}" >
-                        <template v-if="item.Estado">
-                            <v-icon :color="item.Estado ? 'success' : 'danger'">mdi-check</v-icon>
-                        </template>
-                    </template>
-                    <template v-slot:[`item.actions`]="{item}" >
-                        <v-btn small icon>
-                            <v-icon @click="onSubmit('delete',item)" small>mdi-delete-outline</v-icon>
-                        </v-btn>
-                    </template>
-                </v-data-table>
+                                        <template v-slot:[`item.Estado`]="{item}" >
+                                            <template v-if="item.Estado">
+                                                <v-icon :color="item.Estado ? 'success' : 'danger'">mdi-check</v-icon>
+                                            </template>
+                                        </template>
+                                        <template v-slot:[`item.actions`]="{item}" >
+                                            <v-btn small dark icon>
+                                                <v-icon @click="onSubmit('delete',item)" color="error" small>mdi-delete</v-icon>
+                                            </v-btn>
+                                        </template>
+                                    </v-data-table>
+                                </v-col>
+                                <v-col cols="12" sm="3" md="3">
+                                    <v-select dense outlined
+                                        v-model="itemsPerPage"
+                                        :items="[10, 25, 50, 100]"
+                                        label="Ítems por página"
+                                        hide-details="auto"
+                                        @change="getData()"
+                                    ></v-select>
+                                </v-col>
+                                <v-col cols="12" sm="9" md="9">
+                                    <v-pagination class="mx-auto"
+                                        v-model="page"
+                                        :length="pageCount"
+                                        total-visible="7"
+                                        @input="getData(false)"
+                                    ></v-pagination>
+                                </v-col>
+                </v-row>
             </v-card-text>
-            <v-card-actions>
-            <div style="width: 180px">
-                <v-select
-                dense
-                outlined
-                v-model="itemsPerPage"
-                :items="[10, 25, 50, 100]"
-                label="Registros por pagina"
-                hide-details="auto"
-                @change="getData()"
-                ></v-select>
-            </div>
-            <v-pagination
-                class="mx-auto"
-                v-model="page"
-                :length="pageCount"
-                total-visible="10"
-                @input="getData()"
-            ></v-pagination>
-        </v-card-actions>
         </v-card>
     </v-dialog>
 
@@ -158,7 +157,7 @@ export default {
     data() {
         return {
             icon: "mdi-cogs",
-            title: "Gestión - carga FUA",
+            title: "GESTÓN CARGA FUA",
             dialog: false,
             saving: false,
             loading: false,
@@ -180,13 +179,13 @@ export default {
                 pruebaOptions:[],
             },
             headers:[
-                { text: "ID", value: "IdCargaFua" },
+                { text: "ID", value: "IdCargaFua", align: "center" },
                 { text: "Examen", value: "ExamenPlantilla.Descripcion" },
                 { text: "Prueba", value: "PruebaPlantilla.Descripcion" },
-                { text: "Orden", value: "OrdenFua" },
-                { text: "Muestra Resultado", value: "MuestraResultado" },
-                { text: "Estado", value: "Estado" },
-                { text: "Operaciones", value: "actions", width: 100, align: "center" },
+                { text: "Orden", value: "OrdenFua", align: "center" },
+                { text: "Muestra Resultado", value: "MuestraResultado", align: "center" },
+                { text: "Estado", value: "Estado", align: "center" },
+                { text: "Acciones", value: "actions", width: 100, align: "center" },
             ],
             items: [],
             page: 1,
@@ -305,3 +304,8 @@ export default {
     },
 };
 </script>
+<style scoped>
+  .custom-checkbox >>> .v-label {
+      margin-bottom: 0 !important;
+  }
+</style>

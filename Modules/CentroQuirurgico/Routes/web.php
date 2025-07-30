@@ -21,6 +21,7 @@ use Modules\CentroQuirurgico\Http\Controllers\InstrumentoEnfermeriaController;
 
 Route::prefix('cqx')->group(function () {
     Route::get('common', 'CommonController@index');
+      Route::get('fuente-financiamiento', 'ReporteAnestesiologoController@serviciosReporteAnestesiologo');
 
     Route::prefix('sop')->group(function () {
 
@@ -32,6 +33,7 @@ Route::prefix('cqx')->group(function () {
             Route::put('solicitudes/{id}/estado', 'SOPSolicitudController@updateStatus');
             Route::post('motivo/{id}/agregar-motivo', 'SOPSolicitudController@agregarMotivo');
             Route::get('tiposolicitud',  'SOPSolicitudController@tipo');
+          
 
           //  Route::post('actualizar_motivo/{id}', 'SOPSolicitudController@updatemotivo');
         //  Route::post('/atenciones/{atencion}/agregar-motivo', 'SOPSolicitudController@agregarMotivo');
@@ -137,6 +139,8 @@ Route::prefix('cqx')->group(function () {
     Route::post('guardar-profesionalescirujanos', 'ReporteCirujanoController@profesionales');
     Route::post('guardar-datoscirujano', 'ReporteCirujanoController@datosCirujano');
     Route::post('guardar-fechas-cirujano', 'ReporteCirujanoController@guardarfechas');
+     Route::get('historial-reporte/{atencion}/historial', 'ReporteCirujanoController@historial');
+
 
 
     

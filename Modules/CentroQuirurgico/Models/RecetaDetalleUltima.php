@@ -53,7 +53,11 @@ class RecetaDetalleUltima extends ModelBase {
         return $this->belongsTo(RecetaVia::class, 'IdVia', 'IdViaAdministracion')->withDefault();
     }
     
-    public function detallesDosis()
+    // public function detallesDosis()
+    // {
+    //     return $this->hasMany(DetalleDosis::class, 'idRecetaDetalleUlima', 'id');
+    // }
+        public function detallesDosis()
     {
         return $this->hasMany(DetalleDosis::class, 'idRecetaDetalleUlima', 'id');
     }

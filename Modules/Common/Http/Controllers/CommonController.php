@@ -81,6 +81,7 @@ use App\Models\Farmacia\FactCatalogoBienesInsumos;
 use Modules\Common\Models\UpsDepartamentoHospital;
 use Modules\Facturacion\Models\TipoFinanciamiento;
 use App\Models\Configuracion\FactCatalogoServicios;
+use App\Models\Servicio as AppModelsServicio;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use Modules\Facturacion\Models\PartidaPresupuestal;
 use Modules\Common\Models\Servicio as ModelsServicio;
@@ -113,6 +114,8 @@ use App\SIGH\Models\Maestra\EstadoCama;
 use App\SIGH\Models\Maestra\TipoCama;
 use Modules\Almacen\Models\Producto;
 use Modules\Common\Models\CajaCaja;
+use Modules\Common\Models\CamasConOxigeno;
+use Modules\Common\Models\CamasConVentilador;
 use Modules\Common\Models\Consultorio as VConsultorio;
 use Modules\Common\Models\TipoComprobante as ModelsTipoComprobante;
 
@@ -121,6 +124,7 @@ use Modules\Common\Models\Empleado;
 use Modules\Common\Models\FactCatalogoPaquete;
 use Modules\Common\Models\RegimenLaboral;
 use Modules\Common\Models\RptIndicador;
+use Modules\Common\Models\ServicioC;
 use Modules\Common\Models\TipoRecetaAtencion;
 use Modules\Common\Models\TiposDocHIS;
 use Modules\Common\Models\TiposDocSIS;
@@ -132,8 +136,14 @@ use Modules\Refcon\Models\Maestro\Profesion as ProfesionRefcon;
 use Modules\Refcon\Models\TipoDocumento as ModelsTipoDocumento;
 
 use Modules\Common\Models\UpsHis;
+use Modules\Enfermeria\Models\EstadoCama as ModelsEstadoCama;
+use Modules\Enfermeria\Models\TipoCama as ModelsTipoCama;
+use Modules\Enfermeria\Models\TipoCondicionOcupacion;
+use Modules\His\Models\HisCondicion;
 use Modules\His\Models\HisFinanciador;
 use Modules\His\Models\HisTipoActividad;
+use Modules\Refcon\Models\Maestro\Documento;
+use Modules\Common\Models\Agrupacion as ServicioGrupo;
 
 // use Modules\ConsultaExterna\Http\Resources\AtencionShowResource;
 
@@ -148,6 +158,15 @@ class CommonController extends Controller
         } catch (\Exception $e) {
             return response()->json($e->getMessage(), 500);
         }
+    }
+
+    private function getMetaGrupoServiciosTuaForm(Request $request)
+    {
+        // Obtener y formatear los grupos de servicios, ordenados por Nombre
+        $data['GrupoServiciosTua'] = ServicioGrupo::orderBy('Nombre')->displaySelect();
+
+        // Devolver los datos en formato JSON
+        return response()->json(['data' => $data]);
     }
 
     private function getMetaCatalogoEspecialidadForm(Request $request)
@@ -171,7 +190,7 @@ class CommonController extends Controller
         // Obtener y formatear los tipos de comprobante, ordenados por descripción            Falta tabla
         $data['CodHIS'] = TiposDocHIS::displaySelect();
         $data['CodSIS'] = TiposDocSIS::displaySelect();
-        $data['CodRef'] = ModelsTipoDocumento::displaySelect();
+        $data['CodRef'] = Documento::displaySelect();
 
         // Devolver los datos en formato JSON
         return response()->json(['data' => $data]);
@@ -191,6 +210,7 @@ class CommonController extends Controller
     {
         // Obtener y formatear los tipos de comprobante, ordenados por descripción
         $data['TipoRegimen'] = RegimenLaboral::displaySelect();
+        $data['CondicionesHis'] = HisCondicion::where('Estado','1')->DisplaySelect();
 
         // Devolver los datos en formato JSON
         return response()->json(['data' => $data]);
@@ -423,6 +443,29 @@ class CommonController extends Controller
         $meta['ups'] = UpsRenaes::orderBy('Descripcion')->displaySelect();
 
         return response()->json($meta);
+    }
+
+    private function getMetaCamasForm(Request $request)
+    {
+        $data['tiposcama'] = ModelsTipoCama::orderBy('Descripcion')->displaySelect();
+        $data['estadoscama'] = ModelsEstadoCama::orderBy('Descripcion')->displaySelect();
+        $data['condicionOcupacion'] = TipoCondicionOcupacion::orderBy('Descripcion')->displaySelect();
+        $data['serviciosGeneral'] = TipoServicio::whereIn('IdTipoServicio', [2, 3])->orderBy('Descripcion')->displaySelect();
+        $servGeneral = $this->form->IdServicioGeneral ?? null; 
+        $data['serviciosList'] = ServicioC::whereIn('IdTipoServicio', [2, 3])->orderBy('Nombre')->displaySelect2($servGeneral);
+
+        $data['serviciosGeneral2'] = TipoServicio::whereIn('IdTipoServicio', [2, 3])->orderBy('Descripcion')->displaySelect();
+        $servActual = $this->form->IdServicioGeneral2 ?? null; 
+        $data['serviciosList2'] = ServicioC::whereIn('IdTipoServicio', [2, 3])->orderBy('Nombre')->displaySelect3($servActual);
+
+        return response()->json(['data' => $data]);
+    }
+    private function getMetaServiciosList(Request $request){
+        $data['servicios'] = AppModelsServicio::whereIn('IdTipoServicio', [2, 3])->orderBy('Nombre')->displaySelect();
+        $data['estados'] = ModelsEstadoCama::orderBy('Descripcion')->displaySelect();
+        $data['tiposcamas'] = ModelsTipoCama::orderBy('Descripcion')->displaySelect();
+
+        return response()->json(['data' => $data]);
     }
 
     private function getMetaEmpleadoForm(Request $request)
@@ -1154,7 +1197,8 @@ class CommonController extends Controller
 
         $tiposServicios = $servicios->pluck('TipoServicio')->unique()->values();
 
-
+        $data['conOxigeno'] = CamasConOxigeno::displaySelect();
+        $data['conVentilador'] = CamasConVentilador::displaySelect();
         $data['estados'] = EstadoCama::orderBy('Descripcion')->get()->map(function ($item) {
             return [
                 'IdEstado' => $item->IdEstadoCama,
