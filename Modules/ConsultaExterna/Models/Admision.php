@@ -644,7 +644,13 @@ class Admision extends Atencion
             $this->atencionDiagnosticos()->delete();
             $this->admisionDiagnosticos()->delete();
             if($this->IdRecetaV) Receta::find($this->IdRecetaV)->update(['idEstado'=>1]);
-            if($this->ServicioIngreso->EsProcedimiento) Orden::where('IdAtencion', $this->IdAtencion)->first()->delete();
+            if($this->ServicioIngreso->EsProcedimiento){
+                $orden = Orden::where('IdAtencion', $this->IdAtencion)->first();
+                if($orden){
+                    $orden->SolicitudesAnato()->delete();
+                    $orden->delete();
+                }
+            }
         }
        
     }

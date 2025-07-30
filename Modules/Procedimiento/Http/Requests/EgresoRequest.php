@@ -31,6 +31,7 @@ class EgresoRequest extends FormRequest
             'ComplicacionText' => 'required_if:Complicacion,true',
             'Condicion' => 'required',
             'OtraCondicion' => 'required_if:Condicion,OT',
+            'ProximaCita' => 'required_if:IdDestinoAtencion,60|nullable',
             
         ];
 

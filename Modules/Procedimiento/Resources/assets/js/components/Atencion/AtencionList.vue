@@ -151,9 +151,18 @@
                                     :disabled="itemPlaying!==null"
 
                                     v-if="item.IdEstadoAtencion!==0 || item.EstadoOrden"
-                                >
-                                    <!-- Atencion -->
-                                    <v-icon>mdi-arrow-right-drop-circle</v-icon>
+                                >   
+
+                                    <v-icon v-if="item.TieneAlta && (item.IdEstadoFua == 5 || item.EstadoHis?.Id == 4)"
+                                            :title="getObservacionTitle(item)"
+                                            color="warning" size="20">mdi-alert</v-icon>
+                                    
+                                    <v-icon v-else-if="item.TieneAlta" 
+                                            title="Visualizar" size="20">mdi-eye</v-icon>
+                                    
+                                    <v-icon v-else 
+                                            title="Atender" 
+                                            color="info" size="20">mdi-arrow-right-drop-circle</v-icon>
                                 </v-btn>
                             </div>
                         </template>
@@ -264,9 +273,22 @@ export default {
 
 
     methods: {
+        getObservacionTitle(item) {
+            const messages = [];
+            
+            if (item.Fua?.IdEstado === 5 && item.Fua?.Estado?.Descripcion) {
+                messages.push(`FUA: ${item.Fua.Estado.Descripcion}`);
+            }
+            
+            if (item.EstadoHis?.Id === 4 && item.EstadoHis.Descripcion) {
+                messages.push(`HIS: ${item.EstadoHis.Descripcion}`);
+            }
+            
+            return messages.join(' | ') || 'Observado';
+        },
 
         servicioRequiereTriaje(item) {
-            if(!item.EsConsultaExterna1) return false
+            if(!item.EsConsultaExterna) return false
             else return this.servicios.find(x => x.IdServicio == item.IdServicioAtiende)?.Triaje || false
         },
 

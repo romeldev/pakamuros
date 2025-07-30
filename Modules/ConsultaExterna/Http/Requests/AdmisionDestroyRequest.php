@@ -95,7 +95,7 @@ class AdmisionDestroyRequest extends FormRequest
     public function validarAtencion($validator)
     {
         if($this->admision->FechaEgreso){
-            $validator->errors()->add('Atencion', 'La atencion ya registra egreso en el servicio');
+            $validator->errors()->add('Atencion', 'La atención ya registra egreso en el servicio');
             return false;
         }
         return true;

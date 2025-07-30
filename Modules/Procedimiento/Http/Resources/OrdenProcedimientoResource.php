@@ -5,6 +5,7 @@ namespace Modules\Procedimiento\Http\Resources;
 use App\SIGH\Models\Maestra\OrigenAtencion;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Modules\CentroQuirurgico\Http\Resources\FirmaResource;
+use Modules\ConsultaExterna\Http\Resources\AtencionFuaResource;
 
 class OrdenProcedimientoResource extends JsonResource
 {
@@ -44,6 +45,8 @@ class OrdenProcedimientoResource extends JsonResource
             'IdMedicoAtiende' => $this->IdMedicoAtiende,
             'MedicoAtiende' => $this->MedicoAtiende->Empleado->ApellidosNombres,
             'EsConsultaExterna' => $this->EsConsultaExterna,
+            'EstadoHis' =>  $this->EsConsultaExterna ? $this->AtencionProcedimiento->HisAtencion->Estado : null,
+            'Fua' => $this->EsConsultaExterna ? new AtencionFuaResource($this->Fua) : null,
             //'Firma' => FirmaResource::make($this->Atencion->Firma),
             //'EsOrigenReferencia' => ($this->EsConsultaExterna && $generaCitaRefcon) ?  $this->AtencionProcedimiento->IdOrigenAtencion == OrigenAtencion::CONSULTA_EXTERNA_REFERENCIA : false,
             //'EsRecibidoRefcon' => ($this->EsConsultaExterna && $generaCitaRefcon)? isset($this->AtencionProcedimiento->DatosAdicionales->RecibirPacienteRefcon->IdRecibirReferenciaPaciente) : false,
