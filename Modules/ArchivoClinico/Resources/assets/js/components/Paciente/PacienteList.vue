@@ -131,9 +131,7 @@
                             </v-data-table>
                         </v-col>
                         <v-col cols="12" sm="2" md="2">
-                            <v-select
-                                dense
-                                outlined
+                            <v-select dense outlined
                                 v-model="itemsPerPage"
                                 :items="[10, 25, 50, 100]"
                                 label="Ítems por página"
@@ -183,7 +181,7 @@ export default {
             headers: [
                 { text: 'N° Archivo', value: 'NroHistoriaClinica', align: 'center' },
                 { text: 'Paciente', value: 'ApellidosNombres' },
-                { text: 'Tipo Documento', value: 'DocIdentidad' },
+                { text: 'Tipo Documento', value: 'DocIdentidad', align: 'center' },
                 { text: 'N° Historia Clínica', value: 'NroDocumento', align: 'center' },
                 // { text: 'Ficha Familiar', value: 'FichaFamiliar' },
                 { text: 'Fecha Nacimiento', value: 'FechaNacimiento', align: 'center' },
@@ -240,8 +238,8 @@ export default {
                 this.loading = true
                 const params = {
                     ...this.form.data(),
-                    page: this.page,
                     itemsPerPage: this.itemsPerPage,
+                    page: this.page
                 }
                 const {data} = await this.form.get('/emergencia/pacientes', {params})
                 this.items = data.data

@@ -1,32 +1,17 @@
 <template>
     <div>
-        <ResourceList ref="ResourceList"
-            @click:crud="$refs.ResourceForm.openForm($event)"
-            :readonly="readonly"
+        <ResourceList ref="ResourceList" @click:crud="$refs.ResourceForm.openForm($event)" :readMode="readMode"
+            :isMinimizado="isMinimizado" :atencion="atencion" :diagnosticos="diagnosticos" :IdServicio="IdServicio"
+            :IdMedico="IdMedico" :SecuenciaEstancia="SecuenciaEstancia" :IdEvolucion="IdEvolucion" :items="items"
+            :loading="loading" :evoluciones="evoluciones" :tiposReceta="TiposReceta" :byTypeReceta="byTypeReceta"
+            :IdTipoRecetaAtencion="IdTipoRecetaAtencion" :title="title" />
 
-            :atencion="atencion"
-            :diagnosticos="diagnosticos"
-            :IdServicio="IdServicio"
-            :IdMedico="IdMedico"
-
-            :SecuenciaEstancia="SecuenciaEstancia"
-            :IdEvolucion="IdEvolucion"
-
-            :items="items"
-            :loading="loading"
-        />
-
-        <ResourceForm ref="ResourceForm"
-            @submited="$refs.ResourceList.updateItem($event)"
-            :atencion="atencion"
-            :diagnosticos="diagnosticos"
-            @generaTicket="$refs.ResourceList.generaTicket($event)"
-            @generaPrescripcion="$refs.ResourceList.generaPrescripcion($event)"
-
-            :IdFarmacia="IdFarmacia"
-            :enablePrescriptor="enablePrescriptor"
-            :IdServicio="IdServicio"
-        />
+        <ResourceForm ref="ResourceForm" @submited="$refs.ResourceList.getData($event)" :atencion="atencion"
+            :diagnosticos="diagnosticos" @generaTicket="$refs.ResourceList.generaTicket($event)"
+            @generaPrescripcion="$refs.ResourceList.generaPrescripcion($event)" :IdServicio="IdServicio"
+            @update:isMinimizado="$refs.ResourceList.onMinimizado($event)"
+            :IdFarmacia="IdFarmacia" :isMinimizado="isMinimizado"
+            :tiposReceta="TiposReceta" />
     </div>
 </template>
 
@@ -36,13 +21,13 @@ import ResourceList from './RecetaList.vue'
 
 export default {
     props: {
-        readonly: { type: Boolean, default: false },
-        atencion: { type: Object, default: () => {} },
+        readMode: { type: Boolean, default: false },
+        atencion: { type: Object, default: () => { } },
         diagnosticos: { type: Array, default: () => [] },
         IdServicio: { type: Number },
         IdMedico: { type: Number },
 
-        SecuenciaEstancia: { type: Object, default: () => {} },
+        SecuenciaEstancia: { type: Object, default: () => { } },
         IdEvolucion: { type: Number },
 
 
@@ -50,7 +35,13 @@ export default {
         loading: { type: Boolean, default: false },
 
         IdFarmacia: { type: Number },
-        enablePrescriptor: { type: Boolean, default: false },
+
+        evoluciones: { type: Array, default: () => [] },
+
+        byTypeReceta: { type: Boolean, default: false },
+        IdTipoRecetaAtencion: { type: Number },
+        title: { type: String }
+
     },
 
     components: {
@@ -58,10 +49,43 @@ export default {
         ResourceList,
     },
 
+    data() {
+        return {
+            TiposReceta: null,
+            loadedMeta: false
+        }
+    },
+
+    async created() {
+        if (this.byTypeReceta || this.IdTipoRecetaAtencion) await this.getMeta()
+
+    },
+
     methods: {
         getData() {
             this.$refs.ResourceList.getData()
-        }
-    }
+        },
+
+        async getMeta() {
+            try {
+                this.loadingMeta = true;
+                const params = {
+                    service: "getMetaTipoRecetaAtencion",
+                    IdServicio: this.IdServicio
+                };
+                const { data } = await axios.get("/common", { params });
+                this.TiposReceta = data;
+                this.loadedMeta = true;
+
+            } catch (error) {
+                this.$toast("error", error.message);
+            } finally {
+                this.loadingMeta = false;
+            }
+        },
+    },
+ 
+
+
 }
 </script>

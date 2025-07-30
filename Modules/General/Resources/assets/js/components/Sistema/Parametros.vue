@@ -7,10 +7,10 @@
                 v-model="search"
                 append-icon="mdi-magnify"
                 label="Buscar"
-                single-line
                 hide-details
             ></v-text-field>
         </v-card-subtitle>
+        <div style="max-height: 50vh; overflow-y: auto;">
         <v-data-table dense
             :headers="headers"
             :items="items"
@@ -34,6 +34,7 @@
                 </v-edit-dialog>
             </template>
         </v-data-table>
+        </div>
     </v-card>
 </template>
 

@@ -52,10 +52,10 @@ class EstadoCuentaController extends Controller
                                     });
                                 })
                                 ->when($request->FechaDesde, function($q, $value){
-                                    $q->where('FechaIngreso', '>=', $value);
+                                    $q->whereDate('FechaIngreso', '>=', $value);
                                 })
                                 ->when($request->FechaHasta, function($q, $value){
-                                    $q->where('FechaIngreso', '<=', $value);
+                                    $q->whereDate('FechaIngreso', '<=', $value);
                                 })
                                 ->orderBy('IdCuentaAtencion', 'desc')
                                 ->paginate($request->itemsPerPage);
@@ -157,7 +157,7 @@ class EstadoCuentaController extends Controller
         }else   $bienesFinanciados = null;
         
         $data = FarmMovimientoVentaDetalle::with([
-                                        'devoluciones',
+                                        //'devoluciones',
                                         'ordenBien.estadoFacturacion',
                                         'ordenBien.detalles',
                                         'venta',
@@ -176,6 +176,10 @@ class EstadoCuentaController extends Controller
                                     ->whereHas('movimiento', function($q){
                                         $q->where('idEstadoMovimiento',1);
                                     })->get();
+        
+        $data->chunk(500)->each(function ($chunk) {
+                $chunk->load('devoluciones');
+        });
 
         $data = $data->map(function ($data) use ($financiamiento, $bienesFinanciados ) {
             $data->tipoFinanciamiento = $financiamiento;

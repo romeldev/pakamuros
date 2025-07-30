@@ -1,14 +1,23 @@
 <template>
     <v-card outlined>
         <v-card-subtitle class="d-flex py-2">
-            <v-icon left>{{icon}}</v-icon>
+            <v-icon left :size="20">{{icon}}</v-icon>
             {{ title }}
-            <v-btn class="ml-3" color="info" dark rounded x-small 
+            <v-btn class="ml-2" color="info" dark rounded x-small 
+                v-if="auditorModificar"
                 @click="$refs.ActividadForm.open({})"
                 :disabled="readonly"
                 >
-                <v-icon left>mdi-plus</v-icon>
-                Nueva
+                <v-icon small>mdi-plus</v-icon>
+                &nbsp;Nueva
+            </v-btn>
+            <v-btn class="ml-2" x-small icon
+                :loading="loadedActiviades"
+                :disabled="readonly"   
+                @click="getDataAtencion(form?.IdAtencion)">
+                <v-icon color="primary" small>
+                    mdi-sync
+                </v-icon>
             </v-btn>
         </v-card-subtitle>
 
@@ -30,13 +39,18 @@
                 <template v-slot:[`item.TipoItem`]="{ item, index }" >
                     <input
                         v-model="item.TipoItem"
-                        :readonly="true"
+                        :readMode="true"
                         :class="{
                             'input-cell': true,
                             'input-invalid': form.errors.has(`Actividades.${index}.TipoItem`)
                         }"
                     >
                     </input>
+                </template>
+
+                <template v-slot:[`item.TipoDx`]="{ item, index }" >
+                    {{ item.TipoDx }}
+                    <error-message class="ml-2" :message="form.errors.get(`Actividades.${index}.TipoDx`)"></error-message>
                 </template>
 
                 <template v-slot:[`item.Lab1`]="{ item, index }" >
@@ -55,8 +69,8 @@
                 </template>
 
                 <template v-slot:[`item.Actions`]="{ item, index }">
-                    <v-btn small icon v-if="!readonly">
-                        <v-icon @click="removeItem(item, index)" small>mdi-delete-outline</v-icon>
+                    <v-btn small icon :disabled="readonly">
+                        <v-icon @click="removeItem(item, index)" color="error" small>mdi-delete</v-icon>
                     </v-btn>
                     <v-btn small icon v-if="action=='delete-actividad'">
                         <v-icon @click="$refs.actividadEliminar.addItem(item, index)" small>mdi-delete-outline</v-icon>
@@ -66,7 +80,7 @@
 
             <error-message :message="form.errors.get('Diagnosticos')" class="ml-2" />
             <br>
-            <ActividadesEliminar ref="actividadEliminar" :meta="meta" :form="form"/>
+            <!--ActividadesEliminar ref="actividadEliminar" :meta="meta" :form="form"/-->
         </v-card-text>
         <ActividadForm ref="ActividadForm" :IdHis="form.Id" @selected="selected" :meta="meta" :tiposDx="tiposDx" />
 
@@ -76,12 +90,12 @@
 <script>
 import ActividadForm from '../Common/ActividadForm.vue';
 import { mapState } from 'vuex'
-import ActividadesEliminar from './ActividadesEliminar.vue';
+//import ActividadesEliminar from './ActividadesEliminar.vue';
 export default {
 
     components:{
         ActividadForm,
-        ActividadesEliminar
+        //ActividadesEliminar
     },
 
     props: {
@@ -101,13 +115,13 @@ export default {
                 { text: 'Ordenar', value: 'Sort', width: 100, align: 'center' },
                 { text: 'Orden', value: 'Orden', width: 100, align: 'center' },
                 { text: 'Tipo', value: 'TipoItem', width: 100, align: 'center' },
-                { text: 'Codigo', value: 'Codigo', width: 100, align: 'center' },
+                { text: 'Código', value: 'Codigo', width: 100, align: 'center' },
                 { text: 'Actividad', value: 'Descripcion' },
                 { text: 'Tipo Dx', value: 'TipoDx', width: 100, align: 'center' },
                 { text: 'Lab 01', value: 'Lab1', width: 100, align: 'center' },
                 { text: 'Lab 02', value: 'Lab2', width: 100, align: 'center' },
                 { text: 'Lab 03', value: 'Lab3', width: 100, align: 'center' },
-                { text: '', value: 'Actions', width: 60, align: 'center' },
+                { text: 'Acciones', value: 'Actions', width: 60, align: 'center' },
             ],
 
             meta: {
@@ -115,6 +129,7 @@ export default {
                 TiposActividad: []
             },
             LAB_NUMERIC: 999999,
+            loadedActiviades: false,
         }
     },
 
@@ -135,6 +150,10 @@ export default {
                 }
                     
             })
+        },
+
+        auditorModificar(){
+            return this.$canItem('HisAuditor', 'Modificar')
         },
 
     },
@@ -161,7 +180,7 @@ export default {
         },
 
         selected(data){
-
+            
             const actividad = this.items.find(item => item.Codigo === data.Codigo)
             if(actividad) {
                 this.$toast('warning', `La actividad ${actividad.Descripcion} ya esta agregada.`)
@@ -207,6 +226,24 @@ export default {
             } finally {
                 this.loadingMeta = false
                 this.loadedMeta = false
+            }
+        },
+
+        async getDataAtencion(idAtencion){
+            try{
+                this.loadedActiviades = true
+                const params = {
+                    'idAtencion' : idAtencion
+                };
+                const { data } = await this.form.get("/his/atencion",{ params })
+                if (data) {
+                    this.form.Actividades =  data.data.Actividades
+                }
+                this.$toast('info','Se revirtieron los cambios')
+            }catch (error) {
+                this.$toast("error", error.message);
+            } finally {
+                this.loadedActiviades = false
             }
         },
     }

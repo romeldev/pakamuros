@@ -4,6 +4,7 @@ export default {
     state: () => ({
         servicios: [],
         diagnosticos: [],
+        tipo: [],
     }),
     mutations: {
     },
@@ -17,6 +18,9 @@ export default {
     getters: {
         GET_SERVICIOS(state) {
             return state.servicios;
+        },
+        GET_TIPO(state) {
+            return state.tipo;
         },
     }
 }

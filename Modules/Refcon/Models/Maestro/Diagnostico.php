@@ -14,6 +14,7 @@ class Diagnostico extends _ModelMaestroRefcon {
         'Codigo',
         'CodigoSis',
         'CodigoSinPto',
+        'CodigoHis',
         'Descripcion',
     ];
 

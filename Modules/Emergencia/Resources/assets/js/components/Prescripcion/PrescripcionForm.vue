@@ -1,8 +1,7 @@
 <template>
     <v-card outlined>
         <v-card-subtitle class="d-flex py-2">
-            <v-icon left>{{icon}}</v-icon>
-            {{ title }} {{ this.form.IdPrescripcion?? ''}}
+            <b><v-icon size="20">{{icon}}</v-icon>&nbsp;{{ title }} {{ this.form.IdPrescripcion?? ''}}</b>
 
             <v-spacer></v-spacer>
             
@@ -30,7 +29,7 @@
                         @click="selectReceta(item)"
                         link
                     >
-                        <v-list-item-title>
+                        <v-list-item-title class="mt-n2">
                             {{`${item.Codigo} - ${item.Fecha}` }}
                             <v-badge
                                 class="mr-3"
@@ -65,7 +64,8 @@
                 Prescripción
             </v-btn-->
         </v-card-subtitle>
-        <v-card-text>
+        <v-divider class="ma-0"></v-divider>
+        <v-card-text class="pt-3">
             <v-row>
                 <v-col cols="12">
 
@@ -103,8 +103,7 @@
                     
                 </v-col>
                 <v-col cols="12" class="d-flex justify-end pt-0">
-                    <v-btn color="primary" dark x-small
-                        rounded
+                    <v-btn color="primary" dark small
                         @click="onSubmit()"
                         v-if="!readonly"
                         :loading="saving"

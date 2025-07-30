@@ -71,6 +71,13 @@
                     </v-card-text>
                 </v-card>
 
+                <v-alert dense outlined 
+                    type="error"
+                    class="mt-1" 
+                    v-if="this.form.errors.has('message')" 
+                    icon="mdi-alert">
+                    {{ this.form.errors.get('message') }}
+                </v-alert>
 
             </v-card-text>
             <v-card-actions>
@@ -436,7 +443,7 @@ export default {
                 if (this.action == 'create') {
 
                     const idAtencion = this.form.IdAtencion;
-                    console.log('idAtencion', idAtencion)
+                    //console.log('idAtencion', idAtencion)
                     //return
                     const response = await axios.get(`/enfermeria/obtenerultimafecha_apertura/${idAtencion}`);
                     const fechaFormulario = moment(this.form.FechaApertura + ' ' + this.form.HoraApertura);

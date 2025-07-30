@@ -8,6 +8,7 @@ use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Diagnostico;
 use Modules\Common\Models\Empleado;
 use Modules\Facturacion\Models\CatalogoServicio;
+use Modules\His\Models\OtraActividad;
 
 class AtencionProcedimiento extends ModelBase {
 
@@ -119,7 +120,7 @@ class AtencionProcedimiento extends ModelBase {
         $this->IdHisLab2  = $request->IdHisLab2;
         $this->IdHisLab3  = $request->IdHisLab3;
 
-        $this->ValorNumericoLabs = $this->getValorNumericoLabs($request);
+        $this->ValorNumericoLabs = OtraActividad::getValorNumericoLabs($request);
 
         $this->save();
         // dd('atencionProcedimiento', $this->toArray());
@@ -131,11 +132,4 @@ class AtencionProcedimiento extends ModelBase {
         return $this->delete();
     }
 
-    public function getValorNumericoLabs($request){
-        if($request->LabNumeric || $request->Lab2Numeric || $request->Lab3Numeric){
-            return implode(';', [$request->LabNumeric, $request->Lab2Numeric, $request->Lab3Numeric]);
-        }
-        return null;
-
-    }
 }

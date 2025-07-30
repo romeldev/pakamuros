@@ -14,4 +14,13 @@ class TipoCondicionOcupacion extends Model
     protected $fillable = [
         "Descripcion"
     ];
+    public function scopeDisplaySelect($builder)
+    {
+        return $builder->get()->transform(function ($item) {
+            return [
+                'value' => $item->IdCondicionOcupacion,
+                'text'  => $item->Descripcion,
+            ];
+        });
+    }
 }

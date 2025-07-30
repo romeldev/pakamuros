@@ -1,13 +1,16 @@
 <template>
     <v-dialog v-model="showModal" width="80rem">
         <v-card>
-            <v-fab-transition>
-                <v-btn color="error" fab small dark top right absolute @click="close()" :loading="form.busy">
+            <v-card-title>
+                <v-icon left>mdi-file-document</v-icon>
+                FORMULARIO NOTA CRÉDITO
+                <v-spacer></v-spacer>
+                <v-btn dark fab x-small color="error" @click="close()" :loading="form.busy">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
-            </v-fab-transition>
-            <v-card-title>FORMULARIO NOTA CREDITO</v-card-title>
-            <v-card-text>
+            </v-card-title>
+            <v-divider class="ma-0 mb-2"></v-divider>
+            <v-card-text class="pt-3">
                 <v-row>
                     <template v-if="showForm">
                         <v-col cols="6">

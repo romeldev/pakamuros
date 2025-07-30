@@ -1,6 +1,8 @@
 <template>
-    <ReporteEnfermeria  :IdAtencion="atencion.IdAtencion" 
+    <!-- <ReporteEnfermeria  :IdAtencion="atencion.IdAtencion" 
         :atencion="atencion" :programacion="programacion"
+      /> -->
+      <ReporteEnfermeria  :programacion="programacion" :atencion="atencion"
       />
 </template>
 
@@ -15,15 +17,10 @@ export default {
     computed: {
         ...mapState({
             atencion: (state) => state.cqx.atencion.data,
-            paciente: (state) => state.cqx.atencion.data.Paciente || {},
-            emerHosp: (state) => state.cqx.atencion.data.EmerHosp,
-            programacion: state => state.cqx.atencion.programacion,
-           // reporteAnestesiologo: state => state.cqx.programacion.ReporteAnestesiologo,
 
-        }),
-       
-       
-    },
+            programacion: state => state.cqx.atencion.programacion,
+        })
+    }
 }
 </script>
 

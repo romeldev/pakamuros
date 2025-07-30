@@ -2,7 +2,6 @@
 
 namespace Modules\Common\Models;
 use App\Models\ModelSIGH;
-use Illuminate\Database\Eloquent\Model;
 
 class UpsHis extends ModelSIGH
 {
@@ -14,7 +13,6 @@ class UpsHis extends ModelSIGH
     ];
 
     protected $casts = [
-        // 'Denominacion' => 'string',
         'Codigo' => 'integer',
     ];
 
@@ -23,7 +21,6 @@ class UpsHis extends ModelSIGH
         return $builder->orderBy('Denominacion')->get()->transform(function ($item) {
             return [
                 'value' => $item->Id,
-                // 'text'  => $item->Denominacion,
                 'text'  => $item->Codigo . ' - ' . $item->Denominacion,
             ];
         });

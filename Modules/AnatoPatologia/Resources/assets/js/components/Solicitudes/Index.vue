@@ -5,6 +5,8 @@
             :IdAtencion="IdAtencion"
             :Atencion="Atencion"
             :Paciente="Paciente"
+            :IdEvolucion="IdEvolucion"
+            :evoluciones="evoluciones"
         />
 
         <ResourceList ref="ResourceList"
@@ -12,6 +14,8 @@
             :IdAtencion="IdAtencion"
             :Atencion="Atencion"
             :readMode="readMode"
+            :IdEvolucion="IdEvolucion"
+            :evoluciones="evoluciones"
         />
     </div>
 </template>
@@ -27,6 +31,8 @@ export default {
         Atencion: { type: Object },
         Paciente: { type: Object },
         readMode: { type: Boolean, default: false },
+        IdEvolucion: { type: Number, default: null },
+        evoluciones: { type: Array, default: () => [] },
     },
     components: {
         ResourceForm,
@@ -59,7 +65,7 @@ export default {
                     if (solicitud) {
                         console.log('Datos de la solicitud obtenidos:', solicitud);
                         this.$refs.ResourceForm.open({
-                            action: 'show',
+                            action: 'edit',
                             item: solicitud // Asegurar que no incluya un nivel extra de "data"
                         });
                     } else {

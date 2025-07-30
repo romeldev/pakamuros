@@ -24,28 +24,11 @@ use Modules\Common\Http\Resources\RecetasShowResource;
 
 class RecetaQuirurgicoController extends Controller
 {
-    // public function index()
-    // {
-    //     try {
-    //         $recetas = RecetaGeneral::with(['atencion', 'detalles']) // Cargar relaciones si es necesario
-    //             ->orderBy('IdRecetaGeneral')
-    //             ->get();
-
-    //         return RecetaGeneralResource::collection($recetas);
-    //     } catch (\Exception $e) {
-    //         return response()->json([
-    //             'error' => 'Error al obtener las recetas',
-    //             'details' => $e->getMessage()
-    //         ], 500);
-    //     }
-    // }
-    public function index()
+    public function index(Request $request)
     {
-
-      //  dd('listar recetas');
         try {
-            $recetas = RecetaGeneral::orderBy('IdRecetaGeneral')->get(); // Sin relaciones
-             //dd('listar recetas');
+            $recetas = RecetaGeneral::where('IdAtencion', $request->IdAtencion)
+                ->orderBy('IdRecetaGeneral')->get(); // Sin relaciones
 
             return RecetaGeneralResource::collection($recetas);
         } catch (\Exception $e) {
@@ -55,105 +38,165 @@ class RecetaQuirurgicoController extends Controller
             ], 500);
         }
     }
-    
-    
-    
     public function store(Request $request)
     {
-       // dd($request->all()); // Verifica la estructura exacta que estás recibiendo
-
+        // dd($request->all()); // Verifica la estructura exacta que estás recibiendo
         $receta = RecetaGeneral::create([
             'IdAtencion' => $request->IdAtencion,
-            'FechaRegistro' => $request->Fecha
+            // 'FechaRegistro' => $request->Fecha
+            'FechaRegistro' =>  now(),
         ]);
-        // ---> 01
-
-
-        // Guardar los detalles de la receta
         foreach ($request->Detalles as $detalle) {
             $recetaDetalle = RecetaCabeceraUltima::create([
                 'IdRecetaGeneral' => $receta->IdRecetaGeneral,
                 'IdReceta' => $detalle['IdReceta'],
                 //   'DosisUnitaria' => $detalle['DosisUnitaria']
             ]);
+            $recetaDetalleUltima = RecetaDetalleUltima::create([
+                'idRecetaDetalleUlima' => $recetaDetalle->id,
+                'DosisUnitaria' => array_sum($detalle['Dosis']),
+                'IdReceta' => $detalle['IdReceta'],
+                'IdItem' => $detalle['IdItem'],
+                'IdVia' => $detalle['IdVia'], //se agrego
+                'FechaRegistro' => $request->Fecha,
+                'IdRecetaCabeceraUltima' => $recetaDetalle->id
+            ]);
 
-
-            // Guardar los detalles de la dosis
-            if (isset($detalle['Detalles'])) {
-                foreach ($detalle['Detalles'] as $dosis) {
-
- 
-                    $recetaDetalleUltima = RecetaDetalleUltima::create([
-                        'idRecetaDetalleUlima' => $recetaDetalle->id,
-                        'DosisUnitaria' => array_sum($dosis['DosisUnitaria']),
-                        'IdReceta' => $detalle['IdReceta'],
-                        'IdItem' => $dosis['IdItem'],
-                        'FechaRegistro' => $request->Fecha,
-                        'IdRecetaCabeceraUltima' => $recetaDetalle->id
-                    ]);
-
-                    // foreach ($dosis['DosisUnitaria'] as $key => $value) {
-    
-                    //     DetalleDosis::create([
-                    //         'IdDetalleDOsis' => $recetaDetalle->id,
-
-                    //             'Dosis' => $value,
-                    //             'IdItem' => $dosis['IdItem'],
-                    //     ]);
-                    foreach ($dosis['DosisUnitaria'] as $key => $value) {
-                        DetalleDosis::create([
-                            'Dosis' => $value,
-                            'IdItem' => $dosis['IdItem'],
-                            'idRecetaDetalleUlima' => $recetaDetalleUltima->id, // Asignar la clave foránea
-                            'FechaRegistro' => $request->Fecha,
-                            'Estado' => 1, // Asignar un estado por defecto si es necesario
-                            'IdVia' => $dosis['IdVia'] ?? null, // Asignar IdVia si está presente
-                        ]);
-                    }
-
-                     
-                }
+            foreach ($detalle['Dosis'] as $key => $value) {
+                DetalleDosis::create([
+                    'Dosis' => $value,
+                    'IdItem' => $detalle['IdItem'],
+                    'idRecetaDetalleUlima' => $recetaDetalleUltima->id,
+                    'HoraRegistro' => $request->Horas[$key] ?? null,
+                    'Estado' => 1,
+                    'IdVia' => $detalle['IdVia'] ?? null,
+                ]);
             }
         }
-    
+
         return response()->json(['message' => 'Receta guardada con éxito'], 201);
     }
-    
 
-    // public function update(RecetaFarmRequest $request, RecetaFarm $recetaFarm)
-    // {
-    //     DB::connection('sigh')->beginTransaction();
-    //     try {
-    //         $recetaFarm->saveData($request);
-    //         // return new RecetaFarmResource($recetaFarm);
-    //         DB::connection('sigh')->commit();
-    //         return new RecetaFarmResource($recetaFarm);
-    //     } catch (\Exception $e) {
-    //         DB::connection('sigh')->rollBack();
-    //         return response()->json($e->getMessage(), 500);
-    //     }
-    // }
-
-    public function show(RecetaGeneral $recetaQuirurgico)
+    public function show(RecetaGeneral $recetaQuirurgico, Request $request)
     {
-         $recetaQuirurgico->load('CabecerasReceta.detalles.detallesDosis');
-    //DD("HOLA");
-       // dd($recetaQuirurgico->toArray()); // Verifica si "detallesDosis" aparece en la salida
+        $recetaQuirurgico->load('CabecerasReceta.detalles.detallesDosis');
+        //DD("HOLA");
+        // dd($recetaQuirurgico->toArray()); // Verifica si "detallesDosis" aparece en la salida
         return new RecetaGeneralResource($recetaQuirurgico);
     }
-    // public function destroy(RecetaFarm $recetaFarm)
-    // {
-    //     DB::connection('sigh')->beginTransaction();
-    //     try {
-    //         $recetaFarm->removeData();
-    //         // return response()->json(['deleted' => true]);
-    //         DB::connection('sigh')->commit();
-    //         return response()->json(['deleted' => true]);
-    //     } catch (\Exception $e) {
-    //         DB::connection('sigh')->rollBack();
-    //         return response()->json($e->getMessage(), 500);
-    //     }
-    // }
 
+    public function update(Request $request, RecetaGeneral $recetaFarm)
+    {
+        DB::connection()->beginTransaction();
+        try {
+            // Actualizar receta general
+            $recetaFarm->update([
+                'IdAtencion' => $request->IdAtencion,
+                'FechaRegistro' => $request->FechaRegistro ?? now(),
+            ]);
+            // Recuperar todos los idRecetaDetalleUlima actuales para eliminarlos
+            $idsParaEliminarRecetaDetalleUltima = DB::table('cqx_RecetaCabeceraUltima')
+                //->where('IdRecetaGeneral', $recetaFarm->IdRecetaGeneral)
+                ->where('IdRecetaGeneral', $request->IdRecetaGeneral)
+                ->pluck('id');
 
+            // dd( $idsParaEliminarRecetaDetalleUltima );
+            // Recuperar todos los idRecetaDetalleUlima actuales para eliminarlos
+            $idsParaEliminarDetallesDosis =  DB::table('cqx_RecetaDetalleUltima')
+                ->whereIn('IdRecetaCabeceraUltima', $idsParaEliminarRecetaDetalleUltima)
+                ->pluck('id');
+
+            // Eliminar RecetaDetalleUltima
+            DB::table('cqx_RecetaDetalleUltima')
+                ->whereIn('IdRecetaCabeceraUltima', $idsParaEliminarRecetaDetalleUltima)
+                ->delete();
+
+            // Eliminar Dosis relacionadas
+            DB::table('cqx_DetalleDosis')
+                ->whereIn('idRecetaDetalleUlima', $idsParaEliminarDetallesDosis)
+                ->delete();
+            // ELiminar
+            $idsParaEliminarRecetaDetalleUltima = DB::table('cqx_RecetaCabeceraUltima')
+                ->whereIn('id', $idsParaEliminarRecetaDetalleUltima)
+                ->delete();
+
+            foreach ($request->Detalles as $detalle) {
+                // dd($request->Detalles);
+                $recetaDetalle = RecetaCabeceraUltima::create([
+                    'IdRecetaGeneral' => $detalle['IdRecetaGeneral'],
+                    'IdReceta' => $detalle['IdReceta'],
+                ]);
+
+                $recetaDetalleUltima = RecetaDetalleUltima::create([
+                    'DosisUnitaria' => $detalle['DosisUnitaria'][0] ?? null,
+                    'IdReceta' => $detalle['IdReceta'],
+                    'IdItem' => $detalle['IdItem'][0] ?? null,
+                    'FechaRegistro' => $request->Fecha,
+                    'IdVia' => $detalle['IdVia'][0] ?? null, //se agrego
+                    'IdRecetaCabeceraUltima' => $recetaDetalle->id,
+                ]);
+
+                foreach ($detalle['Dosis'] as $key => $value) {
+                    DetalleDosis::create([
+                        'Dosis' => $value,
+                        'IdItem' => $detalle['IdItem'][0] ?? null,
+                        'idRecetaDetalleUlima' => $recetaDetalleUltima->id,
+                        'HoraRegistro' => $request['Horas'][$key] ?? null,
+                        'Estado' => 1,
+                        'IdVia' => $detalle['IdVia'][0] ?? null,
+                    ]);
+                }
+            }
+
+            DB::connection()->commit();
+            return response()->json(['message' => 'Registro actualizado con éxito'], 200);
+        } catch (\Exception $e) {
+            DB::connection()->rollBack();
+            return response()->json(['error' => $e->getMessage()], 500);
+        }
+    }
+    public function destroy(RecetaGeneral $recetaFarm, Request $request)
+    {
+
+        DB::connection()->beginTransaction();
+
+        try {
+            $RecetaGeneral = DB::table('cqx_RecetasGeneral')
+                ->where('IdRecetaGeneral', $request->IdRecetaGeneral)
+                ->delete();
+            // Obtener IDs relacionados
+            $idsCabeceraUltima = DB::table('cqx_RecetaCabeceraUltima')
+                ->where('IdRecetaGeneral', $request->IdRecetaGeneral)
+                ->pluck('id');
+
+            $idsDetalleUltima = DB::table('cqx_RecetaDetalleUltima')
+                ->whereIn('IdRecetaCabeceraUltima', $idsCabeceraUltima)
+                ->pluck('id');
+
+            // Eliminar dosis
+            DB::table('cqx_DetalleDosis')
+                ->whereIn('idRecetaDetalleUlima', $idsDetalleUltima)
+                ->delete();
+
+            // Eliminar detalles
+            DB::table('cqx_RecetaDetalleUltima')
+                ->whereIn('IdRecetaCabeceraUltima', $idsCabeceraUltima)
+                ->delete();
+
+            // Eliminar cabeceras
+            DB::table('cqx_RecetaCabeceraUltima')
+                ->whereIn('id', $idsCabeceraUltima)
+                ->delete();
+
+            // Eliminar la receta general
+            $recetaFarm->delete();
+
+            DB::connection()->commit();
+
+            return response()->json(['message' => 'Receta eliminada correctamente.'], 200);
+        } catch (\Exception $e) {
+            DB::connection()->rollBack();
+            return response()->json(['error' => $e->getMessage()], 500);
+        }
+    }
 }

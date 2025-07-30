@@ -13,14 +13,20 @@ class ProgramacionResource extends JsonResource
      * @return array
      */
     public function toArray($request)
+    
     {
+        $estancia = $this->Atencion->EstanciaActual;
+
         return [
             'IdProgramacion' => $this->IdProgramacion,
+            'IdResponsable' => $this->IdResponsable,
             'IdAtencion' => $this->Atencion->IdAtencion,
             'IdCuenta' => $this->Atencion->IdCuenta,
+            'IdTipoServicio' => $this->Atencion->IdTipoServicio,
             'FechaProg' => $this->FechaProg,
             'Sala' => $this->Sala->Nombre,
             'Orden' => $this->Orden,
+            'idFuenteFinanciamiento' =>  $this->Atencion->idFuenteFinanciamiento,
             'Paciente' => $this->Atencion->Paciente->ApellidosNombres,
             'NumeroArchivo' => $this->Atencion->Paciente->NumeroArchivo,
             'NumeroHistoria' => $this->Atencion->Paciente->NumeroHistoria,
@@ -34,6 +40,8 @@ class ProgramacionResource extends JsonResource
             'TipoCirugia' => $this->SolicitudSop->TipoCirugia,
             'IdPuntoCarga' => optional($this->Atencion->Recetas->first())->IdPuntoCarga,
              'Estancias' => $this->Atencion->Estancias->pluck('Servicio.Nombre'),
+             'Recibido' => $estancia->Recibido,
+
            // 'IdDiagnostico' => $this->ProgramacionDiagnosticos->pluck('IdDiagnostico')->toArray(),
           
 

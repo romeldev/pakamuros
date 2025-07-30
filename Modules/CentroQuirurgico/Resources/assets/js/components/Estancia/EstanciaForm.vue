@@ -133,7 +133,7 @@ export default {
         ...mapState({
             medicos: (state) => state.repo.maestras.medicos,
             servicios: (state) => state.repo.maestras.servicios,
-            estanciaActual: (state) => state.emergencia.atencion.estanciaActual,
+             estanciaActual: state => state.cqx.atencion.estanciaActual,
         }),
 
         serviciosEmergencia() {
@@ -142,7 +142,7 @@ export default {
         },
 
         ...mapGetters({
-            evolucionActual: 'emergencia/atencion/GET_EVOLUCION_ACTUAL',
+            evolucionActual: 'cqx/atencion/GET_EVOLUCION_ACTUAL',
         }),
 
         evolucionDiagnosticos(){

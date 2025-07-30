@@ -106,9 +106,31 @@
                                     </v-btn>
                                 </div>
                             </v-card-text>
+                            
                         </v-card>
+                        
                     </v-col>
-
+                    <!-- PAGINACIÓN -->
+                    <template  v-if="paginate.total > 0">
+                        <v-col cols="12" sm="3" md="3">
+                            <v-select dense outlined
+                                v-model="paginate.porPagina"
+                                :items="[3, 10, 25, 50, 100]"
+                                label="Por página"
+                                hide-details="auto"
+                                @change="getData()"
+                            ></v-select>
+                        </v-col>
+                        <v-col cols="12" sm="9" md="9">
+                            <v-pagination
+                                v-model="page"
+                                :length="paginate.paginas"
+                                total-visible="7"
+                                @input="getData()"
+                            ></v-pagination>
+                        </v-col>
+                    </template>
+                    
                 </v-row>
             </v-card-text>
         </v-card>
@@ -155,6 +177,14 @@ export default {
             referencias: [],
 
             blockNumeroDocumento: false,
+
+            page: 1,
+            paginate: {
+                paginas: 0,
+                porPagina: 10,
+                total: 0,
+            }
+            
         }
     },
 
@@ -183,6 +213,7 @@ export default {
             this.form.reset()
             this.dialog = true
             this.referencias = []
+            this.paginate.total = 0
             if(!this.loadedMeta) await this.getMeta()
 
             // por defecto el condigo del establecimiento
@@ -218,19 +249,26 @@ export default {
         async getData() {
             try {
                 this.loading = true
-                this.referencias = []
+                //this.referencias = []
                 const params = {
-                    ...this.form.data()
+                    ...this.form.data(),
+                    pagina: this.page,
+                    limite: this.paginate.porPagina,
+
                 }
                 const {data} = await this.form.get(this.apiResource, {params})
 
                 if(data.success){
-                    this.$toast('success', data.message)
+                    this.$toast('success', data.message ?? 'Consulta exitosa')
                     this.referencias = data.data
+                    this.paginate = data?.paginate
                 }else {
+                    this.referencias = []
+                    this.paginate.total = 0
                     this.$toast('warning', data.message)
                 }
             } catch (error) {
+                this.referencias = []
                 this.$toast('error', error.message)
             } finally {
                 this.loading = false

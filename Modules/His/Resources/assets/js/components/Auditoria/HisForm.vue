@@ -1,15 +1,11 @@
 <template>
-    <v-dialog v-model="dialog" width="1200" scrollable persistent :fullscreen="$vuetify.breakpoint.smAndDown">
+    <v-dialog v-model="dialog" width="1260" scrollable persistent :fullscreen="$vuetify.breakpoint.mdAndDown">
         <v-card :loading="loading">
             <v-card-title>
                 <v-icon left v-if="icon">{{icon}}</v-icon>
-                {{ title }}
-
-                <span class="ml-3">
-                    CUENTA: {{ form.Cuenta }}
-                </span>
-
-                <span class="error--text text-caption ml-3 font-weight-bold"
+                {{ title }} - CUENTA: {{ form.Cuenta }}
+                 <v-icon color="firma" v-if="form.Doc?.IsSigned">mdi-seal-variant</v-icon>
+                <span class="error--text text-caption ml-2 font-weight-bold"
                     v-if="form.errors.has('IdAtencion')"
                 >
                     {{ form.errors.get('IdAtencion') }}
@@ -26,16 +22,17 @@
                 
                    
                 <v-spacer></v-spacer>
-                <v-btn icon @click="close()">
+                <v-btn dark fab x-small color="error" @click="close()">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
+            <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text class="pt-3">
                 <v-row>
                     <!-- <v-col cols="12" md="4"> -->
                     <v-col cols="12">
-                        <v-row>
-                            <v-col cols="12" sm="3" md="2">
+                        <v-row dense>
+                            <v-col cols="12" sm="3" md="3">
                                 <v-text-field dense outlined
                                     label="Cita Minsa"
                                     hide-details="auto"
@@ -43,32 +40,27 @@
                                     readonly
                                 ></v-text-field>
                             </v-col>
-                            <v-col cols="12" sm="6" md="7">
+                            <v-col cols="12" sm="5" md="6">
                                 <v-select dense outlined
                                     :items="meta.servicios"
                                     label="Servicio"
                                     v-model="form.IdServicio"
                                     hide-details="auto"
-                                    :error="form.errors.has('CodigoPrestacion')"
-                                    :error-messages="form.errors.get('CodigoPrestacion')"
-                                    :loading="loadingCodigosPrestacionales"
-                                    :readonly="readonly"
+                                    :error="form.errors.has('IdServicio')"
+                                    :error-messages="form.errors.get('IdServicio')"
+                                    readonly
                                 ></v-select>
                             </v-col>
 
-                            <v-col cols="12" sm="3" md="3">
+                            <v-col cols="12" sm="4" md="3">
                                 <v-select dense outlined
-                                    :items="meta.hisEstados"
+                                    :items="_estados"
                                     label="ESTADO"
                                     v-model="form.IdEstado"
                                     hide-details="auto"
                                     :error="form.errors.has('IdEstado')"
                                     :error-messages="form.errors.get('IdEstado')"
-                                    :readonly="readonly"
                                 >
-                                    <template #prepend v-if="form.IdFua && form.IdEstado==5">
-                                        <!--v-icon @click="openFuaObservaciones()" :color="form.Observaciones.length? 'warning': null">mdi-alert</v-icon-->
-                                    </template>
 
                                     <template v-slot:selection="{ item  }">
                                         <v-chip :color="item.color" small dark>
@@ -83,29 +75,25 @@
                     <v-col cols="12">
                         <v-tabs
                             v-model="tab"
-                            background-color="blue-grey"
+                            background-color="#4dadc6"
                             dark
                         >
                             <v-tab>
-                                <v-icon left color="error" v-if="errorAtencion">mdi-file-document-remove</v-icon>
-                                <v-icon left v-else>mdi-file-outline</v-icon>
+                                <v-icon left>mdi-file-outline</v-icon>
                                 CABECERA
                             </v-tab>
                             <v-tab>
-                                <v-icon left color="error" v-if="hasErrorDetalles('Diagnosticos')">mdi-alert-circle</v-icon>
-                                <v-icon left v-else>mdi-file-outline</v-icon>
+                                <v-icon left>mdi-file-outline</v-icon>
                                 ACTIVIDADES
                             </v-tab>
                             <v-tab>
-                                <v-icon left color="error" v-if="hasErrorDetalles('ExamenFisico')">mdi-alert-circle</v-icon>
-                                <v-icon left v-else>mdi-file-outline</v-icon>
+                                <v-icon left>mdi-file-outline</v-icon>
                                 EXÁMEN FÍSICO
                             </v-tab>
-                            <!--v-tab>
-                                <v-icon left color="error" v-if="errorObservacion">mdi-file-document-remove</v-icon>
-                                <v-icon left v-else>mdi-file-outline</v-icon>
+                            <v-tab>
+                                <v-icon left>mdi-file-outline</v-icon>
                                 OBSERVACIÓN
-                            </v-tab-->
+                            </v-tab>
                         </v-tabs>
 
                         <v-tabs-items v-model="tab">
@@ -135,12 +123,12 @@
                                 />
                             </v-tab-item>
 
-                            <!--v-tab-item>
+                            <v-tab-item>
                                 <HisObservacion
                                     :form="form"
                                     :readonly="readonly"
                                 />
-                            </v-tab-item-->
+                            </v-tab-item>
                         </v-tabs-items>
 
                     </v-col>
@@ -177,12 +165,12 @@
                     :disabled="loading"
                 >Eliminar envío a HISMINSA</v-btn>
 
-                <!--v-btn color="primary"
-                    @click="deleteSend()"
+                <v-btn color="primary"
+                    @click="onSubmit()"
                     :loading="saving"
                     v-if="action === 'update-send'"
                     :disabled="loading"
-                >Modificar envío a HISMINSA</v-btn-->
+                >Actualizar envío a HISMINSA</v-btn>
             </v-card-actions>
         </v-card>
 
@@ -253,6 +241,9 @@ export default {
                 IdTipoCondicionAlServicio: null,
                 IdTipoCondicionALEstab: null,
 
+                FechaUltimoResultadoHb:null,
+                IdPrueba:null,
+
                 NumeroAfiliacion: null,
                 EstadoRegistro: null,
                 IdUps: null,
@@ -278,7 +269,7 @@ export default {
                     IdCondicion: null,
                     FechaNacimiento: null,
                 },
-                PersonalRegistra: {
+                /*PersonalRegistra: {
                     IdEmpleado: null,
                     Empleado: null,
                     IdSexo: null,
@@ -288,10 +279,12 @@ export default {
                     IdProfesion: null,
                     IdCondicion: null,
                     FechaNacimiento: null,
-                },
+                },*/
+                Observacion: null,
                 
                 Establecimiento: null,
-                ItemsDelete: [],
+                Accion: null,
+                Doc: null,
 
             }),
 
@@ -307,18 +300,17 @@ export default {
                 condicionesEmpleado: [],
                 profesiones: [],
                 hisEstados: [],
+                condicionesGestante: [],
+                ups: [],
             },
             loadingMeta: false,
             loadedMeda: false,
 
             action: 'create',
-
-            loadingCodigosPrestacionales: false,
-            codigosPrestacionales: [],
         }
     },
     mounted(){
-        this.getMeta()
+        //this.getMeta()
     },
 
     computed: {
@@ -328,40 +320,34 @@ export default {
         }),
 
         readonly() {
+            
+            if(this.form.Doc?.IsSigned) return true
+
             let estado = this.form.IdEstado == 3 || this.form.IdCitaMinsa
+
             if(this.action == 'edit'){
                 return estado
-            }else 
+            }else if(this.action == 'update-send'){
+                return false
+            }
+            else 
                 return ['show', 'delete','delete-actividad'].includes(this.action)
         },
 
-        allErrors() {
-            return this.form.errors.all()
+        auditorModificar(){
+            return this.$canItem('HisAuditor', 'Modificar')
         },
 
-        errorAtencion() {
-            return false
-        },
-
-        errorPreventivos() {
-            return false
-        },
-
-        errorObservacion() {
-            return false
-        },
+        _estados(){
+            if(!this.auditorModificar && this.action == 'edit'){
+                return this.meta.hisEstados.filter(item => ['Abierto','Subsanado','Observado'].includes(item.text.trim()))
+            }
+            return this.meta.hisEstados
+        }
 
     },
 
     methods: {
-        hasErrorDetalles(key) {
-            const regex = new RegExp(`^${key}`);
-            return Object.keys(this.allErrors).some( error => regex.test(error));
-        },
-
-        openFuaObservaciones() {
-            this.$refs.FuaObservaciones.open()
-        },
 
         async open({action, item}){
 
@@ -376,8 +362,6 @@ export default {
             if (this.$refs.HisCabecera) {
                 this.$refs.HisCabecera.clearBuscadorMedico()
             } 
-            
-           
 
             if(action=='create' || action=='preview'){
                 await this.buildItem(item.IdAtencion) //801148
@@ -393,7 +377,6 @@ export default {
             this.item = null
             this.index = null
             this.dialog = false
-            this.codigosPrestacionales = []
         },
 
         async buildItem(IdAtencion){
@@ -430,9 +413,10 @@ export default {
         fillItem(data){
             data.FechaNacimiento = this.$moment(data.FechaNacimiento).format('YYYY-MM-DD')
             data.FechaIngreso = this.$moment(data.FechaIngreso).format('YYYY-MM-DD')
-            //data.FechaIngreso = this.$moment(data.FechaIngreso).format('YYYY-MM-DDTHH:mm')
             data.PersonalAtiende.FechaNacimiento = this.$moment(data.PersonalAtiende.FechaNacimiento).format('YYYY-MM-DD')
-            data.PersonalRegistra.FechaNacimiento = this.$moment(data.PersonalRegistra.FechaNacimiento).format('YYYY-MM-DD')
+            //data.PersonalRegistra.FechaNacimiento = this.$moment(data.PersonalRegistra.FechaNacimiento).format('YYYY-MM-DD')
+            data.FechaUltimaRegla = data.FechaUltimaRegla ? this.$moment(data.FechaUltimaRegla).format('YYYY-MM-DD') : null  
+            data.FechaUltimoResultadoHb =  data.FechaUltimoResultadoHb ? this.$moment(data.FechaUltimoResultadoHb).format('YYYY-MM-DD') : null         
             this.form.fill(data)
         },
 
@@ -441,7 +425,9 @@ export default {
                 this.saving = true
                 this.form.clear()
 
-                const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
+                if(this.action === 'update-send') this.form.Accion = '2' // actualizar el envio en hisminsa
+
+                const method = (this.action == 'edit' ||  this.action == 'update-send') ? 'PUT' : (this.action=='delete'? 'DELETE': 'POST')
                 const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.Id}`
                 const { data } = await this.form.submit(method, url)
                 // return
@@ -451,6 +437,14 @@ export default {
                 }else if( this.action== 'edit'){
                     this.$toast('success', 'His Actualizado!')
                     this.$emit('submited', {action: this.action, item: data.data })
+                }else if( this.action== 'update-send'){
+                    if(data?.success != null){ // no se hizo el update en his minsa
+                        this.$toast("info", data.message)
+                        return
+                    }else {
+                        this.$toast('success', 'Envío His Actualizado!')
+                        this.$emit('submited', {action: this.action, item: data.data })
+                    }  
                 }else if( this.action== 'delete'){
                     if(data.success){
                         this.$toast('success', data.message)
@@ -464,7 +458,16 @@ export default {
                 if(this.form.errors.has('Actividades'))  this.$toast('error', 'No tiene actividades registradas');
 
                 if(error.response && error.response.status == 422){
-                    this.$toast('error', 'Existen campos obligatorios')
+                    if(this.form.errors.has('DuenioRegistro')){
+                        const errors = error.response.data.errors.DuenioRegistro
+                        const lis = errors.reduce((acc, item) => acc + `<li>${item}</li>`, '')
+                        this.$toast('error', `<ul>${lis}</ul>`)
+                    }else {
+                        this.$toast('error', 'Existen campos obligatorios')
+                        this.errorTab(error.response.data.errors)
+                    }  
+                    
+                    this.$toast('error', error.message)
                     this.errorTab(error.response.data.errors)
                 }else {
                     this.$toast('error', error.message)
@@ -483,11 +486,11 @@ export default {
                     IdCitaMinsa: this.form.IdCitaMinsa,
                 }
                 const {data} = await axios.post(`/his/HISMINSA/delete`, params)
-                if(data.codigo == '0000' && data.mensaje==''){
-                    this.$toast("success", 'Envío eliminado exitosamente, cita generada:'+data.idCita);
+                if(data.success){
+                    this.$toast("success", data.message ? data.message : 'Envío eliminado exitosamente');
                     this.$emit('submited', {action: 'edit', item: data.His })
                     this.close()
-                }else this.$toast("info", data.mensaje);
+                }else this.$toast("info", data.message);
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', 'Error al obtener los datos meta')

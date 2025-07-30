@@ -1,13 +1,13 @@
 <template>
     <v-card outlined>
         <v-card-subtitle class="d-flex py-2">
-            <v-icon left>{{icon}}</v-icon>
+            <v-icon :size="20" left>{{icon}}</v-icon>
             {{ title }}
         </v-card-subtitle>
-
-        <v-card-text class="pt-1">
-            <v-row>
-                <v-col cols="12" sm="3">
+        <v-divider class="ma-0"></v-divider>
+        <v-card-text>
+            <v-row dense>
+                <v-col cols="6" sm="4" md="3">
                     <v-text-field dense outlined
                         label="Peso"
                         v-model="form.Peso"
@@ -17,7 +17,7 @@
                         :readonly="readonly"
                     ></v-text-field>
                 </v-col>
-                <v-col cols="12" sm="3">
+                <v-col cols="6" sm="4" md="3">
                     <v-text-field dense outlined
                         label="Talla"
                         v-model="form.Talla"
@@ -27,7 +27,7 @@
                         :readonly="readonly"
                     ></v-text-field>
                 </v-col>
-                <v-col cols="12" sm="2">
+                <v-col cols="6" sm="4" md="2">
                     <v-text-field dense outlined
                         label="Hemoglobina"
                         v-model="form.Hb"
@@ -37,7 +37,7 @@
                         :readonly="readonly"
                     ></v-text-field>
                 </v-col>
-                <v-col cols="12" sm="2">
+                <v-col cols="6" sm="6" md="2">
                     <v-text-field dense outlined
                         label="Perímetro Cefálico"
                         v-model="form.Pc"
@@ -47,7 +47,7 @@
                         :readonly="readonly"
                     ></v-text-field>
                 </v-col>
-                <v-col cols="12" sm="2">
+                <v-col cols="12" sm="6" md="2">
                     <v-text-field dense outlined
                         label="Perímetro Abdominal"
                         v-model="form.Pab"
@@ -55,6 +55,18 @@
                         :error="form.errors.has('Pab')"
                         :error-messages="form.errors.get('Pab')"
                         :readonly="readonly"
+                    ></v-text-field>
+                </v-col>
+
+                <v-col cols="12" sm="6" md="2">
+                    <v-text-field dense outlined
+                        type="date"
+                        readonly
+                        label="Fecha Resultado Hb"
+                        v-model="form.FechaUltimoResultadoHb"
+                        hide-details="auto"
+                        :error="form.errors.has('FechaUltimoResultadoHb')"
+                        :error-messages="form.errors.get('FechaUltimoResultadoHb')"
                     ></v-text-field>
                 </v-col>
             </v-row>
@@ -71,10 +83,16 @@ export default {
     
     data() {
         return {
-            icon: 'mdi-eye',
+            icon: 'mdi-stethoscope',
             title: 'EXÁMEN FÍSICO',
         }
+    },
+
+    computed:{
+
     }
+
+    
 }
 </script>
 

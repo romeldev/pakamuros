@@ -45,7 +45,8 @@
                                             Ver
                                         </v-list-item-title>
                                     </v-list-item>
-                                    <v-list-item v-if="editar(item) && ((item.detallesInf.UsuarioMacro == null) || String(item.detallesInf.UsuarioMacro) === String($user().IdEmpleado))" @click="clickCrud('edit', item, index )">
+                                    <v-list-item v-if="editar(item)" @click="clickCrud('edit', item, index )">
+                                        <!-- String(item.detallesInf.UsuarioMacro) === String($user().IdEmpleado)) -->
                                         <v-list-item-title class="success--text">
                                             <v-icon small class="success--text" left>mdi-pencil</v-icon>
                                             Editar
@@ -83,7 +84,7 @@ export default {
     },
     data() {
         return {
-            icon: 'mdi-tools',
+            icon: 'mdi-content-cut',
             title: 'MACROSCOPÍA',
             apiResource: '/anatopatologia/informes',
             loading: false,
@@ -136,21 +137,33 @@ export default {
     },
     methods: {
         editar(item) {
+            // Primera parte de tu lógica original
             if (item.EstadoPro !== 1 || item.IdTipoSolicitud === 3) {
                 return false;
             }
+
+            // Segunda parte (lógica de tipos de solicitud)
+            let condicionPrincipal = false;
+
             if ([1, 4].includes(item.IdTipoSolicitud)) {
-                return item.detallesSub.UsuarioTejido == null;
+                condicionPrincipal = item.detallesSub.UsuarioTejido == null;
+            } 
+            else if ([3, 5].includes(item.IdTipoSolicitud)) {
+                condicionPrincipal = item.detallesSub.UsuarioColoracion == null;
             }
-            if ([3, 5].includes(item.IdTipoSolicitud)) {
-                return item.detallesSub.UsuarioColoracion == null;
+            else if ([2, 6].includes(item.IdTipoSolicitud)) {
+                condicionPrincipal = item.detallesSub.UsuarioCorte == null;
             }
 
-            if ([2, 6].includes(item.IdTipoSolicitud)) {
-                return item.detallesSub.UsuarioCorte == null;
-            }
+            // Tercera parte (nueva condición que estaba en el v-if)
+            const condicionAdicional = (
+                item.detallesInf?.UsuarioMacro == null || 
+                item.detallesMicro?.UsuarioMicro != null || 
+                item.detallesCervico?.UserCervico != null
+            );
 
-            return false;
+            // Combinamos ambas condiciones
+            return condicionPrincipal || condicionAdicional;
         },
         revertir(item) {
             // Condición 1: EstadoPro == 1, IdTipoSolicitud != 3 y UsuarioDescribe == null
@@ -177,8 +190,11 @@ export default {
             }
 
             // Verificar condiciones específicas para tipos de solicitud 1, 2 y 6
-            if ([1, 2, 6].includes(item.IdTipoSolicitud)) {
+            if ([2].includes(item.IdTipoSolicitud)) {
                 return item.detallesSub.UsuarioCorte == null;
+            }
+            if ([1, 2, 6].includes(item.IdTipoSolicitud)) {
+                return item.detallesSub.UsuarioTejido == null;
             }
 
             // Si no cumple ninguna condición, no mostrar el botón

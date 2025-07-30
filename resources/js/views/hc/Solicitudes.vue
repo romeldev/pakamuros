@@ -39,27 +39,43 @@
                             :error="form.errors.has('IdServicio')" clearable  @keydown.enter="getData()"
                             :error-message="form.errors.get('IdServicio')"></v-autocomplete>
                     </v-col>
-                    <v-col cols="6" sm="6" md="4">
+                    <v-col cols="12" sm="6" md="4">
                         <v-text-field hide-details dense outlined type="date" v-model="form.date_start"
                             label="Fecha Inicio" @change="getData()" @keydown.enter="getData()"
                             clearable></v-text-field>
                     </v-col>
-                    <v-col cols="6" sm="6" md="4">
+                    <v-col cols="12" sm="6" md="4">
                         <v-text-field hide-details dense outlined type="time" v-model="form.time_start"
                             label="Hora inicio" @change="getData()" @keydown.enter="getData()" clearable></v-text-field>
                     </v-col>
-                    <v-col cols="12" sm="5" md="4">
+                    <v-col cols="12" sm="6" md="4">
                         <v-text-field hide-details dense outlined type="date" v-model="form.date_end" label="Fecha Fin"
                             @change="getData()" @keydown.enter="getData()" clearable></v-text-field>
                     </v-col>
-                    <v-col cols="10" sm="5" md="4">
+                    <v-col cols="12" sm="6" md="4">
                         <v-text-field hide-details dense outlined type="time" v-model="form.time_end" label="Hora fin"
                             @change="getData()" @keydown.enter="getData()" clearable></v-text-field>
+                    </v-col>
+                    <v-col cols="auto mr-2">
+                        <v-checkbox dense outlined class="custom-checkbox"
+                            label="Tiene Egreso"
+                            :true-value="1"
+                            :false-value="0"
+                            v-model="form.TieneEgreso"
+                            hide-details="auto"
+                            :error="form.errors.has('TieneEgreso')"
+                            :error-messages="form.errors.get('TieneEgreso')"
+                            @change="getData()"
+                        ></v-checkbox>
                     </v-col>
                     <!-- <v-spacer></v-spacer> -->
                 </template>
                 <template #footer.append>
                     <div class="text-right">
+                        <v-btn color="orange lighten-2" class="mr-2" small dark :block="$vuetify.breakpoint.xsOnly" :href="urlPowerBi" target="_blank">
+                            <img src="/img/powerbi_icon.svg" alt="Power BI" style="width: 24px; height: 24px;"/>
+                            Power BI
+                        </v-btn>
                         <v-btn color="error" class="mr-2" :block="$vuetify.breakpoint.xsOnly" @click.prevent="clickDownload('pdf')"  dark small  :loading="loading_submit">
                                 <v-icon left>mdi-file-pdf-box </v-icon>Exportar
                         </v-btn>
@@ -86,6 +102,14 @@
 
                         <template v-slot:[`item.ApellidoPaterno`]="{ item }">
                             {{ item.ApellidoPaterno + ' ' + item.ApellidoMaterno + ' ' + item.PrimerNombre }}
+                        </template>
+                        <template v-slot:[`item.FechaEgreso`]="{ item }">
+                            <template v-if="item.FechaEgreso != null">
+                                {{ item.FechaEgreso + ' ' + item.HoraEgreso }}
+                            </template>
+                            <template v-else>
+                                <v-chip small color="warning">SIN EGRESO</v-chip>
+                            </template>
                         </template>
                     </v-data-table>
                 </v-col>
@@ -137,6 +161,7 @@ export default {
         informationCallCenterData: [],
         donwload: false,
         loading_submit: false,
+        urlPowerBi: null,
         apiResource: "hc/solicitadas",
         headers: [],
 
@@ -165,6 +190,8 @@ export default {
             IdServicio: null,
             BuscarTexto: null,
             BuscarPor: 'NroCuenta',
+            TieneEgreso: 1,
+            Valor: ''
            // BuscarPor: null,
         }),
         records: [],
@@ -211,21 +238,22 @@ export default {
     },
     mounted() {
         this.getMetaCita()
+        this.loadPowerBiUrl();
         this.headers = [
             {
-                text: "Fecha",
+                text: "Fecha Cita",
                 align: "center",
                 sortable: false,
                 value: "Fecha",
             },
             {
-                text: "Hora Inicio",
+                text: "Hora Cita",
                 align: "center",
                 sortable: false,
                 value: "HoraInicio",
             },
             {
-                text: "Fuente Financiamiento",
+                text: "Financiamiento",
                 align: "center",
                 sortable: false,
                 value: "FuenteFinanciamiento",
@@ -259,6 +287,12 @@ export default {
                 align: "center",
                 sortable: false,
                 value: "IdCuentaAtencion",
+            },
+            {
+                text: "Fecha Egreso",
+                align: "center",
+                sortable: false,
+                value: "FechaEgreso",
             },
             {
                 text: "N° Archivo",
@@ -425,7 +459,15 @@ export default {
             event.preventDefault(); // Evita que se ingrese cualquier otro carácter
             }
         },
-
+        // Carga específicamente la URL de Power BI
+        async loadPowerBiUrl() {
+            try {
+                const response = await axios.get('/hc/solicitadas/powerBI');
+                this.urlPowerBi = response.data.url;
+            } catch (error) {
+                console.error('No se pudo cargar URL de Power BI', error);
+            }
+        },
 
         loadFiltro() {
             this.itemsPerPage = this.$route.query.ItemsPerPage ? parseInt(this.$route.query.ItemsPerPage) : 25
@@ -590,6 +632,7 @@ export default {
                     this.records = data.data;
                     this.totalItems = data.total;
                     this.pageCount = data.last_page;
+                    this.urlPowerBi = data.powerBiUrl; // Asignar URL
                 })
                 .catch((error) => {
                     // Mostrar errores usando Vuex
@@ -613,3 +656,10 @@ export default {
     },
 };
 </script>
+<style scoped>
+    .custom-checkbox >>> .v-label {
+        /* padding-bottom: 0 !important; */
+
+        margin-bottom: 0px !important;
+    }
+</style>

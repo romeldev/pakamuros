@@ -12,13 +12,14 @@
                         <v-icon left v-if="icon">{{icon}}</v-icon>
                         {{ title }}
                         <v-spacer></v-spacer>
-                        <v-btn icon @click="close()">
+                        <v-btn dark fab x-small color="error" @click="close()">
                             <v-icon>mdi-close</v-icon>
                         </v-btn>
                     </v-col>
                 </v-row>
             </v-card-title>
-            <v-card-text>
+            <v-divider class="ma-0 mb-2"></v-divider>
+            <v-card-text class="pt-3">
                 <v-row>
                     <v-col cols="12">
                         <InfoPaciente
@@ -57,7 +58,7 @@
                                     <v-col cols="12" v-if="form.IdTipoServicio===2">
                                         <v-text-field dense outlined
                                             style="background-color: rgba(213, 141, 149, 0.3);"
-                                            label="Triaje de ingreso"
+                                            label="Triaje de Ingreso"
                                             v-model="form.IdTriajeIngreso"
                                             hide-details="auto"
                                             :error="form.errors.has('IdTriajeIngreso')"
@@ -65,17 +66,18 @@
                                             @keypress.enter="onBuscarTriajeIngreso()"
                                             :loading="searchingTriajeIngreso"
                                             :disabled="_disabledTriaje"
+                                            @keypress="onlyNumber($event)"
                                         >
                                             <template #append>
                                                 <v-btn icon small v-if="action==='create' && triajeIngresoEncontrado===false"
                                                     @click="onBuscarTriajeIngreso()"
                                                 >
-                                                    <v-icon>mdi-magnify</v-icon>
+                                                    <v-icon color="primary">mdi-magnify</v-icon>
                                                 </v-btn>
                                                 <v-btn icon small v-if="action==='create' && triajeIngresoEncontrado===true"
                                                     @click="onRemoveTriajeIngreso()"
                                                 >
-                                                    <v-icon>mdi-delete</v-icon>
+                                                    <v-icon small color="error">mdi-delete</v-icon>
                                                 </v-btn>
                                             </template>
                                         </v-text-field>
@@ -85,7 +87,7 @@
                                     <v-col cols="12" v-if="form.IdTipoServicio===3">
                                         <v-text-field dense outlined
                                             style="background-color: rgba(186, 222, 251, 0.3);"
-                                            label="Cuenta de origen"
+                                            label="Cuenta de Origen"
                                             v-model="form.IdCuentaOrigen"
                                             hide-details="auto"
                                             :error="form.errors.has('IdCuentaOrigen')"
@@ -98,12 +100,12 @@
                                                 <v-btn icon small v-if="action==='create' && cuentaOrigenEncontrada===false"
                                                     @click="onBuscarCuentaOrigen()"
                                                 >
-                                                    <v-icon>mdi-magnify</v-icon>
+                                                    <v-icon color="primary">mdi-magnify</v-icon>
                                                 </v-btn>
                                                 <v-btn icon small v-if="action==='create' && cuentaOrigenEncontrada===true"
                                                     @click="onRemoveCuentaOrigen()"
                                                 >
-                                                    <v-icon>mdi-delete</v-icon>
+                                                    <v-icon small color="error">mdi-delete</v-icon>
                                                 </v-btn>
                                             </template>
                                         </v-text-field>
@@ -128,7 +130,7 @@
                                             :items="_serviciosIngreso"
                                             item-value="IdServicio"
                                             item-text="Nombre"
-                                            :label="`Servicio ${form.IdServicioIngreso||''}`"
+                                            :label="`Consultorio ${form.IdServicioIngreso||''}`"
                                             v-model="form.IdServicioIngreso"
                                             hide-details="auto"
                                             :error="form.errors.has('IdServicioIngreso')"
@@ -139,7 +141,7 @@
                                     <v-col cols="12">
                                         <v-autocomplete dense outlined
                                             :items="_medicosIngreso"
-                                            :label="`Medico ${form.IdMedicoIngreso||''}`"
+                                            :label="`Profesional de la Salud ${form.IdMedicoIngreso||''}`"
                                             v-model="form.IdMedicoIngreso"
                                             hide-details="auto"
                                             :error="form.errors.has('IdMedicoIngreso')"
@@ -151,7 +153,7 @@
                                     <v-col cols="12">
                                         <v-text-field dense outlined
                                             type="datetime-local"
-                                            label="Fecha Ingr."
+                                            label="Fecha Ingreso"
                                             v-model="form.FechaHoraIngreso"
                                             hide-details="auto"
                                             :error="form.errors.has('FechaHoraIngreso')"
@@ -181,14 +183,14 @@
                                     </v-col>
                                     <!-- IdTipoGravedad -->
                                     <v-col cols="12" v-if="form.IdTipoServicio === 2">
-                                        <v-select dense outlined
+                                        <v-autocomplete dense outlined
                                             :items="meta.gravedades"
                                             label="Gravedad"
                                             v-model="form.IdTipoGravedad"
                                             hide-details="auto"
                                             :error="form.errors.has('IdTipoGravedad')"
                                             :error-messages="form.errors.get('IdTipoGravedad')"
-                                        ></v-select>
+                                        ></v-autocomplete>
                                     </v-col>
                                     <!-- NombreAcompaniante -->
                                     <Acompaniante :form="form"  :parentescos="meta.parentescos" />
@@ -218,7 +220,7 @@
                                         <v-row>
                                             <!-- IdFuenteFinanciamiento -->
                                             <v-col cols="12">
-                                                <v-select dense outlined
+                                                <v-autocomplete dense outlined
                                                     :items="meta.fuentesFinanciamiento"
                                                     label="Fuente de financiamiento"
                                                     v-model="form.IdFuenteFinanciamiento"
@@ -230,7 +232,7 @@
                                                         form.Filiacion.IdSiaSis = null
                                                         form.Filiacion.CodigoAsegurado = null
                                                     }"
-                                                ></v-select>
+                                                ></v-autocomplete>
                                             </v-col>
                                             <!-- IdTipoFinanciamiento -->
                                             <v-col cols="12">
@@ -635,6 +637,9 @@ export default {
                 return this.origenesAtencion.filter( x => x.IdTipoServicio === 2)
             }else if(this.form.IdTipoServicio === 3) {
                 return this.origenesAtencion.filter( x => x.TipoServicioHosp == 1)
+            // }
+            // else if(this.form.IdTipoServicio === 1) {
+            //     return this.origenesAtencion.filter( x => x.IdTipoServicio == 1)
             }else {
                 return []
             }
@@ -734,7 +739,19 @@ export default {
             }
             this.$refs.ConsultaReferencia.open(payload)
         },
-
+        onlyNumber(event) {
+            const charCode = event.which || event.keyCode;
+            
+            // Teclas permitidas para todos los campos
+            const commonAllowedKeys = [
+                48,49,50,51,52,53,54,55,56,57  // números 0-9
+            ];
+            
+            // Bloquear cualquier otra tecla no permitida
+            if (!commonAllowedKeys.includes(charCode)) {
+                event.preventDefault();
+            }
+        },
         handleConsultaReferencia(data) {
             this.form.IdTipoReferenciaOrigen = 1 // ES MINSA
             this.form.IdEstablecimientoOrigen = data.IpressOrigen.IdEstablecimiento;

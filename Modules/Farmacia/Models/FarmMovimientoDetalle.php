@@ -99,6 +99,11 @@ class FarmMovimientoDetalle extends ModelSIGH
         return $this->belongsTo(Venta::class, ['MovNumero', 'MovTipo'], ['movNumero', 'movTipo'])->withDefault();
     }
 
+    public function payloadRegistroSanitario()
+    {
+        return $this->belongsTo(RegistroSanitario::class, 'RegistroSanitario', 'RegistroSanitario')->withDefault();
+    }
+
     public function getLoteAttribute($value)
     {
         return trim($value);

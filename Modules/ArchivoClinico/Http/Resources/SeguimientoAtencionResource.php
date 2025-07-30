@@ -25,7 +25,7 @@ class SeguimientoAtencionResource extends JsonResource
                     'IdEvolucion' => $evo->IdEvolucion,
                     'Servicio' => $evo->Servicio->Nombre ?? null,
                     'Fecha'    => $evo->Fecha ? $evo->Fecha->format('d/m/Y H:i') : null,
-                    'Diagnosticos' => SeguimientoDiagnosticosResource::collection($evo->evolucionDiagnosticos)
+                    'Diagnosticos' => SeguimientoDiagnosticosResource::collection($evo->EvolucionDiagnosticos)
                 ];
             });
         }
@@ -39,9 +39,9 @@ class SeguimientoAtencionResource extends JsonResource
             'TipoServicio'      => $this->TipoServicio->Descripcion,
             'ColorServicio'     => $this->TipoServicio->Color,
             'PacienteFallec'    => $this->IdCondicionAlta,
-            'EstadoPaciente'    => $this->condicionAlta->Descripcion,
+            'EstadoPaciente'    => $this->CondicionAlta->Descripcion,
             'FechaHoraIngreso'  => $this->FechaHoraIngreso2,
-            'FechaEgreso'       => $this->FechaEgreso,
+            'FechaEgreso'   => $this->FechaHoraEgreso ? $this->FechaHoraEgreso->format('d/m/Y H:i') : null,
             'Especialidad'      => $this->ServicioIngreso->Especialidad->Nombre,
             'ServicioIngreso'   => $this->ServicioIngreso->Nombre,
             'MedicoIngreso'     => $this->MedicoIngreso->Empleado->ApellidosNombres,

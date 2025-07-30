@@ -19,8 +19,8 @@ class SetDetalleEquipoRopaResource extends JsonResource
             'IdSetEquipoRopa' => $this->IdSetEquipoRopa,
             'IdProcedencia' => $this->IdProcedencia,
             'IdInstrumento' => $this->IdInstrumento,
-         //U    'Nombre' => $this->Instrumentos->Nombre,
-             'Nombre' => $this->Instrumentos->Nombre,
+           //  'Nombre' => $this->Instrumentos->Nombre,
+           'Nombre' => optional($this->instrumentos)->Nombre,
              'Descripcion' => $this->Procedencias->Descripcion,
              'Cantidad' => $this->Cantidad,
         ];

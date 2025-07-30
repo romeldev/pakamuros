@@ -3,6 +3,7 @@
 namespace Modules\SISPRO\Traits;
 
 use App\SIGH\Models\Common\AtencionDiagnostico;
+use App\SIGH\Models\Common\Diagnostico;
 use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Common\RecetaDetalleFarm;
 use App\SIGH\Models\Common\RecetaDetalleServ;
@@ -175,7 +176,7 @@ trait FuaSync
                 'NumeroDx' => $dx? $dx->NumeroDx: null,
                 'CodigoDx' => $dx? $dx->CodigoDx: null,
                 'CodigoCPMS' => $procedimiento->Producto->Codigo,
-                'Resultado' => null,
+                'Resultado' => $procedimiento->Resultado,
                 'IdTipoDocProf' => $empleado->TipoDocumento->CodigoSIS,
                 'NroDocProf' => $empleado->NroDocumento,
                 'IdTipoPersonal' => $empleado->TipoEmpleado->IdTipoPersonal,

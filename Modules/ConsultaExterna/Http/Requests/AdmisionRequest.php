@@ -103,19 +103,7 @@ class AdmisionRequest extends FormRequest
 
         }
 
-        /*if($this->IdTipoReferenciaOrigen) {
-            $rules['IdEstablecimientoOrigen'] = 'required';
-            $rules['NroReferenciaOrigen'] = 'required|regex:/^\d{3,5}-\d{5}$/';
-            $rules['FechaReferencia'] = 'nullable|date';
-
-            if(param('ADMISION.VALIDA_REFERENCIA') && $this->IdTipoReferenciaOrigen==TipoReferencia::MINSA) {
-                 $rules['IdReferenciaOrigen'] = 'required';
-             }//se quitó 
-        }*/
-
         if($this->IdTipoFinanciamiento==TipoFinanciamiento::SIS) {
-            //$codigoEstab = Parametro::findKey('DATOS_GENERALES.CODIGO');
-            //if($this->Filiacion['CodigoEstab']!=$codigoEstab){
             
             if($origenAtencion->Codigo === 'R'){
                 $rules['IdTipoReferenciaOrigen'] = 'required';
@@ -133,25 +121,6 @@ class AdmisionRequest extends FormRequest
             $rules['Filiacion.FechaCaducidad'] = 'nullable|date|after_or_equal:FechaIngreso';
         }
         $servicio = Servicio::find($this->IdServicioIngreso);
-
-        /*$codigoEstabGeneral = Parametro::findKey('DATOS_GENERALES.CODIGO'); // Se agregó - Código del establecimiento general del sistema
-        $codigoEstabPaciente = $this->Filiacion['CodigoEstab'] ?? null; // Se agregó - Código del establecimiento de filiación del paciente
-
-
-        if ($this->IdTipoFinanciamiento == TipoFinanciamiento::SIS) {  // Validar solo si el tipo de financiamiento es SIS
-            if ($servicio && $codigoEstabPaciente !== $codigoEstabGeneral) {
-                // Verificar el valor de RupturaAdscripcion
-                if ($servicio->RupturaAdscripcion == Servicio::RUPTURA_ACTIVA) {
-                    // Reglas cuando la ruptura es activa
-                    $rules['IdEstablecimientoOrigen'] = 'required';
-                    $rules['NroReferenciaOrigen'] = 'required';
-                } elseif ($servicio->RupturaAdscripcion == Servicio::RUPTURA_INACTIVA) {
-                    // Reglas cuando la ruptura es inactiva
-                    unset($rules['IdEstablecimientoOrigen']);
-                    unset($rules['NroReferenciaOrigen']);
-                }
-            }
-        } */
 
         // Verificar el valor de SincronizaLab
         if ($servicio->SincronizaLab == 1) {
@@ -231,6 +200,8 @@ class AdmisionRequest extends FormRequest
 
                 // validar que la hora de inicio y fin no se crucen
                 if( !$this->validarHoraInicioFin($validator) ) return;
+
+                if( !$this->validaCruceProgramacionMedico($validator)) return; 
 
                 // Validar precio para el producto de admision
                 $producto = CatalogoServicio::find($this->IdProductoCita);
@@ -375,6 +346,31 @@ class AdmisionRequest extends FormRequest
             return false;
         }
         return true;
+    }
+
+    public function validaCruceProgramacionMedico($validator){
+        $fechaFormateada = date('Y-m-d', strtotime($this->FechaIngreso)); 
+        $horaInicio= Carbon::parse($this->HoraInicio);
+        $horaFin= Carbon::parse($this->HoraFin);
+        
+        $programacionMedico = ProgramacionMedica::whereDate("Fecha", $fechaFormateada)
+              ->where('IdMedico', $this->IdMedicoIngreso)
+              ->where('IdProgramacion','<>', $this->IdProgramacion)
+              ->get();
+
+        $programacion = $programacionMedico->first(function($prog) use($horaInicio,$horaFin){
+            $progInicio    = Carbon::parse($prog->HoraInicio);
+            $progFin       = Carbon::parse($prog->HoraFin);
+            return $horaInicio->between($progInicio, $progFin->addMinutes(-1)) || $horaFin->between($progInicio->addMinutes(1), $progFin)
+                    || $progInicio->between($horaInicio, $horaFin->addMinutes(-1)) || $progFin->between($horaInicio->addMinutes(1), $horaFin);
+        });
+        
+        if($programacion){
+            $message = "El Profesional tiene programación con ({$programacion->Servicio->Nombre}) en este horario";
+            $validator->errors()->add('FechaIngreso', $message);
+            return false;
+        }
+        return true;    
     }
 
     public function validarCuentaVinculadaYOrden($validator)

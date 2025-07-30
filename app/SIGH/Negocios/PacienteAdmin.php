@@ -99,6 +99,7 @@ class PacienteAdmin extends Paciente {
         $this->IdEstadoCivil = $this->request['IdEstadoCivil'];
         $this->IdGradoInstruccion = $this->request['IdGradoInstruccion'];
         $this->Telefono = $this->request['Telefono'];
+        $this->TieneTelefono = $this->request['TieneTelefono'];
         $this->IdProcedencia = $this->request['IdProcedencia'];
         $this->IdTipoOcupacion = $this->request['IdTipoOcupacion'];
         $this->Email = $this->request['Email'];

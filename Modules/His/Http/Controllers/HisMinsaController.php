@@ -7,25 +7,29 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\His\Http\Requests\HisSendRequest;
+use Modules\His\Models\HisAtencion;
 use Modules\His\Models\HisSend;
 
 class HisMinsaController extends Controller
 {   
     public function send(HisSendRequest $request, HisSend $his){
         try {
-            //$periodo = ServicioHisMinsa::consultarPeriodo($his->FechaIngreso->format('Ymd'));
-            //if($periodo['message'] == '1'){
-                $trama = $his->trama();
-                $resp = ServicioHisMinsa::registrarAtencion($trama);
-                $response = $his->saveResponse($resp, $trama, 'R');  
-                return response()->json($response);
-            /*}else if($periodo['message'] == '0'){
-                return response()->json(['estado' => 'ERROR', 'message' => 'Periodo no esta habilitado']);
-            }*/
-            
+            $his->savePersonalRegistra();
+            $trama = $his->trama();
+            $resp = ServicioHisMinsa::registrarAtencion($trama);
+            $response = $his->saveResponse($resp, $trama, HisAtencion::ACCION_NUEVO);
+            return response()->json($response);
+
         } catch (\Exception $e) {
             return response()->json($e->getMessage(), 500);
         }
+    }
+
+    public function update(HisSend $his){
+
+        $trama = $his->trama();
+        $resp = ServicioHisMinsa::registrarAtencion($trama);
+        return $his->saveResponse($resp, $trama, HisAtencion::ACCION_ACTUALIZAR);  
     }
     
     public function delete(Request $request){
@@ -34,7 +38,7 @@ class HisMinsaController extends Controller
             $his = HisSend::find($request->Id);
             $trama = $his->tramaDelete();
             $resp = ServicioHisMinsa::eliminarAtencion($trama);
-            $response = $his->saveResponse($resp, $trama, "E");  
+            $response = $his->saveResponse($resp, $trama, HisAtencion::ACCION_ELIMINAR);  
             return response()->json($response);
 
         } catch (\Exception $e) {
@@ -69,7 +73,7 @@ class HisMinsaController extends Controller
 
     public function viewTrama(HisSend $his){
         try {
-            $trama = $his->trama();
+            $trama = $his->trama(true);
             return response()->json($trama);
         } catch (\Exception $e) {
             return response()->json($e->getMessage(),500);

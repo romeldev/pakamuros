@@ -25,8 +25,7 @@
                     </v-text-field>
                 </v-col>
                 <v-col cols="12" sm="4">
-                    <v-text-field dense outlined hide-details="auto" label="Sexo"
-                        v-model="form.Sexo" readonly>
+                    <v-text-field dense outlined hide-details="auto" label="Sexo" v-model="form.Sexo" readonly>
                     </v-text-field>
                 </v-col>
                 <v-col cols="12" sm="5">
@@ -91,9 +90,9 @@
                     </v-text-field>
                 </v-col>
                 <v-col cols="12">
-                    <v-card outlined>
-                        <v-card-subtitle class="d-flex py-2">
-                            <b class="mt-1">DIAGNOSTICOS</b>
+                    <!-- <v-card outlined> -->
+                    <!-- <v-card-subtitle class="d-flex py-2"> -->
+                    <!-- <b class="mt-1">DIAGNOSTICOS</b>
                             <v-tooltip bottom>
                                 <template v-slot:activator="{ on, attrs }">
                                     <v-btn small color="primary" class="ml-3" v-bind="attrs" v-on="on" icon
@@ -101,11 +100,18 @@
                                         <v-icon>mdi-plus</v-icon>
                                     </v-btn>
                                 </template>
-                                <span>NUEVO DIAGNOSTICO</span>
-                            </v-tooltip>
-                            <v-spacer></v-spacer>
-                        </v-card-subtitle>
-                        <v-data-table dense :headers="RespHeaders" :items-per-page="-1" :items="form.Diagnosticos"
+                                    <span>NUEVO DIAGNOSTICO</span>
+                                    </v-tooltip> -->
+                        <v-col cols="12">
+                            <div class="mb-6">
+                                <Diagnosticos :form="form" formKey="Diagnosticos" :readonly="readonly" />
+                                <div class="red--text text-caption ml-3" v-if="form.errors.has('Diagnosticos')"
+                                    v-html="form.errors.get('Diagnosticos')"></div>
+                            </div>
+                        </v-col>
+                    <v-spacer></v-spacer>
+                    <!-- </v-card-subtitle> -->
+                    <!-- <v-data-table dense :headers="RespHeaders" :items-per-page="-1" :items="form.Diagnosticos"
                             :footer-props="{ 'items-per-page-options': [-1], }">
                             <template v-slot:item.Descripcion="{ item, index }">
                                 <template v-if="item.New">
@@ -121,20 +127,20 @@
                                     <v-icon color="error">mdi-close</v-icon>
                                 </v-btn>
                             </template>
-                        </v-data-table>
-                        <v-alert v-if="form.errors.has('Diagnosticos')" dense type="error" outlined>
+                        </v-data-table> -->
+                    <!-- <v-alert v-if="form.errors.has('Diagnosticos')" dense type="error" outlined>
                             {{ form.errors.get('Diagnosticos') }}
-                        </v-alert>
-                    </v-card>
+                        </v-alert> -->
+                    <!-- </v-card> -->
                 </v-col>
             </v-row>
         </template>
         <template #actionsprependspacer>
-            <v-btn color="primary" @click="print" :disabled="!form.id" text>
+            <v-btn color="primary" @click="print" :disabled="!form.id">
                 <v-icon>mdi-printer</v-icon>
                 <span>IMPRIMIR</span>
             </v-btn>
-            <v-btn color="warning" @click="openSSOP" :disabled="!(form.id && !isNull(form.FechaEstimadaQx))" text>
+            <v-btn color="warning" @click="openSSOP" :disabled="!(form.id && !isNull(form.FechaEstimadaQx))">
                 <img :src="$imgIcon('img-sala-de-operaciones')" width="16" height="16" />
                 <span>SOLICITUD SOP</span>
             </v-btn>
@@ -145,8 +151,13 @@
 <script>
 import { mapActions, mapState } from "vuex";
 import SSOPForm from "@moduleCQX/components/SSOP/SSOPForm.vue"
+import Diagnosticos from "@moduleCQX/components/SSOP/components/Diagnosticos.vue"
+
 export default {
-    components: { SSOPForm },
+    components: {
+        SSOPForm,
+        Diagnosticos
+    },
     data: () => ({
         icon: "mdi-clipboard-list",
         title: "SOLICITUD DE HOSPITALIZACIÓN",
@@ -182,12 +193,13 @@ export default {
             TipoDocumento: null,
             DireccionDomicilio: null,
             Sexo: null,
+            Procedimientos: [],
             FuenteFinanciamiento: null,
         }),
         RespHeaders: [
             { text: "CIE10", value: "CodigoCIE10", sortable: false, width: "8rem" },
             { text: "Nombre", value: "Descripcion", sortable: false },
-            { text: "", value: "actions", sortable: false, width: "5rem" },
+            { text: "Acciones", value: "actions", sortable: false, width: "5rem" },
         ],
     }),
     computed: {
@@ -244,7 +256,7 @@ export default {
             this.form.busy = false;
         },
         handleCuenta(data) {
-            console.log(data);
+            // console.log(data);
             this.form.IdCuenta = data.IdCuenta;
             this.form.AtencionId = data.IdAtencion;
             this.form.PacienteId = data.IdPaciente;
@@ -259,6 +271,16 @@ export default {
             this.form.DireccionDomicilio = data.DireccionDomicilio;
             this.form.FuenteFinanciamiento = data.FuenteFinanciamiento;
             this.form.Sexo = data.Sexo;
+            if (data.Diagnosticos && Array.isArray(data.Diagnosticos)) {
+                this.form.Diagnosticos = data.Diagnosticos.map(item => ({
+                    IdDiagnostico: item.IdDiagnostico,
+                    CodigoCIE10: item.Codigo,
+                    // CORREGIR: Usar 'Diagnostico' en lugar de 'Descripcion'
+                    Descripcion: item.Diagnostico // Asegúrate que el campo se llama 'Diagnostico'
+                }));
+            } else {
+                this.form.Diagnosticos = [];
+            }
         },
         async getCamasDisponibles() {
             const { data } = await this.fetchHospCommon("getCamasDisponibles");

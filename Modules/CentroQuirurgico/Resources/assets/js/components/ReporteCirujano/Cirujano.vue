@@ -23,6 +23,7 @@
 
         </v-card-subtitle>
         <v-card-text class="pa-0">
+            <div style="height: 100px; overflow-y: auto;">
             <v-data-table
                 dense
                 :headers="headers"
@@ -55,6 +56,7 @@
                     </v-btn>
                 </template>
             </v-data-table>
+            </div>
         </v-card-text>
     </v-card>
 </template>
@@ -91,7 +93,7 @@ export default {
             headers: [
                 { text: 'Nombre', value: 'ApellidosNombres' },
                 { text: 'Rol', value: 'Rol',  width: '100px' },
-                { text: '', value: 'actions', width: 50 }
+                { text: 'Acciones', value: 'actions', width: 50 }
             ],
             tiposR: [
                 { text: 'Principal', value: 'Principal'  },
@@ -127,7 +129,7 @@ export default {
             }
 
             //verificar que el cirujano no este asignado como anestesiologo
-            const foundCirujano = this.form.Anestesiologos.find(i => i.IdEmpleado === item.IdEmpleado)
+            const foundCirujano = this.form.Cirujanos.find(i => i.IdEmpleado === item.IdEmpleado)
             if(foundCirujano) {
                 this.$toast('warning', `El profesional seleccionado ${item.text} ya ha sido asignado como anestesiologo`)
                 return

@@ -12,11 +12,12 @@
                         <v-row no-gutters class="pa-3">
                             <v-col cols="12" class="d-flex">
                                 <b>PACIENTE</b>
-                                <v-icon class="ml-3" small
-                                    title="Editar informacion del paciente"
-                                    v-if="Paciente.ApellidosNombres"
-                                    @click="openPacienteForm('edit', Paciente)"
-                                >mdi-pencil</v-icon>
+                                <v-btn class="ml-2 success" dense dark icon x-small v-if="Paciente.ApellidosNombres">
+                                    <v-icon x-small
+                                        title="Editar informacion del paciente"
+                                        @click="openPacienteForm('edit', Paciente)"
+                                    >mdi-pencil</v-icon>
+                                </v-btn>
 
                                 <v-spacer></v-spacer>
 
@@ -47,7 +48,7 @@
                                 {{ Paciente.TipoSexo }}
                             </v-col>
                             <v-col cols="12" sm="6">
-                                F.Nacimiento: <br> <span style="white-space: nowrap;">
+                                F. Nacimiento: <br> <span style="white-space: nowrap;">
                                 {{ Paciente.FechaNacimiento? $moment(Paciente.FechaNacimiento).format('DD/MM/YYYY') : ''  }} 
                                 ({{ calcularEdad(Paciente.FechaNacimiento) }})
                             </span>
@@ -69,11 +70,13 @@
         </v-card>
       
 
-        <BuscarPaciente ref="BuscarPaciente" 
+        <BuscarPaciente ref="BuscarPaciente"
+            :ce="ce" 
             @click:select="handleSelectPaciente($event)"
             @click:new="openPacienteForm()"
         />
         <PacienteForm ref="PacienteForm"
+            :ce="ce"
             @submited="handlePacienteForm"
         />
     </div>
@@ -87,6 +90,7 @@ export default {
     props: {
         Paciente: { type: Object, default: () => {} },
         loading: { type: Boolean, default: false },
+        ce: { type: Boolean, default: false },
     },
 
     components: {

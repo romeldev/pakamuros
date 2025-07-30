@@ -1,22 +1,21 @@
 <template>
     <v-card outlined>
         <v-card-subtitle class="d-flex py-2">
-            <v-icon left>{{icon}}</v-icon>
+            <v-icon :size="20" left>{{icon}}</v-icon>
             {{ title }}
         </v-card-subtitle>
-
-        <v-card-text class="pt-1">
+        <v-divider class="ma-0 mb-2"></v-divider>
+        <v-card-text class="pt-3">
             <v-row>
                 <v-col cols="12">
                     <v-textarea dense outlined rows="3"
-                        placeholder="Escribir aqui..."
                         v-model="form.Observacion"
                         hide-details="auto"
                         :error="form.errors.has('Observacion')"
                         :error-messages="form.errors.get('Observacion')"
+                        :disabled="!auditorModificar"
                         maxlength="250"
                         counter
-                        :readonly="readonly"
                     ></v-textarea>
                 </v-col>
             </v-row>
@@ -36,6 +35,12 @@ export default {
             icon: 'mdi-eye',
             title: 'OBSERVACIONES',
         }
+    },
+
+    computed:{
+        auditorModificar(){
+            return this.$canItem('HisAuditor', 'Modificar')
+        },
     }
 }
 </script>

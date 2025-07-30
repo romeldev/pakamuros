@@ -30,6 +30,8 @@ Route::prefix('anatopatologia')->group(function() {
     ]);
     Route::post('/informes/{id}/revertirInforme', 'InformesController@revertirInforme');
     
+    Route::get('/reportes/solicitudes', 'ResultadosController@listInformes');
+    Route::get('excel/', 'ResultadosController@excel');
 
     Route::apiResource('subprocesos', 'SubprocesosController')->parameters([
         'subprocesos' => 'subproceso'
@@ -45,10 +47,14 @@ Route::prefix('anatopatologia')->group(function() {
     ]);
     Route::post('/resultados/{id}/revertirResultado', 'InformesController@revertirResultado');
 
+    
+    Route::apiResource('atencion-procedimientos', 'AtencionProcedimientoController')
+        ->parameters(['atencion-procedimientos' => 'atencionProcedimiento']);
+        
     // REPORTES
     Route::get('solicitudes/{solicitude}/solicitud', 'SolicitudesController@solicitud');
     Route::get('resultados/{informe}/informe', 'ResultadosController@informe');
 
     Route::get('/informes/historial/{idAtencion}', 'InformesController@historial');
-    Route::get('/informes/historialSR/{idAtencion}', 'InformesController@historialSR');
+    Route::get('/historial-paciente/{idPaciente}', 'InformesController@historialPorPaciente');
 });

@@ -262,7 +262,7 @@
         </v-col>
 
         <!-- Datos de la atencion -->
-        <v-col cols="12" sm="8" md="4">
+        <v-col cols="12" sm="12" md="4">
             <v-card outlined>
                 <v-card-subtitle>
                     <b>Datos de la atención</b>
@@ -543,7 +543,6 @@ export default {
     },
 
     methods: {
-
         changeTipoDoc() {
             if(this.form.IdTipoDocumento===2) {
                 this.form.NumeroDocumento = null

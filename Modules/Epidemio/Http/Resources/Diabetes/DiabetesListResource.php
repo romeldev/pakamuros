@@ -23,7 +23,7 @@ class DiabetesListResource extends JsonResource
             'NroDocumento' => $this->Paciente->NroDocumento,
             'Edad' => $this->Edad,
             'FechaCreacion' => $this->created_at->format('Y-m-d H:i:s'),
-            'UltimaActualizacion' => $this->updated_at->format('Y-m-d H:i:s'),
+            'UltimaActualizacion' => $this->updated_at->format('d/m/Y H:i:s'), 
             'PuedeEnviar' => $this->PuedeEnviar,
             'Enviado' => $this->Enviado,
             'CodigoRespuesta' => $this->CodigoRespuesta,

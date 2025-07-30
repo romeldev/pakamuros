@@ -85,6 +85,10 @@ class SOPSolicitud extends Model
             return 'DIAP';
         }
     }
+    public function respuestaChecklist()
+    {
+        return $this->hasOne(RespuestaChecklist::class, 'IdSolicitud', 'id')->withDefault();
+    }
 
     public function programacion()
     {

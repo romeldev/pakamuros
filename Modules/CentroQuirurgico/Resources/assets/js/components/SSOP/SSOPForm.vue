@@ -1,6 +1,6 @@
 <template>
     <CResourceForm :icon="icon" :title="title" :dialogWidth="dialogWidth" :loading="form.busy" :saving="form.busy"
-        :dialog="dialog" :action="action" @click-close="closeForm()" @click-submit="submit" fullscreen>
+        :dialog="dialog" :action="action" @click-close="closeForm()" @click-submit="submit">
         <template v-slot:titleappend>
         </template>
         <template v-slot:body>
@@ -28,8 +28,37 @@
                                 </v-tab>
                             </v-tabs>
                             <v-tabs-items v-model="tab">
+                                <!-- <v-tab-item value="tab-1">
+                                    <Diagnosticos :form="form" formKey="Diagnosticos" :readonly="readonly" />
+                                    <div class="red--text text-caption ml-3" v-if="form.errors.has('Diagnosticos')"
+                                        v-html="form.errors.get('Diagnosticos')"></div>
+                                    <Intervenciones :form="form" formKey="Intervenciones" :readonly="readonly" />
+                                    <div class="red--text text-caption ml-3" v-if="form.errors.has('Intervenciones')"
+                                        v-html="form.errors.get('Intervenciones')"></div>
+                                    <TratamientosAlt :form="form" formKey="TratamientosAlt" :readonly="readonly" />
+                                    <div class="red--text text-caption ml-3" v-if="form.errors.has('TratamientosAlt')"
+                                        v-html="form.errors.get('TratamientosAlt')"></div>
+                                    <DiagnosticoIntervencion :readonly="readonly" :form="form" :meta="meta" /> 
+                          
+                                </v-tab-item> -->
                                 <v-tab-item value="tab-1">
-                                    <DiagnosticoIntervencion :readonly="readonly" :form="form" :meta="meta" />
+                                    <div class="mb-6">
+                                        <Diagnosticos :form="form" formKey="Diagnosticos" :readonly="readonly" />
+                                        <div class="red--text text-caption ml-3" v-if="form.errors.has('Diagnosticos')"
+                                            v-html="form.errors.get('Diagnosticos')"></div>
+                                    </div>
+                                    <div class="mb-6">
+                                        <Intervenciones :form="form" formKey="Intervenciones" :readonly="readonly" />
+                                        <div class="red--text text-caption ml-3"
+                                            v-if="form.errors.has('Intervenciones')"
+                                            v-html="form.errors.get('Intervenciones')"></div>
+                                    </div>
+                                    <div class="mb-6">
+                                        <TratamientosAlt :form="form" formKey="TratamientosAlt" :readonly="readonly" />
+                                        <div class="red--text text-caption ml-3"
+                                            v-if="form.errors.has('TratamientosAlt')"
+                                            v-html="form.errors.get('TratamientosAlt')"></div>
+                                    </div>
                                 </v-tab-item>
                                 <v-tab-item value="tab-2">
                                     <ComorbilidadComplicacion :readonly="readonly" :form="form" :meta="meta" />
@@ -37,13 +66,13 @@
                             </v-tabs-items>
                         </v-col>
                         <v-col sm="4">
-                            <v-autocomplete dense outlined hide-details="auto" label="CIRUJANO"
+                            <v-autocomplete dense outlined hide-details="auto" label="Cirujano"
                                 v-model="form.EspecialistaId" :items="meta.usuarios"
                                 :error-messages="form.errors.get('EspecialistaId')">
                             </v-autocomplete>
                         </v-col>
                         <v-col sm="8">
-                            <v-autocomplete dense outlined hide-details="auto" label="ASISTENTES"
+                            <v-autocomplete dense outlined hide-details="auto" label="Asistentes"
                                 v-model="form.AsistentesIds" :items="meta.usuarios"
                                 :error-messages="form.errors.get('AsistentesIds')" multiple>
                                 <template v-slot:selection="{ item, index }">
@@ -57,33 +86,33 @@
                             </v-autocomplete>
                         </v-col>
                         <v-col sm="3">
-                            <v-text-field dense outlined hide-details="auto" type="number" label="TIEMPO OPER. (Hrs)"
+                            <v-text-field dense outlined hide-details="auto" type="number" label="Tiempo Oper. (Hrs)"
                                 :error-messages="form.errors.get('TiempoOperatorio')"
                                 v-model="form.TiempoOperatorio"></v-text-field>
                         </v-col>
                         <v-col sm="3">
-                            <v-text-field dense outlined label="HEMOGLOBINA" v-model="form.Hemoglobina.Resultado"
+                            <v-text-field dense outlined label="Hemoglobina" v-model="form.Hemoglobina.Resultado"
                                 :hint="form.Hemoglobina.FechaCreacion" persistent-hint hide-details="auto"
                                 :error="form.errors.has('Hemoglobina')" :loading="form.busy"
                                 :error-messages="form.errors.get('Hemoglobina')" :readonly="readonly">
                             </v-text-field>
                         </v-col>
                         <v-col sm="3">
-                            <v-text-field dense outlined label="GRUPO SANGUINEO" v-model="form.GrupoSanguineo.Resultado"
+                            <v-text-field dense outlined label="Grupo sanguíneo" v-model="form.GrupoSanguineo.Resultado"
                                 :hint="form.GrupoSanguineo.FechaCreacion" persistent-hint hide-details="auto"
                                 :error="form.errors.has('GrupoSanguineo')" :loading="form.busy"
                                 :error-messages="form.errors.get('GrupoSanguineo')" :readonly="readonly">
                             </v-text-field>
                         </v-col>
                         <v-col sm="3">
-                            <v-text-field dense outlined label="FACTOR RH" v-model="form.FactorRH.Resultado"
+                            <v-text-field dense outlined label="Factor RH" v-model="form.FactorRH.Resultado"
                                 :hint="form.FactorRH.FechaCreacion" persistent-hint hide-details="auto"
                                 :error="form.errors.has('FactorRH')" :loading="form.busy"
                                 :error-messages="form.errors.get('FactorRH')" :readonly="readonly">
                             </v-text-field>
                         </v-col>
                         <v-col cols="12">
-                            <v-textarea dense outlined hide-details="auto" label="OBSERVACIONES" rows="4"
+                            <v-textarea dense outlined hide-details="auto" label="Observaciones" rows="4"
                                 v-model="form.Observacion" :error-messages="form.errors.get('Observacion')">
                             </v-textarea>
                         </v-col>
@@ -115,6 +144,11 @@ import HistorialSSOP from "./components/HistorialSSOP.vue";
 import DatosGenerales from "./components/DatosGenerales.vue";
 import DiagnosticoIntervencion from "./components/DiagnosticoIntervencion.vue";
 import ComorbilidadComplicacion from "./components/ComorbilidadComplicacion.vue";
+import Diagnosticos from './components/Diagnosticos.vue'
+import Intervenciones from './components/Intervenciones.vue'
+import TratamientosAlt from './components/TratamientosAltertanativos.vue'
+
+
 export default {
     components: {
         ConsecuenciaNotratamForm,
@@ -122,6 +156,10 @@ export default {
         DatosGenerales,
         DiagnosticoIntervencion,
         ComorbilidadComplicacion,
+        Diagnosticos,
+        Intervenciones,
+        TratamientosAlt
+
     },
     data: () => ({
         icon: "mdi-clipboard-list",
@@ -139,6 +177,7 @@ export default {
         form: new Form({
             id: null,
             UsuarioId: null,
+            idFuenteFinanciamiento: null,
             EspecialistaId: null,
             PacienteId: null,
             ServicioId: null,
@@ -167,8 +206,11 @@ export default {
             EdadText: null,
             AsistentesIds: [],
             Diagnosticos: [],
+            Procedimientos: [],
+            TratamientosAlt: [],
             Comorbilidades: [],
             Intervenciones: [],
+            TratamientosAlternativos: [],
             ConsecuenciasIds: [1],
             ComplicacionesIds: [],
             TratamientosAlt: [],
@@ -202,6 +244,7 @@ export default {
     computed: {
         ...mapState({
             servicios: state => state.repo.maestras.servicios,
+            atencion: state => state.cqx.atencion.data,
         }),
         readonly() {
             return this.action === "delete" || this.action === "show";
@@ -239,12 +282,17 @@ export default {
             this.form.reset();
             this.action = action;
             this.dialog = true;
-            if (item) {
+
+            // console.log('item',item)
+            if (item && Object.keys(item).length > 0) {
+                //  console.log('hola1')
+
                 this.$nextTick(() => {
                     this.find(item.id);
                     this.$refs.historialSSOP.fetchHistorico(item.atencion_id)
                 });
             }
+
             if (hosp) {
                 // console.log(hosp);
                 this.$nextTick(() => {
@@ -302,9 +350,9 @@ export default {
         async submit(data) {
             try {
                 let action = this.action;
-                let msg_confirm = '¿Realmente desea crear el registro?';
+                // let msg_confirm = '¿Realmente desea crear el registro?';
 
-                if (action === "delete" && !confirm(msg_confirm)) return;
+                // if (action === "delete" && !confirm(msg_confirm)) return;
 
                 const { data } = await this.form.req(`/${this.apiResource}`, action);
 
@@ -317,7 +365,8 @@ export default {
                     Toastr.success("registro actualizado!");
                 }
                 if (action === "delete") {
-                    Toastr.success("registro eliminado!");
+                    // Toastr.success("registro eliminado!");
+                    this.$toast('info', this.isUpdate ? 'Registro eliminado exitosamente' : 'Registro eliminado exitosamente');
                     this.closeForm();
                 }
 

@@ -84,4 +84,13 @@ class OrdenItem extends Model
     {
         return $this->hasOne(UnidadMedida::class, 'UNIDAD_MEDIDA', 'UNIDAD_MEDIDA');
     }
+
+    public function movAlmacenDetalle()
+    {
+        return $this->hasOne(
+            MovAlmacenDetallado::class,
+            ['ANO_EJE', 'sec_ejec', 'TIPO_BIEN', 'TIPO_PPTO', 'GRUPO_BIEN', 'CLASE_BIEN', 'FAMILIA_BIEN', 'ITEM_BIEN'],
+            ['ANO_EJE', 'SEC_EJEC', 'TIPO_BIEN', 'TIPO_PPTO', 'GRUPO_BIEN', 'CLASE_BIEN', 'FAMILIA_BIEN', 'ITEM_BIEN'],
+        )->withDefault();
+    }
 }

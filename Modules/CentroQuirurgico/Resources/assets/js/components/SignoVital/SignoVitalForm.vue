@@ -414,10 +414,13 @@ export default {
                 this.form.Peso = item.Peso
                 this.form.Talla = item.Talla
                 this.form.Sato2 = item.Sato2
-                this.form.Fecha = this.$moment().format('YYYY-MM-DDTHH:mm')
+                this.form.Fecha = this.$moment().format('YYYY-MM-DD HH:mm:ss');
+
+              //  this.form.Fecha = this.$moment(item.Fecha).format('YYYY-MM-DD HH:mm:ss')
+                //this.form.Fecha = this.$moment().format('YYYY-MM-DDTHH:mm')
             }else{
                 const itemTmp = JSON.parse(JSON.stringify(item))
-                itemTmp.Fecha = this.$moment(itemTmp.Fecha).format('YYYY-MM-DDTHH:mm')
+               // itemTmp.Fecha = this.$moment(itemTmp.Fecha).format('YYYY-MM-DDTHH:mm')
                 this.form.fill(itemTmp)
             }
         },

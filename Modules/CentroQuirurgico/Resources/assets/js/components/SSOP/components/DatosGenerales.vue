@@ -11,8 +11,8 @@
                         @click:clear="cleared()">
                     </AtencionField>
                 </v-col>
-                <v-col sm="9">
-                    <v-text-field dense outlined hide-details="auto" label="APELLIDOS Y NOMBRES (PACIENTE)"
+                <v-col sm="7">
+                    <v-text-field dense outlined hide-details="auto" label="Apellidos y nombres (Paciente)"
                         v-model="form.ApellidosNombres" readonly />
                 </v-col>
                 <v-col sm="2">
@@ -23,8 +23,9 @@
                     <v-text-field dense outlined hide-details="auto" :label="form.TipoDocumento"
                         v-model="form.NroDocumento" readonly />
                 </v-col-->
+            
                 <v-col sm="2">
-                    <v-text-field dense outlined readonly hide-details="auto" label="EDAD" v-model="form.EdadText"
+                    <v-text-field dense outlined readonly hide-details="auto" label="Edad" v-model="form.EdadText"
                         :error="form.errors.has('edad')" :error-messages="form.errors.get('Edad')" />
                 </v-col>
 
@@ -35,32 +36,35 @@
                     <v-text-field dense outlined readonly hide-details="auto" label="Financiamiento"
                         v-model="form.FuenteFinanciamiento" />
                 </v-col>
+
                 <!--v-col sm="3">
                     <v-text-field dense outlined readonly hide-details="auto" label="N°ARCHIVO"
                         v-model="form.NroHistoriaClinica" />
                 </v-col-->
-                <v-col sm="3">
+                <v-col sm="2">
                     <v-text-field dense outlined readonly hide-details="auto" v-model="form.SIS" :label="form.TipoSIS"
                         :error-messages="form.errors.get('IdSiaSis')" />
                 </v-col>
-                <v-col cols="3">
+                <v-col sm="3">
+                    <v-text-field dense outlined hide-details="auto" type="date" label="Fecha (Cirugía)"
+                        :error-messages="form.errors.get('FechaEstimadaQx')" :disabled="form.EsEmergencia"
+                        v-model="form.FechaEstimadaQx" />
+                </v-col>
+           
+                <v-col sm="7">
+                    <v-radio-group v-model="form.EsEmergencia" row :error-messages="form.errors.get('EsEmergencia')"
+                        class="mt-1">
+                        <v-radio label="Cirugía día/Procedimiento" :value="null" class="fix_radio"></v-radio>
+                        <v-radio label="Emergencia" :value="true" class="fix_radio"></v-radio>
+                        <v-radio label="Electiva" :value="false" class="fix_radio"></v-radio>
+                    </v-radio-group>
+                </v-col>
+                <v-col cols="5">
                     <v-autocomplete dense outlined hide-details="auto" label="Consultorio Origen" :readonly="readonly"
                         v-model="form.ServicioId" :items="servicios" :error-messages="form.errors.get('ServicioId')">
                     </v-autocomplete>
                 </v-col>
-                <v-col sm="6">
-                    <v-radio-group v-model="form.EsEmergencia" row :error-messages="form.errors.get('EsEmergencia')"
-                        class="mt-1">
-                        <v-radio label="CIRUGIA DIA/PROCEDIMIENTO" :value="null" class="fix_radio"></v-radio>
-                        <v-radio label="EMERGENCIA" :value="true" class="fix_radio"></v-radio>
-                        <v-radio label="ELECTIVA" :value="false" class="fix_radio"></v-radio>
-                    </v-radio-group>
-                </v-col>
-                <v-col sm="3">
-                    <v-text-field dense outlined hide-details="auto" type="date" label="FECHA (CIRUGÍA)"
-                        :error-messages="form.errors.get('FechaEstimadaQx')" :disabled="form.EsEmergencia"
-                        v-model="form.FechaEstimadaQx" />
-                </v-col>
+          
             </v-row>
         </v-card-text>
     </v-card>
@@ -96,6 +100,7 @@ export default {
         },
         handleCuenta(data) {
             this.form.PacienteId = data.IdPaciente;
+             this.form.idFuenteFinanciamiento = data.idFuenteFinanciamiento;
             this.form.ServicioId = data.IdServicioIngreso;
             this.form.AtencionId = data.IdAtencion;
             this.form.TipoEdadId = data.IdTipoEdad;

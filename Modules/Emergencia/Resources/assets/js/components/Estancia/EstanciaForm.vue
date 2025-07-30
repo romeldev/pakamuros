@@ -5,29 +5,31 @@
                 <v-icon left v-if="icon">{{icon}}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
-                <v-btn icon @click="closeForm()">
+                <v-btn dark fab x-small color="error" @click="closeForm()">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
+            <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text class="pt-3">
                 <v-row>
                     <!-- FechaRegistro -->
                     <v-col cols="12">
                         <v-text-field dense outlined
                             type="datetime-local"
-                            label="Fecha de registro"
+                            label="Fecha de Registro"
                             v-model="form.FechaRegistro"
                             hide-details="auto"
                             :error="form.errors.has('FechaRegistro')"
                             :error-messages="form.errors.get('FechaRegistro')"
                             :readonly="readonly"
+                            :clearable="clearable"
                         ></v-text-field>
                     </v-col>
 
                     <!-- IdMedicoEnvia -->
                     <v-col cols="12">
                         <v-text-field dense outlined
-                            :label="`Medico Ordena ${form.IdMedicoEnvia||''}`"
+                            :label="`Médico Ordena ${form.IdMedicoEnvia||''}`"
                             v-model="form.MedicoEnvia"
                             hide-details="auto"
                             :error="form.errors.has('IdMedicoEnvia')"
@@ -50,20 +52,33 @@
                             :error="form.errors.has('IdServicio')"
                             :error-messages="form.errors.get('IdServicio')"
                             :readonly="readonly"
+                            :clearable="clearable"
                         ></v-autocomplete>
+                        <!-- Mensaje de error personalizado -->
+                        <v-alert
+                            v-if="errorMessage"
+                            type="error"
+                            dense
+                            outlined
+                            class="mt-2"
+                        >
+                            No hay camas disponibles en el servicio seleccionado. 
+                            Coordine con Enfermería para solicitar un préstamo o liberar una cama.
+                        </v-alert>
                     </v-col>
 
                     <!-- IdDiagnostico -->
                     <v-col cols="12">
-                        <v-select dense outlined
+                        <v-autocomplete dense outlined
                             :items="evolucionDiagnosticos"
-                            label="Diagnostico"
+                            label="Diagnóstico"
                             v-model="form.IdDiagnostico"
                             hide-details="auto"
                             :error="form.errors.has('IdDiagnostico')"
                             :error-messages="form.errors.get('IdDiagnostico')"
                             :readonly="readonly"
-                        ></v-select>
+                            :clearable="clearable"
+                        ></v-autocomplete>
                     </v-col>
 
                     <v-col class="12 pb-0" v-if="form.errors.has('evoluciones')">
@@ -78,7 +93,7 @@
                     @click="onSubmit()"
                     v-if="action=='create'"
                     :loading="saving"
-                >Aceptar</v-btn>
+                >Crear</v-btn>
                 <v-btn color="success"
                     @click="onSubmit()"
                     v-if="action=='edit'"
@@ -102,7 +117,7 @@ export default {
     data() {
         return {
             icon: 'mdi-swap-horizontal',
-            title: 'DERIVACION DE SERVICIO',
+            title: 'DERIVACIÓN DE SERVICIO',
             dialog: false,
             saving: false,
             loading: false,
@@ -118,6 +133,7 @@ export default {
             }),
 
             action: null,
+            errorMessage: '', // Para almacenar el mensaje de error
         }
     },
 
@@ -127,7 +143,10 @@ export default {
 
     computed: {
         readonly() {
-            return this.action != 'create'
+            return ['delete', 'show'].includes(this.action)
+        },
+        clearable() {
+            return ['create', 'edit'].includes(this.action)
         },
 
         ...mapState({
@@ -165,6 +184,7 @@ export default {
         async openForm({action, item}){
             this.form.clear()
             this.form.reset()
+            this.errorMessage = ''; 
             this.dialog = true
             this.action = action
 
@@ -183,13 +203,15 @@ export default {
             this.form.clear()
             this.form.reset()
             this.action = null,
-            this.dialog = false
+            this.dialog = false,
+            this.errorMessage = ''; 
         },
 
         async onSubmit() {
             try {
                 this.saving = true
                 this.form.clear()
+                this.errorMessage = ''; // Limpia mensajes anteriores
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
                 const url = method=='POST'? `/emergencia/estancias`: `/emergencia/estancias/${this.form.IdEstancia}`
                 const {data} = await this.form.submit(method, url)
@@ -205,7 +227,20 @@ export default {
                 }
                 this.closeForm()
             } catch (error) {
-                this.$toast('error', error.message)
+                if (error.response && error.response.status === 422) {
+                    const errors = error.response.data.errors;
+                    if (errors.IdServicio) {
+                        // Verifica si el mensaje de error es específicamente de CamasDisponibles
+                        if (errors.IdServicio.some(msg => msg.includes('No hay camas disponibles'))) {
+                            this.errorMessage = errors.IdServicio.find(msg => msg.includes('No hay camas disponibles'));
+                        } else {
+                            // Otros errores de IdServicio se manejan normalmente
+                            this.form.errors.set('IdServicio', errors.IdServicio);
+                        }
+                    }
+                } else {
+                    this.$toast('error', error.message);
+                }
             } finally {
                 this.saving = false
             }

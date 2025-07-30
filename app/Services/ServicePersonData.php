@@ -4,6 +4,7 @@ namespace App\Services;
 
 use GuzzleHttp\Client;
 use Modules\Common\Models\Parametro;
+use Illuminate\Support\Facades\Http;
 
 class ServicePersonData
 {
@@ -14,23 +15,17 @@ class ServicePersonData
         $url = Parametro::findKey('PKCENTER.URL');
         $token = Parametro::findKey('PKCENTER.TOKEN');
 
-        $client = new Client(['base_uri' => $url, 'verify' => false]);
-        $parameters = [
-            'http_errors' => false,
-            'connect_timeout' => 5,
-            'headers' => [
-                'Authorization' => 'Bearer ' . $token,
-                'Accept' => 'application/json',
-            ],
-        ];
+        $response = Http::withToken($token)
+            ->acceptJson()
+            ->timeout(15)
+            ->withoutVerifying()
+            ->get($url . '/api/sunat/consulta/ruc/' . $ruc);
 
-        $res = $client->request('GET', '/api/sunat/consulta/ruc/' . $ruc, $parameters);
-        $response = json_decode($res->getBody()->getContents(), true);
-        if (!$response) {
+        if (!$response->ok() || !$response->json()) {
             throw new \Exception("No se encuentra resultados en la busqueda");
         }
 
-        return $response;
+        return $response->json();
     }
 
     public static function service($type, $number)

@@ -1,6 +1,6 @@
 <template>
     <v-card outlined>
-        <v-tabs v-model="tab">
+        <v-tabs v-model="tab" dark background-color="#144c6f" class="white--text">
             <v-tab href="#tab-madre">
                 Madre
             </v-tab>
@@ -16,8 +16,8 @@
                 <v-row>
                     <!-- madreTipoDocumento -->
                     <v-col cols="12" sm="6" md="4">
-                        <v-select dense
-                            :items="documentos"
+                        <v-autocomplete dense
+                            :items="documentos" outlined
                             :label="`Tipo Documento`"
                             v-model="form.madreTipoDocumento"
                             hide-details="auto"
@@ -25,12 +25,12 @@
                             :error-messages="form.errors.get('madreTipoDocumento')"
                             :readonly="readonly"
                             :clearable="clearable"
-                        ></v-select>
+                        ></v-autocomplete>
                     </v-col>
                     <!-- madreDocumento -->
                     <v-col cols="12" sm="6" md="4">
                         <v-text-field dense
-                            type="number"
+                            type="number" outlined
                             label="N° Documento"
                             v-model="form.madreDocumento"
                             hide-details="auto"
@@ -48,7 +48,7 @@
                     </v-col>
                     <!-- madreApellidoPaterno -->
                     <v-col cols="12" sm="6" md="4">
-                        <v-text-field dense
+                        <v-text-field dense outlined
                             label="Apellido Paterno"
                             v-model="form.madreApellidoPaterno"
                             hide-details="auto"
@@ -60,7 +60,7 @@
                     </v-col>
                     <!-- madreApellidoMaterno -->
                     <v-col cols="12" sm="6" md="4">
-                        <v-text-field dense
+                        <v-text-field dense outlined
                             label="Apellido Materno"
                             v-model="form.madreApellidoMaterno"
                             hide-details="auto"
@@ -72,7 +72,7 @@
                     </v-col>
                     <!-- madrePrimerNombre -->
                     <v-col cols="12" sm="6" md="4">
-                        <v-text-field dense
+                        <v-text-field dense outlined
                             label="Primer Nombre"
                             v-model="form.madrePrimerNombre"
                             hide-details="auto"
@@ -84,7 +84,7 @@
                     </v-col>
                     <!-- madreSegundoNombre -->
                     <v-col cols="12" sm="6" md="4">
-                        <v-text-field dense
+                        <v-text-field dense outlined
                             label="Segundo Nombre"
                             v-model="form.madreSegundoNombre"
                             hide-details="auto"
@@ -100,7 +100,7 @@
                 <v-row>
                     <!-- padreTipoDocumento -->
                     <v-col cols="12" sm="6" md="4">
-                        <v-select dense
+                        <v-autocomplete dense outlined
                             :items="documentos"
                             label="Tipo Documento"
                             v-model="form.padreTipoDocumento"
@@ -109,12 +109,12 @@
                             :error-messages="form.errors.get('padreTipoDocumento')"
                             :readonly="readonly"
                             :clearable="clearable"
-                        ></v-select>
+                        ></v-autocomplete>
                     </v-col>
                     <!-- padreDocumento -->
                     <v-col cols="12" sm="6" md="4">
                         <v-text-field dense
-                            type="number"
+                            type="number" outlined
                             label="N° Documento"
                             v-model="form.padreDocumento"
                             hide-details="auto"
@@ -132,7 +132,7 @@
                     </v-col>
                     <!-- padreApellidoPaterno -->
                     <v-col cols="12" sm="6" md="4">
-                        <v-text-field dense
+                        <v-text-field dense outlined
                             label="Apellido Paterno"
                             v-model="form.padreApellidoPaterno"
                             hide-details="auto"
@@ -144,7 +144,7 @@
                     </v-col>
                     <!-- padreApellidoMaterno -->
                     <v-col cols="12" sm="6" md="4">
-                        <v-text-field dense
+                        <v-text-field dense outlined
                             label="Apellido Materno"
                             v-model="form.padreApellidoMaterno"
                             hide-details="auto"
@@ -156,7 +156,7 @@
                     </v-col>
                     <!-- padrePrimerNombre -->
                     <v-col cols="12" sm="6" md="4">
-                        <v-text-field dense
+                        <v-text-field dense outlined
                             label="Primer Nombre"
                             v-model="form.padrePrimerNombre"
                             hide-details="auto"
@@ -168,7 +168,7 @@
                     </v-col>
                     <!-- padreSegundoNombre -->
                     <v-col cols="12" sm="6" md="4">
-                        <v-text-field dense
+                        <v-text-field dense outlined
                             label="Segundo Nombre"
                             v-model="form.padreSegundoNombre"
                             hide-details="auto"

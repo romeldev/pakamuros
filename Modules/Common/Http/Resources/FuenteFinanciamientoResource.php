@@ -30,7 +30,7 @@ class FuenteFinanciamientoResource extends JsonResource
             'tipoConceptoFarmacia'              => $this->tipoConceptoFarmacia,
             'areaTramitaSeguros'                => $this->areaTramitaSeguros,
             'tarifas'                           => $this->tarifas,
-            //'esActivo'                          => $this->esActivo,
+            'esActivo'                          => $this->esActivo,
         ];
     }
 }

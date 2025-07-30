@@ -35,12 +35,13 @@ class SOPSolicitudController extends Controller
             'intervencionesPivot.producto',
             'intervencionesPivot.diagnostico',
             'atencion.fuenteFinanciamiento_sgh',
+            'respuestaChecklist'
         ])->findOrFail($id);
         return response()->json(new SOPSolicitudShowResource($solic));
     }
 
     private function getData($request)
-    { 
+    {
         $query = SOPSolicitud::with([
             'paciente.TipoDocIdentidad',
             'servicio',
@@ -48,36 +49,43 @@ class SOPSolicitudController extends Controller
             'atencion',
             'firma',
         ]);
+        if (isset($request->emergencia) && $request->emergencia !== '') {
+            $emergencia = $request->emergencia;
+            if ($emergencia == 'EMERGENCIA') {
+                $query->where('es_emergencia', 1);
+            } elseif ($emergencia == 'ELECTIVA') {
+                $query->where('es_emergencia', 0);
+            } elseif ($emergencia == 'CIRUGIA DIA/PROC') {
+                $query->whereNull('es_emergencia');
+            }
+        }
         isset($request->user_id) && $query->where('especialista_id', $request->user_id);
         isset($request->srv_origen_id) && $query->where('servicio_id', $request->srv_origen_id);
+        //isset($request->emergencia) && $query->where('emergencia', $request->tipo);
         isset($request->paciente_id) && $query->where('paciente_id', $request->paciente_id);
         isset($request->fechaInicio) && $query->whereDate('fecha_estimada_qx', '>=', $request->fechaInicio);
         isset($request->fechaFin) && $query->whereDate('fecha_estimada_qx', '<=', $request->fechaFin);
-
-
-
-        $query->when($request->BuscarPor == 'NroCuenta' && !empty($request->BuscarTexto), function($query) {
-            $query->whereHas('atencion', function($query){
+        $query->when($request->BuscarPor == 'NroCuenta' && !empty($request->BuscarTexto), function ($query) {
+            $query->whereHas('atencion', function ($query) {
                 $query->where('IdCuentaAtencion', request()->BuscarTexto);
             });
         });
-        $query->when($request->BuscarPor == 'NumeroHistoria' && !empty($request->BuscarTexto), function($query) {
-            $query->whereHas('paciente', function($query){
+        $query->when($request->BuscarPor == 'NumeroHistoria' && !empty($request->BuscarTexto), function ($query) {
+            $query->whereHas('paciente', function ($query) {
                 $query->where('NroDocumento', request()->BuscarTexto);
             });
         });
 
-        $query->when($request->BuscarPor == 'NumeroArchivo' && !empty($request->BuscarTexto), function($query) {
-            $query->whereHas('paciente', function($query){
+        $query->when($request->BuscarPor == 'NumeroArchivo' && !empty($request->BuscarTexto), function ($query) {
+            $query->whereHas('paciente', function ($query) {
                 $query->where('NroHistoriaClinica', request()->BuscarTexto);
             });
         });
-        $query->when($request->BuscarPor == 'ApellidosNombres' && !empty($request->BuscarTexto), function($query) {
-            $query->whereHas('paciente', function($query){
+        $query->when($request->BuscarPor == 'ApellidosNombres' && !empty($request->BuscarTexto), function ($query) {
+            $query->whereHas('paciente', function ($query) {
                 $name = str_replace(' ', '', trim(request()->BuscarTexto));
                 $query->whereRaw("RTRIM(CONCAT(ApellidoPaterno, ApellidoMaterno, PrimerNombre, SegundoNombre)) like '%$name%'");
             });
-
         });
         //orderby
         ($request->OrderBy == 'FechaEstimadaQxAsc') && $query->orderBy('fecha_estimada_qx', 'ASC');
@@ -151,6 +159,7 @@ class SOPSolicitudController extends Controller
             'descripcion' => 'required|string|unique:cqx_complicaciones,descripcion',
         ]);
         $complicacion = Complicacion::create($request->all());
+         $complicacion->load('tipoComplicacion');
         return response()->json($complicacion);
     }
 
@@ -209,16 +218,9 @@ class SOPSolicitudController extends Controller
             // Buscar la solicitud por su ID
             $solicitud = SOPSolicitud::findOrFail($id);
 
-            // Verificar si el estado es "denegado" (puedes verificar EstadoProgramacion si es necesario)
-            if ($solicitud->EstadoProgramacion !== -1) {
-                return response()->json([
-                    'message' => 'El estado debe ser denegado para agregar un motivo.',
-                    'solicitud' => $solicitud
-                ], 400); // Retorna un código de error si el estado no es denegado
-            }
-
             // Actualizar el motivo de denegación
             $solicitud->MotivoDenegado = $request->MotivoDenegado;
+            $solicitud->EstadoProgramacion = '-1';
             $solicitud->save();  // Guardar el cambio en la base de datos
 
             return response()->json([
@@ -233,8 +235,32 @@ class SOPSolicitudController extends Controller
             ], 500);
         }
     }
+    public function tipo(Request $request)
+    {
+        $query = SOPSolicitud::query();
+        if (isset($request->emergencia) && $request->emergencia !== '') {
+            $emergencia = $request->emergencia;
 
- 
+            if ($emergencia == 'EMERGENCIA') {
+                $query->where('es_emergencia', 1);
+            } elseif ($emergencia == 'ELECTIVA') {
+                $query->where('es_emergencia', 0);
+            } elseif ($emergencia == 'CIRUGIA DIA/PROC') {
+                $query->whereNull('es_emergencia');
+            }
+        }
 
-    
+        $resultados = $query->get();
+
+        $items = $resultados->map(function ($item) {
+            return [
+                'id' => $item->id, // ID de la solicitud
+                'tipoSolicitud' => $item->es_emergencia === null
+                    ? 'CIRUGIA DIA/PROC'
+                    : ($item->es_emergencia ? 'EMERGENCIA' : 'ELECTIVA')
+            ];
+        });
+
+        return response()->json(['items' => $items]);
+    }
 }

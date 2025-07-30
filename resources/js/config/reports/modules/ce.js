@@ -15,13 +15,20 @@ export default {
         },
         {
             icon: "mdi-file-document",
+            title: "Citas Solicitadas",
+            to: { name: "report-hc-solicitudes" },
+            clave: "ID_EgresosConsultaExterna(Epicrisis)", //ID_HCSOLICPORSERV clave de archivo clinico
+            color: "",
+        },
+        /* {
+            icon: "mdi-file-document",
             title: "Imprime Formato HIS",
             to: {
                 name: "externa.reportes.his",
             },
             clave: "ID_ImprimeFormatoHIS",
             color: "",
-        },
+        }, */
         {
             icon: "mdi-file-document-multiple",
             title: "Disponibilidad de Citas",
@@ -29,12 +36,12 @@ export default {
             clave: "ID_ImprimeFormatoHIS",
             color: "",
         },
-       {
-            icon: "mdi-file-document-multiple",
-            title: "Reporte de Citas",
-            to: { name: "externa.reportes.citas"},
-            clave: "ID_ImprimeFormatoHIS",
-            color: "",
-        },
+    //    {
+    //         icon: "mdi-file-document-multiple",
+    //         title: "Reporte de Citas",
+    //         to: { name: "externa.reportes.citas"},
+    //         clave: "ID_ImprimeFormatoHIS",
+    //         color: "",
+    //     },
     ],
 };

@@ -10,8 +10,8 @@
 
     {{-- importar hce.css --}}
     {{-- {{ !! cssInLine('css/oficio.css') !! }} --}}
-    <link rel="stylesheet" href="{{ asset('css/oficio.css') }}">
-    {{-- {!! cssInLine('css/oficio.css') !!} --}}
+    {{-- <link rel="stylesheet" href="{{ asset('css/oficio.css') }}"> --}}
+    {!! cssInLine('css/oficio.css') !!}
     <style>
         .text-success {
             color: green;
@@ -42,6 +42,15 @@
         $usuarioSolicitante = $informe->solicitudes->usuario->ApellidosNombres;
         $usuarioInforme = $informe->usuarioFin->ApellidosNombres;
         $serv = $informe->solicitudes->atencionAnato->IdTipoServicio;
+        $consultorio = $informe->solicitudes->atencionAnato->IdServicioIngreso;
+        $datosAdicionales = $informe->solicitudes->atencionAnato->datosAdicionales;
+        $estabOrigen = null;
+
+        if ($datosAdicionales->IdEstablecimientoOrigen) {
+            $estabOrigen = $datosAdicionales->establecimientoOrigen->CodigoNombre;
+        } elseif ($datosAdicionales->IdEstablecimientoNoMinsaOrigen) {
+            $estabOrigen = $datosAdicionales->establecimientoNoMinsaOrigen->CodigoNombre;
+        }
         
         if ($serv != 1) {
             $servActual = $informe->solicitudes->atencionAnato->estanciaActual->servicio->Nombre;
@@ -97,25 +106,41 @@
         <tr>
             <td colspan="1" height="20px" style="vertical-align: middle; border: 1px solid black;">&nbsp;<b>EDAD:</b>&nbsp;{{ $edadTexto }}</td>
             <td colspan="1" style="vertical-align: middle; border: 1px solid black;">&nbsp;<b>SEXO:</b>&nbsp;{{ $paciente->sexo->Descripcion }}</td>
-            <td colspan="2" style="vertical-align: middle; border: 1px solid black;">&nbsp;<b>N° HISTORIA CLÍNICA:</b>&nbsp;{{ $paciente->NumeroHistoria }}</td>
+            <td colspan="2" style="vertical-align: middle; border: 1px solid black;">&nbsp;<b>N° H. CLÍNICA:</b>&nbsp;{{ $paciente->NumeroHistoria }}</td>
             <td colspan="2" style="vertical-align: middle; border: 1px solid black;">&nbsp;<b>{{ strtoupper($tipoSeguro) }}:</b>&nbsp;{{ $codSeguro ?: 'S/N' }}</td>
         </tr>
-        <tr>
-            <td colspan="4" height="20px" style="vertical-align: middle; border: 1px solid black;">
-                &nbsp;<b>MÉDICO SOLICITANTE:</b>&nbsp;{{ $usuarioSolicitante }}
-            </td>
-            <td colspan="2" style="vertical-align: middle; border: 1px solid black;">
-                &nbsp;<b>FECHA DE RECEPCIÓN:</b>&nbsp;{{ $fechaFormateada }}
-            </td>
-        </tr>
-        <tr>
-            <td colspan="4" height="20px" style="vertical-align: middle; border: 1px solid black;">
-                &nbsp;<b>MÉDICO EMITE INFORME:</b>&nbsp;{{ $usuarioInforme }}
-            </td>
-            <td colspan="2" style="vertical-align: middle; border: 1px solid black;">
-                &nbsp;<b>PROCEDENCIA:</b>&nbsp;{{ $servActual }}
-            </td>
-        </tr>
+        @if ($consultorio != 324)
+            <tr>
+                <td colspan="4" height="20px" style="vertical-align: middle; border: 1px solid black;">
+                    &nbsp;<b>P. DE LA SALUD SOLICITANTE:</b>&nbsp;{{ $usuarioSolicitante }}
+                </td>
+                <td colspan="2" style="vertical-align: middle; border: 1px solid black;">
+                    &nbsp;<b>FECHA DE RECEPCIÓN:</b>&nbsp;{{ $fechaFormateada }}
+                </td>
+            </tr>
+            <tr>
+                <td colspan="4" height="20px" style="vertical-align: middle; border: 1px solid black;">
+                    &nbsp;<b>P. DE LA SALUD EMITE INFORME:</b>&nbsp;{{ $usuarioInforme }}
+                </td>
+                <td colspan="2" style="vertical-align: middle; border: 1px solid black;">
+                    &nbsp;<b>PROCEDENCIA:</b>&nbsp;{{ $servActual }}
+                </td>
+            </tr>
+            @else
+            <tr>
+                <td colspan="4" height="20px" style="vertical-align: middle; border: 1px solid black;">
+                    &nbsp;<b>MÉDICO EMITE INFORME:</b>&nbsp;{{ $usuarioInforme }}
+                </td>
+                <td colspan="2" style="vertical-align: middle; border: 1px solid black;">
+                    &nbsp;<b>FECHA DE RECEPCIÓN:</b>&nbsp;{{ $fechaFormateada }}
+                </td>
+            </tr>
+            <tr>
+                <td colspan="6" style="vertical-align: middle; border: 1px solid black;">
+                    &nbsp;<b>PROCEDENCIA:</b>&nbsp;{{ $estabOrigen }}
+                </td>
+            </tr>
+        @endif
     </table>
     <br>
     <table style="margin-bottom: 0px; border: 1px solid black; border-collapse: collapse; background-color: #d3b4fc;" width="100%">
@@ -249,8 +274,9 @@
                         &nbsp;<b>INTERPRETACIÓN:</b>
                     </td>
                 </tr>
+                @if ($informe->informeCervico->Negativo == 1)
                 <tr>
-                    <td colspan="2" style="text-align: center; vertical-align: middle; border: 1px solid black; background-color: #f0f0f0" height="30px">
+                    <td colspan="2" style="text-align: center; vertical-align: middle; border: 1px solid black; background-color: #ffffff" height="30px">
                         &nbsp;<b>NEGATIVO PARA LESIÓN INTRAEPITELEAL O MALIGNIDAD:
                             <span style="font-size: 16px;" class="{{ $informe->informeCervico->Negativo == 1 ? 'text-success' : 'text-danger' }}">
                                 {{ $informe->informeCervico->Negativo == 1 ? '[✔]' : '[✖]' }}
@@ -258,69 +284,88 @@
                         </b>
                     </td>
                 </tr>
-                @if (($informe->informeCervico && $informe->informeCervico->detalleOrganismos->count() > 0) || ($informe->informeCervico && $informe->informeCervico->detallesCambiosCel->count() > 0))
-                    <tr>
-                        <th style="text-align: center; vertical-align: middle; border: 1px solid black; padding: 5px; background-color: #f0f0f0;" height="25px">
-                            ORGANISMOS
-                        </th>
-                        <th style="text-align: center; vertical-align: middle; border: 1px solid black; padding: 5px; background-color: #f0f0f0;" height="25px">
-                            CAMBIOS CELULARES
-                        </th>
-                    </tr>    
-                    @php
-                        // Obtener el número máximo de filas necesarias
-                        $maxRows = max(
-                            $informe->informeCervico->detalleOrganismos->count(),
-                            $informe->informeCervico->detallesCambiosCel->count()
-                        );
-                    @endphp
-            
-                    @for ($i = 0; $i < $maxRows; $i++)
-                        <tr>
-                            <!-- Columna para Organismos -->
-                            <td style="text-align: center; vertical-align: middle; border: 1px solid black; padding-left: 5px" height="20px">
-                                @if (isset($informe->informeCervico->detalleOrganismos[$i]))
-                                    {{ $informe->informeCervico->detalleOrganismos[$i]->organismos->Descripcion }}
-                                @else
-                                    <!-- Si no hay datos, dejar vacío -->
-                                @endif
-                            </td>
-                
-                            <!-- Columna para Cambios Celulares -->
-                            <td style="text-align: center; vertical-align: middle; border: 1px solid black; padding-left: 5px" height="20px">
-                                @if (isset($informe->informeCervico->detallesCambiosCel[$i]))
-                                    {{ $informe->informeCervico->detallesCambiosCel[$i]->cambiosCelulares->Descripcion }}
-                                @else
-                                    <!-- Si no hay datos, dejar vacío -->
-                                @endif
-                            </td>
-                        </tr>
-                    @endfor
                 @else
-                    <tr>
-                        <td colspan="2" style="vertical-align: middle; border: 1px solid black; padding-left: 5px" height="35px">
-                            No hay DATOS registrados.
-                        </td>
-                    </tr>
-                @endif
-                <tr>
-                    <td colspan="2" style="text-align: center; vertical-align: middle; border: 1px solid black; background-color: #f0f0f0" height="30px">
-                        &nbsp;<b>ANORMALIDADES DE CELULAS EPITELIALES:</b>@if ($informe->informeCervico->IdAnatoAnormalidades == 12) &nbsp;<b>(OTROS HALLAZGOS)</b> @endif
-                    </td>
-                </tr>
-                @if ($informe->informeCervico->IdAnatoAnormalidades != 12)
                 <tr>
                     <td colspan="2" style="vertical-align: middle; border: 1px solid black;" height="40px">
                         &nbsp;{{ $informe->informeCervico->anormalidad->Descripcion }}
                     </td>
                 </tr>
-                @else
-                <tr>
-                    <td colspan="2" style="vertical-align: middle; border: 1px solid black;" height="40px">
-                        &nbsp;{{ $informe->informeCervico->OtrosHallazgos }}
-                    </td>
-                </tr>
                 @endif
+                
+                @if ($informe->informeCervico && 
+                    ($informe->informeCervico->detalleOrganismos->count() > 0 || 
+                    $informe->informeCervico->detallesCambiosCel->count() > 0))
+                    
+                    {{-- Verificar si hay datos en ambas columnas --}}
+                    @php
+                        $showBothColumns = (
+                            $informe->informeCervico->detalleOrganismos->count() > 0 && 
+                            $informe->informeCervico->detallesCambiosCel->count() > 0
+                        );
+                    @endphp
+
+                    {{-- Cabecera de la tabla --}}
+                    <tr>
+                        @if ($showBothColumns)
+                            {{-- Caso 1: Ambos tienen datos --}}
+                            <th height="30px" style="width: 50%; text-align: center; border: 1px solid black; background-color: #f0f0f0;">ORGANISMOS</th>
+                            <th height="30px" style="width: 50%; text-align: center; border: 1px solid black; background-color: #f0f0f0;">CAMBIOS CELULARES</th>
+                        @else
+                            {{-- Caso 2 o 3: Solo una columna --}}
+                            <th colspan="2" height="30px" style="width: 100%; text-align: center; border: 1px solid black; background-color: #f0f0f0;">
+                                @if ($informe->informeCervico->detalleOrganismos->count() > 0)
+                                    ORGANISMOS
+                                @else
+                                    CAMBIOS CELULARES REACTIVOS ASOCIADOS CON:
+                                @endif
+                            </th>
+                        @endif
+                    </tr>
+
+                    {{-- Filas de datos --}}
+                    @php
+                        $maxRows = max(
+                            $informe->informeCervico->detalleOrganismos->count(),
+                            $informe->informeCervico->detallesCambiosCel->count()
+                        );
+                    @endphp
+
+                    @for ($i = 0; $i < $maxRows; $i++)
+                        <tr>
+                            @if ($showBothColumns)
+                                {{-- Caso 1: Ambos tienen datos --}}
+                                <td height="20px" style="width: 50%; vertical-align: middle; text-align: left; border: 1px solid black;">
+                                    {{ $informe->informeCervico->detalleOrganismos[$i]->organismos->Descripcion ?? '' }}
+                                </td>
+                                <td height="20px" style="width: 50%; vertical-align: middle; text-align: left; border: 1px solid black;">
+                                    {{ $informe->informeCervico->detallesCambiosCel[$i]->cambiosCelulares->Descripcion ?? '' }}
+                                </td>
+                            @else
+                                {{-- Caso 2 o 3: Solo una columna --}}
+                                <td height="20px" colspan="2" style="vertical-align: middle; width: 100%; text-align: left; border: 1px solid black;">
+                                    @if ($informe->informeCervico->detalleOrganismos->count() > 0)
+                                        {{ $informe->informeCervico->detalleOrganismos[$i]->organismos->Descripcion ?? '' }}
+                                    @else
+                                        {{ $informe->informeCervico->detallesCambiosCel[$i]->cambiosCelulares->Descripcion ?? '' }}
+                                    @endif
+                                </td>
+                            @endif
+                        </tr>
+                    @endfor
+                @endif
+                @if ($informe->informeCervico->OtrosHallazgos != null)
+                    <tr>
+                        <td colspan="2" style="text-align: center; vertical-align: middle; border: 1px solid black; background-color: #f0f0f0" height="30px">
+                            &nbsp;<b>OTROS HALLAZGOS:</b>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" style="vertical-align: middle; border: 1px solid black;" height="40px">
+                            &nbsp;{{ $informe->informeCervico->OtrosHallazgos }}
+                        </td>
+                    </tr>
+                @endif
+                
             @endif
         </table>
     @endif

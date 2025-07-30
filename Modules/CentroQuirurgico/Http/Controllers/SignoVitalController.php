@@ -76,31 +76,55 @@ class SignoVitalController extends Controller
             return response()->json($e->getMessage(), 500);
         }
     }
+    // public function iniciarDuplicacion()
+    // {
+    //     DB::connection()->beginTransaction();
+
+    //     try {
+    //         // Obtener el último registro
+    //         $ultimoRegistro = SignoVital::latest('IdSignoVital')->first();
+
+    //         if ($ultimoRegistro) {
+    //             // Actualizar la fecha de registro (opcional, si es necesario)
+    //            // $ultimoRegistro->FechaCreacion = now();
+    //           //  $ultimoRegistro->Fecha = now();
+    //           $ultimoRegistro->Fecha = \Carbon\Carbon::now()->format('Y-m-d H:i:s');
+    //             $ultimoRegistro->save();
+    //         }
+
+    //         DB::connection()->commit();
+    //         return response()->json(['message' => 'Duplicación iniciada']);
+    //     } catch (\Exception $e) {
+    //         DB::connection()->rollBack();
+    //         return response()->json($e->getMessage(), 500);
+    //     }
+    // }
     public function iniciarDuplicacion()
     {
-        DB::connection('sigh')->beginTransaction();
+        DB::connection()->beginTransaction();
 
         try {
-            // Obtener el último registro
             $ultimoRegistro = SignoVital::latest('IdSignoVital')->first();
 
-            if ($ultimoRegistro) {
-                // Actualizar la fecha de registro (opcional, si es necesario)
-                $ultimoRegistro->FechaCreacion = now();
-                $ultimoRegistro->save();
+            if (!$ultimoRegistro) {
+                return response()->json(['message' => 'No hay datos para duplicar'], 400);
             }
 
-            DB::connection('sigh')->commit();
+            $ultimoRegistro->Fecha = \Carbon\Carbon::now()->format('Y-m-d H:i:s');
+            $ultimoRegistro->save();
+
+            DB::connection()->commit();
             return response()->json(['message' => 'Duplicación iniciada']);
         } catch (\Exception $e) {
-            DB::connection('sigh')->rollBack();
+            DB::connection()->rollBack();
             return response()->json($e->getMessage(), 500);
         }
     }
 
+
     public function finalizarDuplicacion()
     {
-        DB::connection('sigh')->beginTransaction();
+        DB::connection()->beginTransaction();
 
         try {
             // Obtener el último registro
@@ -108,62 +132,77 @@ class SignoVitalController extends Controller
 
             if ($ultimoRegistro) {
                 // Detener la duplicación (opcional, si es necesario)
-                $ultimoRegistro->FechaCreacion = now();
+                // $ultimoRegistro->FechaCreacion = now();
+                // $ultimoRegistro->Fecha = now();
+                $ultimoRegistro->Fecha = \Carbon\Carbon::now()->format('Y-m-d H:i:s');
                 $ultimoRegistro->save();
             }
 
-            DB::connection('sigh')->commit();
+            DB::connection()->commit();
             return response()->json(['message' => 'Duplicación detenida']);
         } catch (\Exception $e) {
-            DB::connection('sigh')->rollBack();
+            DB::connection()->rollBack();
             return response()->json($e->getMessage(), 500);
         }
     }
+
 
     // public function duplicarUltimoRegistro()
     // {
-    //     DB::connection('sigh')->beginTransaction();
+    //     DB::connection()->beginTransaction();
 
     //     try {
-    //         // Obtener el último registro (el de IdPrueba más alto)
+    //         // Obtener el último registro (el de IdSignoVital más alto)
     //         $ultimoRegistro = SignoVital::latest('IdSignoVital')->first();
 
     //         if ($ultimoRegistro) {
-    //             // Duplicar el registro
+    //             // Duplicar el registro sin copiar la fecha original
+
     //             $nuevoRegistro = $ultimoRegistro->replicate();
-    //             $nuevoRegistro->FechaCreacion = now(); // Actualizar la fecha de registro
+    //             $nuevoRegistro->Presion = str_replace('\/', '/', $nuevoRegistro->Presion ?? '');
+    //             $nuevoRegistro->Fecha = now();
+    //             $nuevoRegistro->FechaCreacion = now();
+
+    //             //  $nuevoRegistro->Fecha = \Carbon\Carbon::now('America/Lima')->format('Y-m-d H:i:s');
+
+    //             //  dd($nuevoRegistro->toArray());
+
     //             $nuevoRegistro->save();
     //         }
 
-    //         DB::connection('sigh')->commit();
+    //         DB::connection()->commit();
     //         return response()->json($nuevoRegistro);
     //     } catch (\Exception $e) {
-    //         DB::connection('sigh')->rollBack();
+    //         DB::connection()->rollBack();
     //         return response()->json($e->getMessage(), 500);
     //     }
     // }
-    public function duplicarUltimoRegistro()
+    public function duplicarUltimoRegistro(Request $request)
     {
-        DB::connection('sigh')->beginTransaction();
+        DB::connection()->beginTransaction();
 
+ 
         try {
-            // Obtener el último registro (el de IdSignoVital más alto)
-            $ultimoRegistro = SignoVital::latest('IdSignoVital')->first();
+            $ultimoRegistro = SignoVital::where('IdAtencion',$request->IdAtencion)->latest('IdSignoVital')->first();
 
-            if ($ultimoRegistro) {
-                // Duplicar el registro sin copiar la fecha original
-                $nuevoRegistro = $ultimoRegistro->replicate();
-                $nuevoRegistro->Fecha = now(); // Asignar solo la hora actual en vez de duplicar la anterior
-                $nuevoRegistro->save();
+            if (!$ultimoRegistro) {
+                return response()->json(['message' => 'No hay datos para duplicar'], 400);
             }
 
-            DB::connection('sigh')->commit();
+            $nuevoRegistro = $ultimoRegistro->replicate();
+            $nuevoRegistro->Presion = str_replace('\/', '/', $nuevoRegistro->Presion ?? '');
+            $nuevoRegistro->Fecha = now();
+            $nuevoRegistro->FechaCreacion = now();
+            $nuevoRegistro->save();
+
+            DB::connection()->commit();
             return response()->json($nuevoRegistro);
         } catch (\Exception $e) {
-            DB::connection('sigh')->rollBack();
+            DB::connection()->rollBack();
             return response()->json($e->getMessage(), 500);
         }
     }
+
 
     // public function obtenerHistorialAgrupado($idAtencion)
     // {
@@ -219,6 +258,4 @@ class SignoVitalController extends Controller
 
         return response()->json($datosAgrupados);
     }
-
-
 }

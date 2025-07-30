@@ -132,7 +132,7 @@ export default {
         ]),
 
         paciente() {
-            return this.Atencion.Paciente;
+            return this.Atencion.Paciente || this.Atencion.paciente ;
         },
         readonly() {
             return ['delete', 'show'].includes(this.action);

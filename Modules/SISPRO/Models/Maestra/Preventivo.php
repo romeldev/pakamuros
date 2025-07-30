@@ -13,5 +13,9 @@ class Preventivo extends ModelSISPRO
     protected $fillable = [
         'Codigo',
         'Descripcion',
+        'Estado'
+    ];
+    protected $casts = [
+        'Estado' => 'boolean',
     ];
 }

@@ -2,10 +2,12 @@
 
 namespace Modules\AnatoPatologia\Http\Controllers;
 
+use App\SIGH\Models\Common\Atencion;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\AnatoPatologia\Http\Requests\InformesRequest;
+use Modules\AnatoPatologia\Http\Resources\AtencionHistorialResource;
 use Modules\AnatoPatologia\Http\Resources\InformesResource;
 use Modules\AnatoPatologia\Models\Informes;
 use Modules\AnatoPatologia\Models\InformesMacro;
@@ -19,15 +21,9 @@ class InformesController extends Controller
                 'informeMacro', // Cargar informeMacro si existe
             ])
             ->where('EstadoPro', 1)
-            // ->whereHas('solicitudes.solicitudAnato', function ($query) {
-            //     $query->where('IdTipoSolicitud', '!=', 3); // Excluir IdTipoSolicitud = 3
-            // })
             ->when($request->IdInforme, function ($query) use ($request) {
                 return $query->where('IdInforme', $request->IdInforme); // Corregido
             })
-            // ->when(!$request->IdSolicitud && $request->IdAtencion, function ($query) use ($request) {
-            //     return $query->where('IdAtencion', $request->IdAtencion);
-            // })
             ->when($request->IdAtencion, function ($query) use ($request) {
                 // Filtra los informes que pertenecen a las solicitudes de la atención especificada
                 return $query->whereHas('solicitudes', function ($subQuery) use ($request) {
@@ -116,11 +112,6 @@ class InformesController extends Controller
                     $informe->informeMacro->delete();
                 }
             }
-
-            // $informe->update(['EstadoPro' => 0]);
-            // // Cambiar el estado de la solicitud asociada a 0 (pendiente)
-            // $informe->solicitudes->Estado = 0; // Cambiar el estado a 0 (pendiente)
-            // $informe->solicitudes->save();
 
             DB::connection('sigh')->commit();
 
@@ -244,28 +235,20 @@ class InformesController extends Controller
         // Devolver los datos en formato JSON
         return InformesResource::collection($informes);
     }
-    public function historialSR($idAtencion)
+    public function historialPorPaciente($idPaciente)
     {
-        // Obtener los informes relacionados a la atención
-        $informes = Informes::with([
-            'solicitudes.usuario',
-            'solicitudes.solicitudAnato',
-            'informeMacro',
-            'subprocesos.usuarioTejido',
-            'subprocesos.usuarioInclusion',
-            'subprocesos.usuarioCorte',
-            'subprocesos.usuarioColor',
-            'subprocesos.usuarioLamina',
-            'subprocesos.usuarioLectura',
-            'informeMicro',
-            'usuario',
-            'usuarioFin',
-        ])->whereHas('solicitudes', function ($query) use ($idAtencion) {
-            $query->where('IdAtencion', $idAtencion);
-        })->get();
-
-        // Devolver los datos en formato JSON
-        return InformesResource::collection($informes);
+        // Obtener todas las atenciones del paciente con sus solicitudes e informes
+        $atenciones = Atencion::whereHas('solicitudesAnato')->with([
+            'solicitudesAnato' => function($query) {
+                $query->with(['usuario', 'informe.usuario', 'informe.usuarioFin'])
+                      ->orderBy('FechaRegistro', 'desc');
+            }
+        ])
+        ->where('IdPaciente', $idPaciente)
+        ->orderBy('FechaIngreso', 'desc')
+        ->get();
+    
+        return AtencionHistorialResource::collection($atenciones);
     }
 
 }

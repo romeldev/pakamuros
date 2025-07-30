@@ -18,6 +18,8 @@
         $NroHistoria = $his->NroDocumento; //$paciente->NroHistoria;
         //dd($his->FechaNacimiento->format('d/m/Y'));
         $FechaNacimiento = $his->FechaNacimiento->format('d/m/Y');
+        $IdCondicionGestante = $his->IdCondicionGestante;
+        $FechaUltimaRegla = $his->FechaUltimaRegla ? $his->FechaUltimaRegla->format('d/m/Y') : '';
 
         $DistritoProcedencia = $his->DistritoProcedencia->Nombre
             .' ('.$his->DistritoProcedencia->Provincia->Nombre.')'
@@ -29,18 +31,20 @@
         $TipoEdad = $his->TipoEdad->Codigo;
         $TipoSexo = $his->Sexo->IdTipoSexo;
 
-        if ($incuyeTriaje) {
+        /*if ($incuyeTriaje) {
             $Triaje = $his->AtencionCe;
-        }
+        }*/
         
 
 
-        $PC = '';
-        $Pab = '';
+        $PC = $his->Pc; //$Triaje->TriajePerimCefalico ?? '';
+        $Pab = $his->Pab; //$Triaje->TriajePab ?? '';;
         $P_Pa = '';
-        $Peso = $Triaje->TriajePeso ?? '';
-        $Talla = $Triaje->TriajeTalla ?? '';
-        $Hb = '';
+        $Peso = $his->Peso; //$Triaje->TriajePeso ?? '';
+        $Talla = $his->Talla; // $Triaje->TriajeTalla ?? '';
+        $Hb = $his->Hb;
+
+        $FECHA_RESULTADO_HB = $his->FechaUltimoResultadoHb ? $his->FechaUltimoResultadoHb->format('d/m/Y') : null;
 
 
         $CondicionS = $his->IdTipoCondicionAlServicio;
@@ -64,6 +68,8 @@
             @include('his::reports.his.block', [
                 '_ApellidosNombres' => $ApellidosNombres,
                 '_FechaNacimiento' => $FechaNacimiento,
+                '_IdCondicionGestante' => $IdCondicionGestante,
+                '_FechaUltimaRegla' => $FechaUltimaRegla,
         
                 '_NroDocumento' => $NroDocumento,
                 '_NroHistoria' => $NroHistoria,
@@ -84,6 +90,7 @@
                 '_Peso' => $Peso,
                 '_Talla' => $Talla,
                 '_Hb' => $Hb,
+                '_FECHA_RESULTADO_HB' => $FECHA_RESULTADO_HB,
         
                 '_CondicionS' => $CondicionS,
                 '_CondicionE' => $CondicionE,

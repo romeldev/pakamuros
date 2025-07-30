@@ -10,7 +10,7 @@
                     <v-avatar color="white" size="28" title="Femenino" v-else>
                         <v-icon dark color="pink">mdi-face-woman</v-icon>
                     </v-avatar> &nbsp;
-                    {{ paciente.ApellidosNombres }} - {{ paciente.EdadText }} ({{ atencion.FuenteFinanciamiento }})
+                    {{ paciente.ApellidosNombres }} ( {{ paciente.edadEscalaTexto }} - {{ atencion.FuenteFinanciamiento }})
                 </div>
             </v-col>
             

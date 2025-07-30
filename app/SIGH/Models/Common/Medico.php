@@ -30,6 +30,23 @@ class Medico extends ModelSIGH {
         'egresado' => 'boolean',
     ];
 
+    public function scopeDisplaySelect($query)
+    {
+        return $query->join('Empleados as e', 'e.IdEmpleado', '=', 'Medicos.IdEmpleado')
+            ->orderBy('e.ApellidoPaterno')
+            ->where('e.esActivo', true)
+            ->orderBy('e.ApellidoMaterno')
+            ->orderBy('e.Nombres')
+            ->with('empleado')
+            ->get()
+            ->map(function ($medico) {
+                return [
+                    'value' => $medico->empleado->IdEmpleado,
+                    'text' => $medico->empleado->ApellidosNombres
+                ];
+            });
+    }    
+
     public function empleado()
     {
         return $this->belongsTo(Empleado::class, 'IdEmpleado', 'IdEmpleado')->withDefault();

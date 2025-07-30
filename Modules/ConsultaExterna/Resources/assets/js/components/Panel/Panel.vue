@@ -7,7 +7,7 @@
         AteEditable: {{ ateCeEditable }} <br> -->
         <v-card-subtitle class="externa white--text" dark>
             <v-row no-gutters>
-                <v-col cols="12" class="d-flex">
+                <v-col cols="12" class="d-flex align-center justify-center">
                     <v-btn icon small class="mr-2" dark title="Volver" @click="$router.go(-1)">
                         <v-icon>mdi-arrow-left-bold</v-icon>
                     </v-btn>
@@ -24,7 +24,8 @@
                     </v-chip>
 
                     <!-- <v-icon dark color="white">{{ paciente.IdTipoSexo==1? 'mdi-face-man': 'mdi-face-woman' }}</v-icon> -->
-                    <v-avatar color="white" size="28" title="Masculino" v-if="paciente.IdTipoSexo==1">
+                    <template v-if="isScreenWide">
+                        <v-avatar color="white" size="28" title="Masculino" v-if="paciente.IdTipoSexo==1">
                         <v-icon dark color="blue">
                             <!-- mdi-gender-male -->
                             mdi-face-man
@@ -36,23 +37,34 @@
                             mdi-face-woman
                         </v-icon>
                     </v-avatar>
-                    <template v-if="$vuetify.breakpoint.smAndUp">
-                        <span class="ml-1 mr-1 mt-1">{{ `${apellidosNombres} - ${atencion.EdadText}` }} 
-                            ({{atencion.TipoFinanciamiento }})
-                        ({{atencion.ServicioIngreso }})</span>
+                    </template>
+                    <template v-if="isScreenWide">
+                        <span class="ml-1 mr-1 mt-1">{{ `${apellidosNombres} (${paciente.edadEscalaTexto} - 
+                            ${atencion.TipoFinanciamiento}) (${atencion.ServicioIngreso})` }}</span>
                         
                     </template>
                     <v-spacer></v-spacer>
-                    <HistorialAnato :IdAtencion="atencion.IdAtencion" :Atencion="atencion" ref="HistorialAnato" />
+                    <HistorialAnato :IdAtencion="atencion.IdAtencion" :paciente="paciente" :Atencion="atencion" ref="HistorialAnato" />
                     <Historial :IdAtencion="atencion.IdAtencion" ref="Historial" />
                     <Laboratorio :IdAtencion="atencion.IdAtencion" ref="Laboratorio" />
                     <ImagenesPaciente :DocPaciente="paciente.NroDocumento" ref="imagenes" />
                 </v-col>
-                <template v-if="$vuetify.breakpoint.xsOnly">
-                    <v-col cols="12" class="d-flex justify-center text-center">
-                        <span>{{ `${apellidosNombres} - ${atencion.EdadText}` }}
-                        ({{atencion.TipoFinanciamiento }})
-                        ({{atencion.ServicioIngreso }})</span>
+                <template v-if="!isScreenWide">
+                    <v-col cols="12" class="mr-2">
+                        <v-avatar color="white" size="28" title="Masculino" v-if="paciente.IdTipoSexo==1">
+                        <v-icon dark color="blue">
+                            <!-- mdi-gender-male -->
+                            mdi-face-man
+                        </v-icon>
+                    </v-avatar>
+                    <v-avatar color="white" size="28" title="Femenino" v-else>
+                        <v-icon dark color="pink">
+                            <!-- mdi-gender-female -->
+                            mdi-face-woman
+                        </v-icon>
+                    </v-avatar>
+                        <span>{{ `${apellidosNombres} (${paciente.edadEscalaTexto} - 
+                            ${atencion.TipoFinanciamiento}) (${atencion.ServicioIngreso})` }}</span>
                     </v-col>
                 </template>
             </v-row>
@@ -182,7 +194,9 @@ export default {
             }
             return text
         },
-
+        isScreenWide() {
+            return this.$vuetify.breakpoint.width >= 850;
+        },
         tieneAlta() {
             return this.atencion.FechaHoraEgreso!=null
         },

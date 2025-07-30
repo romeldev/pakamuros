@@ -29,7 +29,6 @@ use Modules\ConsultaExterna\Http\Resources\ConsultaResource;
 use Modules\Laboratorio\Http\Resources\v1\OrdenListResources;
 use Modules\ConsultaExterna\Http\Requests\AnularEgresoRequest;
 use Modules\ConsultaExterna\Http\Requests\ConsultaSaveRequest;
-use Modules\ConsultaExterna\Http\Resources\AtencionHisResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionShowResource;
 
 use Modules\ConsultaExterna\Http\Resources\AtencionesLabResource;
@@ -60,9 +59,17 @@ class AtencionController extends Controller
             'AtencionCe',
             'MedicoIngreso.Empleado',
             'Firma',
+            'DatosAdicionales.RecibirPacienteRefcon',
+            'HisAtencion.Estado',
         ])
+            ->whereHas('servicioIngreso', function ($q) {
+                $q->where('EsAnatomiaPatologica', null);
+            })
             ->where('IdTipoServicio', [TipoServicio::CONSULTA_EXTERNA])
-            ->where('EsPacienteExterno', '<>', 1);
+            ->where('EsPacienteExterno', '<>', 1)
+            ->whereHas('ServicioIngreso', function ($q) {
+                $q->where('TopicoAmbulatorio', '<>', 1);
+            });
 
         $query->when($request->Fecha, function ($query) use ($request) {
             return $query->whereDate('FechaIngreso', $request->Fecha);
@@ -128,45 +135,124 @@ class AtencionController extends Controller
     public function show(Atencion $atencion)
     {
         $atencion->load([
-            'Estancias',
+            // Relaciones directas
+            'Cuenta.Estado',
+            'TipoServicio',
+            'origen',
+            'ServicioIngreso.PuntoCarga',
+            'ServicioIngreso',
+            'ServicioIngreso.CodigoPrestacional',
+            'ServicioIngreso.Especialidad',
+            'MedicoIngreso.Empleado',
+            'Paciente.CentroPobladoDomicilio',
+            'Paciente.CentroPobladoNacimiento',
+            'Paciente.CentroPobladoProcedencia',
+            'Paciente.Sexo',
+            'Paciente.Procedencia',
+            'Paciente.GradoInstruccion',
+            'Paciente.EstadoCivil',
+            'Paciente.DocIdentidad',
+            'Paciente.ocupacion',
+            'Paciente.tipoNumeracion',
+            'Paciente.PaisDomicilio',
+            'Paciente.PaisProcedencia',
+            'Paciente.PaisNacimiento',
+            'Paciente.DistritoProcedencia',
+            'Paciente.DistritoDomicilio',
+            'Paciente.DistritoNacimiento',
+            'Paciente.Etnia',
+            'Paciente.Idioma',
+            'Paciente.condicionMaterna',
+            'DatosAdicionales.EstablecimientoOrigen',
+            'DatosAdicionales.TipoReferenciaOrigen',
+            'DatosAdicionales.SisFiliacion',
+            'SisFua',
+            'Fua.Estado',
+            'ReporteHistoriaCe',
+            'HisAtencion.Estado',
+            'Referencia.Estado',
+            'Contrareferencia.Estado',
+
+            // Estancias y subrelaciones
             'Estancias.Servicio',
             'Estancias.Diagnostico',
             'Estancias.MedicoRecibe.Empleado',
             'Estancias.MedicoEnvia.Empleado',
-            'Estancias.Cama',
             'Estancias.Cama.ServicioPropietario',
             'Estancias.Cama.ServicioUbicacionActual',
             'Estancias.Cama.TipoCama',
             'Estancias.Cama.EstadoCama',
 
-            'AtencionDiagnosticos',
+            // Diagnósticos
             'AtencionDiagnosticos.Diagnostico',
             'AtencionDiagnosticos.SubClasificacionDx',
             'AtencionDiagnosticos.OrdenDx',
+            'AtencionDiagnosticos.HisLab',
+            'AtencionDiagnosticos.HisLab2',
+            'AtencionDiagnosticos.HisLab3',
 
-            'RecetasFarm',
+            // Recetas Farmacológicas
             'RecetasFarm.Estado',
             'RecetasFarm.PuntoCarga',
             'RecetasFarm.Detalles.Item',
+            'RecetasFarm.Detalles.Via',
+            'RecetasFarm.Detalles.FrecuenciaModel',
+            'RecetasFarm.Detalles.diagnostico',
 
-            'RecetasServ',
+            // Recetas Servicios
             'RecetasServ.Estado',
             'RecetasServ.PuntoCarga',
+            'RecetasServ.OrdenLab',
             'RecetasServ.Detalles.Item',
+            'RecetasServ.Detalles.diagnostico',
 
+            // Procedimientos solicitados
             'SolicitudesProcedimientos.Producto',
             'SolicitudesProcedimientos.Diagnostico',
 
+            // Procedimientos ejecutados
+            'Procedimientos.Producto',
+            'Procedimientos.Diagnostico',
+            'Procedimientos.SubClasificacionDx',
+            'Procedimientos.HisLab',
+            'Procedimientos.HisLab2',
+            'Procedimientos.HisLab3',
+
+            // Interconsultas
             'AtencionInterconsultas.EspecialidadSolicitada',
             'AtencionInterconsultas.MotivoInterconsulta',
             'AtencionInterconsultas.InterconsultaDiagnosticos.Diagnostico',
+            'solicitudesEspecialidades.especialidad',
+            'solicitudesEspecialidades.estadoItem',
+            'solicitudesEspecialidades.diagnostico',
 
+            // Terapias
             'OrdenesTerapias.Terapia',
             'OrdenesTerapias.Procedimientos',
 
-            'Procedimientos.Producto',
-            'Procedimientos.Diagnostico',
-            'odontoEvaluaciones',
+            // Evaluación Odontológica
+            'ultimaOdontoEvaluacion.condicionesDientes.diente',
+            'ultimaOdontoEvaluacion.condicionesDientes.condicion',
+            'ultimaOdontoEvaluacion.condicionesDientes.seccion',
+            'ultimaOdontoEvaluacion.indiceHigieneOral.plantilla',
+            'ultimaOdontoEvaluacion.cuenta',
+
+            // Archivos
+            'files.grupo',
+
+            // Actividades HIS
+            'OtrasActividades.Producto',
+            'OtrasActividades.SubClasificacionDx',
+            'OtrasActividades.HisLab',
+            'OtrasActividades.HisLab2',
+            'OtrasActividades.HisLab3',
+
+            // Emergencia
+            'AtencionEmergencia.CausaExternaMorbilidad',
+            'AtencionEmergencia',
+
+            // Triaje
+            'atencionCe',
         ]);
 
         if(request()->ria) {

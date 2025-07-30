@@ -3,6 +3,7 @@
 namespace Modules\CentroQuirurgico\Models;
 
 use Carbon\Carbon;
+use Illuminate\Support\Facades\DB;
 
 class ReporteChequeoPreSop extends Reporte
 {
@@ -13,10 +14,8 @@ class ReporteChequeoPreSop extends Reporte
             $this->FechaCreacion = now()->format('Y');
             $this->IdUsuario = auth()->id();
         }
-
         $this->IdProgramacion = $request->IdProgramacion;
         $this->Tipo = $request->Tipo;
-       
         $this->Contenido = [
             'FechaRegistro' => $request->FechaRegistro,
             'DiagnosticosPreSop' => $request->DiagnosticosPreSop,
@@ -31,7 +30,14 @@ class ReporteChequeoPreSop extends Reporte
 
     public function deleteData()
     {
+
+        if ($this->Tipo === 'LVCS') {
+            DB::table('cqx_Reporte_Detalles_LVCS')
+            ->where('IdReporte', $this->IdReporte)
+            ->delete();
+        }
         $this->delete();
+        
         return;
     }
 

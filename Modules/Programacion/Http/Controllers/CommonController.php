@@ -47,11 +47,11 @@ class CommonController extends Controller
     
     public function getMetaSelectVisorForm($request)
     {
-        $data['servicioOptions'] = Servicio::displaySelect();
+        $data['servicioOptions'] = Servicio::orderBy('Nombre')->displaySelect();
         $data['upsDepartamentoHospitalOptions'] = UpsDepartamentoHospital::displaySelect();
-        $data['departamentoOptions'] = DepartamentoHospital::displaySelect();
+        $data['departamentoOptions'] = DepartamentoHospital::orderBy('Nombre')->displaySelect();
         $data['periodoOptions'] = PeriodoProgramacion::displaySelect();     
-        $data['medicoOptions'] = Medico::displaySelect();     
+        $data['medicoOptions'] = Medico::activosDisplaySelect();     
 
         return response()->json($data);
     }
@@ -60,7 +60,7 @@ class CommonController extends Controller
     {
         // $data['turnoOptions'] = Turno::displaySelect();
         $data['turnoOptions'] = Turno::where([['Estado', 1]])->DisplaySelect();
-        $data['medicoOptions'] = Medico::displaySelect();
+        $data['medicoOptions'] = Medico::activosDisplaySelect();
         $data['consultorioOptions'] = Consultorio::displaySelect();     
         return response()->json($data);
     }

@@ -1,19 +1,17 @@
 <template>
     <v-card outlined>
         <v-card-subtitle class="d-flex py-2">
-            <v-icon left>{{icon}}</v-icon>
-            {{ title }}
-            <v-spacer></v-spacer>
+            <v-icon size="20" left>{{icon}}</v-icon>
+            <b class="mt-1">{{ title }}</b>
+            
 
             <v-menu offset-y v-if="!readMode">
                 <template v-slot:activator="{ attrs, on }">
-                    <v-btn x-small color="primary"
+                    <v-btn small icon class="ml-1"
                         v-bind="attrs"
                         v-on="on"
-                        rounded
                     >
-                        <v-icon left>mdi-plus</v-icon>
-                        Nuevo
+                        <v-icon color="primary">mdi-plus</v-icon>
                     </v-btn>
                 </template>
 
@@ -28,15 +26,16 @@
                     </v-list-item>
                 </v-list>
             </v-menu>
-            <v-btn rounded class="ml-3 info" x-small
+            <v-spacer></v-spacer>
+            <v-btn class="ml-1 mt-1 error" x-small
                 @click="$refs.solicitudHistory.open()"
                 v-if="existeHistorial"
             >
-                <v-icon small left>mdi-timeline</v-icon> Historial
+                <v-icon small>mdi-timeline</v-icon>&nbsp;Historial
             </v-btn>
         </v-card-subtitle>
 
-        <v-card-text class="px-0 py-0">
+        <v-card-text class="px-0 py-0" v-if="items.length">
             <v-data-table dense
                 :headers="headers"
                 :items="items"
@@ -45,7 +44,34 @@
                 disable-pagination
                 hide-default-footer
                 :loading="loading"
+                show-expand 
+                item-key="IdReceta" 
             >
+            <template v-slot:expanded-item="{ headers, item }">
+                <td :colspan="headers.length" class="px-0">
+                    <v-list dense>
+                        <template v-for="(detalle, index) in item.Detalles">
+                            <v-list-item :key="index">
+                                <v-list-item-content dense>
+                                    <v-list-item-title>
+                                        {{ detalle.Nombre || `Producto #${detalle.IdProducto}` }}
+                                    </v-list-item-title>
+                                    <!-- <v-list-item-subtitle>
+                                        Cantidad: {{ detalle.Cantidad }} | 
+                                        Precio: S/{{ detalle.Precio.toFixed(2) }}
+                                    </v-list-item-subtitle> -->
+                                </v-list-item-content>
+                                <v-list-item-action>
+                                    <v-chip x-small outlined class="mr-2">
+                                        DX: {{ getDiagnosticoCode(detalle.IdDiagnostico) }}
+                                    </v-chip>
+                                </v-list-item-action>
+                            </v-list-item>
+                            <v-divider class="ma-0" v-if="index < item.Detalles.length - 1"></v-divider>
+                        </template>
+                    </v-list>
+                </td>
+            </template>
                 <template v-slot:[`item.Fecha`]="{ item }" >
                     {{ item.Fecha | moment('DD/MM/YYYY HH:mm') }}
                 </template>
@@ -66,18 +92,22 @@
                                  <v-icon small>mdi-cog</v-icon>
                             </v-btn>
                         </template>
-                        <v-list>
+                        <v-list dense>
                             <v-list-item @click="clickCrud('show', item, index )">
+                                <v-icon small left>mdi-eye</v-icon>
                                 <v-list-item-title>Ver</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('edit', item, index )" v-if="!readMode" :disabled="item.IdEstado!=1">
-                                <v-list-item-title>Editar</v-list-item-title>
+                                <v-icon class="success--text" small left>mdi-pencil</v-icon>
+                                <v-list-item-title class="success--text">Editar</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="generaTicket(item)">
-                                <v-list-item-title>Ticket</v-list-item-title>
+                                <v-icon class="primary--text" small left>mdi-printer</v-icon>
+                                <v-list-item-title class="primary--text">Ticket</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('delete', item, index )" v-if="!readMode" :disabled="item.IdEstado!=1">
-                                <v-list-item-title>Eliminar</v-list-item-title>
+                                <v-icon class="error--text" small left>mdi-delete</v-icon>
+                                <v-list-item-title class="error--text">Eliminar</v-list-item-title>
                             </v-list-item>
                         </v-list>
                     </v-menu>
@@ -118,7 +148,7 @@ export default {
     data() {
         return {
             icon: 'mdi-ab-testing',
-            title: 'SOLICITUDES MEDICAS',
+            title: 'SOLICITUDES MÉDICAS',
             apiResource: '/common/receta-servs',
 
             form: new Form({
@@ -126,11 +156,12 @@ export default {
             }),
 
             headers: [
-                { text: 'Codigo', value: 'IdReceta' },
-                { text: 'Fecha', value: 'Fecha' },
+                { text: '', value: 'data-table-expand', align: 'center'  },
+                { text: 'Código', value: 'IdReceta', align: 'center'  },
+                { text: 'Fecha Registro', value: 'Fecha', align: 'center'  },
                 { text: 'Estado', value: 'Estado', align: 'center' },
-                { text: 'Punto', value: 'PuntoCarga' },
-                { text: '', value: 'actions', width: 100, align: 'center' },
+                { text: 'Punto Carga', value: 'PuntoCarga' },
+                { text: 'Acciones', value: 'actions', width: 100, align: 'center' },
             ],
         }
     },
@@ -146,6 +177,11 @@ export default {
     },
 
     methods: {
+            getDiagnosticoCode(idDiagnostico) {
+                if (!idDiagnostico) return 'N/A';
+                const diagnostico = this.diagnosticos.find(d => d.IdDiagnostico === idDiagnostico);
+                return diagnostico?.Codigo || idDiagnostico; // Muestra el código o el ID si no existe
+            },
         clickCrud(action='create', item=null, index=null, puntoCarga) {
             if(action=='create'){
                 item = {
@@ -205,5 +241,9 @@ export default {
 }
 </script>
 
-<style scoped> 
+<style scoped>
+/* .v-data-table >>> .v-data-table__expanded__content { 
+    box-shadow: none !important;
+    background-color: #f5f5f5;  /* Fondo gris claro 
+}*/
 </style>

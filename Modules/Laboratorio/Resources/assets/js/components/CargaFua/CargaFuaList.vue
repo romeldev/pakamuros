@@ -1,74 +1,71 @@
 <template>
-    <v-card outline class="mx-2 my-1">
+    <v-card class="elevation-0">
         <v-card-title>
-            <v-row>
-                <v-col cols="12" class="d-flex">
                     <v-icon left>{{ icon }}</v-icon
                     >{{ title }}
-                    <v-spacer></v-spacer>                    
-                </v-col>
-            </v-row>            
+                    <v-spacer></v-spacer>
         </v-card-title>
-        <v-card-text class="px-0 py-0">
-            <v-divider></v-divider>
-                <v-row class="pt-3">
-                    <v-col class="flex" md="6">
+        <v-divider class="ma-0 mb-2"></v-divider>
+        <v-card-text>
+                <v-row dense>
+                    <v-col cols="12" sm="5" md="4">
                         <v-text-field dense outlined
-                            type="search"
-                            placeholder="Codigo" 
+                            type="search" clearable
+                            label="Código" 
                             v-model="form.codigo" 
                             hide-details 
                             @keyup.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-col class="flex" md="6">
+                    <v-col cols="10" sm="6" md="5">
                         <v-text-field  dense outlined
-                            type="search"
-                            placeholder="Examen" 
+                            type="search" clearable
+                            label="Examen" 
                             v-model="form.Descripcion" 
                             hide-details 
                             @keyup.enter="getData()">
                         </v-text-field>
                     </v-col>
-                </v-row>
-            <v-divider></v-divider>    
-            <v-data-table
-            :headers="headers"
-            :items="items"
-            :loading="loading"
-            disable-sort
-            disable-filtering
-            hide-default-footer
-            :items-per-page="itemsPerPage"
-            mobile-breakpoint="0"
-            >
-                <template v-slot:[`item.actions`]="{ item }">                   
-                    <v-btn icon>
-                            <v-icon @click="clickCrud('show', item)" small>mdi-code-greater-than</v-icon>
-                        </v-btn>
-                </template>
-            </v-data-table>
+                    <v-col cols="2" sm="1" md="1">
+                        <v-btn class="primary" fab small @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
+                    </v-col>
+                    <v-col cols="12" class="mt-2 mb-2">
+                        <v-data-table
+                            :headers="headers"
+                            :items="items"
+                            :loading="loading"
+                            disable-sort
+                            disable-filtering
+                            hide-default-footer
+                            class="elevation-2 rounded"
+                            :items-per-page="itemsPerPage"
+                            >
+                            <template v-slot:[`item.actions`]="{ item }">                   
+                                <v-btn icon dark small>
+                                        <v-icon @click="clickCrud('show', item)" color="success">mdi-eye</v-icon>
+                                    </v-btn>
+                            </template>
+                        </v-data-table>
+                    </v-col>
+                    <v-col cols="12" sm="2" md="2">
+                        <v-select dense outlined
+                            v-model="itemsPerPage"
+                            :items="[10, 25, 50, 100]"
+                            label="Ítems por página"
+                            hide-details="auto"
+                            @change="getData()"
+                        ></v-select>
+                    </v-col>
+                    <v-col cols="12" sm="10" md="10">
+                        <v-pagination class="mx-auto"
+                            v-model="page"
+                            :length="pageCount"
+                            total-visible="7"
+                            @input="getData(false)"
+                        ></v-pagination>
+                    </v-col>
+                </v-row> 
         </v-card-text>
-        <v-card-actions>
-            <div style="width: 180px">
-                <v-select
-                dense
-                outlined
-                v-model="itemsPerPage"
-                :items="[10, 25, 50, 100]"
-                label="Registros por pagina"
-                hide-details="auto"
-                @change="getData()"
-                ></v-select>
-            </div>
-            <v-pagination
-                class="mx-auto"
-                v-model="page"
-                :length="pageCount"
-                total-visible="10"
-                @input="getData()"
-            ></v-pagination>
-        </v-card-actions>
     </v-card>
 </template>
 <script>
@@ -77,7 +74,7 @@ export default {
     data(){
         return {
             icon: "mdi-cogs",
-            title: "Gestión carga FUA",
+            title: "GESTIÓN CARGA FUA",
             loading: false,
             form: new Form({
                 IdExamenPlantilla:null,
@@ -88,10 +85,10 @@ export default {
 
             },
             headers:[
-                { text: "ID", value: "IdExamenPlantilla" }, 
-                { text: "Codigo", value: "codigo" }, 
+                { text: "ID", value: "IdExamenPlantilla", align: "center" }, 
+                { text: "Código", value: "codigo", align: "center" }, 
                 { text: "Examen", value: "Descripcion" }, 
-                { text: "Operaciones", value: "actions", width: 100, align: "center" },
+                { text: "Acciones", value: "actions", width: 100, align: "center" },
             ],
             loadedMeta:false,
             items: [],
