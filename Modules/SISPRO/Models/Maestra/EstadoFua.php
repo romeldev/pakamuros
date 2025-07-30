@@ -22,6 +22,11 @@ class EstadoFua extends ModelSISPRO
     protected $fillable = [
         'Descripcion',
         'Color',
+        'Activo',
+    ];
+
+    protected $casts = [
+        'Activo' => 'boolean',
     ];
 
     public function scopeDisplaySelect($builder)
@@ -31,6 +36,7 @@ class EstadoFua extends ModelSISPRO
                 'value' => $item->IdEstado,
                 'text'  => $item->Descripcion,
                 'Color'  => $item->Color,
+                'Activo' => $item->Activo,
             ];
         });
     }

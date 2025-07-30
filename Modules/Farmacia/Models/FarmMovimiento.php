@@ -39,7 +39,10 @@ class FarmMovimiento extends ModelSIGH
         "idUsuarioAnulacion",
         "fechaCreacion",
         "idUsuario",
-        "idEstadoMovimiento"
+        "idEstadoMovimiento",
+        "LockWeb",
+        "IdEstadoRecepcion",
+        "MotivoRechazo",
     ];
 
     protected $casts = [
@@ -51,6 +54,7 @@ class FarmMovimiento extends ModelSIGH
         "idUsuarioAnulacion" => "integer",
         "idUsuario" => "integer",
         "idEstadoMovimiento" => "integer",
+        "IdEstadoRecepcion" => "integer",
         "fechaCreacion" => "datetime",
         "Total" => "float",
     ];
@@ -162,6 +166,11 @@ class FarmMovimiento extends ModelSIGH
         return $this->hasOne(Donacion::class, ['movNumero', 'movTipo'], ['MovNumero', 'MovTipo']);
     }
 
+    public function estadoRecepcion()
+    {
+        return $this->belongsTo(EstadoRecepcion::class,  'IdEstadoRecepcion', 'IdEstado')->withDefault();
+    }
+
     public function getAuditTablaAttribute()
     {
         return "FarmMovimiento/$this->MovTipo/$this->MovNumero";
@@ -177,6 +186,10 @@ class FarmMovimiento extends ModelSIGH
         $this->DocumentoNumero = $request['DocumentoNumero'];
         $this->Observaciones = $request['Observaciones'];
         $this->Total = $request['Total'];
+        $this->LockWeb = 1;
+        $this->IdEstadoRecepcion = $request['IdEstadoRecepcion'];
+        $this->MotivoRechazo = $request['MotivoRechazo'];
+
         if (isset($this->MovNumero) && isset($this->MovTipo)) {
             //EDIT ACTIONS
             $action = 'M';

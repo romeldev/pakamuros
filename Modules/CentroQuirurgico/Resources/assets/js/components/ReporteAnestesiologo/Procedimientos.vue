@@ -5,70 +5,53 @@
                 {{ title }}
             </span>
 
-            <BuscarServicioDialog
-                ref="BuscarServicioDialog"
-                @select="handleBuscarServicio"
-                :close-after-select="false"
-                v-if="!readonly"
-            /> 
+            <BuscarServicioDialog ref="BuscarServicioDialog" @select="handleBuscarServicio" :close-after-select="false"
+                :datosform="form" :idFuenteFinanciamiento="form.idFuenteFinanciamiento" v-if="!readonly" />
         </v-card-subtitle>
         <v-card-text class="pa-0">
-            <v-data-table
-                dense
-                :headers="headers"
-                :items="items"
-
-                disable-filtering
-                disable-sort
-                disable-pagination
-                hide-default-footer
-            >
-                <template v-slot:[`item.Diagnostico`]="{ item, index }" >
-                    <select v-model="item.IdDiagnostico"
-                        :class="{
+            <div style="height: 100px; overflow-y: auto;">
+                <v-data-table dense :headers="headers" :items="items" disable-filtering disable-sort disable-pagination
+                    hide-default-footer>
+                    <template v-slot:[`item.Diagnostico`]="{ item, index }">
+                        <select v-model="item.IdDiagnostico" :class="{
                             'input-cell': true,
                             'input-invalid': form.errors.has(`${formKey}.${index}.IdDiagnostico`)
-                        }"
-                        :readonly="readonly"
-                    >
-                        <option v-for="(dx, key) in diagnosticos"
-                            :key="key"
-                            :value="dx.IdDiagnostico"
-                            :title="dx.Descripcion"
-                        >
-                            {{ dx.Codigo }}
-                        </option>
-                    </select>
-                </template>
-                <template v-slot:[`item.Tipo`]="{ item, index }" >
-                    <select v-model="item.Tipo"
-                        :class="{
+                        }" :readonly="readonly">
+                            <option v-for="(dx, key) in diagnosticos" :key="key" :value="dx.IdDiagnostico"
+                                :title="dx.Descripcion">
+                                {{ dx.Codigo }}
+                            </option>
+                        </select>
+                    </template>
+                    <template v-slot:[`item.Tipo`]="{ item, index }">
+                        <select v-model="item.Tipo" :class="{
                             'input-cell': true,
                             'input-invalid': form.errors.has(`${formKey}.${index}.Tipo`)
-                        }"
-                        :readonly="readonly"
-                    >
-                        <option v-for="(item, key) in tiposDx"
-                            :key="key"
-                            :value="item.value"
-                        >
-                            {{ item.text }}
-                        </option>
-                    </select>
-                </template>
+                        }" :readonly="readonly">
+                            <option v-for="(item, key) in tiposDx" :key="key" :value="item.value">
+                                {{ item.text }}
+                            </option>
+                        </select>
+                    </template>
 
-                <template v-slot:[`item.actions`]="{ item }" >
-                    <v-btn icon small @click="removeItem(item)" v-if="!readonly">
-                        <v-icon small>mdi-delete</v-icon>
-                    </v-btn>
-                </template>
-            </v-data-table>
+                    <template v-slot:[`item.actions`]="{ item }">
+                        <v-btn icon small @click="removeItem(item)" v-if="!readonly">
+                            <v-icon small>mdi-delete</v-icon>
+                        </v-btn>
+                    </template>
+                </v-data-table>
+            </div>
         </v-card-text>
     </v-card>
 </template>
 
 <script>
+import BuscarServicioDialog from './BuscarServicioDialog.vue'
 export default {
+    components: {
+        BuscarServicioDialog
+    },
+
     props: {
         title: {
             type: String,
@@ -129,7 +112,7 @@ export default {
         addItem(item) {
             const foundItem = this.items.find(i => i.IdProducto === item.IdProducto)
 
-            if(foundItem) {
+            if (foundItem) {
                 this.$toast('warning', `La cirugía ${item.Codigo} ya ha sido agregada`)
                 return
             }
@@ -153,22 +136,22 @@ export default {
 </script>
 
 <style scoped>
-    .input-cell {
-        width: 100% !important;
-        outline: 0 !important;
-        text-align-last:center !important;
-        background-color: #D7D7D7 !important;
-    }
+.input-cell {
+    width: 100% !important;
+    outline: 0 !important;
+    text-align-last: center !important;
+    background-color: #D7D7D7 !important;
+}
 
-    .input-cell:focus {
-        border: solid;
-        border-width: 1px !important;
-        border-color: #2B81D6 !important
-    }
+.input-cell:focus {
+    border: solid;
+    border-width: 1px !important;
+    border-color: #2B81D6 !important
+}
 
-    .input-invalid {
-        border: solid;
-        border-width: 1px !important;
-        border-color: red !important
-    }
+.input-invalid {
+    border: solid;
+    border-width: 1px !important;
+    border-color: red !important
+}
 </style>

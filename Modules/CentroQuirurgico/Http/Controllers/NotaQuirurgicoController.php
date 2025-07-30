@@ -15,19 +15,7 @@ use Modules\CentroQuirurgico\Http\Resources\NotaQuirurgicoResource;
 
 class NotaQuirurgicoController extends Controller
 {
-    // public function index(Request $request)
-    // {
-    //     $validator = Validator::make($request->all(), [
-    //         'IdAtencion' => 'required|integer',
-    //     ]);
-    //     if ($validator->fails()) return response()->json($validator->errors(), 422);
-    //     $data = NotaQuirurgico::whereIn('IdAtencion', [$request->IdAtencion,$request->IdEmerHosp])
-    //         ->with(['Responsable'])
-    //         ->orderBy('FechaApertura', 'desc')
-    //         ->get();
 
-    //     return NotaQuirurgicoResource::collection($data);
-    // }
     public function index(Request $request)
     {
         // Validate the request
@@ -46,7 +34,7 @@ class NotaQuirurgicoController extends Controller
         // Format and return the data
         return NotaQuirurgicoResource::collection($data);
     }
-  
+
 
     public function store(NotaQuirurgicoRequest $request)
     {
@@ -77,11 +65,11 @@ class NotaQuirurgicoController extends Controller
             $notaEnfermeria->DatosObjetivos = $request->DatosObjetivos ?? $notaEnfermeria->DatosObjetivos;
             $notaEnfermeria->Apreciacion = $request->Apreciacion ?? $notaEnfermeria->Apreciacion;
             $notaEnfermeria->PlanPreanestesica = $request->Apreciacion ?? $notaEnfermeria->PlanPreanestesica;
-           // $notaEnfermeria->Estado = $request->Estado ?? $notaEnfermeria->Estado;
+            // $notaEnfermeria->Estado = $request->Estado ?? $notaEnfermeria->Estado;
             // Guarda los cambios en la tabla 'EnfNotasDiagnosticos'
             $notaEnfermeria->save();
 
-         
+
 
             DB::connection()->commit();
             return new NotaQuirurgicoResource($notaEnfermeria);
@@ -91,8 +79,6 @@ class NotaQuirurgicoController extends Controller
         }
     }
 
-
-
     public function destroy(NotaQuirurgico $notaQuirurgico)
     {
         DB::connection()->beginTransaction();
@@ -100,7 +86,7 @@ class NotaQuirurgicoController extends Controller
             $deleted = $notaQuirurgico->deleteData();
             // return response()->json([ 'deleted' => $deleted ]);
             DB::connection()->commit();
-            return response()->json([ 'deleted' => $deleted ]);
+            return response()->json(['deleted' => $deleted]);
         } catch (\Exception $e) {
             DB::connection()->rollBack();
             return response()->json($e->getMessage(), 500);
@@ -152,9 +138,9 @@ class NotaQuirurgicoController extends Controller
                 $msm = '';
                 switch ($campo) {
                     case 'DatosSubjetivos':
-                        case 'DatosObjetivos':
-                        case 'Apreciacion':
-                        case 'PlanPreanestesica':
+                    case 'DatosObjetivos':
+                    case 'Apreciacion':
+                    case 'PlanPreanestesica':
                         $msm = 'Registro Exitoso';
                         break;
                     default:
@@ -180,17 +166,17 @@ class NotaQuirurgicoController extends Controller
                 $msm = '';
                 switch ($campo) {
                     case 'DatosSubjetivos':
-                        case 'DatosObjetivos':
-                        case 'Apreciacion':
-                        case 'PlanPreanestesica':
+                    case 'DatosObjetivos':
+                    case 'Apreciacion':
+                    case 'PlanPreanestesica':
                         $msm = 'Registro Exitoso';
                         break;
                     default:
                         $msm = 'Registro Exitoso';
                         break;
-                    // default:
-                    //     $msm = 'Registro Exitoso';
-                    //     break;
+                        // default:
+                        //     $msm = 'Registro Exitoso';
+                        //     break;
                 }
                 return response()->json(['success' => true, 'message' => $msm]);
             } else {
@@ -227,7 +213,6 @@ class NotaQuirurgicoController extends Controller
     }
     public function getIdReporteAnestesiologo($idAtencion)
     {
-        // Buscar la atención y su reporte de anestesiología asociado
         $atencion = Atencion::where('IdAtencion', $idAtencion)->with('anestesiologo.reporteAnestesiologo')->first();
 
         if ($atencion && $atencion->anestesiologo && $atencion->anestesiologo->reporteAnestesiologo) {
@@ -238,5 +223,23 @@ class NotaQuirurgicoController extends Controller
             return response()->json(['message' => 'No se encontró el reporte de anestesiología para esta atención'], 404);
         }
     }
-    
+    public function obtenerultimafecha_apertura($idAtencion)
+    {
+        // Verifica si se pasó el IdAtencion
+        // if (is_null($idAtencion)) {
+        //     return response()->json(['error' => 'IdAtencion no está definido.'], 400);
+        // }
+
+        $IdcuentaatencionE = DB::connection('sigh')->table('AtencionesEmerHosp')
+            ->where('IdcuentaatencionH', $idAtencion)
+            ->value('IdcuentaatencionE');
+        $valor = $IdcuentaatencionE !== null ? $IdcuentaatencionE : $idAtencion;
+        $notaDiag = NotaQuirurgico::where('idAtencion', $valor)
+            ->orderBy('FechaCierre', 'desc')
+            ->first();
+        if (!$notaDiag) {
+            return response()->json(['message' => 'No hay notas de enfermería previas. Puede crear una nueva nota.'], 200);
+        }
+        return response()->json($notaDiag);
+    }
 }

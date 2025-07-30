@@ -152,12 +152,6 @@
                                 >
                                     <v-icon small color="error">mdi-delete</v-icon>
                                 </v-btn>
-                                <!-- <v-btn @click="consultar(item)" small
-                                    title="Consultar"
-                                    :loading="consulting==item.IdPaquete"
-                                >
-                                    <v-icon small>mdi-reload</v-icon>
-                                </v-btn> -->
                             </v-btn-toggle>
                         </template>
                     </v-data-table>
@@ -415,27 +409,6 @@ export default {
             }
         },
 
-        async consultar(paquete) {
-            try {
-                this.consulting = paquete.IdPaquete
-                const {data} = await this.form.post(`${this.apiResource}/${paquete.IdPaquete}/consultar`)
-                const res = data.data
-
-                if(res.consulta.status==false){
-                    this.$toast('error', res.consulta.message )
-                }else {
-                    this.$toast('success', res.consulta.message )
-                    const paqueteTmp = res.paquete
-                    let index = this.items.findIndex(x => x.IdPaquete == paqueteTmp.IdPaquete)
-                    this.items.splice(index, 1, paqueteTmp)
-                }
-            } catch (error) {
-                console.error(error.message)
-                this.$toast('error', 'Error al consultar el paquete')
-            } finally {
-                this.consulting = -1
-            }
-        },
 
         async eliminar(paquete) {
             if( !confirm(`¿Desea elimnar el paquete ${paquete.Nombre}?`) ) return

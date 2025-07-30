@@ -14,6 +14,7 @@ class SolicitudesResource extends JsonResource
      */
     public function toArray($request)
     {
+        $cantidadSoli = $this->atencionAnato->servicioIngreso->EsAnatomiaPatologica ?? null;
         return [
 
             'IdSolicitud' => $this->IdSolicitud,
@@ -22,14 +23,16 @@ class SolicitudesResource extends JsonResource
             'IdProcedimiento' => $this->IdProcedimiento,
             'IdBiopsiaPieza' => $this->IdBiopsiaPieza,
             'IdUsuario' => $this->IdUsuario,
-            'IdDiagnostico' => $this->IdDiagnostico,
+            'IdDiagnostico' => $this->IdDiagnostico ?? null,
             'Cantidad' => $this->Cantidad,
+            'CantidadSoli' => $cantidadSoli,
             'CodigoMuestra' => $this->CodigoMuestra,
             'Correlativo' => $this->Correlativo ?? null,
             'Estado' => $this->Estado,
             'nombrePaciente' => $this->atencionAnato->paciente->ApellidosNombres,
             'nombreSolicitud' => $this->solicitudAnato->Descripcion ?? null,
             'IdAtencion' => $this->IdAtencion ?? null,
+            'IdEvolucion' => $this->IdEvolucion ?? null,
 
             'IdInforme' => $this->informe->IdInforme ?? null,
 
@@ -50,6 +53,7 @@ class SolicitudesResource extends JsonResource
                 'ResulColposcopia' => $this->detalleCervical->ResulColposcopia ?? null,
                 'Hallazgos' => $this->detalleCervical->Hallazgos ?? null,
             ] : (in_array($this->IdTipoSolicitud, [4, 5]) ? [
+                'DatosMuestraCito' => $this->detalleCitologia->DatosMuestraCito ?? null,
                 'TiempoEnf' => $this->detalleCitologia->TiempoEnf ?? null,
                 'SintPrincipal' => $this->detalleCitologia->SintPrincipal ?? null,
                 'RelatoEnf' => $this->detalleCitologia->RelatoEnf ?? null,

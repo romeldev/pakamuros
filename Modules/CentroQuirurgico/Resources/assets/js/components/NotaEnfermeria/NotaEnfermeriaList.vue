@@ -1,8 +1,8 @@
 <template>
 
 
-    <v-card outlined>
-        <v-card-subtitle class="d-flex py-2">
+    <v-card class="elevation-0">
+        <!-- <v-card-subtitle class="d-flex py-2">
             <v-icon left>{{ icon }}</v-icon>
             {{ title }}
             <v-spacer></v-spacer>
@@ -12,11 +12,21 @@
                     <v-icon  left>mdi-plus</v-icon> Nuevo
                 </v-btn>
             </template>
-        </v-card-subtitle>
+        </v-card-subtitle> -->
+        <v-card-title>
+            <v-icon left color="refcon">{{ icon }}</v-icon>
+            <b>{{ title }}</b>
+            <v-btn small icon color="primary" class="ml-1" @click="clickCrud('create')">
+                <v-icon>mdi-plus</v-icon>
+            </v-btn>
+            <v-spacer></v-spacer>
+        </v-card-title>
+        <v-divider class="ma-0"></v-divider>
 
-        <v-card-text class="pa-0">
-            <v-data-table :headers="headers" dense :items="items" :items-per-page="5" density="compact" item-key="name"
-                class="elevation-1">
+
+        <v-card-text >
+            <v-data-table :headers="headers"  :items="items" disable-filtering disable-sort hide-default-footer 
+            :loading="loading"  class="elevation-2 rounded mb-2 mt-2">
                 <template v-slot:[`item.FechaApertura`]="{ item }">
 
                     {{ formatFecha(item.FechaApertura) }}
@@ -42,8 +52,7 @@
                                     </v-list-item-title>
                                 </v-list-item> 
 
-                                <v-list-item @click="clickCrud('edit', item, index)" v-if="!readMode"
-                                    :disabled="String(item.IdResponsable) !== String($user().IdEmpleado)">
+                                <v-list-item @click="clickCrud('edit', item, index)" >
                                     <v-list-item-icon>
                                         <v-icon>mdi-pencil</v-icon>
                                     </v-list-item-icon>
@@ -115,7 +124,7 @@ export default {
             headers: [
                 { text: 'ID', value: 'IdNota' },
                 { text: 'Fecha Apertura', value: 'FechaApertura' },
-                { text: 'Responsable', value: 'Usuario' },
+            //    { text: 'Responsable', value: 'Usuario' },
                // { text: 'Estado', value: 'Estado' },
               //  { text: 'Fecha Cierre', value: 'FechaCierre' },
               //  { text: 'Servicio', value: 'NombreServicio' },
@@ -131,7 +140,7 @@ export default {
 
     mounted() {
         this.getData()
-        console.log('66666--->')
+        
     },
     computed:{
         ...mapState({
@@ -163,7 +172,7 @@ export default {
         // },
         clickCrud(action='create', item=null, index=null){
             if(action=='create') {
-                console.log('aaa',item)
+              //  console.log('aaa',item)
                 item = [...this.items].filter(ne => ne.IdAtencion == this.IdAtencion).sort( (a, b) => b.IdNota - a.IdNota)[0] || { IdAtencion: this.IdAtencion , 
                     IdServicio: this.ServicioIngreso
                 }
@@ -204,7 +213,7 @@ export default {
             if (!fecha) {
                 return '';
             }
-            console.log("hola fecha");
+          //  console.log("hola fecha");
             return moment(fecha).format('DD/MM/YYYY HH:mm');
         },
 
@@ -216,8 +225,7 @@ export default {
                     IdEmerHosp: this.Atencion.EmerHosp?.Atencion.IdAtencion
 
                 }
-                console.log('IdAtencion:', this.IdAtencion);
-                console.log('IdEmerHosp:', this.Atencion.EmerHosp?.Atencion.IdAtencion);
+                 
                 const { data } = await this.form.get(this.apiResource, { params })
                 this.items = data.data
                 this.itemsLoaded = true

@@ -34,7 +34,7 @@
                     </v-autocomplete>
                 </v-col>
                 <v-col cols="12">
-                    <v-btn @click="clear()" color="error" block outlined>LIMPIAR FILTROS</v-btn>
+                    <v-btn @click="clear()" color="error" block><v-icon>mdi-broom</v-icon>LIMPIAR FILTROS</v-btn>
                 </v-col>
                 <v-col cols="12">
                     <v-alert dense text type="warning">
@@ -52,7 +52,7 @@
                                     </template>
                                     <span>HORA INICIO: </span>{{ programacion?.HoraInicio }} <br>
                                     <span>HORA FIN: </span>{{ programacion?.HoraFin }} <br>
-                                    <span>Medico: </span>{{ medicos.find(x => x.IdMedico ==
+                                    <span>P. de la Salud: </span>{{ medicos.find(x => x.IdMedico ==
                         programacion.IdMedico)?.ApellidosNombres }} <br>
                                     <span>Consultorio: </span>{{ servicios.find(x => x.IdServicio ==
                         programacion.IdServicio)?.Nombre }}
@@ -420,7 +420,7 @@ export default {
 <style scoped>
 
 .custom-scroll {
-    height: calc(50vh - 96px);
+    height: calc(50vh - 120px);
     overflow-y: auto;
 }
 </style>

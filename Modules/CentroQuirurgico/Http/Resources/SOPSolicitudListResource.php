@@ -33,7 +33,8 @@ class SOPSolicitudListResource extends JsonResource
             'es_emergencia'         => $this->es_emergencia,
             'estado_id'             => $this->estado_id,
             'estado'                => $this->estado,
-            'tipoSolicitud'         => $this->es_emergencia === null ? 'CIRUGIA DIA/PROC' : ($this->es_emergencia ? 'EMERGENCIA' : 'ELECTIVA'),
+           // 'tipoSolicitud'         => $this->es_emergencia === null ? 'CIRUGIA DIA/PROC' : ($this->es_emergencia ? 'EMERGENCIA' : 'ELECTIVA'),
+            'tipoSolicitud'         => $this->es_emergencia === null ? 'Cirugía día/proc' : ($this->es_emergencia ? 'Emergencia' : 'Electiva'),
             'tipoDocIdentidad'      => needle($paciente->TipoDocIdentidad)->Descripcion,
             'NroDocumento'          => needle($paciente)->NroDocumento ?? 'S/N',
             /** END PACIENTE**/
@@ -50,6 +51,8 @@ class SOPSolicitudListResource extends JsonResource
             'RecibidoSolicitudSOP' => $this->Programacion->RecibidoSolicitudSOP ?? 0,
             'EstadoProgramacion' => $this->EstadoProgramacion ?? 0,
             'MotivoDenegado' =>  $this->MotivoDenegado,
+            'RespuestaCheckList' => RespuestaChecklistResource::make($this->respuestaChecklist) ?? [],
+ 
             'SolicitudSop'          => [
                 'IdSolicitudSop'    => $this->id,
                 //  'IdPaciente'        => $paciente->FullName,
@@ -82,6 +85,7 @@ class SOPSolicitudListResource extends JsonResource
             'Atencion' =>  [
                 'IdAtencion' => $this->AtencionMaster->IdAtencion,
                 'IdCuenta' => $this->AtencionMaster->IdCuenta,
+                'idFuenteFinanciamiento' => $this->AtencionMaster->idFuenteFinanciamiento,
                 'Fecha' => $this->AtencionMaster->FechaHoraIngreso,
                 'Servicio' => $this->AtencionMaster->ServicioIngreso->Nombre,
                 'IdMedico' => $this->AtencionMaster->IdMedico,

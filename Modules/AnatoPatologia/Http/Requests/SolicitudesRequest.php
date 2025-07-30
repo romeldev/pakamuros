@@ -37,6 +37,7 @@ class SolicitudesRequest extends FormRequest
             'FechaRegistro' => 'nullable|string',
             'Estado' => 'required|integer',
             'IdUsuario' => 'nullable|integer',
+            'IdEvolucion' => 'nullable|integer',
             'detalles' => 'required|array', // Los detalles deben ser un array
         ];
 
@@ -61,6 +62,7 @@ class SolicitudesRequest extends FormRequest
             $rules['detalles.TiempoEnf'] = 'required|string|min:4|max:255';
             $rules['detalles.SintPrincipal'] = 'required|string|min:10|max:255';
             $rules['detalles.RelatoEnf'] = 'required|string|min:10|max:255';
+            $rules['detalles.DatosMuestraCito'] = 'required|string|min:10|max:255';
 
             // Reglas para los exámenes de citología
             $rules['detalles.Examenes'] = 'min:1|required|array';

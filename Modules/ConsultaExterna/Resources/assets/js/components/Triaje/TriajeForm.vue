@@ -1,9 +1,23 @@
 <template>
-    <v-dialog v-model="dialog" width="850" scrollable persistent :fullscreen="$vuetify.breakpoint.smAndDown">
+    <v-dialog v-model="dialog" width="900" scrollable persistent :fullscreen="$vuetify.breakpoint.smAndDown">
         <v-card :loading="loading">
             <v-card-title>
                 <v-icon left v-if="icon">{{icon}}</v-icon>
                 {{ title }}
+                <div v-if="action=='create' && !atencion.IdAtencion">
+                    <BuscarCuenta
+                            ref="BuscarCuenta"
+                            @searched="handleBuscarCuenta"
+                            @onClear="handleClearBuscarCuenta"
+                            v-if="action=='create' && !atencion.IdAtencion"
+                        />
+                </div>
+                <v-btn small rounded depressed class="mt-0 ml-4 mb-0 error" 
+                    @click="clearForm()"
+                    v-if="action=='create' && atencion.IdAtencion"
+                >
+                    <v-icon small>mdi-broom</v-icon>&nbsp;Limpiar
+                </v-btn>
                 <v-spacer></v-spacer>
                 <v-btn dark fab x-small color="error" @click="closeForm()">
                     <v-icon>mdi-close</v-icon>
@@ -11,28 +25,30 @@
             </v-card-title>
             <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text class="pt-3">
-                <v-row>
-                    <v-col v-if="action=='create' && !atencion.IdAtencion">
+                <v-row dense>
+                    <!-- <v-col v-if="action=='create' && !atencion.IdAtencion">
                         <BuscarCuenta
                             ref="BuscarCuenta"
                             @searched="handleBuscarCuenta"
                             @onClear="handleClearBuscarCuenta"
                             v-if="action=='create' && !atencion.IdAtencion"
                         />
-                    </v-col>
-                    <v-col cols="12">
-                        <InfoAtencion :action="action" :paciente="paciente" :atencion="atencion" @click:clear="clearForm()" />
+                    </v-col> -->
+                    <v-col cols="12" sm="5">
+                        <InfoAtencion :action="action" :paciente="paciente" :atencion="atencion" />
 
                         <span class="text-caption red--text pl-3"
                             v-if="form.errors.has('IdOrdenPago')"
                             v-html="form.errors.get('IdOrdenPago')"
                         ></span>
+                        
                     </v-col>
-
-                    <v-col cols="12" sm="5">
+                    <v-col cols="12" sm="7">
                         <InfoPaciente :paciente="paciente" :atencion="atencion" />
-
-                        <InfoFiliacion class="mt-3"
+                    </v-col>
+                    
+                    <v-col cols="12" sm="5" class="mt-1">
+                        <InfoFiliacion
                             ref="InfoFiliacion"
                             v-if="esAtencionSis"
                             :loading="loadingFiliacion"
@@ -47,31 +63,23 @@
                         ></span>
 
                         <!-- <br> -->
-                    <div v-if="paciente.Sexo !== 'Masculino' " class="mt-n3">
+                        <div v-if="paciente.Sexo !== 'Masculino' " class="mt-n3">
 
-                        <div v-if="paciente.IdCondicionMaterna !== 2">
-                            <label class="grey--text">¿Es gestante? </label>
-                                <div class="form-check" >
-                                    <input class="form-check-input" :disabled="isdisabled" type="radio" v-model="form.CondicionMaterna" id="flexRadioDefault1" value="1">
-                                    <label class="form-check-label" for="flexRadioDefault1">
-                                    Si
-                                    </label>
-                                </div>
-                              <div class="form-check">
-                                <input class="form-check-input" :disabled="isdisabled" type="radio" v-model="form.CondicionMaterna" id="flexRadioDefault2" value="0" checked>
-                                <label class="form-check-label" for="flexRadioDefault2">
-                                  No
-                                </label>
-                              </div>
-
+                            <div v-if="atencion.IdAtencion != null && atencion.IdCondicionAlta == null" class="text-center">
+                                <v-alert type="error" dense text class="mb-4">
+                                    <b>ACTUALIZAR CONDICIÓN MATERNA</b>
+                                </v-alert>
+                                <PacienteCondicionMaterna :iconSize="40" :required="paciente.IdTipoSexo == 2"
+                                    :IdPaciente="paciente.IdPaciente" :Name="paciente.ApellidosNombres" 
+                                    :IdCondicionMaterna.sync="paciente.IdCondicionMaterna" ref="PacienteCondicionMaterna" 
+                                    @updated="handleCondicionMaternaUpdated"
+                                />
+                            </div>
                         </div>
-
-                    </div>
-
                     </v-col>
 
-                    <v-col cols="12" sm="7">
-                        <v-row>
+                    <v-col cols="12" sm="7" class="mt-2">
+                        <v-row dense>
                             <!-- Presion -->
                             <v-col cols="12" sm="6">
                                 <v-text-field dense outlined
@@ -83,22 +91,28 @@
                                     :error-messages="form.errors.get('Presion')"
                                     :clearable="clearable"
                                     :readonly="readonly"
+                                    @keypress="onlyNumber($event)"
+                                    maxlength="7"
+                                    minlength="5"
                                 ></v-text-field>
                             </v-col>
                             <!-- Temperatura -->
-                            <v-col cols="6" sm="6">
-                                <v-text-field dense outlined
-                                    type="tel"
-                                    :label="`Temp ${rangeStr(vnTemp)}`"
-                                    v-model="form.Temperatura"
-                                    hide-details="auto"
-                                    :error="form.errors.has('Temperatura')"
-                                    :error-messages="form.errors.get('Temperatura')"
-                                    suffix="°C"
-                                    :clearable="clearable"
-                                    :readonly="readonly"
-                                ></v-text-field>
-                            </v-col>
+                                <v-col cols="6" sm="6">
+                                    <v-text-field dense outlined
+                                        type="tel"
+                                        :label="`Temp ${rangeStr(vnTemp)}`"
+                                        v-model="form.Temperatura"
+                                        hide-details="auto"
+                                        :error="form.errors.has('Temperatura')"
+                                        :error-messages="form.errors.get('Temperatura')"
+                                        suffix="°C"
+                                        :clearable="clearable"
+                                        :readonly="readonly"
+                                        @keypress="onlyNumber($event)"
+                                        maxlength="5"
+                                        minlength="2"
+                                    ></v-text-field>
+                                </v-col>
 
                             <!-- Pulso -->
                             <v-col cols="6" sm="6">
@@ -111,6 +125,10 @@
                                     :error-messages="form.errors.get('Pulso')"
                                     :clearable="clearable"
                                     :readonly="readonly"
+                                    @keypress="onlyNumber($event)"
+                                    @input="form.FrecCardiaca = $event" 
+                                    maxlength="3"
+                                    minlength="2"
                                 ></v-text-field>
                             </v-col>
                             <!-- FrecRespiratoria -->
@@ -124,6 +142,9 @@
                                     :error-messages="form.errors.get('FrecRespiratoria')"
                                     :clearable="clearable"
                                     :readonly="readonly"
+                                    @keypress="onlyNumber($event)"
+                                    maxlength="2"
+                                    minlength="1"
                                 ></v-text-field>
                             </v-col>
                             <!-- FrecCardiaca -->
@@ -137,6 +158,9 @@
                                     :error-messages="form.errors.get('FrecCardiaca')"
                                     :clearable="clearable"
                                     :readonly="readonly"
+                                    @keypress="onlyNumber($event)"
+                                    maxlength="3"
+                                    minlength="2"
                                 ></v-text-field>
                             </v-col>
                             <!-- SatO2 -->
@@ -151,6 +175,9 @@
                                     :clearable="clearable"
                                     :readonly="readonly"
                                     suffix="%"
+                                    @keypress="onlyNumber($event)"
+                                    maxlength="3"
+                                    minlength="2"
                                 ></v-text-field>
                             </v-col>
                             <!-- Peso -->
@@ -165,6 +192,9 @@
                                     suffix="Kg"
                                     :clearable="clearable"
                                     :readonly="readonly"
+                                    @keypress="onlyNumber($event)"
+                                    maxlength="7"
+                                    minlength="2"
                                 ></v-text-field>
                             </v-col>
                             <!-- Talla -->
@@ -179,6 +209,9 @@
                                     suffix="cm"
                                     :clearable="clearable"
                                     :readonly="readonly"
+                                    @keypress="onlyNumber($event)"
+                                    maxlength="7"
+                                    minlength="2"
                                 ></v-text-field>
                             </v-col>
                             <!-- Pab -->
@@ -192,6 +225,9 @@
                                     suffix="cm"
                                     :clearable="clearable"
                                     :readonly="readonly"
+                                    @keypress="onlyNumber($event)"
+                                    maxlength="7"
+                                    minlength="2"
                                 ></v-text-field>
                             </v-col>
                             <!-- Fecha -->
@@ -199,7 +235,7 @@
                                 <v-text-field dense outlined
                                     disabled
                                     type="date"
-                                    label="Fecha de atención"
+                                    label="Fecha de registro"
                                     v-model="form.Fecha"
                                     hide-details="auto"
                                     :error="form.errors.has('Fecha')"
@@ -217,6 +253,11 @@
                 <v-alert dense outlined type="error" v-if="this.form.errors.has('message')" icon="mdi-alert">
                     {{ this.form.errors.get('message') }}
                 </v-alert>
+                <div v-if="atencion.FechaEgreso != null" class="text-center mt-1">
+                                <v-alert type="warning" dense text>
+                                    <b>NO SE PUEDES HACER ESTA ACCIÓN. PACIENTE CON EGRESO</b>
+                                </v-alert>
+                        </div>
 
                 <v-spacer></v-spacer>
                 <v-btn color="primary"
@@ -229,13 +270,13 @@
                     @click="onSubmit()"
                     v-if="action=='edit'"
                     :loading="saving"
-                    :disabled="loadingForm"
+                    :disabled="loadingForm || atencion.FechaEgreso != null"
                 >Actualizar</v-btn>
                 <v-btn color="error"
                     @click="onSubmit()"
                     v-if="action=='delete'"
                     :loading="saving"
-                    :disabled="loadingForm"
+                    :disabled="loadingForm || atencion.IdCondicionAlta != null"
                 >Eliminar</v-btn>
             </v-card-actions>
         </v-card>
@@ -246,7 +287,7 @@
 import BuscarCuenta from './BuscarCuenta.vue'
 import InfoPaciente from './InfoPaciente.vue'
 import InfoAtencion from './InfoAtencion.vue'
-
+import PacienteCondicionMaterna from '@moduleArchivo/components/Paciente/PacienteCondicionMaterna.vue'
 
 
 
@@ -257,12 +298,13 @@ export default {
         InfoPaciente,
         BuscarCuenta,
         InfoAtencion,
+        PacienteCondicionMaterna
     },
 
     data() {
         return {
             icon: 'mdi-heart-pulse',
-            title: 'CE - TRIAJE',
+            title: 'TRIAJE - CE',
             dialog: false,
             saving: false,
             loading: false,
@@ -322,14 +364,11 @@ export default {
 
     computed: {
         readonly() {
-            return ['delete', 'show'].includes(this.action)
+            return ['delete', 'show'].includes(this.action) || this.atencion.FechaEgreso != null
         },
         clearable() {
-            return ['create', 'edit'].includes(this.action)
+            return ['create', 'edit'].includes(this.action) && this.atencion.FechaEgreso == null
         },
-    // esmasculino() {
-    //   return this.paciente.Sexo === 'Masculino';
-    // },
     condicionMaternaModel() {
         if (this.action === 'create') {
             return this.paciente.IdCondicionMaterna;
@@ -416,7 +455,20 @@ export default {
   },
 
     methods: {
-
+        onlyNumber(event) {
+            const charCode = event.which || event.keyCode;
+            
+            // Teclas permitidas para todos los campos
+            const commonAllowedKeys = [
+                46,47, // . y /
+                48,49,50,51,52,53,54,55,56,57  // números 0-9
+            ];
+            
+            // Bloquear cualquier otra tecla no permitida
+            if (!commonAllowedKeys.includes(charCode)) {
+                event.preventDefault();
+            }
+        },
         clearForm() {
             this.form.clear()
             this.form.reset()
@@ -424,8 +476,8 @@ export default {
             this.atencion = {}
         },
         handleChange(value) {
-      //console.log("Nuevo valor:", value);
-    },
+            //console.log("Nuevo valor:", value);
+        },
         rangeStr(vn, dev=false) {
             let range = this.rangeArr(vn)
 
@@ -478,7 +530,15 @@ export default {
             this.atencion = {}
             this.paciente = {}
         },
-
+        handleCondicionMaternaUpdated(data) {
+            // Actualizar el formulario padre
+            // this.cargarRegistro();
+            
+            // Si necesitas resetear algo específico en el hijo:
+            if (this.$refs.PacienteCondicionMaterna) {
+                this.$refs.PacienteCondicionMaterna.form.reset();
+            }
+        },
         async openForm({action='create', item=null, index=null}){
             this.form.clear()
             this.form.reset()
@@ -586,6 +646,7 @@ export default {
 
         async onSubmit() {
             this.form.Filiacion = this.esAtencionSis? this.atencion.Filiacion: null
+            this.form.IdCondicionMaterna = this.paciente.IdCondicionMaterna; // Asegúrate de incluir esto
             // this.form.Filiacion.FechaCaducidad = '2024-01-14'
             try {
 
@@ -610,14 +671,23 @@ export default {
                 }
                 this.closeForm()
             } catch (error) {
-                this.form.errors.has('TriajeFecha') && this.$toast('warning', this.form.errors.get('TriajeFecha'))
-                this.form.errors.has('IdAtencion') && this.$toast('warning', this.form.errors.get('IdAtencion'))
-                if(error.response && error.response.status!=422){
-                    this.$toast('error', error.message)
+                    // Manejar errores de validación
+                    if (error.response && error.response.status === 422) {
+                        const errors = error.response.data.errors;
+                        if (errors.IdCondicionMaterna) {
+                            this.$toast('warning', errors.IdCondicionMaterna[0], {
+                                timeout: 5000,  // Duración de 5 segundos (5000ms)
+                            });
+                        }
+                        // Manejar otros errores...
+                        this.form.errors.has('TriajeFecha') && this.$toast('warning', this.form.errors.get('TriajeFecha'));
+                        this.form.errors.has('IdAtencion') && this.$toast('warning', this.form.errors.get('IdAtencion'));
+                    } else if (error.response && error.response.status!=422) {
+                        this.$toast('error', error.message);
+                    }
+                } finally {
+                    this.saving = false
                 }
-            } finally {
-                this.saving = false
-            }
         },
 
         async getMeta() {

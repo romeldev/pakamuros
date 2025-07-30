@@ -26,6 +26,8 @@ class ProgramacionShowResource extends JsonResource
             'Orden' => $this->Orden,
             'TiempoHoras' => $this->TiempoHoras,
             'Observaciones' => $this->Observaciones,
+            'idFuenteFinanciamiento' =>  $this->Atencion->idFuenteFinanciamiento,
+
 
             'Diagnosticos' => $this->ProgramacionDiagnosticos->map(function($item) {
                 return [
@@ -72,10 +74,10 @@ class ProgramacionShowResource extends JsonResource
             'SolicitudSop' => [
                 'IdSolicitudSop' => $this->SolicitudSop->id,
                 'IdPaciente' => $this->SolicitudSop->paciente_id,
-                'Paciente' => $this->SolicitudSop->paciente->Fullname,
-                'ServicioOrigen' => $this->SolicitudSop->Servicio->Nombre,
-                'IdCirujano' => $this->SolicitudSop->Especialista->IdEmpleado,
-                'Cirujano' => $this->SolicitudSop->Especialista->ApellidosNombres,
+                // 'Paciente' => $this->SolicitudSop->paciente->Fullname,
+                //'ServicioOrigen' => $this->SolicitudSop->Servicio->Nombre,
+                //'IdCirujano' => $this->SolicitudSop->Especialista->IdEmpleado,
+               // 'Cirujano' => $this->SolicitudSop->Especialista->ApellidosNombres,
                 'fecha_estimada_qx' => $this->SolicitudSop->fecha_estimada_qx,
             ],
 

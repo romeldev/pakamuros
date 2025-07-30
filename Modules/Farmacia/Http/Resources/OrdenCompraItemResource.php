@@ -34,10 +34,12 @@ class OrdenCompraItemResource extends JsonResource
                 'Nombre'        => $this->Bien->NOMBRE_ITEM,
                 'InsumoFarm'    => $this->getInsumo(),
             ],
+            'MovAlmacenDetalle' => $this->detalle(),
         ];
     }
 
-    private function getInsumo(){
+    private function getInsumo()
+    {
         if (!$this->Bien->InsumoFarm) return null;
         $InsumoFarm = $this->Bien->InsumoFarm;
         return [
@@ -50,5 +52,33 @@ class OrdenCompraItemResource extends JsonResource
             'PrecioUltCompra' => $InsumoFarm->PrecioUltCompra,
             'IdTipoSalidaBienInsumo' => $InsumoFarm->idTipoSalidaBienInsumo,
         ];
+    }
+
+    private function detalle()
+    {
+        $item = $this->MovAlmacenDetalle;
+        return [
+            'Especificaciones' => $item->especificaciones,
+            'Parts' => $this->extraerDatos($item->especificaciones),
+        ];
+    }
+
+    private function extraerDatos($texto)
+    {
+        // $pattern = '/(?:L|LOTE|L\.T|L\.T\.)\s*:\s*([A-Z0-9]+)[\s\-]+(?:FV|FVC|F\/V|F\.V|F\.V\.)\s*:\s*((?:\d{2}\/\d{4})|(?:\d{2}\/\d{2}\/\d{4}))[\s\-]+(?:RS|R\.S|R\.S\.|R\/S)\s*:\s*([A-Z0-9]+)/i';
+        $pattern = '/(?:LOTE|L\.T|L\.T\.|L)\.?\s*:?\s*([A-Z0-9\.]+)[\s\-]+(?:FV|FVC|F\/V|F\.V|F\.V\.)\.?\s*:?\s*((?:\d{2}[\/\.]\d{4})|(?:\d{2}[\/\.]\d{2}[\/\.]\d{4}))[\s\-]+(?:RS|R\.S|R\.S\.|R\/S)\.?\s*:?\s*([A-Z0-9\.]+)/i';
+        preg_match_all($pattern, $texto, $matches, PREG_SET_ORDER);
+
+        $resultados = [];
+
+        foreach ($matches as $match) {
+            $resultados[] = [
+                'Lote' => $match[1] ?? null,
+                'FV' => $match[2] ?? null,
+                'RS' => $match[3] ?? null,
+            ];
+        }
+
+        return $resultados;
     }
 }

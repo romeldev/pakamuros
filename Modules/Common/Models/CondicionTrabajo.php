@@ -3,6 +3,7 @@
 namespace Modules\Common\Models;
 
 use App\Models\ModelSIGH;
+use Modules\His\Models\HisCondicion;
 
 class CondicionTrabajo extends ModelSIGH
 {
@@ -10,11 +11,12 @@ class CondicionTrabajo extends ModelSIGH
 
     protected $primaryKey = 'IdCondicionTrabajo';
 
-    protected $fillable = ['Descripcion', 'Estado', 'IdRegimenLaboral'];
+    protected $fillable = ['Descripcion', 'Estado', 'IdRegimenLaboral', 'IdCondicionHis'];
 
     protected $casts = [
         'Estado' => 'boolean',
-        'IdRegimenLaboral' => 'integer'
+        'IdRegimenLaboral' => 'integer',
+        'IdCondicionHis' => 'integer',
     ];
 
     public $timestamps = false; // Si no estás usando timestamps
@@ -41,6 +43,7 @@ class CondicionTrabajo extends ModelSIGH
         $this->Descripcion = $request->Descripcion;
         $this->IdRegimenLaboral = $request->IdRegimenLaboral;
         $this->Estado = $request->Estado;
+        $this->IdCondicionHis = $request->IdCondicionHis;
 
         // Guarda el modelo (esto maneja tanto la creación como la actualización)
         $this->save();
@@ -60,6 +63,10 @@ class CondicionTrabajo extends ModelSIGH
     public function empleados()
     {
         return $this->hasMany(Empleado::class, 'IdCondicionTrabajo', 'IdCondicionTrabajo');  // Relación inversa
+    }
+
+    public function condicionHis(){
+        return $this->belongsTo(HisCondicion::class, 'IdCondicionHis', 'IdCondicion');
     }
 
 

@@ -20,6 +20,14 @@ use Illuminate\Support\Facades\Storage;
 use Jenssegers\Agent\Agent;
 
 
+
+if (!function_exists('CollectorRegistry')) {
+    function collectorRegistry(): \Prometheus\CollectorRegistry
+    {
+        return new \Prometheus\CollectorRegistry(new \Modules\Log\Prometheus\SQLServerAdapter());
+    }
+}
+
 if (!function_exists('path')) {
     function path(...$params)
     {
@@ -390,7 +398,7 @@ if (!function_exists('removeAccents')) {
 function strLimit($text, $limit = null, $completeWith = '')
 {
     if ($limit) {
-        return strlen($text) > $limit ? substr($text, 0, $limit) . $completeWith : $text;
+        return strlen($text) > $limit ? mb_substr($text, 0, $limit) . $completeWith : $text;
     }
 }
 
@@ -660,4 +668,19 @@ function eliminarNulos($data) {
         return $data;
     }
     return $data;
+}
+
+function digemid_scrap($registro_sanitario)
+{
+
+    $bin = base_path('bin/digemid/digemid');
+    $host = Parametro::findKey('FARMACIA.ApiScrapingDigemid');
+
+    $comando = "{$bin} --numero=$registro_sanitario -h=$host";
+
+    exec($comando, $salida, $resultado);
+
+    $res = $resultado === 0 && isset($salida[0]) ? json_decode($salida[0]) : null;
+
+    return $res;
 }

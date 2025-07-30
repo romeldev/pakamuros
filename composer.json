@@ -40,6 +40,7 @@
         "phpoffice/phpword": "^1.1",
         "phpseclib/phpseclib": "^3.0",
         "picqer/php-barcode-generator": "^2.4",
+        "promphp/prometheus_client_php": "^2.14",
         "pusher/pusher-php-server": "^4.1",
         "ramsey/uuid": "^4.2",
         "rap2hpoutre/laravel-log-viewer": "^2.3",

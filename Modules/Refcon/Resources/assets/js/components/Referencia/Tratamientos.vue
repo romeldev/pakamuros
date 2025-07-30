@@ -1,9 +1,10 @@
 <template>
     <v-card outlined>
         <v-card-subtitle class="d-flex py-2">
+            <v-icon size="20" left>mdi-needle</v-icon>
             <b>TRATAMIENTO</b>
-            <v-btn x-small rounded class="primary ml-3" @click="openBuscarMedicamento()">
-                Buscar
+            <v-btn x-small rounded class="primary ml-2" v-if="!readonly" @click="openBuscarMedicamento()">
+                <v-icon left x-small>mdi-magnify</v-icon><span class="ml-n2">Buscar</span>
             </v-btn>
         </v-card-subtitle>
         <v-card-text class="pa-0">
@@ -17,6 +18,7 @@
             >
                 <template v-slot:[`item.Frecuencia`]="{ item, index }" >
                     <textarea rows="1"
+                        :readonly="readonly"
                         v-model="item.Frecuencia"
                         :class="{
                             'input-cell': true,
@@ -27,6 +29,7 @@
                 </template>
                 <template v-slot:[`item.Periodo`]="{ item, index }" >
                     <input type="number"
+                        :readonly="readonly"
                         v-model="item.Periodo"
                         :class="{
                             'input-cell': true,
@@ -37,6 +40,7 @@
                 </template>
                 <template v-slot:[`item.Cantidad`]="{ item, index }" >
                     <input type="number"
+                        :readonly="readonly"
                         v-model="item.Cantidad"
                         :class="{
                             'input-cell': true,
@@ -47,6 +51,7 @@
                 </template>
                 <template v-slot:[`item.IdUnidadTiempo`]="{ item, index }" >
                     <select
+                        :disabled="readonly"
                         v-model="item.IdUnidadTiempo"
                         :class="{
                             'input-cell': true,
@@ -64,6 +69,7 @@
                 </template>
                 <template v-slot:[`item.CodigoDx`]="{ item, index }" >
                     <select
+                        :disabled="readonly"
                         v-model="item.CodigoDx"
                         :class="{
                             'input-cell': true,
@@ -81,8 +87,8 @@
                     </select>
                 </template>
                 <template v-slot:[`item.actions`]="{ item }" >
-                    <v-btn @click="removeItem(item)" icon small>
-                        <v-icon>mdi-delete-empty-outline</v-icon>
+                    <v-btn @click="removeItem(item)" icon x-small :disabled="readonly">
+                        <v-icon color="error">mdi-delete</v-icon>
                     </v-btn>
                 </template>
             </v-data-table>
@@ -112,20 +118,22 @@ export default {
         unidadesTiempo: {
             type: Array,
             default: () => []
-        }
+        },
+        readonly: { type: Boolean },
+        clearable: { type: Boolean },
     },
 
     data() {
         return {
             headers: [
-                { text: 'Codigo', value: 'Codigo' },
-                { text: 'Descripcion', value: 'Descripcion' },
-                { text: 'Cant', value: 'Cantidad', width: 80, align: 'center' },
+                { text: 'Código', value: 'Codigo', align: 'center' },
+                { text: 'Descripción', value: 'Descripcion' },
+                { text: 'Cantidad', value: 'Cantidad', width: 80, align: 'center' },
                 { text: 'Frecuencia', value: 'Frecuencia' },
-                { text: 'Periodo', value: 'Periodo', width: 80 },
-                { text: 'U.Tiempo', value: 'IdUnidadTiempo', width: 100 },
+                { text: 'Periodo', value: 'Periodo', width: 80, align: 'center' },
+                { text: 'Ud. Tiempo', value: 'IdUnidadTiempo', width: 100, align: 'center' },
                 { text: 'DX', value: 'CodigoDx', width: 80, align: 'center' },
-                { text: '', value: 'actions', width: 60, align: 'right' }
+                { text: 'Acciones', value: 'actions', width: 60, align: 'center' }
             ],
         }
     },
@@ -152,7 +160,7 @@ export default {
                 IdUnidadTiempo: null,
                 CodigoDx: null,
             })
-        
+
         },
 
         removeItem(item) {

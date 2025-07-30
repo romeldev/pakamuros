@@ -15,13 +15,13 @@ class PaqueteFua extends ModelSISPRO {
     protected $fillable = [
         'IdPaquete',
         'IdFua',
-        'Observaciones',
+        'Payload',
     ];
 
     protected $casts = [
         'IdPaquete' => 'integer',
         'IdFua' => 'integer',
-        'Observaciones' => 'integer',
+        'Payload' => 'array',
     ];
 
     public function fua()

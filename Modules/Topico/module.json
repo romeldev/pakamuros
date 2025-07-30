@@ -1,0 +1,13 @@
+{
+    "name": "Topico",
+    "alias": "topico",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Topico\\Providers\\TopicoServiceProvider"
+    ],
+    "aliases": {},
+    "files": [],
+    "requires": []
+}

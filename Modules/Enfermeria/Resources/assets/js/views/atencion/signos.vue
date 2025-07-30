@@ -2,25 +2,43 @@
 
     <v-card flat>
         <div>
-            <v-btn-toggle
-                borderless
-                v-model="tab"
-            >
-                <v-btn value="sv">
-                    <v-icon :left="!$vuetify.breakpoint.smAndDown">mdi-heart-pulse</v-icon>
-                    <span class="hidden-sm-and-down">SIGNOS VITALES</span>
-                </v-btn>
+            <v-btn-toggle borderless v-model="tab">
+                <!-- Botón Signos Vitales -->
+                <v-tooltip bottom>
+                    <template v-slot:activator="{ on, attrs }">
+                        <v-btn value="sv" v-bind="attrs" v-on="on">
+                            <v-icon :left="!$vuetify.breakpoint.xsOnly && tab === 'sv'">
+                                mdi-heart-pulse
+                            </v-icon>
+                            <span v-if="!$vuetify.breakpoint.xsOnly && tab === 'sv'">
+                                SIGNOS VITALES
+                            </span>
+                        </v-btn>
+                    </template>
+                    <span v-if="tab !== 'sv' || $vuetify.breakpoint.xsOnly">
+                        SIGNOS VITALES
+                    </span>
+                </v-tooltip>
 
-                <v-btn value="egresos24">
-                    <v-icon :left="!$vuetify.breakpoint.smAndDown">mdi-water-minus</v-icon>
-                    <span class="hidden-sm-and-down">EGRESOS 24H</span>
-
-                </v-btn>
-
+                <!-- Botón Egresos 24H -->
+                <v-tooltip bottom>
+                    <template v-slot:activator="{ on, attrs }">
+                        <v-btn value="egresos24" v-bind="attrs" v-on="on">
+                            <v-icon :left="!$vuetify.breakpoint.xsOnly && tab === 'egresos24'">
+                                mdi-water-minus
+                            </v-icon>
+                            <span v-if="!$vuetify.breakpoint.xsOnly && tab === 'egresos24'">
+                                EGRESOS 24H
+                            </span>
+                        </v-btn>
+                    </template>
+                    <span v-if="tab !== 'egresos24' || $vuetify.breakpoint.xsOnly">
+                        EGRESOS 24H
+                    </span>
+                </v-tooltip>
             </v-btn-toggle>
 
             <v-btn v-if="_estancias.length < 2"
-
                 large depressed class="ml-5 mt-n2"
                 @click="goGraficaSV(_estancias[0])">
                 <v-icon :left="!$vuetify.breakpoint.smAndDown">mdi-chart-line</v-icon>
@@ -32,7 +50,7 @@
                     <v-btn large depressed class="ml-5 mt-n2" v-bind="attrs"
                     v-on="on">
                         <v-icon :left="!$vuetify.breakpoint.smAndDown">mdi-chart-line</v-icon>
-                        <span class="hidden-sm-and-down">Grafica</span>
+                        <span class="hidden-sm-and-down">Gráfica</span>
                     </v-btn>
 
                 </template>

@@ -37,6 +37,11 @@ class Establecimiento extends ModelSIGH {
         'IdTipo ' => 'integer',
     ];
 
+    public function categoria()
+    {
+        return $this->belongsTo(CategoriaEstablecimiento::class, 'CodigoTipoCat', 'Idcategoria')->withDefault();
+    }
+
     public function distrito()
     {
         return $this->belongsTo(Distrito::class, 'IdDistrito', 'IdDistrito')->withDefault();

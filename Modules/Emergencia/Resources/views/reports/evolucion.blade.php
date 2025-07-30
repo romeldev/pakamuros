@@ -7,8 +7,8 @@
     <title>Evolucion</title>
 
     {{-- importar hce.css --}}
-    <link rel="stylesheet" href="{{ asset('css/oficio.css') }}">
-    {{-- {!! cssInLine('css/oficio.css') !!} --}}
+    {{--<link rel="stylesheet" href="{{ asset('css/oficio.css') }}">--}}
+    {!! cssInLine('css/oficio.css') !!}
 </head>
 <body>
     @php
@@ -119,8 +119,8 @@
             </tr>
             <tr>
                 <td class="text-center">{{ $sv->Presion? $sv->Presion.' mmHg': '' }}</td>
-                <td class="text-center">{{ $sv->Fc? $sv->Fc.' r.p.m': '' }}</td>
-                <td class="text-center">{{ $sv->Fr? $sv->Fr.' l.p.m': '' }}</td>
+                <td class="text-center">{{ $sv->Fc? $sv->Fc.' l.p.m': '' }}</td>
+                <td class="text-center">{{ $sv->Fr? $sv->Fr.' r.p.m': '' }}</td>
                 <td class="text-center">{{ $sv->Sato2? $sv->Sato2.' %': '' }}</td>
                 <td class="text-center">{{ $sv->Temp? $sv->Temp.' °C': '' }}</td>
                 <td class="text-center">{{ $sv->Peso? $sv->Peso.' kg': '' }}</td>

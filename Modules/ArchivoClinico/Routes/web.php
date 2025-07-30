@@ -52,5 +52,6 @@ Route::prefix('archivoclinico')->group(function () {
     Route::post('asignar-cuenta', 'PacienteNNController@asignarCuenta');
 
     Route::get('seguimiento', 'SeguimientoController@listHistoriaClinica');
+    Route::get('seguimiento/paciente', 'SeguimientoController@getPaciente');
 
 });

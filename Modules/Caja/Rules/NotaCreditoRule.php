@@ -15,9 +15,7 @@ class NotaCreditoRule implements Rule
      *
      * @return void
      */
-    public function __construct()
-    {
-    }
+    public function __construct() {}
 
     /**
      * Determine if the validation rule passes.
@@ -43,8 +41,16 @@ class NotaCreditoRule implements Rule
             if ($noValidar) return true;
             $movIngreso = FarmMovimiento::where('idEstadoMovimiento', 1)
                 ->where('MovTipo', 'E')
-                ->whereHas('detalles', function ($query) use ($comprobante) {
-                    $query->where('DocumentoNumero', $comprobante->ComprobanteFMT);
+                ->where(function ($query) use ($comprobante) {
+                    $query->where(function ($query) use ($comprobante) {
+                        $query->whereHas('notaIngreso', function ($query) use ($comprobante) {
+                            $query->where('idComprobantePago', $comprobante->IdComprobantePago);
+                        });
+                    })->orWhere(function ($query) use ($comprobante) {
+                        $query->whereHas('detalles', function ($query) use ($comprobante) {
+                            $query->where('DocumentoNumero', $comprobante->ComprobanteFMT);
+                        });
+                    });
                 })->first();
 
             if (!$movIngreso) {

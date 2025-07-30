@@ -31,7 +31,9 @@
                             :readonly="action !='create'"
                             :loading="loading"
                             @change="inicializarSubescalas"
-                        ></v-autocomplete>
+                        ></v-autocomplete>  
+                 
+              
                     </v-col>
 
                     <!-- Renderizar subescalas, campos y valores dinámicamente -->
@@ -126,42 +128,26 @@ export default {
             'valoresCampoList', // Lista de valores desde Vuex
         ]),
         filteredEscalasList() {
-            // Si la edad es menos de 3 DIAS, solo se muestra aldrete, steward, Apgar, silverman, capurro y ramsay
-            if (Number(this.paciente.EdadEnDias) < 3) {
-                return this.escalasList.filter(escala => [3, 6, 7, 8, 9, 12].includes(escala.Id));
-            }
-            // Si la edad es menos de 3 DIAS, solo se muestra aldrete, steward, silverman y ramsay
-            if (Number(this.paciente.EdadEnDias) > 2 && Number(this.paciente.EdadEnDias) <= 28) {
-                return this.escalasList.filter(escala => [3, 6, 8, 12].includes(escala.Id));
-            }
-            // Si la edad es mas de 28 dias y menos de 2 años, solo se muestra caidas & upp, aldrete, steward, ramsay y flebitis (maddox)
-            if (Number(this.paciente.EdadEnDias) >= 29 && Number(this.paciente.EdadEnSemanas) < 28) {
-                return this.escalasList.filter(escala => [1, 2, 3, 6, 12, 15].includes(escala.Id));
-                // en el medio se agrega escala de PIPP. DE 28 DIAS A 28 SEMANAS, LUEGO DE SE 28 SEMANAS A 40 SEMANAS}
-                //LUEGO DE 40 SEMANAS A 2 AÑOS EL ANTERIOR
-            }
-            // Si la edad es mas de 28 dias y menos de 2 años, solo se muestra caidas & upp, aldrete, steward, ramsay y flebitis (maddox)
-            if (Number(this.paciente.EdadEnSemanas) >= 28 && Number(this.paciente.EdadEnSemanas) <= 40) {
-                return this.escalasList.filter(escala => [1, 2, 3, 6, 12, 15, 17].includes(escala.Id));
-            }
-            // Si la edad es mas de 28 dias y menos de 2 años, solo se muestra caidas & upp, aldrete, steward, ramsay y flebitis (maddox)
-            if (Number(this.paciente.EdadEnSemanas) > 40 && Number(this.paciente.edadEscala) < 2) {
-                return this.escalasList.filter(escala => [1, 2, 3, 6, 12, 15].includes(escala.Id));
-            }
-            // Si la edad es mas de 2 años, solo se muestra caidas & upp, aldrete, steward, bromage, ramsay y flebitis (maddox)
-            if (Number(this.paciente.edadEscala) >= 2 && Number(this.paciente.edadEscala) < 6) {
-                return this.escalasList.filter(escala => [1, 2, 3, 6, 11, 12, 15].includes(escala.Id));
-            }
-            // Si la edad es mas de 2 años, solo se muestra caidas & upp, aldrete, steward, bromage, ramsay, eva y flebitis (maddox)
-            if (Number(this.paciente.edadEscala) >= 6 && Number(this.paciente.edadEscala) < 15) {
-                return this.escalasList.filter(escala => [1, 2, 3, 6, 11, 12, 14, 15].includes(escala.Id));
-            }
-            // Si la edad es mas de 2 años, solo se muestra caidas & upp, aldrete, steward, bromage, ramsay, eva y flebitis (maddox)
-            if (Number(this.paciente.edadEscala) >= 15) {
-                return this.escalasList.filter(escala => [1, 2, 3, 4, 5, 6, 10, 11, 12, 13, 14, 15, 16, 18, 19, 20, 21, 22, 23].includes(escala.Id));
-            }12
-            // Si la edad es menor que 3 DIAS, devolvemos toda la lista
-            // return this.escalasList;
+            // Defino cómo se llaman las unidades desde la BD
+            const unidadesPaciente = {
+                'Minutos': this.paciente.EdadEnMinutos ?? 0, 
+                'Horas': this.paciente.EdadEnHoras ?? 0,
+                'Días': this.paciente.EdadEnDias ?? 0,
+                'Semanas': this.paciente.EdadEnSemanas ?? 0,
+                'Meses': this.paciente.EdadEnMeses ?? 0,
+                'Años': this.paciente.edadEscala ?? 0
+            };
+
+            // Aplico el filtro dinámico
+            return this.escalasList.filter(escala => {
+                const edadMenorPaciente = unidadesPaciente[escala.UnidadMenor] ?? 0;
+                const edadMayorPaciente = unidadesPaciente[escala.UnidadMayor] ?? 0;
+
+                const cumpleMenor = edadMenorPaciente >= escala.Menor;
+                const cumpleMayor = edadMayorPaciente <= escala.Mayor;
+
+                return cumpleMenor && cumpleMayor;
+            });
         },
         // Filtrar subescalas por la escala seleccionada
         subescalasFiltradas() {
@@ -191,7 +177,9 @@ export default {
             return subescalas;
         },
         paciente() {
-            return this.Atencion.Paciente;
+            console.log("Atencionform--->",this.Atencion)
+             return this.Atencion.paciente || this.Atencion.Paciente ;
+            //return this.Atencion.Paciente;
         },
         readonly() {
             return ['delete', 'show'].includes(this.action);

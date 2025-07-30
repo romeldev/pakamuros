@@ -6,6 +6,7 @@ use GuzzleHttp\Client;
 use Modules\Common\Models\Parametro;
 use GuzzleHttp\Psr7\Request;
 use Modules\Log\Jobs\RegAuditReniec;
+use Modules\Log\Services\ServiceNotifier;
 
 class ReniecService
 {
@@ -22,7 +23,7 @@ class ReniecService
         $this->password = Parametro::findKey('RENIEC.CLAVE');
     }
 
-	public function search(string $document)
+	public function search(string $document, $externalRequest = null)
     {
         $result = [ 'success' => false, 'message' => null, 'data' => null ];
 
@@ -33,6 +34,7 @@ class ReniecService
 
         $body = $this->buildSoapBody($document);
 
+        $serviceNotifier = new ServiceNotifier('CONSULTA_RENIEC');
 
         try {
             $request = new Request('POST', 'http://wsvmin.minsa.gob.pe/wsreniecmq/serviciomq.asmx', $headers, $body);
@@ -44,10 +46,32 @@ class ReniecService
                 $resCode = $data['cod_error'];
                 $resMessage = $data['dato1'];
 
-                [$url, $module] = $this->getUrlAndModule(request()->headers->get('referer'));
-                $auditPayload = $this->buildAuditPayload($document, $url, $module, $data);
+                $url = null;
+                $module = null;
+                $auditPayload = [];
+                $appId = null;
+                $userId = null;
+                $userDoc = null;
 
-                RegAuditReniec::dispatch($document, $url, $module, auth()->id(), deviceName(), $resCode, $resMessage, $auditPayload);
+                if($externalRequest === null) {
+                    $user = auth()->user();
+                    $urlModule = $this->getUrlAndModule(request()->headers->get('referer'));
+                    $url = $urlModule[0];
+                    $module = $urlModule[1];
+                    $appId = "PAKAMUROS SOFT";
+                    $userId = $user->IdEmpleado;
+                    $userDoc = $user->NroDocumento;
+                } else {
+                    $url = $externalRequest['app_url'];
+                    $module = $externalRequest['app_module']; 
+                    $appId = $externalRequest['app_id'];
+                    $userId = null;
+                    $userDoc = $externalRequest['app_user'];
+                }
+
+                $auditPayload = $this->buildAuditPayload($appId, $userDoc, $document, $url, $module, $data);
+
+                RegAuditReniec::dispatch($appId, $document, $url, $module, $userId, $userDoc, deviceName(), $resCode, $resMessage, $auditPayload);
 
                 if($resCode == '0000') {
                     $result['success'] = true;
@@ -55,13 +79,20 @@ class ReniecService
                 }else {
                     $result['message'] = 'RENIEC Response Code: '.$resCode;
                 }
+
+                if($resCode == '9991') {
+                    $serviceNotifier->notifyError("credenciales de autenticación incorrectas");
+                }else {
+                    $serviceNotifier->notifyRecovery(); // notificar recuperacion
+                }
+
             }else {
                 $result['message'] = 'HTTP Status Code: '.$response->getStatusCode();
             }
         } catch (\Throwable $e) {
             $result['message'] = $e->getMessage();
+            $serviceNotifier->notifyError("sin respuesta (CODE: {$e->getCode()})");
         }
-
 
         return $result;
     }
@@ -106,11 +137,11 @@ class ReniecService
         return $item;
     }
 
-    protected function buildAuditPayload(string $documento, string $url, string $module, array $data): array
+    protected function buildAuditPayload($appId, $userDoc, string $documento, string $url, string $module, array $data): array
     {
         return [
-            "idApp" => "Pakamuros",
-            "usuario" => auth()->id(),
+            "idApp" => $appId,
+            "usuario" => $userDoc,
             "ipUsuario" => deviceName(),
             "urlAplicativo" => $url,
             "moduloAplicativo" => $module,
@@ -208,7 +239,7 @@ class ReniecService
             if(strlen($value) <= strpos($value,'spa') + 4)
                 $module='Inicio';
             else
-                $module=substr($value, strpos($value,'spa') + 4, strlen($refer) - (strpos($value, 'spa') + 4));
+                $module=substr($value, strpos($value,'spa') + 4, strlen($value) - (strpos($value, 'spa') + 4));
         }else{
             $module=substr($value, strpos($value,'spa') + 4, (strpos($value,'?')) - (strpos($value, 'spa') + 4));
         }

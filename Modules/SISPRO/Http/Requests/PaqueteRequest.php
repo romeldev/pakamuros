@@ -3,6 +3,7 @@
 namespace Modules\SISPRO\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Modules\SISPRO\Models\Periodo;
 
 class PaqueteRequest extends FormRequest
 {
@@ -22,28 +23,30 @@ class PaqueteRequest extends FormRequest
     public function rules()
     {
         $rules = [
-            'Anio' => 'required',
-            'Mes' => 'required',
-            'IdPeriodo' => 'required|integer',
+            'IdPeriodo' => 'required',
             'Correlativo' => 'nullable|digits:5',
-            // 'Fuas' => 'required|array|min:1',
+            'Fuas' => 'required|array|min:5',
         ];
-
-        if($this->PaqueteAuto){
-            $rules['Fuas'] = 'required|array|min:1';
-        }else {
-            $rules['FuasManuales'] = 'required';
-        }
 
         return $rules;
     }
 
-    // public function withValidator($validator)
-    // {
-    //     if( !$validator->fails() ) {
-    //         $validator->after(function ($validator) {
+    public function withValidator($validator)
+    {
+        if( !$validator->fails() ) {
+            $validator->after(function ($validator) {
 
-    //         });
-    //     }
-    // }
+                $periodo = Periodo::find($this->IdPeriodo);
+
+                if(!$periodo->FechaApertura) {
+                    $validator->errors()->add('IdPeriodo', 'Periodo no aperturado.');
+                }
+
+                if($periodo->FechaCierre) {
+                    $validator->errors()->add('IdPeriodo', 'El periodo esta cerrado.');
+                }
+
+            });
+        }
+    }
 }

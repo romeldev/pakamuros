@@ -9,7 +9,7 @@
         <v-card outlined>
             <v-card-title>
                 <v-icon left>{{icon}}</v-icon>
-                {{ title }}
+                {{ title }} {{ IdEvolucion }}
                 <!-- - {{ Atencion.Paciente.sexoEscala }} -->
                 <template v-if="action !='create'"> [{{ this.IdAtencion }}]</template>
                 <v-spacer></v-spacer>
@@ -111,7 +111,7 @@
                             LOS CAMPOS SUPERIORES SON REQUERIDOS PARA ANATOMÍA PATOLÓGICA
                         </v-alert>
                     </v-col>
-                    <template v-if="[1, 2, 3, 4, 5, 6].includes(this.form.IdTipoSolicitud)">
+                    <!-- <template v-if="[1, 2, 3, 4, 5, 6].includes(this.form.IdTipoSolicitud)"> -->
                         <v-col cols="12" sm="8">
                             <v-select dense outlined
                                 :items="meta.diagnosticosList"
@@ -126,18 +126,21 @@
                         <v-col cols="12" sm="4">
                             <v-text-field dense outlined
                                     type="number"
-                                    label="Cantidad"
+                                    label="Cantidad Solicitada"
                                     min="1" max="10" step="1" 
                                     v-model="form.Cantidad"
                                     hide-details="auto"
                                     :error="form.errors.has('Cantidad')"
                                     :error-messages="form.errors.get('Cantidad')"
-                                    :loading="loadingMeta"
                                     :readonly="readonly"
                                     :clearable="clearable"
-                                ></v-text-field>
+                                >
+                                <template v-slot:append v-if="form.IdProcedimiento && procedimientosConCantidad[form.IdProcedimiento]">
+                                    <span style="color: red">[{{ procedimientosConCantidad[form.IdProcedimiento] }}]</span>
+                                </template>
+                            </v-text-field>
                         </v-col>
-                    </template>
+                    <!-- </template> -->
 <!-- ----------------------------------------------------------------------------- -->
                     <template v-if="[1, 2, 6].includes(this.form.IdTipoSolicitud)">
                         <!-- <v-col cols="12">
@@ -182,6 +185,15 @@
 
 <!-- ----------------------------------------------------------------------------- -->
                     <template v-if="[4, 5].includes(this.form.IdTipoSolicitud)">
+                        <v-col cols="12">
+                                <v-textarea dense outlined rows="2" label="Datos de Muestra"
+                                    v-model="form.detalles.DatosMuestraCito" hide-details="auto"
+                                    :error="form.errors.has('detalles.DatosMuestraCito')" auto-grow
+                                    :error-messages="form.errors.get('detalles.DatosMuestraCito')"
+                                    :readonly="readonly"
+                                    :clearable="clearable"
+                                ></v-textarea>
+                        </v-col>
                         <v-col cols="12" sm="4">
                             <v-text-field dense outlined
                                 label="Tiempo de Enfermedad"
@@ -459,6 +471,8 @@ export default {
                 Paciente: {}, // Asegúrate de que Paciente esté definido
             }),
         },
+        IdEvolucion: { type: Number, default: null },
+        evoluciones: { type: Array, default: () => [] },
     },
     components: {
         Diagnosticos,
@@ -478,7 +492,7 @@ export default {
             form: new Form({
                 IdSolicitud: null,
                 IdAtencion: this.IdAtencion || null,
-                IdServicioIngreso: this.Atencion.IdServicioIngreso || null,
+                IdServicioIngreso: this.Atencion.ServicioEsAP || null,
                 IdUsuario: null,
                 CodigoMuestra: null,
                 Correlativo: null,
@@ -494,6 +508,7 @@ export default {
                     Examenes: [], // Aquí se guardarán los exámenes seleccionados
                     Diagnosticos: [],
                 },
+                IdEvolucion: this.IdEvolucion || null,
             }),
             estados: [
                 { text: "Solicitado", value: "0" },
@@ -740,8 +755,13 @@ export default {
         },
         onlyNumber(event) {
             const charCode = event.which ? event.which : event.keyCode;
-            if (charCode < 48 || charCode > 57) {
-            event.preventDefault(); // Evita la entrada si no es un número (0-9)
+
+            // Permitir números (0-9) y guion (-)
+            if (
+                (charCode < 48 || charCode > 57) && // no es número
+                charCode !== 45 // no es guion (-)
+            ) {
+                event.preventDefault();
             }
         },
         cambiarSoli() {
@@ -846,12 +866,18 @@ export default {
                     IdAtencion: this.IdAtencion, // Incluir IdAtencion en los params
                 }
                 const {data} = await this.form.get('/anatopatologia/common', {params})
+                // Guardar tanto las cantidades como los items normales
+                this.procedimientosConCantidad = data.solicitudCE.reduce((acc, item) => {
+                    acc[item.value] = item.cantidad;
+                    return acc;
+                }, {});
                 // Convertir los valores a números
                 this.meta = {
                     ...data,
                     solicitudCE: data.solicitudCE.map(item => ({
                         value: Number(item.value), // Convertir a número
                         text: item.text,
+                        cantidad: item.cantidad // Mantener la cantidad por si acaso
                     })),
                 };
                 this.loadedMeta = true

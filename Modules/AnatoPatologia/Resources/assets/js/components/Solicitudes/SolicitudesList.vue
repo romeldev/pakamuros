@@ -85,8 +85,8 @@
                                             Ver
                                         </v-list-item-title>
                                     </v-list-item>
-                                    <v-list-item v-if="item.Estado == 0 || (item.Estado != 0 && $canItem('ProcesarSolicitud', 'Consultar') && item.Correlativo == null)" @click="clickCrud('edit', item, index )">
-                                         <!-- && String(item.IdUsuario) === String($user().IdEmpleado) -->
+                                    <v-list-item v-if="(!readMode && item.EsAnatomiaPatologica != 1 && (item.Estado == 0 || (item.Estado != 0 && $canItem('ProcesarSolicitud', 'Consultar') && (item.Correlativo == null || (item.IdBiopsiaPieza == null && item.IdTipoSolicitud == 1) || item.IdDiagnostico == null))))" @click="clickCrud('edit', item, index )">
+                                         <!-- && String(item.IdUsuario) apra verificar estas dos condiciones een EMER === String($user().IdEmpleado) -->
                                         <v-list-item-title class="success--text">
                                             <v-icon small class="success--text" left>mdi-pencil</v-icon>
                                             Editar
@@ -104,7 +104,7 @@
                                             Imprimir
                                         </v-list-item-title>
                                     </v-list-item>
-                                    <v-list-item v-if="item.Estado == 0 && item.IdInforme == null && String(item.IdUsuario) === String($user().IdEmpleado)" @click="clickCrud('delete', item, index )">
+                                    <v-list-item v-if="!readMode && item.Estado == 0 && item.IdInforme == null && String(item.IdUsuario) === String($user().IdEmpleado)" @click="clickCrud('delete', item, index )">
                                         <v-list-item-title class="error--text">
                                             <v-icon small class="error--text" left>mdi-delete</v-icon>
                                             Eliminar
@@ -195,6 +195,8 @@ export default {
         IdAtencion: { type: Number },
         Atencion: { type: Object },
         readMode: { type: Boolean, default: false },
+        IdEvolucion: { type: Number, default: null },
+        evoluciones: { type: Array, default: () => [] },
     },
     data() {
         return {
@@ -230,6 +232,14 @@ export default {
     },
     mounted() {
         this.getData()
+    },
+    watch: {
+        IdEvolucion(newVal, oldVal) {
+            this.getData();
+        },
+        IdAtencion(newVal, oldVal) {
+            this.getData();
+        }
     },
     created() {
         // Escuchar el evento 'informe-revertido' de Procesamientos a Solicitudes
@@ -387,6 +397,7 @@ export default {
                     // itemsPerPage: this.itemsPerPage,
                     // page: this.page,
                     IdAtencion: this.IdAtencion,
+                    IdEvolucion: this.IdEvolucion !== null ? this.IdEvolucion : null,
                     IdSolicitud: this.$route.query.IdSolicitud ?? null,
                 }
                 const {data} = await axios.get(`${this.apiResource}`, {params})

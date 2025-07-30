@@ -33,6 +33,8 @@ export default {
         reporteCirujano: null,
         reporteAnestesiologo: null,
         reporteEnfermeria: null,
+        estanciaActual: null,
+
     },
 
     getters: {
@@ -77,6 +79,9 @@ export default {
         SET_REPORTE_ANESTESIOLOGO: (state, value) => {
             state.reporteAnestesiologo = value
         },
+        SET_ESTANCIA_ACTUAL: (state, value) => {
+            state.estanciaActual = value
+        },
         SET_REPORTE_ENFERMERIA: (state, value) => {
             state.reporteEnfermeria = value
         },
@@ -111,6 +116,7 @@ export default {
             state.diagnosticos = value
             state.diagnosticosLoaded = true
         },
+ 
         //agregado
         SET_RECETAS_FARM: (state, value) => {
             state.recetasFarm = value
@@ -122,6 +128,8 @@ export default {
             state.recetasServ = value
             state.recetasServLoaded = true
         },
+   
+
 
         RESET_STATE: (state) => {
             state.IdAtencion = null
@@ -149,6 +157,9 @@ export default {
             state.recetasServ = [] // agregado
             state.recetasServLoaded = false // agregado
 
+            state.estanciaActual = null
+
+
         },
     },
 
@@ -161,6 +172,8 @@ export default {
             return new Promise((resolve, reject) => {
                 axios.get(`/cqx/atenciones/${IdAtencion}`)
                 .then( ({data}) => {
+                    // console.log('Datos de atencion recibidos:', data)
+                    // console.log(' Ejecutando fetchData con ID:', IdAtencion); //  esto
 
                     const atencion = data.data
 
@@ -170,9 +183,20 @@ export default {
                     const RecetasFarm = atencion.RecetasFarm
                     delete atencion.RecetasFarm
 
-                    const diagnosticos = atencion.diagnosticos
+                    const diagnosticos = atencion.Diagnosticos
+                    // const datadiagnostico = atencion.diagnosticos[0].codigo;
                     delete atencion.diagnosticos
 
+                    const evoluciones = atencion.Evoluciones
+                    // const datadiagnostico = atencion.diagnosticos[0].codigo;
+                    delete atencion.evoluciones
+
+
+
+                    const estanciaActual = atencion.EstanciaActual
+                    delete atencion.estanciaActual
+
+ 
                     const reporteCirujano = programacion.ReporteCirujano
                     delete programacion.ReporteCirujano
 
@@ -184,11 +208,16 @@ export default {
                     commit('SET_REPORTE_ANESTESIOLOGO', reporteAnestesiologo)
                     commit('SET_REPORTE_CIRUJANO', reporteCirujano)
                     commit('SET_REPORTE_ENFERMERIA', reporteEnfermeria)
+                   // commit('SET_EVOLUCIONES', evoluciones)
+                    // commit('SET_EVOLUCIONES', data.Evoluciones) 
                     commit('SET_DIAGNOSTICOS', diagnosticos)
                     commit('SET_PROGRAMACION', programacion)
-                    commit('SET_PROGRAMACION', programacion)
+                  //  commit('SET_PROGRAMACION', programacion)
                     commit('SET_DATA', atencion)
                     commit('SET_RECETAS_FARM', RecetasFarm)
+                    commit('SET_ESTANCIA_ACTUAL', estanciaActual)
+                  //  console.log('Estancias recibidas:', evoluciones)
+                    commit('SET_EVOLUCIONES', evoluciones)
                     resolve(data.data)
                 }, error => {
                     console.error('Error fetching data', error.message)
@@ -213,74 +242,7 @@ export default {
                 return dispatch('fetchData', IdAtencion)
             }
         },
-        // fetchAtencion({ dispatch, commit }, IdAtencion) {
-        //     commit('SET_ID_ATENCION', IdAtencion)
-        //     return dispatch('fetch', {
-        //         url: `/cqx/atenciones/${IdAtencion}`,
-        //         method: 'GET',
-        //     }).then( data => {
-        //         commit('SET_ATENCION', data)
-        //         commit('SET_PACIENTE', data.Paciente)
-        //         commit('SET_ESTANCIAS', data.Estancias)
-        //         commit('SET_DIAGNOSTICOS', data.Diagnosticos)
-        //         commit('SET_EVOLUCIONES', data.Evoluciones)
-        //         commit('SET_RECETAS_FARM', data.RecetasFarm)//agregado
-        //         commit('SET_RECETAS_SERV', data.RecetasServ)//agregado
-        //     })
-        // },
-        // fetchAtencion({ dispatch, commit }, IdAtencion) {
-        //     commit('SET_ID_ATENCION', IdAtencion)
-        //     return dispatch('fetch', {
-        //         url: `/externa/atenciones/${IdAtencion}`,
-        //         method: 'GET',
-        //     }).then( data => {
-        //         commit('SET_CONSULTA', data.Consulta)
-        //         commit('SET_PACIENTE', data.Paciente)
-        //         commit('SET_DIAGNOSTICOS', data.Diagnosticos)
-
-        //         commit('SET_RECETAS_FARM', data.RecetasFarm)
-        //         commit('SET_RECETAS_SERV', data.RecetasServ)
-
-        //         commit('SET_INTERCONSULTAS', data.Interconsultas)
-        //         commit('SET_SOLICITUDES_PROCEDIMIENTOS', data.SolicitudesProcedimientos)
-        //         commit('SET_ORDENES_TERAPIAS', data.OrdenesTerapias)
-        //         commit('SET_PROCEDIMIENTOS', data.Procedimientos)
-        //         commit('SET_ODONTO_EVALUACION', data.OdontoEvaluacion)
-
-        //         commit('SET_ACTIVIDADES', data.OtrasActividades) //His
-
-        //         commit('SET_CONTRAREFERENCIA', data.Contrareferencia)
-        //         delete data.Contrareferencia
-
-        //         commit('SET_FUA', data.Fua)
-        //         delete data.Fua
-
-        //         commit('SET_HISTORIA_CE', data.HistoriaCe)
-        //         delete data.HistoriaCe
-
-        //         commit('SET_ATENCION', data)
-
-        //     })
-        // },
-               //Para Farmacia e Insumos -- agregado
-            //    fetchRecetasFarm({ dispatch, commit, state }) {
-            //     return dispatch('fetch', {
-            //         url: `/common/receta-farms?IdAtencion=${state.IdAtencion}`,
-            //         method: 'GET',
-            //     }).then( data => {
-            //         commit('SET_RECETAS_FARM', data)
-            //     })
-            // },
-            //  //agregado
-            // fetchRecetasServ({ state, dispatch, commit }) {
-            //     return dispatch('fetch', {
-            //         url: `/common/receta-servs?IdAtencion=${state.IdAtencion}`,
-            //         method: 'GET',
-            //     }).then( data => {
-            //         commit('SET_RECETAS_SERV', data)
-            //     })
-            // },
-    
+     
 
         getAtencion({dispatch, state}, IdAtencion) {
             if(state.atencionLoaded) {
@@ -289,21 +251,6 @@ export default {
                 return dispatch('fetchAtencion', IdAtencion)
             }
         },
-          //Para Farmacia y Servicios --agregado
-        //   getRecetasFarm({dispatch, state}) {
-        //     if(state.recetasFarmLoaded) {
-        //         return state.recetasFarm
-        //     }else {
-        //         return dispatch('fetchRecetasFarm')
-        //     }
-        // },
-        //   //agregado
-        // getRecetasServ({dispatch, state}) {
-        //     if(state.recetasServLoaded) {
-        //         return state.recetasServ
-        //     }else {
-        //         return dispatch('fetchRecetasServ')
-        //     }
-        // },
+
     },
 }

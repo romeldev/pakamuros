@@ -15,6 +15,11 @@ export default [
         name: "his.reportes.atenciones",
         component: require('@moduleHis/views/HisAtenciones.vue').default,
     },
+    { // REPORTE PRODUCTIVIDAD
+        path: "/spa/his/reportes/productividad",
+        name: "his.reportes.productividad",
+        component: require('@moduleHis/views/reportes/productividad/Index.vue').default,
+    },
     { 
         path: "/spa/his/auditoria/index",
         name: "his.auditoria.registro",

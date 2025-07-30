@@ -5,6 +5,7 @@
             <Recetas ref="Recetas"
                 :readonly="readonly"
                 :atencion="atencion"
+                :IdAtencion="atencion.IdAtencion" 
                 :diagnosticos="diagnosticos"
                 :IdMedico="atencion.IdMedicoIngreso"
                 :IdServicio="atencion.IdServicioIngreso"
@@ -25,7 +26,9 @@
 <script>
 import { mapState } from 'vuex'
 //import Recetas from '../../components/Medicamentos/Index.vue'
-import Recetas from '../../../../../../ConsultaExterna/Resources/assets/js/components/Receta/Index.vue'
+//import Recetas from '../../../../../../ConsultaExterna/Resources/assets/js/components/Receta/Index.vue'
+import Recetas from '@moduleCommon/components/RecetaFarm/Index.vue'
+
 
 
 export default {

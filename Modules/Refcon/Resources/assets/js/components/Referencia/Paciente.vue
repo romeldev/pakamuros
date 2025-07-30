@@ -8,20 +8,21 @@
         <v-card-text>
             <v-row>
                 <!-- Paciente.IdTipoDocumento -->
-                <v-col cols="12" sm="6">
+                <v-col cols="6" sm="6">
                     <v-select dense outlined
-                        :items="_tiposDocumento"
-                        label="Documento"
-                        v-model="form.Paciente.IdTipoDocumento"
+                        :items="meta.documentos"
+                        label="Tipo Documento"
+                        v-model="form.Paciente.CodigoDocumento"
                         hide-details="auto"
-                        :error="form.errors.has('Paciente.IdTipoDocumento')"
-                        :error-messages="form.errors.get('Paciente.IdTipoDocumento')"
+                        :error="form.errors.has('Paciente.CodigoDocumento')"
+                        :error-messages="form.errors.get('Paciente.CodigoDocumento')"
+                        :readonly="readonly"
                     ></v-select>
                 </v-col>
                 <!-- Paciente.NroDocumento -->
-                <v-col cols="12" sm="6">
+                <v-col cols="6" sm="6">
                     <v-text-field dense outlined
-                        label="Numero"
+                        label="N° Documento"
                         v-model="form.Paciente.NroDocumento"
                         hide-details="auto"
                         :error="form.errors.has('Paciente.NroDocumento')"
@@ -30,120 +31,139 @@
                         @click:append="buscarPaciente()"
                         @keyup.enter="buscarPaciente()"
                         :loading="loadingPaciente"
+                        :disabled="readonly"
+                        :clearable="clearable"
                     ></v-text-field>
                 </v-col>
                 <!-- Paciente.Nombres -->
-                <v-col cols="12" sm="6">
+                <v-col cols="12" sm="6" md="4">
                     <v-text-field dense outlined
                         label="Nombres"
                         v-model="form.Paciente.Nombres"
                         hide-details="auto"
                         :error="form.errors.has('Paciente.Nombres')"
                         :error-messages="form.errors.get('Paciente.Nombres')"
-                    ></v-text-field>
-                </v-col>
-                <!-- Paciente.Celular -->
-                <v-col cols="12" sm="6">
-                    <v-text-field dense outlined
-                        type="tel"
-                        label="Celular"
-                        v-model="form.Paciente.Celular"
-                        hide-details="auto"
-                        :error="form.errors.has('Paciente.Celular')"
-                        :error-messages="form.errors.get('Paciente.Celular')"
+                        :readonly="readonly"
+                        :clearable="clearable"
                     ></v-text-field>
                 </v-col>
                 <!-- Paciente.ApellidoPaterno -->
-                <v-col cols="12" sm="6">
+                <v-col cols="12" sm="6" md="4">
                     <v-text-field dense outlined
                         label="Apellido Paterno"
                         v-model="form.Paciente.ApellidoPaterno"
                         hide-details="auto"
                         :error="form.errors.has('Paciente.ApellidoPaterno')"
                         :error-messages="form.errors.get('Paciente.ApellidoPaterno')"
+                        :readonly="readonly"
+                        :clearable="clearable"
                     ></v-text-field>
                 </v-col>
                 <!-- Paciente.ApellidoMaterno -->
-                <v-col cols="12" sm="6">
+                <v-col cols="12" sm="6" md="4">
                     <v-text-field dense outlined
                         label="Apellido Materno"
                         v-model="form.Paciente.ApellidoMaterno"
                         hide-details="auto"
                         :error="form.errors.has('Paciente.ApellidoMaterno')"
                         :error-messages="form.errors.get('Paciente.ApellidoMaterno')"
+                        :readonly="readonly"
+                        :clearable="clearable"
+                    ></v-text-field>
+                </v-col>
+                <!-- Paciente.Celular -->
+                <v-col cols="12" sm="6">
+                    <v-text-field dense outlined
+                        type="tel"
+                        label="N° Celular"
+                        v-model="form.Paciente.Celular"
+                        hide-details="auto"
+                        :error="form.errors.has('Paciente.Celular')"
+                        :error-messages="form.errors.get('Paciente.Celular')"
+                        :readonly="readonly"
+                        :clearable="clearable"
                     ></v-text-field>
                 </v-col>
                 <!-- Paciente.NroHistoria -->
-                <v-col cols="12" sm="6">
+                <v-col cols="6" sm="6">
                     <v-text-field dense outlined
                         label="N° Historia"
                         v-model="form.Paciente.NroHistoria"
                         hide-details="auto"
                         :error="form.errors.has('Paciente.NroHistoria')"
                         :error-messages="form.errors.get('Paciente.NroHistoria')"
+                        :readonly="readonly"
+                        :clearable="clearable"
                     ></v-text-field>
                 </v-col>
                 <!-- Paciente.IdTipoSexo -->
-                <v-col cols="12" sm="6">
+                <v-col cols="6" sm="6">
                     <v-select dense outlined
-                        :items="meta.tiposSexo"
+                        :items="meta.sexos"
                         label="Sexo"
-                        v-model="form.Paciente.IdTipoSexo"
+                        v-model="form.Paciente.CodigoSexo"
                         hide-details="auto"
-                        :error="form.errors.has('Paciente.IdTipoSexo')"
-                        :error-messages="form.errors.get('Paciente.IdTipoSexo')"
+                        :error="form.errors.has('Paciente.CodigoSexo')"
+                        :error-messages="form.errors.get('Paciente.CodigoSexo')"
+                        :readonly="readonly"
                     ></v-select>
                 </v-col>
                 <!-- Paciente.FechaNacimiento -->
                 <v-col cols="12" sm="6">
                     <v-text-field dense outlined
                         type="date"
-                        label="FechaNacimiento"
+                        label="Fecha Nacimiento"
                         v-model="form.Paciente.FechaNacimiento"
                         hide-details="auto"
                         :error="form.errors.has('Paciente.FechaNacimiento')"
                         :error-messages="form.errors.get('Paciente.FechaNacimiento')"
+                        :readonly="readonly"
+                        :clearable="clearable"
                     ></v-text-field>
                 </v-col>
                 <!-- Paciente.IdFinanciador -->
                 <v-col cols="12" sm="6">
                     <v-select dense outlined
                         :items="meta.financiadores"
-                        :label="`Seguro ${form.Paciente.IdSiaSis||''}`"
-                        v-model="form.Paciente.IdFinanciador"
+                        :label="`Financiador ${form.Cita.IdSiaSis? `(${form.Cita.IdSiaSis})` : ''}`"
+                        v-model="form.Cita.CodigoFinanciador"
                         hide-details="auto"
-                        :error="form.errors.has('Paciente.IdFinanciador')"
-                        :error-messages="form.errors.get('Paciente.IdFinanciador')"
+                        :error="form.errors.has('Cita.CodigoFinanciador')"
+                        :error-messages="form.errors.get('Cita.CodigoFinanciador')"
+                        :readonly="readonly"
                     >
-                        <template #append-outer>
-                            <ConsultaFiliacionSis ref="ConsultaFiliacion" ShowOpenBtn @click:accept="handleConsultarFiliacion" />
+                        <template #append-outer v-if="clearable">
+                            <ConsultaFiliacionSis ref="ConsultaFiliacion" ShowOpenBtn @click:accept="handleConsultarFiliacion"/>
                         </template>
                     </v-select>
 
                 </v-col>
                 <!-- Paciente.IdTipoSeguro -->
-                <v-col cols="12">
+                <v-col cols="12" md="6">
                     <v-select dense outlined
-                        :items="_tiposSeguro"
+                        :items="_seguros"
                         label="Tipo seguro"
-                        v-model="form.Paciente.IdTipoSeguro"
+                        v-model="form.Cita.CodigoSeguro"
                         hide-details="auto"
-                        :error="form.errors.has('Paciente.IdTipoSeguro')"
-                        :error-messages="form.errors.get('Paciente.IdTipoSeguro')"
+                        :error="form.errors.has('Cita.CodigoSeguro')"
+                        :error-messages="form.errors.get('Cita.CodigoSeguro')"
+                        :readonly="readonly"
                     ></v-select>
                 </v-col>
                 <!-- Paciente.NroSeguro -->
-                <v-col cols="12" sm="6">
+                <v-col cols="6" sm="6">
                     <v-text-field dense outlined
                         label="N° Seguro"
-                        v-model="form.Paciente.NroSeguro"
+                        v-model="form.Cita.NroSeguro"
                         hide-details="auto"
-                        :error="form.errors.has('Paciente.NroSeguro')"
-                        :error-messages="form.errors.get('Paciente.NroSeguro')"
+                        :error="form.errors.has('Cita.NroSeguro')"
+                        :error-messages="form.errors.get('Cita.NroSeguro')"
+                        :readonly="readonly"
+                        :clearable="clearable"
                     ></v-text-field>
                 </v-col>
                 <!-- Paciente.FechaNacimiento -->
-                <v-col cols="12" sm="6">
+                <v-col cols="6" sm="6">
                     <v-text-field dense outlined
                         type="date"
                         label="Fecha Vencimiento"
@@ -151,6 +171,8 @@
                         hide-details="auto"
                         :error="form.errors.has('Paciente.FechaVenceSeguro')"
                         :error-messages="form.errors.get('Paciente.FechaVenceSeguro')"
+                        :readonly="readonly"
+                        :clearable="clearable"
                     ></v-text-field>
                 </v-col>
                 <!-- Paciente.Direccion -->
@@ -161,32 +183,36 @@
                         hide-details="auto"
                         :error="form.errors.has('Paciente.Direccion')"
                         :error-messages="form.errors.get('Paciente.Direccion')"
+                        :readonly="readonly"
+                        :clearable="clearable"
                     ></v-text-field>
                 </v-col>
-                <!-- Paciente.IdDistritoActual -->
-                <v-col cols="12" sm="6">
+                 <!-- Paciente.UbigeoActual -->
+                 <v-col cols="12" sm="6">
                     <v-text-field dense outlined
-                        label="Ubigeo Actual"
-                        v-model="form.Paciente.DescDistritoActual"
+                        :label="`Ubigeo Actual ${form.Paciente.UbigeoActual? `(${form.Paciente.UbigeoActual})` : ''}`"
+                        v-model="form.Paciente.UbigeoActualDescripcion"
                         hide-details="auto"
-                        :error="form.errors.has('Paciente.IdDistritoActual')"
-                        :error-messages="form.errors.get('Paciente.IdDistritoActual')"
+                        :error="form.errors.has('Paciente.UbigeoActual')"
+                        :error-messages="form.errors.get('Paciente.UbigeoActual')"
                         append-icon="mdi-magnify"
                         @click:append="openBuscarDistrito('Actual')"
-                        readonly
+                        :disabled="readonly"
+                        :clearable="clearable"
                     ></v-text-field>
                 </v-col>
-                <!-- Paciente.IdDistritoReniec -->
+                <!-- Paciente.UbigeoReniec -->
                 <v-col cols="12" sm="6">
                     <v-text-field dense outlined
-                        label="Ubigeo Reniec"
-                        v-model="form.Paciente.DescDistritoReniec"
+                        :label="`Ubigeo Reniec ${form.Paciente.UbigeoReniec? `(${form.Paciente.UbigeoReniec})` : ''}`"
+                        v-model="form.Paciente.UbigeoReniecDescripcion"
                         hide-details="auto"
-                        :error="form.errors.has('Paciente.IdDistritoReniec')"
-                        :error-messages="form.errors.get('Paciente.IdDistritoReniec')"
+                        :error="form.errors.has('Paciente.UbigeoReniec')"
+                        :error-messages="form.errors.get('Paciente.UbigeoReniec')"
                         append-icon="mdi-magnify"
                         @click:append="openBuscarDistrito('Reniec')"
-                        readonly
+                        :disabled="readonly"
+                        :clearable="clearable"
                     ></v-text-field>
                 </v-col>
             </v-row>
@@ -207,6 +233,8 @@ export default {
     props: {
         meta: { type: Object },
         form: { type: Object },
+        readonly: { type: Boolean, default: false },
+        clearable: { type: Boolean, default: false },
     },
 
     data() {
@@ -217,26 +245,8 @@ export default {
     },
 
     computed: {
-        _tiposDocumento() {
-            return this.meta.tiposDocumento.map(x => {
-                return {
-                    value: x.value,
-                    text: `${x.value} - ${x.text}`
-                }
-            })
-        },
-
-        _especialidades() {
-            return this.meta.especialidades.map(x => {
-                return {
-                    value: x.value,
-                    text: `${x.value} - ${x.text}`
-                }
-            })
-        },
-
-        _tiposSeguro() {
-            return this.meta.tiposSeguro.filter(x => x.IdFinanciador === this.form.Paciente.IdFinanciador)
+        _seguros() {
+            return this.meta.seguros.filter(x => x.CodigoFinanciador === this.form.Cita.CodigoFinanciador)
         }
     },
 
@@ -247,8 +257,8 @@ export default {
         },
 
         handleBuscarDistrito(item) {
-            this.form.Paciente[`IdDistrito${this.contextBuscarDistrito}`] = item.IdDistrito
-            this.form.Paciente[`DescDistrito${this.contextBuscarDistrito}`] = [
+            this.form.Paciente[`Ubigeo${this.contextBuscarDistrito}`] = item.CodigoReniec
+            this.form.Paciente[`Ubigeo${this.contextBuscarDistrito}Descripcion`] = [
                 item.Nombre,
                 item.Provincia,
                 item.Departamento,
@@ -259,39 +269,35 @@ export default {
             try {
                 this.loadingPaciente = true
                 const params = {
-                    IdTipoDocumento: this.form.Paciente.IdTipoDocumento,
+                    CodigoDocumento: this.form.Paciente.CodigoDocumento,
                     NroDocumento: this.form.Paciente.NroDocumento,
                 }
                 const {data} = await axios.post('/refcon/buscar-paciente', params)
 
                 const beforeIdPaciente = this.form.Paciente.IdPaciente
 
-
                 this.form.Paciente.IdPaciente = data.data.IdPaciente
-                this.form.Paciente.IdTipoDocumento = data.data.IdTipoDocumento
+                this.form.Paciente.CodigoDocumento = data.data.CodigoDocumento
                 this.form.Paciente.NroDocumento = data.data.NroDocumento
                 this.form.Paciente.NroHistoria = data.data.NroHistoria
                 this.form.Paciente.ApellidoMaterno = data.data.ApellidoMaterno
                 this.form.Paciente.ApellidoPaterno = data.data.ApellidoPaterno
                 this.form.Paciente.Nombres = data.data.Nombres
-                this.form.Paciente.IdTipoSexo = data.data.IdTipoSexo
+                this.form.Paciente.CodigoSexo = data.data.CodigoSexo
                 this.form.Paciente.FechaNacimiento = data.data.FechaNacimiento
-                this.form.Paciente.NroHis = data.data.NroHis
                 this.form.Paciente.Direccion = data.data.Direccion
-                this.form.Paciente.IdDistritoActual = data.data.IdDistritoActual
-                this.form.Paciente.IdDistritoReniec = data.data.IdDistritoReniec
+                this.form.Paciente.UbigeoActual = data.data.UbigeoActual
+                this.form.Paciente.UbigeoReniec = data.data.UbigeoReniec
                 this.form.Paciente.Celular = data.data.Celular
-
-                this.form.Paciente.DescDistritoActual = data.data.DescDistritoActual
-                this.form.Paciente.DescDistritoReniec = data.data.DescDistritoReniec
+                this.form.Paciente.UbigeoActualDescripcion = data.data.UbigeoActualDescripcion
+                this.form.Paciente.UbigeoReniecDescripcion = data.data.UbigeoReniecDescripcion
 
                 if(beforeIdPaciente!=data.data.IdPaciente){
-                    this.form.Paciente.IdSiaSis = null
-                    this.form.Paciente.IdFinanciador = null
-                    this.form.Paciente.IdTipoSeguro = null
-                    this.form.Paciente.NroSeguro = null
-                    this.form.Paciente.FechaVencimiento = null
-
+                    this.form.Cita.IdSiaSis = null
+                    this.form.Cita.CodigoFinanciador = null
+                    this.form.Cita.CodigoTipoSeguro = null
+                    this.form.Cita.NroSeguro = null
+                    this.form.Cita.FechaVenceSeguro = null
                     this.consultarFiliacion(this.form.Paciente.IdPaciente)
                 }
 
@@ -313,11 +319,11 @@ export default {
 
         handleConsultarFiliacion({filiacion}) {
             if(filiacion!==null) {
-                this.form.Paciente.IdSiaSis = filiacion.IdSiaSis
-                this.form.Paciente.IdFinanciador = 2
-                this.form.Paciente.IdTipoSeguro = parseInt(filiacion.IdTipoSeguro)
-                this.form.Paciente.NroSeguro = filiacion.NroAfiliacion
-                this.form.Paciente.FechaVencimiento = filiacion.Fbaja
+                this.form.Cita.IdSiaSis = filiacion.IdSiaSis
+                this.form.Cita.CodigoFinanciador = "2"
+                this.form.Cita.CodigoSeguro = parseInt(filiacion.IdTipoSeguro)+""
+                this.form.Cita.NroSeguro = filiacion.NroAfiliacion
+                this.form.Cita.FechaVenceSeguro = filiacion.Fbaja
             }
         },
 

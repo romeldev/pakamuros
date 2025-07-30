@@ -24,6 +24,7 @@ use Modules\Enfermeria\Models\NandaDiagnostico;
 use Modules\Enfermeria\Models\BalanceHidricoParametro;
 use Modules\Enfermeria\Models\CampoSubEscala;
 use Modules\Enfermeria\Models\EscalaCrud;
+use Modules\Enfermeria\Models\EscalaTipoEdad;
 use Modules\Enfermeria\Models\SubEscala;
 use Modules\Enfermeria\Models\Turno;
 use Modules\Enfermeria\Models\ValorCampo;
@@ -206,6 +207,10 @@ class CommonController extends Controller
     }
     public function getMetaEscalas(){
         $data['escalasList'] = EscalaCrud::DisplaySelect();
+        return response()->json($data);
+    }
+    public function getMetaEscalasEdades(){
+        $data['tipoEdades'] = EscalaTipoEdad::DisplaySelect();
         return response()->json($data);
     }
     public function getMetaSubEscalas(){

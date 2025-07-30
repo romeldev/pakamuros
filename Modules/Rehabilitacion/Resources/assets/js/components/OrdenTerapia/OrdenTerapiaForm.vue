@@ -3,7 +3,7 @@
         <v-card :loading="loading">
             <v-card-title>
                 <v-icon left v-if="icon">{{icon}}</v-icon>
-                {{ title }}
+                {{ title }} - {{ IdTipoFinanciamiento }}
                 <v-spacer></v-spacer>
                 <v-btn dark fab x-small color="error" @click="close()">
                     <v-icon>mdi-close</v-icon>
@@ -102,10 +102,10 @@
                                             <v-autocomplete dense outlined rounded
                                                 :items="meta.procedimientos.filter(x => x.IdTerapia==form.IdTerapia)"
                                                 item-value="IdProcedimiento"
-                                                item-text="Descripcion"
+                                                :item-text="item => `[${item.Codigo}] - ${item.Descripcion}`"
                                                 label="Buscar procedimientos"
                                                 hide-details="auto"
-                                                return-object
+                                                return-object :menu-props="{ maxWidth: 500, }"
                                                 @change="onAddProcedimiento"
                                                 ref="BuscarProcedimiento"
                                                 :readonly="readonly"
@@ -163,6 +163,7 @@ export default {
     props: {
         readMode: { type: Boolean, default: false },
         Diagnosticos: { type: Array, default: () => [] },
+        IdTipoFinanciamiento: { type: Number },
     },
 
     data() {
@@ -203,6 +204,7 @@ export default {
             procHeaders: [
                 { text: 'Código', value: 'Codigo', align: 'center' },
                 { text: 'Procedimiento', value: 'Descripcion' },
+                { text: 'Precio', value: 'Precio', align: 'center' },
                 { text: 'Acciones', value: 'action', align: 'center' },
             ],
             expanded: [],
@@ -243,6 +245,7 @@ export default {
                 Codigo: item.Codigo,
                 Descripcion: item.Descripcion,
                 Indicaciones: null,
+                Precio: item.Precio
             })
             this.$refs.BuscarProcedimiento.reset()
         },
@@ -268,7 +271,7 @@ export default {
             }
 
             if(!this.loadedMeta){
-                await this.getMeta()
+                await this.getMeta(this.IdTipoFinanciamiento)
             }
         },
 
@@ -286,6 +289,7 @@ export default {
                 this.loadingMeta = true
                 const params = {
                     service: 'getMetaOrdenTerapiaForm',
+                    idTipoFinanciamiento: this.IdTipoFinanciamiento 
                 }
                 const {data} = await axios.get(`/rehabilitacion/common`, {params})
                 this.meta = data

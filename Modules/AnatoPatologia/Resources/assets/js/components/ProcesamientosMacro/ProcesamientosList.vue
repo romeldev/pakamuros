@@ -84,7 +84,7 @@ export default {
     },
     data() {
         return {
-            icon: 'mdi-tools',
+            icon: 'mdi-content-cut',
             title: 'MACROSCOPÍA',
             apiResource: '/anatopatologia/informes',
             loading: false,

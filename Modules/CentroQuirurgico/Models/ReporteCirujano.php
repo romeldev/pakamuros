@@ -8,12 +8,12 @@ use Modules\Firma\Traits\Documentable;
 
 class ReporteCirujano extends ModelBase
 {
-   //use Documentable;
+    //use Documentable;
 
     protected $table = 'cqx_reportes_cirujano';
 
     public $primaryKey = 'IdReporteCirujano';
-    
+
     public $timestamps = false;
 
     public $reportView = 'centroquirurgico::reports.reporte-cirujano';
@@ -26,19 +26,30 @@ class ReporteCirujano extends ModelBase
         'RecuentoGasasObservacion',
         'TieneMuestraQuirurgica',
         'Observaciones',
+        'FechaApertura',
+        'Estado',
+        'InicioCirugia',
+        'FinCirugia',
+       // 'IdReporteAnestesiologo'
     ];
 
     protected $casts = [
         'IdProgramacion' => 'integer',
+       // 'IdReporteAnestesiologo' => 'integer',
         'IdTipoRecuentoGasa' => 'integer',
         'TieneMuestraQuirurgica' => 'integer',
+        'Estado' => 'integer',
+        'FechaApertura' => 'datetime',
+        'InicioCirugia' => 'datetime',
+        'FinCirugia' => 'datetime',
+
     ];
 
     public function programacion()
     {
         return $this->belongsTo(Programacion::class, 'IdProgramacion', 'IdProgramacion');
     }
-  
+
     public function recuentoGasa()
     {
         return $this->belongsTo(TipoRecuentoGasa::class, 'IdTipoRecuentoGasa', 'IdTipoRecuentoGasa')->withDefault();
@@ -68,34 +79,69 @@ class ReporteCirujano extends ModelBase
     {
         return $this->belongsToMany(CatalogoDiagnostico::class, ReporteCirujanoDiagnostico::class, 'IdReporteCirujano', 'IdDiagnostico', 'IdReporteCirujano', 'IdDiagnostico');
     }
+    public function cirujanoDiagnosticos()
+    {
+        return $this->hasMany(ReporteCirujanoDiagnostico::class, 'IdReporteCirujano', 'IdReporteCirujano');
+    }
+
 
     public function procedimientos()
     {
         return $this->belongsToMany(CatalogoServicio::class, ReporteCirujanoProcedimiento::class, 'IdReporteCirujano', 'IdProducto', 'IdReporteCirujano', 'IdProducto');
     }
+    public function cirujanoProcedimientos()
+    {
+        return $this->hasMany(ReporteCirujanoProcedimiento::class, 'IdReporteCirujano', 'IdReporteCirujano');
+    }
+
 
     public function drenajes()
     {
         return $this->belongsToMany(TipoDrenaje::class, ReporteCirujanoDrenaje::class, 'IdReporteCirujano', 'IdTipoDrenaje', 'IdReporteCirujano', 'IdTipoDrenaje');
     }
 
+
+    // public function cirujanos()
+    // {
+    //     return $this->profesionales()->where('Tipo', CirujanoProfesional::TIPO_CIRUJANO);
+    // }
     public function cirujanos()
     {
-        return $this->profesionales()->where('Tipo', CirujanoProfesional::TIPO_CIRUJANO);
+        return $this->profesionales()
+            ->where('Tipo', CirujanoProfesional::TIPO_CIRUJANO)
+            ->withPivot('Rol'); // Esto te permitirá acceder al campo 'Rol' en el pivote
+    }
+    public function enfermeras()
+    {
+        return $this->profesionales()
+            ->where('Tipo', EnfermeraProfesional::TIPO_ENFERMERA)
+            ->withPivot('Rol'); // Esto te permitirá acceder al campo 'Rol' en el pivote
+    }
+    public function tecnicos()
+    {
+        return $this->profesionales()
+            ->where('Tipo', TecnicoProfesional::TIPO_TECNICO)
+            ->withPivot('Rol'); // Esto te permitirá acceder al campo 'Rol' en el pivote
+    }
+    public function anestesiologosReporte()
+    {
+        return $this->profesionales()
+            ->where('Tipo', AnestesiologoProfesional::TIPO_ANESTESIOLOGO)
+            ->withPivot('Rol'); // Esto te permitirá acceder al campo 'Rol' en el pivote
     }
 
     public function anestesiologos()
     {
         return $this->profesionales()->where('Tipo', CirujanoProfesional::TIPO_ANESTESIOLOGO);
     }
-    public function enfermeras()
-    {
-        return $this->profesionales()->where('Tipo', CirujanoProfesional::TIPO_ENFERMERA);
-    }
-    public function tecnicos()
-    {
-        return $this->profesionales()->where('Tipo', CirujanoProfesional::TIPO_TECNICO);
-    }
+    // public function enfermeras()
+    // {
+    //     return $this->profesionales()->where('Tipo', CirujanoProfesional::TIPO_ENFERMERA);
+    // }
+    // public function tecnicos()
+    // {
+    //     return $this->profesionales()->where('Tipo', CirujanoProfesional::TIPO_TECNICO);
+    // }
     public function circulante()
     {
         return $this->profesionales()->where('Rol', CirujanoProfesional::ROL_CIRCULANTE);
@@ -121,31 +167,36 @@ class ReporteCirujano extends ModelBase
         return $this->belongsToMany(VEmpleado::class, CirujanoProfesional::class, 'IdReporteCirujano', 'IdEmpleado', 'IdReporteCirujano', 'IdEmpleado');
     }
 
+    // public function reporteAnestesiologo()
+    // {
+    //     return $this->hasOne(ReporteAnestesiologo::class, 'IdReporteAnestesiologo', 'IdReporteAnestesiologo');
+    // }
+
 
 
     public function saveData($request)
     {
         $this->IdProgramacion = $request->IdProgramacion;
+       // $this->IdReporteAnestesiologo = $request->IdReporteAnestesiologo;
         $this->HallazgosQuirurgicos = $request->HallazgosQuirurgicos;
         $this->ProcedimientoQuirurgico = $request->ProcedimientoQuirurgico;
         $this->IdTipoRecuentoGasa = $request->IdTipoRecuentoGasa;
         $this->RecuentoGasasObservacion = $request->RecuentoGasasObservacion;
         $this->TieneMuestraQuirurgica = $request->TieneMuestraQuirurgica;
         $this->Observaciones = $request->Observaciones;
+      //  $this->InicioCirugia = $request->InicioCirugia;
+      //  $this->FinCirugia = $request->FinCirugia;
+        $this->FechaApertura = now();
+        $this->Estado = 0;
         $this->save();
-        
+        // Guardar reporte anestesiología
+
+
         $this->saveDiagnosticos($request->Diagnosticos);
         $this->saveProcedimientos($request->Procedimientos);
         $this->saveDrenajes($request->Drenajes);
-        $this->saveCirujanosAnestesiologosEnfermerasTecnicos($request->Cirujanos, $request->Anestesiologos,$request->Enfermeras,$request->Tecnicos,$request->Circulante,$request->Instumentista,$request->Principal,$request->Asistente);
+        $this->saveCirujanosAnestesiologosEnfermerasTecnicos($request->Cirujanos, $request->Anestesiologos, $request->Enfermeras, $request->Tecnicos, $request->Circulante, $request->Instumentista, $request->Principal, $request->Asistente);
 
-
-        // $this->load([
-        //     'ReporteCirujanoDiagnosticos.Diagnostico',
-        //     'ReporteCirujanoProcedimientos.Procedimiento',
-        //     'ReporteCirujanoDrenajes.Drenaje',
-        // ]);
-        // dd('reporteCirujano', $this->toArray());
         return $this;
     }
 
@@ -171,7 +222,7 @@ class ReporteCirujano extends ModelBase
 
     public function saveDrenajes($data)
     {
-        $detalles = collect($data)->mapWithKeys(function ($row){
+        $detalles = collect($data)->mapWithKeys(function ($row) {
             return [
                 $row['IdTipoDrenaje'] => [
                     'Cantidad' => $row['Cantidad'],
@@ -186,7 +237,7 @@ class ReporteCirujano extends ModelBase
     {
         // Initialize an empty array to hold all professionals
         $data = [];
-    
+
         // Define professional types in an associative array to avoid redundancy
         $professionalTypes = [
             CirujanoProfesional::TIPO_CIRUJANO => $dataCirujanos,
@@ -194,7 +245,7 @@ class ReporteCirujano extends ModelBase
             CirujanoProfesional::TIPO_ENFERMERA => $dataEnfermeras,
             CirujanoProfesional::TIPO_TECNICO => $dataTecnicos,
         ];
-    
+
         // Loop through each professional type and append to the $data array
         foreach ($professionalTypes as $type => $dataSet) {
             // Ensure that $dataSet is an array and not null or invalid
@@ -210,20 +261,36 @@ class ReporteCirujano extends ModelBase
                 }
             }
         }
-    
+
         // Sync the professionals with the given data
         $this->Profesionales()->sync($data);
     }
+    // public function saveProfesionales($data, $tipo)
+    // {
+    //     $detalles = collect($data)->mapWithKeys(function ($row) use($tipo) {
+    //         return [
+    //             $row['IdEmpleado'] => [
+    //                 'Tipo' => $tipo,
+    //             ]
+    //         ];
+    //     })->toArray();
+
+    //     $this->Profesionales()->sync($detalles);
+    // }
     public function saveProfesionales($data, $tipo)
     {
-        $detalles = collect($data)->mapWithKeys(function ($row) use($tipo) {
+        // Convertir el array de profesionales a un array de clave => valor
+        $detalles = collect($data)->mapWithKeys(function ($row) use ($tipo) {
+            // Asegurarse de que se pase el 'Rol' correctamente
             return [
                 $row['IdEmpleado'] => [
                     'Tipo' => $tipo,
+                    'Rol' => $row['Rol'] // Asegúrate de incluir el Rol
                 ]
             ];
         })->toArray();
 
+        // Sincronizar los profesionales con los datos proporcionados
         $this->Profesionales()->sync($detalles);
     }
 }

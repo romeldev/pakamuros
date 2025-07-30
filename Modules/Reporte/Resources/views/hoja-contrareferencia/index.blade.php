@@ -7,7 +7,8 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>CONTRAREFERENCIA</title>
 
-    <link rel="stylesheet" href="{{ asset('build/css/refcon.css') }}">
+    {{-- <link rel="stylesheet" href="{{ asset('build/css/refcon.css') }}"> --}}
+    {!! cssInLine('build/css/refcon.css') !!}
 </head>
 
 <body>
@@ -87,9 +88,9 @@
             <td colspan="2" rowspan="2" class="text-center">{{ $contrareferencia->NroReferenciaOrigen }}</td>
         </tr>
         <tr>
-            <td class="text-center">{{ $contrareferencia->FechaRegistro->format('Y') }}</td>
-            <td class="text-center">{{ $contrareferencia->FechaRegistro->format('m') }}</td>
             <td class="text-center">{{ $contrareferencia->FechaRegistro->format('d') }}</td>
+            <td class="text-center">{{ $contrareferencia->FechaRegistro->format('m') }}</td>
+            <td class="text-center">{{ $contrareferencia->FechaRegistro->format('Y') }}</td>
         </tr>
         {{-- Código IPRESS --}}
         <tr>
@@ -186,7 +187,7 @@
         </tr>
         <tr>
             <td colspan="2" class="text-center text-bold bg-yellow">DIAGNÓSTINO DE <br> ORIGEN</td>
-            <td colspan="13" style="height: 123px; vertical-align: top;">
+            <td colspan="13" style="height: 100px; vertical-align: top;">
                 @if ($diagnosticosOrigen->count())
                     <table class="table table-condensed">
                         @foreach ($diagnosticosOrigen as $dx)
@@ -204,7 +205,7 @@
         </tr>
         <tr>
             <td colspan="2" class="text-center text-bold bg-yellow">DIAGNÓSTINO DE <br> INGRESO</td>
-            <td colspan="13" style="height: 123px; vertical-align: top;">
+            <td colspan="13" style="height: 100px; vertical-align: top;">
                 @if ($diagnosticosIngreso->count())
                     <table class="table table-condensed">
                         @foreach ($diagnosticosIngreso as $dx)
@@ -222,7 +223,7 @@
         </tr>
         <tr>
             <td colspan="2" class="text-center text-bold bg-yellow">DIAGNÓSTINO DE <br> EGRESO</td>
-            <td colspan="13" style="height: 123px; vertical-align: top;">
+            <td colspan="13" style="height: 100px; vertical-align: top;">
                 @if ($diagnosticosEgreso->count())
                     <table class="table table-condensed">
                         @foreach ($diagnosticosEgreso as $dx)
@@ -240,7 +241,7 @@
         </tr>
         <tr>
             <td colspan="2" class="text-center text-bold bg-yellow">TRATAMIENTO <br> REALIZADO</td>
-            <td colspan="13" style="height: 123px; vertical-align: top;"></td>
+            <td colspan="13" style="height: 100px; vertical-align: top;"></td>
         </tr>
         {{-- 4. DATOS DE LA CONTRAREFERENCIA --}}
         <tr>

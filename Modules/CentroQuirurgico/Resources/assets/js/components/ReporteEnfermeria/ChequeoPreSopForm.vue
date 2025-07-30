@@ -22,14 +22,16 @@
                                         }" :title="form.errors.get(`Items.${index}.Descripcion`)"
                                             :disabled="item.Original == 1">
                                     </template>
-                                    <template v-slot:[`item.si`]="{ item }">
+                                    <template v-slot:[`item.si`]="{ item }" >
                                         <v-checkbox dense :input-value="item.Respuesta === 'SI'"
-                                            @change="item.Respuesta = 'SI'" hide-details="auto" style="margin-top: 0">
+                                            @change="item.Respuesta = 'SI'" hide-details="auto" style="margin-top: 0"
+                                            :disabled="readonly">
                                         </v-checkbox>
                                     </template>
                                     <template v-slot:[`item.no`]="{ item }">
                                         <v-checkbox dense :input-value="item.Respuesta === 'NO'"
-                                            @change="item.Respuesta = 'NO'" hide-details="auto" style="margin-top: 0">
+                                            @change="item.Respuesta = 'NO'" hide-details="auto" style="margin-top: 0"
+                                            :disabled="readonly">
                                         </v-checkbox>
                                     </template>
                                     <template v-slot:[`item.Observacion`]="{ item, index }">
@@ -37,37 +39,53 @@
                                             'input-cell': true,
                                             'input-invalid': form.errors.has(`Items.${index}.Observacion`)
                                         }" :title="form.errors.get(`Items.${index}.Observacion`)"
-                                            :disabled="item.Original == 1">
+                                        :disabled="readonly">
                                     </template>
                                     <template v-slot:[`item.Delete`]="{ item, index }">
                                         <v-icon v-if="item.Original == 1">mdi-apps</v-icon>
-                                        <v-btn icon small @click="removeItem(index)" color="error" v-else tabindex="-1">
+                                        <v-btn icon small @click="removeItem(index)" color="error" v-else tabindex="-1"
+                                        :disabled="readonly">
                                             <v-icon>mdi-close</v-icon>
                                         </v-btn>
                                     </template>
                                 </v-data-table>
                             </v-card-text>
-                            <v-card-actions>
+                            <v-card-actions v-if="action === 'create' || action === 'edit'">
                                 <v-btn class="cqx" x-small @click="addItem()">Nuevo</v-btn>
                             </v-card-actions>
+                            <!-- <v-card-actions>
+                                <v-btn class="cqx" x-small @click="addItem()">Nuevo</v-btn>
+                            </v-card-actions> -->
                         </v-card>
                     </v-col>
+                </v-row>
+                <v-row justify="end" class="mt-4">
+                    <div class="d-flex justify-end">
+                        <v-btn class="cqx" v-if="action == 'create'" @click="onSave()" :loading="saving">Guardar</v-btn>
+                    </div>
+                </v-row>
+                <v-row justify="end" class="mt-4">
+                    <div class="d-flex justify-end">
+                        <v-btn class="success" v-if="action == 'edit'" @click="onSave()"
+                            :loading="saving">Modificar</v-btn>
+                    </div>
                 </v-row>
             </v-card-text>
             <v-card-actions>
                 <!-- <v-spacer /> -->
-                <v-btn text class="cqx" v-if="action == 'create'" @click="onSave()" :loading="saving">
+
+                <!-- <v-btn text class="cqx" v-if="action == 'create'" @click="onSave()" :loading="saving">
                     Guardar
-                </v-btn>
+                </v-btn> -->
 
                 <!-- <v-btn color="primary" @click="onSubmit()" v-if="action == 'create'" :loading="saving"
                     :disabled="loadingForm">Guardar</v-btn> -->
                 <!-- <v-btn text class="cqx" v-if="action=='create'" @click="onSubmit()" :loading="saving">
                     Generar
                 </v-btn> -->
-                <v-btn text class="success" v-if="action == 'edit'" @click="onSave()" :loading="saving">
+                <!-- <v-btn text class="success" v-if="action == 'edit'" @click="onSave()" :loading="saving">
                     Modificar
-                </v-btn>
+                </v-btn> -->
 
             </v-card-actions>
         </v-card>
@@ -79,15 +97,14 @@ import { mapState } from 'vuex'
 
 export default {
     props: {
-        atencion: { type: Object, default: () => { } },
         IdAtencion: { type: Number },
-        Atencion: { type: Object },
         readMode: { type: Boolean, default: false },
-  /*       programacion: {
-            type: Object,
-            required: true,
-        }, */
+        IdProgramacion: {
+            type: Number,
+            required: true
+        },
     },
+
     data() {
         return {
             title: 'CHEQUEO PRE SOP',
@@ -100,9 +117,9 @@ export default {
             form: new Form({
                 IdReporte: null,
                 IdProgramacion: null,
-                Tipo:null,
+                Tipo: null,
                 FechaRegistro: null,
-                DiagnosticosPreSop: [],
+                // DiagnosticosPreSop: [],
                 CirugiasPropuestas: [],
                 Paciente: {},
                 Items: [],
@@ -139,6 +156,10 @@ export default {
                 { value: 17, text: 'PREPARACIÓN PSICOLOGICA' },
                 { value: 18, text: 'PACIENTE LIMPIO Y UÑAS CORTADAS' },
                 { value: 19, text: 'VENDAJE DE MIEMBROS INFERIORES' },
+                { value: 19, text: 'BRAZALETE DE IDENTIFICACIÓN CORRECTO' },
+                { value: 19, text: 'ALERGIAS CONOCIDAS' },
+                { value: 19, text: 'COMORBILIDADES' },
+                { value: 19, text: 'CIRUGIAS PREVIAS' },
             ],
         }
     },
@@ -160,16 +181,20 @@ export default {
 
         }),
     },
+    mounted() {
+        const id = this.$route.params.id; // Supongo que el ID del paciente viene de los parámetros de la ruta
+    },
     methods: {
         toggleRespuesta(item) {
             item.Respuesta = item.Respuesta === 'SI' ? 'NO' : 'SI';
         },
+
         // addItem() {
-        //     const nextIndex = this.form.Items.length; // Obtener la posición siguiente
-        //     if (nextIndex < this.items.length) { // Evitar sobrepasar la lista
+        //     if (this.form.Items.length < this.items.length) {
+        //         const nextItem = this.items[this.form.Items.length];
         //         this.form.Items.push({
-        //             IdItem: this.items[nextIndex].value,
-        //             Descripcion: this.items[nextIndex].text,
+        //             IdItem: nextItem.value,
+        //             Descripcion: nextItem.text,
         //             Observacion: null,
         //             Respuesta: 'NO',
         //             Original: 0,
@@ -178,6 +203,7 @@ export default {
         // },
         addItem() {
             if (this.form.Items.length < this.items.length) {
+                // Añadir ítems predefinidos
                 const nextItem = this.items[this.form.Items.length];
                 this.form.Items.push({
                     IdItem: nextItem.value,
@@ -186,8 +212,18 @@ export default {
                     Respuesta: 'NO',
                     Original: 0,
                 });
+            } else {
+                // Añadir ítem personalizado en blanco
+                this.form.Items.push({
+                    IdItem: null, // O podrías generar un ID temporal si lo necesitas
+                    Descripcion: '', // Campo libre para el usuario
+                    Observacion: null,
+                    Respuesta: 'NO',
+                    Original: 0,
+                });
             }
         },
+
         removeItem(index) {
             this.form.Items.splice(index, 1)
         },
@@ -200,21 +236,23 @@ export default {
             this.action = action
 
             if (action == 'create') {
-                this.form.IdProgramacion = atencion.Programacion.IdProgramacion
+                // this.form.IdProgramacion = atencion.Programacion.IdProgramacion
+                this.form.IdProgramacion = this.IdProgramacion
                 this.form.FechaRegistro = this.$moment().format('YYYY-MM-DD\THH:mm')
 
                 this.form.Items = this.items.map(item => {
                     return {
                         IdItem: item.value,
                         Descripcion: item.text,
+                        Observacion: null,     // ← AÑADE ESTA LÍNEA
                         Respuesta: 'NO',
                         Original: 1,
                     }
                 })
 
                 this.form.Paciente = JSON.parse(JSON.stringify(atencion.Paciente))
-                this.form.DiagnosticosPreSop = JSON.parse(JSON.stringify(atencion.Programacion.Diagnosticos))
-                this.form.CirugiasPropuestas = JSON.parse(JSON.stringify(atencion.Programacion.Procedimientos))
+                // this.form.DiagnosticosPreSop = JSON.parse(JSON.stringify(atencion.Programacion.Diagnosticos))
+               // this.form.CirugiasPropuestas = JSON.parse(JSON.stringify(atencion.Programacion.Procedimientos))
             } else {
                 const reporte = await this.getItem(id)
                 if (reporte) {
@@ -243,13 +281,15 @@ export default {
                 this.loading = false
             }
         },
-    
+
         async onSave() {
 
-            console.log("action", this.action)
-            this.form.IdProgramacion = this.programacion.IdProgramacion;
+           // console.log("action", this.action)
+            this.form.IdProgramacion = this.IdProgramacion
+
+            //     this.form.IdProgramacion = this.programacion.IdProgramacion;
             this.form.Tipo = 'chequeo-pre-sop';
-            
+
 
             try {
                 this.saving = true;

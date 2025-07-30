@@ -22,6 +22,10 @@ class ComprobanteDetalle extends ModelSIGH
         'Descuento',
         'Total',
         'IdUsuarioCreacion',
+        'IdTipoFinanciamiento',
+        'FechaVencimiento',
+        'Lote',
+        'RegistroSanitario',
     ];
 
     protected $casts = [
@@ -32,6 +36,7 @@ class ComprobanteDetalle extends ModelSIGH
         'Cantidad' => 'integer',
         'IdUsuarioCreacion' => 'integer',
         'IdComprobantePago' => 'integer',
+        'IdTipoFinanciamiento' => 'integer',
     ];
 
     public function comprobante()

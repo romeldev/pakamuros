@@ -1,32 +1,34 @@
 <template>
-    <v-dialog v-model="showModal" persistent width="100%">
+    <v-dialog v-model="showModal" persistent width="1260" :fullscreen="!$vuetify.breakpoint.lgAndUp">
         <v-card v-if="!busy">
             <v-card-title>
+                <v-icon left>mdi-file-account</v-icon>
                 CONSUMO GENERAL DE CUENTA
-                <v-btn elevation="0" x-small @click="close()" :disabled="busy" color="error" title="Cerrar" fab absolute
-                    right>
-                    <v-icon color="white">mdi-close</v-icon>
+                <v-spacer></v-spacer>
+                <v-btn dark fab x-small color="error" @click="close()" :disabled="busy">
+                    <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-            <v-card-text>
+            <v-divider class="ma-0 mb-2"></v-divider>
+            <v-card-text class="pt-3">
                 <v-row dense>
-                    <v-col cols="6">
+                    <v-col cols="12" sm="12" md="6">
                         <FiliacionIngreso :atencion="atencion" />
                     </v-col>
-                    <v-col cols="6">
+                    <v-col cols="12" sm="12" md="6">
                         <FiliacionPaciente :paciente="atencion.Paciente || {}" />
                     </v-col>
-                    <v-col cols="6">
+                    <v-col cols="12" sm="12" md="6">
                         <OrdenSrvList :atencion="atencion" :IdServicio="atencion.IdServicio"
                             :IdMedico="atencion.IdMedico" :IdEvolucion="atencion.IdEvolucion"
                             :items="atencion.OrdenesServicios || []" @handleItem="handleItem($event, 'OrdenSrv')" />
                     </v-col>
-                    <v-col cols="6">
+                    <v-col cols="12" sm="12" md="6">
                         <RecetaSrvList :atencion="atencion" :IdServicio="atencion.IdServicio"
                             :IdMedico="atencion.IdMedico" :IdEvolucion="atencion.IdEvolucion"
                             :items="atencion.RecetasServ || []" @handleItem="handleItem($event, 'RecetaSrv')" />
                     </v-col>
-                    <v-col cols="6">
+                    <v-col cols="12" sm="12" md="6">
                         <PreventaFarm :atencion="atencion" :IdServicio="atencion.IdServicio"
                             :IdMedico="atencion.IdMedico" :IdEvolucion="atencion.IdEvolucion"
                             :items="atencion.PreventasFarm || []" @handleItem="handleItem($event, 'PreventaFarm')" />
@@ -34,7 +36,7 @@
                 </v-row>
             </v-card-text>
         </v-card>
-        <v-skeleton-loader v-else v-bind="attrs" type="article, actions"></v-skeleton-loader>
+        <v-skeleton-loader v-else type="article, actions"></v-skeleton-loader>
     </v-dialog>
 </template>
 

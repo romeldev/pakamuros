@@ -2,21 +2,28 @@
 
 namespace Modules\CentroQuirurgico\Http\Controllers;
 
+use Carbon\Carbon;
 use App\Exports\ExportExcel;
-use App\SIGH\Models\Common\Atencion;
-use App\SIGH\Models\Maestra\EstadoAtencion;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
-use Modules\CentroQuirurgico\Http\Requests\ProgramacionBuscarCuentasRequest;
-use Modules\CentroQuirurgico\Http\Requests\ProgramacionBuscarSolicitudesSopRequest;
-use Modules\CentroQuirurgico\Http\Requests\ProgramacionRequest;
-use Modules\CentroQuirurgico\Http\Resources\ProgramacionBuscarCuentasResource;
-use Modules\CentroQuirurgico\Http\Resources\ProgramacionBuscarSolicitudSopResource;
-use Modules\CentroQuirurgico\Http\Resources\ProgramacionResource;
-use Modules\CentroQuirurgico\Http\Resources\ProgramacionShowResource;
+use Illuminate\Support\Facades\Log;
+use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\Estancia;
+use App\SIGH\Models\Maestra\TipoServicio;
+use App\SIGH\Models\Maestra\EstadoAtencion;
 use Modules\CentroQuirurgico\Models\Programacion;
 use Modules\CentroQuirurgico\Models\SOPSolicitud;
+use Modules\CentroQuirurgico\Http\Requests\ProgramacionRequest;
+use Modules\CentroQuirurgico\Http\Resources\AtencionPCQXResource;
+use Modules\CentroQuirurgico\Http\Resources\ProgramacionResource;
+use Modules\CentroQuirurgico\Http\Resources\ProgramacionShowResource;
+use Modules\CentroQuirurgico\Http\Requests\ProgramacionBuscarCuentasRequest;
+use Modules\CentroQuirurgico\Http\Resources\ProgramacionBuscarCuentasResource;
+use Modules\CentroQuirurgico\Http\Requests\ProgramacionBuscarSolicitudesSopRequest;
+use Modules\CentroQuirurgico\Http\Resources\ProgramacionBuscarSolicitudSopResource;
+
+
 
 class ProgramacionController extends Controller
 {
@@ -37,37 +44,37 @@ class ProgramacionController extends Controller
                 'SolicitudSop.Comorbilidades',
             ])
             ->when(($request->FechaInicio /*&& $request->FechaInicio!='null'*/), function ($q) use ($request) {
-                $q->whereHas('SolicitudSop', function($q){
-                    $q->whereDate('fecha_estimada_qx','>=', request()->FechaInicio);
+                $q->whereHas('SolicitudSop', function ($q) {
+                    $q->whereDate('fecha_estimada_qx', '>=', request()->FechaInicio);
                 });
                 //return $q->whereDate('FechaProg', '>=', $request->FechaInicio);
             })
             ->when(($request->FechaFin /*&& $request->FechaFin!='null'*/), function ($q) use ($request) {
-                $q->whereHas('SolicitudSop', function($q){
-                    $q->whereDate('fecha_estimada_qx','<=', request()->FechaFin);
+                $q->whereHas('SolicitudSop', function ($q) {
+                    $q->whereDate('fecha_estimada_qx', '<=', request()->FechaFin);
                 });
                 //return $q->whereDate('FechaProg', '<=', $request->FechaFin);
             })
-            ->when(($request->IdSala && $request->IdSala!='null'), function ($q) use ($request) {
+            ->when(($request->IdSala && $request->IdSala != 'null'), function ($q) use ($request) {
                 return $q->where('IdSala', $request->IdSala);
             })
-            ->when($request->BuscarPor=='NroCuenta' && ($request->BuscarTexto && $request->BuscarTexto!='null'), function ($q) use ($request) {
-                $q->whereHas('Atencion', function($q) use($request) {
+            ->when($request->BuscarPor == 'NroCuenta' && ($request->BuscarTexto && $request->BuscarTexto != 'null'), function ($q) use ($request) {
+                $q->whereHas('Atencion', function ($q) use ($request) {
                     $q->where('IdCuentaAtencion', $request->BuscarTexto);
                 });
             })
-            ->when($request->BuscarPor=='NumeroArchivo' && ($request->BuscarTexto && $request->BuscarTexto!='null'), function ($q) use ($request) {
-                $q->whereHas('Atencion.Paciente', function($q) use($request) {
+            ->when($request->BuscarPor == 'NumeroArchivo' && ($request->BuscarTexto && $request->BuscarTexto != 'null'), function ($q) use ($request) {
+                $q->whereHas('Atencion.Paciente', function ($q) use ($request) {
                     $q->where('NroHistoriaClinica', $request->BuscarTexto);
                 });
             })
-            ->when($request->BuscarPor=='NumeroHistoria' && ($request->BuscarTexto && $request->BuscarTexto!='null'), function ($q) use ($request) {
-                $q->whereHas('Atencion.Paciente', function($q) use($request) {
+            ->when($request->BuscarPor == 'NumeroHistoria' && ($request->BuscarTexto && $request->BuscarTexto != 'null'), function ($q) use ($request) {
+                $q->whereHas('Atencion.Paciente', function ($q) use ($request) {
                     $q->where('NroDocumento', $request->BuscarTexto);
                 });
             })
-            ->when($request->BuscarPor=='ApellidosNombres' && ($request->BuscarTexto && $request->BuscarTexto!='null'), function ($q) use ($request) {
-                $q->whereHas('Atencion.Paciente', function($q) use($request) {
+            ->when($request->BuscarPor == 'ApellidosNombres' && ($request->BuscarTexto && $request->BuscarTexto != 'null'), function ($q) use ($request) {
+                $q->whereHas('Atencion.Paciente', function ($q) use ($request) {
                     $search = str_replace(" ", "", $request->BuscarTexto);
                     $q->whereRaw("CONCAT(Pacientes.ApellidoPaterno, Pacientes.ApellidoMaterno, Pacientes.PrimerNombre) like '%$search%'");
                 });
@@ -81,7 +88,7 @@ class ProgramacionController extends Controller
     public function index(Request $request)
     {
         $data = $this->queryData($request)
-            ->paginate($request->itemsPerPage?? 10);
+            ->paginate($request->itemsPerPage ?? 10);
 
         return ProgramacionResource::collection($data);
     }
@@ -129,8 +136,22 @@ class ProgramacionController extends Controller
     public function destroy(Programacion $programacion)
     {
         DB::beginTransaction();
+
         try {
+
+
+            $IdSolicitudSop = $programacion->IdSolicitudSop;
+
             $deleted = $programacion->deleteData();
+
+            if ($deleted) {
+
+                DB::table('cqx_solicitud_sala_operaciones')
+                    ->where('id', $IdSolicitudSop)
+                    ->update(['EstadoProgramacion' => 0]);
+            }
+
+
             // return response()->json(['deleted' => $deleted]);
             DB::commit();
             return response()->json(['deleted' => $deleted]);
@@ -157,21 +178,21 @@ class ProgramacionController extends Controller
                     ->whereDate('FechaIngreso', '<=', $value);
             })
 
-            ->when($request->BuscarPor=='NroCuenta' && $request->BuscarTexto, function ($q) {
+            ->when($request->BuscarPor == 'NroCuenta' && $request->BuscarTexto, function ($q) {
                 $q->where('IdCuentaAtencion', request()->BuscarTexto);
             })
-            ->when($request->BuscarPor=='NumeroHistoria' && $request->BuscarTexto, function ($q) {
-                $q->whereHas('Paciente', function($q){
+            ->when($request->BuscarPor == 'NumeroHistoria' && $request->BuscarTexto, function ($q) {
+                $q->whereHas('Paciente', function ($q) {
                     $q->where('NroDocumento', request()->BuscarTexto);
                 });
             })
-            ->when($request->BuscarPor=='NumeroArchivo' && $request->BuscarTexto, function ($q) {
-                $q->whereHas('Paciente', function($q){
+            ->when($request->BuscarPor == 'NumeroArchivo' && $request->BuscarTexto, function ($q) {
+                $q->whereHas('Paciente', function ($q) {
                     $q->where('NroHistoriaClinica', request()->BuscarTexto);
                 });
             })
-            ->when($request->BuscarPor=='ApellidosNombres' && $request->BuscarTexto, function ($q) {
-                $q->whereHas('Paciente', function($q){
+            ->when($request->BuscarPor == 'ApellidosNombres' && $request->BuscarTexto, function ($q) {
+                $q->whereHas('Paciente', function ($q) {
                     $search = str_replace(" ", "", request()->BuscarTexto);
                     $q->whereRaw("CONCAT(Pacientes.ApellidoPaterno, Pacientes.ApellidoMaterno, Pacientes.PrimerNombre) like '%$search%'");
                 });
@@ -184,7 +205,7 @@ class ProgramacionController extends Controller
                 'ServicioIngreso',
                 'MedicoIngreso',
             ])
-            ->paginate($request->itemsPerPage?? 10);
+            ->paginate($request->itemsPerPage ?? 10);
 
         return ProgramacionBuscarCuentasResource::collection($data);
     }
@@ -198,32 +219,32 @@ class ProgramacionController extends Controller
                     ->whereDate('fecha_estimada_qx', '<=', $value);
             })
             ->when($request->IdTipoServicio, function ($q, $value) {
-                return $q->whereHas('AtencionMaster', function($q) use ($value){
+                return $q->whereHas('AtencionMaster', function ($q) use ($value) {
                     $q->where('IdTipoServicio', $value);
                 });
             })
             ->when($request->IdServicio, function ($q, $value) {
-                return $q->whereHas('AtencionMaster', function($q) use ($value){
+                return $q->whereHas('AtencionMaster', function ($q) use ($value) {
                     $q->where('IdServicioIngreso', $value);
                 });
             })
-            ->when($request->BuscarPor=='NroCuenta' && $request->BuscarTexto, function ($q) {
-                $q->whereHas('AtencionMaster', function($q){
+            ->when($request->BuscarPor == 'NroCuenta' && $request->BuscarTexto, function ($q) {
+                $q->whereHas('AtencionMaster', function ($q) {
                     $q->where('IdCuentaAtencion', request()->BuscarTexto);
                 });
             })
-            ->when($request->BuscarPor=='NumeroHistoria' && $request->BuscarTexto, function ($q) {
-                $q->whereHas('AtencionMaster.Paciente', function($q){
+            ->when($request->BuscarPor == 'NumeroHistoria' && $request->BuscarTexto, function ($q) {
+                $q->whereHas('AtencionMaster.Paciente', function ($q) {
                     $q->where('NroDocumento', request()->BuscarTexto);
                 });
             })
-            ->when($request->BuscarPor=='NumeroArchivo' && $request->BuscarTexto, function ($q) {
-                $q->whereHas('AtencionMaster.Paciente', function($q){
+            ->when($request->BuscarPor == 'NumeroArchivo' && $request->BuscarTexto, function ($q) {
+                $q->whereHas('AtencionMaster.Paciente', function ($q) {
                     $q->where('NroHistoriaClinica', request()->BuscarTexto);
                 });
             })
-            ->when($request->BuscarPor=='ApellidosNombres' && $request->BuscarTexto, function ($q) {
-                $q->whereHas('AtencionMaster.Paciente', function($q){
+            ->when($request->BuscarPor == 'ApellidosNombres' && $request->BuscarTexto, function ($q) {
+                $q->whereHas('AtencionMaster.Paciente', function ($q) {
                     $search = str_replace(" ", "", request()->BuscarTexto);
                     $q->whereRaw("CONCAT(Pacientes.ApellidoPaterno, Pacientes.ApellidoMaterno, Pacientes.PrimerNombre) like '%$search%'");
                 });
@@ -238,7 +259,7 @@ class ProgramacionController extends Controller
                 'Diagnosticos',
                 'IntervencionesPivot.Producto',
             ])
-            ->paginate($request->itemsPerPage?? 10);
+            ->paginate($request->itemsPerPage ?? 10);
 
         return ProgramacionBuscarSolicitudSopResource::collection($data);
     }
@@ -249,12 +270,63 @@ class ProgramacionController extends Controller
             ->get();
 
         $view = view('centroquirurgico::excel.programaciones-cqx', compact('programaciones'));
-        if($request->format=='html'){
+        if ($request->format == 'html') {
             return $view;
         }
 
 
-        return (new ExportExcel($view) )->download('PROG CENTRO QUIRÚRGICO.xlsx');
-
+        return (new ExportExcel($view))->download('PROG CENTRO QUIRÚRGICO.xlsx');
     }
+
+    // public function buscarCuentaHospitalizacion($idAtencion)
+    // {
+    //    //dd("hola");
+    //     // Encuentra la atención por su IdAtencion
+    //     $atencionConsulta = Atencion::where('IdAtencion', $idAtencion)->first();
+    //     // Verifica si la atención existe
+    //     if (!$atencionConsulta) {
+    //         return response()->json(['error' => 'Atención no encontrada'], 404);
+    //     }
+    //     // Realiza la consulta para buscar una hospitalización dentro de las 12 horas
+    //     $hospitalizacion = Atencion::where('IdPaciente', $atencionConsulta->IdPaciente)
+    //         ->where('IdTipoServicio', 3) 
+    //         ->orderBy('FechaIngreso','desc')
+    //         ->first();
+    //         // return new AtencionPCQXResource($hospitalizacion);
+    //      return response()->json([
+    //         'IdAtencionFinal' => $hospitalizacion ? $hospitalizacion->IdAtencion : $atencionConsulta->IdAtencion,
+    //     ]);
+
+    // }
+    public function buscarCuentaHospitalizacion($idAtencion)
+    {
+        // Buscar atención base
+        $atencionConsulta = Atencion::where('IdAtencion', $idAtencion)->first();
+    
+        if (!$atencionConsulta) {
+            return response()->json(['error' => 'Atención no encontrada'], 404);
+        }
+    
+        // Buscar la hospitalización más reciente del paciente
+        $hospitalizacion = Atencion::where('IdPaciente', $atencionConsulta->IdPaciente)
+            ->where('IdTipoServicio', 3)
+            ->orderBy('FechaIngreso', 'desc')
+            ->first();
+    
+        if (!$hospitalizacion) {
+            return response()->json([
+                'IdAtencionFinal' => $atencionConsulta->IdAtencion,
+                'LlegoAlServicio' => null,
+            ]);
+        }
+    
+        // Usar la relación estanciaFinal para obtener solo la última
+        $estanciaFinal = $hospitalizacion->estanciaFinal;
+    
+        return response()->json([
+            'IdAtencionFinal' => $hospitalizacion->IdAtencion,
+            'LlegoAlServicio' => $estanciaFinal ? (bool) $estanciaFinal->LlegoAlServicio : false,
+        ]);
+    }
+    
 }

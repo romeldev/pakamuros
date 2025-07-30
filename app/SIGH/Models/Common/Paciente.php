@@ -19,9 +19,11 @@ use App\SIGH\Models\Maestra\Procedencia;
 use App\SIGH\Models\Maestra\Sexo;
 use App\SIGH\Models\Maestra\TipoNumeracionHistoria;
 use Carbon\Carbon;
+use Modules\ArchivoClinico\Models\MovimientoHistoria;
 use Modules\Laboratorio\Models\v1\Examen;
 use Modules\Laboratorio\Models\v1\Orden;
 use Modules\Log\Models\AffiliationReniec;
+use Modules\SISPRO\Models\Maestra\CondicionMaterna;
 
 class Paciente extends ModelSIGH
 {
@@ -105,6 +107,7 @@ class Paciente extends ModelSIGH
         'IdCondicionMaterna',
         'FechaUltimaMenstruacion',
         'FechaProbableParto',
+        'TieneTelefono',
 
     ];
 
@@ -141,6 +144,7 @@ class Paciente extends ModelSIGH
         'IdCondicionMaterna' => 'integer',
         'FechaUltimaMenstruacion' => 'date',
         'FechaProbableParto' => 'date',
+        'TieneTelefono' => 'boolean'
     ];
 
 
@@ -295,6 +299,7 @@ class Paciente extends ModelSIGH
         $model->IdPaisNacimiento = Pais::PERU;
         $model->Imagen = $data['imagen'];
         $model->Firma = $data['firma'];
+        $model->IdEstadoCivil = $data['estado_civil'] == '1' ? 2  : ($data['estado_civil'] == '2' ? 1 : null);
 
         $model->NombrePadre = $data['nombre_padre'];
         $model->NombreMadre = $data['nombre_madre'];
@@ -642,6 +647,10 @@ class Paciente extends ModelSIGH
     {
         return $this->belongsTo(EstadoCivil::class, 'IdEstadoCivil', 'IdEstadoCivil')->withDefault();
     }
+    public function condicionMaterna()
+    {
+        return $this->belongsTo(CondicionMaterna::class, 'IdCondicionMaterna', 'IdCondicionMaterna')->withDefault();
+    }
 
     public function ocupacion()
     {
@@ -661,6 +670,11 @@ class Paciente extends ModelSIGH
     public function examenesLab()
     {
         return $this->hasManyThrough(Examen::class, Orden::class, 'IdPaciente', 'IdOrdenLaboratorio', 'IdPaciente', 'IdOrdenLaboratorio');
+    }
+
+    public function ultimoMovimiento()
+    {
+        return $this->hasOne(MovimientoHistoria::class, 'IdPaciente', 'IdPaciente')->latest('IdMovimiento');
     }
 
     public function lastAtencionGestante()
@@ -777,7 +791,8 @@ class Paciente extends ModelSIGH
             $q->whereHas('Plantilla', function ($q) use ($codigo) {
                 $q->where('CodigoInterno', $codigo);
             })
-                ->whereNotNull('Resultado');
+                //->whereNotNull('Resultado')
+                ->whereRaw("LTRIM(RTRIM(Resultado)) != ''");
         };
         $examen = $this->examenesLab()
             ->whereHas('Pruebas', $cond)
@@ -798,6 +813,11 @@ class Paciente extends ModelSIGH
     public function getFactorRhCalcAttribute()
     {
         return optional($this->ultimoResultadoLab('86901'))->Resultado;
+    }
+
+    public function getUltimoResultadoHemoglobinaAttribute()
+    {
+        return $this->ultimoResultadoLab('85018');
     }
 
     public function getEsPediatricoAttribute(){
@@ -835,18 +855,41 @@ class Paciente extends ModelSIGH
     public function getEdadEscalaTextoAttribute()
     {
         $fechaNacimiento = Carbon::parse($this->FechaNacimiento);
-        $edadEnDias = $fechaNacimiento->diffInDays(Carbon::now());
+        $hoy = Carbon::now();
 
-        if ($edadEnDias < 30) {
-            return $edadEnDias . ' días';
-        } elseif ($edadEnDias < 365) {
-            $edadEnMeses = floor($edadEnDias / 30);
-            return $edadEnMeses . ' meses';
-        } else {
-            $edadEnAnios = floor($edadEnDias / 365);
-            return $edadEnAnios . ' años';
+        $diff = $fechaNacimiento->diff($hoy);
+
+        // Si tiene menos de 1 día (es decir, solo horas o minutos)
+        if ($diff->days == 0) {
+            if ($diff->h > 0) {
+                return $diff->h . ' horas';
+            } else {
+                return $diff->i . ' minutos';
+            }
         }
+
+        // Si tiene menos de 30 días, mostramos sólo días
+        if ($diff->y == 0 && $diff->m == 0 && $diff->days < 30) {
+            return $diff->days . ' días';
+        }
+
+        // Si tiene menos de 1 año, mostramos meses y días
+        if ($diff->y == 0) {
+            $texto = $diff->m . ' meses';
+            if ($diff->d > 0) {
+                $texto .= ' y ' . $diff->d . ' días';
+            }
+            return $texto;
+        }
+
+        // Si tiene años, mostramos años y meses
+        $texto = $diff->y . ' años';
+        if ($diff->m > 0) {
+            $texto .= ' y ' . $diff->m . ' meses';
+        }
+        return $texto;
     }
+
     public function getEdadEscalaAttribute()
     {
         return Carbon::parse($this->FechaNacimiento)->diffInYears(Carbon::now());
@@ -859,6 +902,20 @@ class Paciente extends ModelSIGH
     public function getEdadEnSemanasAttribute()
     {
         return Carbon::parse($this->FechaNacimiento)->diffInWeeks(Carbon::now());
+    }
+    public function getEdadEnMinutosAttribute()
+    {
+        return Carbon::parse($this->FechaNacimiento)->diffInMinutes(Carbon::now());
+    }
+
+    public function getEdadEnHorasAttribute()
+    {
+        return Carbon::parse($this->FechaNacimiento)->diffInHours(Carbon::now());
+    }
+
+    public function getEdadEnMesesAttribute()
+    {
+        return Carbon::parse($this->FechaNacimiento)->diffInMonths(Carbon::now());
     }
 
     public function getSexoEscalaAttribute() {

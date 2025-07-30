@@ -14,6 +14,7 @@
     "AlterTriajesTable": true,
     "Farmacia": true,
     "Enfermeria": true,
+    "Obstetricia": true,
     "Imagenologia": true,
     "Common": true,
     "SIS": true,
@@ -36,5 +37,6 @@
     "Libreria": true,
     "Firma": true,
     "AnatoPatologia": true,
-    "Log": true
+    "Log": true,
+    "Topico": true
 }

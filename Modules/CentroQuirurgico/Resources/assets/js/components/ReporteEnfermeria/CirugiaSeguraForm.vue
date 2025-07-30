@@ -19,13 +19,13 @@
 
                         <v-tabs-items v-model="tab" class="pa-3">
                             <v-tab-item>
-                                <CirugiaSeguraEntrada :form="form" @updateItems="updateItems" />
+                                <CirugiaSeguraEntrada :item="item" :action="action" :key="`entrada-${item?.IdReporte || 'nuevo'}`"                                />
                             </v-tab-item>
                             <v-tab-item>
-                                <CirugiaSeguraPausa :form="form" @updateItems="updateItems" />
+                                <CirugiaSeguraPausa :item="item" :action="action"   :key="`pausa-${item?.IdReporte || 'nuevo'}`"   />
                             </v-tab-item>
                             <v-tab-item>
-                                <CirugiaSeguraSalida :form="form" @updateItems="updateItems" />
+                                <CirugiaSeguraSalida :item="item" :action="action"  :key="`salida-${item?.IdReporte || 'nuevo'}`"  @close="close" />
                             </v-tab-item>
                         </v-tabs-items>
                     </v-col>
@@ -33,18 +33,7 @@
             </v-card-text>
             <v-card-actions>
                 <v-spacer />
-                <v-btn text class="cqx" v-if="action == 'create'" @click="onSave()" :loading="saving">
-                    Guardar
-                </v-btn>
-                <v-btn text class="success" v-if="action == 'edit'" @click="onSave()" :loading="saving">
-                    Modificar
-                </v-btn>
-           <!--      <v-btn text class="success" v-if="action == 'edit'" @click="onSubmit()" :loading="saving">
-                    Modificar
-                </v-btn> -->
-                <v-btn text class="error" v-if="action == 'delete'" @click="onSubmit()" :loading="saving">
-                    Eliminar
-                </v-btn>
+   
             </v-card-actions>
         </v-card>
     </v-dialog>
@@ -70,18 +59,7 @@ export default {
             action: null,
             loading: false,
             apiResource: '/cqx/reportes-chequeos-pre-sop',
-
-            form: new Form({
-                IdReporte: null,
-                IdProgramacion: null,
-                Tipo: "chequeo-pre-sop",
-                FechaRegistro: null,
-                DiagnosticosPreSop: [],
-                CirugiasPropuestas: [],
-                Paciente: {},
-                Items: [] // Aquí se almacenan todas las respuestas
-            }),
-
+            item: {},  
             tab: 0,
         };
     },
@@ -96,101 +74,31 @@ export default {
     },
 
     methods: {
-        async open({ action, id, atencion }) {
+        close() {
+            this.dialog = false
+            this.form.clear()
+            this.form.reset()
+            this.action = null
+        },
+
+        async open({ action, item, index }) {
             this.dialog = true;
             this.action = action;
+            if (action === 'edit') {
+               // console.log('cirugiaitem',item)
+                // this.form.IdReporte=item.IdReporte
+                this.item = item; // enviar todo el objeto al hijo
 
-            if (action === 'create') {
-                this.form.IdProgramacion = atencion.Programacion.IdProgramacion;
-                this.form.FechaRegistro = this.$moment().format('YYYY-MM-DD\THH:mm');
-                this.form.Paciente = { ...atencion.Paciente };
-                this.form.DiagnosticosPreSop = [...atencion.Programacion.Diagnosticos];
-                this.form.CirugiasPropuestas = [...atencion.Programacion.Procedimientos];
             } else {
-                const reporte = await this.getItem(id);
-                if (reporte) {
-                    this.form.fill(reporte);
+          
 
-                    // 🔥 Forzar reactividad al asignar `Items`
-                    this.$set(this.form, 'Items', [...reporte.Items]);
-
-                    console.log("✅ Datos cargados en el formulario:", this.form);
-                }
+                
             }
         },
 
-
-        /**
-         * Recibe los items generados por los componentes hijos y los almacena en `form.Items`.
-         */
-
-        updateItems(items) {
-            // Filtrar para evitar duplicados y agrupar correctamente en form.Items
-            items.forEach(item => {
-                const index = this.form.Items.findIndex(i => i.IdItem === item.IdItem);
-                if (index !== -1) {
-                    this.form.Items[index] = { ...this.form.Items[index], ...item }; // Conservar Original si ya existía
-                } else {
-                    this.form.Items.push({ ...item, Original: item.Original !== undefined ? item.Original : 1 });
-                }
-            });
-
-            console.log("✅ Items después de actualizar:", this.form.Items); // Depuración
-
-            // 🔴 Elimina las entradas individuales del `form` para evitar que se envíen duplicadas
-            items.forEach(item => {
-                if (this.form[item.IdItem] !== undefined) {
-                    delete this.form[item.IdItem];
-                }
-            });
-        },
-        close() {
-            this.dialog = false;
-            this.form.clear();
-            this.form.reset();
-            this.action = null;
-        },
-
-        async getItem(id) {
-            try {
-                this.loading = true
-                this.form.clear()
-                const { data } = await axios.get(`${this.apiResource}/${id}`)
-                return data.data
-            } catch (error) {
-                console.log(error.message)
-                this.$toast('error', 'Error al obtener datos del Chequeo Pre SOP')
-                return null
-            } finally {
-                this.loading = false
-            }
-        },
-
-        async onSave() {
-
-
-            this.form.IdProgramacion = this.programacion.IdProgramacion;
-            this.form.Tipo = 'LVCS';
-
-            try {
-                this.saving = true;
-                console.log("🚀 Payload a enviar:", this.form);
-
-                const method = this.action == 'edit' ? 'PUT' : (this.action == 'delete' ? 'DELETE' : 'POST');
-                const url = method == 'POST' ? `${this.apiResource}` : `${this.apiResource}/${this.form.IdReporte}`;
-
-                const { data } = await this.form.submit(method, url);
-                this.$store.commit('cqx/atencion/SET_REPORTE_ENFERMERIA', data.data);
-
-                this.$toast('success', 'Reporte guardado correctamente');
-                this.$emit('submited', { action: this.action, item: data.data });
-                this.close();
-            } catch (error) {
-                console.error("❌ Error en onSave:", error);
-            } finally {
-                this.saving = false;
-            }
-        },
+ 
+  
+ 
     }
 };
 </script>

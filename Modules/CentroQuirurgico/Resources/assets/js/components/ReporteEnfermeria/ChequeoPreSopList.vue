@@ -56,6 +56,12 @@
                                     </v-list-item-icon>
                                     <v-list-item-title>Eliminar</v-list-item-title>
                                 </v-list-item>
+                                <v-list-item @click="goReport(item)">
+                                <v-list-item-icon>
+                                    <v-icon>mdi-printer</v-icon>
+                                </v-list-item-icon>
+                                <v-list-item-title>Reporte</v-list-item-title>
+                            </v-list-item>
                             </template>
                         </v-list>
                     </v-menu>
@@ -70,10 +76,13 @@ import { mapState } from 'vuex'
 
 export default {
     props: {
-        atencion: { type: Object, default: () => { } },
-        IdAtencion: { type: Number },
-        Atencion: { type: Object },
-        readMode: { type: Boolean, default: false },
+
+        IdProgramacion: {
+            type: Number,
+            required: true
+        }
+
+
     },
 
     components: {
@@ -89,7 +98,7 @@ export default {
 
             headers: [
                 { text: 'ID', value: 'IdReporte' },
-                { text: 'IdProgramacion', value: 'IdProgramacion' },
+                { text: 'Id Programación', value: 'IdProgramacion' },
                 { text: 'Tipo', value: 'Tipo' },
                 { text: 'Acciones', value: 'actions' },
 
@@ -102,8 +111,11 @@ export default {
     },
 
     mounted() {
-        this.getData()
-        console.log('66666--->')
+        // this.getMeta()
+        // console.log("🧩 Mounted hijo ReporteAnestesiologoList");
+        // console.log("👉 IdProgramacion:", this.IdProgramacion);
+        this.getData();
+       // this.getData()
     },
     computed: {
         ...mapState({
@@ -121,25 +133,38 @@ export default {
         //     console.log("hola fecha");
         //     return moment(fecha).format('DD/MM/YYYY HH:mm');
         // },
+        goReport(item) {
+            console.log('Entrando a goReport:', item); // Línea de depuración
+
+            if (!item || !item.IdReporte) {
+                alert('ID del reporte no disponible');
+                return;
+            }
+
+            const url = `${this.apiResource}/${item.IdReporte}/reporte`;
+            console.log('Abriendo URL:', url);
+
+            window.open(url, '_blank');
+        },
         clickCrud(action = 'create', item = null, index = null) {
 
 
             if (action == "edit") {
 
-                console.log("hola edit")
-                console.log("item", item)
+                // console.log("hola edit")
+                // console.log("item", item)
             }
 
 
             if (action == "show") {
-                console.log("hola edit")
-                console.log("item", item)
+                // console.log("hola edit")
+                // console.log("item", item)
 
             }
 
             if (action == "delete") {
-                console.log("hola edit")
-                console.log("item", item)
+                // console.log("hola edit")
+                // console.log("item", item)
 
             }
 
@@ -151,24 +176,24 @@ export default {
             if (!fecha) {
                 return '';
             }
-            console.log("hola fecha");
+           // console.log("hola fecha");
             return moment(fecha).format('DD/MM/YYYY HH:mm');
         },
-
         async getData() {
-            console.log("get data" )
+          //  console.log("hola lista reporte")
             try {
-                this.loading = true
-                const params = {}
-                const { data } = await this.form.get(this.apiResource, { params })
-                this.items = data.data
-                this.itemsLoaded = true
+                this.loading = true;
+                const { data } = await axios.get(this.apiResource, {
+                    params: { IdProgramacion:this.IdProgramacion },
+                });
 
+                // Asigna directamente el array Anestesiologo
+                this.items = data.data.ChequeoPreSop || []; // 👈 Usa el array existente o uno vacío
             } catch (error) {
-                console.error(error.message)
-                this.$toast('error', error.message)
+                console.error('Error cargando datos:', error);
+                this.$toast('error', error.message);
             } finally {
-                this.loading = false
+                this.loading = false;
             }
         },
 

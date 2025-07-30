@@ -35,6 +35,7 @@
                 <template v-if="crud">
                     <slot name="crud">
                         <v-col cols="auto">
+                            <slot name="crud.append"></slot>
                             <!-- <v-spacer></v-spacer> -->
                             <template v-if="$vuetify.breakpoint.xsOnly">
                                 <v-btn color="primary" dark fab style="width: 24px; height: 24px;" @click="$emit('click:create')">
@@ -67,7 +68,7 @@
                 <slot name="body.append">
                 </slot>
                 <template>
-                    <v-col cols="2" sm="2" md="1">
+                    <v-col cols="2" sm="1" md="1">
 
                         <v-btn color="primary" @click="$emit('click:search')" fab small title="BUSCAR"
                             :loading="loading" >

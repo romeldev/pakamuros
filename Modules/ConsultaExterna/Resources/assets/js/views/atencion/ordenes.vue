@@ -45,7 +45,7 @@
             /> -->
         <!--/v-col-->
         <!-- OrdenTerapias -->
-        <v-col cols="12" sm="12" md="5">
+        <v-col cols="12" sm="12" md="5" v-if="atencion.GeneraOrdenTerapia == 1">
             <OrdenTerapias ref="OrdenTerapias"
                 :readonly="readonly"
                 :IdAtencion="atencion.IdAtencion"
@@ -55,9 +55,10 @@
                 :items="ordenesTerapias"
                 :Diagnosticos="diagnosticos"
                 :readMode="readonly"
+                :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento"
             />
         </v-col>
-        <v-col cols="12" sm="12" md="7">
+        <v-col cols="12" sm="12" :md="atencion.GeneraOrdenTerapia != 1 ? 12 : 7">
             <Solicitudes ref="Solicitudes"
                 :readonly="readonly"
                 :Atencion="atencion"

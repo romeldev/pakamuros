@@ -44,7 +44,7 @@
                         :headers="headers"
                         :items="items"
                         :loading="loading"
-                        item-key="IdDiagnostico"
+                      
                         @click:row="onSelect"
 
                         disable-sort

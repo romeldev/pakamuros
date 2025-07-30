@@ -28,6 +28,8 @@ class TipoDocumento extends ModelSIGH
         'CodigoHIS' => 'integer',
         'CodigoSIS' => 'integer',
         'CodigoRefcon' => 'integer',
+        'Codigo' => 'string',
+        'CodigoSUNASA' => 'integer',
         // 'Descripcion'  => 'integer',
     ];
     public $incrementing = false; // No es autoincrementable
@@ -62,6 +64,7 @@ class TipoDocumento extends ModelSIGH
         $this->CodigoRefcon = $request->CodigoRefcon;
         $this->CodigoDiabetes = $request->CodigoDiabetes;
         $this->CodigoPKC = $request->CodigoPKC;
+        $this->CodigoSuSalud = $request->CodigoSuSalud ?? null; // Maneja el nuevo campo opcional
 
         // Guarda el modelo (esto maneja tanto la creación como la actualización)
         $this->save();

@@ -15,6 +15,7 @@ use Modules\Refcon\Http\Resources\ConsultaReferenciaResource;
 use Modules\Refcon\Http\Resources\ContrareferenciaResource;
 use Modules\Refcon\Http\Resources\ContrareferenciaShowResource;
 use Modules\Refcon\Models\Contrareferencia;
+use Modules\Refcon\Services\RefconServiceImpl;
 
 class ContrareferenciaController extends Controller
 {
@@ -23,6 +24,7 @@ class ContrareferenciaController extends Controller
         $data = Contrareferencia::query()
             ->with([
                 'Atencion.Cuenta',
+                'Atencion.Paciente',
                 'IpressDestino',
                 'SolicitudPaciente',
                 'ResponsableSolicitud',
@@ -39,7 +41,7 @@ class ContrareferenciaController extends Controller
                 });
             })
             ->when($request->BuscarPor=='NumeroHistoria' && $request->BuscarTexto, function($query) use ($request){
-                $query->whereHas('Paciente', function($query) use ($request){
+                $query->whereHas('Atencion.Paciente', function($query) use ($request){
                     $query->where('NroHistoria', $request->BuscarTexto);
                 });
             })
@@ -139,7 +141,7 @@ class ContrareferenciaController extends Controller
         $NroDocumento = $atencion->Paciente->NroDocumento;
         $IdTipoDocumento = $atencion->Paciente->DocIdentidad->CodigoRefcon;
 
-        $consultaReferencias = (new ServicioRefcon())->consultaReferenciaPaciente($CodigoEstab, $IdTipoDocumento, $NroDocumento);
+        $consultaReferencias = (new RefconServiceImpl())->consultaReferencia($CodigoEstab, $IdTipoDocumento, $NroDocumento);
         $referenciasOrigen = collect($consultaReferencias['data']?? []);
 
         $referenciaOrigen = $referenciasOrigen->filter(function($item) use($atencion) {

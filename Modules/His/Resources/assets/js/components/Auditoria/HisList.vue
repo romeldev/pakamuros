@@ -1,40 +1,59 @@
 <template>
-    <v-card outlined>
-        <v-card-title class="d-flex py-2">
+    <v-card class="elevation-0">
+        <v-card-title>
             <v-icon left>{{icon}}</v-icon>
-            {{ title }}
+            <b>{{ title }}</b>
+            <v-btn rounded class="ml-1" small icon color="primary"
+                @click="$refs.SeleccionarAtencion.open()">
+                <v-icon>mdi-plus</v-icon>
+            </v-btn>
             <v-spacer></v-spacer>
-            <!--v-btn small color="primary" rounded class="ml-3"
-                @click="clickCrud()"
-                v-if="$canItem('Fuas', 'Agregar')"
-            >
-                <v-icon left>mdi-plus</v-icon>
-                Nuevo
-            </v-btn-->
-            <v-btn small color="primary" rounded class="ml-3"
+
+            <v-btn small color="primary"
                 @click="$refs.ListarPeriodos.open()"
             >
                 <v-icon left>mdi-calendar-blank-multiple</v-icon>
                 Listar Periodos
             </v-btn>
-            <v-btn small color="primary" rounded class="ml-3"
+            <v-btn small color="primary" class="ml-2"
                 @click="$refs.ConsultarPeriodo.open()"
             >
                 <v-icon left>mdi-calendar-outline</v-icon>
                 Consultar Periodo
             </v-btn>
-            <v-btn small color="primary" rounded class="ml-3"
-                @click="$refs.SeleccionarAtencion.open()"
-            >
-                <v-icon left>mdi-plus</v-icon>
-                Nuevo
-            </v-btn>
 
         </v-card-title>
-        <v-card-text class="px-0 py-0">
-            <v-row class="px-3">
+        <v-divider class="ma-0"></v-divider>
+        <v-card-text>
+            <v-row dense>
+                <v-col cols="12" sm="8" md="4" lg="3">
+                    <v-text-field dense outlined
+                        type="search"
+                        label="Buscar filtro"
+                        v-model="form.BuscarTexto"
+                        hide-details="auto"
+                        :error="form.errors.has('BuscarTexto')"
+                        :error-messages="form.errors.get('BuscarTexto')"
+                        @keyup.enter="getData()"
+                        class="input-prepend"
+                    >
+                        <template #prepend>
+                            <div style="width: 150px;">
+                                <v-select dense outlined
+                                    :items="filtros"
+                                    label="Filtro"
+                                    v-model="form.BuscarPor"
+                                    hide-details="auto"
+                                    :error="form.errors.has('BuscarPor')"
+                                    :error-messages="form.errors.get('BuscarPor')"
+                                    @search="getData()"
+                                ></v-select>
+                            </div>
+                        </template>
+                    </v-text-field>
+                </v-col>
                 <!-- Desde -->
-                <v-col cols="12" sm="12" md="2">
+                <v-col cols="12" sm="4" md="4" lg="3">
                     <v-text-field dense outlined clearable
                         type="date"
                         label="Desde"
@@ -46,7 +65,7 @@
                     ></v-text-field>
                 </v-col>
                 <!-- IdServicio -->
-                <v-col cols="12" sm="12" md="2">
+                <v-col cols="12" sm="6" md="4" lg="3">
                     <v-text-field dense outlined clearable
                         type="date"
                         label="Hasta"
@@ -59,7 +78,7 @@
                 </v-col>
 
                 <!-- Estado -->
-                <v-col cols="12" sm="12" md="2">
+                <v-col cols="12" sm="6" md="3" lg="3">
                     <v-select dense outlined multiple
                         :items="meta.hisEstados"
                         label="Estado"
@@ -71,33 +90,7 @@
                     ></v-select>
                 </v-col>
 
-                <v-col cols="12" sm="12" md="5">
-                    <v-text-field dense outlined
-                        type="search"
-                        placeholder="Buscar filtro"
-                        v-model="form.BuscarTexto"
-                        hide-details="auto"
-                        :error="form.errors.has('BuscarTexto')"
-                        :error-messages="form.errors.get('BuscarTexto')"
-                        @keyup.enter="getData()"
-                        class="input-prepend"
-                    >
-                        <template #prepend>
-                            <div style="width: 200px;">
-                                <v-select dense outlined
-                                    :items="filtros"
-                                    placeholder="Filtro"
-                                    v-model="form.BuscarPor"
-                                    hide-details="auto"
-                                    :error="form.errors.has('BuscarPor')"
-                                    :error-messages="form.errors.get('BuscarPor')"
-                                    @search="getData()"
-                                ></v-select>
-                            </div>
-                        </template>
-                    </v-text-field>
-                </v-col>
-                <v-col cols="12" sm="12" md="2" class="pt-0 mb-1">
+                <v-col cols="12" sm="6" md="3" lg="2">
                     <v-autocomplete dense outlined clearable
                         :items="meta.tiposServicio"
                         label="Tipo Servicio"
@@ -108,7 +101,7 @@
                         @change="changeTipoServicio()"
                     ></v-autocomplete>
                 </v-col>
-                <v-col cols="12" sm="12" md="3" class="pt-0 mb-1">
+                <v-col cols="12" sm="6" md="3" lg="3">
                     <v-autocomplete dense outlined clearable
                         :items="_especialidades"
                         label="Especialidades"
@@ -119,7 +112,7 @@
                         @change="changeEspecialidades()"
                     ></v-autocomplete>
                 </v-col>
-                <v-col cols="12" sm="12" md="3" class="pt-0 mb-1">
+                <v-col cols="12" sm="6" md="3" lg="3">
                     <v-autocomplete dense outlined clearable
                         :items="_servicios"
                         label="Consultorio"
@@ -131,116 +124,123 @@
                     ></v-autocomplete>
                 </v-col>
 
-                <v-col cols="12" sm="12" md="4" class="pt-0 mb-1">
-                    <!--CBuscadorEmpleado @selected="selected" :label="'Digitador'" /-->
+                <v-col cols="10" sm="5" md="6" lg="3">
                     <CBuscadorMedico @selected="selected" />
-
                 </v-col>
+                <v-col cols="2" sm="1" md="1" lg="1">
+                    <v-btn class="primary right" fab small @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
+                </v-col>
+                <v-col cols="12" sm="12" md="12">
+                    <v-data-table
+                        :headers="headers"
+                        :items="items"
+                        disable-sort
+                        disable-filtering
+                        disable-pagination
+                        hide-default-footer
+                        :loading="loading"
+                        class="elevation-2 rounded mb-2 mt-2"
+                    >   
+                        <template v-slot:[`item.Cuenta`]="{ item }" >
+                            {{ item.Cuenta }}
+                            <v-icon color="firma" v-if="item.Doc.IsSigned">mdi-seal-variant</v-icon>
+                        </template>
 
-            </v-row>
-            <v-data-table dense
-                :headers="headers"
-                :items="items"
-                disable-sort
-                disable-filtering
-                disable-pagination
-                hide-default-footer
-                :loading="loading"
-            >
-                <template v-slot:[`item.FechaIngreso`]="{ item }" >
-                    {{ item.FechaIngreso | moment('DD/MM/YYYY HH:mm') }}
-                </template>
-                <template v-slot:[`item.FechaCrea`]="{ item }" >
-                    {{ item.FechaCrea | moment('DD/MM/YYYY HH:mm') }}
-                </template>
+                        <template v-slot:[`item.FechaIngreso`]="{ item }" >
+                            {{ item.FechaIngreso | moment('DD/MM/YYYY HH:mm') }}
+                        </template>
 
-                <template v-slot:[`item.Estado`]="{ item }" >
-                    <v-chip x-small dark
-                        :color="item.Estado.Color"
-                    >{{item.Estado.Descripcion}}</v-chip>
+                        <template v-slot:[`item.FechaCrea`]="{ item }" >
+                            {{ item.FechaCrea | moment('DD/MM/YYYY HH:mm') }}
+                        </template>
 
-                    <v-btn icon small @click="$refs.ViewTrama.open(item.Id)" v-if="item.Estado.Id == '2'">
-                        <span class="mdi mdi-code-json"></span>
-                    </v-btn>
-                    
+                        <template v-slot:[`item.Estado`]="{ item }" >
+                            <v-chip x-small dark
+                                :color="item.Estado.Color"
+                            >{{item.Estado.Descripcion}}</v-chip>
 
-                </template>
-
-                <template v-slot:[`item.actions`]="{ item, index }" >
-                    <template>
-                        <v-btn icon small @click="sendConfirm(item)" v-if="item.Estado.Id == '2'">
-                            <v-icon>mdi-file-send</v-icon>
-                        </v-btn>
-                    </template>
-                    <v-menu offset-y v-if="auditorConsultar || auditorModificar || auditorEliminar">
-                        <template v-slot:activator="{ on, attrs }">
-                            <v-btn icon small
-                                v-bind="attrs"
-                                v-on="on"
-                            >
-                                <v-icon>mdi-cog</v-icon>
+                            <v-btn title="VER TRAMA" icon small @click="$refs.ViewTrama.open(item.Id)" v-if="item.Estado.Id == '2'">
+                                <v-icon small class="success--text">mdi-code-json</v-icon>
                             </v-btn>
                         </template>
-                        <v-list dense class="py-0">
-                            
-                            <v-list-item @click="clickCrud('show', item, index)" v-if="auditorConsultar">
-                                <v-list-item-title>
-                                    <v-icon left>mdi-eye</v-icon>
-                                    Ver
-                                </v-list-item-title>
-                            </v-list-item>
 
-                            <v-list-item @click="clickCrud('edit', item, index)" v-if="auditorModificar && !(item.Estado.Id == estadoEnviado || item.IdCitaMinsa)">
-                                <v-list-item-title>
-                                    <v-icon left>mdi-pencil</v-icon>
-                                    Editar
-                                </v-list-item-title>
-                            </v-list-item>
+                        <template v-slot:[`item.actions`]="{ item, index }" >
+                            <template>
+                                <v-btn title="ENVIAR A HISMINSA" icon small @click="sendConfirm(item)" v-if="item.Estado.Id == '2'">
+                                    <v-icon class="warning--text" size="24">mdi-file-send</v-icon>
+                                </v-btn>
+                            </template>
+                            <v-menu offset-y v-if="auditorConsultar || auditorModificar || auditorEliminar">
+                                <template v-slot:activator="{ on, attrs }">
+                                    <v-btn icon small
+                                        v-bind="attrs"
+                                        v-on="on"
+                                    >
+                                        <v-icon small>mdi-cog</v-icon>
+                                    </v-btn>
+                                </template>
+                                <v-list dense>
+                                    
+                                    <v-list-item @click="clickCrud('show', item, index)" v-if="auditorConsultar">
+                                        <v-list-item-title>
+                                            <v-icon small left>mdi-eye</v-icon>
+                                            Ver
+                                        </v-list-item-title>
+                                    </v-list-item>
 
-                            <v-list-item @click="clickCrud('delete', item, index)" v-if="auditorEliminar && !(item.Estado.Id == estadoEnviado || item.IdCitaMinsa)">
-                                <v-list-item-title class="error--text">
-                                    <v-icon left color="error">mdi-delete</v-icon>
-                                    Eliminar
-                                </v-list-item-title>
-                            </v-list-item>
+                                    <v-list-item @click="clickCrud('edit', item, index)" v-if="auditorModificar && !(item.Estado.Id == estadoEnviado || item.IdCitaMinsa)">
+                                        <v-list-item-title class="success--text">
+                                            <v-icon small class="success--text" left>mdi-pencil</v-icon>
+                                            Editar
+                                        </v-list-item-title>
+                                    </v-list-item>
 
-                            <v-list-item @click="clickCrud('delete-send', item, index)" v-if="auditorEliminar && item.Estado.Id == estadoEnviado && item.IdCitaMinsa">
-                                <v-list-item-title class="error--text">
-                                    <v-icon left color="error">mdi-folder-remove</v-icon>
-                                    Eliminar Envío a HISMINSA
-                                </v-list-item-title>
-                            </v-list-item>
+                                    <v-list-item @click="clickCrud('delete', item, index)" v-if="auditorEliminar && !(item.Estado.Id == estadoEnviado || item.IdCitaMinsa) && !item.Doc.IsSigned">
+                                        <v-list-item-title class="error--text">
+                                            <v-icon small class="error--text" left>mdi-delete</v-icon>
+                                            Eliminar
+                                        </v-list-item-title>
+                                    </v-list-item>
 
-                            <!--v-list-item @click="clickCrud('update-send', item, index)" v-if="auditorEliminar && item.Estado.Id == estadoEnviado && item.IdCitaMinsa">
-                                <v-list-item-title>
-                                    <v-icon left>mdi mdi-folder-edit</v-icon>
-                                    Modificar Envío a His
-                                </v-list-item-title>
-                            </v-list-item-->
+                                    <v-list-item @click="clickCrud('delete-send', item, index)" v-if="auditorEliminar && item.Estado.Id == estadoEnviado && item.IdCitaMinsa">
+                                        <v-list-item-title class="error--text">
+                                            <v-icon small class="error--text" left>mdi-folder-remove</v-icon>
+                                            Eliminar Envío a HISMINSA
+                                        </v-list-item-title>
+                                    </v-list-item>
 
-                        </v-list>
-                    </v-menu>
+                                    <v-list-item @click="clickCrud('update-send', item, index)" v-if="auditorEliminar && item.Estado.Id == estadoEnviado && item.IdCitaMinsa">
+                                        <v-list-item-title class="success--text">
+                                            <v-icon small left class="success--text">mdi mdi-folder-edit</v-icon>
+                                            Actualizar Envío a HISMINSA
+                                        </v-list-item-title>
+                                    </v-list-item>
 
-                </template>
-            </v-data-table>
+                                </v-list>
+                            </v-menu>
+
+                        </template>
+                    </v-data-table>
+                </v-col>
+                <v-col cols="12" sm="2" md="2">
+                    <v-select dense outlined
+                        v-model="itemsPerPage"
+                        :items="[10, 25, 50, 100]"
+                        label="Ítems por página"
+                        hide-details="auto"
+                        @change="getData()"
+                    ></v-select>
+                </v-col>
+                <v-col cols="12" sm="10" md="10">
+                    <v-pagination
+                        v-model="page"
+                        :length="pageCount"
+                        total-visible="5"
+                        @input="getData(false)"
+                    ></v-pagination>
+                </v-col>
+            </v-row>
         </v-card-text>
-        <v-card-actions>
-            <div style="width: 120px;">
-                <v-select dense outlined
-                    v-model="itemsPerPage"
-                    :items="[10, 25, 50, 100]"
-                    label="Item por pagina"
-                    hide-details="auto"
-                    @change="getData()"
-                ></v-select>
-            </div>
-            <v-pagination class="mx-auto"
-                v-model="page"
-                :length="pageCount"
-                total-visible="7"
-                @input="getData(false)"
-            ></v-pagination>
-        </v-card-actions>
 
         <ListarPeriodosHis ref="ListarPeriodos" />
         <ConsultarPeriodoHis ref="ConsultarPeriodo" />
@@ -284,7 +284,6 @@ export default {
                 FechaInicio: null,
                 FechaFin: this.$moment().format('YYYY-MM-DD'),
                 IdEstado: null,
-                FormatoManual: 0,
                 IdServicio: null,
                 IdMedico: null,
                 IdTipoServicio: null,
@@ -293,17 +292,18 @@ export default {
             }),
 
             headers: [
-                { text: 'ID', value: 'Id' },
-                { text: 'Fecha Atención', value: 'FechaIngreso' },
+                //{ text: 'ID', value: 'Id', align: 'center' },
+                { text: 'N° Cuenta', value: 'Cuenta', align: 'center' },
+                { text: 'Fecha Atención', value: 'FechaIngreso', align: 'center' },
                 { text: 'Consultorio', value: 'Servicio' },
                 { text: 'Asegurado', value: 'Paciente' },
-                { text: 'F.Creación', value: 'FechaCrea' },
+                { text: 'F. Creación', value: 'FechaCrea', align: 'center' },
                 //{ text: 'Digitador', value: 'UsuarioCrea' },
-                { text: 'Atiende', value: 'Atiende' },
-                { text: 'Cuenta', value: 'Cuenta' },
-                { text: 'IdCita Minsa', value: 'IdCitaMinsa'},
-                { text: 'Estado', value: 'Estado' },
-                { text: '', value: 'actions', width: 100, align: 'center' },
+                { text: 'Usuario Atiende', value: 'Atiende' },
+                
+                { text: 'ID Cita Minsa', value: 'IdCitaMinsa', align: 'center'},
+                { text: 'Estado', value: 'Estado', align: 'center' },
+                { text: 'Acciones', value: 'actions', width: 100, align: 'center' },
             ],
 
             items: [],
@@ -311,13 +311,13 @@ export default {
 
             synchronizing: [],
 
-            itemsPerPage: 25,
+            itemsPerPage: 10,
             pageCount: 0,
             page: 1,
 
             filtros: [
-                { text: 'Cuenta', value: 'NroCuenta' },
-                { text: 'Nro Historia', value: 'NroHistoria' },
+                { text: 'N° Cuenta', value: 'NroCuenta' },
+                { text: 'N° Historia', value: 'NroHistoria' },
                 { text: 'Paciente', value: 'Paciente' },
                 { text: 'Cita Minsa', value: 'IdCitaMinsa' },
             ],
@@ -325,15 +325,6 @@ export default {
             loadingMeta: false,
             meta: {
                 servicios: [],
-                //tiposDocumento: [],
-                //etnias: [],
-                //condiciones: [],
-                //tiposEdad: [],
-                //financiadores: [],
-                //tiposSexo: [],
-                //paises: [],
-                //condicionesEmpleado: [],
-                //profesiones: [],
                 hisEstados: [],
                 tiposServicio: [],
                 especialidades: [],
@@ -460,9 +451,9 @@ export default {
         },
 
         sendConfirm(item){
-            const message = `Está seguro de realizar el envío a HISMINSA?`
-                this.$store.dispatch("SHOW_CONFIRM", {
-                    title: "",
+            const message = `¿Está seguro de realizar el envío a HISMINSA?`
+                this.$store.dispatch("DIALOG_CONFIRM", {
+                    title: "Envío a HISMINSA",
                     message: message,
                     callback: () => {
                         this.send(item)
@@ -475,12 +466,11 @@ export default {
             try {
                 this.isSending = true
                 const { data } = await axios.post(`${this.apiResource}/${item.Id}/send`)
-                if(data.codigo == '0000' && data.estado == '2' && data.idCita /* && data.mensaje==''*/){
-                    this.$toast("success", 'Envío exitoso, cita generada:'+data.idCita);
+                if(data.success && data.His?.IdCitaMinsa){
+                    this.$toast("success", `${data.message} cita generada: ${data.His.IdCitaMinsa}`);
                     this.updateItem({action: 'edit', item: data.His})
                 }else{
-                    this.$toast("info", data.mensaje)
-                    //console.log(JSON.stringify(data))
+                    this.$toast("info", data.message)
                 } 
 
             } catch (error) {
@@ -492,10 +482,6 @@ export default {
                 this.isSending = false
             }
         },
-
-        handelSelected(){
-
-        }
 
     }
 }

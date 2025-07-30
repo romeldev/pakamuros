@@ -3,6 +3,8 @@
 namespace Modules\Common\Models;
 
 use App\Models\ModelSIGH;
+use App\SIGH\Models\Common\Servicio;
+use App\SIGH\Models\Maestra\Especialidad;
 use App\SIGH\Models\Maestra\TipoServicio;
 
 
@@ -58,6 +60,29 @@ class ServicioC  extends ModelSIGH
                 
             ];
         });
+    }
+    public function scopeDisplaySelect2($builder)
+    {
+        return $builder->with('especialidades', 'TipoServicio')->get()->transform(function ($item) {
+            return [
+                'value' => $item->IdServicio,
+                'text'  => ($item->especialidades->Nombre ?? 'Sin especialidad') . ' - ' . $item->Nombre,
+                'IdServicioGeneral' => $item->IdTipoServicio,
+            ];
+        });
+    }
+    public function scopeDisplaySelect3($builder)
+    {
+        return $builder->with('especialidades', 'TipoServicio')->get()->transform(function ($item) {
+            return [
+                'value' => $item->IdServicio,
+                'text'  => ($item->especialidades->Nombre ?? 'Sin especialidad') . ' - ' . $item->Nombre,
+                'IdServicioGeneral2' => $item->IdTipoServicio,
+            ];
+        });
+    }
+    public function especialidades(){
+        return $this->belongsTo(Especialidad::class,'IdEspecialidad')->withDefault();
     }
 
     public function TipoServicio(){

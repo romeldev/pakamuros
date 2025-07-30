@@ -3,15 +3,15 @@
         <v-card-subtitle>
             <CDataFilter :iconTag="icon" :textTag="title" @click:search="$refs.dataTable.getRecords()" filter crud>
                 <template #body.append>
-                    <v-col cols="12" md="2">
+                    <v-col cols="auto">
                         <VCheckbox3 v-model="form.sync" valueTrue="1" valueFalse="0" label="SYNC"
                             @keydown.enter="$refs.dataTable.getRecords()"></VCheckbox3>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col class="ml-8 mr-8" cols="auto">
                         <VCheckbox3 v-model="form.procesado" valueTrue="1" valueFalse="0" label="PROCESADO"
                             @keydown.enter="$refs.dataTable.getRecords()"></VCheckbox3>
                     </v-col>
-                    <v-spacer></v-spacer>
+                    <!-- <v-spacer></v-spacer> -->
                 </template>
                 <template #crud>
                     <v-col cols="auto">
@@ -45,9 +45,9 @@
                 <template #actions="{ item }">
                     <v-tooltip bottom>
                         <template v-slot:activator="{ on, attrs }">
-                            <v-btn @click="send(item)" small :loading="form.busy" v-bind="attrs" v-on="on"
+                            <v-btn @click="send(item)" small :loading="form.busy" icon color="success" v-bind="attrs" v-on="on"
                                 :disabled="item.procesado">
-                                <v-icon>mdi-send</v-icon>
+                                <v-icon small>mdi-send</v-icon>
                             </v-btn>
                         </template>
                         <span>ENVIAR A CDC</span>
@@ -63,7 +63,7 @@ import { mapState } from "vuex";
 export default {
     data: () => ({
         icon: "gif-recibo",
-        title: "CONTROL DE FACTURACION",
+        title: "CONTROL DE FACTURACIÓN",
         apiUrl: "/caja/fact-control",
         showModal: true,
         form: new Form({
@@ -71,16 +71,16 @@ export default {
             procesado: 0,
         }),
         headers: [
-            { text: '#', value: 'id' },
-            { text: 'Tipo', value: 'tipoComprobante' },
-            { text: 'Documento', value: 'documento' },
-            { text: 'Operacion', value: 'tipoOperacionText' },
-            { text: 'Sync', value: 'enviado' },
-            { text: 'Procesado', value: 'procesado' },
-            { text: 'Origen', value: 'origen' },
+            { text: 'N° Comprobante', value: 'id', align: 'center' },
+            { text: 'Tipo', value: 'tipoComprobante', align: 'center' },
+            { text: 'Documento', value: 'documento', align: 'center' },
+            { text: 'Operacion', value: 'tipoOperacionText', align: 'center' },
+            { text: 'Sync', value: 'enviado', align: 'center' },
+            { text: 'Procesado', value: 'procesado', align: 'center' },
+            { text: 'Origen', value: 'origen', align: 'center' },
             // { text: 'Respuesta', value: 'respuesta' },
-            { text: 'Fecha', value: 'fecha' },
-            { text: '', value: 'actions', sortable: false, "width": "5rem" },
+            { text: 'Fecha', value: 'fecha', align: 'center' },
+            { text: 'Acciones', value: 'actions', sortable: false, "width": "5rem", align: 'center' },
         ],
     }),
     computed: {

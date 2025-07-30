@@ -81,6 +81,7 @@ use App\Models\Farmacia\FactCatalogoBienesInsumos;
 use Modules\Common\Models\UpsDepartamentoHospital;
 use Modules\Facturacion\Models\TipoFinanciamiento;
 use App\Models\Configuracion\FactCatalogoServicios;
+use App\Models\Servicio as AppModelsServicio;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use Modules\Facturacion\Models\PartidaPresupuestal;
 use Modules\Common\Models\Servicio as ModelsServicio;
@@ -113,6 +114,8 @@ use App\SIGH\Models\Maestra\EstadoCama;
 use App\SIGH\Models\Maestra\TipoCama;
 use Modules\Almacen\Models\Producto;
 use Modules\Common\Models\CajaCaja;
+use Modules\Common\Models\CamasConOxigeno;
+use Modules\Common\Models\CamasConVentilador;
 use Modules\Common\Models\Consultorio as VConsultorio;
 use Modules\Common\Models\TipoComprobante as ModelsTipoComprobante;
 
@@ -121,6 +124,7 @@ use Modules\Common\Models\Empleado;
 use Modules\Common\Models\FactCatalogoPaquete;
 use Modules\Common\Models\RegimenLaboral;
 use Modules\Common\Models\RptIndicador;
+use Modules\Common\Models\ServicioC;
 use Modules\Common\Models\TipoRecetaAtencion;
 use Modules\Common\Models\TiposDocHIS;
 use Modules\Common\Models\TiposDocSIS;
@@ -128,12 +132,18 @@ use Modules\Common\Models\UnidadMedidaDosis;
 use Modules\Facturacion\Models\FuenteFinanciamiento as ModelsFuenteFinanciamiento;
 use Modules\His\Models\HisDiagnostico;
 use Modules\Refcon\Models\CondicionPacienteCon;
-use Modules\Refcon\Models\Maestro\Profesion AS ProfesionRefcon;
+use Modules\Refcon\Models\Maestro\Profesion as ProfesionRefcon;
 use Modules\Refcon\Models\TipoDocumento as ModelsTipoDocumento;
 
 use Modules\Common\Models\UpsHis;
+use Modules\Enfermeria\Models\EstadoCama as ModelsEstadoCama;
+use Modules\Enfermeria\Models\TipoCama as ModelsTipoCama;
+use Modules\Enfermeria\Models\TipoCondicionOcupacion;
+use Modules\His\Models\HisCondicion;
 use Modules\His\Models\HisFinanciador;
 use Modules\His\Models\HisTipoActividad;
+use Modules\Refcon\Models\Maestro\Documento;
+use Modules\Common\Models\Agrupacion as ServicioGrupo;
 
 // use Modules\ConsultaExterna\Http\Resources\AtencionShowResource;
 
@@ -150,6 +160,15 @@ class CommonController extends Controller
         }
     }
 
+    private function getMetaGrupoServiciosTuaForm(Request $request)
+    {
+        // Obtener y formatear los grupos de servicios, ordenados por Nombre
+        $data['GrupoServiciosTua'] = ServicioGrupo::orderBy('Nombre')->displaySelect();
+
+        // Devolver los datos en formato JSON
+        return response()->json(['data' => $data]);
+    }
+
     private function getMetaCatalogoEspecialidadForm(Request $request)
     {
         $data['especialidadesSis'] = EspecialidadSis::orderBy('Descripcion')->displaySelect();
@@ -161,6 +180,7 @@ class CommonController extends Controller
     {
         $data['tiposPersonalSis'] = TipoPersonalSis::orderBy('Descripcion')->displaySelect();
         $data['profesionesHis'] = HisProfesion::displaySelect();
+        $data['profesionesRefcon'] = ProfesionRefcon::displaySelect();
         return response()->json(['data' => $data]);
     }
 
@@ -170,7 +190,7 @@ class CommonController extends Controller
         // Obtener y formatear los tipos de comprobante, ordenados por descripción            Falta tabla
         $data['CodHIS'] = TiposDocHIS::displaySelect();
         $data['CodSIS'] = TiposDocSIS::displaySelect();
-        $data['CodRef'] = ModelsTipoDocumento::displaySelect();
+        $data['CodRef'] = Documento::displaySelect();
 
         // Devolver los datos en formato JSON
         return response()->json(['data' => $data]);
@@ -190,6 +210,7 @@ class CommonController extends Controller
     {
         // Obtener y formatear los tipos de comprobante, ordenados por descripción
         $data['TipoRegimen'] = RegimenLaboral::displaySelect();
+        $data['CondicionesHis'] = HisCondicion::where('Estado','1')->DisplaySelect();
 
         // Devolver los datos en formato JSON
         return response()->json(['data' => $data]);
@@ -392,7 +413,7 @@ class CommonController extends Controller
     {
         $meta['utilizadoEn']        = ModelsFuenteFinanciamiento::UTILIZADOEN;
         $meta['areaTramitaSeguro']  = AreaTramitaSeguro::displaySelect();
-        $meta['tipoFinanciamiento'] = TipoFinanciamiento::where('esFuenteFinanciamiento',1)->displaySelect();
+        $meta['tipoFinanciamiento'] = TipoFinanciamiento::where('esFuenteFinanciamiento', 1)->displaySelect();
         $meta['financiadoresHis'] = HisFinanciador::displaySelect();
 
         return response()->json($meta);
@@ -422,6 +443,29 @@ class CommonController extends Controller
         $meta['ups'] = UpsRenaes::orderBy('Descripcion')->displaySelect();
 
         return response()->json($meta);
+    }
+
+    private function getMetaCamasForm(Request $request)
+    {
+        $data['tiposcama'] = ModelsTipoCama::orderBy('Descripcion')->displaySelect();
+        $data['estadoscama'] = ModelsEstadoCama::orderBy('Descripcion')->displaySelect();
+        $data['condicionOcupacion'] = TipoCondicionOcupacion::orderBy('Descripcion')->displaySelect();
+        $data['serviciosGeneral'] = TipoServicio::whereIn('IdTipoServicio', [2, 3])->orderBy('Descripcion')->displaySelect();
+        $servGeneral = $this->form->IdServicioGeneral ?? null; 
+        $data['serviciosList'] = ServicioC::whereIn('IdTipoServicio', [2, 3])->orderBy('Nombre')->displaySelect2($servGeneral);
+
+        $data['serviciosGeneral2'] = TipoServicio::whereIn('IdTipoServicio', [2, 3])->orderBy('Descripcion')->displaySelect();
+        $servActual = $this->form->IdServicioGeneral2 ?? null; 
+        $data['serviciosList2'] = ServicioC::whereIn('IdTipoServicio', [2, 3])->orderBy('Nombre')->displaySelect3($servActual);
+
+        return response()->json(['data' => $data]);
+    }
+    private function getMetaServiciosList(Request $request){
+        $data['servicios'] = AppModelsServicio::whereIn('IdTipoServicio', [2, 3])->orderBy('Nombre')->displaySelect();
+        $data['estados'] = ModelsEstadoCama::orderBy('Descripcion')->displaySelect();
+        $data['tiposcamas'] = ModelsTipoCama::orderBy('Descripcion')->displaySelect();
+
+        return response()->json(['data' => $data]);
     }
 
     private function getMetaEmpleadoForm(Request $request)
@@ -1153,7 +1197,8 @@ class CommonController extends Controller
 
         $tiposServicios = $servicios->pluck('TipoServicio')->unique()->values();
 
-
+        $data['conOxigeno'] = CamasConOxigeno::displaySelect();
+        $data['conVentilador'] = CamasConVentilador::displaySelect();
         $data['estados'] = EstadoCama::orderBy('Descripcion')->get()->map(function ($item) {
             return [
                 'IdEstado' => $item->IdEstadoCama,
@@ -1221,14 +1266,20 @@ class CommonController extends Controller
         );
         if ($validator->fails()) return response()->json($validator->errors(), 422);
 
-        $records = FactCatalogoServicios::select("IdProducto", "Codigo", "NoCubreSIS")
+        $records = \App\SIGH\Models\Facturacion\CatalogoServicio::select("IdProducto", "Codigo", "NoCubreSIS")
             ->withoutAccentsColumn("Nombre")
-            ->whereHas('FactCatalogoServiciosHosp', function ($q) use ($request) {
+            ->whereHas('CatalogoServiciosHosp', function ($q) use ($request) {
                 $q->where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento);
             })
+            ->whereHas('Precios', function ($q) use ($request) {
+                $q->where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento)
+                    ->where('Activo', true);
+            })
             ->when($request->search, function ($q, $value) {
-                $q->whereWithoutAccents('Nombre', 'like', '%' . strtoupper($value) . '%')
-                    ->orWhere('Codigo', 'like', "%{$value}%");
+                $q->where(function ($query) use ($value) {
+                    $query->whereWithoutAccents('Nombre', 'like', '%' . strtoupper($value) . '%')
+                          ->orWhere('Codigo', 'like', "%{$value}%");
+                });
             })
             ->when($request->ptsCarga, function ($q, $value) {
                 $pto_carga = explode(',', $value);
@@ -1236,6 +1287,10 @@ class CommonController extends Controller
                     $q->whereIn('idPuntoCarga', $pto_carga);
                 });
             })
+            ->with(['Precios' => function ($q) use ($request) {
+                $q->where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento)
+                    ->where('Activo', true);
+            }])
             ->where('idEstado', '<>', 0)
             ->orderBy('Nombre', 'ASC')
             ->paginate($request->itemsPerPage ?? 10);
@@ -1243,13 +1298,14 @@ class CommonController extends Controller
         return \Modules\Common\Http\Resources\Search\VSelectDiagnosticoResource::collection($records);
     }
 
-    public function getMetaTipoRecetaAtencion($request){
+    public function getMetaTipoRecetaAtencion($request)
+    {
         $generaRecetaDu = isset($request->IdServicio) ? VConsultorio::find($request->IdServicio)->GeneraRecetaDU : false;
         $data = TipoRecetaAtencion::where('Activo', true)
-                                    ->when(!$generaRecetaDu, function($query){
-                                        $query->whereNotIn('Id',[Receta::RECETA_DOSIS_UNITARIA]);
-                                    })
-                                    ->DisplaySelect();
+            ->when(!$generaRecetaDu, function ($query) {
+                $query->whereNotIn('Id', [Receta::RECETA_DOSIS_UNITARIA]);
+            })
+            ->DisplaySelect();
         return response()->json($data);
     }
 }

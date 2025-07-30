@@ -64,6 +64,7 @@ class Sistema extends ModelSIGH {
         $this->updateValue('DATOS_GENERALES.DIRECCION', $request->Direccion);
         $this->updateValue('DATOS_GENERALES.TELEFONO', $request->Telefono);
         $this->updateValue('DATOS_GENERALES.CODIGO', $request->Codigo);
+        $this->updateValue('DATOS_GENERALES.CATEGORIA', $request->Categoria);
         $this->updateValue('DATOS_GENERALES.RUC_EESS', $request->Ruc);
     }
 
@@ -126,6 +127,7 @@ class Sistema extends ModelSIGH {
         $this->updateValue('SOASIS.USUARIO', $request->Usuario);
         $this->updateValue('SOASIS.AUTORIZACION', $request->Autorizacion);
         $this->updateValue('SOASIS.PASSWORD_ZIP', $request->PasswordZip);
+        $this->updateValue('SOASIS.SETISIS_URL', $request->SetisisUrl);
     }
 
     public function saveRefcon($request)
@@ -134,6 +136,7 @@ class Sistema extends ModelSIGH {
         $this->updateValue('REFCON.USERNAME', $request->Username);
         $this->updateValue('REFCON.URL_INTEROP', $request->UrlInterop);
         $this->updateValue('REFCON.URL_INTEGRA', $request->UrlIntegra);
+        $this->updateValue('REFCON.PASSWORD', $request->Password);
     }
 
     public function savePkCenter($request)
@@ -188,7 +191,7 @@ class Sistema extends ModelSIGH {
         $this->updateValue('HISMINSA.USERNAME', $request->Username);
         $this->updateValue('HISMINSA.IPCLIENT', $request->IpClient);
     }
-    
+
     public function saveFirma($request)
     {
         $this->updateValue('FIRMA.CLIENT_ID', $request->ClientId);
@@ -213,6 +216,7 @@ class Sistema extends ModelSIGH {
             'Direccion' => $this->getValue('DATOS_GENERALES.DIRECCION'),
             'Telefono' => $this->getValue('DATOS_GENERALES.TELEFONO'),
             'Codigo' => $this->getValue('DATOS_GENERALES.CODIGO'),
+            'Categoria' => $this->getValue('DATOS_GENERALES.CATEGORIA'),
             'Ruc' => $this->getValue('DATOS_GENERALES.RUC_EESS'),
             'NombreAnio' => $this->getValue('DATOS_GENERALES.NOMBRE_ANIO'),
         ];
@@ -253,6 +257,7 @@ class Sistema extends ModelSIGH {
             'Usuario' => $this->getValue('SOASIS.USUARIO'),
             'Autorizacion' => $this->getValue('SOASIS.AUTORIZACION'),
             'PasswordZip' => $this->getValue('SOASIS.PASSWORD_ZIP'),
+            'SetisisUrl' => $this->getValue('SOASIS.SETISIS_URL'),
         ];
     }
 
@@ -263,6 +268,7 @@ class Sistema extends ModelSIGH {
             'Username' => $this->getValue('REFCON.USERNAME'),
             'UrlInterop' => $this->getValue('REFCON.URL_INTEROP'),
             'UrlIntegra' => $this->getValue('REFCON.URL_INTEGRA'),
+            'Password' => $this->getValue('REFCON.PASSWORD'),
         ];
     }
 

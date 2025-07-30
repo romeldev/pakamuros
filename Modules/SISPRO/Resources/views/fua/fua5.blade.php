@@ -13,6 +13,8 @@
     //     'imc' => $imc,
     // ]);
 
+    use Carbon\Carbon;
+
     $resultadoActividad = function($codigo) use($fua) {
         $actividad = $fua->FuaSmis->firstWhere('Codigo', $codigo);
         return $actividad ? $actividad->Resultado : null;
@@ -34,8 +36,14 @@
 
     $pab=$resultadoActividad('015');
 
+    $fechaNac = $fua->atencion->paciente->FechaNacimiento;
     $imc = null;
-    if( $peso && $talla){
+
+    $fechaNacimiento = Carbon::parse($fechaNac);
+    $edad = $fechaNacimiento->diffInYears(Carbon::now());
+    
+    // Verificar si es mayor o igual a 12 años
+    if ($edad >= 12 && $peso && $talla) {
         $imc = number_format($peso / (($talla / 100) ** 2), 2);
     }
 

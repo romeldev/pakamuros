@@ -1,6 +1,7 @@
 <template>
   <CSimpleForm
     title="APERTURA DE CAJA"
+    icon="mdi-cash-register"
     :showModal="showModal"
     @click:close="close()"
     @click:save="save()"
@@ -18,7 +19,7 @@
           ></v-text-field>
         </v-col>
         <v-col cols="12">
-          <v-select
+          <v-autocomplete
             v-model="form.caja_id"
             :items="cajas"
             hide-details="auto"
@@ -27,11 +28,11 @@
             :error-messages="form.errors.get('caja_id')"
             :disabled="loading"
             outlined
-            dense
-          ></v-select>
+            dense clearable
+          ></v-autocomplete>
         </v-col>
         <v-col cols="12">
-          <v-select
+          <v-autocomplete
             v-model="form.turno_id"
             :items="turnos"
             hide-details="auto"
@@ -40,8 +41,8 @@
             :loading="loading"
             :disabled="loading"
             outlined
-            dense
-          ></v-select>
+            dense clearable
+          ></v-autocomplete>
         </v-col>
       </v-row>
     </template>
@@ -52,6 +53,7 @@
 import { mapGetters, mapActions, mapMutations } from "vuex";
 export default {
   props: {
+    icon: { type: String, default: "" },
     title: { type: String, default: "" },
     width: { type: String, default: "200mm" },
     height: { type: String, default: "32rem" },

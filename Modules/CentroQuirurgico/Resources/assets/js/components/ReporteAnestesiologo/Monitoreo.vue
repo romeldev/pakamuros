@@ -5,7 +5,7 @@
             <v-icon color="#000000" left>mdi-monitor-dashboard</v-icon>
             <!--v-icon left>mdi-history</v-icon-->
         </v-btn>
-        <v-dialog v-model="dialog" max-width="40vw" max-height="40vh" persistent>
+        <v-dialog v-model="dialog" max-width="70vw" max-height="70vh" persistent>
             <v-card>
                 <v-card-title>
                     <v-icon left v-if="icon">{{ icon }}</v-icon>
@@ -17,7 +17,7 @@
                 </v-card-title>
 
                 <v-card-text class="pt-3 pa-0">
-                    <v-tabs v-model="tab" background-color="#f0e47a" dark class="pa-0">
+                    <v-tabs v-model="tab" background-color="#f0e47a" class="pa-0">
                         <!-- Tab 1: Resumen -->
                         <v-tab>
                             <div class="d-flex align-center">
@@ -35,17 +35,22 @@
                                 <span>Balance</span>
                             </div>
                         </v-tab>
-                        <!-- Tab 2: Atención -->
                         <v-tab>
-                            <div class="d-flex align-center">
-                                <span>Visor Gráfica</span>
-                            </div>
+                            <v-col cols="12" md="12">
+                                <div v-if="!pdfUrl" class="d-flex justify-center">
+                                    <v-btn @click="mostrarGraficaSV()"
+                                        :style="{ backgroundColor: '#f0e47a', color: '#333' }" elevation="2"
+                                        class="px-4">
+                                        <v-icon left dark>mdi-chart-line</v-icon>
+                                        Ver gráfica
+                                    </v-btn>
+                                </div>
+                            </v-col>
                         </v-tab>
-                        <!-- Tab 3: ID, FECHA CREACIÓN, TIEMPO RESTANTE -->
-                        <!-- <v-tab>
-                            <div class="d-flex  ">
-                                <span v-html="dynamicTabContent" class="no-wrap align-left"></span>
-                            </div>
+
+                        <!-- <v-tab @click.prevent="mostrarGraficaSV()" class="d-flex align-center" style="cursor: pointer;">
+                            <v-icon left>mdi-chart-line</v-icon>
+                            <span>Gráfica </span>
                         </v-tab> -->
                     </v-tabs>
 
@@ -110,8 +115,10 @@
 
 
                         <!-- Contenido Tab 2: Atención -->
-                        <v-tab-item>
-                            <!-- Columna 2: Visor PDF -->
+
+
+                        <!-- <v-tab-item>
+                         
                             <v-col cols="12" md="12">
                                 <v-sheet outlined class="pa-4" style="border-radius: 8px; background-color: #f9f9f9;">
                                     <div style="height: 76vh; border: 1px solid #ddd; position: relative;">
@@ -121,8 +128,8 @@
                                             height="100%" style="border: none;" @load="isLoadingPdf = false"></iframe>
                                     </div>
                                 </v-sheet>
-                            </v-col>
-                        </v-tab-item>
+                            </v-col>  
+                        </v-tab-item> -->
                     </v-tabs-items>
                 </v-card-text>
             </v-card>
@@ -170,6 +177,7 @@ export default {
             tabtres: 0,
             tab: 0, // Inicia en la primera pestaña
             isLoadingPdf: true,
+
             //  apiResource: '/enfermeria/signos-vitales',
             form: new Form({
                 IdAtencion: null,
@@ -183,10 +191,10 @@ export default {
 
         }
     },
-    mounted() {
-        this.mostrarGraficaSV()
+    // mounted() {
+    //     this.mostrarGraficaSV()
 
-    },
+    // },
 
     computed: {
         // ...mapState({
@@ -219,15 +227,31 @@ export default {
     },
 
     methods: {
-        mostrarGraficaSV(estancia) {
-            let IdAtencion = estancia ? estancia.IdAtencion : this.atencion.IdAtencion
-            const timestamp = new Date().getTime(); // Genera un valor único
+        mostrarGraficaSV(estancia = null) {
+            const IdAtencion = estancia ? estancia.IdAtencion : this.atencion.IdAtencion;
+            const IdEstancia = this.atencion.IdEstancia;
+            const timestamp = new Date().getTime(); // Para evitar caché
 
-            this.pdfUrl = `/cqx/grafica-sv?IdAtencion=${IdAtencion}&IdEstancia=${estancia?.IdEstancia ?? 0}&_=${timestamp}`
+            const url = `/cqx/grafica-sv?IdAtencion=${IdAtencion}&IdEstancia=${IdEstancia}&_=${timestamp}`;
 
-            // const path = `/cqx/grafica-sv?IdAtencion=${IdAtencion}&IdEstancia=${estancia?.IdEstancia ?? 0}`
-            // window.open(path, '_blank')
+            window.open(url, '_blank'); // 👈 Abre en nueva pestaña
         },
+        // mostrarGraficaSV(estancia) {
+
+        //     let IdAtencion = estancia ? estancia.IdAtencion : this.atencion.IdAtencion
+        //     let IdEstancia =  this.atencion.IdEstancia
+
+
+        //     console.log('IdAtencion',IdAtencion)
+        //     console.log('estanciaaa',this.atencion);
+
+        //     const timestamp = new Date().getTime(); // Genera un valor único
+
+        //     this.pdfUrl = `/cqx/grafica-sv?IdAtencion=${IdAtencion}&IdEstancia=${IdEstancia }&_=${timestamp}`
+
+        //     // const path = `/cqx/grafica-sv?IdAtencion=${IdAtencion}&IdEstancia=${estancia?.IdEstancia ?? 0}`
+        //     // window.open(path, '_blank')
+        // },
 
         open(params = {}) {
             const { action = 'create', item = null, index = null, ingreso } = params //Falta colocar la variable ingreso
@@ -267,22 +291,22 @@ export default {
                 const { data } = await this.form.submit(method, url)
                 // return
                 if (this.action == 'create') {
-                    console.log("hola1")
-                    this.mostrarGraficaSV()
+                 //   console.log("hola1")
+                   // this.mostrarGraficaSV()
                     this.$toast('success', 'Signos Vitales Registrados!')
                     this.$emit('submited', { action: this.action, item: data.data, index: this.index })
                     this.$emit('submited', { item: data.data })
 
                     // this.close()
                 } else if (this.action == 'edit') {
-                    console.log("hola2")
+                  //  console.log("hola2")
                     this.$toast('success', 'Signos Vitales Actualizados!')
                     this.$emit('submited', { action: this.action, item: data.data, index: this.index })
                     this.$emit('submited', { item: data.data })
                     this.close()
                 } else if (this.action == 'delete') {
                     this.$toast('info', 'Signos Vitales Eliminados!')
-                    console.log("hola3")
+                  //  console.log("hola3")
                     this.$emit('submited', { action: this.action, item: this.form.data(), index: this.index })
                     this.$emit('submited', { item: data.data })
 

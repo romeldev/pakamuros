@@ -244,6 +244,8 @@ export default {
                 IdSolicitudSop: null,
                 IdEspecialidad: null,
                 IdTipoAnestesia: null,
+                idFuenteFinanciamiento: null,
+
 
                 Diagnosticos: [],
                 Procedimientos: [],
@@ -267,6 +269,7 @@ export default {
                     Sexo: null,
                     NumeroHistoria: null,
                     NumeroArchivo: null,
+                    idFuenteFinanciamiento: null,
                 },
 
                 SolicitudSop: {

@@ -1,0 +1,574 @@
+<template>
+    <v-dialog v-model="dialog" width="580" scrollable persistent :fullscreen="$vuetify.breakpoint.xsOnly">
+        <v-card :loading="loading">
+            <v-card-title>
+                <v-icon left v-if="icon">{{ icon }}</v-icon>
+                {{ title }}
+                <v-spacer></v-spacer>
+                <v-btn icon @click="close()">
+                    <v-icon>mdi-close</v-icon>
+                </v-btn>
+            </v-card-title>
+            <v-card-text class="pt-3">
+                <v-row dense>
+                    <v-col cols="6">
+                        <v-text-field label="Fecha" type="date" v-model="form.FechaApertura"
+                            style="background-color: white; margin-right: 20px;">
+                        </v-text-field>
+                    </v-col>
+                    <v-col cols="6">
+                        <v-text-field label="Hora" type="time" v-model="form.HoraApertura"
+                            style="background-color: white;">
+                        </v-text-field>
+                    </v-col>
+                </v-row>
+
+                <v-row dense v-if="action == 'create'">
+                    <v-col cols="12">
+                        <strong>Servicio:</strong>
+                        <span class="patient-text">
+                            {{ servicio }}
+                        </span>
+                    </v-col>
+                    <v-col cols="12">
+                        <strong>Cirujano(a) de turno:</strong>
+                        <span class="patient-text">
+                            {{ empleado }}{{ idReporteAnestesiologo}}
+
+                        </span>
+                    </v-col>
+                </v-row>
+
+                <v-card outlined class="my-custom-card" v-if="action == 'cerrarnota'">
+                    <v-card-title class="text-h6" style="background-color: #19c3d5; color: #ffffff; padding: 10px;">
+                        ¿Confirma el cierre de esta nota de enfermería?
+                    </v-card-title>
+                    <v-divider></v-divider>
+                    <v-card-text>
+                        <v-container>
+                            <v-row dense>
+                                <v-col cols="12" class="d-flex align-center">
+                                    <strong class="mr-2">Paciente:</strong>
+                                    <span class="patient-text">{{ paciente }}</span>
+                                </v-col>
+                                <v-col cols="12" class="d-flex align-center">
+                                    <strong class="mr-2">Cirujano(a) de turno:</strong>
+                                    <span class="patient-text">{{ this.form.IdResponsablee }} </span>
+                                </v-col>
+                                <v-col cols="12">
+                                    <v-checkbox v-model="form.CierreFinal" label="Es nota de enfermería final"
+                                        :true-value="true" :false-value="false" @change="onCierreFinalChange" />
+                                </v-col>
+                                <v-col cols="12">
+                                    <v-autocomplete dense outlined clearable label="Licenciado(a) que releva"
+                                        hide-details="auto" :items="meta.enfermeros" v-model="form.IdMedico"
+                                        :error="form.errors.has('IdMedico')"
+                                        :error-messages="form.errors.get('IdMedico')"
+                                        :disabled="form.CierreFinal"></v-autocomplete>
+                                </v-col>
+                            </v-row>
+                        </v-container>
+                    </v-card-text>
+                </v-card>
+
+
+            </v-card-text>
+            <v-card-actions>
+                <v-spacer></v-spacer>
+                <v-btn color="primary" @click="onSave()" v-if="action == 'create'" :loading="saving"
+                    :disabled="loadingForm">
+                    <v-icon left>fa-lock-open</v-icon>
+                    ABRIR</v-btn>
+
+                <v-btn color="warning" @click="onSubmit()" v-if="action == 'cerrarnota'" :loading="saving"
+                    :disabled="loadingForm">
+                    <v-icon left>fa-lock</v-icon>
+                    CERRAR NOTA</v-btn>
+
+                <v-btn color="error" @click="onSubmit()" v-if="action == 'delete'" :loading="saving"
+                    :disabled="loadingForm">
+                    <v-icon left>fa-lock-open</v-icon>
+                    ELIMINAR</v-btn>
+            </v-card-actions>
+        </v-card>
+    </v-dialog>
+</template>
+<script>
+
+import { mapState } from 'vuex'
+import moment from "moment";
+
+export default {
+    props: {
+        IdAtencion: { type: Number },
+        readMode: { type: Boolean, default: false },
+        IdProgramacion: {
+            type: Number,
+            required: true
+        },
+    },
+
+
+    data() {
+        return {
+            icon: 'notranslate mdi mdi-clipboard-edit-outline theme--lighte',
+            // idnota: '',
+            paciente: '',
+            servicio: '',
+            empleado: '',
+            idReporteAnestesiologo: '',
+            title: 'REPORTE CIRUGÍA',
+            dialog: false,
+            saving: false,
+            loading: false,
+            loadingMeta: false,
+            apiResource: '/cqx/reporte-cirujano',
+            contenido: '',
+            today: this.getTodayDate(),
+
+            // current: this.getCurrentTime(), // Variable para almacenar la hora actual
+            form: new Form({
+                IdReporteCirujano: null,
+                IdProgramacion: null,
+                IdAtencion: null,
+                FechaApertura: this.getTodayDate(),
+              
+                CierreFinal: false,
+                IdServicio: null,
+                HoraApertura: this.obtenghoraactual(),
+                HoraCierre: this.obtenghoraactual(),
+            }),
+            meta: {
+                enfermeros: [],
+
+            },
+            index: null,
+            action: null,
+            ingreso: {},
+
+        }
+    },
+
+    computed: {
+        ...mapState({
+            reporteAnestesiologo: state => state.cqx.atencion.reporteAnestesiologo,
+
+            //  programacion: state => state.cqx.atencion.programacion,
+            reporteCirujano: state => state.cqx.atencion.reporteCirujano,
+            medicos: state => state.repo.maestras.medicos,
+
+            tiposAnestesia: state => state.cqx.meta.tiposAnestesia,
+            destinosPaciente: state => state.cqx.meta.destinosPaciente,
+            servicios: state => state.repo.maestras.servicios,
+
+            evoluciones: (state) => state.emergencia.atencion.evoluciones || [], // <- Asegurar que existe
+
+            atencion: (state) => state.cqx.atencion.data,
+          //  paciente: (state) => state.cqx.atencion.data.Paciente || {},
+            emerHosp: (state) => state.enfermeria.atencion.atencion.EmerHosp,
+            readonly() {
+                return ['delete', 'show'].includes(this.action)
+            }
+        }),
+
+
+
+        loadingForm() {
+            return (this.loadingMeta || this.loading);
+        },
+    },
+
+    mounted() {
+        // Llama al método cuando el componente se monte
+        const id = this.$route.params.id; // Supongo que el ID del paciente viene de los parámetros de la ruta
+        // console.log('ID obtenido de la ruta:', id); // Verifica el ID en la consola
+        this.obtengonombrepaciente(id);
+        this.obtengoNombreServicio(id);
+        this.obtenerNombreUsuario();
+
+    },
+    methods: {
+        onCierreFinalChange() {
+            if (this.form.CierreFinal) {
+                this.form.IdMedico = null;
+            }
+        },
+        clickCrud(action = 'create', item = null, index = null) {
+            if (action == 'create') {
+                item = [...this.items].filter(ne => ne.IdAtencion == this.IdAtencion).sort((a, b) => b.IdNota - a.IdNota)[0] || {
+                    IdAtencion: this.IdAtencion,
+                    //se agrego
+                    IdServicio: this.ServicioIngreso
+                }
+            }
+
+            const ingreso = {
+                IdTipoEdad: this.Atencion.IdTipoEdad,
+                Edad: this.Atencion.Edad,
+                IdTipoSexo: this.Atencion.Paciente.IdTipoSexo
+            }
+            this.$emit('click:crud', { action, item, index, ingreso })
+        },
+
+        getTodayDate() {
+            const today = new Date();
+            const day = String(today.getDate()).padStart(2, '0');
+            const month = String(today.getMonth() + 1).padStart(2, '0');
+            const year = today.getFullYear();
+            return `${year}-${month}-${day}`;
+        },
+
+    
+        // async getData() {
+        //     try {
+        //         this.loading = true
+        //         const params = {
+        //             IdAtencion: this.IdAtencion,
+        //             IdReporteAnestesiologo: this.IdReporteAnestesiologo,
+        //             IdEmerHosp: this.Atencion.EmerHosp?.Atencion.IdAtencion
+
+        //         }
+        //         // Agregar el console.log aquí para ver los valores de IdAtencion
+        //         console.log('IdAtencionnn:', this.IdAtencion);
+        //         console.log('IdEmerHospnn:', this.Atencion.EmerHosp?.Atencion.IdAtencion);
+        //         const { data } = await this.form.get(this.apiResource, { params })
+        //         this.items = data.data
+        //         this.itemsLoaded = true
+        //     } catch (error) {
+        //         console.error(error.message)
+        //         this.$toast('error', error.message)
+        //     } finally {
+        //         this.loading = false
+        //     }
+        // },
+        rangeStr(vn) {
+            let range = this.rangeArr(vn)
+
+            if (range.length > 0) {
+                return '[' + range.join(' - ') + ' ]'
+            }
+            return ''
+        },
+
+        rangeArr(vn) {
+            let range = []
+            if (vn) {
+                range = [
+                    parseInt(vn.ValorNormalMinimo),
+                    parseInt(vn.ValorNormalMaximo),
+                ]
+            }
+            return range
+        },
+
+        convertirFecha(fecha) {
+            const fechaObj = new Date(fecha);
+            const año = fechaObj.getFullYear();
+            const mes = ('0' + (fechaObj.getMonth() + 1)).slice(-2);
+            const dia = ('0' + fechaObj.getDate()).slice(-2);
+            return `${año}-${mes}-${dia}`;
+        },
+   
+
+        async open({ action = 'create', item = null, index = null, mensaje = null,ingreso }) {
+            this.form.clear()
+            this.form.reset()
+            this.dialog = true
+            this.action = action
+            this.contenido = mensaje
+            this.ingreso = ingreso
+            let horaActual = this.obtenghoraactual();
+
+            if (action === 'create') {
+                this.form.HoraApertura = horaActual;
+                this.form.HoraCierre = horaActual;
+                this.form.IdServicio = item.IdServicio;
+                this.form.IdResponsablee = item.IdResponsablee;
+                this.form.IdReporteAnestesiologo = item.IdReporteAnestesiologo;
+
+               // console.log('item', item)
+            }
+            else if (action === 'cerrarnota') {
+                this.form.HoraApertura = horaActual;
+                this.form.HoraCierre = horaActual;
+                this.form.IdResponsablee = item.IdResponsablee;
+                this.form.IdReporteAnestesiologo = item.IdReporteAnestesiologo;
+
+
+            }
+           // await this.getMeta()
+            if (action === 'create') {
+                this.idnota = item.IdNota
+                this.form.IdAtencion = item.IdAtencion
+                this.FechaApertura = item.FechaApertura
+                this.form.IdServicio = item.IdServicio
+                this.form.IdReporteCirujano = item.IdReporteCirujano;
+               // console.log('item', item)
+            }
+
+            else if (action === 'cerrarnota') {
+              //  this.title = 'NOTA DE INGRESO - ' + this.paciente
+                this.FechaApertura = item.FechaCierre
+                this.form.IdReporteCirujano = item.IdReporteCirujano;
+
+               // console.log('item---->', item)
+
+                // this.FechaApertura = item.FechaApertura;  // Fecha de apertura original
+                // this.FechaCierre = item.FechaCierre;  // Fecha de cierre se establece a la hora actual
+            }
+            else {
+                this.form.HoraApertura = horaActual;
+                this.form.HoraCierre = horaActual;
+                this.form.IdReporteCirujano = item.IdReporteCirujano;
+
+               // console.log("fecha", this.convertirFecha(item.FechaApertura))
+            }
+        },
+
+    
+        async obtengonombrepaciente(id) {
+            axios.get(`/enfermeria/get_nombre_paciente/${id}`).then(response => {
+                let rpta = response.data[0].paciente;
+                let primerNombre = rpta.PrimerNombre || '';
+                let apellidoMaterno = rpta.ApellidoMaterno || '';
+
+                let nombrepaciente = primerNombre + ' ' + apellidoMaterno;
+               // console.log('nombrepaciente===>', nombrepaciente);
+                this.paciente = nombrepaciente;
+            })
+                .catch(error => {
+                    console.error('Error al obtener el nombre del paciente:', error);
+                });
+        },
+
+        async obtengoNombreServicio(id) {
+            try {
+                const response = await axios.get(`/enfermeria/get_nombre_servicio/${id}`);
+ 
+                if (response.data && response.data.Nombre) {
+                   // console.log('Nombre del servicio obtenido:', response.data.Nombre);
+                    this.servicio = response.data.Nombre;
+                } else {
+                    console.warn('No se encontró el nombre del servicio.');
+                    this.servicio = 'Servicio desconocido';
+                }
+            } catch (error) {
+                console.error('Error al obtener el nombre del servicio:', error);
+                this.servicio = 'Error al cargar el servicio';
+            }
+        },
+
+        async obtenerNombreUsuario() {
+            try {
+                const response = await axios.get('/enfermeria/get_nombre_usuario');
+                if (response.data && response.data.nombreCompleto) {
+                    this.empleado = response.data.nombreCompleto;
+                } else {
+                    console.warn('No se encontró la información del usuario.');
+                    this.empleado = null;
+                }
+            } catch (error) {
+                console.error('Error al obtener los datos del usuario:', error);
+                this.empleado = null;
+            }
+        },
+        async obtenerIdReporteAnestesiologo(idAtencion) {
+            try {
+               // const response = await axios.get(`/cqx/get_id_reporte_anestesiologo/${idAtencion}`);
+                const response = await axios.get('/cqx/get_id_reporte_anestesiologo/${idAtencion}`');
+                if (response.data && response.data.idReporteAnestesiologo) {
+                    this.idReporteAnestesiologo = response.data.idReporteAnestesiologo;
+                } else {
+                    console.warn('No se encontró el ID del reporte de anestesiología.');
+                    this.idReporteAnestesiologo = null;
+                }
+            } catch (error) {
+                console.error('Error al obtener el ID del reporte de anestesiología:', error);
+                this.idReporteAnestesiologo = null;
+            }
+        },
+
+        close() {
+            this.form.clear()
+            this.form.reset()
+            this.action = null
+            this.item = null
+            this.index = null
+            this.dialog = false
+            this.ingreso = {}
+        },
+        async onSubmit() {
+            try {
+                this.saving = true
+                this.form.clear()
+
+                const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
+                const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.IdReporteCirujano}`
+                const { data } = await this.form.submit(method, url)
+                // return
+                if( this.action== 'create'){
+                    this.$toast('success', 'Reporte Registrados!')
+                    this.$emit('submited', {action: this.action, item: data.data, index: this.index })
+                }else if( this.action== 'edit'){
+                    this.$toast('success', 'Reporte Actualizados!')
+                    this.$emit('submited', {action: this.action, item: data.data, index: this.index })
+                }else if( this.action== 'delete'){
+                    this.$toast('info', 'Registro Eliminados!')
+                    this.$emit('submited', {action: this.action, item: this.form.data(), index: this.index })
+                }
+
+                this.$emit('submited', { item: data.data })
+
+                this.close()
+            } catch (error) {
+                this.$toast('error', error.message)
+            } finally {
+                this.saving = false
+            }
+        },
+
+
+
+        obtenghoraactual() {
+            let ahora = new Date();
+            let horas = ahora.getHours();
+            let minutos = ahora.getMinutes();
+            if (horas < 10) {
+                horas = '0' + horas;
+            }
+            if (minutos < 10) {
+                minutos = '0' + minutos;
+            }
+            let horaActual = horas + ':' + minutos;
+            return horaActual;
+        },
+
+        validohora() {
+            let horaval = this.form.HoraApertura;
+            if (horaval != this.obtenghoraactual()) {
+                this.form.HoraApertura = this.obtenghoraactual();
+            };
+        },
+        validohoracierre() {
+            let horaval = this.form.HoraCierre;
+            if (horaval != this.obtenghoraactual()) {
+                this.form.HoraCierre = this.obtenghoraactual();
+            };
+        },
+        // async getMeta() {
+        //     try {
+        //         this.loadingMeta = true;
+        //         const params = {
+        //             service: 'getMetaEnfermeroForm',
+        //         };
+        //         const { data } = await this.form.get('/common', { params });
+        //         if (data.enfermeros) {
+        //             this.meta.enfermeros = data.enfermeros;
+        //             // this.loadedMeta = true;
+        //         } else {
+        //             console.error('Error fetching enfermeros:', data);
+        //             this.$toast('error', 'Error al obtener los meta datos');
+        //         }
+        //         // this.loadedMeta = true;
+
+        //     } catch (error) {
+        //         console.error(error.message);
+        //         this.$toast('error', 'Error al obtener los meta datos');
+        //     } finally {
+        //         this.loadingMeta = false;
+        //     }
+        // },
+        // async fnenegermeros() {
+        //     let medicoId = this.form.IdMedico
+        //     const params = { service: "getMetaEnfermeroForm", medicoId };
+        //     const { data } = await this.form.get("/enfermeria/getMetaEnfermeroForm", { params });
+        //     this.meta.enfermeros = data;
+        // },
+        async onSave() {
+            this.form.IdProgramacion = this.IdProgramacion
+            try {
+                this.saving = true
+                const { data } = await this.form.post(`${this.apiResource}`)
+                this.$store.commit('cqx/atencion/SET_REPORTE_CIRUJANO', data.data)
+                this.$toast('success', 'Reporte Cirujano registrado correctamente');
+                this.$emit('submited', {action: this.action, item: data.data, index: this.index })
+                this.close(); // Llama a la función close() para cerrar el formulario/modal
+
+            } catch (error) {
+                console.error(error)
+            } finally {
+                this.saving = false
+            }
+        },
+    }
+}
+</script>
+<style scoped>
+.message-box {
+    background-color: #f0f0f0;
+    /* Example background color */
+    border-radius: 10px;
+    /* Rounded corners */
+    padding: 20px;
+    display: flex;
+    /* Enable flexbox for positioning */
+    flex-direction: column;
+    /* Arrange content vertically */
+    align-items: center;
+    /* Center content horizontally */
+    position: relative;
+    /* For positioning the tip */
+}
+
+.message-content {
+    font-size: 16px;
+    line-height: 1.5;
+    background-color: white;
+    /* Set background color for contrast */
+    padding: 15px;
+    /* Add padding around the text */
+    border-radius: 8px;
+    /* Rounded corners for the content area */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    /* Subtle shadow */
+}
+
+.message-box::after {
+    content: '';
+    position: absolute;
+    /* Adjust position based on desired corner */
+    bottom: -20px;
+    /* Bottom-right corner */
+    right: -20px;
+    /* Right-bottom corner */
+    width: 30px;
+    /* Width of the tip */
+    height: 30px;
+    /* Height of the tip */
+    background-color: #f0f0f0;
+    /* Match the message box color */
+    transform: rotate(45deg);
+    /* Angle of the tip */
+}
+
+.v-btn .v-icon {
+    margin-right: 10px;
+    /* Adjust spacing as needed */
+}
+
+.message-content {
+    color: #4B4B4B;
+    /* Gris plomo */
+}
+
+.message-content .content-text {
+    color: #4B4B4B;
+    /* Gris plomo */
+}
+
+.message-content .patient-text {
+    color: #4B4B4B;
+    /* Gris plomo */
+    font-weight: bold;
+}
+</style>

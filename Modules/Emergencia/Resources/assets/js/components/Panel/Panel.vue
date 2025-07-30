@@ -2,18 +2,33 @@
     <v-card flat tile>
         <v-card-subtitle class="emergencia white--text" dark>
             <v-row no-gutters>
-                <v-col cols="12" class="d-flex justify-center align-center">
+                <v-col cols="12" v-if="$vuetify.breakpoint.xsOnly">
                     <v-btn icon small class="mr-2" dark title="Volver a ATENCIONES" @click="$router.push('/spa/emergencia/atenciones')">
-                        <v-icon>mdi-arrow-left-bold</v-icon>
-                    </v-btn>
-                    <v-chip class="mr-2"
-                        color="white"
-                        label small
-                        title="Cuenta"
-                    >
-                        <v-icon left>mdi-cash</v-icon>
-                        <b>{{atencion.IdCuenta}}</b>
-                    </v-chip>
+                            <v-icon>mdi-arrow-left-bold</v-icon>
+                        </v-btn>
+                        <v-chip class="mr-2"
+                            color="white"
+                            label small
+                            title="Cuenta"
+                        >
+                            <v-icon left>mdi-cash</v-icon>
+                            <b>{{atencion.IdCuenta}}</b>
+                        </v-chip>
+                </v-col>
+                <v-col cols="12" class="d-flex justify-center align-center">
+                    <template v-if="$vuetify.breakpoint.smAndUp">
+                        <v-btn icon small class="mr-2" dark title="Volver a ATENCIONES" @click="$router.push('/spa/emergencia/atenciones')">
+                            <v-icon>mdi-arrow-left-bold</v-icon>
+                        </v-btn>
+                        <v-chip class="mr-2"
+                            color="white"
+                            label small
+                            title="Cuenta"
+                        >
+                            <v-icon left>mdi-cash</v-icon>
+                            <b>{{atencion.IdCuenta}}</b>
+                        </v-chip>
+                    </template>
                     <!-- <template v-if="$vuetify.breakpoint.smAndUp">
                         <b class="mr-2">{{ menu.text }}</b>
                     </template> -->
@@ -32,7 +47,10 @@
                         Evo(edit): {{ evoEmEditable }}
                     </span> -->
 
-                    <v-spacer/>
+                    <template v-if="$vuetify.breakpoint.smAndUp">
+                        <v-spacer/>
+                    </template>
+                    <HistorialCirujano :IdAtencion="atencion.IdAtencion"  ref="HistorialCirujano" /> 
                     <HistorialAnato :IdAtencion="atencion.IdAtencion" :paciente="paciente" ref="HistorialAnato" />
                     <Historial :IdAtencion="atencion.IdAtencion" ref="Historial" />
                     <Laboratorio :IdAtencion="atencion.IdAtencion" ref="Laboratorio" />
@@ -41,7 +59,7 @@
 
                     <v-btn
                         icon
-                        class="mr-2 ml-2"
+                        class="mr-1 ml-2"
                         title="IR A ATENCIÓN DE ENFERMERÍA"
                         @click="goAtencionEnf()"
                     >
@@ -104,6 +122,8 @@ import Laboratorio from './LaboratorioList.vue'
 import Historial from '../../../../../../ConsultaExterna/Resources/assets/js/components/Consulta/Historial.vue'
 import ImagenesPaciente from '@moduleImagenologia/components/ImagenesPaciente.vue'
 import HistorialAnato from '@moduleAnatoPato/components/Resultados/HistorialAnatomiaPatologica.vue'
+import HistorialCirujano from '../../../../../../CentroQuirurgico/Resources/assets/js/views/atencion/historial.vue'
+//import HistorialCirujano from '../../../../../../CentroQuirurgico/Resources/assets/js/components/Historial/Index.vue'
 
 export default {
     components: {
@@ -112,7 +132,8 @@ export default {
         Historial,
         Laboratorio,
         ImagenesPaciente,
-        HistorialAnato
+        HistorialAnato,
+        HistorialCirujano
     },
     data() {
         return {
@@ -122,7 +143,7 @@ export default {
             menus: [
                 { text: 'FILIACIÓN', path: 'emer.atencion.filiacion', icon: 'mdi-information-outline' },
                 { text: 'EVOLUCIÓN', path: 'emer.atencion.evolucion', icon: 'mdi-clipboard-edit-outline' },
-                { text: 'DERIVACION', path: 'emer.atencion.derivacion', icon: 'mdi-swap-horizontal' },
+                { text: 'DERIVACIÓN', path: 'emer.atencion.derivacion', icon: 'mdi-swap-horizontal' },
                 { text: 'EGRESO', path: 'emer.atencion.egreso', icon: 'mdi-door-open' },
             ],
         }
@@ -141,7 +162,7 @@ export default {
             return this.menus.find(x => x.path == this.$route.name) || {}
         },
         isScreenWide() {
-            return this.$vuetify.breakpoint.width >= 900;
+            return this.$vuetify.breakpoint.width >= 960;
         },
 
         ...mapState({

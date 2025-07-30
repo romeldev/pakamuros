@@ -10,9 +10,12 @@ class HisRespuesta extends ModelBase
     //protected $primaryKey   = "Id";
     public $timestamps      = false;
 
-    CONST REGISTRADO    = 'R';
-    CONST ELIMINADO     = 'E';
-    CONST MODIFICADO    = 'M';
+    const ACCION_NUEVO = '1';
+    const ACCION_ACTUALIZAR = '2';
+    const ACCCION_ANULAR = '3';
+    
+    const ACCION_ELIMINAR = '4';
+
 
     protected $fillable = [
         "IdHis",

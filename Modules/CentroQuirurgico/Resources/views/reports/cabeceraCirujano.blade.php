@@ -38,26 +38,29 @@
 <tr class="bg-grey "><!-- 12 -->
     <td class="border-bottom " colspan="2">APELLIDO PATERNO</td>
     <td class="border-bottom" colspan="2">APELLIDO MATERNO</td>
-    <td class="border-bottom" colspan="2">NOMBRE(S)</td>
+    <td class="border-bottom" colspan="3">NOMBRE(S)</td>
     <td class="border-bottom">EDAD</td>
     <td class="border-bottom">SEXO</td>
 </tr>
 <tr><!-- 12 -->
     <td class="border-bottom" colspan="2">{{ $atencion->Paciente->ApellidoPaterno }}</td>
     <td class="border-bottom" colspan="2">{{ $atencion->Paciente->ApellidoMaterno }}</td>
-    <td class="border-bottom" colspan="2">{{ $atencion->Paciente->Nombres }}</td>
+    <td class="border-bottom" colspan="3">{{ $atencion->Paciente->Nombres }}</td>
     <td class="border-bottom">{{ $atencion->EdadText }}</td>
     <td class="border-bottom">{{  $paciente->Sexo->Descripcion }}</td>
 </tr>
 <tr class="bg-grey"><!-- 12 -->
     <td class="border-bottom" colspan="2">N° HISTORIA</td>
     <td class="border-bottom" colspan="2">N° ARCHIVO</td>
-    <td class="border-bottom" colspan="3">CUENTA</td>
+    <td class="border-bottom" colspan="1">CUENTA</td>
+    <td class="border-bottom" colspan="3">SERVICIO</td>   
     <td class="border-bottom">FINANCIEAMIENTO</td>
+    
 </tr>
 <tr><!-- 12 -->
     <td class="border-bottom" colspan="2">{{ $paciente->NumeroHistoria}}</td>
     <td class="border-bottom" colspan="2">{{ $paciente->NumeroArchivo }}</td>
-    <td class="border-bottom" colspan="3">{{$atencion->IdCuenta }}</td>
+    <td class="border-bottom" colspan="1">{{$atencion->IdCuenta }}</td>
+    <td class="border-bottom" colspan="3">{{  $atencion->servicioEgreso->Nombre }}</td>  
     <td class="border-bottom">{{  $atencion->TipoFinanciamiento->Descripcion }}</td>
 </tr>

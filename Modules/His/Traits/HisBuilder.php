@@ -2,6 +2,7 @@
 
 namespace Modules\His\Traits;
 
+use Carbon\Carbon;
 use Modules\His\Models\HisDiagnostico;
 use Modules\His\Models\HisEstado;
 use Modules\His\Models\HisPersonalAtiendeRegistra;
@@ -41,19 +42,25 @@ trait HisBuilder
         $this->IdTipoCondicionALEstab = $this->Atencion->IdTipoCondicionALEstab;
 
         $this->NumeroAfiliacion = $this->Atencion->datosAdicionales->sisFiliacion->NroAfiliacion ?? null;
-        $this->EstadoRegistro = "A"; //asigna en el save()
+        $this->EstadoRegistro = "A";
         $this->IdUps = $this->Atencion->ServicioIngreso->Especialidad->IdUpsHis ?? null;
         $this->IdEstablecimiento = $this->Establecimiento->IdEstablecimiento;
         $this->Fgdiag = null;
         $this->Componente = null;
-        $this->FechaUltimaRegla = null;
-        $this->IdCondicionGestante = null;
+        $this->FechaUltimaRegla = $this->Atencion->FechaUltimaMenstruacion;
+        $this->IdCondicionGestante = $this->Atencion->idCondicionMaterna == 0 ? null : $this->Atencion->idCondicionMaterna;
         $this->IdPais = $this->Atencion->Paciente->IdPaisDomicilio;
         $this->IdEstablecimientoPaciente = $this->Establecimiento->IdEstablecimiento;
         $this->IdFlag = null;
+
+        $examenHb = $this->Paciente->UltimoResultadoHemoglobina;
         
-        //$this->IdUsuarioCrea = null;
-        //$this->FechaCrea = null;
+        if($examenHb && !Carbon::parse($examenHb->FechaCreacion)->lt(now()->subYear())){
+            $this->FechaUltimoResultadoHb = $examenHb->FechaCreacion;
+            $this->IdPrueba = $examenHb->IdPrueba;
+            $this->Hb = $examenHb->Resultado;
+        }
+        
         $this->IdEstado = HisEstado::ABIERTO;
         $this->IdCitaMinsa = null;
         $this->setRelation("PersonalAtiendeRegistra", $this->getPersonalAtiendeRegistra());
@@ -73,12 +80,12 @@ trait HisBuilder
             'IdProfesionAt'    => intval($this->Atencion->MedicoIngreso->Empleado->TipoEmpleado->TipoEmpleadoHIS),
             'IdCondicionAt'    => $this->Atencion->MedicoIngreso->Empleado->CondicionEmpleado->IdCondicionHis,
 
-            'IdEmpleadoReg' => $this->Atencion->MedicoIngreso->Empleado->IdEmpleado,
+            /*'IdEmpleadoReg' => $this->Atencion->MedicoIngreso->Empleado->IdEmpleado,
             'NroDocumentoReg' => $this->Atencion->MedicoIngreso->Empleado->NroDocumento,
             'IdTipoDocumentoReg' => $this->Atencion->MedicoIngreso->Empleado->TipoDocumento->CodigoHIS,
             'IdPaisReg'          => $this->Atencion->MedicoIngreso->Empleado->pais,
             'IdProfesionReg'    => intval($this->Atencion->MedicoIngreso->Empleado->TipoEmpleado->TipoEmpleadoHIS),
-            'IdCondicionReg'    => $this->Atencion->MedicoIngreso->Empleado->CondicionEmpleado->IdCondicionHis,
+            'IdCondicionReg'    => $this->Atencion->MedicoIngreso->Empleado->CondicionEmpleado->IdCondicionHis,*/
         ]);
     }
 
