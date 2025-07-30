@@ -56,8 +56,9 @@
                                     <span class="patient-text">{{ this.form.IdResponsablee }}</span>
                                 </v-col>
                                 <v-col cols="12" class="mt-n4 mb-2">
-                                    <v-checkbox v-model="form.CierreFinal" label="Es nota de obstetricia final" class="custom-checkbox" hide-details
-                                        :true-value="true" :false-value="false" @change="onCierreFinalChange" />
+                                    <v-checkbox v-model="form.CierreFinal" label="Es nota de obstetricia final"
+                                        class="custom-checkbox" hide-details :true-value="true" :false-value="false"
+                                        @change="onCierreFinalChange" />
                                 </v-col>
                                 <v-col cols="12">
                                     <v-autocomplete dense outlined clearable label="Obstetra que releva"
@@ -69,10 +70,7 @@
                     </v-card-text>
                 </v-card>
 
-                <v-alert dense outlined 
-                    type="error"
-                    class="mt-1" 
-                    v-if="this.form.errors.has('message')" 
+                <v-alert dense outlined type="error" class="mt-1" v-if="this.form.errors.has('message')"
                     icon="mdi-alert">
                     {{ this.form.errors.get('message') }}
                 </v-alert>
@@ -286,7 +284,7 @@ export default {
                 this.form.HoraApertura = horaActual;
                 this.form.HoraCierre = horaActual;
                 this.form.IdServicio = item.IdServicio;
-               this.form.IdNota = item.IdNota;
+                this.form.IdNota = item.IdNota;
                 this.form.IdResponsablee = item.IdResponsablee;
                 console.log('item', item)
             }
@@ -306,7 +304,7 @@ export default {
                 this.form.IdServicio = item.IdServicio
                 this.form.IdResponsablee = item.IdResponsablee;
                 this.title = 'NOTA DE OBSTETRICIA - ' + this.paciente
-              
+
             }
 
             else if (action === 'cerrarnota') {
@@ -314,7 +312,7 @@ export default {
                 this.idnota = item.IdNota
                 this.FechaApertura = item.FechaCierre
                 this.IdResponsablee = item.IdResponsablee
-               
+
                 // this.FechaApertura = item.FechaApertura;  // Fecha de apertura original
                 // this.FechaCierre = item.FechaCierre;  // Fecha de cierre se establece a la hora actual
             }
@@ -361,24 +359,44 @@ export default {
                 });
         },
 
+        // async obtengoNombreServicio(id) {
+        //     try {
+        //         console.log('Solicitando nombre del servicio para ID:', id);
+        //         const response = await axios.get(`/obstetricia/get_nombre_servicio/${id}`);
+        //         console.log('Respuesta del servidor:', response.data);
+
+        //         if (response.data && response.data.Nombre) {
+        //             console.log('Nombre del servicio obtenido:', response.data.Nombre);
+        //             this.servicio = response.data.Nombre;
+        //         } else {
+        //             console.warn('No se encontró el nombre del servicio.');
+        //             this.servicio = 'Servicio desconocido';
+        //         }
+        //     } catch (error) {
+        //         console.error('Error al obtener el nombre del servicio:', error);
+        //         this.servicio = 'Error al cargar el servicio';
+        //     }
+        // },
         async obtengoNombreServicio(id) {
             try {
-                console.log('Solicitando nombre del servicio para ID:', id);
-                const response = await axios.get(`/obstetricia/get_nombre_servicio/${id}`);
-                console.log('Respuesta del servidor:', response.data);
+                console.log(`🔍 Solicitando nombre del servicio para la atención ID: ${id}`);
 
-                if (response.data && response.data.Nombre) {
-                    console.log('Nombre del servicio obtenido:', response.data.Nombre);
+                const response = await axios.get(`/obstetricia/get_nombre_servicio/${id}`);
+
+                // Verificamos si el servidor devolvió un nombre válido
+                if (response.status === 200 && response.data?.Nombre) {
                     this.servicio = response.data.Nombre;
+                    console.log(`✅ Servicio encontrado: ${this.servicio}`);
                 } else {
-                    console.warn('No se encontró el nombre del servicio.');
                     this.servicio = 'Servicio desconocido';
+                    console.warn('⚠️ No se encontró una estancia válida con LlegoAlServicio == 1.');
                 }
             } catch (error) {
-                console.error('Error al obtener el nombre del servicio:', error);
+                console.error('❌ Error al obtener el nombre del servicio:', error);
                 this.servicio = 'Error al cargar el servicio';
             }
         },
+
 
         async obtenerNombreUsuario() {
             try {
@@ -676,13 +694,14 @@ export default {
     /* Gris plomo */
     font-weight: bold;
 }
-.input-prepend >>> .v-input__prepend-outer {
-        margin-top: 0px !important;
-    }
 
-.custom-checkbox >>> .v-label {
-        /* padding-bottom: 0 !important; */
+.input-prepend>>>.v-input__prepend-outer {
+    margin-top: 0px !important;
+}
 
-        margin-bottom: 0px !important;
+.custom-checkbox>>>.v-label {
+    /* padding-bottom: 0 !important; */
+
+    margin-bottom: 0px !important;
 }
 </style>

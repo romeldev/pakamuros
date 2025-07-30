@@ -527,20 +527,42 @@ class NotaEnfermeriaController extends Controller
         $atenciones = Atencion::with('paciente')->where('IdAtencion', $id)->get();
         return response()->json($atenciones);
     }
+    // public function get_nombre_servicio($id)
+    // {
+    //     $atencion = Atencion::with('estanciaActual.servicio') // 👈 carga estanciaActual y servicio
+    //         ->where('IdAtencion', $id)
+    //         ->first();
+
+    //     if (!$atencion || !$atencion->estanciaActual || !$atencion->estanciaActual->servicio) {
+    //         return response()->json(['Nombre' => null], 404);
+    //     }
+
+    //     return response()->json([
+    //         'Nombre' => $atencion->estanciaActual->servicio->Nombre
+    //     ]);
+    // }
     public function get_nombre_servicio($id)
     {
-        $atencion = Atencion::with('estanciaActual.servicio') // 👈 carga estanciaActual y servicio
+        $atencion = Atencion::with('estancias.servicio')
             ->where('IdAtencion', $id)
             ->first();
-
-        if (!$atencion || !$atencion->estanciaActual || !$atencion->estanciaActual->servicio) {
+        if (!$atencion || !$atencion->estancias || $atencion->estancias->isEmpty()) {
             return response()->json(['Nombre' => null], 404);
         }
+        // Ordenar las estancias por FechaHoraOcupacion descendente (más reciente primero)
+        $ultimaEstancia = $atencion->estancias
+            ->sortByDesc('FechaHoraOcupacion')
+            ->firstWhere('LlegoAlServicio', 1);
 
+        if (!$ultimaEstancia || !$ultimaEstancia->servicio) {
+            return response()->json(['Nombre' => null], 404);
+        }
         return response()->json([
-            'Nombre' => $atencion->estanciaActual->servicio->Nombre
+            'Nombre' => $ultimaEstancia->servicio->Nombre
         ]);
     }
+
+
 
     public function get_nombre_usuario()
     {
@@ -849,6 +871,13 @@ class NotaEnfermeriaController extends Controller
             ->where('IdAtencion', $idAtencion)
             ->first();
 
+        return response()->json($datos);
+    }
+    public function obtenerDatosFetos($idNota)
+    {
+        $datos = Objetivos::with('fetos')  // Carga la relación
+            ->where('IdNota', $idNota)
+            ->first();
         return response()->json($datos);
     }
 }

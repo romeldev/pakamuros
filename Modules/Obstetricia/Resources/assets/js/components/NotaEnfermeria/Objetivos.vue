@@ -69,19 +69,20 @@
                                                     <v-col cols="12" md="12">
                                                         <v-text-field dense outlined label="Abdomen:"
                                                             v-model="form.Gestante.Abdomen" hide-details="auto"
-                                                            suffix="" clearable></v-text-field>
+                                                            suffix="" clearable @input="calculatePF"></v-text-field>
                                                     </v-col>
                                                     <v-col cols="6" md="4">
-                                                        <v-text-field dense outlined label="Alrura Uterina"
-                                                            v-model="form.Gestante.AlturaUterina" hide-details="auto"
-                                                            type="number" clearable></v-text-field>
+                                                        <v-text-field dense outlined label="Altura Uterina"
+                                                            v-model="form.Gestante.AlturaUterina" @input="calculatePF"
+                                                            hide-details="auto" type="number" clearable suffix="cm" />
                                                     </v-col>
                                                     <v-col cols="12" sm="4">
                                                         <v-autocomplete dense outlined :items="meta.gradosEncajamiento"
                                                             label="Grado de encajamiento"
                                                             v-model="form.Gestante.IdGradoEncajamiento"
                                                             hide-details="auto" :readonly="readonly"
-                                                            @change="calculatePF" clearable />
+                                                            :disabled="disableEncajamiento" @change="calculatePF"
+                                                            clearable />
                                                     </v-col>
                                                     <v-col cols="12" sm="4">
                                                         <v-text-field label="Peso Fetal (Estimado)"
@@ -109,23 +110,7 @@
                                                                 </tr>
                                                             </thead>
                                                             <tbody>
-                                                                <!-- <tr v-for="i in cantidadFetos" :key="i">
-                                                                    <td class="text-center">F{{ i }}</td>
-                                                                    <td>
-                                                                        <v-text-field dense outlined hide-details
-                                                                            v-model="form.Gestante.Fetos[i - 1].Spp" />
-                                                                    </td>
-                                                                    <td>
-                                                                        <v-text-field dense outlined hide-details
-                                                                            v-model="form.Gestante.Fetos[i - 1].Fcf" />
-                                                                    </td>
-                                                                    <td class="text-center">
-                                                                        <v-btn icon color="red"
-                                                                            @click="eliminarFeto(index)">
-                                                                            <v-icon>mdi-delete</v-icon>
-                                                                        </v-btn>
-                                                                    </td>
-                                                                </tr> -->
+
                                                                 <tr v-for="(feto, index) in form.Gestante.Fetos"
                                                                     :key="index">
                                                                     <td class="text-center">F{{ index + 1 }}</td>
@@ -216,15 +201,22 @@
                                                             :error-messages="form.errors.get('IdConsistencia')"></v-select>
                                                     </v-col>
 
-                                                    <v-col cols="12" md="2">
+                                                    <!-- <v-col cols="12" md="2">
                                                         <v-text-field dense outlined label="Dilatación:"
                                                             v-model="form.Gestante.Dilatacion" hide-details="auto"
                                                             suffix="" clearable></v-text-field>
+                                                    </v-col> -->
+                                                    <v-col cols="12" md="2">
+                                                        <v-select dense outlined label="Dilatación:"
+                                                            v-model="form.Gestante.Dilatacion"
+                                                            :items="['1', '2', '3', '4', '5', '6', '7', '8', '9', '10']"
+                                                            hide-details="auto" suffix="cm" clearable></v-select>
                                                     </v-col>
+
                                                     <v-col cols="12" md="2">
                                                         <v-text-field dense outlined label="Borramiento:"
                                                             v-model="form.Gestante.Borramiento" hide-details="auto"
-                                                            suffix="" clearable></v-text-field>
+                                                            suffix="%" clearable></v-text-field>
                                                     </v-col>
                                                     <v-col cols="12" md="2">
                                                         <v-text-field dense outlined label="Altura de P.:"
@@ -249,16 +241,23 @@
 
 
                                                     <v-col cols="12" md="3">
-                                                        <v-text-field dense outlined label="Pérdida de Tapón Mucoso.:"
+                                                        <!-- <v-text-field dense outlined label="Pérdida de Tapón Mucoso.:"
                                                             v-model="form.Gestante.PerdidaTM" hide-details="auto"
-                                                            suffix="" clearable></v-text-field>
+                                                             :items="['Si', 'No']"
+                                                            suffix="" clearable></v-text-field> -->
+                                                        <v-select dense outlined label="Pérdida de Tapón Mucoso.:"
+                                                            v-model="form.Gestante.PerdidaTM" hide-details="auto"
+                                                            :items="['Si', 'No']"></v-select>
                                                     </v-col>
 
                                                     <v-col cols="12" md="3">
-                                                        <v-text-field dense outlined
+                                                        <!-- <v-text-field dense outlined
                                                             label="Pérdida de Sangrado Vaginal:"
                                                             v-model="form.Gestante.PerdidaSV" hide-details="auto"
-                                                            suffix="" clearable></v-text-field>
+                                                            :items="['Si', 'No']" suffix="" clearable></v-text-field> -->
+                                                        <v-select dense outlined label="Pérdida de Sangrado Vaginal:"
+                                                            v-model="form.Gestante.PerdidaSV" hide-details="auto"
+                                                            :items="['Si', 'No']"></v-select>
                                                     </v-col>
 
                                                     <v-col cols="12" md="3">
@@ -472,6 +471,7 @@ export default {
             extremidades: null,
             descripcionEdema: '',
             cantidadFetos: 1, // valor por defecto
+            disableEncajamiento: false,
             apiResource: `/obstetricia/notas-enfermeria`,
             form: new Form({
                 IdNota: this.IdNota || '',
@@ -480,7 +480,7 @@ export default {
                 Gestante: {
                     Fetos: [
                         { Spp: null, Fcf: null }, // Feto 1
-                        { Spp: null, Fcf: null }, // Feto 2 (solo se usa si cantidadFetos === 2)
+                        // { Spp: null, Fcf: null }, // Feto 2 (solo se usa si cantidadFetos === 2)
                     ],
                     EstadoGeneral: '',
                     PielMucosas: '',
@@ -518,6 +518,7 @@ export default {
                     IdOrificios: '',
                     IdConsistencia: '',
                     IdMembrana: '',
+                    PFText: '',
                 },
 
                 Puerpera: {
@@ -572,6 +573,7 @@ export default {
                 this.tab = 2;
             }
             this.form.condicionMaterna = this.tab;
+
         },
         // Sincroniza la cantidad de fetos con el número seleccionado
         cantidadFetos(newVal) {
@@ -591,8 +593,12 @@ export default {
                 const tipo = Number(newVal.CondicionMaterna);
                 this.form.condicionMaterna = tipo;
 
+                // 👇 Esto actualiza el select visualmente
+                this.selectedTab = ['GESTANTE', 'PACIENTE PUERPERA Y/O POST OPERADA', 'PACIENTE NO GESTANTE'][tipo];
+
                 if (tipo === 0 && newVal) {
                     this.form.Gestante = { ...this.form.Gestante, ...newVal };
+                    this.calculatePF();
                 } else if (tipo === 1 && newVal) {
                     this.form.Puerpera = { ...this.form.Puerpera, ...newVal };
                 } else if (tipo === 2 && newVal) {
@@ -618,21 +624,82 @@ export default {
     },
     methods: {
 
+        // calculatePF() {
+        //     const alturauterina = parseFloat(this.form.Gestante.AlturaUterina);
+        //     const encajamientoId = parseInt(this.form.Gestante.IdGradoEncajamiento); // 1 o 2
+
+        //     if (!isNaN(alturauterina) && !isNaN(encajamientoId)) {
+        //         // Definir el valor de N según el encajamiento
+        //         const N = encajamientoId === 1 ? 11 : 12;
+
+        //         // Calcular PF base
+        //         const PF = (alturauterina - N) * 155;
+
+        //         // Guardar el valor numérico para la base de datos
+        //         this.form.Gestante.PF = parseFloat(PF.toFixed(2));
+
+        //         // Crear un campo visual solo para mostrar el rango
+        //         this.form.Gestante.PFText = `${(PF - 100).toFixed(0)}g - ${(PF + 100).toFixed(0)}g`;
+        //     } else {
+        //         this.form.Gestante.PF = null;
+        //         this.form.Gestante.PFText = '';
+        //     }
+        // },
+        // calculatePF() {
+        //     const alturauterina = parseFloat(this.form.Gestante.AlturaUterina);
+        //     const encajamientoId = parseInt(this.form.Gestante.IdGradoEncajamiento);
+
+        //     // Si no hay altura uterina válida, reinicia y deshabilita el encajamiento
+        //     if (isNaN(alturauterina)) {
+        //         this.form.Gestante.PF = null;
+        //         this.form.Gestante.PFText = '';
+        //         this.disableEncajamiento = true;
+        //         return;
+        //     }
+
+        //     // Si altura < 28, no calcular y deshabilitar encajamiento
+        //     if (alturauterina < 28) {
+        //         this.disableEncajamiento = true;
+        //         this.form.Gestante.PF = null;
+        //       //   this.form.Gestante.IdGradoEncajamiento = null;
+        //         this.form.Gestante.PFText = '';
+        //         return;
+        //     }
+
+        //     // Si está entre 28 y 40, calcular y habilitar encajamiento
+        //     if (alturauterina >= 28 && alturauterina <= 40 && !isNaN(encajamientoId)) {
+        //         const N = encajamientoId === 1 ? 11 : 12;
+        //         const PF = (alturauterina - N) * 155;
+
+        //         this.form.Gestante.PF = parseFloat(PF.toFixed(2));
+        //         this.form.Gestante.PFText = `${(PF - 100).toFixed(0)}g - ${(PF + 100).toFixed(0)}g`;
+        //         this.disableEncajamiento = false;
+        //     } else {
+        //         // Si está fuera del rango pero no menor a 28, no calcular PF
+        //         this.form.Gestante.PF = null;
+        //         this.form.Gestante.PFText = '';
+        //         this.disableEncajamiento = true;
+        //     }
+        // },
         calculatePF() {
             const alturauterina = parseFloat(this.form.Gestante.AlturaUterina);
-            const encajamientoId = parseInt(this.form.Gestante.IdGradoEncajamiento); // 1 o 2
-
-            if (!isNaN(alturauterina) && !isNaN(encajamientoId)) {
-                // Definir el valor de N según el encajamiento
+            // Si es menor a 28, se desactiva el encajamiento y se limpia
+            if (!isNaN(alturauterina) && alturauterina < 28) {
+                this.disableEncajamiento = true;
+                this.form.Gestante.IdGradoEncajamiento = null;
+                this.form.Gestante.PF = null;
+                this.form.Gestante.PFText = '';
+                return;
+            }
+            // Activar el encajamiento si la altura es válida
+            if (!isNaN(alturauterina)) {
+                this.disableEncajamiento = false;
+            }
+            const encajamientoId = parseInt(this.form.Gestante.IdGradoEncajamiento);
+            if (!isNaN(encajamientoId)) {
                 const N = encajamientoId === 1 ? 11 : 12;
-
-                // Calcular PF base
                 const PF = (alturauterina - N) * 155;
-
-                // Guardar el valor numérico para la base de datos
                 this.form.Gestante.PF = parseFloat(PF.toFixed(2));
-
-                // Crear un campo visual solo para mostrar el rango
                 this.form.Gestante.PFText = `${(PF - 100).toFixed(0)}g - ${(PF + 100).toFixed(0)}g`;
             } else {
                 this.form.Gestante.PF = null;
@@ -640,17 +707,9 @@ export default {
             }
         },
 
-        // async onSave() {
-        //     let data = this.form
-        //     axios.post(`/obstetricia/saveobjetivos`, data)
-        //         .then(response => {
-        //             console.log('responseresponseresponse===>', response);
-        //             this.close()
-        //         })
-        //         .catch(error => {
-        //             console.error('Error al eliminar detalle:', error);
-        //         });
-        // },
+
+
+
         async onSave() {
             let data = this.form;
             console.log('Datos que se enviarán al backend:', data);

@@ -12,13 +12,13 @@
                 style="color: #6E7B8B; font-weight: bold;">{{
                     atencion.IdCuenta }}</v-chip>
             <!-- <span class="ml-2 font-weight-bold">{{ descripcionPaciente }}</span> -->
-            <paciente-info :paciente="paciente" :descripcion="descripcionPaciente"/>
+            <paciente-info :paciente="paciente" :descripcion="descripcionPaciente" />
             <v-spacer></v-spacer>
             <Antecedentes :IdAtencion="atencion.IdAtencion" ref="Antecedentes" />
             <DatosObstetricos :IdAtencion="atencion.IdAtencion" ref="DatosObstetricos" />
             <Historial :IdAtencion="atencion.IdAtencion" ref="Historial" />
-        
-             <menu-buttons :menus="menus" @goAtencionMed="goAtencionMed" />
+
+            <menu-buttons :menus="menus" @goAtencionMed="goAtencionMed" />
 
             <!-- <v-btn icon title="Ir a la atención médica" @click="goAtencionMed()">
                 <v-avatar size="32">
@@ -47,8 +47,8 @@
 <script>
 import { mapState, mapGetters } from 'vuex'
 import Historial from '../../js/components/Formatos/Consentimiento.vue'
-import Antecedentes from  '../../js/components/Antecedentes/AntecedentesForm.vue'
-import DatosObstetricos from  '../../js/components/DatosObstetricos/ObstetricoForm.vue'
+import Antecedentes from '../../js/components/Antecedentes/AntecedentesForm.vue'
+import DatosObstetricos from '../../js/components/DatosObstetricos/ObstetricoForm.vue'
 
 export default {
     components: {
@@ -127,6 +127,10 @@ export default {
             this.drawer = false
         },
     },
+    mounted() {
+        console.log('atenciones padre', this.atencion);
+
+    },
 
     computed: {
         ...mapState({
@@ -138,15 +142,43 @@ export default {
             estancia: 'obstetricia/atencion/GET_ESTANCIA_ACTUAL',
         }),
 
+        // descripcionPaciente() {
+        //     let descripcion = '';
+        //     if (this.paciente.ApellidosNombres) descripcion += this.paciente.ApellidosNombres;
+        //     if (this.paciente.FechaNacimiento) descripcion += ` - ${this.edadEnAnios(this.paciente.FechaNacimiento)}`;
+
+        //     if (this.estancia.Secuencia >= 0) descripcion += ` (${this.estancia.Servicio})`
+
+        //     return descripcion
+        // },
         descripcionPaciente() {
             let descripcion = '';
-            if (this.paciente.ApellidosNombres) descripcion += this.paciente.ApellidosNombres;
-            if (this.paciente.FechaNacimiento) descripcion += ` - ${this.edadEnAnios(this.paciente.FechaNacimiento)}`;
 
-            if (this.estancia.Secuencia >= 0) descripcion += ` (${this.estancia.Servicio})`
+            if (this.paciente.ApellidosNombres) {
+                descripcion += this.paciente.ApellidosNombres;
+            }
+            if (this.paciente.FechaNacimiento) {
+                descripcion += ` - ${this.edadEnAnios(this.paciente.FechaNacimiento)}`;
+            }
+            if (Array.isArray(this.atencion.Estancias)) {
+                const estanciasOrdenadas = this.atencion.Estancias.slice().sort((a, b) => {
+                    const fechaA = new Date(a.FechaHoraOcupacion);
+                    const fechaB = new Date(b.FechaHoraOcupacion);
+                    return fechaB - fechaA;
+                });
 
-            return descripcion
+                const estanciaValida = estanciasOrdenadas.find(e =>
+                    e && (e.Recibido === true || e.Recibido === 1 || e.Recibido === "1" || e.Recibido === "true")
+                );
+
+                if (estanciaValida) {
+                    descripcion += ` (${estanciaValida.Servicio})`;
+                }
+            }
+            return descripcion;
         },
+
+
 
         _sizeBarMain() {
             return this.$vuetify.breakpoint.smAndDown ? 56 : 64

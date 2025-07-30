@@ -14,7 +14,6 @@
             </v-card-title>
             <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text class="pt-3">
-
                 <ul class="nav nav-tabs">
                     <li class="nav-item">
                         <a class="nav-link active" data-toggle="tab" href="#tab1">A (Anamnesis)</a>
@@ -37,67 +36,6 @@
                 </ul>
                 <div class="tab-content">
                     <div id="tab1" class="tab-pane fade show active">
-                        <!-- <v-card class="pa-3">
-                            <v-icon class="mr-2 font-weight-bold">mdi-file-edit-outline</v-icon>
-                            <span class="font-weight-bold">Funciones Biológicas</span>
-                            <v-card-text>
-                                <div>
-                                    <v-col cols="12" sm="8">
-                                        <v-row>
-                                            <v-col cols="12">
-                                                <v-select dense outlined :items="meta.condicionMaterna"
-                                                    label="Condición Materna" v-model="form.IdCondicionMaterna"
-                                                    hide-details="auto" :error="form.errors.has('IdCondicionMaterna')"
-                                                    :error-messages="form.errors.get('IdCondicionMaterna')"></v-select>
-                                            </v-col>
-                                            <v-col cols="12" sm="4" md="4">
-                                                <v-textarea dense outlined rows="2" label="Apetito:" hide-details="auto"
-                                                    clearable></v-textarea>
-                                            </v-col>
-                                            <v-col cols="12" sm="4" md="4">
-                                                <v-textarea dense outlined rows="2" label="Sed:" hide-details="auto"
-                                                    clearable></v-textarea>
-                                            </v-col>
-                                            <v-col cols="12" sm="4" md="4">
-                                                <v-textarea dense outlined rows="2" label="Sueño:" hide-details="auto"
-                                                    clearable></v-textarea>
-                                            </v-col>
-                                            <v-col cols="12" sm="4" md="4">
-                                                <v-textarea dense outlined rows="2" label="Orina:" hide-details="auto"
-                                                    clearable></v-textarea>
-                                            </v-col>
-                                            <v-col cols="12" sm="4" md="4">
-                                                <v-textarea dense outlined rows="2" label="Deposiciones:"
-                                                    hide-details="auto" clearable></v-textarea>
-                                            </v-col>
-                                            <v-col cols="12" sm="4" md="4">
-                                                <v-textarea dense outlined rows="2" label="Peso Fetal:"
-                                                    hide-details="auto" clearable></v-textarea>
-                                            </v-col>
-                                        </v-row>
-                                    </v-col>
-                                    <v-col cols="12" sm="4">
-                                        <v-row>
-                                            <v-col cols="12">
-                                                <InfoObstetrico :loading="loading" />
-                                            </v-col>
-                                        </v-row>
-                                    </v-col>
-
-                                </div>
-                            </v-card-text>
-                            <v-divider class="ma-0 mb-2"></v-divider>
-                            <v-row class="mb-2 " align="center">
-                                <v-col cols="12" sm="6" md="6">
-                                    <v-textarea dense outlined rows="3" label="Motivo de ingreso:" hide-details="auto"
-                                        clearable></v-textarea>
-                                </v-col>
-                                <v-col cols="12" sm="6" md="6">
-                                    <v-textarea dense outlined rows="3" label="Evolución Obstétrica:"
-                                        hide-details="auto" clearable></v-textarea>
-                                </v-col>
-                            </v-row>
-                        </v-card> -->
                         <v-card-text class="pt-3">
                             <v-row dense>
                                 <!-- DATOS PACIENTE -->
@@ -438,13 +376,10 @@ import { mapState } from 'vuex'
 import moment from "moment";
 import Objetivos from './Objetivos.vue'
 import InfoObstetrico from '../DatosObstetricos/InfoObstetrico.vue'
-
-
 export default {
     components: {
         Objetivos,
         InfoObstetrico,
-
     },
     data() {
         return {
@@ -1381,6 +1316,16 @@ export default {
                 this.$toast?.error('Error al cargar los datos de anamnesis');
             }
         },
+        async obtenerDatosFetos(idNota) {
+            try {
+                const { data } = await axios.get(`/obstetricia/obtener-datosFetos/${idNota}`);
+                console.log('🧪 Datos de fetos:', data);
+              
+            } catch (error) {
+                console.error('❌ Error al obtener datos de anamnesis:', error);
+                this.$toast?.error('Error al cargar los datos de anamnesis');
+            }
+        },
 
 
         async open2({ action = 'create', item = null, index = null, mensaje }) {
@@ -1401,6 +1346,9 @@ export default {
             if (item?.IdAtencion) {
                 await this.obtenerDatosAnamnesis(item.IdAtencion);
             }
+            if (item?.IdNota) {
+                await this.obtenerDatosFetos(item.IdNota);
+            }
 
             //  console.log('editoooooo==>', item.IdResponsable)
             this.form.FechaApertura = item.FechaApertura
@@ -1408,12 +1356,12 @@ export default {
             this.form.IdResponsable = item.IdResponsable;
             this.form.IdNota = item.IdNota;
             this.DescripcionEvolList = [];
-            console.log('🧐 Datos crudos de Objetivos recibidos:', item.Objetivos); // <--- Aquí
+            console.log(' Datos crudos de Objetivos recibidos:', item.Objetivos); // <--- Aquí
             this.form.Objetivos = item.Objetivos || {};
             this.objetivosData = item.Objetivos || {};
             // this.form.Objetivos = item.Objetivos || {};
             // this.form.Objetivos = Array.isArray(item.Objetivos) ? item.Objetivos : [];
-            // console.log('🧪 Datos de Objetivos cargados:', this.form.Objetivos);
+            // console.log(' Datos de Objetivos cargados:', this.form.Objetivos);
             item.notaEvaluacion.forEach(ev => {
                 this.contanalisis++;
                 this.DescripcionEvolList.push({

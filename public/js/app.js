@@ -242604,6 +242604,9 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       this.drawer = false;
     }
   },
+  mounted: function mounted() {
+    console.log('atenciones padre', this.atencion);
+  },
   computed: _objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])({
     atencion: function atencion(state) {
       return state.obstetricia.atencion.atencion;
@@ -242614,11 +242617,34 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
   })), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapGetters"])({
     estancia: 'obstetricia/atencion/GET_ESTANCIA_ACTUAL'
   })), {}, {
+    // descripcionPaciente() {
+    //     let descripcion = '';
+    //     if (this.paciente.ApellidosNombres) descripcion += this.paciente.ApellidosNombres;
+    //     if (this.paciente.FechaNacimiento) descripcion += ` - ${this.edadEnAnios(this.paciente.FechaNacimiento)}`;
+    //     if (this.estancia.Secuencia >= 0) descripcion += ` (${this.estancia.Servicio})`
+    //     return descripcion
+    // },
     descripcionPaciente: function descripcionPaciente() {
       var descripcion = '';
-      if (this.paciente.ApellidosNombres) descripcion += this.paciente.ApellidosNombres;
-      if (this.paciente.FechaNacimiento) descripcion += " - ".concat(this.edadEnAnios(this.paciente.FechaNacimiento));
-      if (this.estancia.Secuencia >= 0) descripcion += " (".concat(this.estancia.Servicio, ")");
+      if (this.paciente.ApellidosNombres) {
+        descripcion += this.paciente.ApellidosNombres;
+      }
+      if (this.paciente.FechaNacimiento) {
+        descripcion += " - ".concat(this.edadEnAnios(this.paciente.FechaNacimiento));
+      }
+      if (Array.isArray(this.atencion.Estancias)) {
+        var estanciasOrdenadas = this.atencion.Estancias.slice().sort(function (a, b) {
+          var fechaA = new Date(a.FechaHoraOcupacion);
+          var fechaB = new Date(b.FechaHoraOcupacion);
+          return fechaB - fechaA;
+        });
+        var estanciaValida = estanciasOrdenadas.find(function (e) {
+          return e && (e.Recibido === true || e.Recibido === 1 || e.Recibido === "1" || e.Recibido === "true");
+        });
+        if (estanciaValida) {
+          descripcion += " (".concat(estanciaValida.Servicio, ")");
+        }
+      }
       return descripcion;
     },
     _sizeBarMain: function _sizeBarMain() {
@@ -247875,105 +247901,140 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         }, _callee21, null, [[0, 12]]);
       }))();
     },
-    open2: function open2(_ref) {
+    obtenerDatosFetos: function obtenerDatosFetos(idNota) {
       var _this22 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee22() {
-        var _ref$action, action, _ref$item, item, _ref$index, index, mensaje;
+        var _yield$axios$get2, data, _this22$$toast;
         return _regeneratorRuntime().wrap(function _callee22$(_context22) {
           while (1) switch (_context22.prev = _context22.next) {
             case 0:
+              _context22.prev = 0;
+              _context22.next = 3;
+              return axios.get("/obstetricia/obtener-datosFetos/".concat(idNota));
+            case 3:
+              _yield$axios$get2 = _context22.sent;
+              data = _yield$axios$get2.data;
+              console.log('🧪 Datos de fetos:', data);
+              _context22.next = 12;
+              break;
+            case 8:
+              _context22.prev = 8;
+              _context22.t0 = _context22["catch"](0);
+              console.error('❌ Error al obtener datos de anamnesis:', _context22.t0);
+              (_this22$$toast = _this22.$toast) === null || _this22$$toast === void 0 || _this22$$toast.error('Error al cargar los datos de anamnesis');
+            case 12:
+            case "end":
+              return _context22.stop();
+          }
+        }, _callee22, null, [[0, 8]]);
+      }))();
+    },
+    open2: function open2(_ref) {
+      var _this23 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee23() {
+        var _ref$action, action, _ref$item, item, _ref$index, index, mensaje;
+        return _regeneratorRuntime().wrap(function _callee23$(_context23) {
+          while (1) switch (_context23.prev = _context23.next) {
+            case 0:
               _ref$action = _ref.action, action = _ref$action === void 0 ? 'create' : _ref$action, _ref$item = _ref.item, item = _ref$item === void 0 ? null : _ref$item, _ref$index = _ref.index, index = _ref$index === void 0 ? null : _ref$index, mensaje = _ref.mensaje;
-              _this22.currentAction = action;
-              _this22.currentItem = item;
-              _this22.currentIndex = index;
-              _this22.currentMessage = mensaje;
-              _this22.form.clear();
-              _this22.form.reset();
-              _this22.dialog = true;
-              _this22.action = action;
-              if (!_this22.loadedMeta) _this22.getMeta();
+              _this23.currentAction = action;
+              _this23.currentItem = item;
+              _this23.currentIndex = index;
+              _this23.currentMessage = mensaje;
+              _this23.form.clear();
+              _this23.form.reset();
+              _this23.dialog = true;
+              _this23.action = action;
+              if (!_this23.loadedMeta) _this23.getMeta();
               if (action === 'edit') {
-                _this22.validarbtnvereditar = true;
+                _this23.validarbtnvereditar = true;
               } else {
-                _this22.validarbtnvereditar = false;
+                _this23.validarbtnvereditar = false;
               }
               if (!(item !== null && item !== void 0 && item.IdAtencion)) {
-                _context22.next = 14;
+                _context23.next = 14;
                 break;
               }
-              _context22.next = 14;
-              return _this22.obtenerDatosAnamnesis(item.IdAtencion);
+              _context23.next = 14;
+              return _this23.obtenerDatosAnamnesis(item.IdAtencion);
             case 14:
+              if (!(item !== null && item !== void 0 && item.IdNota)) {
+                _context23.next = 17;
+                break;
+              }
+              _context23.next = 17;
+              return _this23.obtenerDatosFetos(item.IdNota);
+            case 17:
               //  console.log('editoooooo==>', item.IdResponsable)
-              _this22.form.FechaApertura = item.FechaApertura;
-              _this22.form.HoraApertura = item.HoraApertura;
-              _this22.form.IdResponsable = item.IdResponsable;
-              _this22.form.IdNota = item.IdNota;
-              _this22.DescripcionEvolList = [];
-              console.log('🧐 Datos crudos de Objetivos recibidos:', item.Objetivos); // <--- Aquí
-              _this22.form.Objetivos = item.Objetivos || {};
-              _this22.objetivosData = item.Objetivos || {};
+              _this23.form.FechaApertura = item.FechaApertura;
+              _this23.form.HoraApertura = item.HoraApertura;
+              _this23.form.IdResponsable = item.IdResponsable;
+              _this23.form.IdNota = item.IdNota;
+              _this23.DescripcionEvolList = [];
+              console.log(' Datos crudos de Objetivos recibidos:', item.Objetivos); // <--- Aquí
+              _this23.form.Objetivos = item.Objetivos || {};
+              _this23.objetivosData = item.Objetivos || {};
               // this.form.Objetivos = item.Objetivos || {};
               // this.form.Objetivos = Array.isArray(item.Objetivos) ? item.Objetivos : [];
-              // console.log('🧪 Datos de Objetivos cargados:', this.form.Objetivos);
+              // console.log(' Datos de Objetivos cargados:', this.form.Objetivos);
               item.notaEvaluacion.forEach(function (ev) {
-                _this22.contanalisis++;
-                _this22.DescripcionEvolList.push({
-                  cont: _this22.contanalisis - 1,
-                  fecha: _this22.convertirFecha(ev.FechaRegistro) || '',
-                  hora: _this22.convertirHora(ev.FechaRegistro) || '',
+                _this23.contanalisis++;
+                _this23.DescripcionEvolList.push({
+                  cont: _this23.contanalisis - 1,
+                  fecha: _this23.convertirFecha(ev.FechaRegistro) || '',
+                  hora: _this23.convertirHora(ev.FechaRegistro) || '',
                   descripcion: ev.Descripcion || '',
                   idnota: ev.IdNota || '',
                   idnotaevalucion: ev.IdNotaEvalucion || '',
                   combined: "".concat(ev.FechaRegistro || '', " - ").concat(ev.Descripcion || '')
                 });
               });
-              _this22.DescripcionIntervList = [];
+              _this23.DescripcionIntervList = [];
               item.notaIntervencion.forEach(function (inter) {
-                _this22.contanalisis++;
-                _this22.DescripcionIntervList.push({
-                  cont: _this22.contanalisis - 1,
-                  fecha: _this22.convertirFecha(inter.FechaRegistro) || '',
-                  hora: _this22.convertirHora(inter.FechaRegistro) || '',
+                _this23.contanalisis++;
+                _this23.DescripcionIntervList.push({
+                  cont: _this23.contanalisis - 1,
+                  fecha: _this23.convertirFecha(inter.FechaRegistro) || '',
+                  hora: _this23.convertirHora(inter.FechaRegistro) || '',
                   descripcion: inter.Descripcion || '',
                   idnota: inter.IdNota || '',
                   idnotaintervencion: inter.IdNotaIntervencion || '',
                   combined: "".concat(inter.FechaRegistro || '', " - ").concat(inter.Descripcion || '')
                 });
               });
-              _this22.DescripcionPlanList = [];
+              _this23.DescripcionPlanList = [];
               item.notaPlan.forEach(function (plan) {
-                _this22.contanalisis++;
-                _this22.DescripcionPlanList.push({
-                  cont: _this22.contanalisis - 1,
+                _this23.contanalisis++;
+                _this23.DescripcionPlanList.push({
+                  cont: _this23.contanalisis - 1,
                   descripcion: plan.Descripcion || '',
                   idnota: plan.IdNota || '',
                   idnotaplan: plan.IdNotaPlan || ''
                 });
               });
-              _this22.DescricionDiagList = [];
+              _this23.DescricionDiagList = [];
               item.notaDiagnostico.forEach(function (diag) {
-                _this22.contanalisis++;
-                _this22.DescricionDiagList.push({
-                  cont: _this22.contanalisis - 1,
+                _this23.contanalisis++;
+                _this23.DescricionDiagList.push({
+                  cont: _this23.contanalisis - 1,
                   descripcion: diag.Descripcion || '',
                   idnota: diag.IdNota || '',
                   idnotadiagnostico: diag.IdNotaDiagnostico || ''
                 });
               });
               // this.anamnesisData = item.Anamnesis || {};
-              _this22.objetivosData = item.Objetivos || {};
-              _this22.form.horaintervencion = _this22.obtenghoraactual();
-              _this22.form.horaevaluacion = _this22.obtenghoraactual();
-              _this22.validofechaaperturaintervenciones();
-              _this22.validofechaaperturaevolucion();
-              _this22.sortIntervenciones();
-              _this22.sortEvoluciones();
-            case 36:
+              _this23.objetivosData = item.Objetivos || {};
+              _this23.form.horaintervencion = _this23.obtenghoraactual();
+              _this23.form.horaevaluacion = _this23.obtenghoraactual();
+              _this23.validofechaaperturaintervenciones();
+              _this23.validofechaaperturaevolucion();
+              _this23.sortIntervenciones();
+              _this23.sortEvoluciones();
+            case 39:
             case "end":
-              return _context22.stop();
+              return _context23.stop();
           }
-        }, _callee22);
+        }, _callee23);
       }))();
     },
     validofechaaperturaintervenciones: function validofechaaperturaintervenciones() {
@@ -248016,102 +248077,102 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       this.ingreso = {};
     },
     getMeta: function getMeta() {
-      var _this23 = this;
-      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee23() {
-        var params, _yield$_this23$form$g, data;
-        return _regeneratorRuntime().wrap(function _callee23$(_context23) {
-          while (1) switch (_context23.prev = _context23.next) {
-            case 0:
-              _context23.prev = 0;
-              _this23.loadingMeta = true;
-              params = {
-                service: 'getMetaCondicionMaternaForm'
-              };
-              _context23.next = 5;
-              return _this23.form.get('/obstetricia/common', {
-                params: params
-              });
-            case 5:
-              _yield$_this23$form$g = _context23.sent;
-              data = _yield$_this23$form$g.data;
-              _this23.meta = data;
-              _this23.loadedMeta = true;
-              _context23.next = 14;
-              break;
-            case 11:
-              _context23.prev = 11;
-              _context23.t0 = _context23["catch"](0);
-              _this23.$toast('error', _context23.t0.message);
-            case 14:
-              _context23.prev = 14;
-              _this23.loadingMeta = false;
-              return _context23.finish(14);
-            case 17:
-            case "end":
-              return _context23.stop();
-          }
-        }, _callee23, null, [[0, 11, 14, 17]]);
-      }))();
-    },
-    onSubmit: function onSubmit() {
       var _this24 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee24() {
-        var method, url, _yield$_this24$form$s, data;
+        var params, _yield$_this24$form$g, data;
         return _regeneratorRuntime().wrap(function _callee24$(_context24) {
           while (1) switch (_context24.prev = _context24.next) {
             case 0:
               _context24.prev = 0;
-              _this24.saving = true;
-              _this24.form.clear();
-              method = _this24.action == 'edit' ? 'PUT' : _this24.action == 'delete' ? 'DELETE' : 'POST';
-              url = method == 'POST' ? "".concat(_this24.apiResource) : "".concat(_this24.apiResource, "/").concat(_this24.form.IdNota);
-              _context24.next = 7;
-              return _this24.form.submit(method, url);
-            case 7:
-              _yield$_this24$form$s = _context24.sent;
-              data = _yield$_this24$form$s.data;
-              // return
-              if (_this24.action == 'create') {
-                _this24.$toast('success', 'Signos Vitales Registrados!');
-                _this24.$emit('submited', {
-                  action: _this24.action,
-                  item: data.data,
-                  index: _this24.index
-                });
-              } else if (_this24.action == 'edit') {
-                _this24.$toast('success', 'Signos Vitales Actualizados!');
-                _this24.$emit('submited', {
-                  action: _this24.action,
-                  item: data.data,
-                  index: _this24.index
-                });
-              } else if (_this24.action == 'delete') {
-                _this24.$toast('info', 'Signos Vitales Eliminados!');
-                _this24.$emit('submited', {
-                  action: _this24.action,
-                  item: _this24.form.data(),
-                  index: _this24.index
-                });
-              }
-              _this24.$emit('submited', {
-                item: data.data
+              _this24.loadingMeta = true;
+              params = {
+                service: 'getMetaCondicionMaternaForm'
+              };
+              _context24.next = 5;
+              return _this24.form.get('/obstetricia/common', {
+                params: params
               });
-              _this24.close();
-              _context24.next = 17;
+            case 5:
+              _yield$_this24$form$g = _context24.sent;
+              data = _yield$_this24$form$g.data;
+              _this24.meta = data;
+              _this24.loadedMeta = true;
+              _context24.next = 14;
               break;
-            case 14:
-              _context24.prev = 14;
+            case 11:
+              _context24.prev = 11;
               _context24.t0 = _context24["catch"](0);
               _this24.$toast('error', _context24.t0.message);
+            case 14:
+              _context24.prev = 14;
+              _this24.loadingMeta = false;
+              return _context24.finish(14);
             case 17:
-              _context24.prev = 17;
-              _this24.saving = false;
-              return _context24.finish(17);
-            case 20:
             case "end":
               return _context24.stop();
           }
-        }, _callee24, null, [[0, 14, 17, 20]]);
+        }, _callee24, null, [[0, 11, 14, 17]]);
+      }))();
+    },
+    onSubmit: function onSubmit() {
+      var _this25 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee25() {
+        var method, url, _yield$_this25$form$s, data;
+        return _regeneratorRuntime().wrap(function _callee25$(_context25) {
+          while (1) switch (_context25.prev = _context25.next) {
+            case 0:
+              _context25.prev = 0;
+              _this25.saving = true;
+              _this25.form.clear();
+              method = _this25.action == 'edit' ? 'PUT' : _this25.action == 'delete' ? 'DELETE' : 'POST';
+              url = method == 'POST' ? "".concat(_this25.apiResource) : "".concat(_this25.apiResource, "/").concat(_this25.form.IdNota);
+              _context25.next = 7;
+              return _this25.form.submit(method, url);
+            case 7:
+              _yield$_this25$form$s = _context25.sent;
+              data = _yield$_this25$form$s.data;
+              // return
+              if (_this25.action == 'create') {
+                _this25.$toast('success', 'Signos Vitales Registrados!');
+                _this25.$emit('submited', {
+                  action: _this25.action,
+                  item: data.data,
+                  index: _this25.index
+                });
+              } else if (_this25.action == 'edit') {
+                _this25.$toast('success', 'Signos Vitales Actualizados!');
+                _this25.$emit('submited', {
+                  action: _this25.action,
+                  item: data.data,
+                  index: _this25.index
+                });
+              } else if (_this25.action == 'delete') {
+                _this25.$toast('info', 'Signos Vitales Eliminados!');
+                _this25.$emit('submited', {
+                  action: _this25.action,
+                  item: _this25.form.data(),
+                  index: _this25.index
+                });
+              }
+              _this25.$emit('submited', {
+                item: data.data
+              });
+              _this25.close();
+              _context25.next = 17;
+              break;
+            case 14:
+              _context25.prev = 14;
+              _context25.t0 = _context25["catch"](0);
+              _this25.$toast('error', _context25.t0.message);
+            case 17:
+              _context25.prev = 17;
+              _this25.saving = false;
+              return _context25.finish(17);
+            case 20:
+            case "end":
+              return _context25.stop();
+          }
+        }, _callee25, null, [[0, 14, 17, 20]]);
       }))();
     }
   }
@@ -248502,39 +248563,56 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         }, _callee3);
       }))();
     },
+    // async obtengoNombreServicio(id) {
+    //     try {
+    //         console.log('Solicitando nombre del servicio para ID:', id);
+    //         const response = await axios.get(`/obstetricia/get_nombre_servicio/${id}`);
+    //         console.log('Respuesta del servidor:', response.data);
+    //         if (response.data && response.data.Nombre) {
+    //             console.log('Nombre del servicio obtenido:', response.data.Nombre);
+    //             this.servicio = response.data.Nombre;
+    //         } else {
+    //             console.warn('No se encontró el nombre del servicio.');
+    //             this.servicio = 'Servicio desconocido';
+    //         }
+    //     } catch (error) {
+    //         console.error('Error al obtener el nombre del servicio:', error);
+    //         this.servicio = 'Error al cargar el servicio';
+    //     }
+    // },
     obtengoNombreServicio: function obtengoNombreServicio(id) {
       var _this5 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee4() {
-        var response;
+        var _response$data, response;
         return _regeneratorRuntime().wrap(function _callee4$(_context4) {
           while (1) switch (_context4.prev = _context4.next) {
             case 0:
               _context4.prev = 0;
-              console.log('Solicitando nombre del servicio para ID:', id);
+              console.log("\uD83D\uDD0D Solicitando nombre del servicio para la atenci\xF3n ID: ".concat(id));
               _context4.next = 4;
               return axios.get("/obstetricia/get_nombre_servicio/".concat(id));
             case 4:
               response = _context4.sent;
-              console.log('Respuesta del servidor:', response.data);
-              if (response.data && response.data.Nombre) {
-                console.log('Nombre del servicio obtenido:', response.data.Nombre);
+              // Verificamos si el servidor devolvió un nombre válido
+              if (response.status === 200 && (_response$data = response.data) !== null && _response$data !== void 0 && _response$data.Nombre) {
                 _this5.servicio = response.data.Nombre;
+                console.log("\u2705 Servicio encontrado: ".concat(_this5.servicio));
               } else {
-                console.warn('No se encontró el nombre del servicio.');
                 _this5.servicio = 'Servicio desconocido';
+                console.warn('⚠️ No se encontró una estancia válida con LlegoAlServicio == 1.');
               }
-              _context4.next = 13;
+              _context4.next = 12;
               break;
-            case 9:
-              _context4.prev = 9;
+            case 8:
+              _context4.prev = 8;
               _context4.t0 = _context4["catch"](0);
-              console.error('Error al obtener el nombre del servicio:', _context4.t0);
+              console.error('❌ Error al obtener el nombre del servicio:', _context4.t0);
               _this5.servicio = 'Error al cargar el servicio';
-            case 13:
+            case 12:
             case "end":
               return _context4.stop();
           }
-        }, _callee4, null, [[0, 9]]);
+        }, _callee4, null, [[0, 8]]);
       }))();
     },
     obtenerNombreUsuario: function obtenerNombreUsuario() {
@@ -249234,6 +249312,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       descripcionEdema: '',
       cantidadFetos: 1,
       // valor por defecto
+      disableEncajamiento: false,
       apiResource: "/obstetricia/notas-enfermeria",
       form: new Form({
         IdNota: this.IdNota || '',
@@ -249243,12 +249322,8 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
           Fetos: [{
             Spp: null,
             Fcf: null
-          },
-          // Feto 1
-          {
-            Spp: null,
-            Fcf: null
-          } // Feto 2 (solo se usa si cantidadFetos === 2)
+          } // Feto 1
+          // { Spp: null, Fcf: null }, // Feto 2 (solo se usa si cantidadFetos === 2)
           ],
 
           EstadoGeneral: '',
@@ -249286,7 +249361,8 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
           IdPosicion: '',
           IdOrificios: '',
           IdConsistencia: '',
-          IdMembrana: ''
+          IdMembrana: '',
+          PFText: ''
         },
         Puerpera: {
           EstadoGeneral: '',
@@ -249356,8 +249432,12 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         if (!newVal) return;
         var tipo = Number(newVal.CondicionMaterna);
         this.form.condicionMaterna = tipo;
+
+        // 👇 Esto actualiza el select visualmente
+        this.selectedTab = ['GESTANTE', 'PACIENTE PUERPERA Y/O POST OPERADA', 'PACIENTE NO GESTANTE'][tipo];
         if (tipo === 0 && newVal) {
           this.form.Gestante = _objectSpread(_objectSpread({}, this.form.Gestante), newVal);
+          this.calculatePF();
         } else if (tipo === 1 && newVal) {
           this.form.Puerpera = _objectSpread(_objectSpread({}, this.form.Puerpera), newVal);
         } else if (tipo === 2 && newVal) {
@@ -249380,38 +249460,80 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     this.form.IdNota = this.IdNota || '';
   },
   methods: {
+    // calculatePF() {
+    //     const alturauterina = parseFloat(this.form.Gestante.AlturaUterina);
+    //     const encajamientoId = parseInt(this.form.Gestante.IdGradoEncajamiento); // 1 o 2
+    //     if (!isNaN(alturauterina) && !isNaN(encajamientoId)) {
+    //         // Definir el valor de N según el encajamiento
+    //         const N = encajamientoId === 1 ? 11 : 12;
+    //         // Calcular PF base
+    //         const PF = (alturauterina - N) * 155;
+    //         // Guardar el valor numérico para la base de datos
+    //         this.form.Gestante.PF = parseFloat(PF.toFixed(2));
+    //         // Crear un campo visual solo para mostrar el rango
+    //         this.form.Gestante.PFText = `${(PF - 100).toFixed(0)}g - ${(PF + 100).toFixed(0)}g`;
+    //     } else {
+    //         this.form.Gestante.PF = null;
+    //         this.form.Gestante.PFText = '';
+    //     }
+    // },
+    // calculatePF() {
+    //     const alturauterina = parseFloat(this.form.Gestante.AlturaUterina);
+    //     const encajamientoId = parseInt(this.form.Gestante.IdGradoEncajamiento);
+    //     // Si no hay altura uterina válida, reinicia y deshabilita el encajamiento
+    //     if (isNaN(alturauterina)) {
+    //         this.form.Gestante.PF = null;
+    //         this.form.Gestante.PFText = '';
+    //         this.disableEncajamiento = true;
+    //         return;
+    //     }
+    //     // Si altura < 28, no calcular y deshabilitar encajamiento
+    //     if (alturauterina < 28) {
+    //         this.disableEncajamiento = true;
+    //         this.form.Gestante.PF = null;
+    //       //   this.form.Gestante.IdGradoEncajamiento = null;
+    //         this.form.Gestante.PFText = '';
+    //         return;
+    //     }
+    //     // Si está entre 28 y 40, calcular y habilitar encajamiento
+    //     if (alturauterina >= 28 && alturauterina <= 40 && !isNaN(encajamientoId)) {
+    //         const N = encajamientoId === 1 ? 11 : 12;
+    //         const PF = (alturauterina - N) * 155;
+    //         this.form.Gestante.PF = parseFloat(PF.toFixed(2));
+    //         this.form.Gestante.PFText = `${(PF - 100).toFixed(0)}g - ${(PF + 100).toFixed(0)}g`;
+    //         this.disableEncajamiento = false;
+    //     } else {
+    //         // Si está fuera del rango pero no menor a 28, no calcular PF
+    //         this.form.Gestante.PF = null;
+    //         this.form.Gestante.PFText = '';
+    //         this.disableEncajamiento = true;
+    //     }
+    // },
     calculatePF: function calculatePF() {
       var alturauterina = parseFloat(this.form.Gestante.AlturaUterina);
-      var encajamientoId = parseInt(this.form.Gestante.IdGradoEncajamiento); // 1 o 2
-
-      if (!isNaN(alturauterina) && !isNaN(encajamientoId)) {
-        // Definir el valor de N según el encajamiento
+      // Si es menor a 28, se desactiva el encajamiento y se limpia
+      if (!isNaN(alturauterina) && alturauterina < 28) {
+        this.disableEncajamiento = true;
+        this.form.Gestante.IdGradoEncajamiento = null;
+        this.form.Gestante.PF = null;
+        this.form.Gestante.PFText = '';
+        return;
+      }
+      // Activar el encajamiento si la altura es válida
+      if (!isNaN(alturauterina)) {
+        this.disableEncajamiento = false;
+      }
+      var encajamientoId = parseInt(this.form.Gestante.IdGradoEncajamiento);
+      if (!isNaN(encajamientoId)) {
         var N = encajamientoId === 1 ? 11 : 12;
-
-        // Calcular PF base
         var PF = (alturauterina - N) * 155;
-
-        // Guardar el valor numérico para la base de datos
         this.form.Gestante.PF = parseFloat(PF.toFixed(2));
-
-        // Crear un campo visual solo para mostrar el rango
         this.form.Gestante.PFText = "".concat((PF - 100).toFixed(0), "g - ").concat((PF + 100).toFixed(0), "g");
       } else {
         this.form.Gestante.PF = null;
         this.form.Gestante.PFText = '';
       }
     },
-    // async onSave() {
-    //     let data = this.form
-    //     axios.post(`/obstetricia/saveobjetivos`, data)
-    //         .then(response => {
-    //             console.log('responseresponseresponse===>', response);
-    //             this.close()
-    //         })
-    //         .catch(error => {
-    //             console.error('Error al eliminar detalle:', error);
-    //         });
-    // },
     onSave: function onSave() {
       var _this2 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
@@ -477675,6 +477797,9 @@ var render = function render() {
       suffix: "",
       clearable: ""
     },
+    on: {
+      input: _vm.calculatePF
+    },
     model: {
       value: _vm.form.Gestante.Abdomen,
       callback: function callback($$v) {
@@ -477691,10 +477816,14 @@ var render = function render() {
     attrs: {
       dense: "",
       outlined: "",
-      label: "Alrura Uterina",
+      label: "Altura Uterina",
       "hide-details": "auto",
       type: "number",
-      clearable: ""
+      clearable: "",
+      suffix: "cm"
+    },
+    on: {
+      input: _vm.calculatePF
     },
     model: {
       value: _vm.form.Gestante.AlturaUterina,
@@ -477716,6 +477845,7 @@ var render = function render() {
       label: "Grado de encajamiento",
       "hide-details": "auto",
       readonly: _vm.readonly,
+      disabled: _vm.disableEncajamiento,
       clearable: ""
     },
     on: {
@@ -478050,13 +478180,14 @@ var render = function render() {
       cols: "12",
       md: "2"
     }
-  }, [_c("v-text-field", {
+  }, [_c("v-select", {
     attrs: {
       dense: "",
       outlined: "",
       label: "Dilatación:",
+      items: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"],
       "hide-details": "auto",
-      suffix: "",
+      suffix: "cm",
       clearable: ""
     },
     model: {
@@ -478077,7 +478208,7 @@ var render = function render() {
       outlined: "",
       label: "Borramiento:",
       "hide-details": "auto",
-      suffix: "",
+      suffix: "%",
       clearable: ""
     },
     model: {
@@ -478155,14 +478286,13 @@ var render = function render() {
       cols: "12",
       md: "3"
     }
-  }, [_c("v-text-field", {
+  }, [_c("v-select", {
     attrs: {
       dense: "",
       outlined: "",
       label: "Pérdida de Tapón Mucoso.:",
       "hide-details": "auto",
-      suffix: "",
-      clearable: ""
+      items: ["Si", "No"]
     },
     model: {
       value: _vm.form.Gestante.PerdidaTM,
@@ -478176,14 +478306,13 @@ var render = function render() {
       cols: "12",
       md: "3"
     }
-  }, [_c("v-text-field", {
+  }, [_c("v-select", {
     attrs: {
       dense: "",
       outlined: "",
       label: "Pérdida de Sangrado Vaginal:",
       "hide-details": "auto",
-      suffix: "",
-      clearable: ""
+      items: ["Si", "No"]
     },
     model: {
       value: _vm.form.Gestante.PerdidaSV,
@@ -570565,7 +570694,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../../node_mod
 
 
 // module
-exports.push([module.i, "\n.message-box[data-v-c3b4b33c] {\r\n    background-color: #f0f0f0;\r\n    /* Example background color */\r\n    border-radius: 10px;\r\n    /* Rounded corners */\r\n    padding: 20px;\r\n    display: flex;\r\n    /* Enable flexbox for positioning */\r\n    flex-direction: column;\r\n    /* Arrange content vertically */\r\n    align-items: center;\r\n    /* Center content horizontally */\r\n    position: relative;\r\n    /* For positioning the tip */\n}\n.message-content[data-v-c3b4b33c] {\r\n    font-size: 16px;\r\n    line-height: 1.5;\r\n    background-color: white;\r\n    /* Set background color for contrast */\r\n    padding: 15px;\r\n    /* Add padding around the text */\r\n    border-radius: 8px;\r\n    /* Rounded corners for the content area */\r\n    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);\r\n    /* Subtle shadow */\n}\n.message-box[data-v-c3b4b33c]::after {\r\n    content: '';\r\n    position: absolute;\r\n    /* Adjust position based on desired corner */\r\n    bottom: -20px;\r\n    /* Bottom-right corner */\r\n    right: -20px;\r\n    /* Right-bottom corner */\r\n    width: 30px;\r\n    /* Width of the tip */\r\n    height: 30px;\r\n    /* Height of the tip */\r\n    background-color: #f0f0f0;\r\n    /* Match the message box color */\r\n    transform: rotate(45deg);\r\n    /* Angle of the tip */\n}\r\n\r\n/* .v-btn .v-icon {\r\n    margin-right: 10px;\r\n    /* Adjust spacing as needed\r\n} */\n.message-content[data-v-c3b4b33c] {\r\n    color: #4B4B4B;\r\n    /* Gris plomo */\n}\n.message-content .content-text[data-v-c3b4b33c] {\r\n    color: #4B4B4B;\r\n    /* Gris plomo */\n}\n.message-content .patient-text[data-v-c3b4b33c] {\r\n    color: #4B4B4B;\r\n    /* Gris plomo */\r\n    font-weight: bold;\n}\n.input-prepend[data-v-c3b4b33c] .v-input__prepend-outer {\r\n        margin-top: 0px !important;\n}\n.custom-checkbox[data-v-c3b4b33c] .v-label {\r\n        /* padding-bottom: 0 !important; */\r\n\r\n        margin-bottom: 0px !important;\n}\r\n", ""]);
+exports.push([module.i, "\n.message-box[data-v-c3b4b33c] {\r\n    background-color: #f0f0f0;\r\n    /* Example background color */\r\n    border-radius: 10px;\r\n    /* Rounded corners */\r\n    padding: 20px;\r\n    display: flex;\r\n    /* Enable flexbox for positioning */\r\n    flex-direction: column;\r\n    /* Arrange content vertically */\r\n    align-items: center;\r\n    /* Center content horizontally */\r\n    position: relative;\r\n    /* For positioning the tip */\n}\n.message-content[data-v-c3b4b33c] {\r\n    font-size: 16px;\r\n    line-height: 1.5;\r\n    background-color: white;\r\n    /* Set background color for contrast */\r\n    padding: 15px;\r\n    /* Add padding around the text */\r\n    border-radius: 8px;\r\n    /* Rounded corners for the content area */\r\n    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);\r\n    /* Subtle shadow */\n}\n.message-box[data-v-c3b4b33c]::after {\r\n    content: '';\r\n    position: absolute;\r\n    /* Adjust position based on desired corner */\r\n    bottom: -20px;\r\n    /* Bottom-right corner */\r\n    right: -20px;\r\n    /* Right-bottom corner */\r\n    width: 30px;\r\n    /* Width of the tip */\r\n    height: 30px;\r\n    /* Height of the tip */\r\n    background-color: #f0f0f0;\r\n    /* Match the message box color */\r\n    transform: rotate(45deg);\r\n    /* Angle of the tip */\n}\r\n\r\n/* .v-btn .v-icon {\r\n    margin-right: 10px;\r\n    /* Adjust spacing as needed\r\n} */\n.message-content[data-v-c3b4b33c] {\r\n    color: #4B4B4B;\r\n    /* Gris plomo */\n}\n.message-content .content-text[data-v-c3b4b33c] {\r\n    color: #4B4B4B;\r\n    /* Gris plomo */\n}\n.message-content .patient-text[data-v-c3b4b33c] {\r\n    color: #4B4B4B;\r\n    /* Gris plomo */\r\n    font-weight: bold;\n}\n.input-prepend[data-v-c3b4b33c] .v-input__prepend-outer {\r\n    margin-top: 0px !important;\n}\n.custom-checkbox[data-v-c3b4b33c] .v-label {\r\n    /* padding-bottom: 0 !important; */\r\n\r\n    margin-bottom: 0px !important;\n}\r\n", ""]);
 
 // exports
 
