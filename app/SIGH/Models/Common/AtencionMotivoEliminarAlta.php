@@ -8,7 +8,7 @@ class AtencionMotivoEliminarAlta extends ModelSIGH {
 
     protected $table = 'AtencionesMotivoEliminarAlta';
 
-    protected $primaryKey = null;
+    protected $primaryKey = 'IdAtencionesMotivoEliminarAlta';
 
     public $incrementing = false;
 
@@ -20,8 +20,14 @@ class AtencionMotivoEliminarAlta extends ModelSIGH {
 
     ];
     protected $casts = [
+        'IdAtencionesMotivoEliminarAlta' => 'integer',
         'IdAtencion' => 'integer',
         'idusuario' => 'integer',
         'fecha' => 'datetime',
     ];
+
+    public function usuario()
+    {
+        return $this->belongsTo(Empleado::class, 'idusuario', 'IdEmpleado')->withDefault();
+    }
 }
