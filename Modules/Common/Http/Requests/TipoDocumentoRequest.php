@@ -28,14 +28,14 @@ class TipoDocumentoRequest extends FormRequest
             return [
                 'IdDocIdentidad' => 'required|integer|unique:sigh.TiposDocIdentidad,IdDocIdentidad',
                 'Descripcion' => 'required|string|max:50|unique:sigh.TiposDocIdentidad,Descripcion',
-                'Codigo' => 'required|string|min:2|max:6|unique:sigh.TiposDocIdentidad,Codigo',
+                'Codigo' => 'nullable|string|min:2|max:6|unique:sigh.TiposDocIdentidad,Codigo',
                 'CodigoSUNASA' => 'nullable|integer|min:0|max:20',
-                'CodigoHIS' => 'nullable|integer|min:0|max:20',
-                'CodigoSIS' => 'nullable|integer|min:0|max:20',
+                'CodigoHIS' => 'nullable|integer|min:0|max:1',
+                'CodigoSIS' => 'nullable|integer|min:0|max:1',
                 'CodigoRefCon' => 'nullable|integer|min:0|max:20',
-                'CodigoDiabetes' => 'required|integer|min:0|max:20',
+                'CodigoDiabetes' => 'required|integer|min:0|max:1',
                 'CodigoPKC' => 'nullable|integer|min:2|max:6|unique:sigh.TiposDocIdentidad,CodigoPKC',
-
+                'CodigoSuSalud' => 'nullable|integer|min:0|max:20',
             ];
         }
 
@@ -43,13 +43,14 @@ class TipoDocumentoRequest extends FormRequest
             // Validación para actualización (método PUT o PATCH)
             return [
                 'Descripcion' => 'required|string|max:50|unique:sigh.TiposDocIdentidad,Descripcion,' . $id.',IdDocIdentidad',
-                'Codigo' => 'required|string|min:2|max:6|unique:sigh.TiposDocIdentidad,Codigo,' . $id.',IdDocIdentidad',
+                'Codigo' => 'nullable|string|min:2|max:6|unique:sigh.TiposDocIdentidad,Codigo,' . $id.',IdDocIdentidad',
                 'CodigoSUNASA' => 'nullable|integer|min:0|max:20',
-                'CodigoHIS' => 'nullable|integer|min:0|max:20',
-                'CodigoSIS' => 'nullable|integer|min:0|max:20',
+                'CodigoHIS' => 'nullable|integer|min:0|max:1',
+                'CodigoSIS' => 'nullable|integer|min:0|max:1',
                 'CodigoRefCon' => 'nullable|integer|min:0|max:20',
-                'CodigoDiabetes' => 'required|integer|min:0|max:20',
+                'CodigoDiabetes' => 'required|integer|min:0|max:1',
                 'CodigoPKC' => 'nullable|integer|min:2|max:6|unique:sigh.TiposDocIdentidad,CodigoPKC,' . $id.',IdDocIdentidad',
+                'CodigoSuSalud' => 'nullable|integer|min:0|max:20',
 
             ];
         }

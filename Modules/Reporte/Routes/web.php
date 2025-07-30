@@ -15,6 +15,8 @@ Route::prefix('reporte')->group(function() {
 
     Route::get('/hoja-referencia/{referencia}', 'ReporteController@hojaReferencia');
 
+    Route::get('/hoja-his/{programacion}', 'ReporteController@hojaHis');
+
     Route::get('/informe-procedimiento/{orden}', 'ReporteController@informeProcedimiento');
 
 });

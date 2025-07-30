@@ -8,8 +8,6 @@ use App\SIGH\Models\Common\AtencionDiagnostico;
 use App\SIGH\Models\Common\AtencionEmergencia;
 use App\SIGH\Models\Common\Estancia;
 use App\SIGH\Models\Maestra\SubClasificacionDx;
-use App\SIGH\Negocios\AltaAdmin;
-// use App\SIGH\Negocios\AtencionAlta;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -32,11 +30,11 @@ use Modules\Emergencia\Http\Resources\EstanciasInfoResource;
 use Modules\Emergencia\Http\Resources\HistoriaEmergenciaResource;
 use Modules\Emergencia\Http\Resources\IngresoFullResource;
 use Modules\Emergencia\Http\Resources\PreAltaResource;
-use Modules\Emergencia\Models\AtencionAlta;
 use Modules\Emergencia\Models\HistoriaEmergencia;
 use Modules\Emergencia\Models\Triaje;
 use Modules\Emergencia\Models\TriajeDiagnostico;
 use App\SIGH\Models\Maestra\TipoServicio;
+use Modules\Emergencia\Http\Resources\HistoryReversionAltaResource;
 use Modules\Emergencia\Models\FuncionBiologica;
 
 class AtencionController extends Controller
@@ -219,45 +217,7 @@ class AtencionController extends Controller
             'AtencionDiagnosticos.OrdenDx',
 
             'Evoluciones' => function ($query) {
-                $query->with([
-                    'Servicio.Especialidad',
-                    'Medico.Empleado',
-
-                    'EvolucionDiagnosticos.Diagnostico',
-                    'EvolucionDiagnosticos.OrdenDx',
-                    'EvolucionDiagnosticos.SubClasificacionDx',
-
-                    'EvolucionDietas.TipoRacion',
-                    'EvolucionDietas.Consistencia',
-                    'EvolucionDietas.DietaTipo1',
-                    'EvolucionDietas.DietaTipo2',
-
-                    'RecetasFarm.Estado',
-                    'RecetasFarm.PuntoCarga',
-                    'RecetasFarm.Detalles.Item',
-                    'RecetasFarm.Detalles.Diagnostico',
-                    'RecetasFarm.Detalles.FrecuenciaModel',
-                    'RecetasFarm.Detalles.Via',
-
-                    'RecetasServ.Estado',
-                    'RecetasServ.PuntoCarga',
-                    'RecetasServ.Detalles.Item',
-                    'RecetasServ.Detalles.Diagnostico',
-
-                    'RecetasServ.OrdenLab',
-
-                    'EvolucionInterconsultas.EspecialidadSolicitante',
-                    'EvolucionInterconsultas.EspecialidadSolicitada',
-                    'EvolucionInterconsultas.MedicoSolicitante.Empleado',
-                    'EvolucionInterconsultas.InterconsultaDiagnosticos.Diagnostico',
-
-                    'SignoVital',
-                    'Procedimientos.Producto',
-                    'Procedimientos.Diagnostico',
-
-                    'EvolucionIndicaciones',
-                    'EvolucionFuncionBiologica',
-                ]);
+                $query->with(self::relacionesEvolucion());
             },
 
             // Relaciones adicionales usadas en AtencionInfoResource
@@ -298,10 +258,6 @@ class AtencionController extends Controller
             'EstanciaActual.MedicoRecibe.Empleado',
             'EstanciaActual.MedicoEnvia.Empleado',
             'EstanciaActual.Cama.ServicioActual.Especialidad',
-            'EmerHosp.Evoluciones',
-            'EmerHosp.Estancias',
-            'EmerHosp.AtencionH',
-            'EmerHosp.AtencionE',
 
             // Datos adicionales y sus relaciones
             'DatosAdicionales.EstablecimientoOrigen',
@@ -415,6 +371,11 @@ class AtencionController extends Controller
             DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);
         }
+    }
+
+    public function historyReversionAlta(Atencion $atencion){
+        $historial = $atencion->MotivoEliminarAlta->load(['Usuario']);
+        return HistoryReversionAltaResource::collection($historial);
     }
 
     public function getTriaje(Atencion $atencion)
@@ -807,4 +768,48 @@ class AtencionController extends Controller
         $pdf->loadHTML($view);
         return $pdf->inline();
     }
+
+    public static function relacionesEvolucion()
+    {
+        return [
+            'Servicio.Especialidad',
+            'Medico.Empleado',
+
+            'EvolucionDiagnosticos.Diagnostico',
+            'EvolucionDiagnosticos.OrdenDx',
+            'EvolucionDiagnosticos.SubClasificacionDx',
+
+            'EvolucionDietas.TipoRacion',
+            'EvolucionDietas.Consistencia',
+            'EvolucionDietas.DietaTipo1',
+            'EvolucionDietas.DietaTipo2',
+
+            'RecetasFarm.Estado',
+            'RecetasFarm.PuntoCarga',
+            'RecetasFarm.Detalles.Item',
+            'RecetasFarm.Detalles.Diagnostico',
+            'RecetasFarm.Detalles.FrecuenciaModel',
+            'RecetasFarm.Detalles.Via',
+
+            'RecetasServ.Estado',
+            'RecetasServ.PuntoCarga',
+            'RecetasServ.Detalles.Item',
+            'RecetasServ.Detalles.Diagnostico',
+
+            'RecetasServ.OrdenLab',
+
+            'EvolucionInterconsultas.EspecialidadSolicitante',
+            'EvolucionInterconsultas.EspecialidadSolicitada',
+            'EvolucionInterconsultas.MedicoSolicitante.Empleado',
+            'EvolucionInterconsultas.InterconsultaDiagnosticos.Diagnostico',
+
+            'SignoVital',
+            'Procedimientos.Producto',
+            'Procedimientos.Diagnostico',
+
+            'EvolucionIndicaciones',
+            'EvolucionFuncionBiologica',
+        ];
+    }
+
 }

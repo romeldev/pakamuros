@@ -120,6 +120,7 @@
             { text: 'Código SIS', value: 'CodigoSIS', align: 'center' },
             { text: 'Código Refcon', value: 'CodigoRefcon', align: 'center' },
             { text: 'Código Diabetes', value: 'CodigoDiabetes', align: 'center' },
+            { text: 'Código SuSalud', value: 'CodigoSuSalud', align: 'center' },
             { text: 'Acciones', value: 'actions', width: 100, align: 'center' },
         ],
         form: new Form({

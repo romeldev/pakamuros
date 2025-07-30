@@ -14,6 +14,7 @@ use Modules\CentroQuirurgico\Models\Programacion;
 use Modules\CentroQuirurgico\Models\RecetaGeneral;
 use Modules\CentroQuirurgico\Models\ReporteCirujano;
 use Modules\CentroQuirurgico\Models\ReporteAnestesiologo;
+use Modules\Common\Http\Resources\Search\ServicioResource;
 use Modules\CentroQuirurgico\Models\AnestesiologoProfesional;
 use Modules\CentroQuirurgico\Http\Resources\ProgramacionResource;
 use Modules\CentroQuirurgico\Http\Requests\ReporteAnestesiologoRequest;
@@ -319,5 +320,20 @@ class ReporteAnestesiologoController extends Controller
         return response()->json([
             'msje' => 'No se encontró el registro',
         ]);
+    }
+    public function serviciosReporteAnestesiologo(Request $request)
+    {
+        $perPage = $request->input('itemsPerPage', 10);
+        $idFuente = $request->input('idFuenteFinanciamiento'); // o el nombre que uses
+        $data = DB::table('vw_ServiciosFinanciamiento')
+            ->where('idFuenteFinanciamiento', $idFuente)
+            ->when($request->search, function ($q, $search) {
+                $q->where(function ($subquery) use ($search) {
+                    $subquery->where('Nombre', 'like', "%{$search}%")
+                        ->orWhere('Codigo', 'like', "%{$search}%");
+                });
+            })
+            ->paginate($perPage);
+        return ServicioResource::collection($data);
     }
 }

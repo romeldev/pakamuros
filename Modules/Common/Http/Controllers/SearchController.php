@@ -2,33 +2,34 @@
 
 namespace Modules\Common\Http\Controllers;
 
-use App\Services\ConsultaSis;
 use App\Services\PkCenter;
-use App\Services\ReniecService;
-use App\SIGH\Models\Common\Diagnostico;
-use App\SIGH\Models\Common\Paciente;
-use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
-use App\SIGH\Models\Maestra\CentroPoblado;
-use App\SIGH\Models\Maestra\Distrito;
-use App\SIGH\Models\Maestra\Establecimiento;
-use App\SIGH\Models\Maestra\EstablecimientoNoMinsa;
 use Illuminate\Http\Request;
+use App\Services\ConsultaSis;
+use App\Services\ReniecService;
 use Illuminate\Routing\Controller;
-use Modules\Common\Http\Requests\Search\ColegioMedicoRequest;
-use Modules\Common\Http\Requests\Search\ConsultaReniecRequest;
-use Modules\Common\Http\Requests\Search\ConsultaSisRequest;
-use Modules\Common\Http\Resources\Search\CentroPobladoResource;
-use Modules\Common\Http\Resources\Search\ConsultaPacienteReniecResource;
-use Modules\Common\Http\Resources\Search\CpmsResource;
-use Modules\Common\Http\Resources\Search\DiagnosticoResource;
-use Modules\Common\Http\Resources\Search\DistritoResource;
-use Modules\Common\Http\Resources\Search\EstablecimientoNoMinsaResource;
-use Modules\Common\Http\Resources\Search\EstablecimientoResource;
-use Modules\Common\Http\Resources\Search\PacienteResource;
-use Modules\Common\Http\Resources\Search\PreventivoResource;
-use Modules\Common\Http\Resources\Search\ServicioResource;
-use Modules\Facturacion\Models\CatalogoServicio;
+use Illuminate\Support\Facades\DB;
+use App\SIGH\Models\Common\Paciente;
+use App\SIGH\Models\Maestra\Distrito;
+use App\SIGH\Models\Common\Diagnostico;
+use App\SIGH\Models\Maestra\CentroPoblado;
+use App\SIGH\Models\Maestra\Establecimiento;
 use Modules\SISPRO\Models\Maestra\Preventivo;
+use Modules\Facturacion\Models\CatalogoServicio;
+use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
+use App\SIGH\Models\Maestra\EstablecimientoNoMinsa;
+use Modules\Common\Http\Resources\Search\CpmsResource;
+use Modules\Common\Http\Resources\Search\DistritoResource;
+use Modules\Common\Http\Resources\Search\PacienteResource;
+use Modules\Common\Http\Resources\Search\ServicioResource;
+use Modules\Common\Http\Requests\Search\ConsultaSisRequest;
+use Modules\Common\Http\Resources\Search\PreventivoResource;
+use Modules\Common\Http\Requests\Search\ColegioMedicoRequest;
+use Modules\Common\Http\Resources\Search\DiagnosticoResource;
+use Modules\Common\Http\Requests\Search\ConsultaReniecRequest;
+use Modules\Common\Http\Resources\Search\CentroPobladoResource;
+use Modules\Common\Http\Resources\Search\EstablecimientoResource;
+use Modules\Common\Http\Resources\Search\ConsultaPacienteReniecResource;
+use Modules\Common\Http\Resources\Search\EstablecimientoNoMinsaResource;
 
 class SearchController extends Controller
 {
@@ -46,10 +47,10 @@ class SearchController extends Controller
     public function cpms(Request $request)
     {
         $data = CatalogoServicio::query()
-            ->when($request->Descripcion, function($q, $value) {
+            ->when($request->Descripcion, function ($q, $value) {
                 $q->where('Nombre', 'like', "%{$value}%");
             })
-            ->when($request->Codigo, function($q, $value) {
+            ->when($request->Codigo, function ($q, $value) {
                 $q->where('Codigo', 'like', "%{$value}%");
             })
             ->orderBy('Nombre')
@@ -62,10 +63,10 @@ class SearchController extends Controller
     {
         $data = Preventivo::query()
             ->where('Estado', 1)
-            ->when($request->Descripcion, function($q, $value) {
+            ->when($request->Descripcion, function ($q, $value) {
                 $q->where('Descripcion', 'like', "%{$value}%");
             })
-            ->when($request->Codigo, function($q, $value) {
+            ->when($request->Codigo, function ($q, $value) {
                 $q->where('Codigo', 'like', "%{$value}%");
             })
             ->orderBy('Codigo')
@@ -79,10 +80,10 @@ class SearchController extends Controller
     {
         $data = Distrito::query()
             ->with(['Provincia.Departamento'])
-            ->when($request->Nombre, function($q, $value) {
+            ->when($request->Nombre, function ($q, $value) {
                 $q->where('Nombre', 'like', "%{$value}%");
             })
-            ->when($request->Codigo, function($q, $value) {
+            ->when($request->Codigo, function ($q, $value) {
                 $q->where('IdDistrito', 'like', "%{$value}%");
             })
             ->orderBy('Nombre')
@@ -95,13 +96,13 @@ class SearchController extends Controller
     {
         $data = CentroPoblado::query()
             ->with(['Distrito'])
-            ->when($request->Codigo, function($q, $value) {
+            ->when($request->Codigo, function ($q, $value) {
                 $q->where('IdCentroPoblado', 'like', "%{$value}%");
             })
-            ->when($request->Nombre, function($q, $value) {
+            ->when($request->Nombre, function ($q, $value) {
                 $q->where('Nombre', 'like', "%{$value}%");
             })
-            ->when($request->IdDistrito, function($q, $value) {
+            ->when($request->IdDistrito, function ($q, $value) {
                 $q->where('IdDistrito', $value);
             })
             ->orderBy('Nombre')
@@ -112,7 +113,7 @@ class SearchController extends Controller
 
     public function pacientes(Request $request)
     {
-        $esNumero = preg_match('/^\d{8,12}$/', $request->BuscarTexto)===1;
+        $esNumero = preg_match('/^\d{8,12}$/', $request->BuscarTexto) === 1;
 
 
         $data = Paciente::query()
@@ -134,53 +135,53 @@ class SearchController extends Controller
 
     public function establecimientos(Request $request)
     {
-        $esMinsa = $request->NoMinsa==='false' || $request->NoMinsa=='0';
+        $esMinsa = $request->NoMinsa === 'false' || $request->NoMinsa == '0';
 
         if ($esMinsa) {
             $data = Establecimiento::query()
                 ->with(['Distrito.Provincia.Departamento'])
-                ->when($request->IdDepartamento, function($q) use ($request) {
-                    $q->whereHas('Distrito.Provincia', function($q) use ($request) {
+                ->when($request->IdDepartamento, function ($q) use ($request) {
+                    $q->whereHas('Distrito.Provincia', function ($q) use ($request) {
                         $q->where('IdDepartamento', $request->IdDepartamento);
                     });
                 })
-                ->when($request->IdProvincia, function($q) use ($request) {
-                    $q->whereHas('Distrito', function($q) use ($request) {
+                ->when($request->IdProvincia, function ($q) use ($request) {
+                    $q->whereHas('Distrito', function ($q) use ($request) {
                         $q->where('IdProvincia', $request->IdProvincia);
                     });
                 })
-                ->when($request->IdDistrito, function($q) use ($request) {
+                ->when($request->IdDistrito, function ($q) use ($request) {
                     $q->where('IdDistrito', $request->IdDistrito);
                 })
-                ->when($request->Nombre, function($q) use ($request) {
+                ->when($request->Nombre, function ($q) use ($request) {
                     $q->where('Nombre', 'like', "%{$request->Nombre}%");
                 })
-                ->when($request->Codigo, function($q) use ($request) {
+                ->when($request->Codigo, function ($q) use ($request) {
                     $q->where('Codigo', $request->Codigo);
                 })
                 ->paginate($request->itemsPerPage ?? 10);
 
             return EstablecimientoResource::collection($data);
-        }else {
+        } else {
             $data = EstablecimientoNoMinsa::query()
                 ->with(['Distrito.Provincia.Departamento'])
-                ->when($request->IdDepartamento, function($q) use ($request) {
-                    $q->whereHas('Distrito.Provincia', function($q) use ($request) {
+                ->when($request->IdDepartamento, function ($q) use ($request) {
+                    $q->whereHas('Distrito.Provincia', function ($q) use ($request) {
                         $q->where('IdDepartamento', $request->IdDepartamento);
                     });
                 })
-                ->when($request->IdProvincia, function($q) use ($request) {
-                    $q->whereHas('Distrito', function($q) use ($request) {
+                ->when($request->IdProvincia, function ($q) use ($request) {
+                    $q->whereHas('Distrito', function ($q) use ($request) {
                         $q->where('IdProvincia', $request->IdProvincia);
                     });
                 })
-                ->when($request->IdDistrito, function($q) use ($request) {
+                ->when($request->IdDistrito, function ($q) use ($request) {
                     $q->where('IdDistrito', $request->IdDistrito);
                 })
-                ->when($request->Nombre, function($q) use ($request) {
+                ->when($request->Nombre, function ($q) use ($request) {
                     $q->where('Nombre', 'like', "%{$request->Nombre}%");
                 })
-                ->when($request->Codigo, function($q) use ($request) {
+                ->when($request->Codigo, function ($q) use ($request) {
                     $q->where('Codigo', $request->Codigo);
                 })
                 ->paginate($request->itemsPerPage ?? 10);
@@ -191,13 +192,13 @@ class SearchController extends Controller
 
     public function consultaSis(ConsultaSisRequest $request)
     {
-        if($request->Opcion==1) {
+        if ($request->Opcion == 1) {
             $consultaSis = new ConsultaSis();
             $data = $consultaSis->consultaDocumento($request->TipoDocumento, $request->NroDocumento);
             return response()->json(['data' => $data]);
         }
 
-        if($request->Opcion==2) {
+        if ($request->Opcion == 2) {
             $consultaSis = new ConsultaSis();
             $data = $consultaSis->consultaContrato($request->Disa, $request->TipoFormato, $request->NroContrato, $request->Correlativo);
             return response()->json(['data' => $data]);
@@ -208,7 +209,7 @@ class SearchController extends Controller
     {
         $data = app(ReniecService::class)->search($request->NroDocumento);
 
-        if($data['success']===false) {
+        if ($data['success'] === false) {
             return response()->json(['data' => null]);
         }
 
@@ -235,7 +236,7 @@ class SearchController extends Controller
     public function diagnosticos(Request $request)
     {
         $data = Diagnostico::query()
-            ->when($request->search, function($q, $value){
+            ->when($request->search, function ($q, $value) {
                 $q->where('Descripcion', 'like', "%{$value}%")
                     ->orWhere('CodigoCIE10', 'like', "%{$value}%");
             })
@@ -246,22 +247,30 @@ class SearchController extends Controller
 
     public function servicios(Request $request)
     {
-        $data = CatalogoServicio::query()
-            ->when($request->search, function($q, $value){
-                $q->where('Nombre', 'like', "%{$value}%")
-                    ->orWhere('Codigo', 'like', "%{$value}%");
+        $perPage = $request->input('itemsPerPage', 10);
+        $idFuente = $request->input('idFuenteFinanciamiento');
+
+        $data = DB::connection('sqlsrv_sigh')
+            ->table('vw_ServiciosFinanciamiento')
+            ->where('idFuenteFinanciamiento', $idFuente)
+            ->when($request->search, function ($q, $search) {
+                $q->where(function ($subquery) use ($search) {
+                    $subquery->where('Nombre', 'like', "%{$search}%")
+                        ->orWhere('Codigo', 'like', "%{$search}%");
+                });
             })
-            ->paginate($request->itemsPerPage ?? 10);
+            ->paginate($perPage);
 
         return ServicioResource::collection($data);
     }
+
 
 
     //PARA FCTURA CATALOGO PAQUETE -------------------------------------------------------------
     public function medicamentosPaquetes(Request $request)
     {
         $data = CatalogoBienInsumo::query()
-            ->when($request->nombreProducto, function($q, $value){
+            ->when($request->nombreProducto, function ($q, $value) {
                 $q->where('Nombre', 'like', "%{$value}%")
                     ->orWhere('Codigo', 'like', "%{$value}%");
             })
@@ -273,7 +282,7 @@ class SearchController extends Controller
     public function serviciosPaquetes(Request $request)
     {
         $data = CatalogoServicio::query()
-            ->when($request->nombreProducto, function($q, $value){
+            ->when($request->nombreProducto, function ($q, $value) {
                 $q->where('Nombre', 'like', "%{$value}%")
                     ->orWhere('Codigo', 'like', "%{$value}%");
             })

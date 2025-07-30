@@ -12,7 +12,8 @@
                 &nbsp;Nueva
             </v-btn>
             <v-btn class="ml-2" x-small icon
-                :loading="loadedActiviades"   
+                :loading="loadedActiviades"
+                :disabled="readonly"   
                 @click="getDataAtencion(form?.IdAtencion)">
                 <v-icon color="primary" small>
                     mdi-sync
@@ -38,7 +39,7 @@
                 <template v-slot:[`item.TipoItem`]="{ item, index }" >
                     <input
                         v-model="item.TipoItem"
-                        :readonly="true"
+                        :readMode="true"
                         :class="{
                             'input-cell': true,
                             'input-invalid': form.errors.has(`Actividades.${index}.TipoItem`)
