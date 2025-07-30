@@ -10,8 +10,8 @@
         </v-btn>
       </v-card-title>
 
-      <v-card-text class="mt-3">
-        <span v-html="message"></span><br><br>
+      <v-card-text class="mt-3 pb-0">
+        <!--span v-html="message"></span><br><br-->
         <v-textarea
           v-model="form.Motivo"
           solo
