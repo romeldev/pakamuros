@@ -75,6 +75,10 @@ Route::prefix('emergencia')->middleware('auth')->group(function() {
     Route::delete('/atenciones/{atencion}/historia-emergencia', 'AtencionController@deleteHistoriaEmergencia');
     Route::put('/atenciones/{atencion}/historia-emergencia', 'AtencionController@saveHistoriaEmergencia');
 
+    //HISTORIAL REVERT ALTA
+    Route::get('/atenciones/{atencion}/historial-reversion-alta', 'AtencionController@historyReversionAlta');
+    
+
     //PRE-ALTA
     Route::get('/atenciones/{atencion}/prealta', 'AtencionController@getPreAlta');
     Route::put('/atenciones/{atencion}/prealta', 'AtencionController@savePreAlta');
