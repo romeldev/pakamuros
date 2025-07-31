@@ -20,4 +20,15 @@ class EstadoHojaDevolucion extends ModelSIGH
         'Color' => 'string',
         'Activo' => 'boolean',
     ];
+
+    public function scopeDisplaySelect($builder)
+    {
+        return $builder->orderBy('Descripcion')->get()->transform(function ($item) {
+            return [
+                'value' => $item->IdEstadoDevolucion,
+                'color' => $item->Color,
+                'text'  => $item->Descripcion
+            ];
+        });
+    }
 }

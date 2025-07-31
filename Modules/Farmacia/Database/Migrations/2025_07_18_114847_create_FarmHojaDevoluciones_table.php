@@ -1,10 +1,10 @@
 <?php
 
+use App\Models\Authorization\RolItem;
+use App\Models\Authorization\ListItem;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
-use Modules\Common\Models\ListBarItem;
-use App\Models\Authorization\RolItem;
 
 class CreateFarmHojaDevolucionesTable extends Migration
 {
@@ -30,7 +30,7 @@ class CreateFarmHojaDevolucionesTable extends Migration
             $table->foreign('IdCuenta')->references('IdCuentaAtencion')->on('FacturacionCuentasAtencion');
         });
 
-        ListBarItem::insert([
+        ListItem::insert([
             [
                 'Texto' => 'Hoja Devoluciones',
                 'Clave' => 'FarmHojaDevolucion',
@@ -48,14 +48,14 @@ class CreateFarmHojaDevolucionesTable extends Migration
      */
     public function down()
     {
-        Schema::connection('sigh')->dropIfExists('FarmHojaDevoluciones');
 
-        RolItem::whereHas('listBarItem', function ($query) {
+        RolItem::whereHas('item', function ($query) {
             $query->where('Clave', 'FarmHojaDevolucion');
         })->delete();
-        ListBarItem::where([
+        ListItem::where([
             'IdListGrupo' => 800,
             'Clave' => 'FarmHojaDevolucion',
         ])->delete();
+        Schema::connection('sigh')->dropIfExists('FarmHojaDevoluciones');
     }
 }

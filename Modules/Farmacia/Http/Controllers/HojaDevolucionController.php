@@ -4,11 +4,13 @@ namespace Modules\Farmacia\Http\Controllers;
 
 use App\Classes\MPDFClass;
 use App\Services\TicketGenerator;
+use App\SIGH\Models\Common\Atencion;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Farmacia\Http\Requests\DonacionDeleteRequest;
 use Modules\Farmacia\Http\Requests\DonacionStoreRequest;
+use Modules\Farmacia\Http\Resources\AtencionHojaDevResource;
 use Modules\Farmacia\Http\Resources\Donacion\DonacionResource;
 use Modules\Farmacia\Http\Resources\Donacion\DonacionShowResource;
 use Modules\Farmacia\Models\Donacion;
@@ -121,5 +123,27 @@ class HojaDevolucionController extends Controller
         isset($request->cuentaId) && $query->where('IdCuenta', $request->cuentaId);
 
         return $query;
+    }
+
+    public function atencion(Atencion $atencion)
+    {
+        $atencion->load([
+            'Estado',
+            'Cuenta.Estado',
+            'SisFua',
+            'Origen',
+            'Paciente',
+            'AtencionCe',
+            'TipoServicio',
+            'TipoFinanciamiento',
+            'FuenteFinanciamiento',
+            'MedicoIngreso.Empleado',
+            'DatosAdicionales.EstablecimientoOrigen',
+            'AtencionEmergencia',
+            'ServicioIngreso.PuntoCarga',
+            'EstanciaActual.Servicio',
+        ]);
+
+        return response()->json(AtencionHojaDevResource::make($atencion));
     }
 }

@@ -12,12 +12,6 @@
         :crud="$can(permissions, 'A')"
         @click:create="$emit('click:crud')"
       >
-        <template #crud.append>
-          <v-btn color="warning" small @click="$refs.recepcionarMov.open()">
-            <v-icon left>mdi-plus</v-icon>
-            RECEPCIONAR
-          </v-btn>
-        </template>
         <template #body.append>
           <v-col md="2">
             <v-autocomplete
@@ -166,13 +160,12 @@
 import moment from "moment";
 import { mapState, mapActions } from "vuex";
 export default {
-  components: {
-  },
+  components: {},
   data: () => ({
-    apiUrl: "/farmacia/nota/ingreso",
+    apiUrl: "/farmacia/hoja-devolucion",
     title: "HOJAS DE DEVOLUCIÓN",
     icon: "mdi-clipboard-arrow-down-outline",
-    permissions: "NIF",
+    permissions: "FarmHojaDevolucion",
     form: new Form({
       almacenId: null,
       conceptoId: null,
@@ -213,8 +206,8 @@ export default {
     },
   },
   created() {
-    this.getMaestras();
-    this.getResources();
+    // this.getMaestras();
+    // this.getResources();
   },
   methods: {
     ...mapActions({

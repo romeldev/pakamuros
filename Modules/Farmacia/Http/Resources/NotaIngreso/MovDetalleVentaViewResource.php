@@ -23,6 +23,14 @@ class MovDetalleVentaViewResource extends JsonResource
 
         $cantDevuelta = $devoluciones->sum('CantidadAdevolver');
         return [
+            'Key'                       => implode('-', [
+                $this->MovNumero,
+                $this->DocumentoNumero,
+                $this->idProducto,
+                $this->RegistroSanitario,
+                $this->Lote,
+                $this->FechaVencimiento->format('Y-m-d'),
+            ]),
             'Item'                      => $this->Item,
             'MovNumero'                 => $this->MovNumero,
             'MovTipo'                   => $this->MovTipo,

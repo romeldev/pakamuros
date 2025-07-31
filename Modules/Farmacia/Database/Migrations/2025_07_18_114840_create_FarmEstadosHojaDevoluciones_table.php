@@ -22,11 +22,11 @@ class CreateFarmEstadosHojaDevolucionesTable extends Migration
         });
 
         DB::connection('sigh')->table('FarmEstadosHojaDevoluciones')->insert([
-            ['Descripcion' => 'Pendiente', 'Color' => '#FFC107'],
-            ['Descripcion' => 'Aprobada', 'Color' => '#28A745'],
-            ['Descripcion' => 'Rechazada', 'Color' => '#DC3545'],
-            ['Descripcion' => 'Completada', 'Color' => '#007BFF'],
-            ['Descripcion' => 'Anulada', 'Color' => '#6C757D'],
+            ['Descripcion' => 'Pendiente', 'Color' => '#FFF9C4'],
+            ['Descripcion' => 'Aprobada', 'Color' => '#C8E6C9'],
+            ['Descripcion' => 'Rechazada', 'Color' => '#FFCDD2'],
+            ['Descripcion' => 'Completada', 'Color' => '#BBDEFB'],
+            ['Descripcion' => 'Anulada', 'Color' => '#CFD8DC'],
         ]);
     }
 

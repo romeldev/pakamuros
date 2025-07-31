@@ -1,6 +1,6 @@
 <template>
-  <v-dialog v-model="dialog" scrollable>
-    <v-card>
+  <v-dialog v-model="dialog" fullscreen>
+    <v-card scrollable>
       <v-btn
         elevation="0"
         style="height: 24px; width: 24px"
@@ -18,57 +18,135 @@
       </v-btn>
       <v-card-title class="text-h5">
         {{ title }}
+        <v-col cols="auto">
+          <v-text-field
+            label="N° Cuenta"
+            hide-details="auto"
+            background-color="light-blue lighten-5"
+            dense
+            outlined
+            v-model="form.IdCuenta"
+            :loading="form.busy"
+            @keydown.enter="searchCuenta"
+            :disabled="!isNull(form.IdPaciente)"
+            append-icon="mdi-magnify"
+            :error-messages="form.errors.get('IdCuenta')"
+          >
+            <template #append>
+              <v-icon v-if="isNull(form.IdPaciente)">mdi-magnify</v-icon>
+              <v-btn v-else icon color="error" @click="clear()" tabindex="-1">
+                <v-icon>mdi-close</v-icon>
+              </v-btn>
+            </template>
+          </v-text-field>
+        </v-col>
       </v-card-title>
       <v-card-text>
         <v-row dense class="mt-2">
-          <v-col cols="4">
+          <v-col cols="2">
             <v-text-field
-              label="Año"
+              label="N°Documento"
               hide-details="auto"
               dense
               outlined
-              v-model="form.Year"
-              :loading="form.busy"
-              :error-messages="form.errors.get('Year')"
-            >
-            </v-text-field>
-          </v-col>
-          <v-col cols="4">
-            <v-text-field
-              label="N° Documento"
-              hide-details="auto"
-              dense
-              outlined
+              disabled
               v-model="form.NroDocumento"
               :loading="form.busy"
-              @keydown.enter="search"
-              :disabled="!isNull(form.MovNumero)"
-              append-icon="mdi-magnify"
               :error-messages="form.errors.get('NroDocumento')"
             >
-              <template #append>
-                <v-icon v-if="isNull(form.MovNumero)">mdi-magnify</v-icon>
-                <v-btn v-else icon color="error" @click="clear()" tabindex="-1">
-                  <v-icon>mdi-close</v-icon>
-                </v-btn>
-              </template>
             </v-text-field>
           </v-col>
-          <v-col cols="4">
+          <v-col cols="2">
             <v-text-field
-              label="Fecha Recepción"
+              label="N°Archivo"
+              hide-details="auto"
+              dense
+              outlined
+              disabled
+              v-model="form.NroHistoriaClinica"
+              :loading="form.busy"
+              :error-messages="form.errors.get('NroHistoriaClinica')"
+            >
+            </v-text-field>
+          </v-col>
+          <v-col cols="6">
+            <v-text-field
+              label="Apellidos y Nombres (Paciente)"
+              hide-details="auto"
+              dense
+              outlined
+              disabled
+              v-model="form.Paciente"
+              :loading="form.busy"
+              :error-messages="form.errors.get('Paciente')"
+            >
+            </v-text-field>
+          </v-col>
+          <v-col cols="2">
+            <v-text-field
+              label="N°Cama"
+              hide-details="auto"
+              dense
+              outlined
+              v-model="form.NroCama"
+              :loading="form.busy"
+              :error-messages="form.errors.get('NroCama')"
+            >
+            </v-text-field>
+          </v-col>
+          <v-col cols="3">
+            <v-autocomplete
+              dense
+              outlined
+              :items="meta.Almacenes"
+              label="Origen"
+              v-model="form.IdAlmacenOrigen"
+              hide-details="auto"
+              :error="form.errors.has('IdAlmacenOrigen')"
+              :error-messages="form.errors.get('IdAlmacenOrigen')"
+            ></v-autocomplete>
+          </v-col>
+          <v-col cols="3">
+            <v-autocomplete
+              dense
+              outlined
+              :items="meta.Almacenes"
+              label="Destino"
+              v-model="form.IdAlmacenDestino"
+              hide-details="auto"
+              :error="form.errors.has('IdAlmacenDestino')"
+              :error-messages="form.errors.get('IdAlmacenDestino')"
+            ></v-autocomplete>
+          </v-col>
+          <v-col cols="3">
+            <v-text-field
+              label="Fecha Devolución"
               hide-details="auto"
               type="datetime-local"
               dense
               outlined
-              v-model="form.FechaRecepcion"
+              v-model="form.FechaDevolucion"
               :loading="form.busy"
-              :error-messages="form.errors.get('FechaRecepcion')"
+              :error-messages="form.errors.get('FechaDevolucion')"
             >
             </v-text-field>
           </v-col>
+          <v-col cols="3">
+            <v-select
+              dense
+              outlined
+              :items="meta.Estados"
+              :background-color="estadoColor"
+              label="Estado"
+              v-model="form.IdEstadoDevolucion"
+              hide-details="auto"
+              :error="form.errors.has('IdEstadoDevolucion')"
+              :error-messages="form.errors.get('IdEstadoDevolucion')"
+              disabled
+            ></v-select>
+          </v-col>
         </v-row>
-        <v-row dense>
+        <!-- <v-row dense>
           <v-col cols="6">
             <v-text-field
               label="Origen"
@@ -107,7 +185,7 @@
             >
             </v-data-table>
           </v-col>
-        </v-row>
+        </v-row> -->
       </v-card-text>
       <v-card-actions>
         <v-spacer></v-spacer>
@@ -120,27 +198,41 @@
           Recepcionar
         </v-btn>
       </v-card-actions>
+      <VentaDetallesPorCuenta
+        ref="VentaDetallesPorCuenta"
+        @click:select="handleVentaDetail"
+      />
     </v-card>
   </v-dialog>
 </template>
 
 <script>
 import moment from "moment";
+import VentaDetallesPorCuenta from "./VentaDetallesPorCuenta.vue";
 export default {
+  components: {
+    VentaDetallesPorCuenta,
+  },
   data: () => ({
     dialog: false,
-    title: "HOJA DE DEVOLUCIÓN",
-    api: "/farmacia/devolucion",
+    title: "FORMULARIO HOJA DE DEVOLUCIÓN",
+    api: "/farmacia/hoja-devolucion",
     form: new Form({
-      MovNumero: null,
-      Year: new Date().getFullYear(),
+      IdEstadoDevolucion: 1,
+      IdAlmacenOrigen: null,
+      IdAlmacenDestino: null,
+      FechaDevolucion: moment().format("YYYY-MM-DD HH:mm"),
+      IdCuenta: null,
+      IdPaciente: null,
+      Paciente: null,
       NroDocumento: null,
-      //
-      AlmacenOrigen: null,
-      AlmacenDestino: null,
-      FechaRecepcion: moment().format("YYYY-MM-DD HH:mm"),
+      NroHistoriaClinica: null,
+      NroCama: null,
       Detalles: [],
     }),
+    meta: {
+      Estados: [],
+    },
     headers: [
       { text: "Codigo", value: "Codigo" },
       { text: "Producto", value: "Nombre" },
@@ -153,8 +245,20 @@ export default {
       { text: "Total", value: "Total" },
     ],
   }),
+  computed: {
+    estadoColor() {
+      return (
+        this.meta.Estados.find(
+          (estado) => estado.value === this.form.IdEstadoDevolucion
+        )?.color || ""
+      );
+    },
+  },
+  mounted() {
+    this.fetchResources();
+  },
   methods: {
-    open() {
+    openForm() {
       this.dialog = true;
     },
     close() {
@@ -184,6 +288,34 @@ export default {
         this.$toast2("error", error);
       }
     },
+    async searchCuenta() {
+      try {
+        if (!this.form.IdCuenta) {
+          this.$toast2("warning", "Ingrese un número de cuenta");
+          return;
+        }
+        let url = `${this.api}/cuenta/${this.form.IdCuenta}`;
+        let { data } = await this.form.get(url);
+        this.form.IdPaciente = data.Paciente.IdPaciente;
+        this.form.Paciente = data.Paciente.ApellidosNombres;
+        this.form.NroDocumento = data.Paciente.NroDocumento;
+        this.form.NroHistoriaClinica = data.Paciente.NroHistoriaClinica;
+        this.$refs.VentaDetallesPorCuenta.open(this.form.IdCuenta);
+      } catch (error) {
+        this.$toast2("error", error);
+      }
+    },
+    async fetchResources() {
+      try {
+        let { data } = await this.$fetchCommon(
+          "/farmacia/common",
+          "HojaDevolucionMeta"
+        );
+        this.meta = data || {};
+      } catch (error) {
+        this.$toast2("error", error);
+      }
+    },
     async save() {
       try {
         let { data } = await this.form.post(this.api);
@@ -194,6 +326,9 @@ export default {
         this.$toast2("error", error);
       }
     },
+    handleVentaDetail(item){
+        console.log("Venta Detail Selected:", item);
+    }
   },
 };
 </script>
