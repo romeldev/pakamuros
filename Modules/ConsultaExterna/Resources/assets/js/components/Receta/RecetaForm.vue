@@ -54,7 +54,7 @@
                                 </tr>
                             </thead>
                             <tbody style="background-color: #f3faff;">
-                                <tr v-for="(item, index) in form.Detalles.filter(x => x.TipoProducto==0)" :key="`med-${index}`">
+                                <tr v-for="(item, index) in form.Detalles.filter(x => x.TipoProducto==0)" :key="`med-${index}`" :style="item.EsControlado ? 'background-color: #faebd7;' : ''">
                                     <!-- DIAGNOSTICO -->
                                     <td>
                                         <select
@@ -319,7 +319,7 @@
                 </v-btn>
                 <v-spacer></v-spacer>
                 <v-btn color="primary"
-                    @click="onSubmit()"
+                    @click="validar()"
                     :loading="saving"
                     v-if="action=='create'"
                 >Crear</v-btn>
@@ -435,6 +435,11 @@ export default {
         readonly(){
             return ['delete', 'show'].includes(this.action)
         },
+
+        recetaControlada(){
+            const items =  this.form.Detalles.filter(item => item.EsControlado)
+            return items.length
+        }
     },
 
     methods: {
@@ -558,7 +563,8 @@ export default {
                         IdDiagnostico,
                         item.SaldoFarm,
                         7, // cada 24 horas
-                        item.TipoProducto
+                        item.TipoProducto,
+                        item.EsControlado,
                     )
                     this.$toast('info', `Item ${item.Nombre} agregado!`)
 
@@ -573,7 +579,7 @@ export default {
             window.open(url, '_blank')
         },
 
-        addItem(IdProducto, Nombre, Precio, Cantidad, IdDiagnostico=null, Saldo=0, IdFrecuencia=null, TipoProducto){
+        addItem(IdProducto, Nombre, Precio, Cantidad, IdDiagnostico=null, Saldo=0, IdFrecuencia=null, TipoProducto, EsControlado=false){
 
             const frecuencia = IdFrecuencia? this.meta.frecuencias.find(x => x.IdFrecuencia == IdFrecuencia): null
 
@@ -595,6 +601,7 @@ export default {
                 UnidadMedida: null,
                 DuracionTratamiento: null,
                 TipoProducto: TipoProducto,
+                EsControlado: EsControlado
             }
             this.form.Detalles.push(med)
         },
@@ -624,6 +631,21 @@ export default {
             this.dialog = false
             this.action = null
             this.index = null
+        },
+
+        async validar(){
+            if(this.recetaControlada > 0){
+                const message = `La receta generará ${this.recetaControlada} receta${this.recetaControlada> 1 ? 's' : ''} especial${this.recetaControlada> 1 ? 'es' : ''}`
+                this.$store.dispatch("DIALOG_CONFIRM", {
+                    title: "Receta Especial",
+                    message: message,
+                    callback: () => {
+                        this.submit()
+                    },
+                });
+                return
+            }
+            await this.submit()
         },
 
         async onSubmit() {
