@@ -35,4 +35,14 @@ class ServicioTua extends ModelBase
         return true;
     }
 
+    // metodo para retornar value + text para metadata
+    public function scopeDisplaySelect($builder)
+    {
+        return $builder->get()->transform(function ($item){
+            return [
+                'value' => $item->IdServicio,
+                'text' => $item->Nombre,
+            ];
+        });
+    }
 }

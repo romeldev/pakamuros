@@ -51,6 +51,22 @@
                   <v-text-field dense outlined type="text" :label="'Hora Fin'" v-model="form.HoraFin" hide-details="auto" :readonly="readonly"
                   :error-messages="form.errors.get('HoraFin')" :error="form.errors.has('HoraFin')" ></v-text-field>
                 </v-col>
+                <v-col>
+                  <!-- campo actividades -->
+                  <v-autocomplete dense outlined
+                    :items="meta.actividadesOptions"
+                    label="Actividades"
+                    v-model="form.IdActividad"
+                    hide-details="auto"
+                    :loading="loadingMeta"
+                    :error="form.errors.has('IdActividad')"
+                    :error-messages="form.errors.get('IdActividad')"
+                    :readonly="readonly"
+                    :clearable="clearable"
+                    >
+                  </v-autocomplete>
+                </v-col>
+                
             </v-row>
 
           </v-col>
@@ -102,11 +118,13 @@ export default {
         IdTipoServicio: null,
 
         Fechas: [],
+        IdActividad: null, //id para actividades
       }),
       meta: {
         medicoOptions: [],
         consultorioOptions: [],
         turnoOptions: [],
+        actividadesOptions: [],
       },
       loadingMeta: false,
       loadedMeta: false,
