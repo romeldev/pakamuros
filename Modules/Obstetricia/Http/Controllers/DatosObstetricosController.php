@@ -59,11 +59,6 @@ class DatosObstetricosController extends Controller
             ], 500);
         }
     }
-    // public function obtenerDatosObstetricos($idAtencion)
-    // {
-    //     $datos = DatoObstetrico::where('IdAtencion', $idAtencion)->first();
-    //     return response()->json($datos);
-    // }
     public function obtenerDatosObstetricos($idAtencion)
     {
         $datos = DatoObstetrico::with('condicionMaterna', 'paciente')  // Carga la relación

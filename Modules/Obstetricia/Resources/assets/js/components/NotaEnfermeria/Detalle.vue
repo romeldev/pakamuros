@@ -883,10 +883,10 @@ export default {
         },
         async saveAnamnesis() {
             // Validación obligatoria de la condición materna
-            // if (!this.form.IdCondicionMaterna) {
-            //     this.$toast('error', 'Debe seleccionar una condición materna antes de guardar.')
-            //     return;
-            // }
+            if (!this.form.IdCondicionMaterna) {
+                this.$toast('error', 'Debe seleccionar una condición materna antes de guardar.')
+                return;
+            }
             const data = {
                 IdAnamnesis: this.form.IdAnamnesis ?? null,
                 IdCondicionMaterna: this.form.IdCondicionMaterna,

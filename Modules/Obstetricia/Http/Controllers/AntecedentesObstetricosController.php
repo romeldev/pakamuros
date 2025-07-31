@@ -79,6 +79,9 @@ class AntecedentesObstetricosController extends Controller
             $datosFisiologicos->MetodosAnticonceptivos = $request->MetodosAnticonceptivos;;
             $datosFisiologicos->VacunaAntitetanica = $request->VacunaAntitetanica;;
             $datosFisiologicos->Papanicolau = $request->Papanicolau;
+            $datosFisiologicos->AtencionPreNatal = $request->AtencionPreNatal;
+            $datosFisiologicos->EstablecimientoAtencionAPN = $request->EstablecimientoAtencionAPN;
+            $datosFisiologicos->ManipEmpirica = $request->ManipEmpirica;
             $datosFisiologicos->FechaRegistro = now(); // ← usa la fecha actual si no viene del request
             $datosFisiologicos->IdResponsable = $request->IdResponsable;
             $datosFisiologicos->save();
@@ -141,38 +144,6 @@ class AntecedentesObstetricosController extends Controller
         }
     }
 
-    // public function obtenerDatosPatologicos($idAtencion)
-    // {
-    //     // Buscar datos patológicos
-    //     $datosPatologicos = ObsPatologico::where('IdAtencion', $idAtencion)->first();
-    //     // Buscar datos fisiológicos
-    //     $datosFisiologicos = ObsFisiologico::where('IdAtencion', $idAtencion)->first();
-    //     return response()->json([
-    //         'patologicos' => $datosPatologicos,
-    //         'fisiologicos' => $datosFisiologicos
-    //     ]);
-    // }
-    // public function obtenerDatosPatologicos($idAtencion)
-    // {
-    //     // Buscar datos patológicos
-    //     $datosPatologicos = ObsPatologico::where('IdAtencion', $idAtencion)->first();
-    //     // Buscar datos fisiológicos
-    //     $datosFisiologicos = ObsFisiologico::where('IdAtencion', $idAtencion)->first();
-    //     // Obtener el IdPaciente desde cualquiera de los dos modelos (si existe)
-    //     $idPaciente = $datosPatologicos->IdPaciente ?? $datosFisiologicos->IdPaciente ?? null;
-
-    //     // Buscar datos generales del paciente si se pudo obtener IdPaciente
-    //     $datosGenerales = null;
-    //     if ($idPaciente) {
-    //         $datosGenerales = ObsDatosGeneralesPaciente::where('IdPaciente', $idPaciente)->first();
-    //     }
-
-    //     return response()->json([
-    //         'patologicos' => $datosPatologicos,
-    //         'fisiologicos' => $datosFisiologicos,
-    //         'generales'    => $datosGenerales
-    //     ]);
-    // }
     public function obtenerDatosPatologicos($idAtencion,  $idPaciente)
     {
         // Buscar datos patológicos

@@ -55,6 +55,7 @@ class NotaEnfermeria extends ModelBase
     {
         return $this->belongsTo(Servicio::class, 'IdServicio', 'IdServicio');
     }
+ 
     public function ultimaEstancia()
     {
         return $this->hasOne(Estancia::class, 'IdAtencion', 'IdAtencion')->latest('Secuencia');
@@ -114,7 +115,7 @@ class NotaEnfermeria extends ModelBase
     {
         return $this->hasMany(NotaDiagnostico::class, 'IdNota', 'IdNota');
     }
-        public function empleados()
+    public function empleados()
     {
         return $this->hasOne(EntitiesEmpleado::class, 'IdEmpleado', 'IdResponsable');
     }
@@ -122,55 +123,85 @@ class NotaEnfermeria extends ModelBase
 
 
 
+    // public function saveData($request)
+    // {
+    //     $atencion = Estancia::where('IdAtencion', $request->IdAtencion)
+    //         ->orderBy('Secuencia', 'desc')
+    //         ->first();
+
+    //     if (!$atencion) {
+    //         throw new \Exception("No se encontró el registro de estancia para la atención proporcionada", 1);
+    //     }
+    //     $idServicio = $atencion->IdServicio;
+    //     $secuencia = $atencion->Secuencia;
+    //     //   Obtener el último registro de enf_signos_vitales para el IdAtencion dado
+    //     $signoVital = SignoVital::where('IdAtencion', $request->IdAtencion)
+    //         ->orderBy('IdSignoVital', 'desc')
+    //         ->first();
+    //     $idSignoVital = isset($signoVital) ? $signoVital->IdSignoVital : null;
+    //     date_default_timezone_set('America/Lima');
+    //     $fechahoraapertura =  $request->FechaApertura . ' ' . $request->HoraApertura;
+    //     $nota = new NotaEnfermeria();
+    //     $nota->IdAtencion = $request->IdAtencion;
+    //     $nota->IdServicio = $idServicio;
+    //     $nota->SecEstancia = $secuencia;
+    //     $nota->IdSignoVital = $idSignoVital;
+    //     $nota->IdResponsable = auth()->id();
+    //     $nota->FechaApertura = $fechahoraapertura ? Carbon::create($fechahoraapertura) : null;
+    //     $nota->Observacion = $request->Observacion;
+    //     $nota->IdMedico = $request->IdMedico;
+    //     $nota->Estado = 0;
+    //     $nota->save();
+    //     return $nota;
+    // }
     public function saveData($request)
     {
-
-        $atencion = Estancia::where('IdAtencion', $request->IdAtencion)
-            ->orderBy('Secuencia', 'desc')
+        // Obtener todas las estancias relacionadas con la atención, ordenadas por FechaHoraOcupacion descendente
+        $atencion = Atencion::with('estancias')
+            ->where('IdAtencion', $request->IdAtencion)
             ->first();
-
-        if (!$atencion) {
-            throw new \Exception("No se encontró el registro de estancia para la atención proporcionada", 1);
+        if (!$atencion || !$atencion->estancias || $atencion->estancias->isEmpty()) {
+            throw new \Exception("No se encontró ninguna estancia para la atención proporcionada", 1);
         }
-        $idServicio = $atencion->IdServicio;
-        $secuencia = $atencion->Secuencia;
-        //   Obtener el último registro de enf_signos_vitales para el IdAtencion dado
+        // Ordenar en PHP por FechaHoraOcupacion (ya que está en la relación 'estancias')
+        $ultimaEstancia = $atencion->estancias
+            ->sortByDesc('FechaHoraOcupacion')
+            ->firstWhere('LlegoAlServicio', 1);
+
+        if (!$ultimaEstancia) {
+            throw new \Exception("No se encontró ninguna estancia con llegada al servicio (LlegoAlServicio = 1)", 1);
+        }
+        $idServicio = $ultimaEstancia->IdServicio;
+        $secuencia = $ultimaEstancia->Secuencia;
+        // Obtener el último registro de signos vitales
         $signoVital = SignoVital::where('IdAtencion', $request->IdAtencion)
             ->orderBy('IdSignoVital', 'desc')
             ->first();
-        // if (!$signoVital) {
-        //     throw new \Exception("No se encontró el registro de signos vitales para la atención proporcionada", 1);
-        // }
-        $idSignoVital = isset($signoVital) ? $signoVital->IdSignoVital : null;
-
+        $idSignoVital = $signoVital ? $signoVital->IdSignoVital : null;
         date_default_timezone_set('America/Lima');
         $fechahoraapertura =  $request->FechaApertura . ' ' . $request->HoraApertura;
-
-        // Crear una nueva instancia de EnfNotas y asignar los valores
         $nota = new NotaEnfermeria();
         $nota->IdAtencion = $request->IdAtencion;
         $nota->IdServicio = $idServicio;
-        // $nota->IdServicio = $request->IdServicio;
         $nota->SecEstancia = $secuencia;
         $nota->IdSignoVital = $idSignoVital;
         $nota->IdResponsable = auth()->id();
-        // $nota->FechaApertura = $fechahoraapertura;
-        // $nota->FechaApertura = $fechahoraapertura ? Carbon::create($fechahoraapertura)->format('d/m/Y H:i:s') : null;
         $nota->FechaApertura = $fechahoraapertura ? Carbon::create($fechahoraapertura) : null;
-        // $nota->DatosSubjetivos = $request->DatosSubjetivos;
-        // $nota->DatosObjetivos = $request->DatosObjetivos;
         $nota->Observacion = $request->Observacion;
         $nota->IdMedico = $request->IdMedico;
         $nota->Estado = 0;
-        // Guardar la nueva nota en la base de datos
         $nota->save();
-        // Devolver la respuesta
         return $nota;
     }
+
 
 
     public function deleteData()
     {
         return $this->delete();
+    }
+    public function getFechaHoraIngresoAttribute()
+    {
+        return $this->FechaApertura ? $this->FechaApertura->format('d/m/Y H:i') : null;
     }
 }

@@ -3,6 +3,7 @@
 namespace App\SIGH\Models\Common;
 
 use Carbon\Carbon;
+use Modules\Obstetricia\Models\ObsPatologico;
 use NumberFormatter;
 use App\Models\ModelSIGH;
 use Modules\Firma\Models\Doc;
@@ -14,12 +15,14 @@ use App\SIGH\Models\Maestra\Gravedad;
 use App\SIGH\Models\Maestra\TipoAlta;
 use Modules\Emergencia\Models\Triaje;
 use Modules\His\Models\OtraActividad;
+use Modules\Refcon\Models\Referencia;
 use App\SIGH\Models\Enfermeria\Visita;
 use Modules\Caja\Models\FactOrdenBien;
 use Modules\SISPRO\Models\FuaAtencion;
 use App\SIGH\Models\SIS\SISFuaAtencion;
 use Modules\Common\Models\AtencionFile;
 use Modules\Laboratorio\Models\v1\Area;
+use Modules\Topico\Models\MotivoTopico;
 use Modules\Common\Models\Interconsulta;
 use Modules\Epidemio\Models\EpiPaciente;
 use Modules\Laboratorio\Models\v1\Orden;
@@ -29,6 +32,7 @@ use Modules\Enfermeria\Models\SignoVital;
 use Modules\Farmacia\Models\FarmPreVenta;
 use Modules\Laboratorio\Models\v1\Examen;
 use Modules\Laboratorio\Models\v1\Prueba;
+use Modules\Reporte\Traits\ReporteTopico;
 use App\SIGH\Models\Maestra\CondicionAlta;
 use App\SIGH\Models\Facturacion\PuntoCarga;
 use App\SIGH\Models\Maestra\EstadoAtencion;
@@ -37,14 +41,18 @@ use App\SIGH\Models\Maestra\TipoReferencia;
 use Modules\Refcon\Models\Contrareferencia;
 use App\SIGH\Models\Maestra\ClasificacionDx;
 use App\SIGH\Models\Maestra\DestinoAtencion;
+use App\SIGH\Models\Maestra\Establecimiento;
 use App\SIGH\Models\ConsultaExterna\TriajeCe;
 use App\SIGH\Models\Facturacion\ServicioPago;
+use Modules\Enfermeria\Models\EscalaAtencion;
 use Modules\Enfermeria\Models\NotaEnfermeria;
-use Modules\Obstetricia\Models\NotaEnfermeria as NotaObstetricia;
 use Modules\Reporte\Traits\ReporteHistoriaCe;
 use App\SIGH\Models\Facturacion\OrdenServicio;
 use App\SIGH\Models\Maestra\EstadoFacturacion;
+use Modules\AnatoPatologia\Models\Solicitudes;
 use Modules\Emergencia\Models\EvolucionActual;
+use Modules\Obstetricia\Models\DatoObstetrico;
+use Modules\Obstetricia\Models\ObsFisiologico;
 use App\SIGH\Models\ConsultaExterna\AtencionCe;
 use Modules\Rehabilitacion\Models\OrdenTerapia;
 use App\SIGH\Models\Facturacion\CatalogoServicio;
@@ -56,25 +64,20 @@ use Modules\Laboratorio\Models\v1\ExamenPlantilla;
 use Modules\ConsultaExterna\Models\AtencionMaterna;
 use Modules\SISPRO\Models\Maestra\CondicionMaterna;
 use Modules\ArchivoClinico\Models\SolicitudHistoria;
+use Modules\Refcon\Models\RecibirReferenciaPaciente;
+use Modules\Common\Models\Empleado as ModelsEmpleado;
 use App\SIGH\Models\Facturacion\ServicioFinanciamiento;
-use App\SIGH\Models\Maestra\Establecimiento;
 use Modules\ConsultaExterna\Models\AdmisionDiagnostico;
 use Modules\Refcon\Models\Solicitud as SolicitudRefcon;
 use Awobaz\Compoships\Database\Eloquent\Relations\HasOne;
 use Modules\ConsultaExterna\Models\AdmisionProcedimiento;
 use Modules\ConsultaExterna\Models\AtencionProcedimiento;
 use Modules\Odonto\Models\Evaluacion as OdontoEvaluacion;
+// use Modules\Topico\Models\DiagnosticoTopico;
 use Awobaz\Compoships\Database\Eloquent\Relations\HasMany;
 use Awobaz\Compoships\Database\Eloquent\Relations\BelongsTo;
-use Modules\AnatoPatologia\Models\Solicitudes;
+use Modules\Obstetricia\Models\NotaEnfermeria as NotaObstetricia;
 use Modules\CentroQuirurgico\Models\Programacion as ProgramacionCqx;
-use Modules\Enfermeria\Models\EscalaAtencion;
-use Modules\Refcon\Models\RecibirReferenciaPaciente;
-use Modules\Refcon\Models\Referencia;
-use Modules\Reporte\Traits\ReporteTopico;
-// use Modules\Topico\Models\DiagnosticoTopico;
-use Modules\Topico\Models\MotivoTopico;
-use Modules\Common\Models\Empleado as ModelsEmpleado;
 
 class Atencion extends ModelSIGH
 {
@@ -263,9 +266,21 @@ class Atencion extends ModelSIGH
     {
         return $this->belongsTo(Orden::class, 'id_atencion', 'IdAtencion');
     }
-      public function responsable()
+    public function responsable()
     {
         return $this->belongsTo(ModelsEmpleado::class, 'IdUsuario', 'IdEmpleado')->withDefault();
+    }
+    public function datosObstetricos()
+    {
+        return $this->belongsTo(DatoObstetrico::class, 'IdAtencion', 'IdAtencion');
+    }
+    public function datosFisiologicos()
+    {
+        return $this->belongsTo(ObsFisiologico::class, 'IdAtencion', 'IdAtencion');
+    }
+    public function datosPatologicos()
+    {
+        return $this->belongsTo(ObsPatologico::class, 'IdAtencion', 'IdAtencion');
     }
 
 
@@ -677,7 +692,7 @@ class Atencion extends ModelSIGH
     {
         return $this->hasMany(NotaEnfermeria::class, 'IdAtencion', 'IdAtencion');
     }
-      public function notaObstetrica()
+    public function notaObstetrica()
     {
         return $this->hasMany(NotaObstetricia::class, 'IdAtencion', 'IdAtencion');
     }
@@ -1041,7 +1056,7 @@ class Atencion extends ModelSIGH
         return $this->hasOne(AtencionEmerHosp::class, 'IdcuentaatencionE', 'IdCuentaAtencion')
             ->orWhere('IdcuentaatencionH', $this->IdCuentaAtencion);
     }
-    
+
     public function recibirReferenciaPaciente()
     {
         return $this->hasOne(RecibirReferenciaPaciente::class, 'IdAtencion', 'IdAtencion');
@@ -1837,14 +1852,15 @@ class Atencion extends ModelSIGH
         return $puntoCarga;
     }
 
-    public function buildTramaRecibirCita(){
+    public function buildTramaRecibirCita()
+    {
 
         $empleado = Empleado::find(userId());
         $ipressOrigen = Establecimiento::where('Codigo', param('DATOS_GENERALES.CODIGO'))->first();
         $empleadoMedico = $this->MedicoIngreso->Empleado;
-        
+
         $trama = [
-            'codUnicoDestino' => ltrim($ipressOrigen? $ipressOrigen->CodigoSusalud : null,'0'),
+            'codUnicoDestino' => ltrim($ipressOrigen ? $ipressOrigen->CodigoSusalud : null, '0'),
             'idReferencia' => $this->DatosAdicionales->IdReferenciaOrigen,
             'datosCita' => [
                 'consultorio' => $this->ServicioIngreso->Nombre,
@@ -1852,24 +1868,24 @@ class Atencion extends ModelSIGH
                 'hora' =>  Carbon::parse($this->HoraIngreso)->format('H:i:s'),
                 'turno' => $this->HoraIngreso <= '13:59' ? 'M' : 'T'
             ],
-            'datosMedico' =>[
+            'datosMedico' => [
                 'nombres' => $empleadoMedico->Nombres,
                 'apellidoMaterno' => $empleadoMedico->ApellidoMaterno,
                 'apellidoPaterno' => $empleadoMedico->ApellidoPaterno,
                 'fechaNacimiento' => $empleadoMedico->FechaNacimiento->format('Ymd'),
                 'nroDocumento' => $empleadoMedico->NroDocumento,
-                'sexo' => $empleadoMedico->IdTipoSexo==1? 'M': ($empleadoMedico->IdTipoSexo==2? 'F': null),
+                'sexo' => $empleadoMedico->IdTipoSexo == 1 ? 'M' : ($empleadoMedico->IdTipoSexo == 2 ? 'F' : null),
                 'tipoDocumento' => $empleadoMedico->TipoDocumento->CodigoRefcon,
                 'idcolegio' => $empleadoMedico->TipoEmpleado->ProfesionRefcon->CodigoColegio,
                 'idprofesion' => $empleadoMedico->TipoEmpleado->ProfesionRefcon->Codigo,
             ],
-            'personalRegistra' =>[
+            'personalRegistra' => [
                 'nombres' => $empleado->Nombres,
                 'apellidoMaterno' => $empleado->ApellidoMaterno,
                 'apellidoPaterno' => $empleado->ApellidoPaterno,
                 'fechaNacimiento' => $empleado->FechaNacimiento->format('Ymd'),
                 'nroDocumento' => $empleado->NroDocumento,
-                'sexo' => $empleado->IdTipoSexo==1? 'M': ($empleado->IdTipoSexo==2? 'F': null),
+                'sexo' => $empleado->IdTipoSexo == 1 ? 'M' : ($empleado->IdTipoSexo == 2 ? 'F' : null),
                 'tipoDocumento' => $empleado->TipoDocumento->CodigoRefcon,
                 'idcolegio' => $empleado->TipoEmpleado->ProfesionRefcon->CodigoColegio,
                 'idprofesion' => $empleado->TipoEmpleado->ProfesionRefcon->Codigo,

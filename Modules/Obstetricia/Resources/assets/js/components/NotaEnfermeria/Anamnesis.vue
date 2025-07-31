@@ -341,8 +341,6 @@ export default {
             default: () => ({})
         }
     },
-
-
     data() {
         return {
             icon: 'notranslate mdi mdi-clipboard-edit-outline theme--light',
@@ -429,30 +427,13 @@ export default {
             this.form.Gestante.FechaUltimaMenstruacion = values.fum
         },
 
-        // async onSave() {
-
-
-        //     let data = this.form
-        //     axios.post(`/obstetricia/saveanamnesis`, data)
-        //         .then(response => {
-        //             console.log('responseresponseresponse===>', response);
-
-        //             this.close()
-        //         })
-        //         .catch(error => {
-        //             console.error('Error al eliminar detalle:', error);
-        //         });
-
-        // },
         async onSave() {
             let data = this.form;
-            console.log('📦 Data que se enviará al backend:', data);
+          //  console.log('📦 Data que se enviará al backend:', data);
             try {
                 const response = await axios.post('/obstetricia/saveanamnesis', data);
-
                 // Suponiendo que el backend retorna response.data.idnota
                 const idnota = response.data.idnota;
-
                 // Emitir al padre con el nuevo ID
                 this.$emit('submited', {
                     action: 'edit',
@@ -461,10 +442,8 @@ export default {
                         IdNota: idnota // importante: actualizar el ID
                     }
                 });
-
                 this.$toast('success', 'Datos guardados correctamente.');
                 this.close();
-
             } catch (error) {
                 this.$toast.error('Hubo un error al guardar los datos.');
                 console.error(error);
@@ -487,19 +466,6 @@ export default {
         this.form.IdNota = this.IdNota || '';
     },
 
-    // watch: {
-    //     selectedTab(newVal) {
-    //         if (newVal === 'GESTANTE') {
-    //             this.tab = 0;
-    //         } else if (newVal === 'PACIENTE PUERPERA Y/O POST OPERADA') {
-    //             this.tab = 1;
-    //         } else if (newVal === 'PACIENTE NO GESTANTE') {
-    //             this.tab = 2;
-    //         }
-    //         this.form.condicionMaterna = this.tab;
-
-    //     }
-    // }
     watch: {
         selectedTab(newVal) {
             if (newVal === 'GESTANTE') {

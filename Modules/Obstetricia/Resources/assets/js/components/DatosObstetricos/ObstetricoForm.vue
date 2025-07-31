@@ -83,10 +83,16 @@
                                                         v-model="form.NroCesareas" placeholder="000/000"
                                                         hide-details="auto" clearable />
                                                 </v-col>
-                                                <v-col cols="12">
+                                                <v-col cols="12" sm="6">
                                                     <v-text-field dense outlined type="date"
                                                         v-model="form.FechaUltimaParto" label="Fecha Última Parto:"
                                                         hide-details="auto" clearable></v-text-field>
+                                                </v-col>
+                                                <v-col cols="12" sm="6">
+                                                    <v-textarea dense outlined rows="2" label="Datos Obstétricos:"
+                                                        hide-details="auto"
+                                                        v-model="form.AntecedentesObstetricosImportantes"
+                                                        clearable></v-textarea>
                                                 </v-col>
                                             </v-row>
                                         </v-col>
@@ -117,18 +123,12 @@
                                 </template>
                             </v-card-actions>
                         </v-col>
-
                     </v-row>
                 </v-card-text>
-
-
-
-
             </v-card>
         </v-dialog>
     </div>
 </template>
-
 <script>
 
 import CalcGestacional from '../../../../../../ConsultaExterna/Resources/assets/js/components/Consulta/CalcGestacional.vue'
@@ -178,7 +178,7 @@ export default {
             meta: {
                 condicionMaterna: [],
             },
-              ingreso: {},
+            ingreso: {},
 
             loadingMeta: false,
             loadedMeta: false,
@@ -216,7 +216,7 @@ export default {
         async saveDatosObstetricos() {
             // Validación obligatoria de la condición materna
             if (!this.form.IdCondicionMaterna) {
-               this.$toast('error', 'Debe seleccionar una condición materna antes de guardar.')
+                this.$toast('error', 'Debe seleccionar una condición materna antes de guardar.')
                 return;
             }
             const data = {

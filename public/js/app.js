@@ -242080,16 +242080,9 @@ function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t =
 function _defineProperty(obj, key, value) { key = _toPropertyKey(key); if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 function _toPropertyKey(arg) { var key = _toPrimitive(arg, "string"); return _typeof(key) === "symbol" ? key : String(key); }
 function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint || "default"); if (_typeof(res) !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (hint === "string" ? String : Number)(input); }
-// import PacienteUbigeo from './PacienteUbigeo.vue'
-// import PacienteTutor from './PacienteTutor.vue'
-// import PacienteCondicionMaterna from './PacienteCondicionMaterna.vue'
 
 /* harmony default export */ __webpack_exports__["default"] = ({
-  components: {
-    // PacienteUbigeo,
-    // PacienteTutor,
-    // PacienteCondicionMaterna
-  },
+  components: {},
   data: function data() {
     return {
       icon: 'mdi-folder-account-outline',
@@ -242135,6 +242128,9 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         EstablecimientoAtencionAPN: null,
         ManipEmpirica: null,
         IdFisiologico: null,
+        // IdDatoObstetrico: null,
+        // AntecedentesObstetricosImportantes: null,
+
         IdGradoInstruccionPaciente: null,
         IdGradoInstruccionPareja: null,
         IdTipoOcupacionPaciente: null,
@@ -242159,22 +242155,6 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       updatingReniec: false
     };
   },
-  // watch: {
-  //     'form.FechaNacimiento': {
-  //         immediate: true,
-  //         handler(value) {
-  //             this.calEdad(value)
-  //         }
-  //     },
-  //     'form.TieneTelefono':{
-  //         handler(value){
-  //             if (!value) {
-  //                 this.form.Telefono = null
-  //             }
-  //         }
-  //     }
-  // },
-
   computed: _objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])({
     atencion: function atencion(state) {
       return state.obstetricia.atencion;
@@ -242199,6 +242179,9 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               if (tipo == 'generales') {
                 _this.saveDatosGenerales();
               }
+              // if (tipo == 'obstetricos') {
+              //     this.saveDatosObstetricos();
+              // }
             case 3:
             case "end":
               return _context.stop();
@@ -242257,35 +242240,6 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         }, _callee2, null, [[1, 10]]);
       }))();
     },
-    // async saveDatosGenerales() {
-    //     const data = {
-    //         IdDatoGeneralPaciente: this.form.IdDatoGeneralPaciente ?? null,
-    //         IdGradoInstruccionPaciente: this.form.IdGradoInstruccionPaciente,
-    //         IdGradoInstruccionPareja: this.form.IdGradoInstruccionPareja,
-    //         IdTipoOcupacionPaciente: this.form.IdTipoOcupacionPaciente,
-    //         IdTipoOcupacionPareja: this.form.IdTipoOcupacionPareja,
-    //         EdadPareja: this.form.EdadPareja,
-    //         DatosFamiliares: this.form.DatosFamiliares,
-    //         DatosEconomicos: this.form.DatosEconomicos,
-    //         IdPaciente: this.atencion.paciente.IdPaciente,
-    //     };
-    //     try {
-    //         const response = await axios.post('/obstetricia/guardar-datosGenerales', data);
-    //         // Actualiza el formulario con el IdPatologico recibido
-    //         this.form.IdDatoGeneralPaciente = response.data.IdDatoGeneralPaciente;
-    //         this.$emit('submited', {
-    //             action: 'edit',
-    //             item: {
-    //                 ...this.form,
-    //             }
-    //         });
-    //         this.$toast('success', 'Datos guardados correctamente.');
-    //         // this.close();
-    //     } catch (error) {
-    //         this.$toast.error('Hubo un error al guardar los datos');
-    //         console.error(error);
-    //     }
-    // },
     saveDatosGenerales: function saveDatosGenerales() {
       var _this3 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee3() {
@@ -242363,6 +242317,9 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                 URelacionSexual: _this4.form.URelacionSexual,
                 MetodosAnticonceptivos: _this4.form.MetodosAnticonceptivos,
                 VacunaAntitetanica: _this4.form.VacunaAntitetanica,
+                AtencionPreNatal: _this4.form.AtencionPreNatal,
+                EstablecimientoAtencionAPN: _this4.form.EstablecimientoAtencionAPN,
+                ManipEmpirica: _this4.form.ManipEmpirica,
                 Papanicolau: _this4.form.Papanicolau,
                 IdAtencion: _this4.atencion.IdAtencion,
                 IdPaciente: _this4.atencion.paciente.IdPaciente
@@ -242394,40 +242351,6 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         }, _callee4, null, [[1, 10]]);
       }))();
     },
-    // async open() {
-    //     try {
-    //         console.log('🔍 open() ejecutado');
-    //         this.form.clear();
-    //         this.form.reset();
-    //         this.dialog = true;
-    //         !this.loadedMeta && this.getMeta()
-    //         const idAtencion = this.atencion?.IdAtencion;
-    //         const idPaciente = this.atencion?.paciente?.IdPaciente;
-    //         this.ingreso = this.atencion?.paciente || null;
-    //         if (idAtencion) {
-    //             const response = await axios.get(`/obstetricia/obtener-datos/${idAtencion}`);
-    //             const datosPatologicos = response.data.patologicos;
-    //             const datosFisiologicos = response.data.fisiologicos;
-    //             if (datosPatologicos || datosFisiologicos) {
-    //                 // Llenar con lo que esté disponible (puedes combinar si usas mismo formulario)
-    //                 this.form.fill({
-    //                     ...datosPatologicos,
-    //                     ...datosFisiologicos
-    //                 });
-    //                 this.action = 'edit';
-    //                 console.log('🟢 Formulario cargado para edición:', this.form.data());
-    //             } else {
-    //                 // No hay datos aún
-    //                 this.form.IdAtencion = idAtencion;
-    //                 this.form.IdPaciente = idPaciente;
-    //                 this.action = 'create';
-    //                 console.log('🟡 Formulario nuevo para crear:', this.form.data());
-    //             }
-    //         }
-    //     } catch (e) {
-    //         console.error('❌ Error al abrir formulario:', e);
-    //     }
-    // },
     open: function open() {
       var _this5 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee5() {
@@ -242436,7 +242359,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
           while (1) switch (_context5.prev = _context5.next) {
             case 0:
               _context5.prev = 0;
-              console.log('🔍 open() ejecutado');
+              //console.log('🔍 open() ejecutado');
               // Limpia y reinicia el formulario
               _this5.form.clear();
               _this5.form.reset();
@@ -242447,12 +242370,12 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               idPaciente = (_this5$atencion2 = _this5.atencion) === null || _this5$atencion2 === void 0 || (_this5$atencion2 = _this5$atencion2.paciente) === null || _this5$atencion2 === void 0 ? void 0 : _this5$atencion2.IdPaciente; // Guarda referencia del paciente actual
               _this5.ingreso = ((_this5$atencion3 = _this5.atencion) === null || _this5$atencion3 === void 0 ? void 0 : _this5$atencion3.paciente) || null;
               if (!idAtencion) {
-                _context5.next = 19;
+                _context5.next = 18;
                 break;
               }
-              _context5.next = 12;
+              _context5.next = 11;
               return axios.get("/obstetricia/obtener-datos/".concat(idAtencion, "/").concat(idPaciente));
-            case 12:
+            case 11:
               response = _context5.sent;
               datosPatologicos = response.data.patologicos || {};
               datosFisiologicos = response.data.fisiologicos || {};
@@ -242472,18 +242395,18 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                 _this5.action = 'create';
                 //console.log('🟡 Formulario nuevo para crear:', this.form.data());
               }
-            case 19:
-              _context5.next = 24;
+            case 18:
+              _context5.next = 23;
               break;
-            case 21:
-              _context5.prev = 21;
+            case 20:
+              _context5.prev = 20;
               _context5.t0 = _context5["catch"](0);
               console.error('❌ Error al abrir formulario:', _context5.t0);
-            case 24:
+            case 23:
             case "end":
               return _context5.stop();
           }
-        }, _callee5, null, [[0, 21]]);
+        }, _callee5, null, [[0, 20]]);
       }))();
     },
     getMeta: function getMeta() {
@@ -244723,7 +244646,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     };
   },
   mounted: function mounted() {
-    console.log('🧪 idAtencion recibido:', this.idAtencion);
+    // console.log('🧪 idAtencion recibido:', this.idAtencion);
     if (this.idAtencion) {
       this.obtenerDatosObstetricos(this.idAtencion);
     }
@@ -244742,19 +244665,19 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
             case 3:
               _yield$axios$get = _context.sent;
               data = _yield$axios$get.data;
-              console.log('🧪 Datos obstétricos recibidos:', data); // <--- aquí
+              //  console.log('🧪 Datos obstétricos recibidos:', data);  // <--- aquí
               _this.obstetricos = data || {};
-              _context.next = 12;
+              _context.next = 11;
               break;
-            case 9:
-              _context.prev = 9;
+            case 8:
+              _context.prev = 8;
               _context.t0 = _context["catch"](0);
               console.error('❌ Error al obtener datos obstétricos:', _context.t0);
-            case 12:
+            case 11:
             case "end":
               return _context.stop();
           }
-        }, _callee, null, [[0, 9]]);
+        }, _callee, null, [[0, 8]]);
       }))();
     }
   }
@@ -247179,11 +247102,13 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         return _regeneratorRuntime().wrap(function _callee8$(_context8) {
           while (1) switch (_context8.prev = _context8.next) {
             case 0:
-              // Validación obligatoria de la condición materna
-              // if (!this.form.IdCondicionMaterna) {
-              //     this.$toast('error', 'Debe seleccionar una condición materna antes de guardar.')
-              //     return;
-              // }
+              if (_this8.form.IdCondicionMaterna) {
+                _context8.next = 3;
+                break;
+              }
+              _this8.$toast('error', 'Debe seleccionar una condición materna antes de guardar.');
+              return _context8.abrupt("return");
+            case 3:
               data = {
                 IdAnamnesis: (_this8$form$IdAnamnes = _this8.form.IdAnamnesis) !== null && _this8$form$IdAnamnes !== void 0 ? _this8$form$IdAnamnes : null,
                 IdCondicionMaterna: _this8.form.IdCondicionMaterna,
@@ -247199,10 +247124,10 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                 PesoFetal: _this8.form.PesoFetal,
                 IdNota: _this8.form.IdNota
               };
-              _context8.prev = 1;
-              _context8.next = 4;
+              _context8.prev = 4;
+              _context8.next = 7;
               return axios.post('/obstetricia/guardar-datosAnamnesis', data);
-            case 4:
+            case 7:
               response = _context8.sent;
               // Actualiza el formulario con el IdPatologico recibido
               _this8.form.IdAnamnesis = response.data.IdAnamnesis;
@@ -247213,18 +247138,18 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               });
               _this8.$toast('success', 'Datos guardados correctamente.');
               // this.close();
-              _context8.next = 15;
+              _context8.next = 18;
               break;
-            case 11:
-              _context8.prev = 11;
-              _context8.t0 = _context8["catch"](1);
+            case 14:
+              _context8.prev = 14;
+              _context8.t0 = _context8["catch"](4);
               _this8.$toast.error('Hubo un error al guardar los datos');
               console.error(_context8.t0);
-            case 15:
+            case 18:
             case "end":
               return _context8.stop();
           }
-        }, _callee8, null, [[1, 11]]);
+        }, _callee8, null, [[4, 14]]);
       }))();
     },
     editarIntervenciones: function editarIntervenciones(item) {
@@ -468829,7 +468754,7 @@ var render = function render() {
       },
       expression: "tab"
     }
-  }, [_c("v-tab", [_vm._v("DATOS GENERALES")]), _vm._v(" "), _c("v-tab", [_vm._v("DATOS FISIOLÓGICOS")]), _vm._v(" "), _c("v-tab", [_vm._v("DATOS OBSTÉTRICOS")]), _vm._v(" "), _c("v-tab", [_vm._v("DATOS PATOLÓGICOS")]), _vm._v(" "), _c("v-tab", [_vm._v("DATOS FAMILIARES")]), _vm._v(" "), _c("v-tab", [_vm._v("DATOS SOCIO ECONÓMICOS")])], 1), _vm._v(" "), _c("v-tabs-items", {
+  }, [_c("v-tab", [_vm._v("DATOS GENERALES")]), _vm._v(" "), _c("v-tab", [_vm._v("DATOS FISIOLÓGICOS")]), _vm._v(" "), _c("v-tab", [_vm._v("DATOS PATOLÓGICOS")]), _vm._v(" "), _c("v-tab", [_vm._v("DATOS FAMILIARES")]), _vm._v(" "), _c("v-tab", [_vm._v("DATOS SOCIO ECONÓMICOS")])], 1), _vm._v(" "), _c("v-tabs-items", {
     model: {
       value: _vm.tab,
       callback: function callback($$v) {
@@ -469440,36 +469365,6 @@ var render = function render() {
       }
     }
   }, [_vm._v("Guardar")])] : _vm._e()], 2)], 1)], 1), _vm._v(" "), _c("v-tab-item", [_c("v-col", {
-    staticClass: "mt-2",
-    attrs: {
-      cols: "12"
-    }
-  }, [_c("v-card", {
-    attrs: {
-      outlined: ""
-    }
-  }, [_c("v-divider", {
-    staticClass: "ma-0"
-  }), _vm._v(" "), _c("v-card-text", [_c("v-row", [_c("v-col", {
-    attrs: {
-      cols: "12"
-    }
-  }, [_c("v-row", [_c("v-col", {
-    attrs: {
-      cols: "12",
-      sm: "12",
-      md: "12"
-    }
-  }, [_c("v-textarea", {
-    attrs: {
-      dense: "",
-      outlined: "",
-      rows: "2",
-      label: "Datos Obstétricos:",
-      "hide-details": "auto",
-      clearable: ""
-    }
-  })], 1)], 1)], 1)], 1)], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-tab-item", [_c("v-col", {
     staticClass: "mt-2",
     attrs: {
       cols: "12"
@@ -474496,7 +474391,8 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "12"
+      cols: "12",
+      sm: "6"
     }
   }, [_c("v-text-field", {
     attrs: {
@@ -474513,6 +474409,27 @@ var render = function render() {
         _vm.$set(_vm.form, "FechaUltimaParto", $$v);
       },
       expression: "form.FechaUltimaParto"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6"
+    }
+  }, [_c("v-textarea", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      rows: "2",
+      label: "Datos Obstétricos:",
+      "hide-details": "auto",
+      clearable: ""
+    },
+    model: {
+      value: _vm.form.AntecedentesObstetricosImportantes,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "AntecedentesObstetricosImportantes", $$v);
+      },
+      expression: "form.AntecedentesObstetricosImportantes"
     }
   })], 1)], 1)], 1), _vm._v(" "), _c("v-col", {
     attrs: {

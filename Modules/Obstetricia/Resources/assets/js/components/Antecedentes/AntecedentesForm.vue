@@ -32,7 +32,7 @@
                                 <v-tabs v-model="tab" background-color="blue-grey darken-3" dark align-tabs="center">
                                     <v-tab>DATOS GENERALES</v-tab>
                                     <v-tab>DATOS FISIOLÓGICOS</v-tab>
-                                    <v-tab>DATOS OBSTÉTRICOS</v-tab>
+                                    <!-- <v-tab>DATOS OBSTÉTRICOS</v-tab> -->
                                     <v-tab>DATOS PATOLÓGICOS</v-tab>
                                     <v-tab>DATOS FAMILIARES</v-tab>
                                     <v-tab>DATOS SOCIO ECONÓMICOS</v-tab>
@@ -66,15 +66,16 @@
                                                                 </v-col>
                                                                 <!-- Grad de Instruccion -->
                                                                 <v-col cols="12" sm="4">
-                                                                      <v-text-field dense outlined label="Grado de Instrucción"
+                                                                    <v-text-field dense outlined
+                                                                        label="Grado de Instrucción"
                                                                         :value="atencion?.paciente?.GradoInstruccion"
                                                                         readonly hide-details="auto" />
                                                                 </v-col>
                                                                 <!-- Ocupacion -->
                                                                 <v-col cols="12" sm="4">
-                                                                    <v-autocomplete dense label="Ocupación" outlined :items="meta.ocupaciones"
-                                                                        hide-details="auto" clearable
-                                                                        v-model="form.IdTipoOcupacionPaciente"
+                                                                    <v-autocomplete dense label="Ocupación" outlined
+                                                                        :items="meta.ocupaciones" hide-details="auto"
+                                                                        clearable v-model="form.IdTipoOcupacionPaciente"
                                                                         :readonly="readonly"></v-autocomplete>
                                                                 </v-col>
                                                                 <v-col cols="12" sm="12">
@@ -254,8 +255,7 @@
                                             </v-card-actions>
                                         </v-col>
                                     </v-tab-item>
-                                    <v-tab-item>
-                                        <!-- DATOS OBSTÉTRICOS -->
+                                    <!-- <v-tab-item>
                                         <v-col cols="12" class="mt-2">
                                             <v-card outlined>
                                                 <v-divider class="ma-0"></v-divider>
@@ -266,6 +266,7 @@
                                                                 <v-col cols="12" sm="12" md="12">
                                                                     <v-textarea dense outlined rows="2"
                                                                         label="Datos Obstétricos:" hide-details="auto"
+                                                                         v-model="form.AntecedentesObstetricosImportantes"
                                                                         clearable></v-textarea>
                                                                 </v-col>
                                                             </v-row>
@@ -273,8 +274,15 @@
                                                     </v-row>
                                                 </v-card-text>
                                             </v-card>
+                                            <v-card-actions>
+                                                <v-spacer></v-spacer>
+                                                <template v-if="!readMode">
+                                                    <v-btn class="flash" color="primary"
+                                                        @click="addRegAntecedentes('obstetricos')">Guardar</v-btn>
+                                                </template>
+                                            </v-card-actions>
                                         </v-col>
-                                    </v-tab-item>
+                                    </v-tab-item> -->
                                     <v-tab-item>
                                         <!-- DATOS PATOLÓGICOS -->
                                         <v-col cols="12" class="mt-2">
@@ -441,16 +449,11 @@
 </template>
 
 <script>
-// import PacienteUbigeo from './PacienteUbigeo.vue'
-// import PacienteTutor from './PacienteTutor.vue'
-// import PacienteCondicionMaterna from './PacienteCondicionMaterna.vue'
 import { mapState } from 'vuex'
 export default {
 
     components: {
-        // PacienteUbigeo,
-        // PacienteTutor,
-        // PacienteCondicionMaterna
+    
     },
 
     data() {
@@ -497,6 +500,9 @@ export default {
                 ManipEmpirica: null,
                 IdFisiologico: null,
 
+                // IdDatoObstetrico: null,
+                // AntecedentesObstetricosImportantes: null,
+
                 IdGradoInstruccionPaciente: null,
                 IdGradoInstruccionPareja: null,
                 IdTipoOcupacionPaciente: null,
@@ -512,45 +518,19 @@ export default {
                 Drogas: null,
                 IdHabitoNocivo: null,
 
-
-
-
-
             }),
 
             meta: {
                 instrucciones: [],
 
             },
-
             loadingMeta: false,
             loadedMeta: false,
-
-
-
             action: null,
             searching: false,
-
-
             updatingReniec: false,
         }
     },
-
-    // watch: {
-    //     'form.FechaNacimiento': {
-    //         immediate: true,
-    //         handler(value) {
-    //             this.calEdad(value)
-    //         }
-    //     },
-    //     'form.TieneTelefono':{
-    //         handler(value){
-    //             if (!value) {
-    //                 this.form.Telefono = null
-    //             }
-    //         }
-    //     }
-    // },
 
     computed: {
         ...mapState({
@@ -575,6 +555,9 @@ export default {
             if (tipo == 'generales') {
                 this.saveDatosGenerales();
             }
+            // if (tipo == 'obstetricos') {
+            //     this.saveDatosObstetricos();
+            // }
         },
         async saveDatosPatologicos() {
             const data = {
@@ -610,35 +593,7 @@ export default {
                 console.error(error);
             }
         },
-        // async saveDatosGenerales() {
-        //     const data = {
-        //         IdDatoGeneralPaciente: this.form.IdDatoGeneralPaciente ?? null,
-        //         IdGradoInstruccionPaciente: this.form.IdGradoInstruccionPaciente,
-        //         IdGradoInstruccionPareja: this.form.IdGradoInstruccionPareja,
-        //         IdTipoOcupacionPaciente: this.form.IdTipoOcupacionPaciente,
-        //         IdTipoOcupacionPareja: this.form.IdTipoOcupacionPareja,
-        //         EdadPareja: this.form.EdadPareja,
-        //         DatosFamiliares: this.form.DatosFamiliares,
-        //         DatosEconomicos: this.form.DatosEconomicos,
-        //         IdPaciente: this.atencion.paciente.IdPaciente,
-        //     };
-        //     try {
-        //         const response = await axios.post('/obstetricia/guardar-datosGenerales', data);
-        //         // Actualiza el formulario con el IdPatologico recibido
-        //         this.form.IdDatoGeneralPaciente = response.data.IdDatoGeneralPaciente;
-        //         this.$emit('submited', {
-        //             action: 'edit',
-        //             item: {
-        //                 ...this.form,
-        //             }
-        //         });
-        //         this.$toast('success', 'Datos guardados correctamente.');
-        //         // this.close();
-        //     } catch (error) {
-        //         this.$toast.error('Hubo un error al guardar los datos');
-        //         console.error(error);
-        //     }
-        // },
+        
         async saveDatosGenerales() {
             const data = {
                 // Datos generales del paciente
@@ -696,6 +651,9 @@ export default {
                 URelacionSexual: this.form.URelacionSexual,
                 MetodosAnticonceptivos: this.form.MetodosAnticonceptivos,
                 VacunaAntitetanica: this.form.VacunaAntitetanica,
+                AtencionPreNatal: this.form.AtencionPreNatal,
+                EstablecimientoAtencionAPN: this.form.EstablecimientoAtencionAPN,
+                ManipEmpirica: this.form.ManipEmpirica,
                 Papanicolau: this.form.Papanicolau,
                 IdAtencion: this.atencion.IdAtencion,
                 IdPaciente: this.atencion.paciente.IdPaciente,
@@ -717,50 +675,10 @@ export default {
                 console.error(error);
             }
         },
-
-
-        // async open() {
-        //     try {
-        //         console.log('🔍 open() ejecutado');
-
-        //         this.form.clear();
-        //         this.form.reset();
-        //         this.dialog = true;
-        //         !this.loadedMeta && this.getMeta()
-
-        //         const idAtencion = this.atencion?.IdAtencion;
-        //         const idPaciente = this.atencion?.paciente?.IdPaciente;
-
-        //         this.ingreso = this.atencion?.paciente || null;
-
-        //         if (idAtencion) {
-        //             const response = await axios.get(`/obstetricia/obtener-datos/${idAtencion}`);
-        //             const datosPatologicos = response.data.patologicos;
-        //             const datosFisiologicos = response.data.fisiologicos;
-
-        //             if (datosPatologicos || datosFisiologicos) {
-        //                 // Llenar con lo que esté disponible (puedes combinar si usas mismo formulario)
-        //                 this.form.fill({
-        //                     ...datosPatologicos,
-        //                     ...datosFisiologicos
-        //                 });
-        //                 this.action = 'edit';
-        //                 console.log('🟢 Formulario cargado para edición:', this.form.data());
-        //             } else {
-        //                 // No hay datos aún
-        //                 this.form.IdAtencion = idAtencion;
-        //                 this.form.IdPaciente = idPaciente;
-        //                 this.action = 'create';
-        //                 console.log('🟡 Formulario nuevo para crear:', this.form.data());
-        //             }
-        //         }
-        //     } catch (e) {
-        //         console.error('❌ Error al abrir formulario:', e);
-        //     }
-        // },
+     
         async open() {
             try {
-                console.log('🔍 open() ejecutado');
+                //console.log('🔍 open() ejecutado');
                 // Limpia y reinicia el formulario
                 this.form.clear();
                 this.form.reset();
@@ -789,7 +707,7 @@ export default {
                         // Llenar el formulario con datos existentes
                         this.form.fill(data);
                         this.action = 'edit';
-                       // console.log('🟢 Formulario cargado para edición:', this.form.data());
+                        // console.log('🟢 Formulario cargado para edición:', this.form.data());
                     } else {
                         // Si no hay datos, inicializa nuevos valores
                         this.form.IdAtencion = idAtencion;
@@ -818,21 +736,11 @@ export default {
             }
         },
 
-
-
-
-
-
         close() {
             this.form.clear()
             this.form.reset()
             this.dialog = false
         },
-
-
-
-
-
     }
 }
 </script>

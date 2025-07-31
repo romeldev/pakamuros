@@ -15,9 +15,13 @@
     @php
         $anamnesis = $reporteEnfermeria->Anamnesis;
         $atencion = $reporteEnfermeria->Atencion;
+        $funciones = $reporteEnfermeria->FuncionesBiologicas;
         $paciente = $atencion->Paciente;
         $filiacion = $atencion->DatosAdicionales->SisFiliacion;
         $datosAdicionales = $atencion->DatosAdicionales;
+        $datosObstetricos = $atencion->DatosObstetricos;
+        $datosFisiologicos = $atencion->DatosFisiologicos;
+        $datosPatologicos = $atencion->DatosPatologicos;
         $objetivos = $reporteEnfermeria->Objetivos;
         // $edad = $atencion->Paciente->FechaNacimiento;
         $edad = date('Y-m-d', strtotime($atencion->Paciente->FechaNacimiento));
@@ -93,7 +97,7 @@
 
         {{-- DATOS DE LA ATENCION --}}
         <li style="margin-top: 12px;">
-            <div class="text-bold">DATOS DE LA ATENCIÓN</div>
+            <div class="text-bold">DATOS DE LA NOTA</div>
             <table border="0" width="100%">
                 <tr>
                     <td width="50%">
@@ -102,9 +106,13 @@
                                 <td class="text-bold" width="100px;">Cuenta:</td>
                                 <td>{{ $atencion->IdCuenta }}</td>
                             </tr>
-                            <tr>
+                            {{-- <tr>
                                 <td class="text-bold">Consultorio:</td>
                                 <td>{{ $atencion->ServicioIngreso->Nombre }}</td>
+                            </tr> --}}
+                            <tr>
+                                <td class="text-bold">Consultorio:</td>
+                                <td>{{ $reporteEnfermeria->Servicio->Nombre }}</td>
                             </tr>
 
                         </table>
@@ -112,15 +120,20 @@
                     <td width="50%">
                         <table class="table table-condensed">
                             <tr>
-                                <td class="text-bold">Fecha y hora:</td>
+                                <td class="text-bold">Fecha y hora (Apertura de la atención):</td>
                                 <td>{{ $atencion->FechaHoraIngreso2 ?? '' }}</td>
                             </tr>
                             <tr>
+                                <td class="text-bold">Fecha y hora (Apertura de la evolución):</td>
+                                <td>{{ $reporteEnfermeria->FechaHoraIngreso ?? '' }}</td>
+                            </tr>
+                            {{-- <tr>
                                 <td class="text-bold"></td>
                                 <td></td>
-                            </tr>
+                            </tr> --}}
                         </table>
                     </td>
+
                 </tr>
 
                 @if ($atencion->Origen->Codigo === 'R')
@@ -139,27 +152,177 @@
                 @endif
             </table>
         </li>
-
+        {{-- ANTECEDENTES --}}
+        <li style="margin-top: 12px;">
+            <div class="text-bold">ANTECEDENTES</div>
+            <b>DATOS FISIOLÓGICOS</b>
+             <br>
+            @if (filled($datosFisiologicos->Menarquia ?? ''))
+                <div>
+                    <strong>Menarquia:</strong> {{ $datosFisiologicos->Menarquia ?? '' }}
+                </div>
+            @endif
+            @if (filled($datosFisiologicos->RegimenCatamenial ?? ''))
+                <div>
+                    <strong>Regimen Catamenial:</strong> {{ $datosFisiologicos->RegimenCatamenial ?? '' }}
+                </div>
+            @endif
+            @if (filled($datosFisiologicos->Dismenorrea ?? ''))
+                <div>
+                    <strong>Dismenorrea:</strong> {{ $datosFisiologicos->Dismenorrea ?? '' }}
+                </div>
+            @endif
+            @if (filled($datosFisiologicos->Disparunia ?? ''))
+                <div>
+                    <strong>Disparunia:</strong> {{ $datosFisiologicos->Disparunia ?? '' }}
+                </div>
+            @endif
+            @if (filled($datosFisiologicos->Colporragia ?? ''))
+                <div>
+                    <strong>Colporragia:</strong> {{ $datosFisiologicos->Colporragia ?? '' }}
+                </div>
+            @endif
+            @if (filled($datosFisiologicos->PRelacionSexual ?? ''))
+                <div>
+                    <strong>IRS:</strong> {{ $datosFisiologicos->PRelacionSexual ?? '' }}
+                </div>
+            @endif
+            @if (filled($datosFisiologicos->ParejaSexual ?? ''))
+                <div>
+                    <strong>Parejas Sexuales:</strong> {{ $datosFisiologicos->ParejaSexual ?? '' }}
+                </div>
+            @endif
+            @if (filled($datosFisiologicos->URelacionSexual ?? ''))
+                <div>
+                    <strong>URS:</strong> {{ $datosFisiologicos->URelacionSexual ?? '' }}
+                </div>
+            @endif
+            @if (filled($datosFisiologicos->MetodosAnticonceptivos ?? ''))
+                <div>
+                    <strong>Metodos Anticonceptivos:</strong> {{ $datosFisiologicos->MetodosAnticonceptivos ?? '' }}
+                </div>
+            @endif
+            @if (filled($datosFisiologicos->VacunaAntitetanica ?? ''))
+                <div>
+                    <strong>Vacuna Antitetánica :</strong> {{ $datosFisiologicos->VacunaAntitetanica ?? '' }}
+                </div>
+            @endif
+            @if (filled($datosFisiologicos->Papanicolau ?? ''))
+                <div>
+                    <strong>Papanicolau :</strong> {{ $datosFisiologicos->Papanicolau ?? '' }}
+                </div>
+            @endif
+            @if (filled($datosFisiologicos->AtencionPreNatal ?? ''))
+                <div>
+                    <strong>N° CPN :</strong> {{ $datosFisiologicos->AtencionPreNatal ?? '' }}
+                </div>
+            @endif
+            @if (filled($datosFisiologicos->EstablecimientoAtencionAPN ?? ''))
+                <div>
+                    <strong>Establecimiento CPN :</strong> {{ $datosFisiologicos->EstablecimientoAtencionAPN ?? '' }}
+                </div>
+            @endif
+            @if (filled($datosFisiologicos->ManipEmpirica ?? ''))
+                <div>
+                    <strong>Manip. Empírica :</strong> {{ $datosFisiologicos->ManipEmpirica ?? '' }}
+                </div>
+            @endif
+           
+            <b>DATOS OBSTÉTRICOS</b>
+             <br>
+            @if (filled($datosObstetricos->AntecedentesObstetricosImportantes ?? ''))
+                <div>
+                    <strong>Obstétricos Importantes:</strong>
+                    {{ $datosObstetricos->AntecedentesObstetricosImportantes ?? '' }}
+                </div>
+            @endif
+            <b>DATOS PATOLÓGICOS</b>
+            @if (filled($datosPatologicos->Hipertension ?? ''))
+                <div>
+                    <strong>Hipertensión:</strong>
+                    {{ $datosPatologicos->Hipertension ?? '' }}
+                </div>
+            @endif
+            @if (filled($datosPatologicos->Diabetes ?? ''))
+                <div>
+                    <strong>Diabetes:</strong>
+                    {{ $datosPatologicos->Diabetes ?? '' }}
+                </div>
+            @endif
+            @if (filled($datosPatologicos->Tuberculosis ?? ''))
+                <div>
+                    <strong>Tuberculosis:</strong>
+                    {{ $datosPatologicos->Tuberculosis ?? '' }}
+                </div>
+            @endif
+            @if (filled($datosPatologicos->Convulsiones ?? ''))
+                <div>
+                    <strong>Convulsiones:</strong>
+                    {{ $datosPatologicos->Convulsiones ?? '' }}
+                </div>
+            @endif
+            @if (filled($datosPatologicos->Varices ?? ''))
+                <div>
+                    <strong>Varices:</strong>
+                    {{ $datosPatologicos->Varices ?? '' }}
+                </div>
+            @endif
+            @if (filled($datosPatologicos->TransSangui ?? ''))
+                <div>
+                    <strong>Trans. Sanguinea:</strong>
+                    {{ $datosPatologicos->TransSangui ?? '' }}
+                </div>
+            @endif
+            @if (filled($datosPatologicos->Alergias ?? ''))
+                <div>
+                    <strong>Alergias:</strong>
+                    {{ $datosPatologicos->Alergias ?? '' }}
+                </div>
+            @endif
+            @if (filled($datosPatologicos->Hepatitis ?? ''))
+                <div>
+                    <strong>Hepatitis:</strong>
+                    {{ $datosPatologicos->Hepatitis ?? '' }}
+                </div>
+            @endif
+            @if (filled($datosPatologicos->Hospitalizaciones ?? ''))
+                <div>
+                    <strong>Hospitalizaciones:</strong>
+                    {{ $datosPatologicos->Hospitalizaciones ?? '' }}
+                </div>
+            @endif
+            @if (filled($datosPatologicos->IntervencionesQX ?? ''))
+                <div>
+                    <strong>Intervenciones QX:</strong>
+                    {{ $datosPatologicos->IntervencionesQX ?? '' }}
+                </div>
+            @endif
+            @if (filled($datosPatologicos->Otros ?? ''))
+                <div>
+                    <strong>Otros:</strong>
+                    {{ $datosPatologicos->Otros ?? '' }}
+                </div>
+            @endif
+        </li>
         {{-- ANAMNESIS --}}
         <li style="margin-top: 12px;">
             <div class="text-bold">DATOS ANAMNESIS</div>
-            @if ($anamnesis)
+            @if ($datosObstetricos)
                 <div>
                     <div>
-                        @if ($anamnesis->CondicionMaterna == 0)
+                        @if ($datosObstetricos->IdCondicionMaterna == 1)
                             <b>(X)</b>
                         @else
                             <b>(&nbsp;)</b>
                         @endif
                         GESTANTE
-
-                        @if ($anamnesis->CondicionMaterna == 1)
+                        @if ($datosObstetricos->IdCondicionMaterna == 2)
                             <b>(X)</b>
                         @else
                             <b>( )</b>
                         @endif
                         PUERPERA
-                        @if ($anamnesis->CondicionMaterna == 2)
+                        @if ($datosObstetricos->IdCondicionMaterna == 3)
                             <b>(X)</b>
                         @else
                             <b>( )</b>
@@ -168,241 +331,101 @@
                     </div>
                 </div>
                 <div>
-                    @if ($anamnesis->CondicionMaterna == 0)
-                        @if (filled(\Carbon\Carbon::parse($anamnesis->FechaUltimaMenstruacion)->format('Y-m-d')))
+                    @if ($datosObstetricos->IdCondicionMaterna == 1)
+                        @if (filled(\Carbon\Carbon::parse($datosObstetricos->FechaUltimaMenstruacion)->format('Y-m-d')))
                             <div>
                                 {{-- consicion para evaluar el tipo de consultorio --}}
                                 <b>Fecha Última Menstruación:</b>
-                                {{ \Carbon\Carbon::parse($anamnesis->FechaUltimaMenstruacion)->format('Y-m-d') }}
+                                {{ \Carbon\Carbon::parse($datosObstetricos->FechaUltimaMenstruacion)->format('Y-m-d') }}
                             </div>
                         @endif
-                        @if (filled(\Carbon\Carbon::parse($anamnesis->FechaProbableParto)->format('Y-m-d')))
+                        @if (filled(\Carbon\Carbon::parse($datosObstetricos->FechaProbableParto)->format('Y-m-d')))
                             <div>
                                 <b>Fecha Problable Parto:</b>
-                                {{ \Carbon\Carbon::parse($anamnesis->FechaProbableParto)->format('Y-m-d') }}
+                                {{ \Carbon\Carbon::parse($datosObstetricos->FechaProbableParto)->format('Y-m-d') }}
                             </div>
                         @endif
-                        @if (filled($anamnesis->EdadGestacionalSemanas ?? ''))
+                        @if (filled($datosObstetricos->EdadGestacionalSemanas ?? ''))
                             <div>
-                                <b>Edad Gestacionel Semanas:</b> {{ $anamnesis->EdadGestacionalSemanas ?? '' }}
+                                <b>Edad Gestacionel Semanas:</b> {{ $datosObstetricos->EdadGestacionalSemanas ?? '' }}
                             </div>
                         @endif
-                        @if (filled($anamnesis->EdadGestacionalDias ?? ''))
+                        @if (filled($datosObstetricos->EdadGestacionalDias ?? ''))
                             <div>
-                                <b>Edad Gestacional Días:</b> {{ $anamnesis->EdadGestacionalDias ?? '' }}
+                                <b>Edad Gestacional Días:</b> {{ $datosObstetricos->EdadGestacionalDias ?? '' }}
                             </div>
                         @endif
-                        @if (filled($anamnesis->G ?? ''))
+                        @if (filled($datosObstetricos->Gesta ?? ''))
                             <div>
-                                <strong>Gesta:</strong> {{ $anamnesis->G ?? '' }}
+                                <strong>Gesta:</strong> {{ $datosObstetricos->Gesta ?? '' }}
                             </div>
                         @endif
-                        @if (filled($anamnesis->Paridad ?? ''))
+                        @if (filled($datosObstetricos->Paridad ?? ''))
                             <div>
-                                <strong>Paridad:</strong> {{ $anamnesis->Paridad ?? '' }}
+                                <strong>Paridad:</strong> {{ $datosObstetricos->Paridad ?? '' }}
                             </div>
                         @endif
-                        @if (filled($anamnesis->NroPartos ?? ''))
+                        @if (filled($datosObstetricos->NroPartos ?? ''))
                             <div>
-                                <strong>N° Partos:</strong> {{ $anamnesis->NroPartos ?? '' }}
+                                <strong>N° Partos:</strong> {{ $datosObstetricos->NroPartos ?? '' }}
                             </div>
                         @endif
-                        @if (filled($anamnesis->NroCesareas ?? ''))
+                        @if (filled($datosObstetricos->NroCesareas ?? ''))
                             <div>
-                                <strong>N° Cesareas:</strong> {{ $anamnesis->NroCesareas ?? '' }}
+                                <strong>N° Cesareas:</strong> {{ $datosObstetricos->NroCesareas ?? '' }}
                             </div>
                         @endif
-                        @if (filled($anamnesis->NroAPN ?? ''))
-                            <div>
-                                <strong>N° Atención Pre Natal:</strong> {{ $anamnesis->NroAPN ?? '' }}
-                            </div>
-                        @endif
-                        @if (filled($anamnesis->Establecimiento ?? ''))
-                            <div>
-                                <strong>Establecimiento de Salud:</strong> {{ $anamnesis->Establecimiento ?? '' }}
-                            </div>
-                        @endif
-                        @if (filled($anamnesis->MotivoIngreso ?? ''))
-                            <div>
-                                <strong>Motivo de Ingreso:</strong> {{ $anamnesis->MotivoIngreso ?? '' }}
-                            </div>
-                        @endif
-                        @if (filled($anamnesis->AntecedentesObstetricosImportantes ?? ''))
-                            <div>
-                                <strong>Antecedentes Obstetricos:</strong>
-                                {{ $anamnesis->AntecedentesObstetricosImportantes ?? '' }}
-                            </div>
-                        @endif
-                        @if (filled($anamnesis->AlergiaMedicamentos ?? ''))
-                            <div>
-                                <strong>Alergias a Medicamentos:</strong>
-                                {{ $anamnesis->AlergiaMedicamentos ?? '' }}
-                            </div>
-                        @endif
-                        @if (filled($anamnesis->AntecedentesPatologicos ?? ''))
-                            <div>
-                                <strong>Antecedentes Patológicos:</strong>
-                                {{ $anamnesis->AntecedentesPatologicos ?? '' }}
-                            </div>
-                        @endif
+                      
                     @endif
                 </div>
                 <div>
-                    @if ($anamnesis->CondicionMaterna == 1)
-                        @if (filled(\Carbon\Carbon::parse($anamnesis->FechaUltimaParto)->format('Y-m-d')))
+                    @if ($datosObstetricos->IdCondicionMaterna == 2)
+                        @if (filled(\Carbon\Carbon::parse($datosObstetricos->FechaUltimaParto)->format('Y-m-d')))
                             <div>
                                 <b>Fecha Última Parto:</b>
-                                {{ \Carbon\Carbon::parse($anamnesis->FechaUltimaParto)->format('Y-m-d') }}
+                                {{ \Carbon\Carbon::parse($datosObstetricos->FechaUltimaParto)->format('Y-m-d') }}
                             </div>
                         @endif
-                        @if (filled($anamnesis->G ?? ''))
+                        @if (filled($datosObstetricos->Gesta ?? ''))
                             <div>
                                 <b>Gesta:</b>
-                                {{ $anamnesis->G ?? '' }}
+                                {{ $datosObstetricos->Gesta ?? '' }}
                             </div>
                         @endif
-                        @if (filled($anamnesis->Paridad ?? ''))
+                        @if (filled($datosObstetricos->Paridad ?? ''))
                             <div>
-                                <b>Paridad:</b> {{ $anamnesis->Paridad ?? '' }}
+                                <b>Paridad:</b> {{ $datosObstetricos->Paridad ?? '' }}
                             </div>
                         @endif
-                        @if (filled($anamnesis->NroCesareas ?? ''))
+                        @if (filled($datosObstetricos->NroCesareas ?? ''))
                             <div>
-                                <b>N° Cesareas:</b> {{ $anamnesis->NroCesareas ?? '' }}
-                            </div>
-                        @endif
-                        @if (filled($anamnesis->Menarquia ?? ''))
-                            <div>
-                                <strong>Menarquia:</strong> {{ $anamnesis->Menarquia ?? '' }}
-                            </div>
-                        @endif
-                        @if (filled($anamnesis->RC ?? ''))
-                            <div>
-                                <strong>Régimen Catamenial:</strong> {{ $anamnesis->RC ?? '' }}
-                            </div>
-                        @endif
-                        @if (filled($anamnesis->Dispareunia ?? ''))
-                            <div>
-                                <strong>Dispareunia:</strong> {{ $anamnesis->Dispareunia ?? '' }}
-                            </div>
-                        @endif
-                        @if (filled($anamnesis->Dismenorrea ?? ''))
-                            <div>
-                                <strong>Dismenorrea:</strong> {{ $anamnesis->Dismenorrea ?? '' }}
-                            </div>
-                        @endif
-                        @if (filled($anamnesis->AlergiaMedicamentos ?? ''))
-                            <div>
-                                <strong>Alergia a medicamentos:</strong> {{ $anamnesis->AlergiaMedicamentos ?? '' }}
-                            </div>
-                        @endif
-                        @if (filled(\Carbon\Carbon::parse($anamnesis->PAP)->format('Y-m-d')))
-                            <div>
-                                <strong>Papanicolaou:</strong>
-                                {{ \Carbon\Carbon::parse($anamnesis->PAP)->format('Y-m-d') }}
-                            </div>
-                        @endif
-                        @if (filled($anamnesis->DescripcionPAP ?? ''))
-                            <div>
-                                <strong>Descripción Papanicolaou:</strong> {{ $anamnesis->DescripcionPAP ?? '' }}
-                            </div>
-                        @endif
-                        @if (filled($anamnesis->EvolucionObstetrica ?? ''))
-                            <div>
-                                <strong>Evolución Obstetrica:</strong>
-                                {{ $anamnesis->EvolucionObstetrica ?? '' }}
-                            </div>
-                        @endif
-                        @if (filled($anamnesis->AntecedentesObstetricosImportantes ?? ''))
-                            <div>
-                                <strong>Antecedentes Obstetricos.</strong>
-                                {{ $anamnesis->AntecedentesObstetricosImportantes ?? '' }}
-                            </div>
-                        @endif
-                        @if (filled($anamnesis->AntecedentesPatologicos ?? ''))
-                            <div>
-                                <strong>Antecedentes Patológicos:</strong>
-                                {{ $anamnesis->AntecedentesPatologicos ?? '' }}
+                                <b>N° Cesareas:</b> {{ $datosObstetricos->NroCesareas ?? '' }}
                             </div>
                         @endif
                     @endif
                 </div>
                 <div>
-                    @if ($anamnesis->CondicionMaterna == 2)
-                        @if (filled(\Carbon\Carbon::parse($anamnesis->FechaUltimaMenstruacion)->format('Y-m-d')))
+                    @if ($datosObstetricos->IdCondicionMaterna == 3)
+                        @if (filled(\Carbon\Carbon::parse($datosObstetricos->FechaUltimaMenstruacion)->format('Y-m-d')))
                             <div>
                                 <b>Fecha Última Menstruación:</b>
-                                {{ \Carbon\Carbon::parse($anamnesis->FechaUltimaMenstruacion)->format('Y-m-d') }}
+                                {{ \Carbon\Carbon::parse($datosObstetricos->FechaUltimaMenstruacion)->format('Y-m-d') }}
                             </div>
                         @endif
-                        @if (filled($anamnesis->G ?? ''))
+                        @if (filled($datosObstetricos->Gesta ?? ''))
                             <div>
                                 <b>Gesta:</b>
-                                {{ $anamnesis->G ?? '' }}
+                                {{ $datosObstetricos->Gesta ?? '' }}
                             </div>
                         @endif
-                        @if (filled($anamnesis->Paridad ?? ''))
+                        @if (filled($datosObstetricos->Paridad ?? ''))
                             <div>
-                                <b>Paridad:</b> {{ $anamnesis->Paridad ?? '' }}
+                                <b>Paridad:</b> {{ $datosObstetricos->Paridad ?? '' }}
                             </div>
                         @endif
-                        @if (filled($anamnesis->NroCesareas ?? ''))
+                        @if (filled($datosObstetricos->NroCesareas ?? ''))
                             <div>
-                                <b>N° Cesareas:</b> {{ $anamnesis->NroCesareas ?? '' }}
-                            </div>
-                        @endif
-                        @if (filled($anamnesis->Menarquia ?? ''))
-                            <div>
-                                <strong>Menarquia:</strong> {{ $anamnesis->Menarquia ?? '' }}
-                            </div>
-                        @endif
-                        @if (filled($anamnesis->RC ?? ''))
-                            <div>
-                                <strong>Régimen Catamenial:</strong> {{ $anamnesis->RC ?? '' }}
-                            </div>
-                        @endif
-                        @if (filled($anamnesis->Dispareunia ?? ''))
-                            <div>
-                                <strong>Dispareunia:</strong> {{ $anamnesis->Dispareunia ?? '' }}
-                            </div>
-                        @endif
-                        @if (filled($anamnesis->Dismenorrea ?? ''))
-                            <div>
-                                <strong>Dismenorrea:</strong> {{ $anamnesis->Dismenorrea ?? '' }}
-                            </div>
-                        @endif
-                        @if (filled($anamnesis->AlergiaMedicamentos ?? ''))
-                            <div>
-                                <strong>Alergia a medicamentos:</strong> {{ $anamnesis->AlergiaMedicamentos ?? '' }}
-                            </div>
-                        @endif
-                        @if (filled(\Carbon\Carbon::parse($anamnesis->PAP)->format('Y-m-d')))
-                            <div>
-                                <strong>Papanicolaou:</strong>
-                                {{ \Carbon\Carbon::parse($anamnesis->PAP)->format('Y-m-d') }}
-                            </div>
-                        @endif
-                        @if (filled($anamnesis->DescripcionPAP ?? ''))
-                            <div>
-                                <strong>Descripción Papanicolaou:</strong> {{ $anamnesis->DescripcionPAP ?? '' }}
-                            </div>
-                        @endif
-                        @if (filled($anamnesis->EvolucionObstetrica ?? ''))
-                            <div>
-                                <strong>Evolución Obstetrica:</strong>
-                                {{ $anamnesis->EvolucionObstetrica ?? '' }}
-                            </div>
-                        @endif
-                        @if (filled($anamnesis->AntecedentesObstetricosImportantes ?? ''))
-                            <div>
-                                <strong>Antecedentes Obstetricos.</strong>
-                                {{ $anamnesis->AntecedentesObstetricosImportantes ?? '' }}
-                            </div>
-                        @endif
-                        @if (filled($anamnesis->AntecedentesPatologicos ?? ''))
-                            <div>
-                                <strong>Antecedentes Patológicos:</strong>
-                                {{ $anamnesis->AntecedentesPatologicos ?? '' }}
+                                <b>N° Cesareas:</b> {{ $datosObstetricos->NroCesareas ?? '' }}
                             </div>
                         @endif
                     @endif
@@ -412,9 +435,49 @@
                     </div>
             @endif
             </div>
+            @if (filled($anamnesis->MotivoIngreso ?? ''))
+                <div>
+                    <b>Motivo de ingreso:</b> {{ $anamnesis->MotivoIngreso ?? '' }}
+                </div>
+            @endif
+            @if (filled($anamnesis->EvolucionObstetrica ?? ''))
+                <div>
+                    <b>Evolución Obstetrica:</b> {{ $anamnesis->EvolucionObstetrica ?? '' }}
+                </div>
+            @endif
+            <b>FUNCIONES BIOLÓGICAS</b>
+            @if (filled($anamnesis->funcionesBiologicas->Apetito ?? ''))
+                <div>
+                    <b>Apetito:</b> {{ $anamnesis->funcionesBiologicas->Apetito ?? '' }}
+                </div>
+            @endif
+            @if (filled($anamnesis->funcionesBiologicas->Sed ?? ''))
+                <div>
+                    <b>Sed:</b> {{ $anamnesis->funcionesBiologicas->Sed ?? '' }}
+                </div>
+            @endif
+            @if (filled($anamnesis->funcionesBiologicas->Sueño ?? ''))
+                <div>
+                    <b>Sueño:</b> {{ $anamnesis->funcionesBiologicas->Sueño ?? '' }}
+                </div>
+            @endif
+            @if (filled($anamnesis->funcionesBiologicas->Orina ?? ''))
+                <div>
+                    <b>Orina:</b> {{ $anamnesis->funcionesBiologicas->Orina ?? '' }}
+                </div>
+            @endif
+            @if (filled($anamnesis->funcionesBiologicas->Deposiciones ?? ''))
+                <div>
+                    <b>Deposiciones:</b> {{ $anamnesis->funcionesBiologicas->Deposiciones ?? '' }}
+                </div>
+            @endif
+            @if (filled($anamnesis->funcionesBiologicas->PesoFetal ?? ''))
+                <div>
+                    <b>Peso Fetal:</b> {{ $anamnesis->funcionesBiologicas->PesoFetal ?? '' }}
+                </div>
+            @endif
         </li>
         {{-- OBJETIVOS --}}
-        {{-- ANAMNESIS --}}
         <li style="margin-top: 12px;">
             <div class="text-bold">DATOS OBJETIVOS</div>
             @if ($objetivos)
@@ -472,7 +535,7 @@
                         @if (filled($objetivos->gradoEncajamiento->Descripcion ?? ''))
                             <div>
                                 <strong>Grado de
-                                    Encajamiento:</strong>{{ $objetivos->gradoEncajamiento->Descripcion ?? '' }}
+                                    Encajamiento: </strong>{{ $objetivos->gradoEncajamiento->Descripcion ?? '' }}
                             </div>
                         @endif
                         @if (filled($objetivos->PF ?? ''))
@@ -542,22 +605,22 @@
                                 {{ $objetivos->Tamaño ?? '' }}
                             </div>
                         @endif
-                        @if (filled($objetivos->Posicion ?? ''))
+                        @if (filled($objetivos->posicion->Descripcion ?? ''))
                             <div>
                                 <strong>Posición:</strong>
-                                {{ $objetivos->Posicion ?? '' }}
+                                {{ $objetivos->posicion->Descripcion ?? '' }}
                             </div>
                         @endif
-                        @if (filled($objetivos->Orificios ?? ''))
+                        @if (filled($objetivos->orificios->Descripcion ?? ''))
                             <div>
                                 <strong>Orificios:</strong>
-                                {{ $objetivos->Orificios ?? '' }}
+                                {{ $objetivos->orificios->Descripcion ?? '' }}
                             </div>
                         @endif
-                        @if (filled($objetivos->Consistencia ?? ''))
+                        @if (filled($objetivos->consistencia->Descripcion ?? ''))
                             <div>
                                 <strong>Consistencia:</strong>
-                                {{ $objetivos->Consistencia ?? '' }}
+                                {{ $objetivos->consistencia->Descripcion ?? ''}}
                             </div>
                         @endif
                         @if (filled($objetivos->Dilatacion ?? ''))
@@ -578,10 +641,10 @@
                                 {{ $objetivos->AlturaP ?? '' }}
                             </div>
                         @endif
-                        @if (filled($objetivos->MembranasO ?? ''))
+                        @if (filled($objetivos->membranas->Descripcion ?? ''))
                             <div>
                                 <strong>Membranas Ovulares.:</strong>
-                                {{ $objetivos->MembranasO ?? '' }}
+                                {{ $objetivos->membranas->Descripcion ?? '' }}
                             </div>
                         @endif
                         @if (filled($objetivos->VariedadP ?? ''))

@@ -36,7 +36,7 @@ export default {
         }
     },
     mounted() {
-        console.log('🧪 idAtencion recibido:', this.idAtencion);
+       // console.log('🧪 idAtencion recibido:', this.idAtencion);
         if (this.idAtencion) {
             this.obtenerDatosObstetricos(this.idAtencion);
         }
@@ -46,7 +46,7 @@ export default {
         async obtenerDatosObstetricos(idAtencion) {
             try {
                 const { data } = await axios.get(`/obstetricia/obtener-datosObstetricos/${idAtencion}`);
-                console.log('🧪 Datos obstétricos recibidos:', data);  // <--- aquí
+              //  console.log('🧪 Datos obstétricos recibidos:', data);  // <--- aquí
                 this.obstetricos = data || {};
             } catch (e) {
                 console.error('❌ Error al obtener datos obstétricos:', e);

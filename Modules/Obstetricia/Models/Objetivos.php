@@ -92,6 +92,22 @@ class Objetivos extends ModelBase
     {
         return $this->belongsTo(Extremidades::class, 'IdExtremidades', 'IdExtremidades');
     }
+    public function posicion()
+    {
+        return $this->belongsTo(ObsPosicion::class, 'IdPosicion', 'IdPosicion');
+    }
+    public function orificios()
+    {
+        return $this->belongsTo(ObsOrificios::class, 'IdOrificios', 'IdOrificios');
+    }
+    public function consistencia()
+    {
+        return $this->belongsTo(ObsConsistencia::class, 'IdConsistencia', 'IdConsistencia');
+    }
+    public function membranas()
+    {
+        return $this->belongsTo(ObsMembranasOvulares::class, 'IdMembrana', 'IdMembrana');
+    }
     public function nota()
     {
         return $this->belongsTo(NotaEnfermeria::class, 'IdNota', 'IdNota')->withDefault();
