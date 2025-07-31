@@ -24,6 +24,7 @@ class ProgramacionBuscarCuentasResource extends JsonResource
             'Sexo' => $this->Paciente->Sexo->Descripcion,
             'NumeroArchivo' => $this->Paciente->NumeroArchivo,
             'NumeroHistoria' => $this->Paciente->NumeroHistoria,
+            'idFuenteFinanciamiento' => $this->ProgramacionCqx->Atencion->idFuenteFinanciamiento,
 
 
             'IdMedico' => $this->IdMedicoIngreso,

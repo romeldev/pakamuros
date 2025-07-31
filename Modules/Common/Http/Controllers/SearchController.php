@@ -261,26 +261,21 @@ class SearchController extends Controller
     public function servicios(Request $request)
     {
         $perPage = $request->input('itemsPerPage', 10);
-        $idFuente = $request->input('idFuenteFinanciamiento'); // o el nombre que uses
-
+        $idFuente = $request->input('idFuenteFinanciamiento');
 
         $data = DB::connection('sqlsrv_sigh')
             ->table('vw_ServiciosFinanciamiento')
             ->where('idFuenteFinanciamiento', $idFuente)
             ->when($request->search, function ($q, $search) {
-                $q->where('Nombre', 'like', "%{$search}%")
-                    ->orWhere('Codigo', 'like', "%{$search}%");
+                $q->where(function ($subquery) use ($search) {
+                    $subquery->where('Nombre', 'like', "%{$search}%")
+                        ->orWhere('Codigo', 'like', "%{$search}%");
+                });
             })
             ->paginate($perPage);
-        //  dd($idFuente);
-       // return response()->json($data);
+
         return ServicioResource::collection($data);
     }
-
-
-
-
-
 
     //PARA FCTURA CATALOGO PAQUETE -------------------------------------------------------------
     public function medicamentosPaquetes(Request $request)

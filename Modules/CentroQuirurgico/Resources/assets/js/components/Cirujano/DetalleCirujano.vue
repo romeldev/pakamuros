@@ -338,6 +338,8 @@ export default {
                 FinAnestesia: null,
                 InicioCirugia: null,
                 FinCirugia: null,
+                idFuenteFinanciamiento: null,
+
 
 
                 IdReporteCirujano: null,

@@ -55,6 +55,7 @@
                 :items="ordenesTerapias"
                 :Diagnosticos="diagnosticos"
                 :readMode="readonly"
+                :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento"
             />
         </v-col>
         <v-col cols="12" sm="12" :md="atencion.GeneraOrdenTerapia != 1 ? 12 : 7">

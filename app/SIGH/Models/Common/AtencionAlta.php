@@ -165,7 +165,7 @@ class AtencionAlta extends ModelSIGH
         $this->Atencion->AtencionDiagnosticosEgreso()->delete();
 
         // 5. GUARDAR MOTIVO DE ANULACION
-        $this->Atencion->MotivoEliminarAlta->update([
+        $this->Atencion->MotivoEliminarAlta()->create([
             'motivo' => $request->Motivo,
             'idusuario' => auth()->id(),
             'fecha' => now(),

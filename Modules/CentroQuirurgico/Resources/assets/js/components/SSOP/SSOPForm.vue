@@ -177,6 +177,7 @@ export default {
         form: new Form({
             id: null,
             UsuarioId: null,
+            idFuenteFinanciamiento: null,
             EspecialistaId: null,
             PacienteId: null,
             ServicioId: null,

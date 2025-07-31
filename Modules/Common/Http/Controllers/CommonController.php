@@ -143,6 +143,7 @@ use Modules\His\Models\HisCondicion;
 use Modules\His\Models\HisFinanciador;
 use Modules\His\Models\HisTipoActividad;
 use Modules\Refcon\Models\Maestro\Documento;
+use Modules\Common\Models\Agrupacion as ServicioGrupo;
 
 // use Modules\ConsultaExterna\Http\Resources\AtencionShowResource;
 
@@ -157,6 +158,15 @@ class CommonController extends Controller
         } catch (\Exception $e) {
             return response()->json($e->getMessage(), 500);
         }
+    }
+
+    private function getMetaGrupoServiciosTuaForm(Request $request)
+    {
+        // Obtener y formatear los grupos de servicios, ordenados por Nombre
+        $data['GrupoServiciosTua'] = ServicioGrupo::orderBy('Nombre')->displaySelect();
+
+        // Devolver los datos en formato JSON
+        return response()->json(['data' => $data]);
     }
 
     private function getMetaCatalogoEspecialidadForm(Request $request)

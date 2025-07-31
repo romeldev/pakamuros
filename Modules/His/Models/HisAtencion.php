@@ -3,6 +3,7 @@
 namespace Modules\His\Models;
 
 use App\Models\ModelBase;
+use App\SIGH\Models\Common\Cita;
 use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\Servicio;
@@ -15,6 +16,7 @@ use App\SIGH\Models\Maestra\Pais;
 use App\SIGH\Models\Maestra\Sexo;
 use Carbon\Carbon;
 use Modules\Common\Models\Empleado;
+use Modules\Common\Models\UpsHis;
 use Modules\His\Traits\HisBuilder;
 
 class HisAtencion extends ModelBase
@@ -102,6 +104,9 @@ class HisAtencion extends ModelBase
         "IdUsuarioEnvio",
         "Accion",
         "IdPaquete",
+
+        "FechaUltimoResultadoHb",
+        "IdPrueba",
     ];
 
     public $casts = [
@@ -132,6 +137,9 @@ class HisAtencion extends ModelBase
         "IdUsuarioModifica" => 'integer',
         "FechaEnvio" => 'datetime',
         "IdUsuarioEnvio" => 'integer',
+        "FechaUltimoResultadoHb" => 'date',
+        "IdPrueba" => 'integer',
+        'IdUps' => 'integer',
     ];
 
     public static function tiposCondicion()
@@ -195,6 +203,10 @@ class HisAtencion extends ModelBase
         return $this->belongsTo(Etnia::class, 'IdEtnia', 'IdEtniaSis')->withDefault();
     }
 
+    public function ups(){
+        return $this->belongsTo(UpsHis::class, 'IdUps', 'Id');
+    }
+
     public function estado()
     {
         return $this->belongsTo(HisEstado::class, 'IdEstado', 'Id')->withDefault();
@@ -235,6 +247,11 @@ class HisAtencion extends ModelBase
         return $this->belongsTo(Empleado::class, 'IdUsuarioCrea','IdEmpleado');
     }
 
+    public function usuarioEnvia()
+    {
+        return $this->belongsTo(Empleado::class, 'IdUsuarioEnvio','IdEmpleado');
+    }
+
     public function atencionCe()
     {
         return $this->hasOne(AtencionCe::class, 'idAtencion','IdAtencion');
@@ -263,6 +280,11 @@ class HisAtencion extends ModelBase
     public function tipoDocumento()
     {
         return $this->belongsTo(HisTipoDocumento::class,'IdTipoDoc','IdDocHis');
+    }
+
+    public function cita()
+    {
+        return $this->belongsTo(Cita::class, 'IdAtencion', 'IdAtencion');
     }
 
     public function getActividadesAttribute()
@@ -413,9 +435,6 @@ class HisAtencion extends ModelBase
 
 
     public function saveHis($request/*, $fill=false*/){
-        //dd($request);
-
-        //if($fill) $request = $this->fillRequest($request);
 
         $this->IdAtencion       = $request->IdAtencion;
         $this->IdPaciente       = $request->IdPaciente;
@@ -466,15 +485,18 @@ class HisAtencion extends ModelBase
         $this->EstadoRegistro = "A";
         $this->IdEstablecimiento = $this->Establecimiento->IdEstablecimiento;
         $this->IdEstablecimientoPaciente = $this->Establecimiento->IdEstablecimiento;
-        $this->IdUps    = $this->Servicio->Especialidad->IdUpsHis ?? null;
+        $this->IdUps    = $request->IdUps;
         $this->Observacion = $request->Observacion ?? null;
+
+        $this->FechaUltimoResultadoHb = $request->FechaUltimoResultadoHb;
+        $this->IdPrueba = $request->IdPrueba;
 
         $this->IdCondicionGestante = $this->IdSexo == Sexo::FEMENINO ? $request->IdCondicionGestante : null;
         $this->FechaUltimaRegla = $this->IdCondicionGestante == self::GESTANTE ? $request->FechaUltimaRegla : null;
         $this->save();
 
         $this->saveActividades($request->Actividades);
-        $this->savePersonalAtiendeRegistra($request->PersonalAtiende, $request->PersonalRegistra);
+        $this->savePersonalAtiendeRegistra($request->PersonalAtiende);
         
         if(!$this->FgDiag){
             $this->FgDiag = $this->Id;
@@ -486,10 +508,8 @@ class HisAtencion extends ModelBase
         
     }
 
-    public function savePersonalAtiendeRegistra($personalAtiende, $personalRegistra){
+    public function savePersonalAtiendeRegistra($personalAtiende){
 
-        $this->PersonalAtiendeRegistra->IdHis = $this->Id;
-        
         $this->PersonalAtiendeRegistra->IdEmpleadoAt = $personalAtiende['IdEmpleado'];
         $this->PersonalAtiendeRegistra->IdTipoDocumentoAt = $personalAtiende['IdTipoDocumento'];
         $this->PersonalAtiendeRegistra->NroDocumentoAt = $personalAtiende['NumeroDocumento'];
@@ -497,12 +517,27 @@ class HisAtencion extends ModelBase
         $this->PersonalAtiendeRegistra->IdProfesionAt = $personalAtiende['IdProfesion'];
         $this->PersonalAtiendeRegistra->IdCondicionAt = $personalAtiende['IdCondicion'];
 
-        $this->PersonalAtiendeRegistra->IdEmpleadoReg = $personalRegistra['IdEmpleado'];
-        $this->PersonalAtiendeRegistra->IdTipoDocumentoReg = $personalRegistra['IdTipoDocumento'];
-        $this->PersonalAtiendeRegistra->NroDocumentoReg = $personalRegistra['NumeroDocumento'];
-        $this->PersonalAtiendeRegistra->IdPaisReg = $personalRegistra['IdPais'];
-        $this->PersonalAtiendeRegistra->IdProfesionReg = $personalRegistra['IdProfesion'];
-        $this->PersonalAtiendeRegistra->IdCondicionReg = $personalRegistra['IdCondicion'];
+        $empleado = Empleado::find(auth()->id());
+        $this->PersonalAtiendeRegistra->IdEmpleadoReg = $empleado->IdEmpleado;
+        $this->PersonalAtiendeRegistra->IdTipoDocumentoReg = $empleado->TipoDocumento->CodigoHIS;
+        $this->PersonalAtiendeRegistra->NroDocumentoReg = $empleado->NroDocumento;
+        $this->PersonalAtiendeRegistra->IdPaisReg = $empleado->pais;
+        $this->PersonalAtiendeRegistra->IdProfesionReg = $empleado->TipoEmpleado->TipoEmpleadoHIS;
+        $this->PersonalAtiendeRegistra->IdCondicionReg = $empleado->CondicionEmpleado->IdCondicionHis;
+
+        $this->PersonalAtiendeRegistra->save();
+    }
+
+    public function savePersonalRegistra(){
+
+        $empleado = Empleado::find(auth()->id());
+        //$this->PersonalAtiendeRegistra->IdHis = $this->Id;
+        $this->PersonalAtiendeRegistra->IdEmpleadoReg = $empleado->IdEmpleado;
+        $this->PersonalAtiendeRegistra->IdTipoDocumentoReg = $empleado->TipoDocumento->CodigoHIS;
+        $this->PersonalAtiendeRegistra->NroDocumentoReg = $empleado->NroDocumento;
+        $this->PersonalAtiendeRegistra->IdPaisReg = $empleado->pais;
+        $this->PersonalAtiendeRegistra->IdProfesionReg = $empleado->TipoEmpleado->TipoEmpleadoHIS;
+        $this->PersonalAtiendeRegistra->IdCondicionReg = $empleado->CondicionEmpleado->IdCondicionHis;
 
         $this->PersonalAtiendeRegistra->save();
     }
@@ -549,13 +584,14 @@ class HisAtencion extends ModelBase
         $this->Procedimientos()->saveMany($arCp);
     }
 
-    public function fillRequest($request){
+    public function fillRequest($request, $IdUps=null){
 
         return (Object)[
             'IdAtencion'       => $request['IdAtencion'],
             'IdPaciente'       => $request['IdPaciente'],
             'NumeroAfiliacion' => $request['NumeroAfiliacion'],
             'IdServicio'       => $request['IdServicioIngreso'],
+            'IdUps'            => $IdUps, 
             'IdMedico'         => $request['IdMedicoIngreso'],
             'IdTipoServicio'   => $request['IdTipoServicio'],
             'ApellidoPaterno'  => $request['Paciente']['ApellidoPaterno'],

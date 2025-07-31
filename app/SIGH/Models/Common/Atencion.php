@@ -486,9 +486,13 @@ class Atencion extends ModelSIGH
         return $this->belongsTo(CondicionAlta::class, 'IdCondicionAlta', 'IdCondicionAlta')->withDefault();
     }
 
-    public function motivoEliminarAlta()
+    /*public function motivoEliminarAlta()
     {
         return $this->hasOne(AtencionMotivoEliminarAlta::class, 'IdAtencion', 'IdAtencion')->withDefault();
+    }*/
+    public function motivoEliminarAlta()
+    {
+        return $this->hasMany(AtencionMotivoEliminarAlta::class, 'IdAtencion', 'IdAtencion');
     }
 
     public function movimientoHistoriaClinia()

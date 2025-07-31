@@ -269,7 +269,6 @@ export default {
                     NumeroHistoria: null,
                     NumeroArchivo: null,
                     idFuenteFinanciamiento: null,
-
                 },
 
                 SolicitudSop: {

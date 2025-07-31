@@ -31,8 +31,9 @@ class TipoDocumentoController extends Controller
         DB::connection('sigh')->beginTransaction();
         try {
             $tipodocumento = TipoDocumento::create($request->only('IdDocIdentidad', 'Codigo',
-                             'Descripcion', 'CodigoSUNASA', 'CodigoSIS', 'CodigoHIS', 'CodigoRefcon', 'CodigoDiabetes', 'CodigoPKC'));
-            // return new TipoDocumentoResource($tipodocumento);
+                             'Descripcion', 'CodigoSUNASA', 'CodigoSIS', 'CodigoHIS', 'CodigoRefcon', 'CodigoDiabetes', 'CodigoPKC', 'CodigoSuSalud'));
+            // // return new TipoDocumentoResource($tipodocumento);
+            //$tipodocumento = (new TipoDocumento())->saveData($request);
             DB::connection('sigh')->commit();
             return new TipoDocumentoResource($tipodocumento);
         } catch (\Exception $e) {

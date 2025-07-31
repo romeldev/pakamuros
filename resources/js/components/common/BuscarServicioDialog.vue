@@ -1,42 +1,82 @@
 <template>
     <div class="text-center">
-        <v-menu v-model="menu" :close-on-content-click="false" :close-on-press-espace="true" :nudge-width="width"
-            offset-y>
+        <v-menu
+            v-model="menu"
+            :close-on-content-click="false"
+            :close-on-press-espace="true"
+            :nudge-width="width"
+            offset-y
+
+        >
             <template v-slot:activator="{ on, attrs }">
-                <v-btn color="info" dark v-bind="attrs" v-on="on" rounded small icon>
+                <v-btn
+                    color="info"
+                    dark
+                    v-bind="attrs"
+                    v-on="on"
+                    rounded
+                    small
+                    icon
+                >
                     <v-icon>mdi-magnify</v-icon>
                 </v-btn>
             </template>
 
             <v-card>
                 <v-card-title>
-                    <v-text-field dense solo class="select-prepend" type="search" autofocus ref="search"
-                        placeholder="Buscar" v-model="form.search" @keydown.stop="onKeyDown" @keyup.enter="getData()"
-                        hide-details="auto" :error="form.errors.has('search')"
-                        :error-messages="form.errors.get('search')"></v-text-field>
+                    <v-text-field dense solo
+                        class="select-prepend"
+                        type="search"
+                        autofocus
+                        ref="search"
+                        placeholder="Buscar"
+                        v-model="form.search"
+                        @keydown.stop="onKeyDown"
+                        @keyup.enter="getData()"
+                        hide-details="auto"
+                        :error="form.errors.has('search')"
+                        :error-messages="form.errors.get('search')"
+                    ></v-text-field>
                 </v-card-title>
 
                 <v-card-text class="pa-0">
-                    <v-data-table dense :headers="headers" :items="items" :loading="loading" item-key="IdDiagnostico"
-                        @click:row="onSelect" disable-sort disable-filter disable-pagination hide-default-footer
-                        mobile-breakpoint="0" fixed-header height="300px">
-                        <template v-slot:[`item.SaldoCantidad`]="{ item }">
+                    <v-data-table dense
+                        :headers="headers"
+                        :items="items"
+                        :loading="loading"
+                        item-key="IdDiagnostico"
+                        @click:row="onSelect"
+
+                        disable-sort
+                        disable-filter
+                        disable-pagination
+                        hide-default-footer
+                        mobile-breakpoint="0"
+
+                        fixed-header
+                        height="300px"
+                    >
+                        <template v-slot:[`item.SaldoCantidad`]="{ item }" >
                             {{ item.SaldoCantidad | decimal(0) }}
                         </template>
-                        <template v-slot:[`item.SaldoFarm`]="{ item }">
+                        <template v-slot:[`item.SaldoFarm`]="{ item }" >
                             {{ item.SaldoFarm | decimal(0) }}
                         </template>
-                        <template v-slot:[`item.StockGeneral`]="{ item }">
+                        <template v-slot:[`item.StockGeneral`]="{ item }" >
                             {{ item.StockGeneral | decimal(0) }}
                         </template>
-                        <template v-slot:[`item.Precio`]="{ item }">
+                        <template v-slot:[`item.Precio`]="{ item }" >
                             {{ item.Precio | decimal(2) }}
                         </template>
                     </v-data-table>
                 </v-card-text>
                 <v-card-actions>
-                    <v-pagination class="mx-auto" v-model="page" :length="pageCount" total-visible="7"
-                        @input="getData(false)"></v-pagination>
+                    <v-pagination class="mx-auto"
+                        v-model="page"
+                        :length="pageCount"
+                        total-visible="7"
+                        @input="getData(false)"
+                    ></v-pagination>
                 </v-card-actions>
             </v-card>
         </v-menu>
@@ -47,7 +87,7 @@
 export default {
 
     props: {
-        datosform: {
+         datosform: {
             type: Object,
             required: true
         },
@@ -55,6 +95,7 @@ export default {
             type: Number,
             required: true
         },
+    
         width: { type: Number, default: 500 },
         closeAfterSelect: { type: Boolean, default: false },
     },
@@ -67,6 +108,7 @@ export default {
             form: new Form({
                 search: null,
             }),
+
             loading: false,
 
             items: [],
@@ -95,8 +137,7 @@ export default {
             this.allowEscKey = true; // establece la variable de estado en true cuando se escribe texto
         }
     },
-    mounted() {
-    },
+
 
     methods: {
 
@@ -134,7 +175,9 @@ export default {
             this.pageCount = 0
             this.canFetch = false
         },
-        async getData(resetPage = true) {
+
+  
+         async getData(resetPage = true) {
             console.log("HOLAAAAA")
                     console.log("recibiendo parametro",this.idFuenteFinanciamiento)
 
@@ -164,19 +207,18 @@ export default {
                 this.loading = false;
             }
         },
-
-
     }
 }
 </script>
 
 <style scoped>
-.select-prepend>.v-input__prepend-outer {
-    margin-top: 0px !important;
-}
+    .select-prepend > .v-input__prepend-outer {
+        margin-top: 0px !important;
+    }
 
 
-.table-detail {
-    padding: 0px !important;
-}
+    .table-detail {
+        padding: 0px !important;
+    }
+
 </style>

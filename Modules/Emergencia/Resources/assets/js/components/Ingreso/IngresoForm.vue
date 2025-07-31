@@ -78,6 +78,7 @@
                                             :readonly="loadingBuscarPaciente || readonly"
                                             :loading="loadingBuscarPaciente"
                                             :disabled="readonly"
+                                            :clearable="clearable"
                                             @keypress="onlyNumber($event)"
                                         ></v-text-field>
                                     </v-col>

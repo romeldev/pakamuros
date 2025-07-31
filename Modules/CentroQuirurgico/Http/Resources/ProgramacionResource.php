@@ -26,6 +26,7 @@ class ProgramacionResource extends JsonResource
             'FechaProg' => $this->FechaProg,
             'Sala' => $this->Sala->Nombre,
             'Orden' => $this->Orden,
+            'idFuenteFinanciamiento' =>  $this->Atencion->idFuenteFinanciamiento,
             'Paciente' => $this->Atencion->Paciente->ApellidosNombres,
             'NumeroArchivo' => $this->Atencion->Paciente->NumeroArchivo,
             'NumeroHistoria' => $this->Atencion->Paciente->NumeroHistoria,
