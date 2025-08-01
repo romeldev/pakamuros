@@ -31,6 +31,9 @@ Route::prefix('common')->group(function() {
     Route::get('/receta-farms/{recetaFarm}/indicaciones', 'RecetaFarmController@formatoIndicaciones');
     Route::get('/receta-farms/{recetaFarm}/receta', 'RecetaFarmController@receta');
 
+    // anular receta
+    Route::put('/receta-farms/{recetaFarm}/anular', 'RecetaFarmController@anular');
+
     Route::get('/receta-psico/{codigo}', 'RecetaFarmController@reporteRecetaPsico');
 
 

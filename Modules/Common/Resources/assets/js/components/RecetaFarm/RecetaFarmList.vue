@@ -79,6 +79,16 @@
                     {{ item.Fecha | moment('DD/MM/YYYY HH:mm') }}
                 </template>
 
+                <template v-slot:[`item.TipoRecetaAtencion`]="{ item }" >
+                    {{ item.TipoRecetaAtencion }}
+                    <v-chip v-if="item.EsRecetaEspecial" x-small
+                        color="orange"
+                        text-color="white"
+                    >
+                        RE: {{ item.RecetaEspecialCorrelativo }}
+                    </v-chip>
+                </template>
+
                 <template v-slot:[`item.Estado`]="{ item }" >
                     <v-chip x-small outlined
                         :color="item.EstadoColor"

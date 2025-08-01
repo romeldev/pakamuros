@@ -50,10 +50,9 @@ class RecetaFarmController extends Controller
     {
         DB::connection('sigh')->beginTransaction();
         try {
-            $receta = (new RecetaFarm())->saveData($request);
-            // return new RecetaFarmResource($receta);
+            $receta = (new RecetaFarm())->saveData2($request);
             DB::connection('sigh')->commit();
-            return new RecetaFarmResource($receta);
+            return RecetaFarmResource::collection($receta);
         } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);
@@ -64,10 +63,9 @@ class RecetaFarmController extends Controller
     {
         DB::connection('sigh')->beginTransaction();
         try {
-            $recetaFarm->saveData($request);
-            // return new RecetaFarmResource($recetaFarm);
+            $receta = $recetaFarm->saveData2($request);
             DB::connection('sigh')->commit();
-            return new RecetaFarmResource($recetaFarm);
+            return RecetaFarmResource::collection($receta);
         } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);
@@ -88,6 +86,20 @@ class RecetaFarmController extends Controller
             Auditoria::Agregar( auth()->id(), Auditoria::ELIMINAR, $recetaFarm->idReceta, 'RecetaCabecera', deviceName(), $recetaFarm->toArray() );
             DB::connection('sigh')->commit();
             return response()->json(['deleted' => true]);
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
+    public function anular(RecetaFarm $recetaFarm)
+    {
+        DB::connection('sigh')->beginTransaction();
+        try {
+            $recetaFarm->anularData();
+            Auditoria::Agregar( auth()->id(), Auditoria::MODIFICAR, $recetaFarm->idReceta, 'RecetaCabecera', deviceName(), $recetaFarm->toArray() );
+            DB::connection('sigh')->commit();
+            return new RecetaFarmResource($recetaFarm);
         } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);
@@ -120,6 +132,9 @@ class RecetaFarmController extends Controller
         $receta = $recetaFarm;
 
         $template = 'common::reports.receta.medicamentos';
+
+        if($receta->EsRecetaEspecial) 
+            $template = 'common::reports.receta.especial';
 
         if($receta->IdTipoRecetaAtencion == Receta::RECETA_SOLICITUD_DISPOSITIVOS) 
             $template = 'common::reports.receta.solicitud-dispositivos-medicos';

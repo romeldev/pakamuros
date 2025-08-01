@@ -14,7 +14,7 @@
                     :IdTipoRecetaAtencion="form.IdTipoRecetaAtencion"
                     @click:row="handleBuscar"
                     title="Farmacia"
-                    v-if="readonly==false"
+                    v-if="readonly==false && !form.EsRecetaEspecial"
                     ref="BuscadorServMed"
                 />
 
@@ -26,7 +26,7 @@
                     :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento"
                     :diagnosticos="diagnosticos"
                     @click:select="handleSelectPack"
-                    v-if="readonly==false"
+                    v-if="readonly==false && !form.EsRecetaEspecial"
                 />
                 <!--v-switch
                     dense hide-details="auto"
@@ -60,7 +60,7 @@
                         </tr>
                     </thead>
                     <tbody style="background-color: #f3faff;">
-                        <tr v-for="(item, index) in form.Detalles.filter(x => x.TipoProducto==0)" :key="`med-${index}`">
+                        <tr v-for="(item, index) in form.Detalles.filter(x => x.TipoProducto==0)" :key="`med-${index}`" :style="item.EsControlado ? 'background-color: #faebd7;' : ''">
                             <!-- DIAGNOSTICO -->
                             <td>
                                 <select
@@ -313,13 +313,13 @@
                     <v-icon left>mdi-book-open</v-icon>Prescripción
                 </v-btn>
                 <v-btn color="primary"
-                    @click="onSubmit()"
+                    @click="validar()"
                     :loading="saving"
                     v-if="action=='create'"
                 >Crear</v-btn>
 
                 <v-btn color="success"
-                    @click="onSubmit()"
+                    @click="validar()"
                     :loading="saving"
                     v-if="action=='edit'"
                 >Actualizar</v-btn>
@@ -329,6 +329,13 @@
                     :loading="saving"
                     v-if="action=='delete'"
                 >Eliminar</v-btn>
+
+                <v-btn color="error"
+                    @click="anular()"
+                    :loading="saving"
+                    v-if="action=='anular'"
+                >Anular</v-btn>
+
             </v-card-actions>
         </v-card>
 
@@ -389,6 +396,7 @@ export default {
                 //RecetaInterna:false,
                 IdTipoRecetaAtencion: null,
                 IdUnidadMedidaDosis: null,
+                EsRecetaEspecial: false,
             }),
 
             index: null,
@@ -493,7 +501,8 @@ export default {
                         IdDiagnostico,
                         item.StockGeneral > 0,
                         esInsumo? 1: null, // cada 24 horas
-                        item.TipoProducto
+                        item.TipoProducto,
+                        item.EsControlado,
                     )
                 }
             })
@@ -558,7 +567,11 @@ export default {
                             detalle.Producto.Codigo+' - '+detalle.Producto.Nombre,
                             detalle.Producto.Precio,
                             parseInt(detalle.Cantidad),
-                            IdDiagnostico
+                            IdDiagnostico,
+                            null,
+                            null,
+                            null,
+                            detalle.Producto.EsControlado
                         )
                         added.push(detalle.Producto.Nombre)
                     }
@@ -584,7 +597,8 @@ export default {
                         IdDiagnostico,
                         item.StockGeneral > 0,
                         this.form.IdTipoRecetaAtencion == this.RAPIDA /*this.form.RecetaInterna*/ ? 8 : 7, // cada 24 horas
-                        item.TipoProducto
+                        item.TipoProducto,
+                        item.EsControlado,
                     )
                     this.$toast('info', `Item ${item.Nombre} agregado!`)
 
@@ -655,6 +669,21 @@ export default {
             this.index = null
         },
 
+        async validar(){
+            if(!this.form.EsRecetaEspecial && this.recetaControlada > 0){
+                const message = `La receta generará ${this.recetaControlada} receta${this.recetaControlada> 1 ? 's' : ''} especial${this.recetaControlada> 1 ? 'es' : ''}`
+                this.$store.dispatch("DIALOG_CONFIRM", {
+                    title: "Receta Especial",
+                    message: message,
+                    callback: () => {
+                        this.onSubmit()
+                    },
+                });
+                return
+            }
+            await this.onSubmit()
+        },
+
         async onSubmit() {
             if( this.action=='delete' && !confirm("¿Desea eliminar el registro?")) { return }
             try {
@@ -674,6 +703,20 @@ export default {
                     this.$toast('info', 'Solicitud Eliminada!')
                     this.$emit('submited', {action: this.action, item: this.form.data(), index: this.index })
                 }
+                this.closeForm()
+            } catch (error) {
+                this.$toast('error', error.message)
+            } finally {
+                this.saving = false
+            }
+        },
+
+        async anular(){
+            try {
+                this.saving = true
+                const { data } = await axios.put(`${this.apiResource}/${this.form.IdReceta}/anular`)
+                this.$toast('info', 'Receta Anulada!')
+                this.$emit('submited', {action: this.action, item: data.data, index: this.index })
                 this.closeForm()
             } catch (error) {
                 this.$toast('error', error.message)
