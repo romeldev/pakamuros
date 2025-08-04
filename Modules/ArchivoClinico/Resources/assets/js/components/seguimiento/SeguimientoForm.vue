@@ -322,7 +322,8 @@ export default {
 
         viewHistoria(item){
             if(item.IdTipoServicio == 1){
-                window.open(`/externa/reportes/${item.IdAtencion}/formato`, '_blank')
+                // window.open(`/externa/reportes/${item.IdAtencion}/formato`, '_blank')
+                window.open(`/reporte/formato-ce/${item.IdAtencion}`, '_blank')
             }else if([2,4].includes(item.IdTipoServicio)){
                 window.open(`/emergencia/atenciones/${item.IdAtencion}/historiaAll`, '_blank')
             }
