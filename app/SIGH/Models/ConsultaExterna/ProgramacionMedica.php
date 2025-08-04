@@ -10,8 +10,12 @@ use App\SIGH\Models\Maestra\DepartamentoHospital;
 use App\SIGH\Models\Maestra\Especialidad;
 use App\SIGH\Models\Maestra\TipoProgramacion;
 use Carbon\Carbon;
+use Modules\Firma\Models\Doc;
+use Modules\Reporte\Traits\ReporteHojaHis;
 
 class ProgramacionMedica extends ModelSIGH {
+    
+    use ReporteHojaHis;
 
     protected $table = 'ProgramacionMedica';
 
@@ -81,6 +85,13 @@ class ProgramacionMedica extends ModelSIGH {
 
     public function citas(){
         return $this->hasMany(Cita::class, 'IdProgramacion', 'IdProgramacion');
+    }
+
+    public function docHojaHis()
+    {
+        return $this->hasOne(Doc::class, 'IdReporte', 'IdProgramacion')
+            ->where('TipoReporte', Doc::HOJA_HIS)
+            ->withDefault(['TipoReporte' => Doc::HOJA_HIS]);
     }
 
     public function getCuposAttribute()

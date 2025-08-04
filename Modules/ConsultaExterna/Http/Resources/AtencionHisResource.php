@@ -3,6 +3,7 @@
 namespace Modules\ConsultaExterna\Http\Resources;
 
 use Illuminate\Http\Resources\Json\JsonResource;
+use Modules\His\Http\Resources\DocResource;
 
 class AtencionHisResource extends JsonResource
 {
@@ -23,6 +24,7 @@ class AtencionHisResource extends JsonResource
                 'Descripcion',
                 'Color',
             ]),
+            'Doc' => DocResource::make($this->Atencion->Cita->Programacion->DocHojaHis),
         ];
     }
 }

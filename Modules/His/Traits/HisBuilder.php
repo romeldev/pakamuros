@@ -80,12 +80,12 @@ trait HisBuilder
             'IdProfesionAt'    => intval($this->Atencion->MedicoIngreso->Empleado->TipoEmpleado->TipoEmpleadoHIS),
             'IdCondicionAt'    => $this->Atencion->MedicoIngreso->Empleado->CondicionEmpleado->IdCondicionHis,
 
-            'IdEmpleadoReg' => $this->Atencion->MedicoIngreso->Empleado->IdEmpleado,
+            /*'IdEmpleadoReg' => $this->Atencion->MedicoIngreso->Empleado->IdEmpleado,
             'NroDocumentoReg' => $this->Atencion->MedicoIngreso->Empleado->NroDocumento,
             'IdTipoDocumentoReg' => $this->Atencion->MedicoIngreso->Empleado->TipoDocumento->CodigoHIS,
             'IdPaisReg'          => $this->Atencion->MedicoIngreso->Empleado->pais,
             'IdProfesionReg'    => intval($this->Atencion->MedicoIngreso->Empleado->TipoEmpleado->TipoEmpleadoHIS),
-            'IdCondicionReg'    => $this->Atencion->MedicoIngreso->Empleado->CondicionEmpleado->IdCondicionHis,
+            'IdCondicionReg'    => $this->Atencion->MedicoIngreso->Empleado->CondicionEmpleado->IdCondicionHis,*/
         ]);
     }
 

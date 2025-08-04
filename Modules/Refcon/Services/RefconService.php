@@ -49,8 +49,8 @@ class RefconService implements RefconServiceInterface
     public function consultaReferencia($data)
     {   
         // consultar a produccion 
-        //$this->url = 'https://servicios.minsa.gob.pe/mcs-servicios-refcon';
-        //$this->password = '';
+        #$this->url = 'https://servicios.minsa.gob.pe/mcs-servicios-refcon';
+        #$this->password = '';
 
         $slug = 'servicio/v1.0.0/consultaReferencia';
         $url = $this->url.'/'.$slug;

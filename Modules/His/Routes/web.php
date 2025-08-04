@@ -19,6 +19,9 @@ Route::prefix('his')->group(function() {
         'atenciones-his' => 'his'
     ]);
 
+    //Route::delete('delete/{programacion}', 'HisController@destroyProgramacion');
+    Route::get('programacion/{programacion}/atenciones', 'HisController@atencionesProgramacion');
+
     Route::post('atenciones-his/{his}/send', 'HisMinsaController@send');
     
     Route::post('registrar', 'HisController@registrar');
@@ -42,6 +45,13 @@ Route::prefix('his')->group(function() {
 
     Route::get('actividad', 'BuscarController@buscarActividad');
     Route::get('build/data', 'HisController@buildData');
+
+    Route::get('medico/programacion', 'HisController@getProgramacionMedico');
+
+    Route::prefix('/reporte')->group(function(){
+        Route::get('productividad', 'ReporteController@productividad');
+    });
+
 
     //Integracion minsa
     Route::prefix('HISMINSA')->group(function(){

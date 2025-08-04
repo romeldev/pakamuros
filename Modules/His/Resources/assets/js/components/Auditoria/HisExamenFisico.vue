@@ -86,7 +86,13 @@ export default {
             icon: 'mdi-stethoscope',
             title: 'EXÁMEN FÍSICO',
         }
+    },
+
+    computed:{
+
     }
+
+    
 }
 </script>
 
