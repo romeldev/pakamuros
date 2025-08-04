@@ -26,9 +26,8 @@
                     {{ item.FechaRegistro? $moment(item.FechaRegistro).format('DD/MM/YYYY HH:mm'): ''}}
                 </template>
                 <template v-slot:[`item.Cama`]="{ item }" >
-                    <v-chip x-small color="warning">
-                        {{ item.Cama?.Codigo }}
-                    </v-chip>
+                    <v-icon v-if="!item.Cama?.Codigo" size="20">mdi-train-car-flatbed</v-icon>
+                    <span v-else>{{ item.Cama?.Codigo }}</span>
                 </template>
                 <template v-slot:[`item.Recibido`]="{ item }" >
                     <v-icon small color="green" v-if="item.Recibido" :title="item.FechaHoraOcupacion? $moment(item.FechaHoraOcupacion).format('DD/MM/YYYY HH:mm'): null">mdi-check-bold</v-icon>
