@@ -96,7 +96,11 @@ class NotaEnfermeriaResource extends JsonResource
       'Usuario' => $this->Responsable->UserAbrev,
       'Servicio' => $this->Estancia->Servicio->Nombre ?? '',
       'Mamas' => $this->Objetivos->Mamas?? '',
-      'Objetivos' => $this->whenLoaded('Objetivos'),
+      'MotivoIngreso' => $this->Anamnesis->MotivoIngreso?? '',
+     // 'Objetivos' => $this->whenLoaded('Objetivos'),
+   //  'Objetivos' => ObsObjetivoResource::collection($this->whenLoaded('Objetivos')),
+     'Objetivos' => new ObsObjetivoResource($this->whenLoaded('Objetivos')),
+      'Anamnesis' => $this->whenLoaded('Anamnesis'),
       //  'IdEstancia' => $this->IdEstanciaHospitalaria,
 
     ];

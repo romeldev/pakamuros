@@ -112,13 +112,6 @@ export default {
             { text: 'SIGNOS VITALES', path: 'obstetricia.atencion.signos', icon: 'mdi-heart-pulse' },
             { text: 'NOTAS DE OBSTETRICIA', path: 'obstetricia.atencion.notas', icon: 'mdi-clipboard-edit-outline' },
             { text: 'BALANCE HÍDRICO', path: 'obstetricia.atencion.balance-hidrico', icon: 'mdi-scale-balance' },
-            // { text: 'ESCALAS', path: 'obstetricia.atencion.escala-detalle', icon: 'mdi-ruler' },
-            //{ text: 'DISP. MÉDICOS', path: 'enfermeria.atencion.dispositivos-medicos', icon: 'mdi-medical-bag' },
-            // { text: 'GESTIÓN CAMAS', path: 'enfermeria.atencion.gestioncamas', icon: 'notranslate mdi mdi-bed theme--light' },
-            // { text: 'KARDEX', path: 'externa.atencion.kardex', icon: 'mdi-table' },
-            // { text: 'INSUMOS', path: 'enfermeria.atencion.insumos', icon: 'mdi-file-document-arrow-right-outline' },
-            // { text: 'OTROS1', path: 'externa.atencion.interconsultas', icon: 'mdi-cube' },
-            // { text: 'OTROS2', path: 'externa.atencion.interconsultas', icon: 'mdi-cube' },
         ],
     }),
 
@@ -128,10 +121,8 @@ export default {
         },
     },
     mounted() {
-        console.log('atenciones padre', this.atencion);
-
+        //console.log('atenciones padre', this.atencion);
     },
-
     computed: {
         ...mapState({
             atencion: (state) => state.obstetricia.atencion.atencion,
@@ -177,8 +168,6 @@ export default {
             }
             return descripcion;
         },
-
-
 
         _sizeBarMain() {
             return this.$vuetify.breakpoint.smAndDown ? 56 : 64

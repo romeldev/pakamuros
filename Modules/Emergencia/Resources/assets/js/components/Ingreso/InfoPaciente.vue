@@ -8,6 +8,10 @@
             Edad: {{ preAdmision.EdadDescripcion }} <br>
             Sexo: {{ preAdmision.TipoSexo }} <br>
             {{ preAdmision.DocIdentidad }}: {{ preAdmision.NroDocumento }} <br>
+             <!-- Solo mostrar si es mujer -->
+            <div v-if="preAdmision.TipoSexo === 'Femenino'">
+                Condición Materna: {{ preAdmision.CondicionMaterna }}
+            </div>
         </v-card-text>
     </v-card>
 </template>
@@ -24,6 +28,9 @@ export default {
             icon: 'mdi-human-male',
             title: 'PACIENTE',
         }
+    },
+      mounted() {
+       // console.log('PreAdmisión al montar:', this.preAdmision);
     }
 }
 </script>

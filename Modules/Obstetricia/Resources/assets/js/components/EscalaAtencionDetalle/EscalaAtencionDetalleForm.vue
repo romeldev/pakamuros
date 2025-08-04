@@ -158,7 +158,7 @@ export default {
             return subescalas;
         },
       paciente() {
-            console.log("Atencionform--->",this.Atencion)
+            //console.log("Atencionform--->",this.Atencion)
              return this.Atencion.paciente || this.Atencion.Paciente ;
             //return this.Atencion.Paciente;
         },

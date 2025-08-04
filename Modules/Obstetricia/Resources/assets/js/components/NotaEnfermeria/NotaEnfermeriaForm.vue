@@ -178,9 +178,7 @@ export default {
     },
 
     mounted() {
-        // Llama al método cuando el componente se monte
-        const id = this.$route.params.id; // Supongo que el ID del paciente viene de los parámetros de la ruta
-        // console.log('ID obtenido de la ruta:', id); // Verifica el ID en la consola
+        const id = this.$route.params.id;
         this.obtengonombrepaciente(id);
         this.obtengoNombreServicio(id);
         this.obtenerNombreUsuario();
@@ -200,7 +198,6 @@ export default {
                     IdServicio: this.ServicioIngreso
                 }
             }
-
             const ingreso = {
                 IdTipoEdad: this.Atencion.IdTipoEdad,
                 Edad: this.Atencion.Edad,
@@ -224,17 +221,12 @@ export default {
                 const params = {
                     IdAtencion: this.IdAtencion,
                     IdEmerHosp: this.Atencion.EmerHosp?.Atencion.IdAtencion
-
                 }
-                // Agregar el console.log aquí para ver los valores de IdAtencion
-                console.log('IdAtencionnn:', this.IdAtencion);
-                console.log('IdEmerHospnn:', this.Atencion.EmerHosp?.Atencion.IdAtencion);
                 const { data } = await this.form.get(this.apiResource, { params })
                 this.items = data.data
                 this.itemsLoaded = true
                 let countAbierto = 0;
                 let countCerrado = 0;
-
                 this.controlestadoabierto = countAbierto
                 this.controlestadocerrado = countCerrado
             } catch (error) {
@@ -243,25 +235,6 @@ export default {
             } finally {
                 this.loading = false
             }
-        },
-        rangeStr(vn) {
-            let range = this.rangeArr(vn)
-
-            if (range.length > 0) {
-                return '[' + range.join(' - ') + ' ]'
-            }
-            return ''
-        },
-
-        rangeArr(vn) {
-            let range = []
-            if (vn) {
-                range = [
-                    parseInt(vn.ValorNormalMinimo),
-                    parseInt(vn.ValorNormalMaximo),
-                ]
-            }
-            return range
         },
 
         convertirFecha(fecha) {
@@ -286,7 +259,7 @@ export default {
                 this.form.IdServicio = item.IdServicio;
                 this.form.IdNota = item.IdNota;
                 this.form.IdResponsablee = item.IdResponsablee;
-                console.log('item', item)
+                //  console.log('item', item)
             }
             else if (action === 'cerrarnota') {
                 this.form.HoraApertura = horaActual;
@@ -304,17 +277,12 @@ export default {
                 this.form.IdServicio = item.IdServicio
                 this.form.IdResponsablee = item.IdResponsablee;
                 this.title = 'NOTA DE OBSTETRICIA - ' + this.paciente
-
             }
-
             else if (action === 'cerrarnota') {
                 this.title = 'NOTA DE OBSTETRICIA - ' + this.paciente
                 this.idnota = item.IdNota
                 this.FechaApertura = item.FechaCierre
                 this.IdResponsablee = item.IdResponsablee
-
-                // this.FechaApertura = item.FechaApertura;  // Fecha de apertura original
-                // this.FechaCierre = item.FechaCierre;  // Fecha de cierre se establece a la hora actual
             }
             else {
                 //action eliminar
@@ -322,81 +290,41 @@ export default {
                 this.title = 'NOTA DE OBSTETRICIA - ' + this.paciente
                 this.form.HoraApertura = horaActual;
                 this.form.HoraCierre = horaActual;
-                console.log("fecha", this.convertirFecha(item.FechaApertura))
-                // this.form.FechaApertura = this.convertirFecha(item.FechaApertura)
-                // if (item) {
-                //     this.form.fill(JSON.parse(JSON.stringify(item))); // Asegurarse de clonar el objeto si es necesario
-                // }
+                // console.log("fecha", this.convertirFecha(item.FechaApertura))
+
             }
         },
 
-        // async obtengonombrepaciente(id) {
-        //     axios.get(`/enfermeria/get_nombre_paciente/${id}`).then(response => {
-        //         let rpta = response.data[0].paciente
-        //         let segundonombre = (rpta.SegundoNombre != null) ? rpta.SegundoNombre : '';
-        //         let tercernombre = (rpta.TercerNombre != null) ? rpta.TercerNombre : '';
-        //         let nombrepaciente = rpta.ApellidoPaterno + ' ' + rpta.ApellidoMaterno + ' ' + rpta.PrimerNombre + ' ' + segundonombre + ' ' + tercernombre
-        //         console.log('nombrepaciente===>', nombrepaciente); // Puedes imprimir la respuesta del servidor en la consola
-        //         this.paciente = nombrepaciente;
-        //     })
-        //         .catch(error => {
-        //             // Manejar errores en la solicitud
-        //             console.error('Error al eliminar detalle:', error);
-        //         });
-        // },
         async obtengonombrepaciente(id) {
             axios.get(`/obstetricia/get_nombre_paciente/${id}`).then(response => {
                 let rpta = response.data[0].paciente;
                 let primerNombre = rpta.PrimerNombre || '';
                 let apellidoMaterno = rpta.ApellidoMaterno || '';
-
                 let nombrepaciente = primerNombre + ' ' + apellidoMaterno;
-                console.log('nombrepaciente===>', nombrepaciente);
+                //  console.log('nombrepaciente===>', nombrepaciente);
                 this.paciente = nombrepaciente;
             })
                 .catch(error => {
                     console.error('Error al obtener el nombre del paciente:', error);
                 });
         },
-
-        // async obtengoNombreServicio(id) {
-        //     try {
-        //         console.log('Solicitando nombre del servicio para ID:', id);
-        //         const response = await axios.get(`/obstetricia/get_nombre_servicio/${id}`);
-        //         console.log('Respuesta del servidor:', response.data);
-
-        //         if (response.data && response.data.Nombre) {
-        //             console.log('Nombre del servicio obtenido:', response.data.Nombre);
-        //             this.servicio = response.data.Nombre;
-        //         } else {
-        //             console.warn('No se encontró el nombre del servicio.');
-        //             this.servicio = 'Servicio desconocido';
-        //         }
-        //     } catch (error) {
-        //         console.error('Error al obtener el nombre del servicio:', error);
-        //         this.servicio = 'Error al cargar el servicio';
-        //     }
-        // },
         async obtengoNombreServicio(id) {
             try {
-                console.log(`🔍 Solicitando nombre del servicio para la atención ID: ${id}`);
-
+                // console.log(`🔍 Solicitando nombre del servicio para la atención ID: ${id}`);
                 const response = await axios.get(`/obstetricia/get_nombre_servicio/${id}`);
-
                 // Verificamos si el servidor devolvió un nombre válido
                 if (response.status === 200 && response.data?.Nombre) {
                     this.servicio = response.data.Nombre;
-                    console.log(`✅ Servicio encontrado: ${this.servicio}`);
+                    // console.log(`✅ Servicio encontrado: ${this.servicio}`);
                 } else {
                     this.servicio = 'Servicio desconocido';
-                    console.warn('⚠️ No se encontró una estancia válida con LlegoAlServicio == 1.');
+                    // console.warn('⚠️ No se encontró una estancia válida con LlegoAlServicio == 1.');
                 }
             } catch (error) {
                 console.error('❌ Error al obtener el nombre del servicio:', error);
                 this.servicio = 'Error al cargar el servicio';
             }
         },
-
 
         async obtenerNombreUsuario() {
             try {
@@ -429,7 +357,6 @@ export default {
                 const method = this.action == 'edit' ? 'PUT' : (this.action == 'delete' ? 'DELETE' : 'POST')
                 const url = method == 'POST' ? `${this.apiResource}` : `${this.apiResource}/${this.form.IdNota}`
                 if (this.action == 'create') {
-
                     const idAtencion = this.form.IdAtencion;
                     //console.log('idAtencion', idAtencion)
                     //return
@@ -447,9 +374,8 @@ export default {
                         return;
                     }
                     // Acciones para el caso 'create'
-
                 } else if (this.action == 'cerrarnota') {
-                    console.log('-===->', this.form)
+                    //  console.log('-===->', this.form)
                     if (!this.form.CierreFinal && !this.form.IdMedico) {
                         this.$toast('error', 'Seleccione al obstetra que continuará la atención');
                         return;
@@ -462,7 +388,7 @@ export default {
                         const fechaApertura = fechaAperturaResponse.data.FechaApertura
                             ? moment(fechaAperturaResponse.data.FechaApertura)
                             : null;
-                        console.log("Fecha de apertura obtenida:", fechaApertura ? fechaApertura.format('YYYY-MM-DD HH:mm:ss') : "No disponible");
+                        // console.log("Fecha de apertura obtenida:", fechaApertura ? fechaApertura.format('YYYY-MM-DD HH:mm:ss') : "No disponible");
                         if (!fechaApertura) {
                             this.$toast('error', 'No se pudo obtener la fecha de apertura.');
                             return;
@@ -484,27 +410,25 @@ export default {
                             const fechaIntervencion = fechaIntervencionResponse.data.FechaRegistro
                                 ? moment(fechaIntervencionResponse.data.FechaRegistro)
                                 : null;
-                            console.log("Fecha de intervencion obtenida:", fechaIntervencion ? fechaIntervencion.format('YYYY-MM-DD HH:mm:ss') : "No disponible");
+                            //  console.log("Fecha de intervencion obtenida:", fechaIntervencion ? fechaIntervencion.format('YYYY-MM-DD HH:mm:ss') : "No disponible");
                             if (!fechaCierre.isSameOrAfter(fechaIntervencion)) {
                                 this.$toast('error', 'La fecha de cierre debe ser posterior a la última fecha de intervención/evaluación.');
                                 return;
                             }
                         }
-
                         // Obtener la fecha de evaluacion
                         const fechaEvaluacionResponse = await axios.get(`/obstetricia/obtenerfechaevaluacion/${this.idnota}`);
                         if (fechaEvaluacionResponse.data.FechaRegistro !== "") {
-                            console.log("fehca inter", fechaEvaluacionResponse)
+                            //   console.log("fehca inter", fechaEvaluacionResponse)
                             const fechaEvaluacion = fechaEvaluacionResponse.data.FechaRegistro
                                 ? moment(fechaEvaluacionResponse.data.FechaRegistro)
                                 : null;
-                            console.log("Fecha de intervencion obtenida:", fechaEvaluacion ? fechaEvaluacion.format('YYYY-MM-DD HH:mm:ss') : "No disponible");
+                            //  console.log("Fecha de intervencion obtenida:", fechaEvaluacion ? fechaEvaluacion.format('YYYY-MM-DD HH:mm:ss') : "No disponible");
                             if (!fechaCierre.isSameOrAfter(fechaEvaluacion)) {
                                 this.$toast('error', 'La fecha de cierre debe ser posterior a la última fecha de intervención/evaluación.');
                                 return;
                             }
                         }
-
                         const response = await axios.post('/obstetricia/notas-enfermeria/cerrar-nota', {
                             idnota: this.idnota,
                             FechaApertura: this.form.FechaApertura,
@@ -547,21 +471,16 @@ export default {
             let fechaCierre = moment(this.form.FechaCierre, "YYYY-MM-DD");
             let fechaApertura = moment(this.form.FechaApertura, "YYYY-MM-DD");
             let fechaSistema = moment().startOf('day');
-            console.log("Fecha de cierre:", fechaCierre.format("YYYY-MM-DD"));
-            console.log("Fecha de apertura:", fechaApertura.format("YYYY-MM-DD"));
-            console.log("Fecha del sistema:", fechaSistema.format("YYYY-MM-DD"));
             if (!fechaCierre.isValid() || !fechaApertura.isValid()) {
-                console.error("Las fechas no son válidas.");
+                // console.error("Las fechas no son válidas.");
                 this.$toast('error', 'Las fechas ingresadas no son válidas.');
                 return;
             }
             if (fechaApertura.isBefore(fechaCierre, 'day')) {
                 this.form.FechaApertura = '';
-                console.log("La fecha de apertura es menor a la fecha de cierre.");
                 this.$toast('error', 'La fecha de apertura debe ser igual o mayor a la fecha del cierre anterior.');
             } else if (fechaApertura.isAfter(fechaSistema, 'day')) {
                 this.form.FechaApertura = '';
-                console.log("La fecha de apertura es mayor a la fecha del sistema.");
                 this.$toast('error', 'La fecha de apertura no debe ser mayor a la fecha del sistema.');
             } else {
                 console.log("Las fechas son válidas.");
@@ -603,13 +522,10 @@ export default {
                 const { data } = await this.form.get('/obstetricia/common', { params });
                 if (data.enfermeros) {
                     this.meta.enfermeros = data.enfermeros;
-                    // this.loadedMeta = true;
                 } else {
                     console.error('Error fetching obstetras:', data);
                     this.$toast('error', 'Error al obtener los meta datos');
                 }
-                // this.loadedMeta = true;
-
             } catch (error) {
                 console.error(error.message);
                 this.$toast('error', 'Error al obtener los meta datos');

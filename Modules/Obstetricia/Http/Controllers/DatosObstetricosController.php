@@ -6,27 +6,15 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
-use App\SIGH\Models\Common\Auditoria;
-use Modules\Obstetricia\Models\Turno;
-use Modules\Obstetricia\Models\ObsPatologico;
-use Modules\Obstetricia\Models\BalanceHidrico;
 use Modules\Obstetricia\Models\DatoObstetrico;
-use Modules\Obstetricia\Models\ObsFisiologico;
-use Modules\Obstetricia\Models\ObsHabitoNocivo;
-use Modules\Obstetricia\Models\ObsDatosGeneralesPaciente;
-use Modules\Obstetricia\Http\Requests\BalanceHidricoRequest;
-use Modules\Obstetricia\Http\Resources\BalanceHidricoResource;
-use Modules\Obstetricia\Http\Requests\BalanceHidricoDestroyRequest;
 
 class DatosObstetricosController extends Controller
 {
     public function index(Request $request) {}
 
-    public function store(BalanceHidricoRequest $request) {}
-
-    public function destroy(BalanceHidricoDestroyRequest $request, BalanceHidrico $bHidrico) {}
     public function registrarDatosObstetricos(Request $request)
     {
+        //  dd($request);
         DB::beginTransaction();
         try {
             $datosObstetricos = DatoObstetrico::where('IdDatoObstetrico', $request->IdDatoObstetrico)->first();
@@ -50,6 +38,11 @@ class DatosObstetricosController extends Controller
             $datosObstetricos->FechaRegistro = now(); // ← usa la fecha actual si no viene del request
             $datosObstetricos->IdResponsable = $request->IdResponsable;
             $datosObstetricos->save();
+
+            DB::connection("sqlsrv_sigh")->table('Pacientes')
+                ->where('IdPaciente', $request->IdPaciente)
+                ->update(['IdCondicionMaterna' => $request->IdCondicionMaterna]);
+
             DB::commit();
             return response()->json($datosObstetricos, 200);
         } catch (\Exception $e) {

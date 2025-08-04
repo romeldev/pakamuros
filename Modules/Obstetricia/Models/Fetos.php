@@ -29,8 +29,11 @@ class Fetos extends ModelBase
     ];
 
     protected $casts = [
-         'IdObjetivo' => 'integer',
-          'FechaCreacion' => 'datetime',
+        'IdObjetivo' => 'integer',
+        'FechaCreacion' => 'datetime',
     ];
- 
+    public function objetivos()
+    {
+        return $this->belongsTo(Objetivos::class, 'IdObjetivo', 'IdObjetivo')->withDefault();
+    }
 }

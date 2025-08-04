@@ -139,20 +139,14 @@ export default {
 
     mounted() {
         this.getData()
-        console.log('66666--->')
+        //  console.log('66666--->')
     },
     computed: {
-
-
         tieneAlta() {
             return this.Atencion.TieneAlta
         }
     },
     methods: {
-        // formatFecha(fecha) {
-        //     console.log("hola fecha");
-        //     return moment(fecha).format('DD/MM/YYYY HH:mm');
-        // },
         clickCrud(action = 'create', item = null, index = null) {
             if (action == 'create') {
 
@@ -160,13 +154,7 @@ export default {
                     IdAtencion: this.IdAtencion,
                     IdServicio: this.ServicioIngreso
                 }
-                // item = {
-                //     IdAtencion: this.IdAtencion,
-                //     Sato2: this.IdAtencion,
-                //     Talla: this.IdAtencion,
-                // }
             }
-
             const ingreso = {
                 IdTipoEdad: this.Atencion.IdTipoEdad,
                 Edad: this.Atencion.Edad,
@@ -180,24 +168,21 @@ export default {
                 campo: 'Estado',
                 DatosObjetivos: '0',
             });
-
-            console.log('Respuesta del servidor:', response);
             await this.getData();
-            // Actualizar el contador de estados
             this.controlestadoabierto++;
             this.controlestadocerrado--;
             if (this.controlestadocerrado === 0) {
                 this.mostrarBotonCrear = false;
             }
             this.$emit('itemReabierto', item);
-            console.log('Evento recibido:', item);
+            //  console.log('Evento recibido:', item);
         },
 
         formatFecha(fecha) {
             if (!fecha) {
                 return '';
             }
-            console.log("hola fecha");
+            //  console.log("hola fecha");
             return moment(fecha).format('DD/MM/YYYY HH:mm');
         },
 
@@ -209,8 +194,6 @@ export default {
                     IdEmerHosp: this.Atencion.EmerHosp?.Atencion.IdAtencion
 
                 }
-                // console.log('IdAtencion:', this.IdAtencion);
-                // console.log('IdEmerHosp:', this.Atencion.EmerHosp?.Atencion.IdAtencion);
                 const { data } = await this.form.get(this.apiResource, { params })
                 this.items = data.data
                 this.itemsLoaded = true
@@ -241,10 +224,6 @@ export default {
             }
             this.$emit('click:crud', { action, item, index })
         },
-        // generaReporte(item) {
-        //     console.log('pdf-->', item)
-        //     window.open(`/obstetricia/nota/pdf/${item.IdNota}`);
-        // },
         goReport(item) {
             if (!item || !item.IdNota) {
                 alert('ID del reporte no disponible');
@@ -260,23 +239,17 @@ export default {
                 alert('ID del reporte no disponible');
                 return;
             }
-
             const url = `${this.apiResource}/${item.IdNota}/reportprevia`;
             window.open(url, '_blank');
         },
         updateItem({ action, item, index }) {
             if (action == 'create') {
-                //this.items.unshift(item)
                 this.getData()
             } else if (action == 'delete') {
-                // const foundIndex = this.items.findIndex(x => x.IdNota == item.IdNota)
-                // this.items.splice(foundIndex, 1)
                 this.getData()
             } else if (action == 'cerrarnota') {
                 this.getData()
             } else if (action == 'edit') {
-                // const foundIndex = this.items.findIndex(x => x.IdNota == item.IdNota)
-                // this.items.splice(foundIndex, 1, item)
                 this.getData()
             }
         },

@@ -255,34 +255,6 @@
                                             </v-card-actions>
                                         </v-col>
                                     </v-tab-item>
-                                    <!-- <v-tab-item>
-                                        <v-col cols="12" class="mt-2">
-                                            <v-card outlined>
-                                                <v-divider class="ma-0"></v-divider>
-                                                <v-card-text>
-                                                    <v-row>
-                                                        <v-col cols="12">
-                                                            <v-row>
-                                                                <v-col cols="12" sm="12" md="12">
-                                                                    <v-textarea dense outlined rows="2"
-                                                                        label="Datos Obstétricos:" hide-details="auto"
-                                                                         v-model="form.AntecedentesObstetricosImportantes"
-                                                                        clearable></v-textarea>
-                                                                </v-col>
-                                                            </v-row>
-                                                        </v-col>
-                                                    </v-row>
-                                                </v-card-text>
-                                            </v-card>
-                                            <v-card-actions>
-                                                <v-spacer></v-spacer>
-                                                <template v-if="!readMode">
-                                                    <v-btn class="flash" color="primary"
-                                                        @click="addRegAntecedentes('obstetricos')">Guardar</v-btn>
-                                                </template>
-                                            </v-card-actions>
-                                        </v-col>
-                                    </v-tab-item> -->
                                     <v-tab-item>
                                         <!-- DATOS PATOLÓGICOS -->
                                         <v-col cols="12" class="mt-2">
@@ -353,13 +325,9 @@
                                                                         clearable></v-textarea>
                                                                 </v-col>
                                                             </v-row>
-
                                                         </v-col>
-
                                                     </v-row>
-
                                                 </v-card-text>
-
                                             </v-card>
                                             <v-card-actions>
                                                 <v-spacer></v-spacer>
@@ -434,15 +402,6 @@
                         </v-row>
                     </v-row>
                 </v-card-text>
-
-                <!-- <v-card-actions>
-                    <v-spacer></v-spacer>
-                    <v-btn color="primary" @click="onSubmit()" v-if="action == 'create'" :loading="saving">Crear</v-btn>
-                    <v-btn color="success" @click="onSubmit()" v-if="action == 'edit'"
-                        :loading="saving">Actualizar</v-btn>
-                    <v-btn color="error" @click="onSubmit()" v-if="action == 'delete'"
-                        :loading="saving">Eliminar</v-btn>
-                </v-card-actions> -->
             </v-card>
         </v-dialog>
     </div>
@@ -453,7 +412,7 @@ import { mapState } from 'vuex'
 export default {
 
     components: {
-    
+
     },
 
     data() {
@@ -539,7 +498,7 @@ export default {
     },
 
     mounted() {
-        console.log('Atención actual:', this.atencion);
+        // console.log('Atención actual:', this.atencion);
 
     },
 
@@ -593,7 +552,7 @@ export default {
                 console.error(error);
             }
         },
-        
+
         async saveDatosGenerales() {
             const data = {
                 // Datos generales del paciente
@@ -620,7 +579,6 @@ export default {
 
             try {
                 const response = await axios.post('/obstetricia/guardar-datosGenerales', data);
-
                 // Actualiza los IDs si fueron nuevos
                 this.form.IdDatoGeneralPaciente = response.data.generales?.IdDatoGeneralPaciente ?? null;
                 this.form.IdHabitoNocivo = response.data.habitosNocivos?.IdHabitoNocivo ?? null;
@@ -675,7 +633,7 @@ export default {
                 console.error(error);
             }
         },
-     
+
         async open() {
             try {
                 //console.log('🔍 open() ejecutado');

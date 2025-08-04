@@ -3,7 +3,6 @@
         <!-- ANAMNESIS -->
         <v-col cols="12">
             <v-card outlined>
-
                 <v-card-text>
                     <v-col cols="12" md="12">
                         <v-select :items="['GESTANTE', 'PACIENTE PUERPERA Y/O POST OPERADA', 'PACIENTE NO GESTANTE']"
@@ -113,6 +112,7 @@
 
                                                                 <tr v-for="(feto, index) in form.Gestante.Fetos"
                                                                     :key="index">
+                                                                    <!-- <tr v-for="(feto, index) in fetos" :key="index"> -->
                                                                     <td class="text-center">F{{ index + 1 }}</td>
                                                                     <td>
                                                                         <v-text-field dense outlined hide-details
@@ -455,6 +455,10 @@ export default {
         objetivosData: {
             type: Object,
             default: () => ({})
+        },
+        fetos: {
+            type: Array,
+            default: () => [],
         }
     },
     data() {
@@ -609,78 +613,34 @@ export default {
         IdNota: {
             immediate: true,
             handler(newVal) {
-                console.log('🛰️ IdNota cambió en hijo:', newVal);
+              //  console.log('🛰️ IdNota cambió en hijo:', newVal);
                 this.form.IdNota = newVal || '';
             }
-        }
+        },
+        fetos: {
+            immediate: true,
+            handler(newFetos) {
+                if (newFetos && newFetos.length > 0) {
+                    // Copiamos los fetos al form para mantener reactividad y edición
+                    this.form.Gestante.Fetos = newFetos.map(feto => ({
+                        Spp: feto.Spp ?? '',
+                        Fcf: feto.Fcf ?? '',
+                        Descripcion: feto.Descripcion ?? '', // si tienes esta propiedad
+                    }));
+                    this.cantidadFetos = this.form.Gestante.Fetos.length;
+                } else {
+                    // Si no hay fetos, inicializamos con uno vacío
+                    this.form.Gestante.Fetos = [{ Spp: '', Fcf: '' }];
+                    this.cantidadFetos = 1;
+                }
+            }
+        },
     },
-
-
     mounted() {
-        //  this.getMeta();
-        console.log('meta', this.getMeta());
-        console.log('🚀 IdNota recibida del padre:', this.IdNota);
         this.form.IdNota = this.IdNota || '';
     },
     methods: {
 
-        // calculatePF() {
-        //     const alturauterina = parseFloat(this.form.Gestante.AlturaUterina);
-        //     const encajamientoId = parseInt(this.form.Gestante.IdGradoEncajamiento); // 1 o 2
-
-        //     if (!isNaN(alturauterina) && !isNaN(encajamientoId)) {
-        //         // Definir el valor de N según el encajamiento
-        //         const N = encajamientoId === 1 ? 11 : 12;
-
-        //         // Calcular PF base
-        //         const PF = (alturauterina - N) * 155;
-
-        //         // Guardar el valor numérico para la base de datos
-        //         this.form.Gestante.PF = parseFloat(PF.toFixed(2));
-
-        //         // Crear un campo visual solo para mostrar el rango
-        //         this.form.Gestante.PFText = `${(PF - 100).toFixed(0)}g - ${(PF + 100).toFixed(0)}g`;
-        //     } else {
-        //         this.form.Gestante.PF = null;
-        //         this.form.Gestante.PFText = '';
-        //     }
-        // },
-        // calculatePF() {
-        //     const alturauterina = parseFloat(this.form.Gestante.AlturaUterina);
-        //     const encajamientoId = parseInt(this.form.Gestante.IdGradoEncajamiento);
-
-        //     // Si no hay altura uterina válida, reinicia y deshabilita el encajamiento
-        //     if (isNaN(alturauterina)) {
-        //         this.form.Gestante.PF = null;
-        //         this.form.Gestante.PFText = '';
-        //         this.disableEncajamiento = true;
-        //         return;
-        //     }
-
-        //     // Si altura < 28, no calcular y deshabilitar encajamiento
-        //     if (alturauterina < 28) {
-        //         this.disableEncajamiento = true;
-        //         this.form.Gestante.PF = null;
-        //       //   this.form.Gestante.IdGradoEncajamiento = null;
-        //         this.form.Gestante.PFText = '';
-        //         return;
-        //     }
-
-        //     // Si está entre 28 y 40, calcular y habilitar encajamiento
-        //     if (alturauterina >= 28 && alturauterina <= 40 && !isNaN(encajamientoId)) {
-        //         const N = encajamientoId === 1 ? 11 : 12;
-        //         const PF = (alturauterina - N) * 155;
-
-        //         this.form.Gestante.PF = parseFloat(PF.toFixed(2));
-        //         this.form.Gestante.PFText = `${(PF - 100).toFixed(0)}g - ${(PF + 100).toFixed(0)}g`;
-        //         this.disableEncajamiento = false;
-        //     } else {
-        //         // Si está fuera del rango pero no menor a 28, no calcular PF
-        //         this.form.Gestante.PF = null;
-        //         this.form.Gestante.PFText = '';
-        //         this.disableEncajamiento = true;
-        //     }
-        // },
         calculatePF() {
             const alturauterina = parseFloat(this.form.Gestante.AlturaUterina);
             // Si es menor a 28, se desactiva el encajamiento y se limpia
@@ -707,12 +667,9 @@ export default {
             }
         },
 
-
-
-
         async onSave() {
             let data = this.form;
-            console.log('Datos que se enviarán al backend:', data);
+            //console.log('Datos que se enviarán al backend:', data);
             try {
                 const response = await axios.post('/obstetricia/saveobjetivos', data);
                 // Suponiendo que el backend retorna response.data.idnota
@@ -736,9 +693,6 @@ export default {
             this.form.Gestante.Fetos.splice(index, 1);
         },
 
-
-
-
         close() {
             this.form.clear()
             // this.form.reset()
@@ -748,34 +702,6 @@ export default {
             this.dialog = false
             this.ingreso = {}
         },
-
-
-        // async getMeta() {
-        //     try {
-        //         this.loadingMeta = true;
-
-
-        //         const [encajamientoRes, liquidoRes, olorRes, extremidadesRes] = await Promise.all([
-        //             this.form.get('/obstetricia/common', { params: { service: 'getMetaGradoEncajamientoForm' } }),
-        //             this.form.get('/obstetricia/common', { params: { service: 'getMetaLiquidoForm' } }),
-        //             this.form.get('/obstetricia/common', { params: { service: 'getMetaOlorForm' } }),
-        //             this.form.get('/obstetricia/common', { params: { service: 'getMetaExtremidadesForm' } }),
-
-
-        //         ]);
-
-        //         this.meta.gradosEncajamiento = encajamientoRes.data.gradosEncajamiento;
-        //         this.meta.liquido = liquidoRes.data.liquido;
-        //         this.meta.olor = olorRes.data.olor;
-        //         this.meta.extremidades = extremidadesRes.data.extremidades;
-
-        //         this.loadedMeta = true;
-        //     } catch (error) {
-        //         this.$toast('error', error.message);
-        //     } finally {
-        //         this.loadingMeta = false;
-        //     }
-        // }
         async getMeta() {
             try {
                 this.loadingMeta = true

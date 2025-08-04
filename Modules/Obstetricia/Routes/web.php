@@ -194,8 +194,8 @@ Route::prefix('obstetricia')->group(function() {
     Route::post('guardar-datosObstetricos', 'DatosObstetricosController@registrarDatosObstetricos');
     Route::get('obtener-datosObstetricos/{idAtencion}', 'DatosObstetricosController@obtenerDatosObstetricos');
     Route::post('guardar-datosAnamnesis', 'NotaEnfermeriaController@registrarDatosAnamnesis');
-    Route::get('obtener-datosAnamnesis/{idAtencion}', 'NotaEnfermeriaController@obtenerDatosAnamnesis');
-    Route::get('obtener-datosFetos/{idNota}', 'NotaEnfermeriaController@obtenerDatosFetos');
+    Route::get('obtener-datosAnamnesis/{idAnamnesis}', 'NotaEnfermeriaController@obtenerDatosAnamnesis');
+    Route::get('obtener-datosFetos/{idObjetivo}', 'NotaEnfermeriaController@obtenerDatosFetos');
 
 
 

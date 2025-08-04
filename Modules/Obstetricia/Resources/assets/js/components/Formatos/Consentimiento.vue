@@ -21,8 +21,6 @@
                             <v-icon small>mdi-plus</v-icon>&nbsp;Hoja de valoración
                         </v-btn>
                     </div> -->
-
-
                     <v-data-table :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering
                         disable-pagination hide-default-footer class="elevation-2 rounded">
                         <template v-slot:[`item.FechaHoraIngreso`]="{ item }">
@@ -43,8 +41,6 @@
                             <v-chip x-small dark v-else color="warning">Pediátrico</v-chip>
                         </template>
                         <template v-slot:[`item.actions`]="{ item }">
-
-
                             <v-menu offset-y>
                                 <template v-slot:activator="{ on, attrs }">
                                     <v-btn icon small v-bind="attrs" v-on="on">
@@ -90,7 +86,6 @@
                                     </v-list-item>
                                 </v-list>
                             </v-menu>
-
                         </template>
                     </v-data-table>
                     <!-- <v-col cols="12" sm="12">
@@ -118,8 +113,6 @@
 import Escalas from '../EscalaAtencionDetalle/Index.vue'
 import { mapState } from 'vuex'
 
-
-
 export default {
     props: {
         IdAtencion: { type: Number },
@@ -140,18 +133,10 @@ export default {
             pageCount: 0,
             form: new Form({
                 // Fecha: this.$moment().format('YYYY-MM-DD'),
-
-
             }),
-
-
-
             headers: [
-
                 { text: 'Id Cuenta', value: 'IdCuenta', align: 'center' },
                 { text: 'Paciente', value: 'Paciente', align: 'center' },
-
-
                 { text: 'FORMATO', value: 'actions', width: 60, align: 'center' },
             ],
 
@@ -163,12 +148,10 @@ export default {
                 page: 1,
                 itemsPerPage: 10,
             },
-
-
         }
     },
     mounted() {
-        console.log('Se está montando el componente Escalas con tipoEscala:', 1);
+        // console.log('Se está montando el componente Escalas con tipoEscala:', 1);
     },
     computed: {
         ...mapState({
@@ -176,11 +159,7 @@ export default {
             // atencion: (state) => state.obstetricia.atencion.atencion,
             paciente: (state) => state.emergencia.atencion.paciente,
         }),
-
-
     },
-
-
     methods: {
 
         open() {
@@ -195,9 +174,7 @@ export default {
         async getData() {
             try {
                 this.loading = true;
-
                 const { data } = await axios.get(`${this.apiResource}/${this.IdAtencion}/historial`);
-
                 this.items = [data.data]; // 👈 lo envolvemos en un array
                 this.itemsLoaded = true;
             } catch (error) {
@@ -212,7 +189,6 @@ export default {
                 alert('ID del reporte no disponible');
                 return;
             }
-
             const url = `${this.apiResource}/${item.IdAtencion}/report`;
             window.open(url, '_blank');
         },
@@ -257,22 +233,10 @@ export default {
                 alert('ID del reporte no disponible');
                 return;
             }
-
             const url = `${this.apiResource}/${item.IdAtencion}/reportPruebaElisa`;
             window.open(url, '_blank');
         },
 
-
-
-        printHistoria(IdAtencion) {
-            // window.open(`/externa/atenciones/${IdAtencion}/hoja-atencion`, '_blank')
-            window.open(`/externa/reportes/${IdAtencion}/formato`, '_blank')
-        },
-
-        printEpicrisis(IdAtencion) {
-            const url = `/emergencia/atenciones/${IdAtencion}/epicrisis`
-            window.open(url, '_blank');
-        },
     }
 }
 </script>

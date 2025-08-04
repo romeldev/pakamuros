@@ -594,7 +594,7 @@ class NotaEnfermeriaController extends Controller
         return response()->json($data);
     }
 
-    
+
     public function saveObjetivos(Request $request)
     {
         DB::beginTransaction();
@@ -737,28 +737,24 @@ class NotaEnfermeriaController extends Controller
     public function registrarDatosAnamnesis(Request $request)
     {
         DB::beginTransaction();
-
         try {
             // 1. Buscar o crear Anamnesis
-            $datosAnamnesis = Anamnesis::where('IdAtencion', $request->IdAtencion)->first();
+            $datosAnamnesis = Anamnesis::where('IdAnamnesis', $request->IdAnamnesis)->first();
             if (!$datosAnamnesis) {
                 $datosAnamnesis = new Anamnesis();
             }
-
             $datosAnamnesis->IdCondicionMaterna = $request->IdCondicionMaterna;
             $datosAnamnesis->IdAtencion = $request->IdAtencion;
             $datosAnamnesis->IdNota = $request->IdNota;
             $datosAnamnesis->MotivoIngreso = $request->MotivoIngreso;
             $datosAnamnesis->EvolucionObstetrica = $request->EvolucionObstetrica;
             $datosAnamnesis->save();
-
             // 2. Buscar o crear Funciones Biológicas asociado a Anamnesis
             $datosFunciones = ObsFuncionesBiologicas::where('IdAnamnesis', $datosAnamnesis->IdAnamnesis)->first();
             if (!$datosFunciones) {
                 $datosFunciones = new ObsFuncionesBiologicas();
                 $datosFunciones->IdAnamnesis = $datosAnamnesis->IdAnamnesis;
             }
-
             $datosFunciones->Apetito = $request->Apetito;
             $datosFunciones->Sed = $request->Sed;
             $datosFunciones->Sueño = $request->Sueño;
@@ -766,9 +762,10 @@ class NotaEnfermeriaController extends Controller
             $datosFunciones->Deposiciones = $request->Deposiciones;
             $datosFunciones->PesoFetal = $request->PesoFetal;
             $datosFunciones->save();
-
+            DB::connection("sqlsrv_sigh")->table('Pacientes')
+                ->where('IdPaciente', $request->IdPaciente)
+                ->update(['IdCondicionMaterna' => $request->IdCondicionMaterna]);
             DB::commit();
-
             return response()->json([
                 'IdAnamnesis' => $datosAnamnesis->IdAnamnesis,
                 'IdFuncionesBiologicas' => $datosFunciones->IdFuncionesBiologicas,
@@ -782,18 +779,20 @@ class NotaEnfermeriaController extends Controller
         }
     }
 
-    public function obtenerDatosAnamnesis($idAtencion)
+    public function obtenerDatosAnamnesis($idAnamnesis)
     {
         $datos = Anamnesis::with('funcionesBiologicas', 'condicionMaterna')  // Carga la relación
-            ->where('IdAtencion', $idAtencion)
+            ->where('IdAnamnesis', $idAnamnesis)
             ->first();
+          //    dd($datos); // ⬅️ Esto detiene la ejecución y muestra el contenido
+
 
         return response()->json($datos);
     }
-    public function obtenerDatosFetos($idNota)
+    public function obtenerDatosFetos($idObjetivo)
     {
         $datos = Objetivos::with('fetos')  // Carga la relación
-            ->where('IdNota', $idNota)
+            ->where('IdObjetivo', $idObjetivo)
             ->first();
         return response()->json($datos);
     }

@@ -195,7 +195,7 @@ export default {
     },
 
     mounted() {
-        //  console.log('Atención actual:', this.atencion);
+        //console.log('Atención actual:', this.atencion);
 
     },
 
@@ -255,24 +255,21 @@ export default {
 
         async open() {
             try {
-                //console.log('🔍 open() ejecutado');
-
+                //console.log('open() --- ejecutado');
                 this.form.clear();
                 this.form.reset();
-
                 this.dialog = true;
-
                 const idAtencion = this.atencion?.IdAtencion;
                 const idPaciente = this.atencion?.paciente?.IdPaciente;
-
                 this.ingreso = this.atencion?.paciente || null;
-
+                // console.log('idAtencion',idAtencion)
                 if (!this.loadedMeta) this.getMeta();
-
+                this.form.IdCondicionMaterna = this.atencion.paciente.IdCondicionMaterna
                 if (idAtencion) {
                     // Consulta si ya existen antecedentes
                     const { data } = await axios.get(`/obstetricia/obtener-datosObstetricos/${idAtencion}`);
-
+                   // console.log("data------------",data)
+                    //console.log('IdCondicionMaterna',data.condicion_materna.IdCondicionMaterna)
                     if (data) {
                         if (data?.FechaUltimaMenstruacion) {
                             data.FechaUltimaMenstruacion = this.$moment(data.FechaUltimaMenstruacion).format('YYYY-MM-DD');
@@ -284,13 +281,14 @@ export default {
                             data.FechaUltimaParto = this.$moment(data.FechaUltimaParto).format('YYYY-MM-DD');
                         }
                         // Ya existen → llenar formulario
+                        this.form.IdCondicionMaterna = data.condicion_materna.IdCondicionMaterna
                         this.form.fill(data);
-                        this.action = 'edit';
+                        //console.log('action sss','edit')
                     } else {
                         // No existen → se prepara nuevo
                         this.form.IdAtencion = idAtencion;
                         this.form.IdPaciente = idPaciente;
-                        this.action = 'create';
+                        //console.log('action sss','create')
                     }
                 }
             } catch (e) {

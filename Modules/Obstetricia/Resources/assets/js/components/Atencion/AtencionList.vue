@@ -251,8 +251,15 @@ export default {
             return this.tiposServicios.filter(x => [2, 3].includes(x.IdTipoServicio))
         },
 
+        // _servicios() {
+        //     return this.servicios.filter(x => x.IdTipoServicio === this.form.IdTipoServicio)
+        // },
         _servicios() {
-            return this.servicios.filter(x => x.IdTipoServicio === this.form.IdTipoServicio)
+            const especialidadesPermitidas = [147, 271, 347];
+            return this.servicios.filter(
+                x => x.IdTipoServicio === this.form.IdTipoServicio &&
+                    especialidadesPermitidas.includes(x.IdEspecialidad)
+            );
         },
     },
 
