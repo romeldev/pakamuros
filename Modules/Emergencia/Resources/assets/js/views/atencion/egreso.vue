@@ -3,6 +3,11 @@
         <v-card-title>
             <v-icon left>{{ icon }}</v-icon>
             <span>{{ trasladoHospi ? 'TRANSFERENCIA' : title }}</span>
+            <v-spacer></v-spacer>
+            <v-btn icon small title="Historial de reversiones" @click="$refs.HistoryReversionAlta.open(atencion.IdAtencion)">
+                <v-icon right>mdi-history</v-icon>
+            </v-btn>
+            
         </v-card-title>
             <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text class="pt-3">
@@ -220,13 +225,22 @@
             <v-btn class="success" :loading="saving" @click="onSave()" v-if="!readonly" :disabled="!registraAlta">{{ btn }}</v-btn>
             <v-btn class="error" :loading="saving" @click="onDelete()" v-else :disabled="!registraAlta">{{ btn }}</v-btn>
         </v-card-actions>
+        <RevertirAlta ref="RevertirAlta" />
+        <HistoryReversionAlta ref="HistoryReversionAlta" />
     </v-card>
 </template>
 
 <script>
 import { mapState, mapGetters } from 'vuex';
+import RevertirAlta from './components/RevertirAlta.vue';
+import HistoryReversionAlta from './components/HistoryReversionAlta.vue';
 
 export default {
+
+    components:{
+        RevertirAlta,
+        HistoryReversionAlta
+    },
 
     data() {
         return {
@@ -424,7 +438,9 @@ export default {
                     message: "El Paciente ya fue recibido en Hospitalización"
                 });
             }
-            var comentario = prompt("Por favor, introduce un comentario para confirmar la operación:");
+            this.$refs.RevertirAlta.open(this.atencion.IdAtencion, this.evolucionActual.IdEvolucion)
+            /*var comentario = prompt("Por favor, introduce un comentario para confirmar la operación:");
+
             if(comentario===null) return
             if(comentario.trim()==='') {
                 this.$toast('error', 'Debe ingresar un comentario para revertir el alta')
@@ -442,7 +458,7 @@ export default {
                 this.$toast('error', 'Ocurrió un error al revertir el alta')
             } finally {
                 this.deleting = false
-            }
+            }*/
         },
 
         generatePapeleta() {

@@ -60,7 +60,7 @@
             <BtnHis
                 class="mt-3"
                 ref="BtnHis"
-                v-show="_tieneEgreso"
+                v-show="_tieneEgreso && _generaHis"
                 :IdAtencion="atencion.IdAtencion"
                 :His="his"
                 :EsAutor="_esAutor"
@@ -150,6 +150,10 @@ export default {
         _esAutor() {
             return this.atencion.IdMedicoIngreso == this.$user().IdMedico
         },
+
+        _generaHis() {
+            return this.atencion.HisProgramas === true
+        }
     },
 
     methods: {
@@ -196,7 +200,8 @@ export default {
         },
 
         registrarHis() {
-            return this._tieneEgreso === true
+            return this._generaHis === true 
+                && this._tieneEgreso === true
                 && this.his.Id == null;
         },
 
