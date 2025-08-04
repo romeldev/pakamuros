@@ -19,7 +19,7 @@ class RecetaFarm extends Receta
 
     public function getEsRecetaEspecialAttribute()
     {
-        return !!$this->RecetaEspecialCorrelativo;
+        return optional($this->TipoRecetaAtencion)->Codigo === 'E';
     }
 
     protected static function booted()
@@ -96,7 +96,7 @@ class RecetaFarm extends Receta
 
     }
 
-    public function saveData($request)
+    /*public function saveData($request)
     {
         $data = collect($request->Detalles);
 
@@ -156,9 +156,9 @@ class RecetaFarm extends Receta
         $this->saveReporteRecetaMedicamentos($request);
 
         return $this;
-    }
+    }*/
 
-    public function saveData2($request){
+    public function saveData($request){
         
         $result = collect([]);
         $detalles = collect($request->Detalles)->map(function ($item) {
@@ -176,7 +176,7 @@ class RecetaFarm extends Receta
             $this->save();
             $detalles = $this->mapDetalles($detalle);
             $this->items()->sync($detalles);
-            $result->push($this);
+            $result->push($this->load('TipoRecetaAtencion'));
             $this->saveReporteRecetaMedicamentos();
             
         }
@@ -188,6 +188,7 @@ class RecetaFarm extends Receta
                 $newReceta = new RecetaFarm();
                 $newReceta->fillReceta($request);
                 $newReceta->RecetaEspecialCorrelativo = $generador->Serie.'-'.$generador->Correlativo;
+                $newReceta->IdTipoRecetaAtencion = Receta::RECETA_ESPECIAL;
                 $newReceta->save();
                 RecetaEspecialCorrelativo::first()->update(['Correlativo' => $generador->Correlativo ]);
 
@@ -217,12 +218,11 @@ class RecetaFarm extends Receta
             $this->SecuenciaEstancia = $request->SecuenciaEstancia;
             $this->IdEvolucion = $request->IdEvolucion;
             $this->IdUsuarioCrea = userId();
-            $this->IdTipoRecetaAtencion = $request->IdTipoRecetaAtencion;
+            $this->IdTipoRecetaAtencion = $request->IdTipoRecetaAtencion ?? Receta::RECETA_UNICA_ESTANDARIZADA;
 
             $diasVigencia = $this->Servicio->VigenciaReceta ?? 1;
             $this->fechaVigencia = $this->FechaReceta->copy()->addDays($diasVigencia)->format('Y-m-d');
         }
-        $this->IdTipoRecetaAtencion = $request->IdTipoRecetaAtencion;
     }
 
     public function mapDetalles($data)

@@ -17,7 +17,7 @@
         <v-card-text class="pa-0" v-if="items.length">
             <v-data-table dense
                 :headers="headers"
-                :items="items"
+                :items="_items"
                 disable-sort
                 disable-filtering
                 disable-pagination
@@ -66,14 +66,18 @@
                     </td>
                 </template>
 
-                <template v-slot:[`item.Fecha`]="{ item }" >
-                    {{ item.Fecha | moment('DD/MM/YYYY HH:mm') }}
+                <template v-slot:[`item.TipoRecetaAtencion`]="{ item }" >
+                    {{ item.TipoRecetaAtencion }}
                     <v-chip v-if="item.EsRecetaEspecial" x-small
                         color="orange"
                         text-color="white"
                     >
-                        RE: {{ item.RecetaEspecialCorrelativo }}
+                        {{ item.RecetaEspecialCorrelativo }}
                     </v-chip>
+                </template>
+
+                <template v-slot:[`item.Fecha`]="{ item }" >
+                    {{ item.Fecha | moment('DD/MM/YYYY HH:mm') }}
                 </template>
 
                 <template v-slot:[`item.Estado`]="{ item }" >
@@ -175,6 +179,7 @@ export default {
 
             headers: [
                 { text: 'Código', value: 'IdReceta' },
+                { text: 'Tipo', value: 'TipoRecetaAtencion' },
                 { text: 'Fecha Regsitro', value: 'Fecha' },
                 { text: 'Estado', value: 'Estado', align: 'center' },
                 // { text: 'Punto', value: 'PuntoCarga' },
@@ -187,6 +192,12 @@ export default {
 
     mounted() {
         // this.getData()
+    },
+
+    computed:{
+        _items(){
+            return this.items.sort((a,b) => a.IdReceta - b.IdReceta)
+        }
     },
 
     methods: {
@@ -229,7 +240,7 @@ export default {
             } else if(action=='delete'){
                 const foundIndex = this.items.findIndex(x => x.IdReceta == item.IdReceta)
                 this.items.splice(foundIndex, 1)
-            }  else if(action=='anular'){
+            } else if(action=='anular'){
                 const foundIndex = this.items.findIndex(x => x.IdReceta == item.IdReceta)
                 this.items.splice(foundIndex, 1, item)
             }else if(action=='edit'){

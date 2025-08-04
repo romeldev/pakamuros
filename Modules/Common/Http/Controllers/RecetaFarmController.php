@@ -15,6 +15,7 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Common\Http\Resources\RecetaFarmResource;
 use Illuminate\Support\Facades\Validator;
+use Modules\Common\Http\Requests\RecetaFarmDestroyRequest;
 use Modules\Common\Http\Requests\RecetaFarmRequest;
 
 class RecetaFarmController extends Controller
@@ -50,7 +51,7 @@ class RecetaFarmController extends Controller
     {
         DB::connection('sigh')->beginTransaction();
         try {
-            $receta = (new RecetaFarm())->saveData2($request);
+            $receta = (new RecetaFarm())->saveData($request);
             DB::connection('sigh')->commit();
             return RecetaFarmResource::collection($receta);
         } catch (\Exception $e) {
@@ -63,7 +64,7 @@ class RecetaFarmController extends Controller
     {
         DB::connection('sigh')->beginTransaction();
         try {
-            $receta = $recetaFarm->saveData2($request);
+            $receta = $recetaFarm->saveData($request);
             DB::connection('sigh')->commit();
             return RecetaFarmResource::collection($receta);
         } catch (\Exception $e) {
@@ -77,7 +78,7 @@ class RecetaFarmController extends Controller
         return new RecetaFarmResource($recetaFarm);
     }
 
-    public function destroy(RecetaFarm $recetaFarm)
+    public function destroy(RecetaFarmDestroyRequest $request, RecetaFarm $recetaFarm)
     {
         DB::connection('sigh')->beginTransaction();
         try {

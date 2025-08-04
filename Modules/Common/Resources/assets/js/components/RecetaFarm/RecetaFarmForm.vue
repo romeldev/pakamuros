@@ -209,7 +209,7 @@
                             </td>
                             <!-- actions -->
                             <td class="text-center">
-                                <v-btn @click="removeItem(item)" icon small tabindex="-1" :disabled="readonly">
+                                <v-btn @click="removeItem(item)" icon small tabindex="-1" :disabled="readonly || form.EsRecetaEspecial">
                                     <v-icon color="error" small>mdi-delete</v-icon>
                                 </v-btn>
                             </td>
@@ -274,7 +274,7 @@
                             </td>
                             <!-- actions -->
                             <td class="text-center">
-                                <v-btn @click="removeItem(item)" icon small tabindex="-1" :disabled="readonly">
+                                <v-btn @click="removeItem(item)" icon small tabindex="-1" :disabled="readonly || form.EsRecetaEspecial">
                                     <v-icon color="error" small>mdi-delete</v-icon>
                                 </v-btn>
                             </td>
@@ -397,6 +397,7 @@ export default {
                 IdTipoRecetaAtencion: null,
                 IdUnidadMedidaDosis: null,
                 EsRecetaEspecial: false,
+                TipoRecetaAtencion: null,
             }),
 
             index: null,
@@ -454,6 +455,11 @@ export default {
         title(){
             let tipo = this.tiposReceta?.find(item => item.value === this.form.IdTipoRecetaAtencion);
             return `RECETA ${tipo ? tipo.text.toUpperCase() : ''} - DETALLE `
+        },
+
+        recetaControlada(){
+            const items =  this.form.Detalles.filter(item => item.EsControlado)
+            return items.length
         }
     },
 
@@ -581,7 +587,7 @@ export default {
 
                 if(noAdded.length > 0)  this.$toast('warning', `Items ya existen: <br>- ${noAdded.join('<br>- ')}`)
 
-            }else {
+            }else {                
                 const foundItem = this.form.Detalles.find(x => x.IdItem == item.IdProducto)
                 if(foundItem){
                     this.$toast('warning', `El item ${item.Nombre} ya fue agregado`, {position: 'toast-top-center'})
@@ -613,7 +619,7 @@ export default {
             window.open(url, '_blank')
         },
 
-        addItem(IdProducto, Nombre, Precio, Cantidad, IdDiagnostico=null, HayStock=false, IdFrecuencia=null, TipoProducto){
+        addItem(IdProducto, Nombre, Precio, Cantidad, IdDiagnostico=null, HayStock=false, IdFrecuencia=null, TipoProducto, EsControlado){
 
             const frecuencia = IdFrecuencia? this.meta.frecuencias.find(x => x.IdFrecuencia == IdFrecuencia): null
 
@@ -638,6 +644,7 @@ export default {
                 UnidadMedida: null,
                 DuracionTratamiento: null,
                 TipoProducto: TipoProducto,
+                EsControlado: EsControlado,
             }
             this.form.Detalles.push(med)
         },

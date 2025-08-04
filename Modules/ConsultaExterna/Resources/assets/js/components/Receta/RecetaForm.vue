@@ -262,7 +262,7 @@
                                     </td>
                                     <!-- actions -->
                                     <td class="text-center">
-                                        <v-btn @click="removeItem(item)" icon class="mt-n1" x-small tabindex="-1" :disabled="readonly && !form.EsRecetaEspecial">
+                                        <v-btn @click="removeItem(item)" icon class="mt-n1" x-small tabindex="-1" :disabled="readonly || form.EsRecetaEspecial">
                                             <v-icon color="error" small>mdi-delete</v-icon>
                                         </v-btn>
                                     </td>
@@ -296,6 +296,16 @@
                             :readonly="readonly"
                         ></v-textarea>
                     </v-col> -->
+                    <v-col cols="12">
+                        <v-alert dense outlined 
+                            type="error"
+                            class="m-0" 
+                            v-if="this.form.errors.has('message')" 
+                            icon="mdi-alert">
+                            {{ this.form.errors.get('message') }}
+                        </v-alert>
+                    </v-col>
+                    
                 </v-row>
             </v-card-text>
             <v-card-actions>
@@ -399,6 +409,7 @@ export default {
                 PuntoCarga: null,
                 Detalles: [],
                 EsRecetaEspecial: false,
+                IdTipoRecetaAtencion: null,
             }),
 
             index: null,

@@ -194,6 +194,7 @@ class AtencionController extends Controller
             // Recetas Farmacológicas
             'RecetasFarm.Estado',
             'RecetasFarm.PuntoCarga',
+            'RecetasFarm.TipoRecetaAtencion',
             'RecetasFarm.Detalles.Item',
             'RecetasFarm.Detalles.Via',
             'RecetasFarm.Detalles.FrecuenciaModel',

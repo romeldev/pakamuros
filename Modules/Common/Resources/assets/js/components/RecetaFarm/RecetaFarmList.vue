@@ -85,7 +85,7 @@
                         color="orange"
                         text-color="white"
                     >
-                        RE: {{ item.RecetaEspecialCorrelativo }}
+                        {{ item.RecetaEspecialCorrelativo }}
                     </v-chip>
                 </template>
 
@@ -125,9 +125,17 @@
                                 <v-icon class="primary--text" small left>mdi-book-open-outline</v-icon>
                                 <v-list-item-title class="primary--text">Prescripción</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud({action:'delete', item, index })" v-if="!readMode" :disabled="item.IdEstado!=1">
+
+                            <v-list-item @click="clickCrud({action:'delete', item, index })" v-if="!readMode && !item.EsRecetaEspecial" :disabled="item.IdEstado!=1">
                                 <v-icon class="error--text" small left>mdi-delete</v-icon>
                                 <v-list-item-title class="error--text">Eliminar</v-list-item-title>
+                            </v-list-item>
+
+                            <v-list-item @click="clickCrud({action:'anular', item, index })" v-if="!readMode && item.EsRecetaEspecial" :disabled="item.IdEstado!=1">
+                                <v-list-item-title class="error--text">
+                                    <v-icon small class="error--text" left>mdi-arrow-left-top-bold</v-icon>
+                                    Anular
+                                </v-list-item-title>
                             </v-list-item>
                         </v-list>
                     </v-menu>
@@ -210,13 +218,15 @@ export default {
 
         _items(){
             if(this.IdTipoRecetaAtencion == this.DISPOSITIVOSMEDICOS)
-                return this.items.filter( item => item.IdTipoRecetaAtencion == this.DISPOSITIVOSMEDICOS)
+                this.items.filter( item => item.IdTipoRecetaAtencion == this.DISPOSITIVOSMEDICOS)
             else
-                return this.items.filter( item => item.IdTipoRecetaAtencion != this.DISPOSITIVOSMEDICOS)
+                this.items.filter( item => item.IdTipoRecetaAtencion != this.DISPOSITIVOSMEDICOS)
+
+            return this.items.sort((a,b) => a.IdReceta - b.IdReceta)
         },
 
         _tiposReceta(){
-            return this.tiposReceta?.filter( item => item.value != this.DISPOSITIVOSMEDICOS )
+            return this.tiposReceta?.filter( item => !['DM','E'].includes(item.Codigo))
         }
     },
 
@@ -249,13 +259,26 @@ export default {
 
         updateItem({action, item, index}){
             if(action=='create'){
-                this.items.unshift(item)
+                this.items.unshift(...item)
             } else if(action=='delete'){
                 const foundIndex = this.items.findIndex(x => x.IdReceta == item.IdReceta)
                 this.items.splice(foundIndex, 1)
-            } else if(action=='edit'){
+            } else if(action=='anular'){
                 const foundIndex = this.items.findIndex(x => x.IdReceta == item.IdReceta)
                 this.items.splice(foundIndex, 1, item)
+            } else if(action=='edit'){
+
+                if(item.length == 1){
+                    this.items.splice(index, 1, item[0])
+                }else{
+                    const itemEdit = this.items[index]
+                    const indexNew = item.findIndex(item => item.IdReceta == itemEdit.IdReceta)
+                    this.items.splice(index, 1, item[indexNew])
+                    item.splice(indexNew , 1)
+                    this.items.unshift(...item)
+                }
+                //const foundIndex = this.items.findIndex(x => x.IdReceta == item.IdReceta)
+                //this.items.splice(foundIndex, 1, item)
             }
         },
 
