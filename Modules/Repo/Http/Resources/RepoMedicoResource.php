@@ -19,6 +19,7 @@ class RepoMedicoResource extends JsonResource
             'IdColegioHIS' => (int)$this->idColegioHIS,
             'Colegiatura' => $this->Colegiatura,
             'IdEmpleado' => $this->Empleado->IdEmpleado,
+            'ApeNom' => $this->Empleado->ApellidosNombres,
             'ApellidoPaterno' => $this->Empleado->ApellidoPaterno,
             'ApellidoMaterno' => $this->Empleado->ApellidoMaterno,
             'Nombres' => $this->Empleado->Nombres,

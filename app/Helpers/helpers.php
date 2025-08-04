@@ -310,7 +310,7 @@ if (!function_exists('formatMoneyToLetter')) {
         //remove decimal
         $value = explode('.', $value);
         $decimal = $value[1] ?? 0;
-        $value = $value[0];
+        $value = (int)$value[0];
         $decimal = $decimal;
         $f = new NumberFormatter("es", NumberFormatter::SPELLOUT);
         //completed with 2 digits
