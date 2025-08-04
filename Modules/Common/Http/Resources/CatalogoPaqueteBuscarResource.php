@@ -52,6 +52,7 @@ class CatalogoPaqueteBuscarResource extends JsonResource
 
                     'Precio' => $precio,
                     'TipoProducto' => $producto->TipoProducto,
+                    'EsControlado' => $producto->EsControlado,
                 ];
             })
         ];

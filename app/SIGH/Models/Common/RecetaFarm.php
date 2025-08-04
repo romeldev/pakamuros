@@ -3,6 +3,8 @@
 namespace App\SIGH\Models\Common;
 
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
+use App\SIGH\Models\Maestra\RecetaEstado;
+use Modules\Farmacia\Models\RecetaEspecialCorrelativo;
 use Modules\Reporte\Traits\ReporteRecetaIndicaciones;
 use Modules\Reporte\Traits\ReporteRecetaMedicamentos;
 
@@ -13,6 +15,11 @@ class RecetaFarm extends Receta
     public function getTituloAttribute()
     {
         return "RECETA N° {$this->idReceta}";
+    }
+
+    public function getEsRecetaEspecialAttribute()
+    {
+        return optional($this->TipoRecetaAtencion)->Codigo === 'E';
     }
 
     protected static function booted()
@@ -89,8 +96,10 @@ class RecetaFarm extends Receta
 
     }
 
-    public function saveData($request)
+    /*public function saveData($request)
     {
+        $data = collect($request->Detalles);
+
         if (!$this->idReceta) {
 
             $this->FechaReceta = now();
@@ -114,10 +123,7 @@ class RecetaFarm extends Receta
         $this->save();
         // $this->saveDetalles($request->Detalles);
 
-
-        $data = collect($request->Detalles);
-
-        $data = $data->mapWithKeys(function ($row) use ($request) {
+        $data = $data->mapWithKeys(function ($row) use($request) {
             $tipoProducto = $row['TipoProducto'];
 
             return [
@@ -144,14 +150,104 @@ class RecetaFarm extends Receta
                 ]
             ];
         })->toArray();
-        //dd($data);
+
         $x = $this->items()->sync($data);
-        // dd($x, $this->items->toArray());
-        // dd('RecetaFarm', $this->toArray());
 
         $this->saveReporteRecetaMedicamentos($request);
 
         return $this;
+    }*/
+
+    public function saveData($request){
+
+        $result = collect([]);
+        $detalles = collect($request->Detalles)->map(function ($item) {
+            $producto = CatalogoBienInsumo::find($item['IdItem']);
+            $item['EsControlado'] = $producto->EsControlado ?? false;
+            return $item;
+        });
+
+        $controlados = $detalles->where('EsControlado', true)->values();
+        $noControlados = $detalles->where('EsControlado', false)->values();
+
+        if ($noControlados->isNotEmpty() || $this->EsRecetaEspecial) {
+            $detalle = $this->EsRecetaEspecial ? $detalles : $noControlados;
+            $this->fillReceta($request);
+            $this->save();
+            $detalles = $this->mapDetalles($detalle);
+            $this->items()->sync($detalles);
+            $result->push($this->load('TipoRecetaAtencion'));
+            $this->saveReporteRecetaMedicamentos();
+
+        }
+
+        if(!$this->idReceta || ($this->idReceta && !$this->EsRecetaEspecial)){
+
+            foreach ($controlados as $medicamento) {
+                $generador = RecetaEspecialCorrelativo::correlativo();
+                $newReceta = new RecetaFarm();
+                $newReceta->fillReceta($request);
+                $newReceta->RecetaEspecialCorrelativo = $generador->Serie.'-'.$generador->Correlativo;
+                $newReceta->IdTipoRecetaAtencion = Receta::RECETA_ESPECIAL;
+                $newReceta->save();
+                RecetaEspecialCorrelativo::first()->update(['Correlativo' => $generador->Correlativo ]);
+
+                $detalle = $newReceta->mapDetalles(collect([$medicamento]));
+                $newReceta->items()->sync($detalle);
+                $result->push($newReceta);
+                $newReceta->saveReporteRecetaMedicamentos();
+            }
+        }
+
+        return $result;
+
+    }
+
+    public function fillReceta($request)
+    {
+        if (!$this->idReceta) {
+
+            $this->FechaReceta = now();
+            $this->idEstado = Receta::ESTADO_REGISTRO;
+            $this->IdPuntoCarga = $request->IdPuntoCarga;
+            $this->idCuentaAtencion = $request->IdCuenta;
+            $this->idServicioReceta = $request->IdServicio;
+            $this->idMedicoReceta = $request->IdMedico;
+            $this->IdVisitaMedica = $request->IdVisitaMedica;
+            $this->IdAtencion = $request->IdAtencion;
+            $this->SecuenciaEstancia = $request->SecuenciaEstancia;
+            $this->IdEvolucion = $request->IdEvolucion;
+            $this->IdUsuarioCrea = userId();
+            $this->IdTipoRecetaAtencion = $request->IdTipoRecetaAtencion ?? Receta::RECETA_UNICA_ESTANDARIZADA;
+
+            $diasVigencia = $this->Servicio->VigenciaReceta ?? 1;
+            $this->fechaVigencia = $this->FechaReceta->copy()->addDays($diasVigencia)->format('Y-m-d');
+        }
+    }
+
+    public function mapDetalles($data)
+    {
+        return $data->mapWithKeys(function ($row) {
+            $tipoProducto = $row['TipoProducto'];
+            return [
+                $row['IdItem'] => [
+                    'CantidadPedida' => $row['Cantidad'],
+                    'Precio' => $row['Precio'],
+                    'Total' => $row['Precio'] * $row['Cantidad'],
+                    'SaldoEnRegistroReceta' => $row['Hay'],
+                    'idDosisRecetada' => $row['IdDosis'],
+                    'idEstadoDetalle' => $row['IdEstadoDetalle'],
+                    'IdViaAdministracion' => $row['IdVia'],
+                    'idDiagnostico' => $row['IdDiagnostico'],
+                    'observaciones' => $row['Observaciones'],
+                    'IdFrecuencia' => $this->IdTipoRecetaAtencion != Receta::RECETA_RAPIDA ? $row['IdFrecuencia'] : 8,
+                    'DosisUnitaria' => $tipoProducto == 0 ? $row['DosisUnitaria'] : null,
+                    'UnidadMedida' => $tipoProducto == 0 ? $row['UnidadMedida'] : null,
+                    'IdUnidadMedidaDosis' => ($tipoProducto == 0 && $this->IdTipoRecetaAtencion != Receta::RECETA_RAPIDA) ? $row['IdUnidadMedidaDosis'] : null,
+                    'DuracionTratamiento' => $tipoProducto == 0 ? $row['DuracionTratamiento'] : null,
+                ]
+            ];
+        })->toArray();
     }
 
     public function saveDetalles($detalles)
@@ -185,6 +281,13 @@ class RecetaFarm extends Receta
         $this->deleteReporteRecetaMedicamentos();
         $this->detalles()->delete();
         return $this->delete();
+    }
+
+    public function anularData()
+    {
+        $this->idEstado = RecetaEstado::ANULADO;
+        $this->save();
+        return $this;
     }
 
     public function saveDespacho($detalles, $docDespacho)

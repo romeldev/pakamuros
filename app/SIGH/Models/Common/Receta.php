@@ -24,6 +24,7 @@ class Receta extends ModelSIGH {
     const RECETA_UNICA_ESTANDARIZADA = 2;
     const RECETA_RAPIDA = 3;
     const RECETA_SOLICITUD_DISPOSITIVOS= 4;
+    const RECETA_ESPECIAL= 5;
 
     protected $fillable = [
         'IdPuntoCarga',

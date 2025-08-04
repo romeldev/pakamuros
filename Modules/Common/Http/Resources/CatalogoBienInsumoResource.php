@@ -46,6 +46,7 @@ class CatalogoBienInsumoResource extends JsonResource
             'Estado' => $this->Estado,
 
             'Precios' => $this->Precios,
+            'EsControlado' => $this->EsControlado,
         ];
     }
 }

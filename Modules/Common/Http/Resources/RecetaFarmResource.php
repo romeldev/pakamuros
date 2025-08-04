@@ -33,6 +33,8 @@ class RecetaFarmResource extends JsonResource
             //'RecetaInterna' => $this->RecetaInterna,
             'IdTipoRecetaAtencion' => $this->IdTipoRecetaAtencion,
             'TipoRecetaAtencion' =>  optional($this->TipoRecetaAtencion)->Tipo,
+            'EsRecetaEspecial' => $this->EsRecetaEspecial,
+            'RecetaEspecialCorrelativo' => $this->RecetaEspecialCorrelativo,
 
             'Detalles' => $this->Detalles->map(function($detalle){
                 return [
@@ -67,7 +69,8 @@ class RecetaFarmResource extends JsonResource
                     'UnidadMedida' => $detalle->UnidadMedida,
                     'IdUnidadMedidaDosis' => $detalle->IdUnidadMedidaDosis,
                     'DuracionTratamiento' => $detalle->DuracionTratamiento,
-                    'Indicacion' => $detalle->IndicacionEvo
+                    'Indicacion' => $detalle->IndicacionEvo,
+                    'EsControlado' => $detalle->Item->EsControlado
                 ];
             }),
 

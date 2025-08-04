@@ -56,6 +56,7 @@ class CatalogoMedicamentoResource extends JsonResource
 
             'TipoProducto' => $this->TipoProducto,
             'TipoProductoSismed' => $this->TipoProductoSismed,
+            'EsControlado' => $this->EsControlado,
         ];
     }
 }
