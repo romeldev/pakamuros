@@ -30,7 +30,17 @@ class EgresoRequest extends FormRequest
             // 'FechaHoraEgreso' => 'required|date|after:'. $atencion->FechaHoraIngreso->format('Y-m-d H:i'),
             'FechaHoraEgreso' => 'required|date',
             'IdDestinoAtencion' => 'required|integer',
-            'ProximaCita' => 'required_if:IdDestinoAtencion,60|nullable',
+            'ProximaCita' => [ 'required_if:IdDestinoAtencion,60,91', 'nullable', 'date',
+                function ($attribute, $value, $fail) {
+                    // Comparar solo la parte de fecha (ignorar hora)
+                    $egresoDate = \Carbon\Carbon::parse($this->FechaHoraEgreso)->startOfDay();
+                    $citaDate = \Carbon\Carbon::parse($value)->startOfDay();
+                    
+                    if ($citaDate->lessThan($egresoDate)) {
+                        $fail('La próxima cita no puede ser anterior a la fecha de egreso');
+                    }
+                }
+            ],
             'IdCondicionAlta' => 'required|integer',
         ];
 
