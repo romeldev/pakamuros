@@ -114,6 +114,7 @@ class SolicitadoController extends Controller
             "p.PrimerNombre",
             "p.SegundoNombre",
             "p.NroDocumento",
+            "his_est.Descripcion AS EstadoHis",
             DB::raw("CAST(at.Edad as varchar(3)) +' '+te.Descripcion  AS Edad"),
             "p.Telefono",
             "ff.Descripcion AS FuenteFinanciamiento",
@@ -155,10 +156,14 @@ class SolicitadoController extends Controller
             ->leftJoin("AtencionesDatosAdicionales as at_da", "at.IdAtencion", "=", "at_da.idAtencion")
             ->leftJoin("Establecimientos as estb", "at_da.IdEstablecimientoOrigen", "=", "estb.IdEstablecimiento")
             // ->whereRaw("(CAST(c.Fecha as date) BETWEEN '$date_start' AND '$date_end')")
+            ->leftJoin("SISJAEN.dbo.HisAtenciones as his_at", "at.IdAtencion", "=", "his_at.IdAtencion")
+            ->leftJoin("SISJAEN.dbo.HisEstados as his_est", "his_at.IdEstado", "=", "his_est.Id")
             ->orderByRaw("c.Fecha,s.Nombre,c.HoraInicio");
             // Filtro para Tiene Egreso
             if ($tieneEgreso == 1) {
                 $query->whereNotNull('at.FechaEgreso');
+            } elseif ($tieneEgreso == 0) {
+                $query->whereNull('at.FechaEgreso');
             }
             // dd($date_btw, $date_start, $date_end);
         isset($date_start) && !$date_btw && $query->whereRaw("(CAST(c.Fecha as date) >= '$date_end')");

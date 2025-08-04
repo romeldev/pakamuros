@@ -31,7 +31,7 @@ class TriajeRequest extends FormRequest
             'TipoAtencion' => [ 'required', 'in:'.Triaje::tiposAtencion()->implode('value', ',') ],
             'IdTipoGravedad' => 'required',
             'IdCausaExternaMorbilidad' => 'required',
-            'MotivoConsulta' => 'required',
+            'MotivoConsulta' => 'required|max:1000',
         ];
 
         if($this->TipoAtencion != Triaje::TA_ALTA_DIRECTA){
