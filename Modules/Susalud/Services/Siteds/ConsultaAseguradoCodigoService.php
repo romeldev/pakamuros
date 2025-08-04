@@ -28,7 +28,7 @@ class ConsultaAseguradoCodigoService extends TransactionService
             'idReceptor' => $this->getPayload('idReceptor'),
             'feTransaccion' => now()->format('Ymd'),
             'hoTransaccion' => now()->format('His'),
-            'idCorrelativo' => $this->generateCorrelative(),
+            'idCorrelativo' => $this->getCorrelative(),
             'idTransaccion' => '270',
             'tiFinalidad' => '13',
             'caRemitente' => '2',

@@ -28,6 +28,8 @@ class SistemaResource extends JsonResource
             'Migraciones' => $this->Migraciones,
             'HisMinsa' => $this->HisMinsa,
             'Firma' => $this->Firma,
+            'Core' => $this->Core,
+            'Susalud' => $this->Susalud,
         ];
     }
 }

@@ -48,10 +48,13 @@
                     <HisMinsa :data-form="form.HisMinsa"  @update="updateHisMinsa" />
                 </v-col>
                 <v-col cols="12" sm="12" md="6">
-                    <DevTools />
+                    <DevTools :data-form="form.Core" @update="updateCore" />
                 </v-col>
                 <v-col cols="12" sm="12" md="6">
                     <Firma :data-form="form.Firma"  @update="updateFirma" />
+                </v-col>
+                <v-col cols="12" sm="12" md="6">
+                    <Susalud :data-form="form.Susalud"  @update="updateSusalud" />
                 </v-col>
             </v-row>
         </v-card-text>
@@ -76,6 +79,7 @@ import Migraciones from '../components/Sistema/Migraciones.vue'
 import DevTools from '../components/Sistema/DevTools.vue'
 import HisMinsa from '../components/Sistema/HisMinsa.vue'
 import Firma from '../components/Sistema/Firma.vue'
+import Susalud from '../components/Sistema/Susalud.vue'
 
 export default {
     components: {
@@ -96,6 +100,7 @@ export default {
         DevTools,
         HisMinsa,
         Firma,
+        Susalud,
     },
 
     data() {
@@ -114,8 +119,10 @@ export default {
                 Arfsis: {},
                 Diabetes: {},
                 Migraciones: {},
-                HisMinsa:{},
-                Firma:{},
+                HisMinsa: {},
+                Firma: {},
+                Core: {},
+                Susalud: {},
             })
         }
     },
@@ -175,6 +182,14 @@ export default {
 
         updateFirma(data){
             this.form.Firma = data
+        },
+
+        updateCore(data){
+            this.form.Core = data
+        },
+
+        updateSusalud(data){
+            this.form.Susalud = data
         },
 
         async getData() {

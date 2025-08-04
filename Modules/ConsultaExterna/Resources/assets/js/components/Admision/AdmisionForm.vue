@@ -9,6 +9,7 @@
             <v-card-title>
                 <v-icon left>{{icon}}</v-icon>
                 {{ title }}
+
                 <v-spacer></v-spacer>
                 <v-btn dark fab x-small color="error" @click="close()" tabindex="-1">
                     <v-icon>mdi-close</v-icon>
@@ -261,7 +262,6 @@
                                 <v-card outlined>
                                     <v-card-subtitle class="d-flex py-2">
                                         <b>FINANCIAMIENTO</b>
-
                                         <v-spacer></v-spacer>
 
                                         <ConsultaAseguradoSusalud
@@ -790,7 +790,7 @@ import RecetaVinculada from './RecetaVinculada.vue'
 
 import SelectProcedimiento from '@moduleCE/components/Procedimiento/SelectProcedimiento.vue'
 import SelectDx from '@moduleCommon/components/Select/SelectDx.vue'
-import ConsultaAseguradoSusalud from './ConsultaAseguradoSusalud.vue'
+import ConsultaAseguradoSusalud from '@moduleSusalud/components/Acreditacion/BtnConsultaAsegurado.vue'
 
 export default {
     components: {
@@ -986,6 +986,7 @@ export default {
             origenesAtencion: (state) => state.repo.maestras.origenesAtencion,
             tiposFinanciamiento: (state) => state.repo.maestras.tiposFinanciamiento,
             fuentesFinanciamiento: (state) => state.repo.maestras.fuentesFinanciamiento,
+            consultaAutomaticaAsegurado: (state) => state.system.config.AdmisionConsultaAutomaticaAsegurado,
         }),
 
         _codigoEstab() {
@@ -1033,12 +1034,10 @@ export default {
     methods: {
 
         handleSelectAseguradoSusalud({querySource, item}) {
-            console.log('handleSelectAseguradoSusalud', item, tipoFinanciamiento)
+            // console.log('handleSelectAseguradoSusalud', item, tipoFinanciamiento)
             const coAseguradora = item.coAseguradora || null;
 
             const tipoFinanciamiento = this.tiposFinanciamiento.find(x => x.CodigoIafas == coAseguradora)
-
-
 
             if(tipoFinanciamiento) {
 
@@ -1245,8 +1244,11 @@ export default {
                 this.form.IdTipoFinanciamiento = null
 
 
-                this.$refs.ConsultaAseguradoSusalud.search(data.IdDocIdentidad, data.NroDocumento)
-                // this.consultaFiliacionSis(this.form.Paciente.IdPaciente)
+                if(this.consultaAutomaticaAsegurado) {
+                    this.$refs.ConsultaAseguradoSusalud.search(data.IdDocIdentidad, data.NroDocumento)
+                }else {
+                    this.consultaFiliacionSis(this.form.Paciente.IdPaciente)
+                }
             }
 
             this.getHistorial(this.form.Paciente.IdPaciente)

@@ -59,7 +59,7 @@ class AcreditacionController extends Controller
     public function destroy(Acreditacion $acreditacion)
     {
         $this->acreditacionService->delete($acreditacion);
-        return new AcreditacionResource($acreditacion);
+        return response()->noContent();
     }
 
     public function reporte(Acreditacion $acreditacion)

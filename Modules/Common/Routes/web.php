@@ -148,12 +148,15 @@ Route::prefix('common')->group(function() {
     Route::put('/sistema/migraciones','SistemaController@updateMigraciones');
     Route::put('/sistema/HISMINSA','SistemaController@updateHisMinsa');
     Route::put('/sistema/firma','SistemaController@updateFirma');
+    Route::put('/sistema/core','SistemaController@updateCore');
+    Route::put('/sistema/susalud','SistemaController@updateSusalud');
 
     Route::get('/sistema/check-updates','SistemaController@checkUpdates');
     Route::post('/sistema/make-updates','SistemaController@makeUpdates');
 
     Route::get('/sistema/parametros','SistemaController@parametros');
     Route::put('/sistema/parametros/{parametro}','SistemaController@updateParametro');
+
 
     // Route::post('/medicamentos', [CommonController::class, 'getMedicamentosPorPuntoCarga']);
 

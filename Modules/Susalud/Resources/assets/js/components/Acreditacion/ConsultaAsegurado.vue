@@ -56,6 +56,7 @@
                                     label="Registro de afiliados AUS"
                                     true-value="regafi"
                                     false-value="iafas"
+                                    color="susalud"
                                     @change="changeQuerySource"
                                 ></v-checkbox>
                             </v-col>
@@ -190,6 +191,8 @@
     </v-dialog>
 </template>
 
+
+<!-- AUS: Aseguramiento Universal en Salud -->
 <script>
 import SolicitarAutorizacion from './SolicitarAutorizacion.vue'
 import EstadoAsegurado from './EstadoAsegurado.vue'

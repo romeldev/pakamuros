@@ -133,6 +133,17 @@
                     >
                         <v-icon>mdi-invoice-text-send</v-icon>
                     </v-btn>
+
+                    <v-btn icon
+                        color="grey"
+                        @click="onDelete(item)"
+                        v-if="!item.nroAutorizacion && $canItem('SuAcreditacion', 'Eliminar')"
+                        :loading="deleting.includes(item.id)"
+                        :disabled="deleting.length > 0"
+                        title="Anular acreditación"
+                    >
+                        <v-icon>mdi-delete</v-icon>
+                    </v-btn>
                 </template>
             </v-data-table>
         </v-card-text>
@@ -199,7 +210,8 @@ export default {
                 IdEstado: null,
                 prioridad: null,
                 estado: 'TODOS',
-                fechaAtencion: this.$moment().format('YYYY-MM-DD'),
+                fechaAtencion: null,
+                // fechaAtencion: this.$moment().format('YYYY-MM-DD'),
             }),
 
             items: [],
@@ -260,10 +272,11 @@ export default {
         },
 
         updateItem({action, item}){
-            console.log('updateItem', action, item)
             if(action=='create'){
                 this.getData()
             } else if(action=='delete'){
+                // const foundIndex = this.items.findIndex(x => x.id == item.id)
+                // this.items.splice(foundIndex, 1)
                 this.getData()
             } else if(action=='edit'){
                 const foundIndex = this.items.findIndex(x => x.id == item.id)
@@ -292,12 +305,12 @@ export default {
             }
         },
 
-        async onDelete(id) {
+        async onDelete(item) {
+            const id = item.id
             try {
                 this.deleting.push(id)
-                const {data} = await axios.delete(`/susalud/acreditaciones/${id}`)
-                const acreditacion = data.data
-                this.updateItem({action: 'edit', item: acreditacion})
+                await axios.delete(`/susalud/acreditaciones/${id}`)
+                this.updateItem({action: 'delete', item})
             } catch (error) {
                 const errorMessage = error.response?.data?.message || error.message
                 this.$toast('error', `No se pudo anular a acreditacion ${id}. ${errorMessage}`)

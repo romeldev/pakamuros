@@ -49,6 +49,7 @@
         "robgridley/zebra": "^2.0",
         "setasign/fpdi": "^2.4",
         "smalot/pdfparser": "^2.11",
+        "spatie/async": "*",
         "spatie/image": "^2.0",
         "symfony/process": "^5.4",
         "tecnickcom/tcpdf": "^6.6",

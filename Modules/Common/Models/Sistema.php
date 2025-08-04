@@ -199,7 +199,72 @@ class Sistema extends ModelSIGH {
         $this->updateValue('FIRMA.TOKEN_URL', $request->TokenUrl);
     }
 
-    public function getLogosAttribute()
+
+    public function saveCore($request)
+    {
+        $this->updateValue('CORE.URL_PKM_TOOLKIT', $request->UrlPkmToolkit);
+    }
+
+    public function getCoreAttribute()
+    {
+        return (object)[
+            'UrlPkmToolkit' => $this->getValue('CORE.URL_PKM_TOOLKIT'),
+        ];
+    }
+
+    public function saveSusalud($request)
+    {
+        $this->updateValue('SUSALUD.PASARELA_URL', $request->PasarelaUrl);
+        $this->updateValue('SUSALUD.PASARELA_USERNAME', $request->PasarelaUsername);
+        $this->updateValue('SUSALUD.PASARELA_PASSWORD', $request->PasarelaPassword);
+
+        $this->updateValue('SUSALUD.REGAFI_URL', $request->RegafiUrl);
+        $this->updateValue('SUSALUD.REGAFI_USERNAME', $request->RegafiUsername);
+        $this->updateValue('SUSALUD.REGAFI_PASSWORD', $request->RegafiPassword);
+
+        $this->updateValue('SUSALUD.LOGACRE_MQ_HOST', $request->LogacreMqHost);
+        $this->updateValue('SUSALUD.LOGACRE_MQ_PORT', $request->LogacreMqPort);
+        $this->updateValue('SUSALUD.LOGACRE_MQ_MANAGER', $request->LogacreMqManager);
+        $this->updateValue('SUSALUD.LOGACRE_MQ_CHANNEL', $request->LogacreMqChannel);
+        $this->updateValue('SUSALUD.LOGACRE_MQ_QUEUE_IN', $request->LogacreMqQueueIn);
+        $this->updateValue('SUSALUD.LOGACRE_MQ_QUEUE_OUT', $request->LogacreMqQueueOut);
+
+        $this->updateValue('SUSALUD.CATALOGO_MQ_HOST', $request->CatalogoMqHost);
+        $this->updateValue('SUSALUD.CATALOGO_MQ_PORT', $request->CatalogoMqPort);
+        $this->updateValue('SUSALUD.CATALOGO_MQ_MANAGER', $request->CatalogoMqManager);
+        $this->updateValue('SUSALUD.CATALOGO_MQ_CHANNEL', $request->CatalogoMqChannel);
+        $this->updateValue('SUSALUD.CATALOGO_MQ_QUEUE_IN', $request->CatalogoMqQueueIn);
+        $this->updateValue('SUSALUD.CATALOGO_MQ_QUEUE_OUT', $request->CatalogoMqQueueOut);
+    }
+
+    public function getSusaludAttribute($request)
+    {
+        return (object)[
+            'PasarelaUrl' => $this->getValue('SUSALUD.PASARELA_URL'),
+            'PasarelaUsername' => $this->getValue('SUSALUD.PASARELA_USERNAME'),
+            'PasarelaPassword' => $this->getValue('SUSALUD.PASARELA_PASSWORD'),
+
+            'RegafiUrl' => $this->getValue('SUSALUD.REGAFI_URL'),
+            'RegafiUsername' => $this->getValue('SUSALUD.REGAFI_USERNAME'),
+            'RegafiPassword' => $this->getValue('SUSALUD.REGAFI_PASSWORD'),
+
+            'LogacreMqHost' => $this->getValue('SUSALUD.LOGACRE_MQ_HOST'),
+            'LogacreMqPort' => $this->getValue('SUSALUD.LOGACRE_MQ_PORT'),
+            'LogacreMqManager' => $this->getValue('SUSALUD.LOGACRE_MQ_MANAGER'),
+            'LogacreMqChannel' => $this->getValue('SUSALUD.LOGACRE_MQ_CHANNEL'),
+            'LogacreMqQueueIn' => $this->getValue('SUSALUD.LOGACRE_MQ_QUEUE_IN'),
+            'LogacreMqQueueOut' => $this->getValue('SUSALUD.LOGACRE_MQ_QUEUE_OUT'),
+
+            'CatalogoMqHost' => $this->getValue('SUSALUD.CATALOGO_MQ_HOST'),
+            'CatalogoMqPort' => $this->getValue('SUSALUD.CATALOGO_MQ_PORT'),
+            'CatalogoMqManager' => $this->getValue('SUSALUD.CATALOGO_MQ_MANAGER'),
+            'CatalogoMqChannel' => $this->getValue('SUSALUD.CATALOGO_MQ_CHANNEL'),
+            'CatalogoMqQueueIn' => $this->getValue('SUSALUD.CATALOGO_MQ_QUEUE_IN'),
+            'CatalogoMqQueueOut' => $this->getValue('SUSALUD.CATALOGO_MQ_QUEUE_OUT'),
+        ];
+    }
+
+    public function getLogosAttribute() 
     {
         return (object)[
             'App' => $this->getImageB64($this->getValue('IMAGEN.APP')),

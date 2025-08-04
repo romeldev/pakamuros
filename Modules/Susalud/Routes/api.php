@@ -8,4 +8,9 @@ Route::prefix('susalud')->group(function() {
     Route::post('/siteds/solicita-autorizacion', 'SitedsController@solicitaAutorizacion');
     Route::post('/siteds/registra-log', 'SitedsController@registraLog');
     Route::post('/siteds/consulta-catalogos', 'SitedsController@consultaCatalogos');
+
+
+
+    Route::post('/acreditaciones/{acreditacion}/genera-autorizacion', 'AcreditacionController@generaAutorizacion');
+
 });

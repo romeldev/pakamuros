@@ -8,7 +8,7 @@ class ConsultaRegafiService extends TransactionService
 {
     protected function getSoapEndpoint(): string
     {
-        return 'http://app26.susalud.gob.pe:8081/path/to/ServiceAcreditacionWs?wsdl';
+        return $this->credentialService->getRegafiUrl();
     }
 
     protected function getSoapAction(): string
@@ -34,7 +34,7 @@ class ConsultaRegafiService extends TransactionService
             'idReceptor' => $this->credentialService->getSusaludCode(),
             'feTransaccion' => now()->format('Ymd'),
             'hoTransaccion' => now()->format('His'),
-            'idCorrelativo' => $this->generateCorrelative(),
+            'idCorrelativo' => $this->getCorrelative(),
             'idTransaccion' => '270',
             'tiFinalidad' => '13',
             'caRemitente' => '2',

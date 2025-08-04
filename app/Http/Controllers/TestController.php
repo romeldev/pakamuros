@@ -1,51 +1,64 @@
 <?php
+
 namespace App\Http\Controllers;
 
-use mikehaertl\pdftk\Pdf;
+use App\Services\ToolkitService;
+
+use GuzzleHttp\Promise;
+use Illuminate\Support\Facades\Http;
 
 class TestController extends Controller
 {
+    protected ToolkitService $toolkit;
+
+    public function __construct(ToolkitService $toolkit)
+    {
+        $this->toolkit = $toolkit;
+    }
+
     public function index()
     {
-        // Fill form with data array
-        // $pdf = new Pdf("C:\\Users\\romel.diaz\\Documents\\SolAtencionMedicaBlank.pdf");
-
-        $pdf = new Pdf("C:\\Users\\romel.diaz\\Documents\\SolAtencionMedicaBlank.pdf", [
-            'command' => 'C:\\Program Files (x86)\\PDFtk Server\\bin\\pdftk.exe'
-        ]);
-
-
-        // $result = $pdf->fillForm([
-        //         'nuAsegurado'=>'123456',
-        //     ])
-        //     ->needAppearances()
-        //     ->saveAs('filled.pdf');
+        // $res = $this->toolkit->get('/api/ping');
+        // dd([
+        //     'status' => $res->status(),
+        //     'ok' => $res->ok(),
+        //     'successful' => $res->successful(),
+        //     'failed' => $res->failed(),
+        //     'json' => $res->json(),
+        //     'body' => $res->body(),
+        //     'headers' => $res->headers(),
+        // ]);
 
 
-        // Generar archivo temporal
-        $tempPath = tempnam(sys_get_temp_dir(), 'pdf');
+      
 
-        $result = $pdf->fillForm([
-            'nuAsegurado' => '2-71949473',
 
-            'parentesco' => 'TITULAR',
-            'nuDocumento' => '71949473',
-            'finVigencia' => 'TITULAR',
-            'estado' => 'VIGENTE',
-            'marital' => 'SOLTERO',
-            'poliza' => '2-71949473',
-        ])
-        ->needAppearances()
-        ->flatten() // ⚠️ Este es el paso que lo hace no editable
-        ->saveAs($tempPath);
+        // Disparamos varias peticiones asíncronas
+        $promises = [
+            'uno'    => $this->toolkit->asyncRequest('GET', '/api/ping'),
+            'dos' => $this->toolkit->asyncRequest('GET', '/api/ping'),
+            'tres'   => $this->toolkit->asyncRequest('GET', '/api/ping'),
+            'cuatro'   => $this->toolkit->asyncRequest('GET', '/api/ping'),
+            'cinco'   => $this->toolkit->asyncRequest('GET', '/api/ping'),
+            'seis'   => $this->toolkit->asyncRequest('GET', '/api/ping'),
+            'siete'   => $this->toolkit->asyncRequest('GET', '/api/ping'),
+            'ocho'   => $this->toolkit->asyncRequest('GET', '/api/ping'),
+            'nueve'   => $this->toolkit->asyncRequest('GET', '/api/ping'),
+            'diez'   => $this->toolkit->asyncRequest('GET', '/api/ping'),
+        ];
 
-        if (!$result) {
-            return response("Error al generar el PDF: " . $pdf->getError(), 500);
+        // Esperamos todas con unwrap() (lanza excepción si alguna falla)
+        $responses = Promise\unwrap($promises);
+
+        // Si prefieres tolerar errores:
+        // $responses = Promise\settle($promises)->wait();
+
+        // Procesamos cada respuesta
+        $result = [];
+        foreach ($responses as $key => $response) {
+            $result[$key] = $response->json();
         }
 
-        return response()->file($tempPath, [
-            'Content-Type' => 'application/pdf',
-            'Content-Disposition' => 'inline; filename="orden-atencion.pdf"',
-        ]);
+        return $result;
     }
 }

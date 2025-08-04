@@ -29,7 +29,7 @@ class IdentificaEntidadService extends TransactionService
             "idReceptor" => $this->getPayload('idReceptor'),
             "feTransaccion" => now()->format('Ymd'),
             "hoTransaccion" => now()->format('His'),
-            "idCorrelativo" => $this->generateCorrelative(),
+            "idCorrelativo" => $this->getCorrelative(),
             "idTransaccion" => "278",
             "tiFinalidad" => "13",
             "caIPRESS" => "2",

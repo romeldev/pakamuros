@@ -1261,7 +1261,7 @@ var render = function render() {
   }, [_c("span", {
     staticClass: "white--text",
     style: {
-      fontSize: _vm.isSmall ? "12px" : "18px"
+      fontSize: _vm.isSmall ? "12px" : "16px"
     }
   }, [_c("b", [_vm._v(_vm._s(_vm.label))])])]);
 };

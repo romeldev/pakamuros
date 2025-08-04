@@ -23,7 +23,7 @@
 
 <script>
 import { mapState } from 'vuex'
-import ConsultaAsegurado from '@moduleSusalud/components/Acreditacion/ConsultaAsegurado.vue';
+import ConsultaAsegurado from '@moduleSusalud/components/Acreditacion/BtnConsultaAsegurado.vue';
 export default {
     components: {
         ConsultaAsegurado

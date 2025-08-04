@@ -11,7 +11,7 @@
             height: isSmall ? '28px' : '38px',
         }"
     >
-            <span class="white--text" :style="{ fontSize: isSmall ? '12px' : '18px' }">
+            <span class="white--text" :style="{ fontSize: isSmall ? '12px' : '16px' }">
                 <b>{{ label }}</b>
             </span>
     </v-btn>

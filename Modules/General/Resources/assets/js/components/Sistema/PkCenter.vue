@@ -32,6 +32,7 @@
                 <!-- OAuthClientServer -->
                 <v-col cols="12">
                     <v-textarea dense outlined
+                        rows="1"
                         label="OAuth Client Server"
                         v-model="form.OAuthClientServer"
                         hide-details="auto"
@@ -43,6 +44,7 @@
                 <!-- OAuthClientServerToken -->
                 <v-col cols="12">
                     <v-textarea dense outlined
+                        rows="1"
                         label="OAuth Client Server Token"
                         v-model="form.OAuthClientServerToken"
                         hide-details="auto"

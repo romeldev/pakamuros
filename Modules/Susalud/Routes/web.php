@@ -39,4 +39,8 @@ Route::prefix('susalud')->group(function() {
     Route::get('/transacciones', 'TransaccionController@index');
     Route::get('/transacciones/{transaccion}', 'TransaccionController@show');
 
+
+    Route::get('/acreditacion/{transaccion}', 'TransaccionController@show');
+
+
 });

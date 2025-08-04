@@ -18,6 +18,7 @@ class TestController extends Controller
 
     public function __invoke(Request $request)
     {
+     
 
         // paciente sin catalogo en tipo de documento susalud (documento de identidad = Madre: TipoDoc+ DNI+N°Hijo)
         // $acreditacion = $this->acreditacionService->registerFromPaciente(
@@ -95,15 +96,28 @@ class TestController extends Controller
 
 
         $atenciones = Atencion::query()
-            // ->where('idFuenteFinanciamiento', 3)
+            ->where('idFuenteFinanciamiento', 3)
             ->where('idEstadoAtencion', 1)
-            ->whereDate('fechaIngreso', '=', '2025-07-25')
+            // ->whereDate('fechaIngreso', '=', '2025-07-25')
+            ->where(function($query) {
+                $query->whereYear('fechaIngreso', '2025')
+                    ->whereMonth('fechaIngreso', '07');
+            })
             // ->limit(20)
             ->get();
-
+        
+        $total = $atenciones->count();
+        $count = 0;
         foreach ($atenciones as $atencion) {
-            $this->acreditacionService->registerFromAtencion($atencion->IdAtencion, 4792);
+            try {
+                $acreditacion = $this->acreditacionService->registerFromAtencion($atencion->IdAtencion, 4792);
+                if ($acreditacion) {
+                    $count++;
+                }
+            } catch (\Exception $e) {
+                \Log::error("Error al registrar acreditación: " . $e->getMessage());
+            }
         }
-        dd('solicitudes registradas!');
+        dd(" {$count}/{$total} solicitudes registradas");
     }
 }

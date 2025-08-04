@@ -44,13 +44,18 @@ abstract class TransactionService
         $this->catalogoService = $catalogoService;
     }
 
-    public function generateCorrelative(): string
+    public function getCorrelative(): string
+    {
+        return $this->transaccion->correlative;
+    }
+
+    public function createCorrelative(): Transaccion
     {
         $this->transaccion = new Transaccion(); // se crea justo aquí
         $this->transaccion->REQ_CODE = $this->getTxnCodeRequest();
         $this->transaccion->RES_CODE = $this->getTxnCodeResponse();
         $this->transaccion->save();
-        return $this->transaccion->correlative;
+        return $this->transaccion;
     }
 
     public function getPayload($key = null, $default = '')
@@ -103,6 +108,8 @@ abstract class TransactionService
     {
         $this->payload = $payload;
         $this->hydrate = $hydrate;
+
+        $this->createCorrelative();
 
         try {
             $beanRequest = $this->buildBeanRequest();

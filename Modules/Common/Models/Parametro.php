@@ -82,4 +82,50 @@ class Parametro extends ModelSIGH {
         // dd('parametro', $this->toArray());
         return $this;
     }
+
+
+    public static function createByKey($key, $value = null, $description = null)
+    {
+        $parts = explode('.', $key);
+        if(count($parts) != 2) {
+            throw new \InvalidArgumentException("Invalid key format. Expected 'Tipo.Codigo'");
+        }
+
+        $tipo = $parts[0];
+        $codigo = $parts[1];
+
+
+        $exists = Parametro::where('Tipo', $tipo)
+            ->where('Codigo', $codigo)
+            ->first();
+
+        if($exists) {
+            throw new \RuntimeException("Parameter with key '{$key}' already exists with id '{$exists->IdParametro}'");
+        }
+
+        $parametro = new Parametro();
+        $parametro->IdParametro = Parametro::orderBy('IdParametro', 'desc')->first()->IdParametro + 1;
+        $parametro->Tipo = $tipo;
+        $parametro->Codigo = $codigo;
+        $parametro->ValorTexto = $value;
+        $parametro->Descripcion = $description;
+        $parametro->save();
+
+        return $parametro;
+    }
+
+    public static function deleteByKey($key)
+    {
+        $parts = explode('.', $key);
+        if(count($parts) != 2) {
+            throw new \InvalidArgumentException("Invalid key format. Expected 'Tipo.Codigo'");
+        }
+
+        $tipo = $parts[0];
+        $codigo = $parts[1];
+
+        return Parametro::where('Tipo', $tipo)
+            ->where('Codigo', $codigo)
+            ->delete();
+    }
 }

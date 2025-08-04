@@ -216,6 +216,15 @@
                                     <v-card-subtitle class="d-flex py-2">
                                         <b>FINANCIAMIENTO</b>
                                         <v-spacer></v-spacer>
+
+                                        <ConsultaAseguradoSusalud
+                                            class="mr-2"
+                                            ref="ConsultaAseguradoSusalud"
+                                            @select="handleSelectAseguradoSusalud"
+                                            :IdDocIdentidad="form.Paciente.IdDocIdentidad"
+                                            :NroDocumento="form.Paciente.NroDocumento"
+                                        />
+
                                         <ConsultaFiliacionSis
                                             ref="ConsultaFiliacion"
                                             @click:accept="handleConsultaFiliacion"
@@ -445,6 +454,7 @@ import InfoPaciente from '@moduleCE/components/Admision/InfoPaciente.vue'
 import InfoFiliacion from '@moduleCE/components/Admision/InfoFiliacion.vue'
 import PacienteForm from '@moduleArchivo/components/Paciente/PacienteForm.vue'
 import DiagnosticosIngreso from './DiagnosticosIngreso.vue'
+import ConsultaAseguradoSusalud from '@moduleSusalud/components/Acreditacion/BtnConsultaAsegurado.vue'
 
 import BtnFua from './BtnFua.vue'
 
@@ -458,6 +468,7 @@ export default {
         PacienteForm,
         BtnFua,
         DiagnosticosIngreso,
+        ConsultaAseguradoSusalud,
     },
 
     data() {
@@ -622,6 +633,10 @@ export default {
             origenesAtencion: (state) => state.repo.maestras.origenesAtencion,
             servicios: (state) => state.repo.maestras.servicios,
             medicos: (state) => state.repo.maestras.medicos,
+
+            tiposFinanciamiento: (state) => state.repo.maestras.tiposFinanciamiento,
+            fuentesFinanciamiento: (state) => state.repo.maestras.fuentesFinanciamiento,
+            consultaAutomaticaAsegurado: (state) => state.system.config.AdmisionConsultaAutomaticaAsegurado,
         }),
 
         _tiposServicios() {
@@ -726,6 +741,29 @@ export default {
 
     methods: {
 
+        handleSelectAseguradoSusalud({querySource, item}) {
+            // console.log('handleSelectAseguradoSusalud', item, tipoFinanciamiento)
+            const coAseguradora = item.coAseguradora || null;
+
+            const tipoFinanciamiento = this.tiposFinanciamiento.find(x => x.CodigoIafas == coAseguradora)
+
+            if(tipoFinanciamiento) {
+
+                const fuenteFinanciamiento = this.fuentesFinanciamiento.filter(fuente => {
+                    return  fuente.esActivo == 1 && fuente.tarifas.some(tarifa => tarifa.idTipoFinanciamiento == tipoFinanciamiento.IdTipoFinanciamiento)
+                })[0] || null
+
+                if(fuenteFinanciamiento) {
+                    this.form.IdTipoFinanciamiento = tipoFinanciamiento.value;
+                    this.form.IdFuenteFinanciamiento = fuenteFinanciamiento.value;
+                }
+
+                if(fuenteFinanciamiento.value === 3 && this.form.Paciente.IdPaciente) { // SIS
+                    this.consultaFiliacionSis(this.form.Paciente.IdPaciente)
+                }
+            }
+        },
+
         // TODO: verificar 3 metodos
         openBuscarReferencia() {
             const payload = {
@@ -808,7 +846,12 @@ export default {
 
                 this.form.IdFuenteFinanciamiento = null
                 this.form.IdTipoFinanciamiento = null
-                this.consultaFiliacionSis(this.form.Paciente.IdPaciente)
+
+                if(this.consultaAutomaticaAsegurado) {
+                    this.$refs.ConsultaAseguradoSusalud.search(data.IdDocIdentidad, data.NroDocumento)
+                }else {
+                    this.consultaFiliacionSis(this.form.Paciente.IdPaciente)
+                }
             }
         },
 
@@ -1086,9 +1129,14 @@ export default {
                 if(!admision.IdPaciente) {
                     const payload = admision.PacientePayload
                     this.$refs.PacienteForm.open({action: 'create', item: null, payload})
+                }else {
+                    if(this.consultaAutomaticaAsegurado) {
+                        this.$refs.ConsultaAseguradoSusalud.search(this.form.Paciente.IdDocIdentidad, this.form.Paciente.NroDocumento)
+                    }else {
+                        this.consultaFiliacionSis(this.form.Paciente.IdPaciente)
+                    }
                 }
 
-                this.consultaFiliacionSis(this.form.Paciente.IdPaciente)
 
                 this.triajeIngresoEncontrado = true 
             } catch (err) {
@@ -1130,7 +1178,12 @@ export default {
 
                 // consultar filiacion por IdPaciente
                 if(admision.IdTipoFinanciamiento == this.TIPO_FINANCIAMIENTO_SIS){ // si la cuenta de origen es Sis
-                    this.consultaFiliacionSis(admision.IdPaciente)
+                    // this.consultaFiliacionSis(admision.IdPaciente)
+                    if(this.consultaAutomaticaAsegurado) {
+                        this.$refs.ConsultaAseguradoSusalud.search(admision.Paciente.IdDocIdentidad, admision.Paciente.NroDocumento)
+                    }else {
+                        this.consultaFiliacionSis(admision.IdPaciente)
+                    }
                 }
                 this.cuentaOrigenEncontrada = true
                 

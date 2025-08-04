@@ -44,11 +44,12 @@ class AcreditacionService
             ->first();
     }
 
-    public function dailyRequestAcreditacion(int $idPaciente, Carbon $fechaAtencion, string $coAseguradora): ?Acreditacion
+    public function dailyRequestAcreditacion(string $coAseguradora, Carbon $fechaAtencion, int $idPaciente): ?Acreditacion
     {
-        return Acreditacion::where('ID_PACIENTE', $idPaciente)
-            ->whereDate('FECHA_ATENCION', $fechaAtencion)
+        return Acreditacion::query()
             ->where('CO_ASEGURADORA', $coAseguradora)
+            ->whereDate('FECHA_ATENCION', $fechaAtencion)
+            ->where('ID_PACIENTE', $idPaciente)
             ->first();
     }
 
@@ -202,7 +203,7 @@ class AcreditacionService
         return $acreditacion;
     }
 
-    public function registerFromPaciente(string $coAseguradora, $fechaAtencion, int $idPaciente, ?int $idRegistrador = null, ?int $prioridad = null): Acreditacion {
+    public function registerFromPaciente(string $coAseguradora, $fechaAtencion, int $idPaciente, ?int $idRegistrador = null, ?int $prioridad = null): ?Acreditacion {
         $paciente = Paciente::where('IdPaciente', $idPaciente)->first();
 
         if ($paciente === null) {
@@ -214,8 +215,11 @@ class AcreditacionService
         }
 
         // verificar si ya existe una "solicitud de acreditacion" en la ASEGURADORA para el PACIENTE en la FECHA DE ATENCION
-        // $exists = $this->dailyRequestAcreditacion($idPaciente, $fechaAtencion, $coAseguradora,);
-        // if ($exists) return null;
+        $exists = $this->dailyRequestAcreditacion($coAseguradora, $fechaAtencion, $idPaciente);
+        if ($exists) {
+            Log::info("Ya existe una acreditación para el paciente ID: {$idPaciente} en la fecha {$fechaAtencion->toDateString()} con aseguradora {$coAseguradora}");
+            return null;
+        }
 
         return $this->registerRequest(
             $coAseguradora,
@@ -236,7 +240,7 @@ class AcreditacionService
         $atencion = Atencion::where('IdAtencion', $idAtencion)->first();
 
         if ($atencion === null) {
-            throw new \Exception("Atencion not found with ID: {$idAtencion}");
+            throw new \Exception("Atencion no encontrada con ID: {$idAtencion}");
         }
 
         $coAseguradora = $atencion->tipoFinanciamiento->CodigoIafas ?? null;
@@ -308,15 +312,16 @@ class AcreditacionService
         return $acreditacion;
     }
 
-    public function delete(Acreditacion $acreditacion): Acreditacion
+    public function delete(Acreditacion $acreditacion): void
     {
         if ($acreditacion->NRO_AUTORIZACION) {
             throw new Exception('No se puede eliminar una acreditación con autorización registrada.');
         }
 
-        $acreditacion->ESTADO = Acreditacion::ESTADO_CANCELADO;
-        $acreditacion->save();
-        return $acreditacion;
+        // $acreditacion->ESTADO = Acreditacion::ESTADO_CANCELADO;
+        // $acreditacion->save();
+
+        $acreditacion->delete();
     }
 
     public function generateAutorizacion(Acreditacion $acreditacion): Acreditacion

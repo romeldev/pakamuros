@@ -26,14 +26,23 @@ class RegistraLogService extends TransactionService
     public function fetch(string $endpoint, string $soapAction, string $xmlBody)
     {
         $data = [
-            'host' => "app3.susalud.gob.pe",
-            'port' => "1430",
-            'queueManager' => "QM.999.998.AC",
-            'channel' => "CH.SUSALUD.IPRESS_LA",
-            'inputQueue' => "QL.995.AC.002.3.IN",
-            'outputQueue' => "QL.995.AC.002.3.OUT",
+            'host' => param('SUSALUD.LOGACRE_MQ_HOST'),
+            'port' => param('SUSALUD.LOGACRE_MQ_PORT'),
+            'queueManager' => param('SUSALUD.LOGACRE_MQ_MANAGER'),
+            'channel' => param('SUSALUD.LOGACRE_MQ_CHANNEL'),
+            'inputQueue' => param('SUSALUD.LOGACRE_MQ_QUEUE_IN'),
+            'outputQueue' => param('SUSALUD.LOGACRE_MQ_QUEUE_OUT'),
             'message' => $xmlBody,
         ];
+        // $data = [
+        //     'host' => "app3.susalud.gob.pe",
+        //     'port' => "1430",
+        //     'queueManager' => "QM.999.998.AC",
+        //     'channel' => "CH.SUSALUD.IPRESS_LA",
+        //     'inputQueue' => "QL.995.AC.002.3.IN",
+        //     'outputQueue' => "QL.995.AC.002.3.OUT",
+        //     'message' => $xmlBody,
+        // ];
         // dd($data);
         $response = Http::post('http://localhost:9090/api/susalud/mq/send', $data);
         // dd($response->status(), $response->body());
@@ -49,7 +58,7 @@ class RegistraLogService extends TransactionService
             'idReceptor' => $this->getPayload('idReceptor'),
             'feTransaccion' => now()->format('Ymd'),
             'hoTransaccion' => now()->format('His'),
-            'idCorrelativo' => $this->generateCorrelative(),
+            'idCorrelativo' => $this->getCorrelative(),
             'idTransaccion' => '271',
             'tiFinalidad' => '13',
             'caRemitente' => '2',

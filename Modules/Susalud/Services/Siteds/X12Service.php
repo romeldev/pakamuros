@@ -2,24 +2,21 @@
 
 namespace Modules\Susalud\Services\Siteds;
 
-use Illuminate\Support\Facades\Http;
+use App\Services\ToolkitService;
 
 class X12Service
 {
-    protected string $baseUrl;
+    protected string $basePath = '/api/susalud/x12';
+
+    protected ToolkitService $toolkitService;
 
     const DECODE = 'decode';
 
     const ENCODE = 'encode';
 
-    public function __construct()
+    public function __construct(ToolkitService $toolkitService)
     {
-        $this->loadBin();
-    }
-
-    private function loadBin()
-    {
-        $this->baseUrl = 'http://localhost:9090/api/susalud/x12';
+        $this->toolkitService = $toolkitService;
     }
 
     public function exec(string $action, string $txn, array $data): array
@@ -28,9 +25,9 @@ class X12Service
             throw new \InvalidArgumentException("Invalid action: $action");
         }
 
-        $endpoint = $this->baseUrl . '/' . $action . '/' . $txn;
+        $endpoint = $this->basePath . '/' . $action . '/' . $txn;
 
-        $response = Http::post($endpoint, $data);
+        $response = $this->toolkitService->post($endpoint, $data);
 
         if (!$response->successful()) {
             throw new \RuntimeException("HTTP request failed: " . $response->status() . ' ' . $response->body());
