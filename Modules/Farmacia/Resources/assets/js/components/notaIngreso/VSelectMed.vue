@@ -186,7 +186,7 @@ export default {
       return {
         ...this.form.data(),
         service: "medicamentosNiFarm",
-        tipoPrecioNiNs: this.hideStockZero,
+        tipoPrecioNiNs: this.tipoPrecioNiNs,
         IdFarmacia: this.IdFarmacia,
       };
     },

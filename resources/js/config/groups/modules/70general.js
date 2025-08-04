@@ -4,6 +4,48 @@ export default {
     clave: "KG",
     title: "General",
     items: [
+        //servicios tua
+        {
+            icon: "mdi-hospital-box-outline",
+            title: "Servicios TUA",
+            to: { name: "common.serviciostua" },
+            clave: "Especialidades",
+        },
+        // Agrupaciones de servicios
+        {
+            icon: "mdi-group",
+            title: "Grupos servicos TUA",
+            to: {name: "common.agrupaciones"},
+            clave: "Especialidades"
+        },
+        // ref colegios
+        {
+            icon: "mdi-town-hall",
+            title: "REF Colegios",
+            to: {name: "common.refcolegios"},
+            clave: "Especialidades"
+        },
+        // his colegios
+        {
+            icon: "mdi-history",
+            title: " His Colegios",
+            to: {name:"common.hiscolegios"},
+            clave: "Especialidades"
+        },
+        //upsigh
+        {
+             icon: "mdi-hospital-box-outline",
+             title: "UPSS",
+             to: {name: "common.upsigh"},
+             clave: "Especialidades"
+         },
+          //ups salud
+        {
+            icon: "mdi-shield-plus-outline",
+            title: "UPS Su Salud",
+            to: { name: "common.upssalud" },
+            clave: "Especialidades",
+        },
         {
             icon: "mdi-medication-outline",
             title: "Tipo de Diagnóstico",

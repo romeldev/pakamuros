@@ -18,8 +18,7 @@
                         <SelectProcedimiento v-model="form.IdProducto" label="Procedimiento"
                             :error="form.errors.has('IdProducto')" :error-messages="form.errors.get('IdProducto')"
                             ref="SelectProcedimiento" :IdTipoFinanciamiento="IdTipoFinanciamiento"
-                            :IdPuntoCarga="IdPuntoCarga" 
-                            readonly/>
+                            :IdPuntoCarga="IdPuntoCarga"/>
                     </v-col>
 
                     <!-- IdDiagnostico -->
