@@ -349,11 +349,11 @@ export default {
             saving: false,
             loading: false,
             form2: new Form({
-            Comentario: null,
-            //----
-            IdCatalogoServicio: null,
-            action: null,
-        }),
+                Comentario: null,
+                IdCatalogoServicio: null,
+                action: null,
+                idUserAutoriza: null,
+            }),
             form: new Form({
                 IdProducto: null,
                 Codigo: null,
@@ -445,8 +445,9 @@ export default {
                 item: this.form.IdProducto,
             })
         },
-        aceptarConfirmacion(item) {
-            this.form2.Comentario = item
+        aceptarConfirmacion({comt = null, id = null}) {
+            this.form2.Comentario = comt
+            this.form2.idUserAutoriza = id
             this.form2.IdCatalogoServicio = this.form.IdProducto
             this.form2.action = this.action
             this.onSubmit() // Ejecuta la acción real
@@ -554,11 +555,8 @@ export default {
                 const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.IdProducto}`
                 const {data} = await this.form.submit(method, url)
                 // return
-
                 //para guardar datos de las modificacines
-                console.log(this.form2.data());
-                console.log("************************************")
-                const response = await axios.post(this.apiResource, this.form2.data());
+                const response = await axios.post(this.apiResource2, this.form2.data());
 
                 if( this.action== 'create'){
                     this.$toast('success', 'Producto registrado!')

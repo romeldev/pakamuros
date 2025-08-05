@@ -10,12 +10,13 @@
         <v-card-text class="pt-3">
             <v-row>
                 <v-col cols="12">
-                    <h4>Datos de usuario con autorización</h4>
-                    <!-- Mostrar datos del usuario que tiene permisos de modificacion -->
-                    <div class="inf">
-                        <p><strong>Nombres: </strong>{{ item.Nombres }}</p>
-                        <p><strong>Apellidos: </strong>{{ item.ApellidoPaterno }} {{ item.ApellidoMaterno }}</p>
-                      </div>
+                  <h4>Datos de usuario con autorización</h4>
+                  <v-card class="pa-4" elevation="2">
+                    <v-card-text>
+                      <p><strong>Nombres:</strong> {{ item.Nombres }}</p>
+                      <p><strong>Apellidos:</strong> {{ item.ApellidoPaterno }} {{ item.ApellidoMaterno }}</p>
+                    </v-card-text>
+                  </v-card>
                 </v-col>
             </v-row>
             <v-row>
@@ -80,6 +81,7 @@ export default {
             ApellidoPaterno: '',
             ApellidoMaterno: '',
             Nombres: '',
+            IdUserAutoriza: '',
         },
 
         form: new Form({
@@ -107,11 +109,10 @@ export default {
     confirmar(e){
       if (e) {
         this.visible = false
-        this.$emit('confirm', this.form.Comentario)
+        this.$emit('confirm', {comt: this.form.Comentario, id: this.item.IdUserAutoriza})
       }else{
         this.visible = true
         this.loading = false
-        //console.log('No se ha confirmado la acción')
       }
       
     },
@@ -148,7 +149,7 @@ export default {
     async getData() {
       try {
         const { data } = await axios.get(`${this.apiResource}`);
-        this.item = data.data;
+        this.item = data.data;  
       } catch (error) {
         //enviar mensaje de error
         console.error('Error al obtener los datos:', error);

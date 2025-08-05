@@ -8,13 +8,8 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Modules\Common\Http\Requests\AutorizaCatalogoServicioRequest;
-// use Modules\Common\Http\Resources\AutorizaCatalogoServicioResource;
 use Modules\Common\Models\AutorizaCatalogoServicio;
-
-//modelo de paramtro
 use App\SIGH\Models\Common\Parametro;
-
-//modelo de usuario
 use App\User;
 
 class AutorizaCatalogoServicioController extends Controller
@@ -29,14 +24,13 @@ class AutorizaCatalogoServicioController extends Controller
         $parametro = Parametro::where('Codigo', 'AutorizaCatalogoServicio')->first();
         $dni = $parametro ? $parametro->ValorTexto : null;
 
-        // buscar en modelo de usuario y traer datos ApellidoPaterno, ApellidoMaterno, Nombres
         $usuario = User::where('DNI', $dni)->first();
         //crear un array con los datos del usuario
         $usuarioData = [
             'ApellidoPaterno' => $usuario ? $usuario->ApellidoPaterno : null,
             'ApellidoMaterno' => $usuario ? $usuario->ApellidoMaterno : null,
             'Nombres' => $usuario ? $usuario->Nombres : null,
-            'DNI' => $usuario ? $usuario->DNI : null,
+            'IdUserAutoriza' => $usuario ? $usuario->IdEmpleado : null,
         ];
 
          return response()->json([
@@ -49,28 +43,13 @@ class AutorizaCatalogoServicioController extends Controller
      * @param Request $request
      * @return Renderable
      */
-    public function store(AutorizaCatalogoServicioRequest $request)
+    public function store(Request $request)
     {
-        $idUsuarioAut = $this->validarUsuario($request->Password);
-        // validar usuario con el metodo validarUsuario y continuar si es correcto 
-        if (!$idUsuarioAut) {
-            return response()->json([
-                'message' => 'Credenciales inválidas'
-            ], 401);
-        }
-        // si el usuario es correcto, guardar los datos en el modelo AutorizaCatalogoServicio
-        // campos que se guardan: IdUsuario, IdUsuarioAutoriza, IdCatalogoServicio, action, Comentario
-        //dd($request->all());
-        // agregar valosrea a campos y guardar
-        
-        
-
-        // DB::beginTransaction();
         DB::connection('sigh')->beginTransaction();
         try {
             $autoriza = new AutorizaCatalogoServicio();
             $autoriza->IdUsuario = auth()->id(); // Id del usuario que realiza el cambio
-            $autoriza->IdUsuarioAutoriza = $request->idUsuarioAut; // Id del usuario que autoriza el cambio
+            $autoriza->IdUsuarioAutoriza = $request->idUserAutoriza; // Id del usuario que autoriza el cambio
             $autoriza->IdCatalogoServicio = $request->IdCatalogoServicio;
             $autoriza->action = $request->action;
             $autoriza->Comentario = $request->Comentario;
@@ -117,12 +96,11 @@ class AutorizaCatalogoServicioController extends Controller
     // private function validarUsuario($password)
     public function validarUsuario(AutorizaCatalogoServicioRequest $request)
     {   
-        
         // Obtener el parametro AutorizaCatalogoServicio
         $parametro = Parametro::where('Codigo', 'AutorizaCatalogoServicio')->first();
         $dni = $parametro ? $parametro->ValorTexto : null;
 
-        $user = User::where('DNI', $dni)->first();
+        $user = User::where('DNI', $dni)->where('esActivo', 1)->first();
 
         if (!$user || !Hash::check($request->Password, $user->password)) {
             //return false;
@@ -130,7 +108,6 @@ class AutorizaCatalogoServicioController extends Controller
                 'message' => 'Credenciales inválidas'
             ], 401);
         }
-
         //return $user->IdEmpleado;
         return response()->json([
             'message' => 'Autorización correcta'
