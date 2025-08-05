@@ -101,6 +101,11 @@ Route::prefix('common')->group(function() {
     Route::apiResource('/ups','UpsDepartamentoHospitalController')
     ->parameters(['ups' => 'UpsDepartamentoHospital']);
 
+    // ruta para autorizacino de modificacin en catalogo servicios
+    Route::apiResource('/catalogo-autorizacion', 'AutorizaCatalogoServicioController')
+    ->parameters(['autoriza' => 'autoriza']);
+    Route::post('/catalogo/validar-usuario', 'AutorizaCatalogoServicioController@validarUsuario');
+
     Route::apiResource('/gestioncamas','GestionCamasController')
     ->parameters(['gestioncamas' => 'gestioncama']);
     Route::get('/camas-por-servicio', 'GestionCamasController@camasPorServicio');

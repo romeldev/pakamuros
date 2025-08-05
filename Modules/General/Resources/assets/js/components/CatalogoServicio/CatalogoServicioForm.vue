@@ -312,21 +312,21 @@
                 <v-spacer />
                 <v-btn color="primary"
                     v-if="action=='create'"
-                    @click="onSubmit()"
+                    @click="confirmAction()"
                     :loading="saving"
                 >
                     Crear
                 </v-btn>
                 <v-btn color="success"
                     v-if="action=='edit'"
-                    @click="onSubmit()"
+                    @click="confirmAction()"
                     :loading="saving"
                 >
                     Actualizar
                 </v-btn>
                 <v-btn color="error"
                     v-if="action=='delete'"
-                    @click="onSubmit()"
+                    @click="confirmAction()"
                     :loading="saving"
                 >
                     Eliminar
@@ -344,10 +344,16 @@ export default {
             icon: 'mdi-needle',
             title: 'CATÁLOGO DE SERVICIO',
             apiResource: '/common/catalogo-servicios',
+            apiResource2: '/common/catalogo-autorizacion',
             dialog: false,
             saving: false,
             loading: false,
-
+            form2: new Form({
+            Comentario: null,
+            //----
+            IdCatalogoServicio: null,
+            action: null,
+        }),
             form: new Form({
                 IdProducto: null,
                 Codigo: null,
@@ -433,6 +439,18 @@ export default {
     },
 
     methods: {
+        confirmAction() {
+            this.$emit('confirmAction',{
+                action: this.action,
+                item: this.form.IdProducto,
+            })
+        },
+        aceptarConfirmacion(item) {
+            this.form2.Comentario = item
+            this.form2.IdCatalogoServicio = this.form.IdProducto
+            this.form2.action = this.action
+            this.onSubmit() // Ejecuta la acción real
+        },
         setPrecioUnicio(e) {
             const value = e.target.value
             if(value >= 0) {
@@ -536,6 +554,12 @@ export default {
                 const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.IdProducto}`
                 const {data} = await this.form.submit(method, url)
                 // return
+
+                //para guardar datos de las modificacines
+                console.log(this.form2.data());
+                console.log("************************************")
+                const response = await axios.post(this.apiResource, this.form2.data());
+
                 if( this.action== 'create'){
                     this.$toast('success', 'Producto registrado!')
                     this.$emit('submited', { action: this.action, item: data.data, index: this.itemIndex })

@@ -14,7 +14,7 @@ export default {
         // Agrupaciones de servicios
         {
             icon: "mdi-group",
-            title: "Grupos servicos TUA",
+            title: "Grupos servicios TUA",
             to: {name: "common.agrupaciones"},
             clave: "Especialidades"
         },
