@@ -226,11 +226,11 @@ export default {
                 { text: 'Fecha Ingreso', value: 'FechaHoraIngreso', align: 'center' },
                 { text: 'Paciente', value: 'Paciente' },
                 // { text: 'N° Archivo', value: 'NumeroArchivo', align: 'center' },
-                { text: 'N° Historia', value: 'NumeroHistoria', align: 'center' },
+                { text: 'N° Historia Clínica', value: 'NumeroHistoria', align: 'center' },
                 { text: 'Estado Atención', value: 'EstadoCuenta', align: 'center' },
                 { text: 'Financiamiento', value: 'Plan', align: 'center' },
                 { text: 'Consultorio Actual', value: 'ServicioActual' },
-                { text: 'Recibido', value: 'Recibido', align: 'center' },
+                { text: 'Atención', value: 'Recibido', align: 'center' },
                 { text: 'Egreso', value: 'TieneEgreso', align: 'center' },
                 { text: 'Acciones', value: 'actions', align: 'center' },
             ],
@@ -285,14 +285,14 @@ export default {
 
         _servicios() {
             const filtered = this.servicios.filter(servicio => 
-      servicio.IdTipoServicio === 2 || servicio.IdTipoServicio === 3
-    );
+                servicio.IdTipoServicio === 2 || servicio.IdTipoServicio === 3
+            );
     
-    // Agregar numeración al texto
-    return filtered.map((servicio, index) => ({
-      ...servicio,
-      text: `${index + 1}. ${servicio.text}` // Agrega el número antes del texto
-    }));
+            // Agregar numeración al texto
+            return filtered.map((servicio, index) => ({
+                ...servicio,
+                text: `${index + 1}. ${servicio.text}` // Agrega el número antes del texto
+            }));
         },
     },
 
