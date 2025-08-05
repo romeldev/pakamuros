@@ -1,12 +1,11 @@
 <template>
     <div>
-        <v-btn x-small color="primary"
+        <v-btn x-small icon color="primary" class="ml-1"
                 rounded
                 @click="clickCrud('create', null, null, IdTipoRecetaAtencion)"
                 v-if="!readMode && !byTypeReceta"
             >
-            <v-icon left>mdi-plus</v-icon>
-            Nuevo
+            <v-icon size="20" color="primary">mdi-plus</v-icon>
         </v-btn>
         <v-menu offset-y v-if="!readMode && byTypeReceta">
             <template v-slot:activator="{ attrs, on }">
