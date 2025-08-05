@@ -57,6 +57,7 @@ class IngresoResource extends JsonResource
 
             'IdCuenta' => $atencion->IdCuenta,
             'IdAtencion' => $atencion->IdAtencion,
+            'IdEstadoCuenta' => $atencion->Cuenta->IdEstado,
             'IdEstanciaActual' => $estancia->IdEstancia,
             'IdServicioActual' => $estancia->IdServicio,
             'Recibido' => $estancia->Recibido,
