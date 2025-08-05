@@ -236,7 +236,7 @@ class AtencionController extends Controller
             'ultimaOdontoEvaluacion.condicionesDientes.condicion',
             'ultimaOdontoEvaluacion.condicionesDientes.seccion',
             'ultimaOdontoEvaluacion.indiceHigieneOral.plantilla',
-            'ultimaOdontoEvaluacion.cuenta',
+            'ultimaOdontoEvaluacion.atencion',
 
             // Archivos
             'files.grupo',
