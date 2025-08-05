@@ -19,6 +19,7 @@ class CreateFarmHojaDevolucionesTable extends Migration
             $table->id('IdDevolucion');
             $table->foreignId('IdEstadoDevolucion')->constrained('FarmEstadosHojaDevoluciones', 'IdEstadoDevolucion');
             $table->unsignedInteger('IdAlmacenOrigen');
+            $table->unsignedInteger('IdPaciente');
             $table->unsignedInteger('IdAlmacenDestino');
             $table->dateTime('FechaDevolucion');
             $table->unsignedInteger('IdCuenta');
@@ -28,6 +29,7 @@ class CreateFarmHojaDevolucionesTable extends Migration
             $table->foreign('IdAlmacenOrigen')->references('IdAlmacen')->on('farmAlmacen');
             $table->foreign('IdAlmacenDestino')->references('IdAlmacen')->on('farmAlmacen');
             $table->foreign('IdCuenta')->references('IdCuentaAtencion')->on('FacturacionCuentasAtencion');
+            $table->foreign('IdPaciente')->references('IdPaciente')->on('Pacientes');
         });
 
         ListItem::insert([
@@ -48,7 +50,6 @@ class CreateFarmHojaDevolucionesTable extends Migration
      */
     public function down()
     {
-
         RolItem::whereHas('item', function ($query) {
             $query->where('Clave', 'FarmHojaDevolucion');
         })->delete();

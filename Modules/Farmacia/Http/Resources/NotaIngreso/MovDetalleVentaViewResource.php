@@ -56,6 +56,7 @@ class MovDetalleVentaViewResource extends JsonResource
             'IdOrden'                   => $this->idOrden ?? null,
             'FuenteFinanciamiento'      => $this->FuenteFinanciamiento->Descripcion,
             'TipoFinanciamiento'        => $this->TipoFinanciamiento->Descripcion,
+            'GeneraReciboPago'          => $this->TipoFinanciamiento->GeneraReciboPago,
             // 'BienesFinanciados' => $this->BienesFinanciados,
             'CantidadDevuelta'  => $cantDevuelta,
             'DevolucionDetalles' => MovDetalleValueResource::collection($devoluciones),

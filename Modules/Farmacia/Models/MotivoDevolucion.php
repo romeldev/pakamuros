@@ -18,4 +18,19 @@ class MotivoDevolucion extends ModelSIGH
     protected $casts = [
         'Activo' => 'boolean',
     ];
+
+    public function scopeDisplaySelect($builder)
+    {
+        return $builder->orderBy('Descripcion')->get()->transform(function ($item) {
+            return [
+                'value' => $item->IdMotivoDevolucion,
+                'text'  => $item->Text,
+            ];
+        });
+    }
+
+    public function getTextAttribute()
+    {
+        return "$this->Descripcion ($this->Abreviatura)";
+    }
 }

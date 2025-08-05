@@ -13,70 +13,10 @@
         @click:create="$emit('click:crud')"
       >
         <template #body.append>
-          <v-col md="2">
-            <v-autocomplete
-              label="Farmacia"
-              :items="almacenes"
-              v-model="form.almacenId"
-              hide-details
-              dense
-              outlined
-              clearable
-            ></v-autocomplete>
-          </v-col>
-          <v-col md="2">
-            <v-autocomplete
-              label="Concepto"
-              :items="meta.conceptos"
-              v-model="form.conceptoId"
-              hide-details
-              dense
-              outlined
-              clearable
-            ></v-autocomplete>
-          </v-col>
-          <v-col cols="12" md="2">
-            <v-text-field
-              label="N° Comprobante"
-              v-model="form.comprobante"
-              hide-details
-              dense
-              outlined
-              clearable
-              @keydown.enter="getData()"
-              placeholder="B001-000000"
-            >
-            </v-text-field>
-          </v-col>
-          <v-col cols="12" md="2">
-            <v-text-field
-              label="N° Movimiento"
-              v-model="form.movNumero"
-              hide-details
-              dense
-              v-mask="'################'"
-              outlined
-              clearable
-              @keydown.enter="getData()"
-            >
-            </v-text-field>
-          </v-col>
-          <v-col cols="12" md="2">
-            <v-text-field
-              label="N° Documento"
-              v-model="form.documentoNumero"
-              hide-details
-              dense
-              outlined
-              clearable
-              @keydown.enter="getData()"
-            >
-            </v-text-field>
-          </v-col>
           <v-col cols="12" md="2">
             <v-text-field
               label="N° Cuenta"
-              v-model="form.idCuenta"
+              v-model="form.IdCuenta"
               hide-details
               dense
               outlined
@@ -140,6 +80,16 @@
         queryActions
         :filters="form"
       >
+        <template #Estado="{ item }">
+          <v-chip
+            :color="item.EstadoColor"
+            class="text-capitalize"
+            small
+            :title="item.Estado"
+          >
+            {{ item.Estado }}
+          </v-chip>
+        </template>
         <template #actions="{ item }">
           <CDataActionsDial
             hiddeEdit
@@ -147,6 +97,17 @@
             @click="$emit('click:crud', $event, item)"
             :permissions="permissions"
           >
+            <template #body.prepend>
+              <v-btn
+                fab
+                x-small
+                color="success"
+                title="PDF"
+                @click="formato(item)"
+              >
+                <v-icon>mdi-file-document </v-icon>
+              </v-btn>
+            </template>
           </CDataActionsDial>
         </template>
       </CDataTable>
@@ -167,29 +128,23 @@ export default {
     icon: "mdi-clipboard-arrow-down-outline",
     permissions: "FarmHojaDevolucion",
     form: new Form({
-      almacenId: null,
-      conceptoId: null,
-      comprobante: null,
-      movNumero: null,
-      documentoNumero: null,
-      idCuenta: null,
+      IdCuenta: null,
       NroDocumento: null,
       fechaInicio: moment().startOf("month").format("YYYY-MM-DD"),
       fechaFin: moment().format("YYYY-MM-DD"),
     }),
     meta: [],
     headers: [
-      { text: "N° Movimiento", value: "MovNumero" },
-      { text: "Tipo", value: "MovTipo" },
+      { text: "N°Doc", value: "NroDocumento" },
+      { text: "N°Archivo", value: "NroHistoriaClinica" },
+      { text: "Paciente", value: "Paciente" },
+      { text: "N° Cuenta", value: "IdCuenta" },
       { text: "Origen", value: "AlmacenOrigen" },
       { text: "Destino", value: "AlmacenDestino" },
-      { text: "Tipo Doc.", value: "TipoDocAbreviatura" },
-      { text: "N° Documento", value: "DocumentoNumero" },
+      { text: "N° Cama", value: "NroCama" },
       { text: "Estado", value: "Estado" },
-      { text: "Concepto", value: "TipoConcepto" },
-      { text: "Total", value: "Total" },
-      { text: "N° Cuenta", value: "Cuenta" },
-      { text: "Fecha", value: "FechaCreacion" },
+      { text: "FechaDev", value: "FechaDevolucion" },
+      { text: "FechaReg", value: "FechaCreacion" },
       { text: "", value: "actions", sortable: false, width: "1rem" },
     ],
   }),
@@ -234,12 +189,12 @@ export default {
         this.form.busy = false;
       }
     },
-    formato(item, formato = "ticket") {
-      let url = `${this.apiUrl}/${item.MovNumero}/${formato}`;
+    formato(item) {
+      let url = `${this.apiUrl}/${item.IdDevolucion}/report`;
       this.$refs.PrintTicket.open(url);
     },
     hiddeDelete(item) {
-      return item.EstadoId == 0 || [4, 19].includes(item.IdTipoConcepto);
+      return item.IdEstadoDevolucion != 1;
     },
   },
 };

@@ -9,6 +9,11 @@ class EstadoHojaDevolucion extends ModelSIGH
 {
     protected $table        = "FarmEstadosHojaDevoluciones";
     protected $primaryKey   = 'IdEstadoDevolucion';
+    public const PENDIENTE = 1;
+    public const APROBADA = 2;
+    public const RECHAZADA = 3;
+    public const COMPLETADA = 4;
+    public const ANULADA = 5;
 
     protected $fillable = [
         'Descripcion',

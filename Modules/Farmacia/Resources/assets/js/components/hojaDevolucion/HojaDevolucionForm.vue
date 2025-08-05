@@ -1,6 +1,6 @@
 <template>
-  <v-dialog v-model="dialog" fullscreen>
-    <v-card scrollable>
+  <v-dialog v-model="dialog" fullscreen scrollable>
+    <v-card>
       <v-btn
         elevation="0"
         style="height: 24px; width: 24px"
@@ -146,33 +146,7 @@
             ></v-select>
           </v-col>
         </v-row>
-        <!-- <v-row dense>
-          <v-col cols="6">
-            <v-text-field
-              label="Origen"
-              hide-details="auto"
-              dense
-              outlined
-              readonly
-              v-model="form.AlmacenOrigen"
-              :loading="form.busy"
-              :error-messages="form.errors.get('AlmacenOrigen')"
-            >
-            </v-text-field>
-          </v-col>
-          <v-col cols="6">
-            <v-text-field
-              label="Destino"
-              hide-details="auto"
-              dense
-              outlined
-              readonly
-              v-model="form.AlmacenDestino"
-              :loading="form.busy"
-              :error-messages="form.errors.get('AlmacenDestino')"
-            >
-            </v-text-field>
-          </v-col>
+        <v-row dense>
           <v-col cols="12">
             <v-data-table
               dense
@@ -183,20 +157,53 @@
               :items-per-page="-1"
               hide-default-footer
             >
+              <template v-slot:item.Motivo="{ item, index }">
+                <v-autocomplete
+                  dense
+                  :readonly="!isNull(form.IdDevolucion)"
+                  :items="meta.MotivosDevolucion"
+                  v-model="item.IdMotivoDevolucion"
+                  hide-details="auto"
+                  :error="
+                    form.errors.has(`Detalles.${index}.IdMotivoDevolucion`)
+                  "
+                  :error-messages="
+                    form.errors.get(`Detalles.${index}.IdMotivoDevolucion`)
+                  "
+                ></v-autocomplete>
+              </template>
             </v-data-table>
           </v-col>
-        </v-row> -->
+        </v-row>
       </v-card-text>
       <v-card-actions>
         <v-spacer></v-spacer>
-        <v-btn
-          v-if="!isNull(form.MovNumero)"
-          color="success"
-          @click="save()"
-          :loading="form.busy"
-        >
-          Recepcionar
-        </v-btn>
+        <slot name="actions">
+          <v-btn
+            @click="save()"
+            color="primary"
+            v-if="action === 'create'"
+            :loading="form.busy"
+          >
+            Crear
+          </v-btn>
+          <v-btn
+            @click="save()"
+            color="error"
+            v-if="action === 'delete'"
+            :loading="form.busy"
+          >
+            Eliminar
+          </v-btn>
+          <v-btn
+            @click="save()"
+            color="success"
+            v-if="action === 'edit'"
+            :loading="form.busy"
+          >
+            Actualizar
+          </v-btn>
+        </slot>
       </v-card-actions>
       <VentaDetallesPorCuenta
         ref="VentaDetallesPorCuenta"
@@ -209,6 +216,7 @@
 <script>
 import moment from "moment";
 import VentaDetallesPorCuenta from "./VentaDetallesPorCuenta.vue";
+import { isNull } from "lodash";
 export default {
   components: {
     VentaDetallesPorCuenta,
@@ -217,7 +225,9 @@ export default {
     dialog: false,
     title: "FORMULARIO HOJA DE DEVOLUCIÓN",
     api: "/farmacia/hoja-devolucion",
+    action: "create",
     form: new Form({
+      IdDevolucion: null,
       IdEstadoDevolucion: 1,
       IdAlmacenOrigen: null,
       IdAlmacenDestino: null,
@@ -232,8 +242,11 @@ export default {
     }),
     meta: {
       Estados: [],
+      MotivosDevolucion: [],
     },
     headers: [
+      { text: "N°Documento", value: "DocumentoNumero" },
+      { text: "TipoFinan", value: "TipoFinanciamiento" },
       { text: "Codigo", value: "Codigo" },
       { text: "Producto", value: "Nombre" },
       { text: "T.Salida", value: "TipoSalidaBienInsumo" },
@@ -241,8 +254,7 @@ export default {
       { text: "F.Vencimiento", value: "FechaVencimiento" },
       { text: "RegistroSanitario", value: "RegistroSanitario" },
       { text: "Cantidad", value: "Cantidad" },
-      { text: "Precio", value: "Precio" },
-      { text: "Total", value: "Total" },
+      { text: "Motivo Devolución", value: "Motivo" },
     ],
   }),
   computed: {
@@ -258,8 +270,14 @@ export default {
     this.fetchResources();
   },
   methods: {
-    openForm() {
+    openForm(action = "create", data) {
+      this.action = action;
       this.dialog = true;
+      if (data) {
+        this.form.fillMatch(data);
+        this.find(data.IdDevolucion);
+        console.log("form", data);
+      }
     },
     close() {
       this.form.reset();
@@ -271,6 +289,12 @@ export default {
       this.form.clear();
       this.form.Year = new Date().getFullYear();
       this.form.FechaRecepcion = moment().format("YYYY-MM-DD HH:mm");
+    },
+    async find(id) {
+      this.form.busy = true;
+      let { data } = await this.form.get(`${this.api}/${id}`);
+      this.form.busy = false;
+      this.form.fillMatch(data);
     },
     async search() {
       try {
@@ -318,17 +342,35 @@ export default {
     },
     async save() {
       try {
-        let { data } = await this.form.post(this.api);
+        if (
+          this.action === "delete" &&
+          !confirm("¿Está seguro de eliminar este registro?")
+        )
+          return;
+        let url =
+          this.action === "create" ? this.api : `${this.api}/${this.form.Id}`;
+        if (this.action === "create") {
+          let { data } = await this.form.post(url);
+          this.$emit("event:success", data);
+        } else if (this.action === "edit") {
+          let { data } = await this.form.put(url);
+          this.$emit("event:success", data);
+        } else {
+          let { data } = await this.form.delete(url);
+          this.$emit("event:success", data);
+        }
         this.$toast2("success", "Recepción realizada correctamente");
-        this.$emit("saved", data);
         this.close();
       } catch (error) {
         this.$toast2("error", error);
       }
     },
-    handleVentaDetail(item){
-        console.log("Venta Detail Selected:", item);
-    }
+    handleVentaDetail(detail) {
+      //   this.disable.Detalles = true;
+      //   this.disable.DetallesHeaderAdd = false;
+      this.form.Detalles.push(detail);
+      //   this.calcTotal();
+    },
   },
 };
 </script>

@@ -10,6 +10,7 @@ class HojaDevolucion extends ModelSIGH
 {
     protected $table        = "FarmHojaDevoluciones";
     protected $primaryKey   = 'IdDevolucion';
+    public $timestamps = true;
 
     protected $fillable = [
         'IdEstadoDevolucion',
@@ -53,21 +54,51 @@ class HojaDevolucion extends ModelSIGH
         return $this->belongsTo(EstadoHojaDevolucion::class, 'IdEstadoDevolucion', 'IdEstadoDevolucion');
     }
 
+    public function detalles()
+    {
+        return $this->hasMany(HojaDevolucionDetalle::class, 'IdDevolucion', 'IdDevolucion');
+    }
+
     public function saveData($request)
     {
-        $this->IdEstadoDevolucion = $request['IdEstadoDevolucion'];
-        $this->IdAlmacenOrigen = $request['IdAlmacenOrigen'];
-        $this->IdAlmacenDestino = $request['IdAlmacenDestino'];
-        $this->FechaDevolucion = $request['FechaDevolucion'];
-        $this->IdCuenta = $request['IdCuenta'];
-        $this->NroCama = $request['NroCama'];
+        $this->IdEstadoDevolucion   = $request['IdEstadoDevolucion'];
+        $this->IdAlmacenOrigen      = $request['IdAlmacenOrigen'];
+        $this->IdAlmacenDestino     = $request['IdAlmacenDestino'];
+        $this->FechaDevolucion      = $request['FechaDevolucion'];
+        $this->IdPaciente           = $request['IdPaciente'];
+        $this->IdCuenta             = $request['IdCuenta'];
+        $this->NroCama              = $request['NroCama'];
         $this->save();
+
+        //insert or update detalles
+        $detalles = $request['Detalles'] ?? [];
+        foreach ($detalles as $detalle) {
+            $detalleModel = HojaDevolucionDetalle::updateOrCreate(
+                ['IdDevolucionDetalle' => $detalle['IdDevolucionDetalle'] ?? null],
+                [
+                    'IdDevolucion' => $this->IdDevolucion,
+                    'MovNumero' => $detalle['MovNumero'],
+                    'MovTipo' => $detalle['MovTipo'],
+                    'DocumentoNumero' => $detalle['DocumentoNumero'],
+                    'IdTipoFinanciamiento' => $detalle['IdTipoFinanciamiento'],
+                    'IdFuenteFinanciamiento' => $detalle['IdFuenteFinanciamiento'],
+                    'IdTipoSalidaBienInsumo' => $detalle['IdTipoSalidaBienInsumo'],
+                    'IdProducto' => $detalle['IdProducto'],
+                    'Cantidad' => $detalle['Cantidad'],
+                    'FechaVencimiento' => $detalle['FechaVencimiento'],
+                    'RegistroSanitario' => $detalle['RegistroSanitario'],
+                    'Lote' => $detalle['Lote'],
+                    'IdMotivoDevolucion' => $detalle['IdMotivoDevolucion'],
+                ]
+            );
+            $detalleModel->save();
+        }
         return $this;
     }
 
-    public function anular($request)
+    public function anular()
     {
-        $this->IdEstadoDevolucion = $request['IdEstadoDevolucion'];
+        $this->IdEstadoDevolucion = 5;
         $this->save();
         return $this;
     }

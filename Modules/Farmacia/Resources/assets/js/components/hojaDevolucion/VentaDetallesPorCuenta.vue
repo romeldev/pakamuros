@@ -1,6 +1,6 @@
 <template>
-  <v-dialog v-model="dialog" persistent>
-    <v-card elevation="0" outlined scrollable>
+  <v-dialog v-model="dialog" persistent scrollable>
+    <v-card elevation="0" outlined>
       <v-card-title>
         <v-btn
           elevation="0"
@@ -35,7 +35,7 @@
               small
               color="teal lighten-3"
             >
-              <v-expansion-panels>
+              <v-expansion-panels :disabled="item.GeneraReciboPago">
                 <v-expansion-panel class="ml-n5">
                   <v-expansion-panel-header>
                     <v-row dense>
@@ -63,7 +63,7 @@
                       :headers="headersDet"
                       dense
                       show-select
-                      v-model="studies_select"
+                      v-model="items_select"
                       :items-per-page="-1"
                       item-key="Key"
                       disable-sort
@@ -99,6 +99,12 @@
           </v-alert>
         </template>
       </v-card-text>
+      <v-card-actions>
+        <v-spacer></v-spacer>
+        <v-btn color="primary" @click="add()" :disabled="!items_select.length">
+          AGREGAR SELECCIONADOS
+        </v-btn>
+      </v-card-actions>
     </v-card>
   </v-dialog>
 </template>
@@ -111,7 +117,7 @@ export default {
     busy: false,
     search: "",
     records: [],
-    studies_select: [],
+    items_select: [],
     footerProps: {
       "disable-items-per-page": true,
       "items-per-page-options": [-1],
@@ -130,6 +136,14 @@ export default {
     ],
   }),
   computed: {},
+  watch: {
+    items_select: {
+      handler(newVal) {
+        this.validateDetails();
+      },
+      deep: true,
+    },
+  },
   methods: {
     ...mapActions({
       fetchCommon: "farmacia/maestras/FETCH_TO_COMMON",
@@ -142,6 +156,7 @@ export default {
       this.search = "";
       this.records = [];
       this.dialog = false;
+      this.items_select = [];
     },
     async findMovVentaDetallesPorCuenta(cuenta) {
       try {
@@ -195,25 +210,11 @@ export default {
         this.records.push(head);
       }
     },
-    add(item, docNum, detKey) {
-      let groupKey = this.records.findIndex((x) => x.DocumentoNumero == docNum);
-      //rm from records
-      if (this.isNull(detKey)) {
-        item.Detalles.forEach((row, idx) => {
-          this.$emit("click:select", row);
-          this.$toast2("success", `Producto ${row.Nombre} agregado`);
-        });
-        item.Detalles = [];
-      } else {
-        let temp = this.records[groupKey].Detalles;
-        temp.splice(detKey, 1);
-        this.records[groupKey].Detalles = temp;
-        this.$emit("click:select", item);
-        this.$toast2("success", `Producto ${item.Nombre} agregado`);
+    add() {
+      for (const row of this.items_select) {
+        this.$emit("click:select", row);
       }
-      if (this.records[groupKey].Detalles.length == 0) {
-        this.records.splice(groupKey, 1);
-      }
+      this.close();
     },
     convert_into_array(data) {
       return Object.keys(data)
@@ -225,6 +226,20 @@ export default {
         .sort((a, b) => {
           return new Date(b.datetime) - new Date(a.datetime);
         });
+    },
+    validateDetails() {
+      if (this.items_select.length === 0) return;
+      let documentos = this.items_select.map((item) => item.DocumentoNumero);
+      let uniqueDocs = new Set(documentos);
+      if (uniqueDocs.size > 1) {
+        Swal.fire({
+          title: "Documentos diferentes",
+          text: "Los items seleccionados pertenecen a documentos diferentes.",
+          icon: "warning",
+          confirmButtonText: "OK",
+        });
+        this.items_select.pop();
+      }
     },
   },
 };

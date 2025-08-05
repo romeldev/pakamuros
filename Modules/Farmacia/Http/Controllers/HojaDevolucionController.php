@@ -9,12 +9,12 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Farmacia\Http\Requests\DonacionDeleteRequest;
-use Modules\Farmacia\Http\Requests\DonacionStoreRequest;
+use Modules\Farmacia\Http\Requests\HojaDevolucionStoreRequest;
 use Modules\Farmacia\Http\Resources\AtencionHojaDevResource;
-use Modules\Farmacia\Http\Resources\Donacion\DonacionResource;
-use Modules\Farmacia\Http\Resources\Donacion\DonacionShowResource;
-use Modules\Farmacia\Models\Donacion;
+use Modules\Farmacia\Http\Resources\HojaDevolucionListResource;
+use Modules\Farmacia\Http\Resources\HojaDevolucionShowResource;
 use Modules\Farmacia\Models\HojaDevolucion;
+use Modules\Farmacia\Models\MotivoDevolucion;
 use Modules\Farmacia\Models\NotaSalida;
 
 class HojaDevolucionController extends Controller
@@ -22,33 +22,32 @@ class HojaDevolucionController extends Controller
     public function index(Request $request)
     {
         $records = $this->getData($request)->paginate($request->per_page ?? 10);
-        return DonacionResource::collection($records);
+        return HojaDevolucionListResource::collection($records);
     }
 
-    public function show($salida)
+    public function show(HojaDevolucion $devolucion)
     {
-        $salida = NotaSalida::where('MovNumero', $salida)->first();
-        $idAlmacen = $salida->idAlmacenOrigen;
-        $salida->load([
+        $devolucion->load([
             'Estado',
-            'TipoConcepto',
-            'TipoDocumento',
+            'Paciente',
             'Origen',
             'Destino',
-            "Detalles.Bien",
-            'Donacion.Paciente',
-            "Detalles.SaldosLoteView" => function ($q) use ($idAlmacen) {
-                $q->where('Cantidad', '>', 0)->where('idAlmacen', $idAlmacen);
-            },
+            "Detalles.Producto",
+            "Detalles.FuenteFinanciamiento",
+            "Detalles.TipoFinanciamiento",
+            "Detalles.TipoSalida",
+            "Detalles.Producto",
+            "Detalles.MotivoDevolucion",
         ]);
-        return response()->json(DonacionShowResource::make($salida));
+
+        return response()->json(HojaDevolucionShowResource::make($devolucion));
     }
 
-    public function store(DonacionStoreRequest $request)
+    public function store(HojaDevolucionStoreRequest $request)
     {
         DB::connection('sigh')->beginTransaction();
         try {
-            $salida = Donacion::store($request);
+            $devolucion = (new HojaDevolucion())->saveData($request);
             DB::connection('sigh')->commit();
         } catch (\Throwable $th) {
             DB::connection('sigh')->rollBack();
@@ -58,13 +57,11 @@ class HojaDevolucionController extends Controller
     }
 
 
-    public function destroy($movnumero, DonacionDeleteRequest $request)
+    public function destroy(HojaDevolucion $devolucion)
     {
         DB::connection('sigh')->beginTransaction();
         try {
-            $donacion = Donacion::where('movNumero', $movnumero)->first();
-            $donacion->load('Movimiento.Detalles');
-            $donacion->anular($request);
+            $devolucion->anular();
             DB::connection('sigh')->commit();
         } catch (\Throwable $th) {
             DB::connection('sigh')->rollBack();
@@ -73,33 +70,25 @@ class HojaDevolucionController extends Controller
         return response()->json('Ok', 200);
     }
 
-    public function export($salida, $formato = 'ticket')
+    public function export(HojaDevolucion $devolucion)
     {
-        $salida = NotaSalida::where('MovNumero', $salida)->first();
-        $salida->load([
-            "Detalles",
-            "Origen",
-            "Destino",
-            "TipoConcepto",
-            "Estado",
-            "Empleado",
-            "TipoDocumento",
+        $motivos = MotivoDevolucion::where('Activo', true)->get();
+        $devolucion->load([
+            'Estado',
+            'Paciente',
+            'Origen',
+            'Destino',
+            "Detalles.Producto",
+            "Detalles.FuenteFinanciamiento",
+            "Detalles.TipoFinanciamiento",
+            "Detalles.TipoSalida",
+            "Detalles.Producto",
+            "Detalles.MotivoDevolucion",
         ]);
-        $salida->Detalles = $salida->Detalles->sortBy('bien.Nombre');
-        if ($formato === 'ticket') {
-            $html = view('farmacia::reports.donacion.ticket', compact('salida'))->render();
-            //return MPDFClass::makeTicket($html,  70);
-            return TicketGenerator::make($html, 80, 90);
-        } else {
-            $usuarioImprime = getUserAuth()->ApellidosNombres ?? null;
-            $mpdf = new MPDFClass(['margin_top' => 22]);
-            $mpdf->loadHeaderView('pdf.common.header_landscape'); //farmacia::layouts.oficio.header
-            $mpdf->loadView('farmacia::reports.donacion.oficio', compact('salida'));
-            if ($usuarioImprime) {
-                $mpdf->getMpdf()->SetFooter("| $usuarioImprime |");
-            }
-            return $mpdf->stream();
-        }
+        $mpdf = new MPDFClass(['margin_top' => 22]);
+        $mpdf->loadHeaderView('pdf.common.header_landscape');
+        $mpdf->loadView('farmacia::reports.hojaDevolucion.oficio', compact('devolucion', 'motivos'));
+        return $mpdf->stream();
     }
 
     private function getData($request): \Illuminate\Database\Eloquent\Builder
@@ -115,12 +104,10 @@ class HojaDevolucionController extends Controller
 
         isset($request->fechaInicio) && $query->whereDate('FechaDevolucion', '>=', $request->fechaInicio);
         isset($request->fechaFin) && $query->whereDate('FechaDevolucion', '<=', $request->fechaFin);
-        isset($request->almacenId) && $query->where(function ($q) use ($request) {
-            $q->where('IdAlmacenOrigen', $request->almacenId)
-                ->orWhere('IdAlmacenDestino', $request->almacenId);
+        isset($request->NroDocumento) && $query->whereHas('Paciente', function ($q) use ($request) {
+            $q->where('NroDocumento', $request->NroDocumento);
         });
-        isset($request->estadoId) && $query->where('IdEstadoDevolucion', $request->estadoId);
-        isset($request->cuentaId) && $query->where('IdCuenta', $request->cuentaId);
+        isset($request->IdCuenta) && $query->where('IdCuenta', $request->IdCuenta);
 
         return $query;
     }

@@ -6,8 +6,8 @@ use App\Models\ModelSIGH;
 
 class TipoSalidaBienInsumo extends ModelSIGH
 {
-    protected $primaryKey   = "idTipoSalidaBienInsumo";
     protected $table = 'farmTipoSalidaBienInsumo';
+    protected $primaryKey   = "idTipoSalidaBienInsumo";
     public $incrementing = false;
 
 

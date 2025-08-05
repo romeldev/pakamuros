@@ -1164,6 +1164,7 @@ class CommonController extends Controller
     {
         $Estados = \Modules\Farmacia\Models\EstadoHojaDevolucion::DisplaySelect();
         $Almacenes = \Modules\Farmacia\Models\Almacen::whereIn('idTipoLocales', ['A', 'F', 'S'])->DisplaySelect();
-        return compact('Estados', 'Almacenes');
+        $MotivosDevolucion = \Modules\Farmacia\Models\MotivoDevolucion::DisplaySelect();
+        return compact('Estados', 'Almacenes', 'MotivosDevolucion');
     }
 }
