@@ -88,7 +88,7 @@
         <tbody>
             <tr>
                 <td colspan="4" class="text-center font-size-9 border-top">SON:
-                    {{ formatMoneyToLetter(sunatMoney($resource->Total)) }} SOLES</td>
+                    {{ formatMoneyToLetter(formatMoney($resource->Total)) }} SOLES</td>
             </tr>
         </tbody>
     </table>

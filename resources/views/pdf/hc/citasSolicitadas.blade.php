@@ -45,6 +45,7 @@
                                 {{-- <th class="border-box" width="6%">Egreso</th> --}}
                                 <th class="border-box" width="7%">N° Cuenta</th>
                                 <th class="border-box" width="6%">N° Ref</th>
+                                <th class="border-box" width="6%">His</th>
                                 <th class="border-box" width="17%">Referencia</th>
                             </tr>
                         </thead>
@@ -66,6 +67,7 @@
                                     <td class="border-box text-center" style="font-size: 10px;">{{ $hc->IdCuentaAtencion }}
                                     </td>
                                     <td class="border-box text-center" style="font-size: 10px;">{{ $hc->NroReferencia }}</td>
+                                    <td class="border-box text-center" style="font-size: 10px;">{{ $hc->EstadoHis ?: 'NO TIENE' }}</td>
                                     <td class="border-box" style="font-size: 10px;">{{ $hc->Referencia }}</td>
                                 </tr>
                             @endforeach
