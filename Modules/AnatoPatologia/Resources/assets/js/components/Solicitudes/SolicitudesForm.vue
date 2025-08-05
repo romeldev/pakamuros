@@ -896,6 +896,15 @@ export default {
                 this.saving = true;
                 this.form.clear();
 
+                if (this.form.IdProcedimiento && this.procedimientosConCantidad[this.form.IdProcedimiento]) {
+                    const cantidadRequerida = this.procedimientosConCantidad[this.form.IdProcedimiento];
+                    
+                    if (parseInt(this.form.Cantidad) !== cantidadRequerida) {
+                        this.$toast('error', `La cantidad debe ser exactamente ${cantidadRequerida} para este procedimiento`);
+                        this.saving = false;
+                        return;
+                    }
+                }
                 // if ([1, 2, 6].includes(this.form.IdTipoSolicitud)) {
                 //     const tiposValidos = ['Presuntivo', 'Definitivo', 'Repetido'];
                 //     const diagnosticosInvalidos = this.form.detalles.Diagnosticos.some(d => !tiposValidos.includes(d.Tipo));
