@@ -13,7 +13,7 @@
         <v-card-text>
             <v-row dense>
                 <!-- BuscarTexto / BuscarPor -->
-                <v-col cols="12" sm="6" md="5">
+                <v-col cols="12" sm="6" md="5" lg="4">
                     <v-text-field dense outlined
                         type="search" clearable
                         label="Buscar filtro"
@@ -40,7 +40,7 @@
                     </v-text-field>
                 </v-col>
                 <!-- IdTipoServicio -->
-                <v-col cols="12" md="3" sm="6">
+                <!-- <v-col cols="12" md="3" sm="6">
                     <v-autocomplete dense outlined clearable
                         :items="_tiposServicios"
                         label="Tipo de servicio"
@@ -53,15 +53,17 @@
                             getData()
                         }"
                     ></v-autocomplete>
-                </v-col>
+                </v-col> -->
 
                 <!-- IdServicio -->
-                <v-col cols="12" sm="6" md="4">
+                <v-col cols="12" sm="6" md="4" lg="3">
                     <v-autocomplete dense outlined clearable
                         :items="_servicios"
                         label="Consultorio"
                         v-model="form.IdServicio"
                         hide-details="auto"
+                        item-text="text"
+                        item-value="value"
                         :error="form.errors.has('IdServicio')"
                         :error-messages="form.errors.get('IdServicio')"
                         @change="getData()"
@@ -69,7 +71,7 @@
                 </v-col>
 
                 <!-- Fecha -->
-                <v-col cols="12" sm="6" md="3">
+                <v-col cols="12" sm="6" md="3" lg="3">
                     <v-text-field dense clearable outlined
                         type="date"
                         label="Fecha"
@@ -86,7 +88,7 @@
                         class="custom-checkbox mt-1 mr-2"
                         true-value="1"
                         false-value="0"
-                        label="SOLO SIN ALTA"
+                        label="SIN ALTA"
                         v-model="form.SoloSinEgreso"
                         hide-details="auto"
                         :error="form.errors.has('SoloSinEgreso')"
@@ -94,7 +96,7 @@
                         @change="getData()"
                     ></v-checkbox>
                 </v-col>
-                <v-col cols="2" md="2" sm="2" class="text-left">
+                <v-col cols="2" md="auto" sm="2" class="text-left">
                     <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
                 </v-col>
                 <v-col cols="12">
@@ -133,8 +135,8 @@
                         </template>
 
                         <template v-slot:[`item.Recibido`]="{ item }" >
-                            <v-icon color="green" v-if="item.Recibido" title="Confirmado">mdi-check-bold</v-icon>
-                            <v-icon color="error" v-else title="Pendiente">mdi-clock-outline</v-icon>
+                            <v-icon color="green" v-if="item.Recibido" size="20" title="Confirmado">mdi-check-bold</v-icon>
+                            <v-icon color="error" v-else size="20" title="Pendiente">mdi-clock-outline</v-icon>
                         </template>
                         <template v-slot:[`item.TieneEgreso`]="{ item }" >
                             <span>{{ item.TieneEgreso? 'SI': 'NO' }}</span>
@@ -223,13 +225,13 @@ export default {
                 { text: 'N° Cuenta', value: 'IdCuentaAtencion', align: 'center' },
                 { text: 'Fecha Ingreso', value: 'FechaHoraIngreso', align: 'center' },
                 { text: 'Paciente', value: 'Paciente' },
-                { text: 'N° Archivo', value: 'NumeroArchivo', align: 'center' },
+                // { text: 'N° Archivo', value: 'NumeroArchivo', align: 'center' },
                 { text: 'N° Historia', value: 'NumeroHistoria', align: 'center' },
+                { text: 'Estado Atención', value: 'EstadoCuenta', align: 'center' },
+                { text: 'Financiamiento', value: 'Plan', align: 'center' },
                 { text: 'Consultorio Actual', value: 'ServicioActual' },
                 { text: 'Recibido', value: 'Recibido', align: 'center' },
-                { text: 'Estado Cuenta', value: 'EstadoCuenta', align: 'center' },
                 { text: 'Egreso', value: 'TieneEgreso', align: 'center' },
-                { text: 'Financiamiento', value: 'Plan', align: 'center' },
                 { text: 'Acciones', value: 'actions', align: 'center' },
             ],
 
@@ -282,7 +284,15 @@ export default {
         },
 
         _servicios() {
-            return this.servicios.filter( x => x.IdTipoServicio === this.form.IdTipoServicio)
+            const filtered = this.servicios.filter(servicio => 
+      servicio.IdTipoServicio === 2 || servicio.IdTipoServicio === 3
+    );
+    
+    // Agregar numeración al texto
+    return filtered.map((servicio, index) => ({
+      ...servicio,
+      text: `${index + 1}. ${servicio.text}` // Agrega el número antes del texto
+    }));
         },
     },
 
