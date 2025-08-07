@@ -18,8 +18,7 @@
                         <SelectProcedimiento v-model="form.IdProducto" label="Procedimiento"
                             :error="form.errors.has('IdProducto')" :error-messages="form.errors.get('IdProducto')"
                             ref="SelectProcedimiento" :IdTipoFinanciamiento="IdTipoFinanciamiento"
-                            :IdPuntoCarga="IdPuntoCarga" 
-                            readonly/>
+                            :IdPuntoCarga="IdPuntoCarga" :clearable="clearable" :readonly="readonly"/>
                     </v-col>
 
                     <!-- IdDiagnostico -->
@@ -35,12 +34,11 @@
                     <v-col cols="12" sm="4">
                         <v-select dense outlined 
                             :items="SubClasificacionesDx.filter(x => x.IdClasificacionDx==IdClasificacionDx)" 
-                            label="Tipo"
+                            label="Tipo" :clearable="clearable" :readonly="readonly"
                             v-model="form.IdSubclasificacionDx"
                             hide-details="auto" 
                             :error="form.errors.has('IdSubclasificacionDx')"
-                            :error-messages="form.errors.get('IdSubclasificacionDx')"
-                            readonly>
+                            :error-messages="form.errors.get('IdSubclasificacionDx')">
                         </v-select>
                     </v-col>
 

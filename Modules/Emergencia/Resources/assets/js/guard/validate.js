@@ -3,17 +3,24 @@ import store from "../store/atencion";
 
 const validaEsRecibido = (to, from, next) => {
     const estanciaActual = store.state.estanciaActual;
-    if (estanciaActual?.Recibido) {
+    const cuentaAnulada = store.state.atencion.IdEstadoCuenta == 9
+    if (estanciaActual?.Recibido && !cuentaAnulada) {
         next();
     } else {
+        const message = cuentaAnulada
+            ? 'La Cuenta tiene estado "ANULADO"'
+            : 'El Paciente todavía no ha sido recibido en el servicio'
+        
         next({ name: "emer.atenciones" });
-        Vue.prototype.$toastr.Add({
-            type: "info",
-            msg: "El Paciente todavía no ha sido recibido en el servicio",
-            timeout: 4000,
-            position: "toast-bottom-right",
-            preventDuplicates: true,
-        });
+        setTimeout(() => {
+            Vue.prototype.$toastr.Add({
+                type: "info",
+                msg: message,
+                timeout: 4000,
+                position: "toast-bottom-right",
+                preventDuplicates: true,
+            });
+        }, 0);
     }
 };
 

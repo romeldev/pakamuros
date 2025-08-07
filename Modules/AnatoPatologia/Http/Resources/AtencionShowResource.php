@@ -31,6 +31,7 @@ class AtencionShowResource extends JsonResource
             'IdPaciente' => $this->IdPaciente,
             'IdCuenta' => $this->IdCuenta,
             'IdTipoServicio' => $this->IdTipoServicio,
+            'IdPuntoCargaSI' => $this->ServicioIngreso->PuntoCarga->IdPuntoCarga,
             'IdOrigenAtencion' => $this->IdOrigenAtencion,
             'IdServicioIngreso' => $this->IdServicioIngreso,
             'ServicioEsAP' => $this->servicioIngreso->EsAnatomiaPatologica ?? null,
@@ -84,6 +85,7 @@ class AtencionShowResource extends JsonResource
 
             'Paciente' => new PacienteShowResource($this->Paciente),
             'Diagnosticos' => AtencionDiagnosticoResource::collection($this->AtencionDiagnosticos),
+            'Procedimientos' => AtencionProcedimientoResource::collection($this->Procedimientos),
             'Egreso' => $EsAnato ? new EgresoResource($this) : null,
             'IdFua' => $EsAnato ? $this->Fua->IdFua : null,
             'IdEstadoFua' => $EsAnato ? $this->Fua->IdEstado : null,
