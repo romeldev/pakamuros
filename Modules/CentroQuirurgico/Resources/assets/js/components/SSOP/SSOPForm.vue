@@ -177,6 +177,7 @@ export default {
         form: new Form({
             id: null,
             UsuarioId: null,
+            idFuenteFinanciamiento: null,
             EspecialistaId: null,
             PacienteId: null,
             ServicioId: null,
@@ -243,6 +244,7 @@ export default {
     computed: {
         ...mapState({
             servicios: state => state.repo.maestras.servicios,
+            atencion: state => state.cqx.atencion.data,
         }),
         readonly() {
             return this.action === "delete" || this.action === "show";

@@ -1160,6 +1160,7 @@ export default {
       if (!this.form.IdTipoConcepto) return;
       if (!this.concepto) return;
       let item = this.concepto;
+      console.warn("item", item);
       this.disable.Detalles = false;
       this.form.DocumentoIdTipo = item.DocumentoId;
       this.form.DocumentoOrigenId = item.NiDocumentoOrigenId;

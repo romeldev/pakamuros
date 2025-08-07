@@ -8,8 +8,6 @@ use App\SIGH\Models\Common\AtencionDiagnostico;
 use App\SIGH\Models\Common\AtencionEmergencia;
 use App\SIGH\Models\Common\Estancia;
 use App\SIGH\Models\Maestra\SubClasificacionDx;
-use App\SIGH\Negocios\AltaAdmin;
-// use App\SIGH\Negocios\AtencionAlta;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -32,11 +30,11 @@ use Modules\Emergencia\Http\Resources\EstanciasInfoResource;
 use Modules\Emergencia\Http\Resources\HistoriaEmergenciaResource;
 use Modules\Emergencia\Http\Resources\IngresoFullResource;
 use Modules\Emergencia\Http\Resources\PreAltaResource;
-use Modules\Emergencia\Models\AtencionAlta;
 use Modules\Emergencia\Models\HistoriaEmergencia;
 use Modules\Emergencia\Models\Triaje;
 use Modules\Emergencia\Models\TriajeDiagnostico;
 use App\SIGH\Models\Maestra\TipoServicio;
+use Modules\Emergencia\Http\Resources\HistoryReversionAltaResource;
 use Modules\Emergencia\Models\FuncionBiologica;
 
 class AtencionController extends Controller
@@ -137,64 +135,160 @@ class AtencionController extends Controller
         dd('destroy', $id);
     }
 
+    // public function info(Atencion $atencion)
+    // {
+    //     $atencion->load([
+    //         'Estancias',
+    //         'Estancias.Servicio',
+    //         'Estancias.Diagnostico',
+    //         'Estancias.MedicoRecibe.Empleado',
+    //         'Estancias.MedicoEnvia.Empleado',
+    //         'Estancias.Cama',
+    //         'Estancias.Cama.ServicioPropietario',
+    //         'Estancias.Cama.ServicioUbicacionActual',
+    //         'Estancias.Cama.TipoCama',
+    //         'Estancias.Cama.EstadoCama',
+
+    //         'AtencionDiagnosticos',
+    //         'AtencionDiagnosticos.Diagnostico',
+    //         'AtencionDiagnosticos.SubClasificacionDx',
+    //         'AtencionDiagnosticos.OrdenDx',
+
+    //         'Evoluciones' => function($query){
+    //             return $query->with([
+    //                 'Servicio',
+    //                 'Medico.Empleado',
+
+    //                 'EvolucionDiagnosticos.Diagnostico',
+    //                 'EvolucionDiagnosticos.OrdenDx',
+    //                 'EvolucionDiagnosticos.SubClasificacionDx',
+
+    //                 'EvolucionDietas.TipoRacion',
+    //                 'EvolucionDietas.Consistencia',
+    //                 'EvolucionDietas.DietaTipo1',
+    //                 'EvolucionDietas.DietaTipo2',
+
+    //                 'RecetasFarm',
+    //                 'RecetasFarm.Estado',
+    //                 'RecetasFarm.PuntoCarga',
+    //                 'RecetasFarm.Detalles.Item',
+
+    //                 'RecetasServ',
+    //                 'RecetasServ.Estado',
+    //                 'RecetasServ.PuntoCarga',
+    //                 'RecetasServ.Detalles.Item',
+
+    //                 'EvolucionInterconsultas.EspecialidadSolicitante',
+    //                 'EvolucionInterconsultas.EspecialidadSolicitada',
+    //                 'EvolucionInterconsultas.MedicoSolicitante.Empleado',
+    //                 'EvolucionInterconsultas.InterconsultaDiagnosticos.Diagnostico',
+
+    //                 'SignoVital',
+
+
+    //                 'Procedimientos.Producto',
+    //                 'Procedimientos.Diagnostico',
+    //                 'EvolucionIndicaciones',
+    //                 'EvolucionFuncionBiologica',
+    //             ]);
+    //         },
+    //     ]);
+    //     return new AtencionInfoResource($atencion);
+    // }
     public function info(Atencion $atencion)
     {
         $atencion->load([
-            'Estancias',
-            'Estancias.Servicio',
-            'Estancias.Diagnostico',
-            'Estancias.MedicoRecibe.Empleado',
-            'Estancias.MedicoEnvia.Empleado',
-            'Estancias.Cama',
-            'Estancias.Cama.ServicioPropietario',
-            'Estancias.Cama.ServicioUbicacionActual',
-            'Estancias.Cama.TipoCama',
-            'Estancias.Cama.EstadoCama',
+            'Estancias' => function ($q) {
+                $q->with([
+                    'Servicio.Especialidad',
+                    'Diagnostico',
+                    'MedicoRecibe.Empleado',
+                    'MedicoEnvia.Empleado',
+                    'Cama.ServicioActual.Especialidad',
+                    'Cama.TipoCama',
+                    'Cama.EstadoCama',
+                    'SignosVitales',
+                    'SignosVitalesObs',
+                ]);
+            },
 
-            'AtencionDiagnosticos',
             'AtencionDiagnosticos.Diagnostico',
             'AtencionDiagnosticos.SubClasificacionDx',
             'AtencionDiagnosticos.OrdenDx',
 
-            'Evoluciones' => function($query){
-                return $query->with([
-                    'Servicio',
-                    'Medico.Empleado',
-
-                    'EvolucionDiagnosticos.Diagnostico',
-                    'EvolucionDiagnosticos.OrdenDx',
-                    'EvolucionDiagnosticos.SubClasificacionDx',
-
-                    'EvolucionDietas.TipoRacion',
-                    'EvolucionDietas.Consistencia',
-                    'EvolucionDietas.DietaTipo1',
-                    'EvolucionDietas.DietaTipo2',
-
-                    'RecetasFarm',
-                    'RecetasFarm.Estado',
-                    'RecetasFarm.PuntoCarga',
-                    'RecetasFarm.Detalles.Item',
-
-                    'RecetasServ',
-                    'RecetasServ.Estado',
-                    'RecetasServ.PuntoCarga',
-                    'RecetasServ.Detalles.Item',
-
-                    'EvolucionInterconsultas.EspecialidadSolicitante',
-                    'EvolucionInterconsultas.EspecialidadSolicitada',
-                    'EvolucionInterconsultas.MedicoSolicitante.Empleado',
-                    'EvolucionInterconsultas.InterconsultaDiagnosticos.Diagnostico',
-
-                    'SignoVital',
-
-
-                    'Procedimientos.Producto',
-                    'Procedimientos.Diagnostico',
-                    'EvolucionIndicaciones',
-                    'EvolucionFuncionBiologica',
-                ]);
+            'Evoluciones' => function ($query) {
+                $query->with(self::relacionesEvolucion());
             },
+
+            // Relaciones adicionales usadas en AtencionInfoResource
+            'Paciente.CentroPobladoDomicilio',
+            'Paciente.CentroPobladoNacimiento',
+            'Paciente.CentroPobladoProcedencia',
+            'Paciente.Sexo',
+            'Paciente.Procedencia',
+            'Paciente.GradoInstruccion',
+            'Paciente.EstadoCivil',
+            'Paciente.DocIdentidad',
+            'Paciente.Ocupacion',
+            'Paciente.tipoNumeracion',
+            'Paciente.PaisDomicilio',
+            'Paciente.PaisProcedencia',
+            'Paciente.PaisNacimiento',
+            'Paciente.DistritoProcedencia',
+            'Paciente.DistritoDomicilio',
+            'Paciente.DistritoNacimiento',
+            'Paciente.Etnia',
+            'Paciente.Idioma',
+            'Paciente.condicionMaterna',
+
+            'Cuenta.Estado',
+            'MedicoIngreso.Empleado',
+            'MedicoEgreso.Empleado',
+            'ServicioIngreso',
+            'ServicioEgreso',
+            'DestinoAtencion',
+            'TipoAlta',
+            'Gravedad',
+            'Origen',
+            'TipoServicio',
+            'fuenteFinanciamiento',
+            'tipoFinanciamiento',
+            'CamaEgreso',
+            'EstanciaActual.Servicio.Especialidad',
+            'EstanciaActual.MedicoRecibe.Empleado',
+            'EstanciaActual.MedicoEnvia.Empleado',
+            'EstanciaActual.Cama.ServicioActual.Especialidad',
+
+            // Datos adicionales y sus relaciones
+            'DatosAdicionales.EstablecimientoOrigen',
+            'DatosAdicionales.TipoReferenciaOrigen',
+            'DatosAdicionales.SisFiliacion',
+            'datosAdicionalesAlta',
+            'AtencionEmergencia.CausaExternaMorbilidad',
+            'AtencionEmergencia.LugarEvento',
+            'AtencionEmergencia.TipoEvento',
+            'AtencionEmergencia.Seguridad',
+            'AtencionEmergencia.RelacionAgresorVictima',
+            'AtencionEmergencia.ClaseAccidente',
+            'AtencionEmergencia.TipoVehiculo',
+            'AtencionEmergencia.TipoTransporte',
+            'AtencionEmergencia.UbicacionLesionado',
+            'AtencionEmergencia.PosicionLesionadoALAB',
+            'AtencionEmergencia.GrupoOcupacionalALAB',
+            'AtencionEmergencia.TipoAgenteAGAN',
+
+            'EvolucionActual',
+            'triajeIngreso.Ingreso.SignosVitales',
+            'AtencionAlta.Atencion.AtencionDiagnosticosEgreso.Diagnostico',
+            'AtencionAlta.Atencion.AtencionDiagnosticosEgreso.SubClasificacionDx',
+            'AtencionAlta.Atencion.AtencionDiagnosticosEgreso.OrdenDx',
+            'AtencionAlta.Atencion.ServicioEgreso',
+            'AtencionAlta.Atencion.CamaEgreso',
+            'AtencionAlta.Atencion.MedicoEgreso.Empleado',
+            'AtencionAlta.Atencion.DestinoAtencion',
+            'AtencionAlta.Atencion.TipoAlta',
         ]);
+
         return new AtencionInfoResource($atencion);
     }
 
@@ -277,6 +371,11 @@ class AtencionController extends Controller
             DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);
         }
+    }
+
+    public function historyReversionAlta(Atencion $atencion){
+        $historial = $atencion->MotivoEliminarAlta->load(['Usuario']);
+        return HistoryReversionAltaResource::collection($historial);
     }
 
     public function getTriaje(Atencion $atencion)
@@ -594,7 +693,7 @@ class AtencionController extends Controller
         // Validar que el paciente tenga cama asignada
         if (!$atencion->estanciaActual || !$atencion->estanciaActual->cama || !$atencion->estanciaActual->cama->exists) {
             return response()->json(['message' => 'El paciente no tiene una cama asignada'], 422);
-        } 
+        }
         // En Movimiento CAmbiar esta validacion
 
         DB::connection('sigh')->beginTransaction();
@@ -669,4 +768,48 @@ class AtencionController extends Controller
         $pdf->loadHTML($view);
         return $pdf->inline();
     }
+
+    public static function relacionesEvolucion()
+    {
+        return [
+            'Servicio.Especialidad',
+            'Medico.Empleado',
+
+            'EvolucionDiagnosticos.Diagnostico',
+            'EvolucionDiagnosticos.OrdenDx',
+            'EvolucionDiagnosticos.SubClasificacionDx',
+
+            'EvolucionDietas.TipoRacion',
+            'EvolucionDietas.Consistencia',
+            'EvolucionDietas.DietaTipo1',
+            'EvolucionDietas.DietaTipo2',
+
+            'RecetasFarm.Estado',
+            'RecetasFarm.PuntoCarga',
+            'RecetasFarm.Detalles.Item',
+            'RecetasFarm.Detalles.Diagnostico',
+            'RecetasFarm.Detalles.FrecuenciaModel',
+            'RecetasFarm.Detalles.Via',
+
+            'RecetasServ.Estado',
+            'RecetasServ.PuntoCarga',
+            'RecetasServ.Detalles.Item',
+            'RecetasServ.Detalles.Diagnostico',
+
+            'RecetasServ.OrdenLab',
+
+            'EvolucionInterconsultas.EspecialidadSolicitante',
+            'EvolucionInterconsultas.EspecialidadSolicitada',
+            'EvolucionInterconsultas.MedicoSolicitante.Empleado',
+            'EvolucionInterconsultas.InterconsultaDiagnosticos.Diagnostico',
+
+            'SignoVital',
+            'Procedimientos.Producto',
+            'Procedimientos.Diagnostico',
+
+            'EvolucionIndicaciones',
+            'EvolucionFuncionBiologica',
+        ];
+    }
+
 }

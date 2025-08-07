@@ -19,6 +19,7 @@
             <th style="font-weight: bold;">TURNO</th>
             <th style="font-weight: bold;">DISTRITO</th>
             <th style="font-weight: bold;">REFERENCIA</th>
+            <th style="font-weight: bold;">HIS</th>
         </tr>
     </thead>
     <tbody class="border-box">
@@ -44,6 +45,7 @@
                 <td>{{ (($hc->HoraInicio)<'13:00')?"MAÑANA":"TARDE" }}</td>
                 <td class="border-box">{{ $hc->Referencia ?? 'JAÉN' }}</td>
                 <td class="border-box">{{ ($hc->Referencia)?'SI':'NO' }}</td>
+                <td class="border-box text-center" style="font-size: 10px;">{{ $hc->EstadoHis ?: 'NO TIENE' }}</td>
             </tr>
         @endforeach
     </tbody>

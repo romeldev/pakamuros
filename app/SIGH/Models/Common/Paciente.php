@@ -791,7 +791,8 @@ class Paciente extends ModelSIGH
             $q->whereHas('Plantilla', function ($q) use ($codigo) {
                 $q->where('CodigoInterno', $codigo);
             })
-                ->whereNotNull('Resultado');
+                //->whereNotNull('Resultado')
+                ->whereRaw("LTRIM(RTRIM(Resultado)) != ''");
         };
         $examen = $this->examenesLab()
             ->whereHas('Pruebas', $cond)
@@ -812,6 +813,11 @@ class Paciente extends ModelSIGH
     public function getFactorRhCalcAttribute()
     {
         return optional($this->ultimoResultadoLab('86901'))->Resultado;
+    }
+
+    public function getUltimoResultadoHemoglobinaAttribute()
+    {
+        return $this->ultimoResultadoLab('85018');
     }
 
     public function getEsPediatricoAttribute(){

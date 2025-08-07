@@ -54,12 +54,13 @@
                 :IdContrareferencia="contrareferencia.IdSolicitud"
                 :IdReferencia="referencia.IdSolicitud"
                 :EsAutor="_esAutor"
+                @submited="handleFuaForm"
             />
 
             <BtnHis
                 class="mt-3"
                 ref="BtnHis"
-                v-show="_tieneEgreso"
+                v-show="_tieneEgreso && _generaHis"
                 :IdAtencion="atencion.IdAtencion"
                 :His="his"
                 :EsAutor="_esAutor"
@@ -149,6 +150,10 @@ export default {
         _esAutor() {
             return this.atencion.IdMedicoIngreso == this.$user().IdMedico
         },
+
+        _generaHis() {
+            return this.atencion.HisProgramas === true
+        }
     },
 
     methods: {
@@ -166,6 +171,10 @@ export default {
                 else if(this.registrarFua()) {
                     this.$refs.BtnFua.open()
                     return;
+                }
+                else if(this.registrarHis()){
+                    this.$refs.BtnHis.open()
+                    return
                 }
             }
         },
@@ -190,6 +199,12 @@ export default {
                 && this.atencion.IdFua == null;
         },
 
+        registrarHis() {
+            return this._generaHis === true 
+                && this._tieneEgreso === true
+                && this.his.Id == null;
+        },
+
         handleContrareferenciaForm({action, item}) {
             // console.warn('handleContrareferenciaForm', action, item);
             if(action==='create') {
@@ -208,8 +223,15 @@ export default {
                     }
                 }, 1000)*/
             }
-            else if(action==='send' && this.registrarFua()) {
-                this.$refs.BtnFua.open()
+            else if(action==='send') {
+                if(this.registrarFua()){
+                    this.$refs.BtnFua.open()
+                    return
+                } 
+                if(this.registrarHis()){
+                    this.$refs.BtnHis.open()
+                    return
+                } 
             }
         },
 
@@ -225,9 +247,20 @@ export default {
                     },
                 });
             }
-            else if(action==='send' && this.registrarFua()) {
-                this.$refs.BtnFua.open()
+            else if(action==='send') {
+                if(this.registrarFua()){
+                    this.$refs.BtnFua.open()
+                    return
+                } 
+                if(this.registrarHis()){
+                    this.$refs.BtnHis.open()
+                    return
+                } 
             }
+        },
+
+        handleFuaForm({action, item}){
+            if(this.registrarHis()) this.$refs.BtnHis.open();
         }
 
 

@@ -36,15 +36,16 @@
                         <thead class="border-box">
                             <tr class="border-box">
                                 <th class="border-box" width="6%">H. Inicio</th>
-                                <th class="border-box" width="6%">N° H.C.</th>
+                                <th class="border-box" width="6%">N° Archivo</th>
                                 <th class="border-box" width="24%">Paciente</th>
-                                <th style="font-weight: bold;" width="6%">N° Doc</th>
+                                <th style="font-weight: bold;" width="6%">N° Historia</th>
                                 <th style="font-weight: bold;" width="5%">Edad</th>
                                 <th class="border-box" width="8%">Teléfono</th>
                                 <th class="border-box" width="7%">Financ</th>
-                                <th class="border-box" width="6%">Egreso</th>
+                                {{-- <th class="border-box" width="6%">Egreso</th> --}}
                                 <th class="border-box" width="7%">N° Cuenta</th>
                                 <th class="border-box" width="6%">N° Ref</th>
+                                <th class="border-box" width="6%">His</th>
                                 <th class="border-box" width="17%">Referencia</th>
                             </tr>
                         </thead>
@@ -61,11 +62,12 @@
                                     <td class="border-box text-center" style="font-size: 10px;">{{ $hc->Telefono }}</td>
                                     <td class="border-box text-center" style="font-size: 10px;">{{ $hc->FuenteFinanciamiento }}
                                     </td>
-                                    <td class="border-box text-center" style="font-size: 10px;">{{ $hc->FechaEgreso ? 'SI TIENE' : 'NO TIENE' }}
+                                    {{-- <td class="border-box text-center" style="font-size: 10px;">{{ $hc->FechaEgreso ? 'SI TIENE' : 'NO TIENE' }} --}}
                                     </td>
                                     <td class="border-box text-center" style="font-size: 10px;">{{ $hc->IdCuentaAtencion }}
                                     </td>
                                     <td class="border-box text-center" style="font-size: 10px;">{{ $hc->NroReferencia }}</td>
+                                    <td class="border-box text-center" style="font-size: 10px;">{{ $hc->EstadoHis ?: 'NO TIENE' }}</td>
                                     <td class="border-box" style="font-size: 10px;">{{ $hc->Referencia }}</td>
                                 </tr>
                             @endforeach

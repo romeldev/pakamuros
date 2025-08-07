@@ -49,8 +49,8 @@ class RefconService implements RefconServiceInterface
     public function consultaReferencia($data)
     {   
         // consultar a produccion 
-        //$this->url = 'https://servicios.minsa.gob.pe/mcs-servicios-refcon';
-        //$this->password = '';
+        #$this->url = 'https://servicios.minsa.gob.pe/mcs-servicios-refcon';
+        #$this->password = '';
 
         $slug = 'servicio/v1.0.0/consultaReferencia';
         $url = $this->url.'/'.$slug;
@@ -88,6 +88,14 @@ class RefconService implements RefconServiceInterface
         $slug = 'servicio/v1.0.0/recibirReferenciaPaciente';
         $url = $this->url.'/'.$slug;
         $res = $this->http('post', $url, $data);
+      
+        return $res;
+    }
+
+    public function consultarEstadoReferencia($codRenipressOrigen, $nroReferencia, $anio){
+        $slug = "servicio/v1.0.0/consultaEstadoReferencia/{$codRenipressOrigen}/{$nroReferencia}/{$anio}";
+        $url = $this->url.'/'.$slug;
+        $res = $this->http('post', $url, null);
       
         return $res;
     }

@@ -144,4 +144,7 @@ Route::group(['prefix' => 'farmacia'], function () {
         Route::get('ici_diario', 'IciDiarioController@generar');
     });
     Route::apiResource('despachos', 'DespachosController')->only(['index', 'store']);
+    Route::apiResource('hoja-devolucion', 'HojaDevolucionController')->only(['index', 'show', 'store', 'destroy'])->parameters(['hoja-devolucion' => 'devolucion']);
+    Route::get('hoja-devolucion/{devolucion}/report', 'HojaDevolucionController@export');
+    Route::get('hoja-devolucion/cuenta/{atencion}/', 'HojaDevolucionController@atencion');
 });

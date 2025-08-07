@@ -151,9 +151,10 @@
 
                                     <div v-if="item.IdEstanciaActual">
                                         <v-icon color="green" v-if="item.Recibido" title="Confirmado">mdi-check-bold</v-icon>
-                                        <v-icon color="error" v-else title="Pendiente">mdi-clock-outline</v-icon>
+                                        <v-icon color="error" v-if="!item.Recibido && item.IdEstadoCuenta != 9" title="Pendiente">mdi-clock-outline</v-icon>
 
                                         <v-btn
+                                            :disabled="item.IdEstadoCuenta == 9"
                                             x-small
                                             rounded
                                             outlined
