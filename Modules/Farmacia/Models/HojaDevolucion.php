@@ -98,6 +98,9 @@ class HojaDevolucion extends ModelSIGH
 
     public function anular()
     {
+        if ($this->IdEstadoDevolucion != 1) {
+            throw new \Exception("Solo se pueden anular las devoluciones en estado 'Pendiente'");
+        }
         $this->IdEstadoDevolucion = 5;
         $this->save();
         return $this;
