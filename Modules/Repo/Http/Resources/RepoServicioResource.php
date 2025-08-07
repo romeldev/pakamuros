@@ -32,6 +32,7 @@ class RepoServicioResource extends JsonResource
             'GeneraFuaEnBuzon' => $this->GeneraFuaEnBuzon,
             'GeneraFuaEnCita' => $this->GeneraFuaEnCita,
             'IdDepartamento' => $this->Especialidad? $this->Especialidad->IdDepartamento: null,
+            'EsImagenologia' => $this->EsImagenologia,
         ];
     }
 }

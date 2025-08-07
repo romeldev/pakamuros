@@ -24,6 +24,7 @@ class Receta extends ModelSIGH {
     const RECETA_UNICA_ESTANDARIZADA = 2;
     const RECETA_RAPIDA = 3;
     const RECETA_SOLICITUD_DISPOSITIVOS= 4;
+    const RECETA_ESPECIAL= 5;
 
     protected $fillable = [
         'IdPuntoCarga',
@@ -42,6 +43,7 @@ class Receta extends ModelSIGH {
         //'RecetaInterna',
         'IdTipoRecetaAtencion',
         'IdUsuarioCrea',
+        'IdOrdenProcedimiento', // modulo procedimientos
     ];
 
     protected $casts = [
@@ -61,6 +63,7 @@ class Receta extends ModelSIGH {
         //'RecetaInterna' => 'boolean',
         'IdTipoRecetaAtencion' => 'integer',
         'IdUsuarioCrea' => 'integer',
+        'IdOrdenProcedimiento' => 'integer',
     ];
 
     public static function puntos(): array
@@ -109,6 +112,18 @@ class Receta extends ModelSIGH {
     public function detalles()
     {
         return $this->hasMany(RecetaDetalle::class, 'idReceta', 'idReceta');
+    }
+
+    public function diagnosticos()
+    {
+        return $this->hasManyThrough(
+            Diagnostico::class,
+            RecetaDetalle::class,
+            'idReceta',
+            'IdDiagnostico',
+            'idReceta',
+            'idDiagnostico'
+        )->distinct();
     }
 
     // paciente atravez de la tabla atencion

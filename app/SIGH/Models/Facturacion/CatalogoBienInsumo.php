@@ -54,7 +54,8 @@ class CatalogoBienInsumo extends ModelSIGH
         'Petitorio',
         'TipoProductoSismed',
         'CodigoSiga',
-        'Estado'
+        'Estado',
+        'EsControlado',
         // 'esPaquete',
     ];
 
@@ -70,8 +71,9 @@ class CatalogoBienInsumo extends ModelSIGH
         'PrecioDistribucion'        => 'float',
         'PrecioDonacion'            => 'float',
         'PrecioUltCompra'           => 'float',
-        'Petitorio'           => 'boolean',
-        'Estado'           => 'boolean',
+        'Petitorio'                 => 'boolean',
+        'Estado'                    => 'boolean',
+        'EsControlado'              => 'boolean',
     ];
 
     public $appends = [
@@ -290,6 +292,7 @@ class CatalogoBienInsumo extends ModelSIGH
         $this->IdPaisOrigen = $request->IdPaisOrigen;
         $this->Petitorio = $request->Petitorio;
         $this->TipoProductoSismed = $request->TipoProductoSismed;
+        $this->EsControlado = $request->EsControlado;
         // $this->esPaquete = $request->esPaquete;
         $this->save();
 

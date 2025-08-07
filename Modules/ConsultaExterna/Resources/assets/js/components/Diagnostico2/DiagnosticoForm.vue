@@ -182,7 +182,7 @@ export default {
     },
 
     mounted(){
-        this.getMeta();
+        //this.getMeta();
     },
 
     methods: {
@@ -262,7 +262,7 @@ export default {
             }
         },
 
-        async getMeta() {
+        /*async getMeta() {
             try {
                 this.loadingMeta = true;
                 const params = {service: "getMetaLabList"};
@@ -273,9 +273,9 @@ export default {
             } finally {
                 this.loadingMeta = false;
             }
-        },
+        },*/
 
-        isLabNumeric(IdHisLab){ 
+        /*isLabNumeric(IdHisLab){ 
             return this.meta.hisLab.find(item => item.value == IdHisLab)?.data.Codigo == this.COD_LAB_NUMERICO
         },
 
@@ -283,7 +283,7 @@ export default {
             if(!this.isLabNumeric(this.form.IdHisLab)) this.form.LabNumeric = null
             if(!this.isLabNumeric(this.form.IdHisLab2)) this.form.Lab2Numeric = null
             if(!this.isLabNumeric(this.form.IdHisLab3)) this.form.Lab3Numeric = null
-        }
+        }*/
     }
 }
 </script>

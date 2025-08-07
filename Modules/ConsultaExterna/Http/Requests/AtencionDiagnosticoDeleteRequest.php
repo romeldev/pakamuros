@@ -2,6 +2,7 @@
 
 namespace Modules\ConsultaExterna\Http\Requests;
 
+use App\SIGH\Models\Maestra\ClasificacionDx;
 use Illuminate\Foundation\Http\FormRequest;
 
 class AtencionDiagnosticoDeleteRequest extends FormRequest
@@ -43,6 +44,7 @@ class AtencionDiagnosticoDeleteRequest extends FormRequest
     {
         $errors = null;
         $atencionDiagnostico = $this->route('atencionDiagnostico');
+        if($atencionDiagnostico->IdClasificacionDx == ClasificacionDx::EGRESO) return null; // no validar diagnosticos de egreso modulo de procedimiento
         $atencion = $atencionDiagnostico->atencion;
 
         $recetas = $atencion->RecetasFarm()->whereHas('Detalles', function($q) use($atencionDiagnostico) {

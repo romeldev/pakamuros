@@ -6,6 +6,7 @@ use App\Models\Facturacion\Proveedor;
 use App\Models\Farmacia\FarmTipoConcepto;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\FarmAlmacen;
+use Carbon\Carbon;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Arr;
 use Modules\Caja\Models\CajaComprobantePago;
@@ -113,6 +114,15 @@ class NotaIngresoStoreRequest extends FormRequest
         $canDistriInv = \Modules\Common\Models\Parametro::findKey('FARMACIA.NIF_DISTRI_INVEN');
         if ($this->IdTipoConcepto == 4 && $canDistriInv == '0') {
             $validator->errors()->add('IdTipoConcepto', 'Distribución solo se puede realizar en nota de salida');
+        }
+        //DEVOLUCION X VENCIMIENTO
+        if ($this->IdTipoConcepto != 5) {
+            $detalles = $this->Detalles;
+            foreach ($detalles as $key => $row) {
+                if (isset($row['FechaVencimiento']) && Carbon::parse($row['FechaVencimiento'])->isPast()) {
+                    $validator->errors()->add("Detalles.$key.FechaVencimiento", 'La Fecha de Vencimiento no puede ser menor a la fecha actual');
+                }
+            }
         }
         $almacen = FarmAlmacen::find($this->IdAlmacenDestino);
         if (!$almacen) {

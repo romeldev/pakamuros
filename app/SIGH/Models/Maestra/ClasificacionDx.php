@@ -15,6 +15,7 @@ class ClasificacionDx extends ModelSIGH {
     const EGRESO_HOSPITALIZACION_EMERGENCIA = 3;
     const EVOLUCION_MEDICA = 7;
     const INTERCONSULTA = 8;
+    const EGRESO = 11; // MODULO PROCEDIMIENTOS
 
 
     const INGRESO_EMER_HOSP = 2;

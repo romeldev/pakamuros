@@ -25,11 +25,15 @@ Route::prefix('common')->group(function() {
     Route::get('/receta-servs/{recetaServ}/ticket', 'RecetaServController@ticket');
 
     // RECETAS EXAMENES
-    Route::apiResource('/receta-farms', 'RecetaFarmController');
+    Route::apiResource('/receta-farms', 'RecetaFarmController')
+            ->parameters(['receta-farms' => 'recetaFarm']);
     Route::get('/receta-farms/{recetaFarm}/ticket', 'RecetaFarmController@ticket');
     Route::get('/receta-farms/{recetaFarm}/prescripcion', 'RecetaFarmController@prescripcion');
     Route::get('/receta-farms/{recetaFarm}/indicaciones', 'RecetaFarmController@formatoIndicaciones');
     Route::get('/receta-farms/{recetaFarm}/receta', 'RecetaFarmController@receta');
+
+    // anular receta
+    Route::put('/receta-farms/{recetaFarm}/anular', 'RecetaFarmController@anular');
 
     Route::get('/receta-psico/{codigo}', 'RecetaFarmController@reporteRecetaPsico');
 

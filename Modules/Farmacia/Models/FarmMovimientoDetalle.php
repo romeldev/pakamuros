@@ -33,8 +33,8 @@ class FarmMovimientoDetalle extends ModelSIGH
         'Total',
         'RegistroSanitario',
         'DocumentoNumero',
-        'PrecioSaldo',
-        'TotalSaldo',
+        'PrecioLote',
+        'PrecioCompraLote',
     ];
 
     protected $casts = [
@@ -49,8 +49,8 @@ class FarmMovimientoDetalle extends ModelSIGH
         'Total' => 'float',
         'RegistroSanitario' => 'string',
         'DocumentoNumero' => 'string',
-        'PrecioSaldo' => 'float',
-        'TotalSaldo' => 'float',
+        'PrecioLote' => 'float',
+        'PrecioCompraLote' => 'float',
     ];
 
     public function getIdProductoAttribute()
@@ -151,9 +151,9 @@ class FarmMovimientoDetalle extends ModelSIGH
         $farmMovDet->IdTipoSalidaBienInsumo = $data['IdTipoSalidaBienInsumo'];
         $farmMovDet->Cantidad               = $data['Cantidad'];
         $farmMovDet->Precio                 = $data['Precio'];
-        $farmMovDet->PrecioSaldo            = $data['Precio'];
-        $farmMovDet->Total                  = $data['Total'];
-        $farmMovDet->TotalSaldo             = $data['Total'];
+        $farmMovDet->PrecioLote             = $data['Precio'];
+        $farmMovDet->PrecioCompraLote       = $data['PrecioCompraLote'] ?? null;
+        $farmMovDet->Total                  = $data['Precio'] * $data['Cantidad'];
         $farmMovDet->RegistroSanitario      = $data['RegistroSanitario'];
         $farmMovDet->DocumentoNumero        = needle($data)->DocumentoNumero;
         $farmMovDet->Item                   = $data['Item'];

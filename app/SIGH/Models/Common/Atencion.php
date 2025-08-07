@@ -59,7 +59,6 @@ use Modules\ArchivoClinico\Models\SolicitudHistoria;
 use App\SIGH\Models\Facturacion\ServicioFinanciamiento;
 use App\SIGH\Models\Maestra\Establecimiento;
 use Modules\ConsultaExterna\Models\AdmisionDiagnostico;
-use Modules\Refcon\Models\Solicitud as SolicitudRefcon;
 use Awobaz\Compoships\Database\Eloquent\Relations\HasOne;
 use Modules\ConsultaExterna\Models\AdmisionProcedimiento;
 use Modules\ConsultaExterna\Models\AtencionProcedimiento;

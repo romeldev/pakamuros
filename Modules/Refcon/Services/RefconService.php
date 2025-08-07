@@ -14,7 +14,7 @@ class RefconService implements RefconServiceInterface
     private $username;
     private $password;
     private $url;
-  
+
 
     public function __construct($real=true)
     {
@@ -29,26 +29,26 @@ class RefconService implements RefconServiceInterface
 
 
 	public function saveContrareferencia($data): array
-	{   
+	{
         $slug = 'servicio/v1.0.0/saveContrareferencia';
         $url = $this->url.'/'.$slug;
         $res = $this->http('post', $url, $data);
-      
+
         return $res;
 	}
 
     public function saveReferencia($data): array
-	{   
+	{
         $slug = 'servicio/v1.0.0/saveReferencia';
         $url = $this->url.'/'.$slug;
         $res = $this->http('post', $url, $data);
-      
+
         return $res;
 	}
 
     public function consultaReferencia($data)
-    {   
-        // consultar a produccion 
+    {
+        // consultar a produccion
         #$this->url = 'https://servicios.minsa.gob.pe/mcs-servicios-refcon';
         #$this->password = '';
 
@@ -56,7 +56,7 @@ class RefconService implements RefconServiceInterface
         $url = $this->url.'/'.$slug;
         $res = $this->http('post', $url, $data);
         $this->saveApiStat($data, $res);
-        
+
         return $res;
     }
 
@@ -64,7 +64,7 @@ class RefconService implements RefconServiceInterface
         $slug = 'servicio/v1.0.0/listadoUps/'.$IdEstab;
         $url = $this->url.'/'.$slug;
         $res = $this->http('get', $url, null);
-      
+
         return $res;
     }
 
@@ -72,7 +72,7 @@ class RefconService implements RefconServiceInterface
         $slug = 'servicio/v1.0.0/consultaBandejaReferidosEnviados';
         $url = $this->url.'/'.$slug;
         $res = $this->http('post', $url, $data);
-      
+
         return $res;
     }
 
@@ -80,7 +80,7 @@ class RefconService implements RefconServiceInterface
         $slug = 'servicio/v1.0.0/recibirCita';
         $url = $this->url.'/'.$slug;
         $res = $this->http('post', $url, $data);
-      
+
         return $res;
     }
 
@@ -88,7 +88,7 @@ class RefconService implements RefconServiceInterface
         $slug = 'servicio/v1.0.0/recibirReferenciaPaciente';
         $url = $this->url.'/'.$slug;
         $res = $this->http('post', $url, $data);
-      
+
         return $res;
     }
 
@@ -96,12 +96,12 @@ class RefconService implements RefconServiceInterface
         $slug = "servicio/v1.0.0/consultaEstadoReferencia/{$codRenipressOrigen}/{$nroReferencia}/{$anio}";
         $url = $this->url.'/'.$slug;
         $res = $this->http('post', $url, null);
-      
+
         return $res;
     }
 
     public function http($method, $url, $payload)
-    {     
+    {
         $response =  Http::withHeaders([
             'ipclient' => $this->ipcliente,
             'username' => $this->username,
@@ -111,7 +111,7 @@ class RefconService implements RefconServiceInterface
         $code = $response->status();
         $data = $response->json();
 
-                
+
         if($code === 200) {
             return $data;
         }else {
@@ -133,7 +133,7 @@ class RefconService implements RefconServiceInterface
 
             $code = $response->status();
             $data = $response->json();
-            
+
             if($code === 200) {
                 $codigo = $data['codigo']?? null;
                 if($codigo == '0000') {
@@ -177,11 +177,11 @@ class RefconService implements RefconServiceInterface
 
                 sleep(2);
                 $payload = $request->data();
-                
+
                 $codigoIpress = param('DATOS_GENERALES.CODIGO');
                 $idReferencia = rand(10000000, 99999999);
                 $nroContrareferencia = $codigoIpress.'-'.\Str::padLeft(rand(0, 999999), 6, '0');
-                
+
                 // return Http::response([
                 //     "codigo" => "0000",
                 //     "mensaje" => null,

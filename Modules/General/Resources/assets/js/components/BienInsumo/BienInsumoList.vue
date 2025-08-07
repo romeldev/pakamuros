@@ -115,13 +115,21 @@
                         <template v-slot:[`item.Financiamiento`]="{ item }" >
                             {{ item.Precios.length? 'SI': 'NO' }}
                         </template>
+
                         <template v-slot:[`item.Precio`]="{ item }" >
                             {{ item.Precios.find(x => x.IdTipoFinanciamiento==form.IdTipoFinanciamiento)?.PrecioUnitario || '' }}
                         </template>
-                        <template v-slot:[`item.EsActivo`]="{ item }" >
+
+                        <!--template v-slot:[`item.EsActivo`]="{ item }" >
                             <v-icon small color="success" v-if="item.EsActivo">mdi-check</v-icon>
                             <v-icon small color="error" v-else>mdi-check</v-icon>
+                        </template-->
+
+                        <template v-slot:[`item.EsControlado`]="{ item }" >
+                            <v-icon v-if="item.EsControlado" color="green" small>mdi-check-bold</v-icon>
+                            <v-icon v-if="!item.EsControlado" color="red" small>mdi-cancel</v-icon>
                         </template>
+
                         <template v-slot:[`item.Estado`]="{ item }" >
                             <v-icon v-if="item.Estado" color="green" small>mdi-check-bold</v-icon>
                             <v-icon v-if="!item.Estado" color="red" small>mdi-cancel</v-icon>
@@ -204,6 +212,7 @@ export default {
                 { text: 'Tipo Producto', value: 'TipoProductoDescripcion', align: 'center' },
                 { text: 'Financiamiento', value: 'Financiamiento', align: 'center' },
                 { text: 'Precio', value: 'Precio', align: 'right' },
+                { text: 'Es Controlado', value: 'EsControlado', align: 'center' },
                 { text: 'Estado', value: 'Estado', align: 'right' },
                 { text: 'Acciones', value: 'actions', width: 80, align: 'center' },
             ],

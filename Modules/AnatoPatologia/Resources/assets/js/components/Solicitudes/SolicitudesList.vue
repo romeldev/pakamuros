@@ -196,6 +196,7 @@ export default {
         Atencion: { type: Object },
         readMode: { type: Boolean, default: false },
         IdEvolucion: { type: Number, default: null },
+        IdOrdenProcedimiento: { type: Number, default: null },
         evoluciones: { type: Array, default: () => [] },
     },
     data() {
@@ -399,6 +400,7 @@ export default {
                     IdAtencion: this.IdAtencion,
                     IdEvolucion: this.IdEvolucion !== null ? this.IdEvolucion : null,
                     IdSolicitud: this.$route.query.IdSolicitud ?? null,
+                    IdOrdenProcedimiento: this.IdOrdenProcedimiento,
                 }
                 const {data} = await axios.get(`${this.apiResource}`, {params})
                 this.items = data.data

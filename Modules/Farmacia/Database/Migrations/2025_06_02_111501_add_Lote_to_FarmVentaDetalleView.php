@@ -15,7 +15,7 @@ class AddLoteToFarmVentaDetalleView extends Migration
     public function up()
     {
         DB::connection('sigh')->statement("ALTER VIEW FarmVentaDetalleView AS
-        SELECT MovDet.MovNumero, MovDet.MovTipo, MovDet.Item, MovDet.Lote, MovDet.FechaVencimiento, MovDet.Cantidad, MovDet.Precio,  MovDet.PrecioSaldo,
+        SELECT MovDet.MovNumero, MovDet.MovTipo, MovDet.Item, MovDet.Lote, MovDet.FechaVencimiento, MovDet.Cantidad, MovDet.Precio,  MovDet.PrecioLote,
         MovDet.Total, MovDet.RegistroSanitario, MovDet.DocumentoNumero as DocumentoNumeroDet, MovDet.idProducto, MovDet.IdTipoSalidaBienInsumo,
         Bien.Codigo, Bien.Nombre, OrdenBien.idOrden,
         Mov.idEstadoMovimiento, Mov.idAlmacenOrigen, Mov.idAlmacenDestino, Mov.fechaCreacion, Mov.DocumentoNumero,

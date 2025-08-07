@@ -13,7 +13,7 @@
                     :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento"
                     @click:row="handleBuscar"
                     title="Farmacia"
-                    v-if="!readonly"
+                    v-if="!readonly && !form.EsRecetaEspecial"
                     ref="BuscadorServMed"
                 />
 
@@ -25,7 +25,7 @@
                     :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento"
                     :diagnosticos="diagnosticos"
                     @click:select="handleSelectPack"
-                    v-if="!readonly"
+                    v-if="!readonly && !form.EsRecetaEspecial"
                 />
 
                 <v-spacer></v-spacer>
@@ -54,7 +54,7 @@
                                 </tr>
                             </thead>
                             <tbody style="background-color: #f3faff;">
-                                <tr v-for="(item, index) in form.Detalles.filter(x => x.TipoProducto==0)" :key="`med-${index}`">
+                                <tr v-for="(item, index) in form.Detalles.filter(x => x.TipoProducto==0)" :key="`med-${index}`" :style="item.EsControlado ? 'background-color: #faebd7;' : ''">
                                     <!-- DIAGNOSTICO -->
                                     <td>
                                         <select
@@ -200,7 +200,7 @@
                                     </td>
                                     <!-- actions -->
                                     <td class="text-center">
-                                        <v-btn @click="removeItem(item)" icon class="mt-n1" x-small tabindex="-1" :disabled="readonly">
+                                        <v-btn @click="removeItem(item)" icon class="mt-n1" x-small tabindex="-1" :disabled="readonly || form.EsRecetaEspecial">
                                             <v-icon color="error" small>mdi-delete</v-icon>
                                         </v-btn>
                                     </td>
@@ -262,7 +262,7 @@
                                     </td>
                                     <!-- actions -->
                                     <td class="text-center">
-                                        <v-btn @click="removeItem(item)" icon class="mt-n1" x-small tabindex="-1" :disabled="readonly">
+                                        <v-btn @click="removeItem(item)" icon class="mt-n1" x-small tabindex="-1" :disabled="readonly || form.EsRecetaEspecial">
                                             <v-icon color="error" small>mdi-delete</v-icon>
                                         </v-btn>
                                     </td>
@@ -296,6 +296,16 @@
                             :readonly="readonly"
                         ></v-textarea>
                     </v-col> -->
+                    <v-col cols="12">
+                        <v-alert dense outlined 
+                            type="error"
+                            class="m-0" 
+                            v-if="this.form.errors.has('message')" 
+                            icon="mdi-alert">
+                            {{ this.form.errors.get('message') }}
+                        </v-alert>
+                    </v-col>
+                    
                 </v-row>
             </v-card-text>
             <v-card-actions>
@@ -319,13 +329,13 @@
                 </v-btn>
                 <v-spacer></v-spacer>
                 <v-btn color="primary"
-                    @click="onSubmit()"
+                    @click="validar()"
                     :loading="saving"
                     v-if="action=='create'"
                 >Crear</v-btn>
 
                 <v-btn color="success"
-                    @click="onSubmit()"
+                    @click="validar()"
                     :loading="saving"
                     v-if="action=='edit'"
                 >Actualizar</v-btn>
@@ -335,6 +345,12 @@
                     :loading="saving"
                     v-if="action=='delete'"
                 >Eliminar</v-btn>
+
+                <v-btn color="error"
+                    @click="anular()"
+                    :loading="saving"
+                    v-if="action=='anular'"
+                >Anular</v-btn>
             </v-card-actions>
         </v-card>
 
@@ -392,6 +408,8 @@ export default {
                 IdEvolucion: null,
                 PuntoCarga: null,
                 Detalles: [],
+                EsRecetaEspecial: false,
+                IdTipoRecetaAtencion: null,
             }),
 
             index: null,
@@ -435,6 +453,11 @@ export default {
         readonly(){
             return ['delete', 'show'].includes(this.action)
         },
+
+        recetaControlada(){
+            const items =  this.form.Detalles.filter(item => item.EsControlado)
+            return items.length
+        }
     },
 
     methods: {
@@ -464,6 +487,7 @@ export default {
                     UnidadMedida: null,
                     DuracionTratamiento: null,
                     TipoProducto: detalle.TipoProducto,
+                    EsControlado: detalle.EsControlado,
                 }
 
                 let findItem = this.form.Detalles.find(x => x.IdItem == item.IdItem && x.IdDiagnostico == item.IdDiagnostico)
@@ -534,12 +558,16 @@ export default {
                             detalle.Producto.Codigo+' - '+detalle.Producto.Nombre,
                             detalle.Producto.Precio,
                             parseInt(detalle.Cantidad),
-                            IdDiagnostico
+                            IdDiagnostico,
+                            null,
+                            null,
+                            null,
+                            detalle.Producto.EsControlado
+
                         )
                         added.push(detalle.Producto.Nombre)
                     }
                 })
-
                 if(added.length > 0)  this.$toast('info', `Items agregados: <br>- ${added.join('<br>- ')}`)
 
                 if(noAdded.length > 0)  this.$toast('warning', `Items ya existen: <br>- ${noAdded.join('<br>- ')}`)
@@ -558,7 +586,8 @@ export default {
                         IdDiagnostico,
                         item.SaldoFarm,
                         7, // cada 24 horas
-                        item.TipoProducto
+                        item.TipoProducto,
+                        item.EsControlado,
                     )
                     this.$toast('info', `Item ${item.Nombre} agregado!`)
 
@@ -573,7 +602,7 @@ export default {
             window.open(url, '_blank')
         },
 
-        addItem(IdProducto, Nombre, Precio, Cantidad, IdDiagnostico=null, Saldo=0, IdFrecuencia=null, TipoProducto){
+        addItem(IdProducto, Nombre, Precio, Cantidad, IdDiagnostico=null, Saldo=0, IdFrecuencia=null, TipoProducto, EsControlado=false){
 
             const frecuencia = IdFrecuencia? this.meta.frecuencias.find(x => x.IdFrecuencia == IdFrecuencia): null
 
@@ -595,6 +624,7 @@ export default {
                 UnidadMedida: null,
                 DuracionTratamiento: null,
                 TipoProducto: TipoProducto,
+                EsControlado: EsControlado
             }
             this.form.Detalles.push(med)
         },
@@ -626,6 +656,21 @@ export default {
             this.index = null
         },
 
+        async validar(){
+            if(!this.form.EsRecetaEspecial && this.recetaControlada > 0){
+                const message = `La receta generará ${this.recetaControlada} receta${this.recetaControlada> 1 ? 's' : ''} especial${this.recetaControlada> 1 ? 'es' : ''}`
+                this.$store.dispatch("DIALOG_CONFIRM", {
+                    title: "Receta Especial",
+                    message: message,
+                    callback: () => {
+                        this.onSubmit()
+                    },
+                });
+                return
+            }
+            await this.onSubmit()
+        },
+
         async onSubmit() {
             if( this.action=='delete' && !confirm("¿Desea eliminar el registro?")) { return }
             try {
@@ -645,6 +690,20 @@ export default {
                     this.$toast('info', 'Solicitud Eliminada!')
                     this.$emit('submited', {action: this.action, item: this.form.data(), index: this.index })
                 }
+                this.closeForm()
+            } catch (error) {
+                this.$toast('error', error.message)
+            } finally {
+                this.saving = false
+            }
+        },
+
+        async anular(){
+            try {
+                this.saving = true
+                const { data } = await axios.put(`${this.apiResource}/${this.form.IdReceta}/anular`)
+                this.$toast('info', 'Receta Anulada!')
+                this.$emit('submited', {action: this.action, item: data.data, index: this.index })
                 this.closeForm()
             } catch (error) {
                 this.$toast('error', error.message)

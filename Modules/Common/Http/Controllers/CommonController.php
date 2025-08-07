@@ -1303,7 +1303,7 @@ class CommonController extends Controller
         $generaRecetaDu = isset($request->IdServicio) ? VConsultorio::find($request->IdServicio)->GeneraRecetaDU : false;
         $data = TipoRecetaAtencion::where('Activo', true)
             ->when(!$generaRecetaDu, function ($query) {
-                $query->whereNotIn('Id', [Receta::RECETA_DOSIS_UNITARIA]);
+                $query->whereNotIn('Codigo', ['DU']); // Dosis unitaria
             })
             ->DisplaySelect();
         return response()->json($data);

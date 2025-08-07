@@ -29,7 +29,7 @@ class CreateHgjMovDetalladoView extends Migration
                     MD.Total,
                     MD.RegistroSanitario,
                     MD.DocumentoNumero,
-                    MD.PrecioSaldo,
+                    MD.PrecioLote,
                     TC.Concepto as TipoConcepto,
                     INS.Codigo , INS.Nombre as Insumo,
                     FM.idEstadoMovimiento as IdEstadoMovimiento,

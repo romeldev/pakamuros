@@ -251,6 +251,18 @@
                                 ></v-select>
                             </v-col>
 
+                            <!-- Es Controlado -->
+                            <v-col cols="12" sm="6">
+                                <v-checkbox dense outlined
+                                    label="Es Controlado"
+                                    :readonly="readonly"
+                                    v-model="form.EsControlado"
+                                    hide-details="auto" class="custom-checkbox"
+                                    :error="form.errors.has('EsControlado')"
+                                    :error-messages="form.errors.get('EsControlado')"
+                                ></v-checkbox>
+                            </v-col>
+
                         </v-row>
                     </v-col>
                     <v-col cols="12" sm="6">
@@ -438,6 +450,7 @@ export default {
                 EsPaquete: false,
 
                 Precios: [],
+                EsControlado: false,
             }),
 
             action: null,

@@ -13,6 +13,8 @@ use Modules\Reporte\Models\CatpreGenerator;
 
 use Modules\CentroQuirurgico\Models\SOPSolicitud;
 use Modules\Hospitalizacion\Entities\HospSolicitud;
+use Modules\Imagenologia\Models\AtencionImagenologia;
+use Modules\Procedimiento\Models\Orden;
 use Modules\Programacion\Models\ProgramacionMedica;
 use Modules\Refcon\Models\Referencia;
 
@@ -44,7 +46,7 @@ class ReporteController extends Controller
     {
         return $contrareferencia->reporteHojaContrareferenciaPdf();
     }
-    
+
     public function solicitudSop(SOPSolicitud $solicitud)
     {
         return $solicitud->reporteSolicitudSopPdf();
@@ -55,7 +57,7 @@ class ReporteController extends Controller
         return $solicitud->reporteSolicitudHospPdf();
     }
 
-    
+
     public function solicitudAnato(Solicitudes $solicitude)
     {
         return $solicitude->reporteSolicitudAnatoPdf();
@@ -69,13 +71,22 @@ class ReporteController extends Controller
     {
         return $referencia->reporteHojaReferenciaPdf();
     }
+
     public function reporteTopico(Atencion $atencion)
     {
         return $atencion->reporteTopicoPdf();
     }
 
+<<<<<<< HEAD
+    public function informeProcedimiento(Orden $orden)
+    {
+        return $orden->reporteInformeProcedimientoPdf();
+    }
+
+=======
     public function hojaHis(ProgramacionMedica $programacion)
     {
         return $programacion->reporteHojaHisPdf();
     }
+>>>>>>> edbd52bcc6062514c5fbb2783b40a65e64cf7d40
 }

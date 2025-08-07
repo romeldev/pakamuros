@@ -473,6 +473,7 @@ export default {
         },
         IdEvolucion: { type: Number, default: null },
         evoluciones: { type: Array, default: () => [] },
+        IdOrdenProcedimiento: { type: Number, default: null },
     },
     components: {
         Diagnosticos,
@@ -509,6 +510,7 @@ export default {
                     Diagnosticos: [],
                 },
                 IdEvolucion: this.IdEvolucion || null,
+                IdOrdenProcedimiento: this.IdOrdenProcedimiento
             }),
             estados: [
                 { text: "Solicitado", value: "0" },

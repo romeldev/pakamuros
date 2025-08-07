@@ -7,7 +7,6 @@ use App\Models\Auditoria;
 use Modules\Farmacia\Models\FarmMovimiento;
 use Modules\Farmacia\Models\FarmMovimientoDetalle;
 use Modules\Farmacia\Models\Venta;
-use Modules\Farmacia\Models\FarmMovimientoVentaDetalle;
 use App\Models\Facturacion\HGJFacturacionElectronicaControl;
 use App\SIGH\Models\Facturacion\ServicioDespacho;
 use Carbon\Carbon;
@@ -278,6 +277,7 @@ class DocumentController extends Controller
     private function storeDetailsFarm(array $detalles, $movNumero, $currentDateAlter, $documentoNumero = null)
     {
         $itemNumber = 1;
+        $usarPrecioLote = Parametro::findKey('FARMACIA.UsarPrecioLote') == 1;
         foreach ($detalles as $key => $detalle) {
             //farmMovimientoDetalleAgregar
             $saldos = $detalle['DBSaldos'];
@@ -286,31 +286,16 @@ class DocumentController extends Controller
             if ($stock_total < $CantPendiente) {
                 throw ValidationException::withMessages(["detalles.{$key}.Cantidad" => "Cantidad insuficiente en el lote: {$detalle['Lote']} | Stock: {$stock_total}"]);
             }
-            $cantOriginal = $CantPendiente;
             $saldos = $saldos->where("Cantidad", ">", 0);
             foreach ($saldos as $saldo) {
                 $fechaVenc = $saldo->FechaVencimiento->format('d-m-Y H:i:s');
-                //farmMovimientoVentasDetalleAgregar
-                $farmMovVtaDet = new FarmMovimientoVentaDetalle();
-                $farmMovVtaDet->MovNumero           = $movNumero;
-                $farmMovVtaDet->MovTipo             = 'S';
-                $farmMovVtaDet->idProducto          = $detalle['IdProducto'];
-                $farmMovVtaDet->Lote                = $saldo->Lote;
-                $farmMovVtaDet->FechaVencimiento    = $fechaVenc;
-                $farmMovVtaDet->RegistroSanitario   = $saldo->RegistroSanitario ?? RegistroSanitario::SIN_REGISTRO;
-                $farmMovVtaDet->Precio              = $saldo->Precio;
-                // $farmMovVtaDet->precio = $detalle['Precio'];
-                // $farmMovVtaDet->cantidad = $cantOriginal;
-                // $farmMovVtaDet->total = $detalle['Total'];
-                // $farmMovVtaDet->save();
-
-                // dd($saldo, $fechaVenc);
+                $precio = $usarPrecioLote ? $saldo->Precio : $detalle['Precio'];
                 $farmMovDet = new FarmMovimientoDetalle();
                 $farmMovDet->MovNumero              = $movNumero;
                 $farmMovDet->MovTipo                = 'S';
                 $farmMovDet->idProducto             = $detalle['IdProducto'];
-                $farmMovDet->Precio                 = $saldo->Precio;
-                $farmMovDet->PrecioSaldo            = $saldo->Precio;
+                $farmMovDet->Precio                 = $precio;
+                $farmMovDet->PrecioLote             = $saldo->Precio;
                 $farmMovDet->Lote                   = $saldo->Lote;
                 $farmMovDet->FechaVencimiento       = $fechaVenc;
                 $farmMovDet->IdTipoSalidaBienInsumo = $saldo->IdTipoSalidaBienInsumo;
@@ -344,12 +329,10 @@ class DocumentController extends Controller
                     );
 
                     $farmMovDet->Cantidad         = $CantPendiente;
-                    $farmMovDet->Total            = $CantPendiente * $saldo->Precio;
+                    $farmMovDet->Total            = $CantPendiente * $farmMovDet->Precio;
                     $farmMovDet->save();
-
-                    $farmMovVtaDet->cantidad = $farmMovDet->Cantidad;
-                    $farmMovVtaDet->total = $farmMovDet->Total;
-                    $farmMovVtaDet->save();
+                    //farmMovimientoVentasDetalleAgregar
+                    $farmMovDet->storeVentaDetalle();
                     break;
                 } else {
                     //FarmActualizaSaldosPorProducto
@@ -380,15 +363,11 @@ class DocumentController extends Controller
                         $saldo->IdTipoSalidaBienInsumo
                     );
 
-                    //$saldo->save();
-
                     $farmMovDet->Cantidad         = (int)$cantidadActual;
-                    $farmMovDet->Total            = $cantidadActual * $saldo->Precio;
+                    $farmMovDet->Total            = $cantidadActual * $farmMovDet->Precio;
                     $farmMovDet->save();
-
-                    $farmMovVtaDet->cantidad = $farmMovDet->Cantidad;
-                    $farmMovVtaDet->total = $farmMovDet->Total;
-                    $farmMovVtaDet->save();
+                    //farmMovimientoVentasDetalleAgregar
+                    $farmMovDet->storeVentaDetalle();
                 }
             }
         }

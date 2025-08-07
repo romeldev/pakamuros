@@ -7,7 +7,6 @@ const mixin = {
 
         ...mapState({
             atencionCe: state => state.externa.atencion.atencion,
-            atencionTopico: state => state.topico.atencion.atencion,
             consultaCe: (state) => state.externa.atencion.consulta,
             triajeCe: (state) => state.externa.atencion.atencion.Triaje,
             atencionFechaExacta: (state) => state.system.config.AtencionCeFechaExacta == '1',
@@ -17,49 +16,22 @@ const mixin = {
             altaEm: state => state.emergencia.atencion.alta,
             evolucionesEm: state => state.emergencia.atencion.evoluciones || [],
 
+            atencionTopico: state => state.topico.atencion.atencion,
+            atencionProc: state => state.procedimiento.orden.atencion,
+            ordenProc: state => state.procedimiento.orden.orden,
+
         }),
 
         ateCeEditable() {
-
-
-            // console.warn('ateCeEditable', {
-            //     'FechaEgreso': this.atencionCe.FechaHoraEgreso,
-            //     'Egreso.FechaEgreso': this.atencionCe.Egreso?.FechaHoraEgreso,
-            // });
-
-            const atencion = this.atencionCe
-
-            // Validar si la fecha de atencion es la fecha actual
-            const esDiaAtencion = this.atencionFechaExacta ? this.$moment().format('YYYY-MM-DD') == this.$moment(atencion.FechaHoraIngreso).format('YYYY-MM-DD') : true
-
-            // Validar si el usuario es el medico de la atencion
-            const esMedicoAtencion = this.$user().IdMedico == atencion.IdMedicoIngreso
-
-            // Validar que el fua sea editable (Abierto y Observado)
-            const fuaEditable = atencion.IdFua ? [1, 5].includes(atencion.IdEstadoFua) : true
-
-            // Validar que la atencion no tenga egreso
-            const atencionSinEgreso = !atencion.Egreso?.FechaHoraEgreso
-
-            return esDiaAtencion && esMedicoAtencion && fuaEditable && atencionSinEgreso
+            return this.validarAteCeEditable(this.atencionCe)
         },
+
         ateTopicoEditable() {
+            return this.validarAteCeEditable(this.atencionTopico)
+        },
 
-            const atencion = this.atencionTopico
-
-            // Validar si la fecha de atencion es la fecha actual
-            const esDiaAtencion = this.atencionFechaExacta ? this.$moment().format('YYYY-MM-DD') == this.$moment(atencion.FechaHoraIngreso).format('YYYY-MM-DD') : true
-
-            // Validar si el usuario es el medico de la atencion
-            const esMedicoAtencion = this.$user().IdMedico == atencion.IdMedicoIngreso
-
-            // Validar que el fua sea editable (Abierto y Observado)
-            const fuaEditable = atencion.IdFua ? [1, 5].includes(atencion.IdEstadoFua) : true
-
-            // Validar que la atencion no tenga egreso
-            const atencionSinEgreso = !atencion.Egreso?.FechaHoraEgreso
-
-            return esDiaAtencion && esMedicoAtencion && fuaEditable && atencionSinEgreso
+        ateProcEditable() {
+            return this.validarAteProcEditable(this.ordenProc)
         },
 
         pacienteEsGestante() {
@@ -103,6 +75,45 @@ const mixin = {
 
     methods: {
 
+        validarAteCeEditable(atencionState){
+
+            const atencion = atencionState
+
+            // Validar si la fecha de atencion es la fecha actual
+            const esDiaAtencion = this.atencionFechaExacta ? this.$moment().format('YYYY-MM-DD') == this.$moment(atencion.FechaHoraIngreso).format('YYYY-MM-DD') : true
+
+            // Validar si el usuario es el medico de la atencion
+            const esMedicoAtencion = this.$user().IdMedico == atencion.IdMedicoIngreso
+
+            // Validar que el fua sea editable (Abierto y Observado)
+            const fuaEditable = atencion.IdFua ? [1, 5].includes(atencion.IdEstadoFua) : true
+
+            // Validar que la atencion no tenga egreso
+            const atencionSinEgreso = !atencion.Egreso?.FechaHoraEgreso            
+
+            return esDiaAtencion && esMedicoAtencion && fuaEditable && atencionSinEgreso            
+
+        },
+
+        validarAteProcEditable(ordenState){
+
+            const orden = ordenState
+
+            // Validar si la fecha de atencion es la fecha actual
+            const esDiaAtencion = this.atencionFechaExacta ? this.$moment().format('YYYY-MM-DD') == this.$moment(orden.FechaRegistro).format('YYYY-MM-DD') : true
+
+            // Validar si el usuario es el medico de la atencion
+            const esMedicoAtencion = this.$user().IdMedico == orden.IdMedicoAtiende
+
+             // Validar que el fua sea editable (Abierto y Observado)
+            const fuaEditable = orden.IdTipoServicio == 1 ? (orden.Atencion.IdFua ? [1, 5].includes(orden.Atencion.IdEstadoFua) : true ) : true
+
+            // Validar que la atencion no tenga egreso
+            const atencionSinEgreso = !orden?.Egreso.TieneEgreso
+            
+            return esDiaAtencion && esMedicoAtencion && fuaEditable && atencionSinEgreso            
+
+        },
 
 
         $showDoc(id) {
