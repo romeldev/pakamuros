@@ -95,7 +95,7 @@ Route::group(['prefix' => 'farmacia'], function () {
     Route::get('inventario/{inventario}/index', 'InventarioController@index');
     Route::get('detalle_del/{id}', 'InventarioController@detalle_del');
     Route::get('destroyD/{id}', 'InventarioController@destroyD');
-   // Route::delete('farmacia/inventario/{id}', 'InventarioController@destroyC');
+    // Route::delete('farmacia/inventario/{id}', 'InventarioController@destroyC');
     //Route::get('inventario/{inventario}/update', 'InventarioController@update');
 
     Route::group(['prefix' => 'nota'], function () {
@@ -144,4 +144,7 @@ Route::group(['prefix' => 'farmacia'], function () {
 
 
     Route::apiResource('despachos', 'DespachosController')->only(['index', 'store']);
+    Route::apiResource('hoja-devolucion', 'HojaDevolucionController')->only(['index', 'show', 'store', 'destroy'])->parameters(['hoja-devolucion' => 'devolucion']);
+    Route::get('hoja-devolucion/{devolucion}/report', 'HojaDevolucionController@export');
+    Route::get('hoja-devolucion/cuenta/{atencion}/', 'HojaDevolucionController@atencion');
 });

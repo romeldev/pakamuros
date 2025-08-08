@@ -6,7 +6,7 @@ export default {
         {
             // icon: "mdi-file-document-arrow-right",
             icon: "mdi-home-thermometer",
-            title: "Tópico",
+            title: "Atenciones",
             to: { name: "topico.atenciones" },
             clave: "AtencionesCE",
         },
