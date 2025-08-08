@@ -28,7 +28,7 @@
                     </v-text-field>
                 </v-col>
                 <!-- Tipo Servicio -->
-                <v-col cols="12" sm="6" md="3">
+                <!-- <v-col cols="12" sm="6" md="3">
                     <v-autocomplete dense outlined clearable
                         :items="_tiposServicios"
                         label="Tipo de servicio"
@@ -41,7 +41,7 @@
                             getData()
                         }"
                     ></v-autocomplete>
-                </v-col>
+                </v-col> -->
 
                 <!-- IdServicio -->
                 <v-col cols="6" sm="6" md="4">
@@ -57,14 +57,14 @@
                         @change="getData()"></v-text-field>
                 </v-col>
 
-                <v-col cols="4" sm="3" md="3" lg="2">
+                <v-col cols="6" sm="6" md="3" lg="2">
                     <v-text-field dense outlined hide-details clearable
                         v-model="correlativo"
                         label="Correlativo"
                         @keyup.enter="buscarSolicitud"
                     ></v-text-field><!-- style="display: none;" -->
                 </v-col>
-                <v-col cols="8" sm="5" md="3">
+                <v-col cols="6" sm="6" md="3">
                     <v-text-field dense outlined hide-details clearable
                         ref="barcodeInput" v-model="codigoBarras"
                         label="Código de barras"
@@ -76,7 +76,7 @@
                         class="custom-checkbox mr-1"
                         true-value="1"
                         false-value="0"
-                        label="Solo SIN ALTA"
+                        label="SIN ALTA"
                         v-model="form.SoloSinEgreso"
                         hide-details="auto"
                         :error="form.errors.has('SoloSinEgreso')"
@@ -110,8 +110,8 @@
                         </template>
 
                         <template v-slot:[`item.LlegoAlServicio`]="{ item }">
-                            <v-icon color="green" v-if="item.LlegoAlServicio" small title="Confirmado">mdi-check</v-icon>
-                            <v-icon color="error" v-else small title="Pendiente">mdi-clock-outline</v-icon>
+                            <v-icon color="green" v-if="item.LlegoAlServicio" size="20" title="Llegó al Servicio">mdi-check-bold</v-icon>
+                            <v-icon color="error" v-else size="20" title="Pendiente">mdi-clock-outline</v-icon>
                         </template>
                         <template v-slot:[`item.TipoPaciente`]="{ item }">
                             <v-chip x-small dark v-if="item.TipoPaciente === 'Adulto'" color="primary">Adulto</v-chip>
@@ -127,19 +127,26 @@
                             >Sin His</v-chip>
                         </template>
                         <template v-slot:[`item.actions`]="{ item }">
-                            <v-btn icon color="info" title="Atender"
-                                @click="goToConsulta(item)">
-                                <v-icon>mdi-arrow-right-drop-circle</v-icon>
-                            </v-btn>
-
-                            <!-- <v-menu offset-y>
-                                <template v-slot:activator="{ on, attrs }">
-                                    <v-btn icon small v-bind="attrs" v-on="on">
-                                        <v-icon small>mdi-cog</v-icon>
+                                    <v-btn icon
+                                        @click="goToConsulta(item)"
+                                        :loading="itemPlaying===item.IdAtencion"
+                                        :disabled="itemPlaying!==null"
+                                        v-if="item.IdEstado!==0"
+                                    >
+                                        <!-- 1. Si tiene alta y está observado (FUA o HIS) -->
+                                        <v-icon v-if="item.TieneAlta && (item.IdEstadoFua == 5 || item.EstadoHis?.Id == 4)"
+                                                :title="getObservacionTitle(item)"
+                                                color="warning" size="20">mdi-alert</v-icon>
+                                        
+                                        <!-- 2. Si tiene alta y no está observado -->
+                                        <v-icon v-else-if="item.TieneAlta" 
+                                                title="Visualizar" size="20">mdi-eye</v-icon>
+                                        
+                                        <!-- 3. Si no tiene alta -->
+                                        <v-icon v-else 
+                                                title="Atender" 
+                                                color="info" size="20">mdi-arrow-right-drop-circle</v-icon>
                                     </v-btn>
-                                </template>
-                            </v-menu> -->
-
                         </template>
                     </v-data-table>
                 </v-col>
@@ -204,17 +211,17 @@ export default {
                 { text: 'Paciente', value: 'Paciente' },
                 // { text: 'Fecha Nacimiento', value: 'FechaNac', align: 'center' },
                 // { text: 'Tipo Paciente', value: 'TipoPaciente', align: 'center' },
-                { text: 'N° Archivo', value: 'NroHistoriaClinica', align: 'center' },
+                // { text: 'N° Archivo', value: 'NroHistoriaClinica', align: 'center' },
                 { text: 'N° Historia Clínica', value: 'NroDocumento', align: 'center' },
+                { text: 'Estado Atención', value: 'EstadoCuenta', align: 'center' },
+                { text: 'Financiamiento', value: 'Plan', align: 'center' },
                 { text: 'Consultorio Actual', value: 'ServicioActual' },
-                { text: 'P. de la Salud', value: 'MedicoIngreso' },
-                { text: 'Atendido', value: 'LlegoAlServicio', align: 'center' },
+                { text: 'Profesional de la Salud', value: 'MedicoIngreso' },
+                { text: 'Atención', value: 'LlegoAlServicio', align: 'center' },
                 // { text: 'Pago Consulta', value: 'text' },
                 // { text: 'Tipo Numeracion', value: 'TipoNumeracion' },
                 // { text: 'F.Egreso Adm', value: 'FechaEgresoAdministrativo' },
-                { text: 'Estado Cuenta', value: 'EstadoCuenta', align: 'center' },
-                { text: 'Financiamiento', value: 'Plan', align: 'center' },
-                { text: 'Estado His', value: 'EstadoHis', align: 'center' },
+                // { text: 'Estado His', value: 'EstadoHis', align: 'center' },
                 // { text: 'Usuario', value: 'text' },
                 { text: 'Acciones', value: 'actions', align: 'center' },
             ],
@@ -229,6 +236,7 @@ export default {
                 itemsPerPage: 10,
             },
             totalItems: 0,
+            itemPlaying: null,
         }
     },
 
@@ -247,7 +255,7 @@ export default {
         },
 
         _servicios() {
-            return this.servicios.filter( x => x.IdTipoServicio === this.form.IdTipoServicio)
+             return this.servicios.filter(x => x.IdTipoServicio === 1 || x.IdTipoServicio === 2 || x.IdTipoServicio === 3);
         },
     },
 
@@ -258,7 +266,19 @@ export default {
     },
 
     methods: {
-
+        getObservacionTitle(item) {
+            const messages = [];
+            
+            if (item.IdEstadoFua === 5 && item.Fua?.Estado?.Descripcion) {
+                messages.push(`FUA: ${item.Fua.Estado.Descripcion}`);
+            }
+            
+            if (item.EstadoHis?.Id === 4 && item.EstadoHis.Descripcion) {
+                messages.push(`HIS: ${item.EstadoHis.Descripcion}`);
+            }
+            
+            return messages.join(' | ') || 'Observado';
+        },
         clickCrud(action = 'create', item = null, index = null) {
             this.$emit('click:crud', { action, item, index })
         },

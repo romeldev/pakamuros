@@ -1,5 +1,10 @@
 export default [
     {
+        path: "/spa/farmacia/hoja-devolucion",
+        name: "farmacia.hojaDevolucion",
+        component: require('@moduleFarm/views/HojaDevolucionView.vue').default,
+    },
+    {
         path: "/spa/farmacia/ventas",
         name: "farmacia.ventas",
         component: require('@moduleFarm/views/VentasView.vue').default,
