@@ -43,7 +43,7 @@
                             :readonly="readonly"
                         ></v-text-field>
                     </v-col>
-                    <v-col cols="12">
+                    <v-col cols="12" :sm="(form.IdDestinoAtencion === 60 || form.IdDestinoAtencion === 91) ? 6 : 12">
                         <v-autocomplete dense outlined
                             :items="_condicionesAlta"
                             label="Condición del paciente"

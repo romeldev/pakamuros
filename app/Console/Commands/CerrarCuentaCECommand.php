@@ -49,7 +49,7 @@ class CerrarCuentaCECommand extends Command
             $records = CuentaAtencion::join('Atenciones', 'Atenciones.IdCuentaAtencion', '=', 'FacturacionCuentasAtencion.IdCuentaAtencion')
                 ->where('IdEstado', 1)
                 ->where('IdTipoServicio', 1)
-                ->where('idFuenteFinanciamiento', 3)
+                // ->where('idFuenteFinanciamiento', 3)
                 ->whereDate('FechaIngreso', '<=', Carbon::now()->subDays($tiempo)->format('Y-m-d'))
                 ->orderBy('Atenciones.IdCuentaAtencion', 'desc')
                 ->get();
