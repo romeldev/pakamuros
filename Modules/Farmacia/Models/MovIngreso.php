@@ -20,7 +20,7 @@ class MovIngreso extends FarmMovimiento
         });
     }
 
-    public function storeDetalles($detalles)
+    public function storeDetalles($detalles, $aplicaUtilidades)
     {
         if (count($detalles) == 0) {
             throw new \Exception("No existe productos");
@@ -35,7 +35,7 @@ class MovIngreso extends FarmMovimiento
             $detalle['MovNumero'] = $this->MovNumero;
             $detalle['FechaMovimiento'] = $currentDate;
             $detalle['Item'] = $lnItem;
-            if ($porcentajeUtilidades > 0) {
+            if ($aplicaUtilidades && $porcentajeUtilidades > 0) {
                 $detalle['PrecioCompraLote'] = $detalle['Precio'];
                 $detalle['Precio'] = $detalle['Precio'] * (1 + ($porcentajeUtilidades / 100));
             }
