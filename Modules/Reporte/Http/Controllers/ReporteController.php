@@ -76,7 +76,6 @@ class ReporteController extends Controller
 
     public function hojaHis(ProgramacionMedica $programacion)
     {
-        $programacion->saveReporteHojaHis();
         return $programacion->reporteHojaHisPdf();
     }
 }
