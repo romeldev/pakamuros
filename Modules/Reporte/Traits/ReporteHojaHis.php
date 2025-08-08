@@ -18,8 +18,8 @@ trait ReporteHojaHis
 
     public function saveReporteHojaHis()
     {
-        $this->deleteReporteHojaHis();
-        $this->reporteHojaHis->Original = base64_encode($this->reporteHojaHisPdf());
+        $this->deleteReporteHojaReferencia();
+        $this->reporteHojaHis->Original = base64_encode($this->reporteHojaHisPdf(true));
         $this->reporteHojaHis->save();
     }
 
