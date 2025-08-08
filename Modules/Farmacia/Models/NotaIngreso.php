@@ -192,6 +192,7 @@ class NotaIngreso extends ModelSIGH
                 $detalles[$key]['DocumentoNumero'] = $DocumentoNumero;
             }
         }
+        $concepto = TipoConcepto::find($request['IdTipoConcepto']);
         /**********  graba tabla correlativos farmTipoDocumentos  ***************/
         $numDoc = TipoDocumento::devuelveYActualizaCorrelativo(1);
         $request['MovNumero'] = $numDoc;
@@ -209,7 +210,7 @@ class NotaIngreso extends ModelSIGH
         $notaIngreso = $notaIngreso->saveData($request);
 
         /**graba tabla farmMovimientosDetalle,farmSaldo,farmSaldoDetalle */
-        $movDetalles = $movIngreso->storeDetalles($detalles);
+        $movDetalles = $movIngreso->storeDetalles($detalles, $concepto->AplicaUtilidades);
         /*********  graba Devoluciones  de Pacientes***************/
         if ($esDevolucionPaciente) {
             $temps = $notaIngreso->storeBienDevoluciones($detalles, $request);
