@@ -305,9 +305,15 @@ class NotaIngreso extends ModelSIGH
                 $bienPago = FactBienPago::query()
                     ->where('IdOrden', $item['IdOrden'])
                     ->where('IdProducto', $item['IdProducto'])
-                    ->where('Lote', $item['Lote'])
-                    ->where('FechaVencimiento', $item['FechaVencimiento'])
-                    ->where('RegistroSanitario', $item['RegistroSanitario'])
+                    ->where(function ($query) use ($item) {
+                        $query->whereNull('Lote') // registros sin lote
+                            ->orWhere(function ($q) use ($item) {
+                                $q->whereNotNull('Lote') // registros con lote
+                                    ->where('Lote', $item['Lote'])
+                                    ->where('FechaVencimiento', $item['FechaVencimiento'])
+                                    ->where('RegistroSanitario', $item['RegistroSanitario']);
+                            });
+                    })
                     ->first();
                 $bienPago->CantidadPagar = $bienPago->CantidadPagar - $item['Cantidad'];
                 $bienPago->PrecioVenta = $item['Precio'];
@@ -357,9 +363,15 @@ class NotaIngreso extends ModelSIGH
                 $bienPago = FactBienPago::query()
                     ->where('IdOrden', $item['IdOrden'])
                     ->where('IdProducto', $item['IdProducto'])
-                    ->where('Lote', $item['Lote'])
-                    ->where('FechaVencimiento', $item['FechaVencimiento'])
-                    ->where('RegistroSanitario', $item['RegistroSanitario'])
+                    ->where(function ($query) use ($item) {
+                        $query->whereNull('Lote') // registros sin lote
+                            ->orWhere(function ($q) use ($item) {
+                                $q->whereNotNull('Lote') // registros con lote
+                                    ->where('Lote', $item['Lote'])
+                                    ->where('FechaVencimiento', $item['FechaVencimiento'])
+                                    ->where('RegistroSanitario', $item['RegistroSanitario']);
+                            });
+                    })
                     ->first();
                 $bienPago->CantidadPagar = $bienPago->CantidadPagar + $cantidad;
                 $bienPago->TotalPagar = $bienPago->CantidadPagar * $bienPago->PrecioVenta;
@@ -370,9 +382,15 @@ class NotaIngreso extends ModelSIGH
                     ->where('MovTipo', $row->MovTipo)
                     ->where('IdProducto', $row->idProducto)
                     ->where('IdTipoFinanciamiento', $tipoFinanciamiento->IdTipoFinanciamiento)
-                    ->where('Lote', $row->Lote)
-                    ->where('FechaVencimiento', $row->FechaVencimiento)
-                    ->where('RegistroSanitario', $row->RegistroSanitario)
+                    ->where(function ($query) use ($item) {
+                        $query->whereNull('Lote') // registros sin lote
+                            ->orWhere(function ($q) use ($item) {
+                                $q->whereNotNull('Lote') // registros con lote
+                                    ->where('Lote', $item['Lote'])
+                                    ->where('FechaVencimiento', $item['FechaVencimiento'])
+                                    ->where('RegistroSanitario', $item['RegistroSanitario']);
+                            });
+                    })
                     ->first();
                 if (empty($bienFinan)) {
                     throw new \Exception("HGJ NO SE ENCONTRO EL BIEN FINANCIADO EN LA TABLA 'FacturacionBienesFinanciamientos'", 1);
