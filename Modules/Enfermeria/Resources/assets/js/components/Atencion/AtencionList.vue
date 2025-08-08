@@ -13,7 +13,7 @@
         <v-card-text>
             <v-row dense>
                 <!-- BuscarTexto / BuscarPor -->
-                <v-col cols="12" sm="6" md="5">
+                <v-col cols="12" sm="6" md="5" lg="4">
                     <v-text-field dense outlined clearable type="search" label="Buscar filtro"
                         v-model="form.BuscarTexto" hide-details="auto" :error="form.errors.has('BuscarTexto')"
                         :error-messages="form.errors.get('BuscarTexto')" @search="getData()" class="input-prepend">
@@ -27,20 +27,26 @@
                     </v-text-field>
                 </v-col>
                 <!-- Tipo Servicio -->
-                <v-col cols="12" sm="6" md="3">
-                    <v-autocomplete dense outlined clearable :items="_tiposServicios" label="Tipo de servicio"
-                        v-model="form.IdTipoServicio" hide-details="auto" :error="form.errors.has('IdTipoServicio')"
-                        :error-messages="form.errors.get('IdTipoServicio')" @change="() => {
+                <!-- <v-col cols="12" sm="6" md="3">
+                    <v-autocomplete dense outlined clearable
+                        :items="_tiposServicios"
+                        label="Tipo de servicio"
+                        v-model="form.IdTipoServicio"
+                        hide-details="auto"
+                        :error="form.errors.has('IdTipoServicio')"
+                        :error-messages="form.errors.get('IdTipoServicio')"
+                        @change="() => {
                             form.IdServicio = null
                             getData()
-                        }"></v-autocomplete>
-                </v-col>
+                        }"
+                    ></v-autocomplete>
+                </v-col> -->
 
                 <!-- IdServicio -->
-                <v-col cols="6" sm="6" md="4">
-                    <v-select dense outlined clearable :items="_servicios" label="Consultorio" v-model="form.IdServicio"
-                        hide-details="auto" :error="form.errors.has('IdServicio')"
-                        :error-messages="form.errors.get('IdServicio')" @change="getData()"></v-select>
+                <v-col cols="6" sm="6" md="4" lg="3">
+                    <v-autocomplete dense outlined clearable :items="_servicios" label="Consultorio"
+                        v-model="form.IdServicio" hide-details="auto" :error="form.errors.has('IdServicio')"
+                        :error-messages="form.errors.get('IdServicio')" @change="getData()"></v-autocomplete>
                 </v-col>
 
                 <!-- Fecha -->
@@ -51,12 +57,12 @@
                 </v-col>
 
 
-                <v-col cols="6" sm="3" md="2">
-                    <v-checkbox dense class="custom-checkbox" true-value="1" false-value="0" label="Solo SIN ALTA"
+                <v-col cols="auto">
+                    <v-checkbox dense class="custom-checkbox mt-1 mr-2" true-value="1" false-value="0" label="SIN ALTA"
                         v-model="form.SoloSinEgreso" hide-details="auto" :error="form.errors.has('SoloSinEgreso')"
                         :error-messages="form.errors.get('SoloSinEgreso')" @change="getData()"></v-checkbox>
                 </v-col>
-                <v-col cols="2" sm="1" md="2">
+                <v-col cols="2" sm="1" md="auto">
                     <v-btn class="primary right" fab small @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
                 </v-col>
                 <v-col cols="12" sm="12" md="12" class="mt-2 mb-2">
@@ -71,16 +77,16 @@
                         </template>
 
                         <template v-slot:[`item.LlegoAlServicio`]="{ item }">
-                            <v-icon color="green" v-if="item.LlegoAlServicio" small
-                                title="Confirmado">mdi-check</v-icon>
-                            <v-icon color="error" v-else small title="Pendiente">mdi-clock-outline</v-icon>
+                            <v-icon color="green" v-if="item.LlegoAlServicio" size="20"
+                                title="Llegó al Servico">mdi-check-bold</v-icon>
+                            <v-icon color="error" v-else size="20" title="Pendiente">mdi-clock-outline</v-icon>
                         </template>
                         <template v-slot:[`item.TipoPaciente`]="{ item }">
                             <v-chip x-small dark v-if="item.TipoPaciente === 'Adulto'" color="primary">Adulto</v-chip>
                             <v-chip x-small dark v-else color="warning">Pediátrico</v-chip>
                         </template>
                         <template v-slot:[`item.actions`]="{ item }">
-                            <v-btn v-if="form.IdTipoServicio !== 1" title="Atender" color="info" icon
+                            <v-btn v-if="item.IdTipoServicio  !== 1" title="Atender" color="info" icon
                                 @click="$router.push({ name: 'enfermeria.atencion.index', params: { id: item.IdAtencion } })">
                                 <v-icon>mdi-arrow-right-drop-circle</v-icon>
                             </v-btn>
@@ -92,47 +98,44 @@
                                     </v-btn>
                                 </template>
                                 <v-list dense>
-                                    <template v-if="form.IdTipoServicio !== 1">
-                                        <v-list-item @click="$refs.Nacimientos.open(item)">
-                                            <!-- v-if="$canItem('EstadoCuenta', 'Modificar')" -->
-                                            <v-list-item-title>
-                                                <v-icon small left>mdi-baby</v-icon>
-                                                Nacimientos
-                                            </v-list-item-title>
-                                        </v-list-item>
-                                        <v-list-item @click="generatePapeleta(item)" :disabled="!item.TieneAlta">
-                                            <!-- v-if="item.TieneAlta" Opcion -->
-                                            <v-list-item-title class="success--text">
-                                                <v-icon small class="success--text"
-                                                    left>mdi-file-document-arrow-right-outline</v-icon>
-                                                Papeleta
-                                            </v-list-item-title>
-                                        </v-list-item>
-                                        <v-list-item @click="generateHistoria(item)" :disabled="!item.TieneAlta">
-                                            <v-list-item-title class="error--text">
-                                                <v-icon small class="error--text" left>mdi-file-account-outline</v-icon>
-                                                Historia
-                                            </v-list-item-title>
-                                        </v-list-item>
-                                        <v-list-item @click="generateEpicrisis(item)" :disabled="!item.TieneAlta">
-                                            <v-list-item-title class="warning--text">
-                                                <v-icon small class="warning--text"
-                                                    left>mdi-file-replace-outline</v-icon>
-                                                Epicrisis
-                                            </v-list-item-title>
-                                        </v-list-item>
-                                    </template>
-                                    <v-list-item :disabled="item.TieneAlta">
+                                    <v-list-item v-if="item.IdTipoServicio !== 1"
+                                        @click="$refs.Nacimientos.open(item)">
+                                        <v-list-item-title>
+                                            <v-icon small left>mdi-baby</v-icon>
+                                            Nacimientos
+                                        </v-list-item-title>
+                                    </v-list-item>
+                                    <v-list-item @click="generatePapeleta(item)" v-if="item.TieneAlta && item.IdTipoServicio !== 1 ">
+                                        <!-- v-if="item.TieneAlta" Opcion -->
+                                        <v-list-item-title class="success--text">
+                                            <v-icon small class="success--text"
+                                                left>mdi-file-document-arrow-right-outline</v-icon>
+                                            Papeleta
+                                        </v-list-item-title>
+                                    </v-list-item>
+                                    <v-list-item @click="generateHistoria(item)" v-if="item.TieneAlta && item.IdTipoServicio !== 1">
+                                        <v-list-item-title class="error--text">
+                                            <v-icon small class="error--text" left>mdi-file-account-outline</v-icon>
+                                            Historia
+                                        </v-list-item-title>
+                                    </v-list-item>
+                                    <v-list-item @click="generateEpicrisis(item)" v-if="item.TieneAlta && item.IdTipoServicio !== 1">
+                                        <v-list-item-title class="warning--text">
+                                            <v-icon small class="warning--text" left>mdi-file-replace-outline</v-icon>
+                                            Epicrisis
+                                        </v-list-item-title>
+                                    </v-list-item>
+                                    <v-list-item v-if="!item.TieneAlta">
                                         <v-list-item-title v-if="item.Estancias.length < 2"
-                                            @click="generateBrazalete(item)" class="cyan--text cursor-pointer">
+                                            @click="generateBrazalete(item)" style="cursor: pointer" class="cyan--text">
                                             <v-icon small class="cyan--text" left>mdi-printer</v-icon>
                                             Brazalate
                                         </v-list-item-title>
                                         <v-menu bottom offset-x open-on-hover v-else>
                                             <template v-slot:activator="{ on, attrs }">
                                                 <v-list-item v-bind="attrs" v-on="on" class="pl-0"
-                                                    :disabled="item.TieneAlta">
-                                                    <v-list-item-title class="cyan--text cursor-pointer">
+                                                    v-if="!item.TieneAlta">
+                                                    <v-list-item-title class="cyan--text">
                                                         <v-icon small class="cyan--text" left>mdi-watch</v-icon>
                                                         Brazalate
                                                     </v-list-item-title>
@@ -212,15 +215,15 @@ export default {
                 { text: 'Paciente', value: 'Paciente' },
                 // { text: 'Fecha Nacimiento', value: 'FechaNac', align: 'center' },
                 // { text: 'Tipo Paciente', value: 'TipoPaciente', align: 'center' },
-                { text: 'N° Archivo', value: 'NroHistoriaClinica', align: 'center' },
+                // { text: 'N° Archivo', value: 'NroHistoriaClinica', align: 'center' },
                 { text: 'N° Historia Clínica', value: 'NroDocumento', align: 'center' },
+                { text: 'Estado Atención', value: 'EstadoCuenta', align: 'center' },
+                { text: 'Financiamiento', value: 'Plan', align: 'center' },
                 { text: 'Consultorio Actual', value: 'ServicioActual' },
-                { text: 'Atendido', value: 'LlegoAlServicio', align: 'center' },
+                { text: 'Atención', value: 'LlegoAlServicio', align: 'center' },
                 // { text: 'Pago Consulta', value: 'text' },
                 // { text: 'Tipo Numeracion', value: 'TipoNumeracion' },
                 // { text: 'F.Egreso Adm', value: 'FechaEgresoAdministrativo' },
-                { text: 'Estado Cuenta', value: 'EstadoCuenta', align: 'center' },
-                { text: 'Tipo Financiamiento', value: 'Plan', align: 'center' },
                 // { text: 'Usuario', value: 'text' },
                 { text: 'Acciones', value: 'actions', align: 'center' },
             ],
@@ -253,7 +256,7 @@ export default {
         },
 
         _servicios() {
-            return this.servicios.filter(x => x.IdTipoServicio === this.form.IdTipoServicio)
+            return this.servicios.filter(x => x.IdTipoServicio === 2 || x.IdTipoServicio === 3 || x.IdTipoServicio === 1);
         },
     },
 

@@ -4,6 +4,8 @@ namespace Modules\Topico\Http\Resources;
 
 use Carbon\Carbon;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Modules\CentroQuirurgico\Http\Resources\FirmaResource;
+use Modules\ConsultaExterna\Http\Resources\AtencionFuaResource;
 
 class AtencionResource extends JsonResource
 {
@@ -62,10 +64,16 @@ class AtencionResource extends JsonResource
             'FechaHoraIngreso' => $this->FechaHoraIngreso,
             'EstadoHis' =>  $this->HisAtencion->Estado,
 
+            'IdEstado' => $this->idEstadoAtencion,
+            'Estado' => $this->Estado->Descripcion,
+            'EstadoColor' => $this->Estado->Color,
+
             // RELACIONES
             'IdEstadoCuenta' => $this->Cuenta->IdEstado,
             'EstadoCuenta' => $this->Cuenta->Estado->Descripcion,
             'EstadoCuentaColor' => $this->Cuenta->Estado->Color,
+            'IdServicioIngreso' => $this->IdServicioIngreso,
+            'ServicioIngreso' => $this->ServicioIngreso->Nombre,
 
             'Estancias' => $this->Estancias->map(function($estancia) {
                 return [
@@ -74,12 +82,23 @@ class AtencionResource extends JsonResource
                 ];
             }),
 
+            'IdFua' => $this->Fua->IdFua?? null,
+            'IdEstadoFua' => $this->Fua->IdEstado?? null,
+            'Fua' => new AtencionFuaResource($this->Fua),
+
             'IdUsuarioCrea' => $this->Cuenta->IdUsuarioCrea,
             'IdUsuarioModifica' => $this->Cuenta->IdUsuarioModifica,
             // 'UsuarioCrea' => $this->Cuenta->UsuarioCrea->ApellidosNombres,
             // 'UsuarioModifica' => $this->Cuenta->UsuarioModifica->Usuario,
 
             'TieneAlta' => $this->TieneAlta,
+            'FechaTriaje' => $this->AtencionCe->TriajeFecha,
+            'IdMedicoIngreso' => $this->IdMedicoIngreso,
+            'MedicoIngreso' => $this->MedicoIngreso->Empleado->ApellidosNombres,
+            // 'Firma' => FirmaResource::make($this->Firma),
+            'EsRecibidoRefcon' => isset($this->DatosAdicionales->RecibirPacienteRefcon->IdRecibirReferenciaPaciente),
+            'GeneraCitaRefcon' => $this->ServicioIngreso->GeneraCitaRefcon,
+            'EstadoHis' =>  $this->HisAtencion->Estado,
         ];
     }
 }
