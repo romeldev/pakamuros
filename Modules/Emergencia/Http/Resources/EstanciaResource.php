@@ -72,9 +72,10 @@ class EstanciaResource extends JsonResource
                 return optional(optional(optional($this->atencion)->atencionOrigen)->servicioEgreso)->Nombre;
             }
         }
-        
+        elseif($this->Secuencia > 1) {
         // Caso 3: Obtener servicio de la estancia anterior
         $estanciaAnterior = Estancia::anterior($this->IdEstanciaHospitalaria);
-        return optional(optional($estanciaAnterior)->Servicio)->Nombre ?? optional($this->Servicio)->Nombre;
+        return optional(optional($estanciaAnterior)->Servicio)->Nombre ?? optional($this->Servicio)->Nombre;}
+        else {return null;}
     }
 }

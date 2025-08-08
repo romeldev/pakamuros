@@ -1171,4 +1171,12 @@ class CommonController extends Controller
         // dd($items->toArray());
         return $items;
     }
+
+    private function HojaDevolucionMeta()
+    {
+        $Estados = \Modules\Farmacia\Models\EstadoHojaDevolucion::DisplaySelect();
+        $Almacenes = \Modules\Farmacia\Models\Almacen::whereIn('idTipoLocales', ['A', 'F', 'S'])->DisplaySelect();
+        $MotivosDevolucion = \Modules\Farmacia\Models\MotivoDevolucion::DisplaySelect();
+        return compact('Estados', 'Almacenes', 'MotivosDevolucion');
+    }
 }
