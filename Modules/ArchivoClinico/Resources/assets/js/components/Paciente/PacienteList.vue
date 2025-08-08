@@ -9,6 +9,12 @@
             >
                 <v-icon>mdi-plus</v-icon>
             </v-btn>
+
+            <v-btn icon color="primary" small class="ml-1"
+                @click="$refs.Historial.open()"
+            >
+                <v-icon>mdi-timeline-clock</v-icon>
+            </v-btn>
             <v-spacer></v-spacer>
         </v-card-title>
         <v-divider class="ma-0"></v-divider>
@@ -149,13 +155,20 @@
                         </v-col>
             </v-row>
         </v-card-text>
+        <Historial ref="Historial" />
     </v-card>
 </template>
 
 <script>
+import Historial from '../historial/Historial.vue'
+
 export default {
     props: {
         selector: { type: Boolean },
+    },
+
+    components:{
+        Historial
     },
 
     data() {
