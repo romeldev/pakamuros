@@ -15,6 +15,7 @@ class AutorizaCatalogoServicio extends ModelBase
         'IdCatalogoServicio',
         'action',
         'Comentario',
+        'Detalle',
     ];
 
     protected $casts = [
@@ -23,22 +24,4 @@ class AutorizaCatalogoServicio extends ModelBase
     ];
 
 
-    // Método para guardar (crear o actualizar)
-    public function saveData($request)
-    {
-        $this->IdUsuario = $request->IdUsuario;
-        $this->IdUsuarioAutoriza = $request->IdUsuarioAutoriza;
-        $this->IdCatalogoServicio = $request->IdCatalogoServicio;
-        $this->action = $request->action;
-        $this->Comentario = $request->Comentario;
-        $this->save();
-        return $this;
-    }
-
-    // Método para eliminar
-    public function deleteData()
-    {
-        $this->delete();
-        return true;
-    }
 }
