@@ -319,9 +319,15 @@ class NotaIngreso extends ModelSIGH
                     ->where('MovTipo', $item['MovTipo'])
                     ->where('IdProducto', $item['IdProducto'])
                     ->where('IdTipoFinanciamiento', $item['IdTipoFinanciamiento'])
-                    ->where('Lote', $item['Lote'])
-                    ->where('FechaVencimiento', $item['FechaVencimiento'])
-                    ->where('RegistroSanitario', $item['RegistroSanitario'])
+                    ->where(function ($query) use ($item) {
+                        $query->whereNull('Lote') // registros sin lote
+                            ->orWhere(function ($q) use ($item) {
+                                $q->whereNotNull('Lote') // registros con lote
+                                    ->where('Lote', $item['Lote'])
+                                    ->where('FechaVencimiento', $item['FechaVencimiento'])
+                                    ->where('RegistroSanitario', $item['RegistroSanitario']);
+                            });
+                    })
                     ->first();
                 if (empty($bienFinan)) {
                     throw new \Exception("HGJ NO SE ENCONTRO EL BIEN FINANCIADO EN LA TABLA 'FacturacionBienesFinanciamientos'", 1);
