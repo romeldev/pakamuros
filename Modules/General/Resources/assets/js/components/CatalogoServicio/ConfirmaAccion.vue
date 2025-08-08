@@ -5,13 +5,16 @@
             <v-icon left v-if="icon">{{ icon }}</v-icon>
             {{ title }}
             <v-spacer></v-spacer>
+            <v-btn dark fab x-small color="error" @click="close()">
+                <v-icon >mdi-close</v-icon>
+            </v-btn>
         </v-card-title>
         <v-divider class="ma-0 mb-2"></v-divider>
         <v-card-text class="pt-3">
             <v-row>
                 <v-col cols="12">
                   <h4>Datos de usuario con autorización</h4>
-                  <v-card class="pa-4" elevation="2">
+                  <v-card elevation="2">
                     <v-card-text>
                       <p><strong>Nombres:</strong> {{ item.Nombres }}</p>
                       <p><strong>Apellidos:</strong> {{ item.ApellidoPaterno }} {{ item.ApellidoMaterno }}</p>
@@ -36,14 +39,15 @@
                 <!-- Campo para ingresar contraseña -->
                 <v-col cols="12" sm="12" md="12">
                     <v-text-field
-                        clearable
-                        dense outlined
-                        type="password"
-                        label="Contraseña"
-                        v-model="form.Password"
-                        hide-details="auto"
-                        :error="form.errors.has('Password')"
-                        :error-messages="form.errors.get('Password')"
+                      append-icon="mdi-lock"
+                      clearable
+                      dense outlined
+                      type="password"
+                      label="Contraseña"
+                      v-model="form.Password"
+                      hide-details="auto"
+                      :error="form.errors.has('Password')"
+                      :error-messages="form.errors.get('Password')"
                     ></v-text-field>
                 </v-col>  
             </v-row>
@@ -51,9 +55,6 @@
     
         <v-card-actions>
             <v-spacer />
-            <v-btn color="error" 
-              @click="close()"
-            >Cancelar</v-btn>
             <v-btn color="success" 
               @click="checkAutentication()"
               :loading="loading"
@@ -73,7 +74,7 @@ export default {
     return {
         icon: 'mdi-database-lock',
         title: 'Confirmación de autorización',
-        apiResource: '/common/catalogo-autorizacion',
+        apiResource: '/common/informacion-usuario',
         apiValidate: '/common/catalogo/validar-usuario',
         visible: false,
         loading: false,
@@ -99,12 +100,10 @@ export default {
       this.form.reset()
       this.visible = false
     },
-    open({ action, item = null }) {
+    open() {
       this.form.clear()
       this.form.reset()
       this.visible = true
-      this.form.IdCatalogoServicio = item
-      this.form.action = action
     },
     confirmar(e){
       if (e) {
@@ -121,7 +120,6 @@ export default {
             this.loading = true
             this.form.clear()
             
-            // const response = await axios.post(this.apiResource, this.form.data());
             const response = await axios.post(this.apiValidate, this.form.data());
 
             if (response.status === 200) {

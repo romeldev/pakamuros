@@ -344,16 +344,9 @@ export default {
             icon: 'mdi-needle',
             title: 'CATÁLOGO DE SERVICIO',
             apiResource: '/common/catalogo-servicios',
-            apiResource2: '/common/catalogo-autorizacion',
             dialog: false,
             saving: false,
             loading: false,
-            form2: new Form({
-                Comentario: null,
-                IdCatalogoServicio: null,
-                action: null,
-                idUserAutoriza: null,
-            }),
             form: new Form({
                 IdProducto: null,
                 Codigo: null,
@@ -378,6 +371,12 @@ export default {
                 Puntos: [],
                 IdTipoActividad: null,
                 CodigoHis: null,
+
+                //verificar
+                Comentario: null,
+                IdCatalogoServicio: null,
+                action: null,
+                IdUserAutoriza: null,
             }),
 
             action: null,
@@ -440,16 +439,13 @@ export default {
 
     methods: {
         confirmAction() {
-            this.$emit('confirmAction',{
-                action: this.action,
-                item: this.form.IdProducto,
-            })
+            this.$emit('confirmAction')
         },
         aceptarConfirmacion({comt = null, id = null}) {
-            this.form2.Comentario = comt
-            this.form2.idUserAutoriza = id
-            this.form2.IdCatalogoServicio = this.form.IdProducto
-            this.form2.action = this.action
+            this.form.Comentario = comt
+            this.form.IdUserAutoriza = id
+            this.form.IdCatalogoServicio = this.form.IdProducto
+            this.form.action = this.action
             this.onSubmit() // Ejecuta la acción real
         },
         setPrecioUnicio(e) {
@@ -555,9 +551,6 @@ export default {
                 const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.IdProducto}`
                 const {data} = await this.form.submit(method, url)
                 // return
-                //para guardar datos de las modificacines
-                const response = await axios.post(this.apiResource2, this.form2.data());
-
                 if( this.action== 'create'){
                     this.$toast('success', 'Producto registrado!')
                     this.$emit('submited', { action: this.action, item: data.data, index: this.itemIndex })

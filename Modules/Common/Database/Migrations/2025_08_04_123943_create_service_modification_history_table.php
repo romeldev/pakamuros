@@ -13,11 +13,6 @@ class CreateServiceModificationHistoryTable extends Migration
      */
     public function up()
     {
-        // Schema::create('service_modification_history', function (Blueprint $table) {
-        //     $table->id();
-
-        //     $table->timestamps();
-        // });
         Schema::connection('sigh')->create('LogAutorizaCatalogoServicio', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('IdUsuario');//Id del usuario que realiza el cambio
@@ -26,8 +21,7 @@ class CreateServiceModificationHistoryTable extends Migration
             $table->string('action');
             $table->timestamp('changed_at')->useCurrent(); //hora y fecha del cambio
             $table->text('Comentario')->nullable();
-
-            // $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
+            $table->json('Detalle')->nullable();
         });
     }
 

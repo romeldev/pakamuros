@@ -94,17 +94,15 @@ Route::prefix('common')->group(function() {
 
     Route::apiResource('catalogo-servicios', 'CatalogoServicioController')
         ->parameters(['catalogo-servicios' => 'catalogoServicio']);
-
+    // ruta para autorizacino de modificacin en catalogo servicios
+    Route::get('/informacion-usuario','CatalogoServicioController@getInformacionUserAutoriza');
+    Route::post('/catalogo/validar-usuario', 'CatalogoServicioController@validarUsuario');
+    
     Route::apiResource('parametros', 'ParametroController')
         ->parameters(['parametros' => 'parametro']);
     // UPS
     Route::apiResource('/ups','UpsDepartamentoHospitalController')
     ->parameters(['ups' => 'UpsDepartamentoHospital']);
-
-    // ruta para autorizacino de modificacin en catalogo servicios
-    Route::apiResource('/catalogo-autorizacion', 'AutorizaCatalogoServicioController')
-    ->parameters(['autoriza' => 'autoriza']);
-    Route::post('/catalogo/validar-usuario', 'AutorizaCatalogoServicioController@validarUsuario');
 
     Route::apiResource('/gestioncamas','GestionCamasController')
     ->parameters(['gestioncamas' => 'gestioncama']);

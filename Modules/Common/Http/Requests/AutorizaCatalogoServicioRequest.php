@@ -14,10 +14,18 @@ class AutorizaCatalogoServicioRequest extends FormRequest
     public function rules()
     {
         return [
-            'Comentario' => 'required|string|min:2|max:500',
+            'Comentario' => 'required|string|min:10|max:500',
             'Password' => 'required|string|max:100',
         ];
 
+    }
+    public function messages(): array
+    {
+        return [
+            'Comentario.required' => 'El motivo es obligatorio',
+            'Comentario.min' => 'El motivo debe tener al menos 10 caracteres',
+            'Password.required' => 'La contraseña es obligatoria',
+        ];
     }
 
     /**
