@@ -44,6 +44,7 @@
                         
                     </template>
                     <v-spacer></v-spacer>
+                    <Antecedentes :IdAtencion="atencion.IdAtencion" ref="Antecedentes" />
                     <HistorialAnato :IdAtencion="atencion.IdAtencion" :paciente="paciente" :Atencion="atencion" ref="HistorialAnato" />
                     <Historial :IdAtencion="atencion.IdAtencion" ref="Historial" />
                     <Laboratorio :IdAtencion="atencion.IdAtencion" ref="Laboratorio" />
@@ -118,6 +119,7 @@ import atencion from '../../../../../../Emergencia/Resources/assets/js/store/ate
 import Laboratorio from '../../../../../../Emergencia/Resources/assets/js/components/Panel/LaboratorioList.vue';
 import ImagenesPaciente from '@moduleImagenologia/components/ImagenesPaciente.vue'
 import HistorialAnato from '@moduleAnatoPato/components/Resultados/HistorialAnatomiaPatologica.vue'
+import Antecedentes from '../../components/Antecedentes/Antecedentes.vue'
 
 export default {
     components: {
@@ -126,7 +128,8 @@ export default {
         Historial,
         Laboratorio,
         ImagenesPaciente,
-        HistorialAnato
+        HistorialAnato,
+        Antecedentes
     },
     data() {
         return {
