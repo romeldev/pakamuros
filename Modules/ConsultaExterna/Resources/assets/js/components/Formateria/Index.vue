@@ -12,39 +12,6 @@
 
                 <v-spacer></v-spacer>
 
-                <v-btn color="info" rounded small
-                    @click="openFua()"
-                    v-if="atencion.IdFua"
-                >
-                    <v-icon left>mdi-grid</v-icon> FUA
-                </v-btn>
-
-                <v-menu offset-y v-if="atencion.IdFua">
-                    <template v-slot:activator="{ on, attrs }">
-                        <v-btn icon small v-bind="attrs" v-on="on"
-                            :loading="synchronizingFua"
-                            title="Sincronizar FUA"
-                            :disabled="!ateCeEditable"
-                        >
-                            <v-icon>mdi-update</v-icon>
-                        </v-btn>
-                    </template>
-                    <v-list dense class="py-0">
-                        <v-list-item @click="onSyncFua(atencion.IdFua, 'farmacia')">
-                            <v-icon small left class="pink--text">mdi-hospital-building</v-icon>
-                            <v-list-item-title class="pink--text">Farmacia</v-list-item-title>
-                        </v-list-item>
-                        <v-list-item @click="onSyncFua(atencion.IdFua, 'diagnosticos')">
-                            <v-icon small left class="primary--text">mdi-loupe</v-icon>
-                            <v-list-item-title class="primary--text">Diagnósticos</v-list-item-title>
-                        </v-list-item>
-                        <v-list-item @click="onSyncFua(atencion.IdFua, 'procedimientos')">
-                            <v-icon small left class="warning--text">mdi-tools</v-icon>
-                            <v-list-item-title class="warning--text">Procedimientos</v-list-item-title>
-                        </v-list-item>
-                    </v-list>
-                </v-menu>
-
             </v-card-title>
             <v-divider class="ma-0"></v-divider>
             <v-card-text>
@@ -147,8 +114,6 @@ export default {
             printing: false,
 
             openLevel: [],
-
-            synchronizingFua: false,
         }
     },
 
@@ -330,49 +295,6 @@ export default {
         ...mapActions({
             sendToPrintMany: "printer/sendToPrintMany",
         }),
-        async onSyncFua(IdFua, Context) {
-            try {
-                this.synchronizingFua = true
-                const params = { Context }
-                const { data } = await this.form.get(`/sis/fuas/${IdFua}/sync`, { params })
-
-
-                if (Context == 'farmacia') {
-                    if (data.success) {
-                        this.$toast('success', 'Medicamentos sincronizados correctamente')
-                    } else {
-                        this.$toast('error', 'Error al sincronizar medicamentos')
-                    }
-                }
-
-                if (Context == 'procedimientos') {
-                    if (data.success) {
-                        this.$toast('success', 'Procedimientos sincronizados correctamente')
-                    } else {
-                        this.$toast('error', 'Error al sincronizar procedimientos')
-                    }
-                }
-
-                if (Context == 'diagnosticos') {
-                    if (data.success) {
-                        this.$toast('success', 'Diagnósticos sincronizados correctamente')
-                    } else {
-                        this.$toast('error', 'Error al sincronizar diagnósticos')
-                    }
-                }
-
-            } catch (error) {
-                console.log(error)
-                this.$toast('error', error.message)
-            } finally {
-                this.loading = false
-                this.synchronizingFua = false
-            }
-        },
-
-        openFua() {
-            window.open(`/sis/fuas/${this.atencion.IdFua}/pdf`, '_blank')
-        },
 
         async onPrint() {
             if (this.validateForm() == false) return
