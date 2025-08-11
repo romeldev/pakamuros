@@ -2,6 +2,7 @@
 
 namespace Modules\ConsultaExterna\Http\Controllers;
 
+use App\Events\AdmisionRegistrada;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Auditoria;
 use App\SIGH\Models\Common\Paciente;
@@ -31,13 +32,13 @@ use Modules\Susalud\Services\AcreditacionService;
 class AdmisionController extends Controller
 {
 
-    public function store(AdmisionRequest $request, AcreditacionService $acreditacionService)
+    public function store(AdmisionRequest $request)
     {
 
         DB::connection('sigh')->beginTransaction();
         try {
             $admision = (new Admision())->saveAdmision($request);
-            $acreditacionService->registerFromAtencion($admision->IdAtencion, auth()->id());
+
 
             $cita = $admision->Cita->load('Atencion.Cuenta');
             CitaAsignadaJob::dispatch($cita->IdCita);
@@ -49,6 +50,8 @@ class AdmisionController extends Controller
                 Orden::storeInCita($admision->IdCuentaAtencion, $admision->IdRecetaV, $cita->IdEmpleadoPrueba, $cita->EsPrograma);
             }
 
+
+            event(new AdmisionRegistrada($admision->IdAtencion));
 
             return new AdmisionResource($admision);
         } catch (\Exception $e) {

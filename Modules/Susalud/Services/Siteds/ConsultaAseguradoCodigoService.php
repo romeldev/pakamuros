@@ -81,6 +81,8 @@ class ConsultaAseguradoCodigoService extends TransactionService
             'coIafa' => $this->getPayload('idReceptor'),
             'txPeticion' => $x12Request,
         ])->render();
+
+        // dd($view);
         return $view;
     }
 
@@ -89,7 +91,7 @@ class ConsultaAseguradoCodigoService extends TransactionService
         $xml = str_replace(['s:'], '', $body);
         $xml = simplexml_load_string($xml);
         $data = (array) $xml->Body->getConsultaAsegCodResponse ?? [];
-
+        // dd($data);
         return $data;
     }
 

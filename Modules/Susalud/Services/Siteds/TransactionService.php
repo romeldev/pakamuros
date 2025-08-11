@@ -3,6 +3,7 @@
 namespace Modules\Susalud\Services\Siteds;
 
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Log;
 use Modules\Susalud\Models\Transaccion;
 use Modules\Susalud\Services\CatalogoService;
 use Modules\Susalud\Services\HydrateService;
@@ -72,10 +73,13 @@ abstract class TransactionService
         // $url = 'http://pruebasigeps.sis.gob.pe/wsSIGEPS/wsAcreditacion/SitedsService.svc';
 
         $iafas = $this->catalogoService->getIafasByCodigo($this->getPayload('idReceptor'));
+
         if(!$iafas) {
             throw new \Exception("Iafas not found for code: " . $this->getPayload('idReceptor'));
         }
         $url = $iafas->DE_HOSTNAME;
+
+        // dd($url);
         return $url;
     }
 
@@ -106,6 +110,11 @@ abstract class TransactionService
 
     public function send(array $payload, bool $hydrate = false) : array
     {
+        // Log::info('Iniciando transacción', [
+        //     'txn_code' => $this->getTxnCodeRequest(),
+        //     'payload' => $payload,
+        // ]);
+
         $this->payload = $payload;
         $this->hydrate = $hydrate;
 
@@ -120,20 +129,40 @@ abstract class TransactionService
 
             $this->setAttemptAt(now());
 
+
+
+            
+
             $response = $this->fetch(
                 $this->getSoapEndpoint(),
                 $this->getSoapAction(),
                 $this->getXmlRequest()
             );
+
+
+            
     
-            // $response = $this->soapService->send(
-            //     $this->getSoapEndpoint(),
-            //     $this->getSoapAction(),
-            //     $this->getXmlRequest(),
-            // );
+            Log::info('📧 Transaction', [
+                'txn_code' => $this->getTxnCodeRequest(),
+                'endpoint' => $this->getSoapEndpoint(),
+                'action'   => $this->getSoapAction(),
+                'status'    => $response->status(),
+                'xml_sent'  => $this->getXmlRequest(),
+                'body'      => $response->body(),
+                'payload'   => $this->payload,
+            ]);
     
             if($response->failed()) {
-                throw new \RuntimeException("HTTP request failed: " . $response->status() . ' ' . $response->body());
+
+                // Log::error('❌ HTTP request failed', [
+                //     'txn_code' => $this->getTxnCodeRequest(),
+                //     'status'    => $response->status(),
+                //     'xml_sent'  => $this->getXmlRequest(),
+                //     'payload'   => $this->payload,
+                //     'body'      => $response->body(),
+                // ]);
+
+                throw new \RuntimeException("❌ HTTP request failed: " . $response->status() . ' ' . $response->body());
             }
     
             $xmlResponse = $response->body();
@@ -142,7 +171,15 @@ abstract class TransactionService
             $data = $this->extractDataResponse($this->getXmlResponse());
     
             if (count($data) === 0) {
-                throw new \RuntimeException("Invalid response format: " . $response->body());
+
+                // Log::warning('⚠️ Invalid response format', [
+                //     'txn_code' => $this->getTxnCodeRequest(),
+                //     'xml_sent'     => $this->getXmlRequest(),
+                //     'xml_received' => $xmlResponse,
+                //     'payload'      => $this->payload,
+                // ]);
+
+                throw new \RuntimeException("⚠️ Invalid response format: " . $response->body());
             }
     
             $coError = $data['coError'] ?? null;

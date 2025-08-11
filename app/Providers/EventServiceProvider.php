@@ -24,6 +24,11 @@ class EventServiceProvider extends ServiceProvider
         'App\Events\Laboratorio\NewOrdenEvent' => [
             'App\Listeners\Laboratorio\NewOrdenEventListener'
         ],
+
+        
+        \App\Events\AdmisionRegistrada::class => [
+            \Modules\Susalud\Listeners\RegistrarSolicitudAcreditacion::class
+        ]
     ];
 
     /**

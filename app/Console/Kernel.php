@@ -4,6 +4,7 @@ namespace App\Console;
 
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
+use Illuminate\Support\Facades\Artisan;
 
 class Kernel extends ConsoleKernel
 {
@@ -31,7 +32,18 @@ class Kernel extends ConsoleKernel
         //    $schedule->call('App\Http\Controllers\Oxigeno\PrescripcionController@calcConsumoDiario')->cron('0 8 * * *');
 
         // $schedule->command('sis:consultar-paquetes')->everyMinute();
-        $schedule->command('sis:consultar-paquetes')->everyTwoMinutes();
+        // $schedule->command('sis:consultar-paquetes')->everyTwoMinutes();
+
+
+        // dd(now()->toDateTimeString());
+
+        $schedule->call(function () {
+            Artisan::call('susalud:registrar-acreditaciones');
+            Artisan::call('susalud:autorizar-acreditaciones');
+        })
+        ->daily('00:00')
+        ->name('registrar-autoriza-acreditaciones')
+        ->withoutOverlapping();
     }
 
     /**

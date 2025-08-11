@@ -30,6 +30,10 @@ class AcreditacionController extends Controller
                 'Aseguradora',
                 'TipoDocumento',
             ])
+           
+            ->when($request->buscarPor == 'id' && $request->buscarTexto, function ($query) use ($request) {
+                return $query->where('ID', $request->buscarTexto);
+            })
             ->when($request->buscarPor == 'documento' && $request->buscarTexto, function ($query) use ($request) {
                 return $query->where('NRO_DOCUMENTO', $request->buscarTexto);
             })

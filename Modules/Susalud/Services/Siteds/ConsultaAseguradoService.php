@@ -82,6 +82,8 @@ class ConsultaAseguradoService extends TransactionService
             'coIafa' => $this->getPayload('idReceptor'),
             'txPeticion' => $x12Request,
         ])->render();
+
+        // dd($view);
         return $view;
     }
 

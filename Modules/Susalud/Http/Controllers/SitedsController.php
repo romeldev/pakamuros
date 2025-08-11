@@ -42,6 +42,7 @@ class SitedsController extends Controller
 
     public function consultaAseguradoCodigo(ConsultaAseguradoCodigoRequest $request, ConsultaAseguradoCodigoService $service)
     {
+        // dd('ConsultaAseguradoCodigoController', $request->toArray());
         $data = $service->send($request->toArray(), true);
         return response()->json(['data' => $data]);
     }

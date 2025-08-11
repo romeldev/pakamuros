@@ -965,19 +965,19 @@ export default {
     },
 
     mounted() {
-        this.open({
-            action: 'create',
-            item: {
-                "IdCita": null,
-                "IdProgramacion": 81121,
-                "Fecha": "2025-07-21",
-                "HoraInicio": "08:00",
-                "HoraFin": "08:15",
-                "IdMedico": 174,
-                "IdServicio": 169,
-                "IdEspecialidad": 5
-            }
-        })
+        // this.open({
+        //     action: 'create',
+        //     item: {
+        //         "IdCita": null,
+        //         "IdProgramacion": 81121,
+        //         "Fecha": "2025-07-21",
+        //         "HoraInicio": "08:00",
+        //         "HoraFin": "08:15",
+        //         "IdMedico": 174,
+        //         "IdServicio": 169,
+        //         "IdEspecialidad": 5
+        //     }
+        // })
     },
 
     computed: {

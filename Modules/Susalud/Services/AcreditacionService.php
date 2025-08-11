@@ -4,6 +4,7 @@ namespace Modules\Susalud\Services;
 
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Paciente;
+use App\SIGH\Models\Maestra\TipoServicio;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Log;
 use Modules\Susalud\Models\Acreditacion;
@@ -211,20 +212,23 @@ class AcreditacionService
         }
 
         if(!$paciente->DocIdentidad->CodigoSuSalud) {
-            throw new \Exception("El IdDocIdentidad ({$paciente->IdDocIdentidad}) del paciente no tiene un código válido en SUSALUD");
+            Log::error("El DocIdentidad ({$paciente->IdDocIdentidad}) del Paciente ({$paciente->IdPaciente}) no tiene configurado el TipoDocumento SUSALUD");
+            return null;
+        // throw new \Exception("El IdDocIdentidad ({$paciente->IdDocIdentidad}) del paciente no tiene un código válido en SUSALUD");
         }
 
         // verificar si ya existe una "solicitud de acreditacion" en la ASEGURADORA para el PACIENTE en la FECHA DE ATENCION
         $exists = $this->dailyRequestAcreditacion($coAseguradora, $fechaAtencion, $idPaciente);
         if ($exists) {
             Log::info("Ya existe una acreditación para el paciente ID: {$idPaciente} en la fecha {$fechaAtencion->toDateString()} con aseguradora {$coAseguradora}");
-            return null;
+            return $exists;
         }
 
         return $this->registerRequest(
             $coAseguradora,
             $fechaAtencion,
-            $paciente->IdDocIdentidad,
+            // $paciente->IdDocIdentidad,
+            $paciente->DocIdentidad->CodigoSuSalud,
             $paciente->NroDocumento,
             $paciente->ApellidoPaterno,
             $paciente->ApellidoMaterno,
@@ -235,17 +239,41 @@ class AcreditacionService
         );
     }
 
-    public function registerFromAtencion(int $idAtencion, ?int $idRegistrador = null, ?int $prioridad = null): ?Acreditacion
+    public function registerFromAtencion($atencion, $fechaAtencion = null, ?int $idRegistrador = null, ?int $prioridad = null): ?Acreditacion
     {
-        $atencion = Atencion::where('IdAtencion', $idAtencion)->first();
-
-        if ($atencion === null) {
-            throw new \Exception("Atencion no encontrada con ID: {$idAtencion}");
+        if (!$atencion instanceof Atencion) {
+            $atencion = Atencion::find($atencion);
+            if (!$atencion) {
+                throw new \Exception("Atencion no encontrada con ID: {$atencion}");
+            }
         }
 
-        $coAseguradora = $atencion->tipoFinanciamiento->CodigoIafas ?? null;
+
+        // no se puede una solicitud de acreditacion para fechas pasadas
+        $now = Carbon::now();
+
+        if(!$fechaAtencion) {
+            if( $atencion->IdTipoServicio == TipoServicio::CONSULTA_EXTERNA) {
+                $fechaAtencion = $atencion->FechaIngreso;
+            }else {
+                $fechaAtencion = now();
+            }
+        }else {
+            if(!$fechaAtencion instanceof Carbon) {
+                $fechaAtencion = Carbon::createFromFormat('Y-m-d', $fechaAtencion);
+            }else {
+                $fechaAtencion = $fechaAtencion->copy();
+            }
+        }
+
+        if ($fechaAtencion->toDateString() < $now->toDateString()) {
+            Log::warning("No se puede registrar una solicitud de acreditación para la fecha ({$fechaAtencion->toDateString()}) de atención ({$atencion->IdAtencion}) que es anterior a hoy ({$now->toDateString()})");
+            return null;
+        }
+
+        $coAseguradora = $atencion->TipoFinanciamiento->CodigoIafas ?? null;
         if (!$coAseguradora) {
-            Log::warning("No se registro la acreditacion para la atencion {$idAtencion}, porque no se pudo determinar el coIafas");
+            Log::warning("El TipoFinanciamiento ({$atencion->IdTipoFinanciamiento}) de la Atencion ({$atencion->IdAtencion}) no registra acreditacion");
             return null;
         }
 
@@ -264,36 +292,17 @@ class AcreditacionService
                     break;
                 default:
                     $prioridad = null;
+                    break;
             }
         }
 
         $acreditacion = $this->registerFromPaciente(
             $coAseguradora,
-            $atencion->FechaIngreso,
+            $fechaAtencion,
             $atencion->IdPaciente,
             $idRegistrador,
             $prioridad
         );
-
-        // if($atencion->FechaIngreso->isToday()) {
-        //     $result = $this->autorizacionService->generate(
-        //         $acreditacion->CO_ASEGURADORA,
-        //         $acreditacion->ID_TIPO_DOCUMENTO,
-        //         $acreditacion->NRO_DOCUMENTO
-        //     );
-
-        //     if ($result['status']) {
-        //         $acreditacion = $this->registerResponse(
-        //             $acreditacion,
-        //             $result['resAuth'],
-        //             $result['reqSol']
-        //         );
-        //     } else {
-        //         $acreditacion->ESTADO = Acreditacion::ESTADO_ERROR;
-        //         $acreditacion->ESTADO_MESSAGE = $result['error'];
-        //         $acreditacion->save();
-        //     }
-        // }
 
         return $acreditacion;
     }
@@ -324,13 +333,40 @@ class AcreditacionService
         $acreditacion->delete();
     }
 
-    public function generateAutorizacion(Acreditacion $acreditacion): Acreditacion
+    public function generateAutorizacion($acreditacion): Acreditacion
     {
+        if (!$acreditacion instanceof Acreditacion) {
+            $acreditacion = Acreditacion::find($acreditacion);
+            if (!$acreditacion) {
+                throw new \Exception("Acreditación no encontrada con ID: {$acreditacion}");
+            }
+        }
+
+        // Verificar si la fecha de atención es igual a hoy
+        $now = Carbon::now();
+        // $now = Carbon::createFromFormat('Y-m-d', '2025-07-31'); // TODO: testing purpose
+        $fechaAtencion = $acreditacion->FECHA_ATENCION;
+        if (!$fechaAtencion->isSameDay($now)) {
+            Log::info("La fecha de atención ({$fechaAtencion->toDateString()}) de la Acreditación ({$acreditacion->ID}) no es igual a hoy ({$now->toDateString()}).");
+            return $acreditacion;
+        }
+
+        // Verificar si la acreditacion no tiene codigo de autorización
+        if ($acreditacion->NRO_AUTORIZACION) {
+            Log::info("La acreditación ({$acreditacion->ID}) ya tiene código de autorización: {$acreditacion->NRO_AUTORIZACION}");
+            return $acreditacion;
+        }
+
+
+        $startTime = microtime(true); // ⏱️ Inicio
+
         $data = $this->autorizacionService->generate(
             $acreditacion->CO_ASEGURADORA,
             $acreditacion->ID_TIPO_DOCUMENTO,
             $acreditacion->NRO_DOCUMENTO
         );
+
+        
 
         if ($data['status']) {
             $acreditacion = $this->registerResponse(
@@ -344,6 +380,18 @@ class AcreditacionService
                 $data['error']
             );
         }
+
+
+
+        $endTime = microtime(true); // ⏱️ Fin
+        $duration = round($endTime - $startTime, 3); //
+
+        Log::info('⏱️ Tiempo Autorizacion', [
+            'id' => $acreditacion->ID,
+            'duration' => $duration, // ⏱️ Tiempo total
+            'estado' => $acreditacion->ESTADO ?? null,
+            'mensaje' => $acreditacion->ESTADO_MENSAJE ?? null,
+        ]);
 
         return $acreditacion;
     }

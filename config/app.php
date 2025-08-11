@@ -6,6 +6,9 @@ return [
     'consulta_sis_with_bridge' => env('CONSULTA_SIS_WITH_BRIDGE', false),
 
 
+    'fake_now' => env('APP_FAKE_NOW', null),
+
+
     /*
     |--------------------------------------------------------------------------
     | Application Name

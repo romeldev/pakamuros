@@ -102,6 +102,11 @@
                 </template>
                 <template v-slot:[`item.estado`]="{ item }" >
                     <AcreditacionEstado :text="item.estado" :title="item.estadoMensaje" />
+
+                    <span v-if="item.estado === 'ERROR'" class="text-error">
+                        {{ item.estadoMensaje ? item.estadoMensaje.slice(0, 7) : '' }}
+                    </span>
+
                 </template>
 
                 <template v-slot:[`item.idTransaction`]="{ item }" >
@@ -222,6 +227,7 @@ export default {
             filtros: [
                 { text: 'Documento', value: 'documento' },
                 { text: 'Apellidos', value: 'apellidos' },
+                { text: 'Identificador', value: 'id' },
             ],
 
             sending: [],

@@ -21,6 +21,15 @@ use Jenssegers\Agent\Agent;
 
 
 
+if (!function_exists('fakeNow')) {
+    function fakeNow(string $strNow): Carbon
+    {
+        $fakeNow = Carbon::parse($strNow);
+        Carbon::setTestNow($fakeNow);
+        return $fakeNow;
+    }
+}
+
 if (!function_exists('CollectorRegistry')) {
     function collectorRegistry(): \Prometheus\CollectorRegistry
     {

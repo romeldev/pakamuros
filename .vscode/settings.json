@@ -33,5 +33,7 @@
     "cSpell.words": [
         "Interconsulta"
     ],
-    "nuxt.isNuxtApp": false
+    "nuxt.isNuxtApp": false,
+    "dbMcp.provider": "sqlserver",
+    "dbMcp.connectionString": "mssql://sgh_web:Galenhos_1@172.16.100.90:1433/SIGH"
 }

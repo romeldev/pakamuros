@@ -6,7 +6,7 @@ use App\Services\ToolkitService;
 
 class X12Service
 {
-    protected string $basePath = '/api/susalud/x12';
+    protected string $basePath = '/api/susalud/x12/v2';
 
     protected ToolkitService $toolkitService;
 

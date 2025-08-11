@@ -70,8 +70,10 @@ class TareaProgramadaController extends Controller
     {
         $root = scandir(app_path('Console/Commands'));
         $modules = Module::getByStatus(1);
+
         foreach ($modules as $key => $module) {
             $base_path = module_path($module->getName(), 'Console/Commands');
+            // $base_path = module_path($module->getName(), 'Console');
             if (!is_dir($base_path)) continue;
             $root = array_merge($root, scandir($base_path));
         }
