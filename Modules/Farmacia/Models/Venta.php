@@ -159,6 +159,7 @@ class Venta extends ModelSIGH
             $this->movTipo = $request->MovTipo;
         }
         $this->save();
+        $this->Receta->saveDatosAdicionales($request); // receta especial
         return $this;
     }
 

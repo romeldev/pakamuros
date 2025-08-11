@@ -126,7 +126,7 @@
                                 <v-list-item-title class="primary--text">Prescripción</v-list-item-title>
                             </v-list-item>
 
-                            <v-list-item @click="clickCrud({action:'delete', item, index })" v-if="!readMode && !item.EsRecetaEspecial" :disabled="item.IdEstado!=1">
+                            <v-list-item @click="clickCrud({action:'delete', item, index })" v-if="!readMode /*&& !item.EsRecetaEspecial*/" :disabled="item.IdEstado!=1">
                                 <v-icon class="error--text" small left>mdi-delete</v-icon>
                                 <v-list-item-title class="error--text">Eliminar</v-list-item-title>
                             </v-list-item>

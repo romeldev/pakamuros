@@ -71,6 +71,13 @@ class VentaStoreRequest extends FormRequest
             'Detalles.*.Cantidad'       => 'required|numeric|gt:0',
             'Detalles.*.Precio'         => 'required|numeric|gt:0',
             'Detalles.*.Total'          => 'required|numeric|gt:0',
+
+            // receta especial
+            'Recibe.IdTipoDocumento'  => 'required_if:IdTipoRecetaAtencion,5',
+            'Recibe.NroDocumento'     => 'required_if:IdTipoRecetaAtencion,5',
+            'Recibe.ApellidosNombre'  => 'required_if:IdTipoRecetaAtencion,5',
+            'Recibe.Direccion'        => 'required_if:IdTipoRecetaAtencion,5',
+
         ];
     }
 
@@ -163,6 +170,10 @@ class VentaStoreRequest extends FormRequest
             'FuaCodigoPrestacion.required' => 'No tiene FuaCodigoPrestacion',
             'FechaHoraPrescribe.before_or_equal' => 'La fecha de prescripción no puede ser mayor a la fecha actual',
             'IdServicioPaciente.required' => 'Servicio de paciente es requerido',
+            'Recibe.IdTipoDocumento.required_if' => 'Tipo documento es obligatorio',
+            'Recibe.NroDocumento.required_if' => 'Número de documento es obligatorio',
+            'Recibe.ApellidosNombre.required_if' => 'Apellidos y nombre es obligatorio',
+            'Recibe.Direccion.required_if' => 'Dirección es obligatorio',
         ];
     }
 }

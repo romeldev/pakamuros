@@ -36,6 +36,7 @@ class RecetaFarmGlobResource extends JsonResource
             'PuntoCarga' => $this->PuntoCarga->Descripcion,
             'Servicio' => $this->Servicio->Nombre,
             'esRecetaDosisUnitaria' => $this->IdTipoRecetaAtencion === Receta::RECETA_DOSIS_UNITARIA,
+            'IdTipoRecetaAtencion' => $this->IdTipoRecetaAtencion,
             'Atencion' => [
                 'IdPaciente' => $this->Atencion->IdPaciente,
                 'Paciente' => $this->Atencion->paciente->ApellidosNombres,

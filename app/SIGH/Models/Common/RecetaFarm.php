@@ -44,6 +44,11 @@ class RecetaFarm extends Receta
         return $this->hasMany(RecetaDetalleItem::class, 'idReceta', 'idReceta');
     }
 
+    public function datosAdicionales()
+    {
+        return $this->hasOne(RecetaDatosAdicionales::class, 'IdReceta', 'idReceta')->withDefault();
+    }
+
     public function items()
     {
         return $this->belongsToMany(CatalogoBienInsumo::class, 'RecetaDetalle', 'idReceta', 'idItem', 'idReceta', 'IdProducto')
@@ -186,9 +191,9 @@ class RecetaFarm extends Receta
             foreach ($controlados as $medicamento) {
                 $generador = RecetaEspecialCorrelativo::correlativo();
                 $newReceta = new RecetaFarm();
+                $request->IdTipoRecetaAtencion = Receta::RECETA_ESPECIAL;
                 $newReceta->fillReceta($request);
                 $newReceta->RecetaEspecialCorrelativo = $generador->Serie.'-'.$generador->Correlativo;
-                $newReceta->IdTipoRecetaAtencion = Receta::RECETA_ESPECIAL;
                 $newReceta->save();
                 RecetaEspecialCorrelativo::first()->update(['Correlativo' => $generador->Correlativo ]);
 
@@ -220,7 +225,7 @@ class RecetaFarm extends Receta
             $this->IdUsuarioCrea = userId();
             $this->IdTipoRecetaAtencion = $request->IdTipoRecetaAtencion ?? Receta::RECETA_UNICA_ESTANDARIZADA;
 
-            $diasVigencia = $this->Servicio->VigenciaReceta ?? 1;
+            $diasVigencia = $this->EsRecetaEspecial ? 3 : $this->Servicio->VigenciaReceta ?? 1;
             $this->fechaVigencia = $this->FechaReceta->copy()->addDays($diasVigencia)->format('Y-m-d');
         }
     }
@@ -337,5 +342,16 @@ class RecetaFarm extends Receta
         $receta->detalles()->update($data);
         //$receta->detalles()->update(['CantidadDespachada' => 0]);
         return $receta;
+    }
+
+    public function saveDatosAdicionales($request){
+        if ($this->EsRecetaEspecial) {
+            $recibe = $request->Recibe;
+            $this->DatosAdicionales->IdTipoDocumento = $recibe['IdTipoDocumento'];
+            $this->DatosAdicionales->NroDocumento = $recibe['NroDocumento'];
+            $this->DatosAdicionales->ApellidosNombre = $recibe['ApellidosNombre'];
+            $this->DatosAdicionales->Direccion = $recibe['Direccion'];
+            $this->DatosAdicionales->save();
+        }
     }
 }

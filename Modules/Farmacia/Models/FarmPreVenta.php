@@ -227,6 +227,7 @@ class FarmPreVenta extends ModelSIGH
         $this->IdReceta = $request->IdReceta;
 
         $this->save();
+        $this->RecetaFarm->saveDatosAdicionales($request); //receta especial
         auditSIGH($this, $action);
         return $this;
     }
