@@ -74,7 +74,7 @@ export default {
         },
 
         async firmar() {
-            await this.generarHojaHis()
+            // await this.generarHojaHis()
             const originUrl = window.location.origin
             const config = {
                 onSignature: true, // Abre el formulario y se ejecuta la firma directamente
