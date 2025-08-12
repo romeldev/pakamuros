@@ -134,8 +134,7 @@ trait FuaBuilder
 
         // Datos de la atencion
         $this->FechaAtencion = $this->Atencion->FechaHoraIngreso->format('Y-m-d\TH:i');
-        //$this->CodigoUps = $this->calCodigoUps();    -- se quito por no obligatoriedad
-        $this->CodigoUps = null;        
+        $this->CodigoUps = $this->calCodigoUps();            
         $this->CodigoAutorizacion = null;
         $this->NroFuaVincular = null;
         // Concepto Prestacional
