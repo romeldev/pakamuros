@@ -2,6 +2,7 @@
 
 namespace Modules\Emergencia\Http\Controllers;
 
+use App\SIGH\Models\Common\Auditoria;
 use App\Events\AdmisionRegistrada;
 use App\Events\GenericEvent;
 use App\Services\Jasper;
@@ -110,6 +111,7 @@ class AdmisionController extends Controller
                 'MedicoRecibe' => $estancia->MedicoRecibe->Empleado->ApellidosNombres,
             ];
             GenericEvent::dispatch('auth', 'emergencia-nueva-admision', $payload);
+            Auditoria::Agregar( auth()->id(), Auditoria::AGREGAR, $atencion->IdAtencion, 'Atenciones', deviceName(), collect($atencion->load('AtencionDiagnosticosIngreso')->toArray())->except(['paciente'])->toArray() );
             event(new AdmisionRegistrada($atencion->IdAtencion));
 
             // return new AtencionResource($atencion);
@@ -128,6 +130,7 @@ class AdmisionController extends Controller
             $atencion->saveData($request);
             // $atencion->updateData($request);
             // return new AtencionResource($atencion);
+            Auditoria::Agregar( auth()->id(), Auditoria::MODIFICAR, $atencion->IdAtencion, 'Atenciones', deviceName(), collect($atencion->load('AtencionDiagnosticosIngreso')->toArray())->except(['paciente'])->toArray());
             DB::connection('sigh')->commit();
             return new AtencionResource($atencion);
         } catch (\Exception $e) {

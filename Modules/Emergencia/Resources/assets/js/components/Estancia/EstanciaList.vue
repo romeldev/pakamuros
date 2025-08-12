@@ -26,7 +26,8 @@
                     {{ item.FechaRegistro? $moment(item.FechaRegistro).format('DD/MM/YYYY HH:mm'): ''}}
                 </template>
                 <template v-slot:[`item.Cama`]="{ item }" >
-                    {{ item.Cama?.Codigo }}
+                    <v-icon v-if="!item.Cama?.Codigo" size="20">mdi-train-car-flatbed</v-icon>
+                    <span v-else>{{ item.Cama?.Codigo }}</span>
                 </template>
                 <template v-slot:[`item.Recibido`]="{ item }" >
                     <v-icon small color="green" v-if="item.Recibido" :title="item.FechaHoraOcupacion? $moment(item.FechaHoraOcupacion).format('DD/MM/YYYY HH:mm'): null">mdi-check-bold</v-icon>
@@ -82,9 +83,10 @@ export default {
                 { text: 'N°', value: 'Secuencia', align: 'center' },
                 { text: 'Fecha', value: 'FechaRegistro', align: 'center' },
                 { text: 'Médico Envía', value: 'MedicoEnvia' },
-                { text: 'Servicio', value: 'Servicio' },
-                { text: 'Cama', value: 'Cama', align: 'center' },
+                { text: 'Servicio Envia', value: 'ServicioEnvia' },
                 { text: 'Médico Recibe', value: 'MedicoRecibe' },
+                { text: 'Servicio Recibe', value: 'Servicio' },
+                { text: 'Cama', value: 'Cama', align: 'center' },
                 { text: 'Recibido', value: 'Recibido', align: 'center' },
                 { text: 'Acciones', value: 'actions', width: 100, align: 'center' },
             ],

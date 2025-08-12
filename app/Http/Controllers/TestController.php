@@ -2,17 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use Modules\Firma\Http\Controllers\FirmaController;
 use App\Services\ToolkitService;
 
 class TestController extends Controller
 {
-    protected ToolkitService $toolkit;
-
-    public function __construct(ToolkitService $toolkit)
-    {
-        $this->toolkit = $toolkit;
-    }
-
     public function index()
     {
 

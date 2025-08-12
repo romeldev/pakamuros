@@ -522,14 +522,17 @@ class AtencionAdmin extends Atencion {
             $this->EstanciaInicial->FechaOcupacion = $this->FechaIngreso;
             $this->EstanciaInicial->HoraOcupacion = $this->HoraIngreso;
         }else {
-            $this->EstanciaInicial->IdMedicoRecibe = null;
-            $this->EstanciaInicial->Recibido = false;
+            if(!$this->EstanciaInicial->IdEstanciaHospitalaria){
+                $this->EstanciaInicial->IdMedicoRecibe = null;
+                $this->EstanciaInicial->Recibido = false;
+            }
+            
         }
 
         $esTopico = $this->ServicioIngreso->EsTopico;
         if($esTopico) {
             $this->EstanciaInicial->Recibido = true;
-            $this->EstanciaInicial->FechaHoraOcupacion = now();
+            $this->EstanciaInicial->FechaHoraOcupacion = isset($this->EstanciaInicial->IdEstanciaHospitalaria) ? $this->EstanciaInicial->FechaHoraOcupacion :  now();
             $this->EstanciaInicial->IdMedicoRecibe = $this->IdMedicoIngreso;
         }
 

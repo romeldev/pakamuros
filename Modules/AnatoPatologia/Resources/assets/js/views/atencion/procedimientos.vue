@@ -34,9 +34,9 @@ export default {
 
     computed: {
         ...mapState({
-            atencion: (state) => state.externa.atencion.atencion,           
-            diagnosticos: (state) => state.externa.atencion.diagnosticos,
-            procedimientos: (state) => state.externa.atencion.procedimientos,
+            atencion: (state) => state.anatopatologia.atencion.atencion,           
+            diagnosticos: (state) => state.anatopatologia.atencion.diagnosticos,
+            procedimientos: (state) => state.anatopatologia.atencion.procedimientos,
             atencionFechaExacta: (state) => state.system.config.AtencionCeFechaExacta=='1',
             
         }),
