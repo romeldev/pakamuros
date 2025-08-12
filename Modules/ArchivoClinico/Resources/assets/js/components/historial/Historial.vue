@@ -1,9 +1,13 @@
 <template>
-  <v-dialog v-model="dialog" persistent max-width="900">
-    <v-card class="mx-auto">
-      <v-toolbar>
+  <v-dialog v-model="dialog" persistent max-width="920">
+    <v-card
+      class="mt-2"
+      style="max-height: 80vh; display: flex; flex-direction: column;"
+    >
+      <!-- Header -->
+      <v-card-title class="pt-4">
         <v-icon left class="mr-2">{{ icon }}</v-icon>
-        <v-toolbar-title class="mr-4">{{ title }}</v-toolbar-title>
+        {{ title }}
 
         <v-text-field
           v-model="search"
@@ -36,44 +40,61 @@
           style="max-width: 180px;"
         ></v-text-field>
 
-         <v-btn
-            icon
-            color="indigo"
-          >
-            <v-icon>mdi-magnify</v-icon>
-          </v-btn>
-
+        <v-btn icon color="indigo">
+          <v-icon>mdi-magnify</v-icon>
+        </v-btn>
 
         <v-spacer></v-spacer>
         <v-btn icon @click="close()">
           <v-icon>mdi-close</v-icon>
         </v-btn>
-      </v-toolbar>
+      </v-card-title>
 
-      <v-card-text class="p-0"><!-- #00ACC1 #1976D2 -->
-        <v-tabs
-          dark
-          background-color="#1976D2" 
-          show-arrows
+      <v-tabs
+        dark
+        background-color="#1976D2"
+        show-arrows
+        v-model="tab"
+      >
+        <v-tabs-slider color="teal lighten-3"></v-tabs-slider>
+        <v-tab
+          v-for="(tab, key) in tabs"
+          :key="key"
+          :href="`#${tab.value}`"
         >
-          <v-tabs-slider color="teal lighten-3"></v-tabs-slider>
+          {{ tab.text }}
+        </v-tab>
+      </v-tabs>
 
-          <v-tab
-            v-for="tab in tabs"
-            :key="tab.value"
-            :href="`#${tab.value}`"
-          >
-            {{ tab.text }}
-          </v-tab>
-        </v-tabs>
-        <!-- Aquí va el contenido principal -->
-        <div class="text-h2 pa-12"></div>
+      <v-card-text style="flex: 1; overflow-y: auto; padding: 0;">
+        <v-tabs-items v-model="tab">
+          <v-tab-item value="antecedente">
+
+          </v-tab-item>
+          <v-tab-item value="diagnostico">
+            <Diagnostico />
+          </v-tab-item>
+          <v-tab-item value="laboratorio">
+            <Laboratorio />
+          </v-tab-item>
+          <v-tab-item value="anamnesis"></v-tab-item>
+          
+        </v-tabs-items>
       </v-card-text>
     </v-card>
-  </v-dialog>
+</v-dialog>
+
 </template>
 <script>
+import Diagnostico from './Diagnostico.vue';
+import Laboratorio from './Laboratorio.vue';
+
   export default {
+
+    components:{
+      Diagnostico,
+      Laboratorio
+    },
 
     data() {
       return {
@@ -82,14 +103,15 @@
         dialog: false,
         search: null,
         date: null,
+        tab: 'diagnostico',
 
         tabs: [
-          { text: 'Antecedentes', value: 'antecedentes' },
-          { text: 'Diagnósticos', value: 'diagnosticos' },
+          { text: 'Antecedentes', value: 'antecedente' },
+          { text: 'Diagnósticos', value: 'diagnostico' },
           { text: 'Laboratorio', value: 'laboratorio' },
           { text: 'Imágenes', value: 'imagenes' },
           { text: 'Anatomía Patológica', value: 'anatomia-patologica' },
-          { text: 'Procedimientos', value: 'procedimientos' },
+          { text: 'Procedimientos', value: 'procedimiento' },
         ],
       };
     },
