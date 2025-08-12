@@ -40,7 +40,9 @@ class Repo extends ModelBase {
     {
         $medicos = Medico::query()
         ->with([
-            'Empleado',
+            'Empleado' => function($query) {
+                $query->select('IdEmpleado', 'ApellidoPaterno', 'ApellidoMaterno', 'Nombres', 'esActivo');
+            },
             'Especialidades.Servicios',
             'Servicios',
         ])
