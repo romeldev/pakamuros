@@ -46,7 +46,10 @@
 
 @endphp
     <div class="row">
+    <!--div><p style="font-size: 8px">Los medicamentos deben consignar obligatoriamente su Denominación Común Internacional (DCI), Constituye una infracción sancionable con una amonestación o una multa de hasta
+dos (2)(UIT), Según Art.6° del D.S. N° 019-2001-SA. (Establecen disposiciones para el acceso a la información sobre precios y denominación común de medicamentos).</p></div-->
         <div class="col-xs-7">
+            <!--img src="{{ imgInline('img/rotulo.png') }}" alt="no-dx" style="float: left; max-height: 700px; margin-right: 15px;"-->
             <div class="panel panel-default">
                 <div class="panel-body">
                     <div class="row">
@@ -109,7 +112,7 @@
                                         <td class="th-center">N°</td>
                                         <td class="th-center">DX</td>
                                         <td class="th-center">CÓDIGO</td>
-                                        <td class="th-center">DESCRIPCIÓN</td>
+                                        <td class="th-center">NOMBRE DEL MEDICAMENTO EN DENOMINACIÓN COMÚN INTERNACIONAL</td>
                                         {{-- <td class="th-center">MEDICAMENTO O DISPOSITIVO MEDICO</td> --}}
                                         <td class="th-center">CONCENTRACIÓN</td>
                                         <td class="th-center">FF</td>
@@ -163,14 +166,16 @@
                         </div>
                         <div class="col-xs-4 text-bold text-center">
                             <hr class="sign-line">
-                            Responsable de Farmacia
+                            Químico Farmacéutico
                             {{-- <span class="firma">
                                 Responsable de Farmacia
                             </span> --}}
                         </div>
                         <div class="col-xs-4 text-bold text-center">
                             <hr class="sign-line">
-                            Firma del Padre o Apoderado
+                            Recibí Conforme<br>
+                            DNI:............................<br>
+                            CEL:............................<br>
                             {{-- <span class="firma">
                                 Firma del Padre o Apoderado
                             </span> --}}
@@ -181,6 +186,24 @@
                         <div class="col-xs-6">Fecha de Atencion: {{$receta->FechaReceta->format('d/m/Y')}}</div>
                         <div class="col-xs-6 text-right">Valida Hasta: {{$receta->fechaVigencia->format('d/m/Y')}}</div>
                     </div>
+                    <!--div class="row mt-12">
+                        <div class="col-xs-6"><strong>Leyenda (tabletas)</strong><br>
+                            <ul>
+                                <li>Morfina sulfato 30 mg acción corta</li>
+                                <li>Morfina sulfato 30 mg acción prolongada</li>
+                                <li>Fenobarbital 100 mg</li>
+                                <li>Oxicodona clorhidrato 5 mg acción corta</li>
+                            </ul>
+                        </div>
+                        <div class="col-xs-6"><strong>Leyenda (ampollas)</strong><br>
+                            <ul>
+                                <li>Petidina clorhidrato 100 mg/2 mL</li>
+                                <li>Morfina clorhidrato 10 mg/mL</li>
+                                <li>Fentanilo citrato 0.005mg/mL x 10 mL</li>
+                                <li>Fenobarbital sódico 100 mg/mL</li>
+                            </ul>
+                        </div>
+                    </div-->
                 </div>
             </div>
         </div>
@@ -223,12 +246,23 @@
                     </div>
                     <div class="row mt-20">
                         <div class="col-xs-12">
-                            <span class="text-bold">Medicamentos: </span>
-                            <ol style="padding-left: 14px;">
-                                @foreach ($receta->Detalles->where('Item.TipoProducto', 0) as $key => $detalle)
-                                    <li>{{ $detalle->Indicacion }}</li>
-                                @endforeach
-                            </ol>
+                            <table class="table table-condensed table-bordered" style="margin-bottom: 5px;">
+                                <thead>
+                                    <tr style="background: #2B547D; color: white">
+                                        <td class="th-center">Posología</td>
+                                        <td class="th-center">Vía de Administración</td>
+                                        <td class="th-center">Duración del Tratamiento</td>                                        
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach ($receta->Detalles->where('Item.TipoProducto', 0) as $key => $detalle)
+                                        <tr class="text-center">
+                                            <td>{{ $detalle->observaciones }}</td>
+                                            <td>{{$detalle->Via->Descripcion }}</td>
+                                            <td>{{ $detalle->DuracionTratamiento }}</td>
+                                    @endforeach
+                                </tbody>
+                            </table>
                         </div>
                     </div>
                     
@@ -245,6 +279,25 @@
                     <div class="row mt-20">
                         <div class="col-xs-6">Fecha indicada: {{$receta->FechaReceta->format('d/m/Y')}}</div>
                         <div class="col-xs-6 text-right">Valida Hasta: {{$receta->fechaVigencia->format('d/m/Y')}}</div>
+                    </div>
+
+                    <div class="row mt-12">
+                        <div class="col-xs-6"><strong>Leyenda (tabletas)</strong><br>
+                            <ul>
+                                <li>Morfina sulfato 30 mg acción corta</li>
+                                <li>Morfina sulfato 30 mg acción prolongada</li>
+                                <li>Fenobarbital 100 mg</li>
+                                <li>Oxicodona clorhidrato 5 mg acción corta</li>
+                            </ul>
+                        </div>
+                        <div class="col-xs-6"><strong>Leyenda (ampollas)</strong><br>
+                            <ul>
+                                <li>Petidina clorhidrato 100 mg/2 mL</li>
+                                <li>Morfina clorhidrato 10 mg/mL</li>
+                                <li>Fentanilo citrato 0.005mg/mL x 10 mL</li>
+                                <li>Fenobarbital sódico 100 mg/mL</li>
+                            </ul>
+                        </div>
                     </div>
 
                 </div>       

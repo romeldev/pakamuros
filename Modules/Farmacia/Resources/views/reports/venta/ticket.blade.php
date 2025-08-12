@@ -86,6 +86,14 @@
             </tr>
         </tbody>
     </table>
+     @if ($venta->DatosAdicionales->Id)
+        <div class="mt-3" style="font-size: .8rem" >
+            Recibido por:<br>
+            DNI: {{ $venta->DatosAdicionales->NroDocumento }}<br>
+            Apellidos y Nombre: {{ capitalize($venta->DatosAdicionales->ApellidosNombre) }}<br>
+            Dirección: {{ capitalize($venta->DatosAdicionales->Direccion) }}
+        </div>
+    @endif
     <br>
     <div class="font-size-12">Creado Por:
         {{ capitalize($venta->movimiento->empleado->FullName) }}

@@ -157,6 +157,11 @@ class FarmPreVenta extends ModelSIGH
         return $this->belongsTo(RecetaFarm::class, 'IdReceta', 'idReceta');
     }
 
+    public function datosAdicionales()
+    {
+        return $this->hasOne(VentaDatosAdicionales::class,'IdPreventa', 'idPreventa')->withDefault();
+    }
+
     public static function storePreVenta($request): FarmPreVenta
     {
         $detalles = $request->Detalles;
@@ -227,6 +232,10 @@ class FarmPreVenta extends ModelSIGH
         $this->IdReceta = $request->IdReceta;
 
         $this->save();
+
+        if($this->RecetaFarm->EsRecetaEspecial){
+            $this->DatosAdicionales->saveData($request);
+        }
         auditSIGH($this, $action);
         return $this;
     }

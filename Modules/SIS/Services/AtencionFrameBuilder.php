@@ -190,7 +190,8 @@ class AtencionFrameBuilder extends AbstractFrameBuilder
         $data[48] = null; // NOT IMPLEMENT
 
         // 49. Unidad de Prestación de Servicio (UPS) (N)
-        $data[49] = $fua->CodigoUps;
+        //$data[49] = $fua->CodigoUps;
+        $data[49] = null; // No obligatoriedad de enviar ups en trama
 
         // 50. Fecha de corte administrativo (C)
         $data[50] = $fua->FechaCorteAdmin? $fua->FechaCorteAdmin->format('d/m/Y') : null;

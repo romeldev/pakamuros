@@ -382,6 +382,10 @@
               >
             </v-col>
 
+            <v-col cols="12" v-if="esRecetaEspecial">
+              <DatosRecibe ref="DatosRecibe" :form="form" :tiposDocumento="factDocsIdent" :readonly="readonly" />
+            </v-col>
+
             <v-col cols="12" class="text-left">
               <BuscadorServMed
                 :TienePaquetes="true"
@@ -647,8 +651,10 @@ import moment from "moment";
 import ModalPreventaInfo from "./ModalPreventaInfo.vue";
 import VSelectMedLot from "./VSelectMedLot.vue";
 import StockWarning from "./StockWarning.vue";
-import PrescripcionHistoryFloating from "../../../../../../Emergencia/Resources/assets/js/components/Prescripcion/PrescripcionHistoryFloating.vue";
-import RecetaHistoryFloating from "../../../../../../Common/Resources/assets/js/components/RecetaFarm/RecetaHistoryFloating.vue";
+import PrescripcionHistoryFloating from "@moduleEmer/components/Prescripcion/PrescripcionHistoryFloating.vue";
+import RecetaHistoryFloating from "@moduleCommon/components/RecetaFarm/RecetaHistoryFloating.vue";
+import DatosRecibe from "./DatosRecibe.vue";
+
 export default {
   components: {
     BuscadorServMed,
@@ -658,6 +664,7 @@ export default {
     StockWarning,
     PrescripcionHistoryFloating,
     RecetaHistoryFloating,
+    DatosRecibe,
   },
   data: () => ({
     tab: "tab-1",
@@ -710,6 +717,17 @@ export default {
       Total: 0,
 
       esRecetaDosisUnitaria: false, //add
+
+      IdTipoRecetaAtencion: null,
+
+      //datos receta especial
+      Recibe: {
+        IdTipoDocumento: null,
+        NroDocumento: null,
+        ApellidosNombre: null,
+        Direccion: null,
+      }
+
     }),
     IdEvolucion: null, //add
   }),
@@ -746,6 +764,9 @@ export default {
     },
     icon() {
       return this.action === "create" ? "mdi-file-plus" : "mdi-pencil";
+    },
+    esRecetaEspecial(){
+      return this.form.IdTipoRecetaAtencion == 5
     },
     showFarmBtn() {
       return (
@@ -1271,6 +1292,7 @@ export default {
       this.form.IdTipoReceta = 1;
       this.form.IdPrescriptor = item.IdMedico;
       this.form.esRecetaDosisUnitaria = item.esRecetaDosisUnitaria; // add
+      this.form.IdTipoRecetaAtencion = item.IdTipoRecetaAtencion;
       this.form.Detalles = [];
       item.Detalles.forEach((x) => {
         let saldo =
@@ -1499,7 +1521,7 @@ export default {
     },
 
     loadRecetaAndPrescripcion() {
-      if (this.IdEvolucion) {
+      if (this.IdEvolucion && this.form.IdCuenta) {
         this.$refs.RecetaHistory.getData();
         this.$refs.PrescripcionHistory.getData();
       }

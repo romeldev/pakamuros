@@ -61,7 +61,7 @@ export default {
         evoluciones: { type: Array, default: () => [] },
 
         byTypeReceta: { type: Boolean, default: false },
-        IdTipoRecetaAtencion: { type: Number},
+        IdTipoRecetaAtencion: { type: Number, default: 2},
         title: { type:String }
 
     },

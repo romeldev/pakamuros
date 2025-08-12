@@ -74,8 +74,16 @@
             </tr>
         </tbody>
     </table>
-    <div class="mt-5">
-        IMPRESO:
+    @if ($preventa->DatosAdicionales->Id)
+        <div class="mt-2" style="font-size: .8rem" >
+            Recibido por:</strong><br>
+            DNI: {{ $preventa->DatosAdicionales->NroDocumento }}<br>
+            Apellidos y Nombre: {{ capitalize($preventa->DatosAdicionales->ApellidosNombre) }}<br>
+            Dirección: {{ capitalize($preventa->DatosAdicionales->Direccion) }}
+        </div>
+    @endif
+    <div class="mt-2">
+        Impreso:
         {{ getUserAuth()->ApellidosNombres ?? '' }}
     </div>
 </body>

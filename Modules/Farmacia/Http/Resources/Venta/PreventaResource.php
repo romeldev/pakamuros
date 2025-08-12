@@ -57,6 +57,8 @@ class PreventaResource extends JsonResource
             'CanEdit'               => $this->canEdit(),
             'CanDelete'             => $this->canDelete(),
             'IdEvolucion'           => $this->RecetaFarm->IdEvolucion ?? null,
+            'IdTipoRecetaAtencion'  => $this->recetaFarm->IdTipoRecetaAtencion,
+            'Recibe'                => $this->recetaFarm->EsRecetaEspecial ? $this->DatosAdicionales->only(['IdTipoDocumento','NroDocumento','ApellidosNombre','Direccion']) : null,
         ];
     }
 

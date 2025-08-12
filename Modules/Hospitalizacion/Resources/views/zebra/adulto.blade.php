@@ -1,17 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
-    @php
-        $logoHospital = logoHospital('base64');
-    @endphp
-<head>
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+@php
+    $logoHospital = logoHospital('base64');
+@endphp
 
-    <title>Ticket</title>
-    {!! cssInLine('css/style_pdf_print.css') !!}
+<head>
 
-</head>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>Ticket</title>
+        {!! cssInLine('css/style_pdf_print.css') !!}
+
+    </head>
 
 <body>
     <table>
@@ -24,7 +26,7 @@
                 @endif
             </td>
             <td colspan="2" class="pl-2 f-15">
-                {{ strtoupper($data['servicio']) }}
+                {{-- {{ strtoupper($data['servicio']) }} --}}
             </td>
             <td rowspan="2" colspan="2">
                 <img src={{ 'data:image/png;base64,' . DNS1D::getBarcodePNG($data['nroDoc'], 'C128') }} alt="barcode"
@@ -35,8 +37,9 @@
             </td>
             @if ($data['is_estancia'])
                 <td rowspan="4">
-                    <div style="position:absolute; bottom: 0; rotate: -90; text-align: center; width: 25mm; right: 150px;">
-                        {{$data['estancia_text']}}
+                    <div
+                        style="position:absolute; bottom: 0; rotate: -90; text-align: center; width: 25mm; right: 150px;">
+                        {{ $data['estancia_text'] }}
                     </div>
                 </td>
             @endif
@@ -61,9 +64,15 @@
                 <input type="checkbox" name="alto" id="alto"> MEDIO
             </td>
         </tr>
+        {{-- <tr>
+            <td class="pl-2 f-13">ID CUENTA: </td>
+
+        </tr> --}}
+
+
         <tr>
             <td class="pl-2 f-13">
-                {{ $data['doc_text'] }}
+                H.C.: {{ $data['nroDoc'] }}
             </td>
             <td class="f-13" colspan="3">
                 F.INGRESO: {{ $data['fechaHoraIngreso'] }}
@@ -71,6 +80,8 @@
             <td class="pl-3">
                 <input type="checkbox" name="alto" id="alto"> BAJO
             </td>
+
+
         </tr>
     </table>
 </body>
