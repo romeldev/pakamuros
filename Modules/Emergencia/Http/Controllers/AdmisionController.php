@@ -2,6 +2,7 @@
 
 namespace Modules\Emergencia\Http\Controllers;
 
+use App\Events\AdmisionRegistrada;
 use App\Events\GenericEvent;
 use App\Services\Jasper;
 use App\Services\Procedure;
@@ -109,6 +110,8 @@ class AdmisionController extends Controller
                 'MedicoRecibe' => $estancia->MedicoRecibe->Empleado->ApellidosNombres,
             ];
             GenericEvent::dispatch('auth', 'emergencia-nueva-admision', $payload);
+            event(new AdmisionRegistrada($atencion->IdAtencion));
+
             // return new AtencionResource($atencion);
             DB::connection('sigh')->commit();
             return new AtencionResource($atencion);
