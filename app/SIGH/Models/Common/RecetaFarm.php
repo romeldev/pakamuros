@@ -44,11 +44,6 @@ class RecetaFarm extends Receta
         return $this->hasMany(RecetaDetalleItem::class, 'idReceta', 'idReceta');
     }
 
-    public function datosAdicionales()
-    {
-        return $this->hasOne(RecetaDatosAdicionales::class, 'IdReceta', 'idReceta')->withDefault();
-    }
-
     public function items()
     {
         return $this->belongsToMany(CatalogoBienInsumo::class, 'RecetaDetalle', 'idReceta', 'idItem', 'idReceta', 'IdProducto')
