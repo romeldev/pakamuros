@@ -303,6 +303,20 @@ class HisController extends Controller
         }
     }
 
+    public function generaHojaHis(ProgramacionMedica $programacion){
+
+        DB::beginTransaction();
+        try{
+            $programacion->saveReporteHojaHis();
+            DB::commit();
+            return ['success' => True, 'message' => 'Registro generado!!'];
+            
+        }catch(\Exception $e){
+            DB::rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
     /*public function destroyProgramacion(HisProgramacionDestroyRequest $request,  ProgramacionMedica $programacion){
 
         DB::beginTransaction();

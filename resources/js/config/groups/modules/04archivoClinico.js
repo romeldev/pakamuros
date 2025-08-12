@@ -58,7 +58,7 @@ export default {
             // icon: "mdi-check-bold",
             title: "Seguimiento",
             to: { name: "archivo.seguimiento" },
-            clave:"KA.RI",
+            clave:"Seguimiento",
         },
         {
             // icon: "img-tableta",
