@@ -166,15 +166,16 @@ dos (2)(UIT), Según Art.6° del D.S. N° 019-2001-SA. (Establecen disposiciones
                         </div>
                         <div class="col-xs-4 text-bold text-center">
                             <hr class="sign-line">
-                            Responsable de Farmacia
+                            Químico Farmacéutico
                             {{-- <span class="firma">
                                 Responsable de Farmacia
                             </span> --}}
                         </div>
                         <div class="col-xs-4 text-bold text-center">
                             <hr class="sign-line">
-                            Firma del Padre o Apoderado<br>
-                            DNI:............................
+                            Recibí Conforme<br>
+                            DNI:............................<br>
+                            CEL:............................<br>
                             {{-- <span class="firma">
                                 Firma del Padre o Apoderado
                             </span> --}}
@@ -185,7 +186,7 @@ dos (2)(UIT), Según Art.6° del D.S. N° 019-2001-SA. (Establecen disposiciones
                         <div class="col-xs-6">Fecha de Atencion: {{$receta->FechaReceta->format('d/m/Y')}}</div>
                         <div class="col-xs-6 text-right">Valida Hasta: {{$receta->fechaVigencia->format('d/m/Y')}}</div>
                     </div>
-                    <div class="row mt-12">
+                    <!--div class="row mt-12">
                         <div class="col-xs-6"><strong>Leyenda (tabletas)</strong><br>
                             <ul>
                                 <li>Morfina sulfato 30 mg acción corta</li>
@@ -202,7 +203,7 @@ dos (2)(UIT), Según Art.6° del D.S. N° 019-2001-SA. (Establecen disposiciones
                                 <li>Fenobarbital sódico 100 mg/mL</li>
                             </ul>
                         </div>
-                    </div>
+                    </div-->
                 </div>
             </div>
         </div>
@@ -248,18 +249,17 @@ dos (2)(UIT), Según Art.6° del D.S. N° 019-2001-SA. (Establecen disposiciones
                             <table class="table table-condensed table-bordered" style="margin-bottom: 5px;">
                                 <thead>
                                     <tr style="background: #2B547D; color: white">
-                                        <td class="th-center">Vía de admisnistración y dosificación</td>
-                                        <td class="th-center">Frecuencia</td>
+                                        <td class="th-center">Posología</td>
+                                        <td class="th-center">Vía de Administración</td>
                                         <td class="th-center">Duración del Tratamiento</td>                                        
                                     </tr>
                                 </thead>
                                 <tbody>
                                     @foreach ($receta->Detalles->where('Item.TipoProducto', 0) as $key => $detalle)
                                         <tr class="text-center">
-                                            <td>{{$detalle->Via->Descripcion }}</td>
                                             <td>{{ $detalle->observaciones }}</td>
+                                            <td>{{$detalle->Via->Descripcion }}</td>
                                             <td>{{ $detalle->DuracionTratamiento }}</td>
-
                                     @endforeach
                                 </tbody>
                             </table>

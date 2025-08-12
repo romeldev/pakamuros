@@ -6,11 +6,12 @@
             <v-col cols="6" sm="3" md="3">
             <v-select
                 v-model="form.Recibe.IdTipoDocumento"
-                :items="tiposDocumento"
+                :items="_tiposDocumento"
                 label="Tipo Documento"
                 hide-details="auto"
                 outlined
                 dense
+                :readonly="readonly"
                 :error-messages="form.errors.get('Recibe.IdTipoDocumento')"
             ></v-select>
             </v-col>
@@ -68,9 +69,16 @@ export default {
 
     }),
 
+    computed:{
+
+        _tiposDocumento(){
+            return this.tiposDocumento.map(item => ({...item, value : parseInt(item.value)}))
+        }
+    },
+
     methods: {
         async consultaIdentidad() {
-            if( (this.action=='create' || this.action=='edit') && (!this.form.IdTipoDocumento || !this.form.NroDocumento)) return
+            if( !this.form.Recibe.IdTipoDocumento || !this.form.Recibe.NroDocumento) return
             try {
                 this.loadingIdentidad = true
                 const params = {

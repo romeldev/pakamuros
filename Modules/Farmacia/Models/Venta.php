@@ -135,6 +135,11 @@ class Venta extends ModelSIGH
         return $this->belongsTo(Servicio::class, 'IdServicioPaciente','IdServicio');
     }
 
+    public function datosAdicionales()
+    {
+        return $this->hasOne(VentaDatosAdicionales::class,'MovNumero', 'movNumero')->withDefault();
+    }
+
     public function saveData($request): Venta
     {
         $this->tipoVenta = $request->TipoVenta;
@@ -159,7 +164,10 @@ class Venta extends ModelSIGH
             $this->movTipo = $request->MovTipo;
         }
         $this->save();
-        $this->Receta->saveDatosAdicionales($request); // receta especial
+        if ($this->Receta->EsRecetaEspecial) {
+           $this->DatosAdicionales->saveData($request);
+        }
+        
         return $this;
     }
 
