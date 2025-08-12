@@ -18,8 +18,8 @@ trait ReporteHojaHis
 
     public function saveReporteHojaHis()
     {
-        $this->deleteReporteHojaHis();
-        $this->reporteHojaHis->Original = base64_encode($this->reporteHojaHisPdf());
+        $this->deleteReporteHojaReferencia();
+        $this->reporteHojaHis->Original = base64_encode($this->reporteHojaHisPdf(true));
         $this->reporteHojaHis->save();
     }
 
@@ -74,7 +74,8 @@ trait ReporteHojaHis
         $view = view('reporte::hoja-his.index', compact('hisAtenciones', 'params', 'servicio', 'medico', 'fechaInicio', 'fechaFin','incuyeTriaje'));
          
 
-        $pdf = mpdfclass(['margin_top' => 5, 'margin_bottom' => 5], false);
+        $pdf = mpdfclass(['margin_top' => 5, 'margin_bottom' => 8], false);
+        $pdf->loadFooterView('reporte::hoja-his.footer');
         $pdf->loadHTML($view);
 
         if(!$output) {

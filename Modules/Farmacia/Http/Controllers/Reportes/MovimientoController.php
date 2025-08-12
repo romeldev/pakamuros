@@ -54,7 +54,9 @@ class MovimientoController extends Controller
               FM.idEstadoMovimiento,
               FM.idTipoConcepto,
               FM.DocumentoNumero AS nroDoc,
-              CASE WHEN PV.ApellidoPaterno IS NOT NULL THEN
+              CASE WHEN FPV.PacienteExt IS NOT NULL THEN
+                        FPV.PacienteExt
+                   WHEN PV.ApellidoPaterno IS NOT NULL THEN
                         CONCAT(PV.ApellidoPaterno, ' ',PV.ApellidoMaterno, ' ',PV.PrimerNombre, ' ', PV.SegundoNombre)
                    WHEN PNI.ApellidoPaterno IS NOT NULL THEN
                         CONCAT(PNI.ApellidoPaterno, ' ',PNI.ApellidoMaterno, ' ',PNI.PrimerNombre, ' ', PNI.SegundoNombre)
@@ -94,6 +96,7 @@ class MovimientoController extends Controller
                 $join->on('FM.MovNumero', '=', 'FMV.movNumero');
                 $join->on('FM.MovTipo', '=', 'FMV.movTipo');
             })
+            ->leftJoin('farmPreVenta as FPV', 'FMV.idPreVenta', '=', 'FPV.idPreventa')
             ->leftJoin('Atenciones as FMVAT', 'FMV.idCuentaAtencion', '=', 'FMVAT.IdCuentaAtencion')
             ->leftJoin('Servicios as FMVSER', 'FMVAT.IdServicioIngreso', '=', 'FMVSER.IdServicio')
             ->leftJoin('Medicos as FMVMED', 'FMV.idPrescriptor', '=', 'FMVMED.IdMedico')

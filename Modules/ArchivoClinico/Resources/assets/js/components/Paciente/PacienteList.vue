@@ -144,7 +144,7 @@
                                 v-model="page"
                                 :length="pageCount"
                                 total-visible="6"
-                                @input="getData()"
+                                @input="getData(false)"
                             ></v-pagination>
                         </v-col>
             </v-row>
