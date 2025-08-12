@@ -616,7 +616,6 @@ import VSelectMed from "./VSelectMed.vue";
 import StockWarning from "./StockWarning.vue";
 import PrescripcionHistoryFloating from "@moduleEmer/components/Prescripcion/PrescripcionHistoryFloating.vue";
 import RecetaHistoryFloating from "@moduleCommon/components/RecetaFarm/RecetaHistoryFloating.vue";
-import { isNull } from "lodash";
 import DatosRecibe from "./DatosRecibe.vue";
 
 export default {
