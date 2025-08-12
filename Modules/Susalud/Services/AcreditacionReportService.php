@@ -2,6 +2,7 @@
 
 namespace Modules\Susalud\Services;
 
+use App\Services\ToolkitService;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Response;
@@ -10,10 +11,21 @@ use Modules\Susalud\Models\Acreditacion;
 class AcreditacionReportService
 {
     protected CatalogoService $catalogoService;
+    protected ToolkitService $toolkitService;
 
-    public function __construct(CatalogoService $catalogoService)
+    public function __construct(CatalogoService $catalogoService, ToolkitService $toolkitService)
     {
         $this->catalogoService = $catalogoService;
+        $this->toolkitService = $toolkitService;
+    }
+
+    public function getImgB64($relPath): ?string
+    {
+        $path = public_path($relPath);
+        if (!file_exists($path)) {
+            return null;
+        }
+        return base64_encode(file_get_contents($path));
     }
 
     public function reporte(Acreditacion $acreditacion)
@@ -26,15 +38,19 @@ class AcreditacionReportService
         $noRegistrador = $acreditacion->Registrador->ApellidosNombres ?? 'SISTEMA PAKAMUROS';
         $feAutorizacion = $acreditacion->feAutorizacion? $acreditacion->feAutorizacion->format('d/m/Y H:i') : '';
 
+        $imgSusalud = $this->getImgB64("build/img/susalud/susalud.png");
+        $imgPersona = $this->getImgB64("build/img/susalud/sombra.png");
+        $imgIafas = $this->getImgB64("build/img/susalud/iafas/{$aseguradora->CO_IAFASCODE}.png");
+
         $params = [
             // HEADER
             "noIafas" => $aseguradora->NO_IAFASNAME,
             "coIpress" => $ipress->CO_RENIPRESS,
             "noIpress" => $ipress->DE_IPRESSCOMERC,
             "nuAutorizacion" => $acreditacion->NRO_AUTORIZACION,
-            "imgSusalud" => "http://192.168.27.20/build/img/susalud/susalud.png",
-            "imgPersona" => "http://192.168.27.20/build/img/susalud/sombra.png",
-            "imgIafas" => "http://192.168.27.20/build/img/susalud/iafas/{$aseguradora->CO_IAFASCODE}.png",
+            "imgSusalud" => $imgSusalud,
+            "imgPersona" => $imgPersona,
+            "imgIafas" => $imgIafas,
 
             // DATOS DE PACIENTE
             "nuAsegurado" => $reqSol['coAfPaciente'] ?? '',
@@ -99,11 +115,15 @@ class AcreditacionReportService
             "noDireccion" => $ipress->DIRECCION
         ];
 
-        // dd($params);
+        $baseUrl = $this->toolkitService->getBaseUrl();
+        $urlReport = "{$baseUrl}/api/susalud/report";
+        // dd($urlReport, $params);
 
         $response = Http::asJson()
             ->withHeaders(['Accept' => 'application/pdf'])
-            ->post('http://localhost:9090/api/susalud/report', $params);
+            ->post($urlReport, $params);
+
+        // dd($urlReport, $response->status(), $response->body());
 
         if ($response->successful()) {
             return Response::make(

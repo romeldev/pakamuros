@@ -21,7 +21,7 @@ class ToolkitService
 
     public function __construct(LoggerInterface $logger)
     {
-        $this->baseUrl = param('CORE.URL_PKM_TOOLKIT', 'https://pkm-toolkit.onrender.com/api/susalud/x12');
+        $this->baseUrl = param('CORE.URL_PKM_TOOLKIT', 'https://pktool.apps.dira.work');
 
         $stack = HandlerStack::create();
 
@@ -30,18 +30,26 @@ class ToolkitService
 
         $this->client = new Client([
             'base_uri' => $this->baseUrl,
-            'timeout'  => 10,
+            'timeout'  => 30,
             'handler'  => $stack,
             'http_errors' => false,
         ]);
     }
 
-    
+    public function getBaseUrl(): string
+    {
+        return $this->baseUrl;
+    }
+
+    public function getClient(): Client
+    {
+        return $this->client;
+    }
 
     public function client()
     {
         return new Client([
-            'base_uri' => config('services.toolkit.url', 'https://toolkit.pakamuros.com'),
+            'base_uri' => param('CORE.URL_PKM_TOOLKIT', 'https://toolkit.pakamuros.com'),
             'timeout'  => 30,
             // cualquier otra opción Guzzle: 'verify' => false, 'http_errors' => false, etc.
         ]);
