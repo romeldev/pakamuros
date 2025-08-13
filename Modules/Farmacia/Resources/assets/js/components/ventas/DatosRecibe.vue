@@ -102,6 +102,7 @@ export default {
                     this.form.Recibe.NroDocumento = data.data.NroDocumento
                     this.form.Recibe.ApellidosNombre = data.data.ApellidoPaterno+' '+data.data.ApellidoMaterno+' '+data.data.Nombres
                     this.form.Recibe.Direccion = data.data.DireccionDomicilio
+                    this.form.Recibe.Imagen = data.data.Imagen
                     this.identidadConsultada = true;
                 }else {
                     this.$toast('warning', data.message)

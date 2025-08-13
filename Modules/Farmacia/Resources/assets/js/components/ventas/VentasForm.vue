@@ -465,6 +465,12 @@
               </v-row>
             </v-card-text>
           </v-card>
+          <v-col cols="12" sm="4" md="3" v-if="esRecetaEspecial && form.Recibe.Imagen">
+              <v-card max-width="120" class="mx-auto">
+                  <img :src="`data:image/jpeg;base64,${form.Recibe.Imagen}`" width="100%" v-if="form.Recibe.Imagen" />
+                  <img src="/img/avatar3.png" width="100%" v-else />
+              </v-card>
+          </v-col>
         </v-col>
         <v-col cols="12">
           <CSlimDataTable
@@ -687,6 +693,7 @@ export default {
         NroDocumento: null,
         ApellidosNombre: null,
         Direccion: null,
+        Imagen:null
       }
 
     }),
