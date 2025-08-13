@@ -163,6 +163,9 @@ Route::prefix('emergencia')->middleware('auth')->group(function() {
 
     // REPORTE ATENCIONES INGRESOS
     Route::get('reporte/atencion-diagnostico','ReporteController@emergenciaHospitalizacionIngreso');
+
+    Route::get('reporte/pacientesactuales','ReporteController@pacientesactuales');
+
     Route::get('reporte/ingreso-diagnostico-no-trasmisible','ReporteController@ingresosDiagnosticoNoTrasmisible');
     Route::get('reportes/{atencion}/{formato}', 'ReporteController@emergenciaHospitalizacionIngresoExport');
     Route::get('excel/', 'ReporteController@excel');
