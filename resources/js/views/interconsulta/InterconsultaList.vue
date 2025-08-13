@@ -47,18 +47,33 @@
                         :loading="loading"
                         class="elevation-2 rounded"
                     >
-                        <template v-slot:[`item.FechaSolicitud`]="{ item }" >
-                            {{ item.FechaSolicitud | moment('DD/MM/YYYY HH:mm A')}}
+                        <template v-slot:[`item.Fecha`]="{ item }" >
+                            {{ item.Fecha | moment('DD/MM/YYYY HH:mm A')}}
                         </template>
-                        <template v-slot:[`item.EstadoItem`]="{ item }" >
-                            <v-chip x-small dark outlined
-                                :color="item.EstadoItem.color"
-                            >{{item.EstadoItem.text}}</v-chip>
+                        <template v-slot:[`item.Especialista`]="{ item }" >
+                            <div v-if="!!item.IdMedicoSolicitado">
+                                {{ item.MedicoSolicitado }}
+                            </div>
+                            <v-btn v-else
+                                color="amber darken-3"
+                                @click="onAsignarEspecialista(item)"
+                                icon
+                                class="d-flex mx-auto"
+                                title="Asignar Especialista"
+                            >
+                                <v-icon>mdi-account-plus</v-icon>
+                            </v-btn>
                         </template>
-
+                        
                         <template v-slot:[`item.actions`]="{ item }" >
-                            <v-btn @click="goRespuesta(item)" x-small rounded class="info">
-                                Responder
+                            <v-btn
+                                color="amber darken-3"
+                                @click="onAsignarEspecialista(item)"
+                                icon
+                                class="d-flex mx-auto"
+                                title="Asignar Especialista"
+                            >
+                                <v-icon>mdi-account-plus</v-icon>
                             </v-btn>
                         </template>
                     </v-data-table>
@@ -98,12 +113,11 @@ export default {
 
             headers: [
                 { text: 'ID', value: 'IdInterconsulta', align: 'center' },
-                { text: 'Fecha Solicitud', value: 'FechaSolicitud', align: 'center' },
-                { text: 'Servicio', value: 'Servicio' },
-                { text: 'P. de la Salud Solicitante', value: 'MedicoSolicitante' },
-                { text: 'Especialidad Solicitada', value: 'EspecialidadSolicitada' },
-                { text: 'Motivo', value: 'MotivoInterconsulta' },
-                { text: 'Estado', value: 'EstadoItem', align: 'center' },
+                { text: 'Fecha', value: 'Fecha', align: 'center' },
+                { text: 'Solicitante', value: 'Servicio' },
+                { text: 'Especialidad', value: 'Especialidad' },
+                { text: 'Motivo', value: 'Motivo' },
+                { text: 'Especialista', value: 'Especialista' },
                 { text: 'Acciones', value: 'actions', width: 100, align: 'center' },
             ],
 

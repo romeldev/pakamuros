@@ -6,7 +6,6 @@ use App\Services\TicketGenerator;
 use App\SIGH\Models\ConsultaExterna\ProgramacionMedica;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Modules\Common\Http\Requests\InterconsultaRequest;
@@ -16,6 +15,8 @@ use Modules\Common\Http\Requests\InterconsultaRespuestaRequest;
 use Modules\Common\Http\Resources\InterconsultaInfoResource;
 use Modules\Common\Http\Resources\InterEspecialidadProgramadResource;
 use Modules\Common\Http\Resources\InterconsultaShowResource;
+use Modules\Common\Http\Resources\InterconsultaSolicitudResource;
+use Modules\Common\Http\Resources\InterconsultaSolicitudResponse;
 
 class InterconsultaController extends Controller
 {
@@ -142,15 +143,10 @@ class InterconsultaController extends Controller
     {
         $data = Interconsulta::with([
             'Servicio',
-            'EspecialidadSolicitante',
-            'MedicoSolicitante.empleado',
+            'MedicoSolicitante.Empleado',
             'EspecialidadSolicitada',
-            'MedicoSolicitado.empleado',
+            'MedicoSolicitado.Empleado',
             'MotivoInterconsulta',
-            'TipoInterconsulta',
-            'InterconsultaDiagnosticos.Diagnostico',
-            'InterconsultaDiagnosticos.SubclasificacionDx',
-            'Atencion',
         ])
         ->when($request->IdEspecialidad, function ($query) use ($request) {
             return $query->where('IdEspecialidadSolicitada', $request->IdEspecialidad);
@@ -160,7 +156,7 @@ class InterconsultaController extends Controller
         })
         ->paginate($request->itemsPerPage?? 10);
 
-        return InterconsultaResource::collection($data);
+        return InterconsultaSolicitudResource::collection($data);
     }
 
     public function saveRespuesta(InterconsultaRespuestaRequest $request, Interconsulta $interconsulta)
@@ -210,7 +206,7 @@ class InterconsultaController extends Controller
         return TicketGenerator::make($view, 80, 100);
     }
 
-    public function report(Interconsulta $interconsulta)
+    public function report(Request $request, Interconsulta $interconsulta)
     {
         $view = view('common::reports.interconsulta.report', compact('interconsulta'))->render();
         if($request->format=='html') return $view;
