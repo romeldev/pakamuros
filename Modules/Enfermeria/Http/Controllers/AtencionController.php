@@ -31,7 +31,7 @@ class AtencionController extends Controller
         ->when($request->IdTipoServicio, function($query) use($request) {
             $query->where('IdTipoServicio', $request->IdTipoServicio);
         }, function($query){
-            $query->whereIn('IdTipoServicio', [TipoServicio::EMERGENCIA, TipoServicio::EMERGENCIA_OBS, TipoServicio::HOSPITALIZACION]);
+            $query->whereIn('IdTipoServicio', [TipoServicio::EMERGENCIA, TipoServicio::EMERGENCIA_OBS, TipoServicio::HOSPITALIZACION, TipoServicio::CONSULTA_EXTERNA]);
         })
         //->where('IdTipoServicio', [2, 4]) //emergencia
         ->where('EsPacienteExterno', '<>', 1)

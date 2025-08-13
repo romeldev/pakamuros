@@ -94,6 +94,7 @@ class Contrareferencia extends Solicitud {
             'ResponsableSolicitud',
             'ResponsableRegistro',
         ]);
+        $this->saveReporteHojaContrareferencia();
         // dd('contrareferencia', $this->toArray());
         return $this;
     }
