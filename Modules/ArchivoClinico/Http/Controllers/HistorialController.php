@@ -7,6 +7,7 @@ use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Auditoria;
 use App\SIGH\Models\Common\Cama;
 use App\SIGH\Models\Common\Paciente;
+use App\SIGH\Models\Maestra\EstadoAtencion;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -31,7 +32,10 @@ class HistorialController extends Controller
 
         $paciente = Paciente::where('NroDocumento', $request->NroDocumento)->first();
 
-        $diagnosticos = Atencion::where('IdPaciente', $paciente->IdPaciente);
+        $diagnosticos = Atencion::with(['AtencionDiagnosticos'])
+                            ->where('IdPaciente', $paciente->IdPaciente)
+                            ->where('idEstadoAtencion','<>', EstadoAtencion::ANULADO)
+                            ->get();
         //dd($paciente->);
         $data = Atencion::where('IdCuentaAtencion',$request->IdCuentaAtencion)->first();
         return PacienteNNResource::make($data);
