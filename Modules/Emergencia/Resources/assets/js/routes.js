@@ -147,6 +147,11 @@ export default [
         component: require('@moduleEmer/components/Reporte/ReporteIngresos').default,
     },
     {
+        path: "/spa/emergencia/reporte/pacientesactuales",
+        name: "emer.reportes.pacientesactuales",
+        component: require('@moduleEmer/components/Reporte/PacientesActuales').default,
+    },
+    {
         path: "/spa/emergencia/reporte/diagnostico-ingreso",
         name: "emer.reportes.diagnostico-emergencia",
         component: require('@moduleEmer/components/Reporte/ReporteDiagnostico').default,

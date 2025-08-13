@@ -38,8 +38,8 @@ class AtencionController extends Controller
                 $query->whereIn('IdTipoServicio', [TipoServicio::EMERGENCIA, TipoServicio::EMERGENCIA_OBS, TipoServicio::HOSPITALIZACION]);
             })
             //->where('IdTipoServicio', [2, 4]) //emergencia
-            ->where('EsPacienteExterno', '<>', 1);
-
+            ->where('EsPacienteExterno', '<>', 1)
+            ->where('idEstadoAtencion', '<>', 0);
         // if ($request->SoloSinEgreso === '1') {
         //     $query->whereHas('cuenta', function ($query) {
         //         $query->whereHas('estado', function ($query) {

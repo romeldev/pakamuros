@@ -80,7 +80,7 @@ dos (2)(UIT), Según Art.6° del D.S. N° 019-2001-SA. (Establecen disposiciones
                             
                         </div>
                         <div class="col-xs-12 text-bold text-right">
-                            <span>N° {{ $receta->idReceta }}</span>
+                            <span>RUE: {{ $receta->idReceta }}</span>
                         </div>
                     </div>
 
@@ -232,7 +232,7 @@ dos (2)(UIT), Según Art.6° del D.S. N° 019-2001-SA. (Establecen disposiciones
                             <span class="receta-codigo" >{{ $receta->RecetaEspecialCorrelativo }}</span>
                         </div>
                         <div class="col-xs-12 text-bold text-right">
-                            <span>N° {{ $receta->idReceta }}</span>
+                            <span>RUE: {{ $receta->idReceta }}</span>
                         </div>
                         <div class="col-xs-12 text-bold text-center" style="margin-top: 10px;">
                             <span class="title-indicaciones">INDICACIONES</span>
