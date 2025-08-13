@@ -115,7 +115,6 @@ class AcreditacionService
         }
 
         if (!$idPaciente) {
-            dd("No se ha proporcionado un ID de paciente, ni se ha encontrado un paciente por documento.");
             $paciente = $this->findPacientByDocumento($idTipoDocumento, $nroDocumento);
             if ($paciente) {
                 $idPaciente = $paciente->IdPaciente;
