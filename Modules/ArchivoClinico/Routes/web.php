@@ -54,4 +54,6 @@ Route::prefix('archivoclinico')->group(function () {
     Route::get('seguimiento', 'SeguimientoController@listHistoriaClinica');
     Route::get('seguimiento/paciente', 'SeguimientoController@getPaciente');
 
+    Route::post('historial', 'HistorialController@searchHistorial');
+
 });

@@ -10,7 +10,7 @@
         {{ title }}
 
         <v-text-field
-          v-model="search"
+          v-model="form.NroHistoria"
           placeholder="N° Historia"
           hide-details
           dense
@@ -21,7 +21,7 @@
         ></v-text-field>
 
         <v-text-field
-          v-model="search"
+          v-model="form.FechaDesde"
           label="Desde"
           hide-details
           type="date"
@@ -32,7 +32,7 @@
 
         <v-text-field
           label="Hasta"
-          v-model="search"
+          v-model="form.FechaHasta"
           hide-details
           type="date"
           dense
@@ -40,7 +40,7 @@
           style="max-width: 180px;"
         ></v-text-field>
 
-        <v-btn icon color="indigo">
+        <v-btn icon color="indigo" @click="getData()">
           <v-icon>mdi-magnify</v-icon>
         </v-btn>
 
@@ -100,19 +100,27 @@ import Laboratorio from './Laboratorio.vue';
       return {
         title: 'HISTORIAL ATENCIONES',
         icon: 'mdi-file-document-multiple-outline',
+        apiUrl: '/archivoclinico',
         dialog: false,
-        search: null,
-        date: null,
         tab: 'diagnostico',
 
+        form : new Form({
+          NroHistoria: null,
+          FechaDesde: null,
+          FechaHasta: null,
+          function: null,
+        }),
+
         tabs: [
-          { text: 'Antecedentes', value: 'antecedente' },
-          { text: 'Diagnósticos', value: 'diagnostico' },
-          { text: 'Laboratorio', value: 'laboratorio' },
-          { text: 'Imágenes', value: 'imagenes' },
-          { text: 'Anatomía Patológica', value: 'anatomia-patologica' },
-          { text: 'Procedimientos', value: 'procedimiento' },
+          { text: 'Antecedentes', value: 'antecedente', data: [] },
+          { text: 'Diagnósticos', value: 'diagnostico', data: [] },
+          { text: 'Laboratorio', value: 'laboratorio', data: [] },
+          { text: 'Imágenes', value: 'imagenes', data: [] },
+          { text: 'Anatomía Patológica', value: 'anatomia-patologica', data:[] },
+          { text: 'Procedimientos', value: 'procedimiento', data: [] },
         ],
+
+        
       };
     },
     methods: {
@@ -127,6 +135,30 @@ import Laboratorio from './Laboratorio.vue';
       close() {
         this.dialog = false
       },
+
+      getData(){
+        try {
+          this.form.function = this.tab 
+          const { data } = this.form.post(`${this.apiUrl}/historial`)
+          const item = this.tabs.find(item => item.value == this.tab)
+          console.log('data=>>'+JSON.stringify(data))
+          item.data = data
+          
+        } catch (error) {
+          console.error(error.message)
+          this.$toast('error', error.message)
+        }
+        /*console.log('tab::'+this.tab);
+        const data =[
+          { 'value': 1, 'text': 'aaa' },
+          { 'value': 1, 'text': 'bb' },
+          { 'value': 1, 'text': 'ggg' },
+        ]
+        const item = this.tabs.find(item => item.value == this.tab)
+        item.data = data
+        console.log('tabs::'+JSON.stringify(this.tabs))*/
+        
+      }
     },
   };
 </script>
