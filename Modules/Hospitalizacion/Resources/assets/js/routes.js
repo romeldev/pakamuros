@@ -26,6 +26,11 @@ export default [
 
     },
     {
+        path: "/spa/hospitalizacion/reporte/pacientesactuales",
+        name: "hospitalizacion.reportes.pacientesactuales",
+        component: require('@moduleHosp/views/reporte/PacientesActualesHospi.vue').default,
+    },
+    {
         path: "/spa/hospitalizacion/reporte/hospitalizacion-diagnostico",
         name: "hospitalizacion.reporte.hospitalizacion_diagnostico",
         //component: require('@moduleEmer/components/Reporte/ReporteDiagnostico.vue').default,
