@@ -39,7 +39,7 @@ class PruebaPlantillaController extends Controller
     private function getData($request)
     {
         $examenFn = function ($query) {
-            $query->where('Estado', 'Activo');
+            $query->where('SISJAEN.dbo.ExamenPlantillas.Estado', 'Activo');
         };
         $query = PruebaPlantilla::query()
             ->with(['ExamenesPlantillas' => $examenFn])

@@ -684,3 +684,24 @@ function digemid_scrap($registro_sanitario)
 
     return $res;
 }
+
+if (! function_exists('memory_size')) {
+    /**
+     * Devuelve el tamaño estimado en memoria de una variable.
+     *
+     * @param mixed $var Variable a medir
+     * @param int $precision Decimales
+     * @return string Tamaño formateado (KB, MB, etc.)
+     */
+    function memory_size($var, $precision = 2)
+    {
+        // Tamaño en bytes usando serialize
+        $bytes = strlen(serialize($var));
+
+        // Elegir unidad
+        $units = ['B', 'KB', 'MB', 'GB', 'TB'];
+        $power = $bytes > 0 ? floor(log($bytes, 1024)) : 0;
+
+        return number_format($bytes / pow(1024, $power), $precision) . ' ' . $units[$power];
+    }
+}

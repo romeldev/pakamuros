@@ -19,6 +19,8 @@ class CamaPacienteResource extends JsonResource
             'NumeroArchivo' => $this->NumeroArchivo,
             'NumeroHistoria' => $this->NumeroHistoria,
             'IdTipoSexo' => $this->IdTipoSexo,
+            'Sexo' => $this->sexo->Descripcion,
+            'Edad' => $this->EdadEscalaTexto,
             'ApellidosNombres' => $this->ApellidosNombres,
         ];
     }
