@@ -34,6 +34,7 @@ import printer from './printer';
 import system from './system';
 import epidemio from '@moduleEpi/store';
 import hl7 from '@moduleHL7/store';
+import img from '@moduleImagenologia/store';
 
 const dataState = new createPersistedState({
     paths: [
@@ -92,6 +93,7 @@ export default new Vuex.Store({
         labv1,
         epidemio,
         hl7,
+        img,
     },
     plugins: [dataState],
 });

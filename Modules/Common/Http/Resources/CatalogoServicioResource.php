@@ -46,6 +46,7 @@ class CatalogoServicioResource extends JsonResource
             }),
             'IdTipoActividad' => $this->IdTipoActividad,
             'CodigoHis' => $this->CodigoHis,
+            'IdTipoModalidadRis' => $this->IdTipoModalidadRis
         ];
     }
 }

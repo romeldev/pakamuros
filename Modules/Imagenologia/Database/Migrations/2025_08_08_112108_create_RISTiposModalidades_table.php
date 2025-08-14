@@ -14,7 +14,7 @@ class CreateRISTiposModalidadesTable extends Migration
      */
     public function up()
     {
-        Schema::create('RISTiposModalidades', function (Blueprint $table) {
+        Schema::connection('sigh')->create('RISTiposModalidades', function (Blueprint $table) {
             $table->id('IdTipoModalidad');
             $table->string('TipoModalidad')->unique();
             $table->string('Descripcion')->nullable();
@@ -25,7 +25,7 @@ class CreateRISTiposModalidadesTable extends Migration
             $table->timestamps();
         });
 
-        DB::table('RISTiposModalidades')->insert([
+        DB::connection('sigh')->table('RISTiposModalidades')->insert([
             ['TipoModalidad' => 'US', 'Descripcion' => 'Ultrasonido'],
             ['TipoModalidad' => 'CT', 'Descripcion' => 'Tomografía Computarizada'],
             ['TipoModalidad' => 'MG', 'Descripcion' => 'Mamografía'],
@@ -49,6 +49,6 @@ class CreateRISTiposModalidadesTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('RISTiposModalidades');
+        Schema::connection('sigh')->dropIfExists('RISTiposModalidades');
     }
 }

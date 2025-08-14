@@ -33,7 +33,7 @@
                                     :readonly="readonly"
                                 ></v-text-field>
                             </v-col>
-                            
+
                             <!-- Nombre -->
                             <v-col cols="12">
                                 <v-text-field dense outlined
@@ -102,6 +102,18 @@
                                     :error-messages="form.errors.get('EsCpt')"
                                     :readonly="readonly"
                                 ></v-select>
+                            </v-col>
+                            <!-- RIS -->
+                            <v-col cols="12">
+                                <v-autocomplete dense outlined
+                                    :items="meta.tiposModalidadesRis"
+                                    label="Tipo Modalidad RIS" :clearable="clearable"
+                                    v-model="form.IdTipoModalidadRis"
+                                    hide-details="auto"
+                                    :error="form.errors.has('IdTipoModalidadRis')"
+                                    :error-messages="form.errors.get('IdTipoModalidadRis')"
+                                    :readonly="readonly"
+                                ></v-autocomplete>
                             </v-col>
 
                             <!-- IdServicioGrupo -->
@@ -176,7 +188,7 @@
                                     :readonly="readonly"
                                 ></v-autocomplete>
                             </v-col-->
-                            
+
                         </v-row>
                     </v-col>
                     <v-col cols="12" sm="7" md="7">
@@ -221,7 +233,7 @@
                                                 hide-default-footer
                                                 :loading="loading"
                                                 fixed-header
-                                                height="384px"
+                                                height="435px"
                                             >
                                                 <template v-slot:[`item.PrecioUnitario`]="{ item, index }" >
                                                     <input type="number"
@@ -372,6 +384,7 @@ export default {
                 Puntos: [],
                 IdTipoActividad: null,
                 CodigoHis: null,
+                IdTipoModalidadRis: null,
             }),
 
             action: null,
@@ -387,6 +400,7 @@ export default {
                 tiposFinanciamiento: [],
                 puntosCarga: [],
                 tiposActividad: [],
+                tiposModalidadesRis: [],
             },
             loadingMeta: false,
             loadedMeta: false,
@@ -517,7 +531,7 @@ export default {
                     service: 'getMetaCatalogoServicioForm',
                 }
                 const {data} = await this.form.get('/common', {params})
-                this.meta = data.data     
+                this.meta = data.data
                 this.loadedMeta = true
             } catch (error) {
                 console.error(error.message)

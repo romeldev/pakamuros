@@ -1,8 +1,9 @@
 <?php
 
 use Illuminate\Support\Facades\Schema;
-use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
+use Modules\Common\Models\ListBarItem;
+use App\Models\Authorization\RolItem;
 
 class CreateRISProgramacionesTable extends Migration
 {
@@ -13,17 +14,7 @@ class CreateRISProgramacionesTable extends Migration
      */
     public function up()
     {
-        Schema::create('RISProgramaciones', function (Blueprint $table) {
-            $table->id('IdProgramacion');
-            $table->unsignedBigInteger('IdPaciente');
-            $table->unsignedBigInteger('IdMedico')->nullable();
-            $table->string('RazonMedico')->nullable();
-            $table->foreignId('IdModalidad')->constrained('RISModalidades', 'IdModalidad');
-            $table->unsignedBigInteger('IdServicio');
-            $table->text('NotasProcedimiento')->nullable();
-
-            $table->timestamps();
-        });
+        ListBarItem::generate(1900, 'ImagProgramacion', 'Programación de estudios');
     }
 
     /**
@@ -33,6 +24,9 @@ class CreateRISProgramacionesTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('RISProgramaciones');
+        RolItem::whereHas('item', function ($query) {
+            $query->where('Clave', 'ImagProgramacion');
+        })->delete();
+        ListBarItem::remove(1900, 'ImagProgramacion');
     }
 }

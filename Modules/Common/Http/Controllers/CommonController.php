@@ -330,6 +330,7 @@ class CommonController extends Controller
         $data['partidas'] = PartidaPresupuestal::orderBy('Descripcion')->displaySelect();
         $data['tiposFinanciamiento'] = TipoFinanciamiento::where('activo', 1)->where('esFuenteFinanciamiento', 1)->orderBy('Descripcion')->displaySelect();
         $data['tiposActividad'] = HisTipoActividad::displaySelect();
+        $data['tiposModalidadesRis'] = \Modules\Imagenologia\Models\TipoModalidad::displaySelect();
         return response()->json(['data' => $data]);
     }
 
@@ -451,11 +452,11 @@ class CommonController extends Controller
         $data['estadoscama'] = ModelsEstadoCama::orderBy('Descripcion')->displaySelect();
         $data['condicionOcupacion'] = TipoCondicionOcupacion::orderBy('Descripcion')->displaySelect();
         $data['serviciosGeneral'] = TipoServicio::whereIn('IdTipoServicio', [2, 3])->orderBy('Descripcion')->displaySelect();
-        $servGeneral = $this->form->IdServicioGeneral ?? null; 
+        $servGeneral = $this->form->IdServicioGeneral ?? null;
         $data['serviciosList'] = ServicioC::whereIn('IdTipoServicio', [2, 3])->orderBy('Nombre')->displaySelect2($servGeneral);
 
         $data['serviciosGeneral2'] = TipoServicio::whereIn('IdTipoServicio', [2, 3])->orderBy('Descripcion')->displaySelect();
-        $servActual = $this->form->IdServicioGeneral2 ?? null; 
+        $servActual = $this->form->IdServicioGeneral2 ?? null;
         $data['serviciosList2'] = ServicioC::whereIn('IdTipoServicio', [2, 3])->orderBy('Nombre')->displaySelect3($servActual);
 
         return response()->json(['data' => $data]);

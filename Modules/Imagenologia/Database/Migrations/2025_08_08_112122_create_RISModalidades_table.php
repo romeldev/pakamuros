@@ -14,7 +14,7 @@ class CreateRISModalidadesTable extends Migration
      */
     public function up()
     {
-        Schema::create('RISModalidades', function (Blueprint $table) {
+        Schema::connection('sigh')->create('RISModalidades', function (Blueprint $table) {
             $table->id('IdModalidad');
             $table->foreignId('IdCentro')->default(1)->constrained('RISCentros', 'IdCentro');
             $table->string('Nombre')->unique();
@@ -27,7 +27,7 @@ class CreateRISModalidadesTable extends Migration
             $table->timestamps();
         });
 
-        DB::table('RISModalidades')->insert([
+        DB::connection('sigh')->table('RISModalidades')->insert([
             ['Nombre' => 'ARCADIS ARCO C', 'Sala' => 'CENTRO QUIRURGICO', 'IdTipoModalidad' => 7, 'TituloAE' => 'ARCADISAV35214', 'DicomMWLCompatible' => true],
             ['Nombre' => 'D2RS 9090', 'Sala' => 'RX-2', 'IdTipoModalidad' => 11, 'TituloAE' => 'CXDI', 'DicomMWLCompatible' => true],
             ['Nombre' => 'DC-70EXP', 'Sala' => 'ECOGRAFIA 2', 'IdTipoModalidad' => 1, 'TituloAE' => 'DC-70EXP', 'DicomMWLCompatible' => true],
@@ -52,6 +52,6 @@ class CreateRISModalidadesTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('RISModalidades');
+        Schema::connection('sigh')->dropIfExists('RISModalidades');
     }
 }

@@ -40,7 +40,8 @@ class CatalogoServicio extends ModelSIGH {
         // (new)
         'CodigoCpt',
         'IdTipoActividad',
-        'CodigoHis'
+        'CodigoHis',
+        'IdTipoModalidadRis',
     ];
 
     protected $casts = [
@@ -55,7 +56,8 @@ class CatalogoServicio extends ModelSIGH {
         'CodMINSAnoActualiza' => 'boolean',
         'NoCubreSIS' => 'boolean',
         'EsCPT' => 'integer',
-        'IdTipoActividad' => 'integer'
+        'IdTipoActividad' => 'integer',
+        'IdTipoModalidadRis' => 'integer',
     ];
 
     public $appends = [
@@ -361,6 +363,7 @@ class CatalogoServicio extends ModelSIGH {
         // $this->CodigoCpt = $request->CodigoCpt;
         $this->IdTipoActividad = $request->IdTipoActividad;
         $this->CodigoHis = $request->CodigoHis;
+        $this->IdTipoModalidadRis = $request->IdTipoModalidadRis;
         $this->save();
 
         $this->savePrecios($request->Precios);

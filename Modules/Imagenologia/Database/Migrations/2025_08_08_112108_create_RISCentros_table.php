@@ -14,14 +14,14 @@ class CreateRISCentrosTable extends Migration
      */
     public function up()
     {
-        Schema::create('RISCentros', function (Blueprint $table) {
+        Schema::connection('sigh')->create('RISCentros', function (Blueprint $table) {
             $table->id('IdCentro');
             $table->string('Nombre')->unique();
 
             $table->timestamps();
         });
 
-        DB::table('RISCentros')->insert([
+        DB::connection('sigh')->table('RISCentros')->insert([
             'Nombre' => 'PER-JA Facility'
         ]);
     }
@@ -33,6 +33,6 @@ class CreateRISCentrosTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('RISCentros');
+        Schema::connection('sigh')->dropIfExists('RISCentros');
     }
 }
