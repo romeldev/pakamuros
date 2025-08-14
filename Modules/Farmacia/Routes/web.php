@@ -98,6 +98,8 @@ Route::group(['prefix' => 'farmacia'], function () {
     // Route::delete('farmacia/inventario/{id}', 'InventarioController@destroyC');
     //Route::get('inventario/{inventario}/update', 'InventarioController@update');
 
+    Route::get('preventa/search/producto-controlado', 'PreventaController@searchProductoControlado');
+
     Route::group(['prefix' => 'nota'], function () {
         //nota de ingreso
         Route::apiResource('ingreso', 'NotaIngresoController')->only(['index', 'show', 'store', 'destroy'])->parameters(['ingreso' => 'ingreso']);

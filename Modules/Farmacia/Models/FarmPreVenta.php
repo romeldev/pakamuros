@@ -17,6 +17,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Modules\Caja\Models\CajaComprobantePago;
 use Modules\Caja\Models\FactOrdenBien;
+use Modules\Common\Models\TipoRecetaAtencion;
 
 class FarmPreVenta extends ModelSIGH
 {
@@ -233,7 +234,7 @@ class FarmPreVenta extends ModelSIGH
 
         $this->save();
 
-        if($this->RecetaFarm->EsRecetaEspecial){
+        if( $request->IdTipoRecetaAtencion == TipoRecetaAtencion::RECETA_ESPECIAL/*$this->IdReceta && optional($this->RecetaFarm)->EsRecetaEspecial*/){
             $this->DatosAdicionales->saveData($request);
         }
         auditSIGH($this, $action);

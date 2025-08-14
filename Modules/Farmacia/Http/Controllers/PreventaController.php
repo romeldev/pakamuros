@@ -11,6 +11,7 @@ use Modules\Farmacia\Http\Resources\Venta\PreventaListResource;
 use Modules\Farmacia\Http\Resources\Venta\PreventaResource;
 use Modules\Farmacia\Models\FarmPreVenta;
 use App\SIGH\Models\Farmacia\Almacen;
+use Modules\Farmacia\Http\Resources\Venta\PreventaProductoControlado;
 
 class PreventaController extends Controller
 {
@@ -119,5 +120,16 @@ class PreventaController extends Controller
         // });
 
         return $query;
+    }
+
+    public function searchProductoControlado(Request $request){
+
+        $preventa = FarmPreVenta::where('DocIdentidadExt', $request->DocIdentidadExt)
+                    ->whereHas('Detalles', function($q){
+                        $q->where('idProducto', request()->IdProducto);
+                    })
+                    ->first();
+        return new PreventaProductoControlado($preventa);
+
     }
 }

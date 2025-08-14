@@ -36,6 +36,7 @@ class PreventaDetalleResource extends JsonResource
             'Precio'        => $this->Precio,
             'Total'         => $this->Importe,
             'Item'          => $this->item,
+            'EsControlado'  => $this->bien->EsControlado,
         ];
     }
 }

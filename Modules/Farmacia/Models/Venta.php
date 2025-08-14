@@ -20,6 +20,7 @@ use Modules\Caja\Models\FactOrdenBien;
 use Modules\Facturacion\Models\FacturacionBienFinanciamiento;
 use Modules\Caja\Models\Documento;
 use App\SIGH\Models\Common\Servicio;
+use Modules\Common\Models\TipoRecetaAtencion;
 
 class Venta extends ModelSIGH
 {
@@ -164,7 +165,7 @@ class Venta extends ModelSIGH
             $this->movTipo = $request->MovTipo;
         }
         $this->save();
-        if ($this->Receta->EsRecetaEspecial) {
+        if ($request->IdTipoRecetaAtencion ==  TipoRecetaAtencion::RECETA_ESPECIAL/*$this->idReceta && optional($this->Receta)->EsRecetaEspecial*/) {
            $this->DatosAdicionales->saveData($request);
         }
         

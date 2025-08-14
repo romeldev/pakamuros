@@ -1,615 +1,622 @@
 <template>
-  <CDataForm
-    dialogWidth="40rem"
-    :title="title"
-    :loading="form.busy"
-    :saving="form.busy"
-    :showReqMssg="false"
-    :dialog="dialog"
-    :action="action"
-    @click:close="closeForm()"
-    @click:submit="submit"
-    fullscreen
-  >
-    <template #title.prepend>
-      <span class="headline">
-        <v-icon left> {{ icon }} </v-icon> {{ title }}
-      </span>
-      <div style="width: 20rem">
-        <RecetaField
-          ref="recetaFieldRef"
-          clearable
-          disabledSearched
-          :onlyVigente="false"
-          v-model="form.IdReceta"
-          :background-color="form.IdAlmacen ? '#5DA4D6' : null"
-          :readonly="readonly"
-          :disabled="disabled.IdReceta"
-          :loading="form.busy"
-          :errorMessages="form.errors.get('IdReceta')"
-          @handleItem="handleReceta"
-          @keydown:enter="searchReceta('enter')"
-          @click:clear="clearReceta()"
-        >
-        </RecetaField>
-      </div>
-    </template>
-    <template v-slot:body>
-      <v-row dense v-if="form.FechaCreacion">
-        <v-col cols="2">
-          <v-text-field
-            label="Documento"
-            hide-details="auto"
-            dense
-            outlined
-            disabled
-            v-model="form.DocumentoNumero"
+    <CDataForm
+      dialogWidth="40rem"
+      :title="title"
+      :loading="form.busy"
+      :saving="form.busy"
+      :showReqMssg="false"
+      :dialog="dialog"
+      :action="action"
+      @click:close="closeForm()"
+      @click:submit="submit"
+      fullscreen
+    >
+      <template #title.prepend>
+        <span class="headline">
+          <v-icon left> {{ icon }} </v-icon> {{ title }}
+        </span>
+        <div style="width: 20rem">
+          <RecetaField
+            ref="recetaFieldRef"
+            clearable
+            disabledSearched
+            :onlyVigente="false"
+            v-model="form.IdReceta"
+            :background-color="form.IdAlmacen ? '#5DA4D6' : null"
+            :readonly="readonly"
+            :disabled="disabled.IdReceta"
             :loading="form.busy"
-            :error-messages="form.errors.get('DocumentoNumero')"
+            :errorMessages="form.errors.get('IdReceta')"
+            @handleItem="handleReceta"
+            @keydown:enter="searchReceta('enter')"
+            @click:clear="clearReceta()"
           >
-          </v-text-field>
-        </v-col>
-        <v-col cols="2">
-          <v-select
-            label="TIPO DOC"
-            hide-details="auto"
-            dense
-            outlined
-            readonly
-            v-model="form.DocumentoIdTipo"
-            :items="tiposDocumento"
-            :loading="form.busy"
-            :error-messages="form.errors.get('DocumentoIdTipo')"
-          >
-          </v-select>
-        </v-col>
-        <v-col cols="2">
-          <v-text-field
-            label="N° Pre Venta"
-            hide-details="auto"
-            dense
-            outlined
-            readonly
-            v-model="form.IdPreVenta"
-            :loading="form.busy"
-            :error-messages="form.errors.get('IdPreVenta')"
-          >
-          </v-text-field>
-        </v-col>
-        <v-col cols="2">
-          <v-text-field
-            label="Fecha Registro"
-            type="datetime-local"
-            hide-details="auto"
-            dense
-            outlined
-            readonly
-            v-model="form.FechaCreacion"
-            :loading="form.busy"
-            :error-messages="form.errors.get('FechaCreacion')"
-          >
-          </v-text-field>
-        </v-col>
-        <v-col cols="2">
-          <v-text-field
-            label="Estado"
-            hide-details="auto"
-            dense
-            outlined
-            readonly
-            v-model="form.Estado"
-            :loading="form.busy"
-            :error-messages="form.errors.get('Estado')"
-          >
-          </v-text-field>
-        </v-col>
-        <v-col cols="2">
-          <v-autocomplete
-            label="Motivo Anulación"
-            hide-details="auto"
-            dense
-            outlined
-            v-model="form.IdMotivoAnulacion"
-            :items="motivosAnulacion"
-            :loading="form.busy"
-            :error-messages="form.errors.get('IdMotivoAnulacion')"
-          >
-          </v-autocomplete>
-        </v-col>
-      </v-row>
-      <v-row dense>
-        <v-col cols="12" md="9">
-          <v-row dense>
-            <v-col cols="4">
-              <v-autocomplete
-                label="Farmacia"
-                hide-details="auto"
-                dense
-                outlined
-                :background-color="form.IdAlmacen ? '#5DA4D6 ' : 'error '"
-                v-model="form.IdAlmacen"
-                :items="almacenes"
-                :loading="form.busy"
-                :error-messages="form.errors.get('IdAlmacen')"
-                @change="updateFarmDefault($event)"
-              >
-              </v-autocomplete>
-            </v-col>
-            <v-col cols="4">
-              <v-select
-                label="Tipo Venta"
-                hide-details="auto"
-                dense
-                outlined
-                v-model="form.TipoVenta"
-                :background-color="
-                  form.TipoVenta === 'D' ? '#5DA4D6' : '#D67A5D '
-                "
-                :items="tiposVenta"
-                :loading="form.busy"
-                :error-messages="form.errors.get('TipoVenta')"
-                @change="changeTipoVenta"
-              >
-              </v-select>
-            </v-col>
-            <v-col cols="4">
-              <v-autocomplete
-                label="Tipo Receta"
-                hide-details="auto"
-                dense
-                outlined
-                v-model="form.IdTipoReceta"
-                :items="tiposRecetas"
-                :loading="form.busy"
-                :error-messages="form.errors.get('IdTipoReceta')"
-              >
-              </v-autocomplete>
-            </v-col>
-            <v-col cols="3">
-              <AtencionField
-                ref="atencionFieldRef"
-                clearable
-                disabledSearched
-                v-model="form.IdCuenta"
-                apiUrl="/farmacia/common"
-                @handleItem="handleAtencion"
-                :disabled="disabled.IdCuenta"
-                :disableSelectFunction="(x) => x.IdEstadoCuenta != 1"
-                :loading="form.busy"
-                :error="!isNull(atencionErrorMessages)"
-                :errorMessages="atencionErrorMessages"
-                @keydown:enter="searchCuenta()"
-                @click:clear="clearCuenta()"
-              >
-              </AtencionField>
-            </v-col>
-            <v-col cols="9">
-              <v-text-field
-                hide-details="auto"
-                dense
-                outlined
-                readonly
-                v-model="form.AtencionText"
-                :background-color="form.EstadoCuentaColor"
-                :loading="form.busy"
-                :error-messages="form.errors.get('AtencionText')"
-              >
-              </v-text-field>
-            </v-col>
-            <v-col cols="2">
-              <PacienteField
-                clearable
-                returnObject
-                ref="pacienteFieldRef"
-                v-model="form.NroHistoriaClinica"
-                :disabled="disabled.IdPaciente"
-                :loading="form.busy"
-                :errorMessages="form.errors.get('NroHistoriaClinica')"
-                @keydown:enter="searchPaciente()"
-                @change="searchPaciente()"
-                @handleItem="handlePaciente"
-                @click:clear="clearPaciente()"
-              >
-              </PacienteField>
-            </v-col>
-            <v-col cols="4">
-              <v-text-field
-                label="Paciente Interno"
-                hide-details="auto"
-                dense
-                outlined
-                readonly
-                v-model="form.Paciente"
-                :loading="form.busy"
-                :error-messages="
-                  form.errors.get('IdPaciente') ||
-                  form.errors.get('IdServicioPaciente') ||
-                  form.errors.get('Paciente')
-                "
-              >
-              </v-text-field>
-            </v-col>
-            <v-col cols="3">
-              <v-autocomplete
-                label="Prescriptor"
-                hide-details="auto"
-                dense
-                outlined
-                v-model="form.IdPrescriptor"
-                :items="prescriptores"
-                :loading="form.busy"
-                :error-messages="form.errors.get('IdPrescriptor')"
-              >
-              </v-autocomplete>
-            </v-col>
-            <v-col cols="3">
-              <v-text-field
-                label="Fecha Prescripción"
-                type="datetime-local"
-                hide-details="auto"
-                dense
-                outlined
-                v-model="form.FechaHoraPrescribe"
-                :loading="form.busy"
-                :error-messages="form.errors.get('FechaHoraPrescribe')"
-              >
-              </v-text-field>
-            </v-col>
-            <template v-if="form.TipoVenta == 'P'">
-              <v-col cols="2">
+          </RecetaField>
+        </div>
+      </template>
+      <template v-slot:body>
+        <v-row dense v-if="form.FechaCreacion">
+          <v-col cols="2">
+            <v-text-field
+              label="Documento"
+              hide-details="auto"
+              dense
+              outlined
+              disabled
+              v-model="form.DocumentoNumero"
+              :loading="form.busy"
+              :error-messages="form.errors.get('DocumentoNumero')"
+            >
+            </v-text-field>
+          </v-col>
+          <v-col cols="2">
+            <v-select
+              label="TIPO DOC"
+              hide-details="auto"
+              dense
+              outlined
+              readonly
+              v-model="form.DocumentoIdTipo"
+              :items="tiposDocumento"
+              :loading="form.busy"
+              :error-messages="form.errors.get('DocumentoIdTipo')"
+            >
+            </v-select>
+          </v-col>
+          <v-col cols="2">
+            <v-text-field
+              label="N° Pre Venta"
+              hide-details="auto"
+              dense
+              outlined
+              readonly
+              v-model="form.IdPreVenta"
+              :loading="form.busy"
+              :error-messages="form.errors.get('IdPreVenta')"
+            >
+            </v-text-field>
+          </v-col>
+          <v-col cols="2">
+            <v-text-field
+              label="Fecha Registro"
+              type="datetime-local"
+              hide-details="auto"
+              dense
+              outlined
+              readonly
+              v-model="form.FechaCreacion"
+              :loading="form.busy"
+              :error-messages="form.errors.get('FechaCreacion')"
+            >
+            </v-text-field>
+          </v-col>
+          <v-col cols="2">
+            <v-text-field
+              label="Estado"
+              hide-details="auto"
+              dense
+              outlined
+              readonly
+              v-model="form.Estado"
+              :loading="form.busy"
+              :error-messages="form.errors.get('Estado')"
+            >
+            </v-text-field>
+          </v-col>
+          <v-col cols="2">
+            <v-autocomplete
+              label="Motivo Anulación"
+              hide-details="auto"
+              dense
+              outlined
+              v-model="form.IdMotivoAnulacion"
+              :items="motivosAnulacion"
+              :loading="form.busy"
+              :error-messages="form.errors.get('IdMotivoAnulacion')"
+            >
+            </v-autocomplete>
+          </v-col>
+        </v-row>
+        <v-row dense>
+          <v-col cols="12" md="9">
+            <v-row dense>
+              <v-col cols="4">
                 <v-autocomplete
-                  label="Tipo Doc."
+                  label="Farmacia"
                   hide-details="auto"
                   dense
                   outlined
-                  :readonly="readonly"
-                  v-model="form.IdFactDocIdent"
-                  :items="factDocsIdent"
+                  :background-color="form.IdAlmacen ? '#5DA4D6 ' : 'error '"
+                  v-model="form.IdAlmacen"
+                  :items="almacenes"
                   :loading="form.busy"
-                  :error-messages="form.errors.get('IdFactDocIdent')"
+                  :error-messages="form.errors.get('IdAlmacen')"
+                  @change="updateFarmDefault($event)"
                 >
                 </v-autocomplete>
               </v-col>
-              <v-col cols="2">
-                <v-text-field
-                  label="Doc Identidad"
+              <v-col cols="4">
+                <v-select
+                  label="Tipo Venta"
                   hide-details="auto"
                   dense
                   outlined
-                  class="doc-input"
-                  v-model="form.DocIdentidadExt"
+                  v-model="form.TipoVenta"
+                  :background-color="
+                    form.TipoVenta === 'D' ? '#5DA4D6' : '#D67A5D '
+                  "
+                  :items="tiposVenta"
                   :loading="form.busy"
-                  :readonly="readonly"
-                  :error-messages="form.errors.get('DocIdentidadExt')"
-                  :type="docReglas.type"
-                  :rules="docReglas.rules"
-                  @keydown.enter="consultaFiliacionSis()"
+                  :error-messages="form.errors.get('TipoVenta')"
+                  @change="changeTipoVenta"
                 >
-                  <template #append>
-                    <v-btn
-                      v-if="
-                        !isNull(form.DocIdentidadExt) &&
-                        isNull(form.PacienteExt) &&
-                        form.DocIdentidadExt.length == 8
-                      "
-                      icon
-                      color="primary"
-                      @click="consultaFiliacionSis()"
-                      :disabled="readonly"
-                    >
-                      <v-icon>mdi-magnify</v-icon>
-                    </v-btn>
-                    <v-btn
-                      v-if="!isNull(form.PacienteExt)"
-                      icon
-                      color="error"
-                      @click="clearPacienteExt()"
-                      :disabled="readonly"
-                    >
-                      <v-icon>mdi-close</v-icon>
-                    </v-btn>
-                  </template>
+                </v-select>
+              </v-col>
+              <v-col cols="4">
+                <v-autocomplete
+                  label="Tipo Receta"
+                  hide-details="auto"
+                  dense
+                  outlined
+                  v-model="form.IdTipoReceta"
+                  :items="tiposRecetas"
+                  :loading="form.busy"
+                  :error-messages="form.errors.get('IdTipoReceta')"
+                >
+                </v-autocomplete>
+              </v-col>
+              <v-col cols="3">
+                <AtencionField
+                  ref="atencionFieldRef"
+                  clearable
+                  disabledSearched
+                  v-model="form.IdCuenta"
+                  apiUrl="/farmacia/common"
+                  @handleItem="handleAtencion"
+                  :disabled="disabled.IdCuenta"
+                  :disableSelectFunction="(x) => x.IdEstadoCuenta != 1"
+                  :loading="form.busy"
+                  :error="!isNull(atencionErrorMessages)"
+                  :errorMessages="atencionErrorMessages"
+                  @keydown:enter="searchCuenta()"
+                  @click:clear="clearCuenta()"
+                >
+                </AtencionField>
+              </v-col>
+              <v-col cols="9">
+                <v-text-field
+                  hide-details="auto"
+                  dense
+                  outlined
+                  readonly
+                  v-model="form.AtencionText"
+                  :background-color="form.EstadoCuentaColor"
+                  :loading="form.busy"
+                  :error-messages="form.errors.get('AtencionText')"
+                >
                 </v-text-field>
+              </v-col>
+              <v-col cols="2">
+                <PacienteField
+                  clearable
+                  returnObject
+                  ref="pacienteFieldRef"
+                  v-model="form.NroHistoriaClinica"
+                  :disabled="disabled.IdPaciente"
+                  :loading="form.busy"
+                  :errorMessages="form.errors.get('NroHistoriaClinica')"
+                  @keydown:enter="searchPaciente()"
+                  @change="searchPaciente()"
+                  @handleItem="handlePaciente"
+                  @click:clear="clearPaciente()"
+                >
+                </PacienteField>
               </v-col>
               <v-col cols="4">
                 <v-text-field
-                  label="Paciente Externo"
+                  label="Paciente Interno"
                   hide-details="auto"
                   dense
                   outlined
-                  v-model="form.PacienteExt"
+                  readonly
+                  v-model="form.Paciente"
                   :loading="form.busy"
-                  :readonly="readonly"
-                  :error-messages="form.errors.get('PacienteExt')"
+                  :error-messages="
+                    form.errors.get('IdPaciente') ||
+                    form.errors.get('IdServicioPaciente') ||
+                    form.errors.get('Paciente')
+                  "
                 >
                 </v-text-field>
               </v-col>
-            </template>
-            <v-col cols="2">
-              <v-autocomplete
-                label="Tipo Financiamiento"
-                hide-details="auto"
-                dense
-                outlined
-                :disabled="disabled.IdTipoFinanciamiento"
-                v-model="form.IdTipoFinanciamiento"
-                :items="_tiposFinanciamiento"
-                :loading="form.busy"
-                :error-messages="form.errors.get('IdTipoFinanciamiento')"
-              >
-              </v-autocomplete>
-            </v-col>
-            <v-col cols="4">
-              <v-text-field
-                hide-details="auto"
-                dense
-                outlined
-                readonly
-                v-model="IAFAMsg"
-                label="IAFA ACT."
-                :loading="form.busy"
-                :error-messages="form.errors.get('IAFA')"
-                class="pt-0-fix"
-              >
-                <template #prepend>
-                  <v-checkbox
-                    v-model="form.IAFANoCubre"
-                    hide-details
-                    dense
-                    label="IAFA No Cubre"
-                    class="fix-check-lbl"
-                    :disabled="disabled.IAFANoCubre"
-                    :error-messages="form.errors.get('IAFANoCubre')"
-                    @change="changeIAFA"
-                  ></v-checkbox>
-                </template>
-              </v-text-field>
-            </v-col>
-            <v-col cols="4">
-              <v-btn
-                v-if="IdEvolucion"
-                small
-                @click="
-                  $refs.PrescripcionHistory.$refs.Floating.showFloating = true
-                "
-                >Prescripción</v-btn
-              >
-              <v-btn
-                v-if="IdEvolucion"
-                small
-                @click="$refs.RecetaHistory.$refs.Floating.showFloating = true"
-                >Receta</v-btn
-              >
-            </v-col>
-            
-            <v-col cols="12" v-if="esRecetaEspecial">
-              <DatosRecibe ref="DatosRecibe" :form="form" :tiposDocumento="factDocsIdent" :readonly="readonly" />
-            </v-col>
-
-            <v-col cols="12" class="text-left">
-              <BuscadorServMed
-                :TienePaquetes="true"
-                :IdFarmacia="form.IdAlmacen"
-                :IdPuntoCarga="5"
-                :IdTipoFinanciamiento="form.IdTipoFinanciamiento"
-                @click:row="handleBuscar"
-                title="Farmacia"
-                v-if="showFarmBtn"
-                ref="BuscadorServMed"
-                hideStockZero
-              />
-            </v-col>
-          </v-row>
-        </v-col>
-        <v-col cols="12" md="3">
-          <v-card outlined>
-            <v-card-subtitle class="py-2">
-              DATOS ADICIONALES
-              <v-spacer></v-spacer>
-            </v-card-subtitle>
-            <hr class="my-0" />
-            <v-card-text>
-              <v-row dense>
-                <v-col cols="12">
-                  <v-text-field
-                    label="Diagnostico"
+              <v-col cols="3">
+                <v-autocomplete
+                  label="Prescriptor"
+                  hide-details="auto"
+                  dense
+                  outlined
+                  v-model="form.IdPrescriptor"
+                  :items="prescriptores"
+                  :loading="form.busy"
+                  :error-messages="form.errors.get('IdPrescriptor')"
+                >
+                </v-autocomplete>
+              </v-col>
+              <v-col cols="3">
+                <v-text-field
+                  label="Fecha Prescripción"
+                  type="datetime-local"
+                  hide-details="auto"
+                  dense
+                  outlined
+                  v-model="form.FechaHoraPrescribe"
+                  :loading="form.busy"
+                  :error-messages="form.errors.get('FechaHoraPrescribe')"
+                >
+                </v-text-field>
+              </v-col>
+              <template v-if="form.TipoVenta == 'P'">
+                <v-col cols="2">
+                  <v-autocomplete
+                    label="Tipo Doc."
                     hide-details="auto"
                     dense
                     outlined
-                    v-model="form.Diagnostico"
+                    :readonly="readonly"
+                    v-model="form.IdFactDocIdent"
+                    :items="factDocsIdent"
                     :loading="form.busy"
-                    :readonly="readonly || !isNull(form.IdDiagnostico)"
-                    @keydown.enter="buscarDiagnostico"
-                    :error-messages="form.errors.get('IdDiagnostico')"
+                    :error-messages="form.errors.get('IdFactDocIdent')"
+                  >
+                  </v-autocomplete>
+                </v-col>
+                <v-col cols="2">
+                  <v-text-field
+                    label="Doc Identidad"
+                    hide-details="auto"
+                    dense
+                    outlined
+                    class="doc-input"
+                    v-model="form.DocIdentidadExt"
+                    :loading="form.busy"
+                    :readonly="readonly"
+                    :error-messages="form.errors.get('DocIdentidadExt')"
+                    :type="docReglas.type"
+                    :rules="docReglas.rules"
+                    @keydown.enter="consultaFiliacionSis()"
                   >
                     <template #append>
                       <v-btn
-                        v-if="isNull(form.IdDiagnostico)"
+                        v-if="
+                          !isNull(form.DocIdentidadExt) &&
+                          isNull(form.PacienteExt) &&
+                          form.DocIdentidadExt.length == 8
+                        "
                         icon
                         color="primary"
-                        @click="$refs.BuscarDiagnostico.openForm()"
+                        @click="consultaFiliacionSis()"
                         :disabled="readonly"
                       >
                         <v-icon>mdi-magnify</v-icon>
                       </v-btn>
                       <v-btn
-                        v-else
+                        v-if="!isNull(form.PacienteExt)"
                         icon
                         color="error"
-                        @click="clearDiagnostico()"
+                        @click="clearPacienteExt()"
                         :disabled="readonly"
                       >
                         <v-icon>mdi-close</v-icon>
                       </v-btn>
                     </template>
                   </v-text-field>
-                  <BuscarDiagnostico
-                    ref="BuscarDiagnostico"
-                    @click:select="handleBuscarDiagnostico"
-                  />
                 </v-col>
-                <v-col cols="12">
-                  <v-textarea
-                    label="Observaciones"
+                <v-col cols="4">
+                  <v-text-field
+                    label="Paciente Externo"
                     hide-details="auto"
                     dense
                     outlined
-                    rows="2"
-                    :readonly="readonly"
-                    v-model="form.Observaciones"
+                    v-model="form.PacienteExt"
                     :loading="form.busy"
-                    :error-messages="form.errors.get('Observaciones')"
+                    :readonly="readonly"
+                    :error-messages="form.errors.get('PacienteExt')"
                   >
-                  </v-textarea>
+                  </v-text-field>
                 </v-col>
-              </v-row>
-            </v-card-text>
-          </v-card>
-          <v-col cols="12" sm="4" md="3" v-if="esRecetaEspecial && form.Recibe.Imagen">
-              <v-card max-width="120" class="mx-auto">
-                  <img :src="`data:image/jpeg;base64,${form.Recibe.Imagen}`" width="100%" v-if="form.Recibe.Imagen" />
-                  <img src="/img/avatar3.png" width="100%" v-else />
-              </v-card>
-          </v-col>
-        </v-col>
-        <v-col cols="12">
-          <CSlimDataTable
-            :items="form.Detalles"
-            :respHeaders="respHeaders"
-            :readonly="readonly || disabled.Detalles"
-            :perPage="-1"
-          >
-            <template #nro="{ index }">
-              {{ index + 1 }}
-            </template>
-            <template #Nombre="{ item, index }">
-              <template v-if="isNull(form.MovNumero)">
-                <VSelectMed
-                  v-model="item.Nombre"
-                  :ref="`prodRef${index}`"
+              </template>
+              <v-col cols="2">
+                <v-autocomplete
+                  label="Tipo Financiamiento"
+                  hide-details="auto"
+                  dense
+                  outlined
+                  :disabled="disabled.IdTipoFinanciamiento"
+                  v-model="form.IdTipoFinanciamiento"
+                  :items="_tiposFinanciamiento"
+                  :loading="form.busy"
+                  :error-messages="form.errors.get('IdTipoFinanciamiento')"
+                >
+                </v-autocomplete>
+              </v-col>
+              <v-col cols="4">
+                <v-text-field
+                  hide-details="auto"
+                  dense
+                  outlined
+                  readonly
+                  v-model="IAFAMsg"
+                  label="IAFA ACT."
+                  :loading="form.busy"
+                  :error-messages="form.errors.get('IAFA')"
+                  class="pt-0-fix"
+                >
+                  <template #prepend>
+                    <v-checkbox
+                      v-model="form.IAFANoCubre"
+                      hide-details
+                      dense
+                      label="IAFA No Cubre"
+                      class="fix-check-lbl"
+                      :disabled="disabled.IAFANoCubre"
+                      :error-messages="form.errors.get('IAFANoCubre')"
+                      @change="changeIAFA"
+                    ></v-checkbox>
+                  </template>
+                </v-text-field>
+              </v-col>
+              <v-col cols="4">
+                <v-btn
+                  v-if="IdEvolucion"
+                  small
+                  @click="
+                    $refs.PrescripcionHistory.$refs.Floating.showFloating = true
+                  "
+                  >Prescripción</v-btn
+                >
+                <v-btn
+                  v-if="IdEvolucion"
+                  small
+                  @click="$refs.RecetaHistory.$refs.Floating.showFloating = true"
+                  >Receta</v-btn
+                >
+              </v-col>
+              
+              <v-col cols="12" v-if="esRecetaEspecial">
+                <DatosRecibe ref="DatosRecibe" :form="form" :tiposDocumento="factDocsIdent" :readonly="readonly" />
+              </v-col>
+
+              <v-col cols="12" class="text-left">
+                <BuscadorServMed
+                  :TienePaquetes="true"
                   :IdFarmacia="form.IdAlmacen"
-                  top
                   :IdPuntoCarga="5"
                   :IdTipoFinanciamiento="form.IdTipoFinanciamiento"
-                  :readonly="readonly || !showFarmBtn"
-                  @click:item="handleDetail($event, index)"
-                  @click:clear="clearDetail(index)"
+                  @click:row="handleBuscar"
                   title="Farmacia"
+                  v-if="showFarmBtn"
+                  ref="BuscadorServMed"
                   hideStockZero
-                  :search="isNull(item.IdProducto)"
                 />
+              </v-col>
+            </v-row>
+          </v-col>
+          <v-col cols="12" md="3">
+            <v-card outlined>
+              <v-card-subtitle class="py-2">
+                DATOS ADICIONALES
+                <v-spacer></v-spacer>
+              </v-card-subtitle>
+              <hr class="my-0" />
+              <v-card-text>
+                <v-row dense>
+                  <v-col cols="12">
+                    <v-text-field
+                      label="Diagnostico"
+                      hide-details="auto"
+                      dense
+                      outlined
+                      v-model="form.Diagnostico"
+                      :loading="form.busy"
+                      :readonly="readonly || !isNull(form.IdDiagnostico)"
+                      @keydown.enter="buscarDiagnostico"
+                      :error-messages="form.errors.get('IdDiagnostico')"
+                    >
+                      <template #append>
+                        <v-btn
+                          v-if="isNull(form.IdDiagnostico)"
+                          icon
+                          color="primary"
+                          @click="$refs.BuscarDiagnostico.openForm()"
+                          :disabled="readonly"
+                        >
+                          <v-icon>mdi-magnify</v-icon>
+                        </v-btn>
+                        <v-btn
+                          v-else
+                          icon
+                          color="error"
+                          @click="clearDiagnostico()"
+                          :disabled="readonly"
+                        >
+                          <v-icon>mdi-close</v-icon>
+                        </v-btn>
+                      </template>
+                    </v-text-field>
+                    <BuscarDiagnostico
+                      ref="BuscarDiagnostico"
+                      @click:select="handleBuscarDiagnostico"
+                    />
+                  </v-col>
+                  <v-col cols="12">
+                    <v-textarea
+                      label="Observaciones"
+                      hide-details="auto"
+                      dense
+                      outlined
+                      rows="2"
+                      :readonly="readonly"
+                      v-model="form.Observaciones"
+                      :loading="form.busy"
+                      :error-messages="form.errors.get('Observaciones')"
+                    >
+                    </v-textarea>
+                  </v-col>
+                </v-row>
+              </v-card-text>
+            </v-card>
+            <v-col cols="12" sm="4" md="3" v-if="esRecetaEspecial && form.Recibe.Imagen">
+                <v-card max-width="120" class="mx-auto">
+                    <img :src="`data:image/jpeg;base64,${form.Recibe.Imagen}`" width="100%" v-if="form.Recibe.Imagen" />
+                    <img src="/img/avatar3.png" width="100%" v-else />
+                </v-card>
+            </v-col>
+          </v-col>
+          <v-col cols="12">
+            <CSlimDataTable
+              :items="form.Detalles"
+              :respHeaders="respHeaders"
+              :readonly="readonly || disabled.Detalles"
+              :perPage="-1"
+            >
+              <template #nro="{ index }">
+                {{ index + 1 }}
               </template>
-              <span v-else>{{ item.Nombre }}</span>
-              <ErrorsMsg :errors="detailError(item.idx_xyz)" />
-            </template>
-            <template #FechaVencimiento="{ item }">
-              <v-text-field
-                dense
-                hide-details="auto"
-                class="rm-inputline"
-                tabindex="-1"
-                :background-color="detailsColor"
-                v-model="item.FechaVencimiento"
-                :readonly="readonly"
-                type="date"
-              >
-              </v-text-field>
-            </template>
-            <template #Cantidad="{ item, index }">
-              <v-text-field
-                dense
-                v-mask="'############'"
-                :ref="`cantRef${index}`"
-                hide-details="auto"
-                class="rm-inputline"
-                append-icon=""
-                :background-color="detailsCantColor"
-                v-model="item.Cantidad"
-                @keydown.enter="
-                  () => {
-                    addCleanDetail();
-                    changeCantidad(item);
-                  }
-                "
-                @keyup="changeCantidad(item)"
-                :readonly="readonly || disabled.Detalles"
-              >
-              </v-text-field>
-            </template>
-            <template #SaldoGen="{ item }">
-              <v-menu top offset-y>
-                <template v-slot:activator="{ on, attrs }">
-                  <v-btn
-                    :color="item.SaldoGen > 0 ? 'success' : 'error'"
-                    v-bind="attrs"
-                    v-on="on"
-                    small
-                    label
-                  >
-                    {{ item.SaldoGen }}
-                  </v-btn>
+              <template #Nombre="{ item, index }">
+                <template v-if="isNull(form.MovNumero)">
+                  <VSelectMed
+                    v-model="item.Nombre"
+                    :ref="`prodRef${index}`"
+                    :IdFarmacia="form.IdAlmacen"
+                    top
+                    :IdPuntoCarga="5"
+                    :IdTipoFinanciamiento="form.IdTipoFinanciamiento"
+                    :readonly="readonly || !showFarmBtn"
+                    @click:item="handleDetail($event, index)"
+                    @click:clear="clearDetail(index)"
+                    title="Farmacia"
+                    hideStockZero
+                    :search="isNull(item.IdProducto)"
+                  />
                 </template>
+                <span v-else>{{ item.Nombre }}</span>
+                <ErrorsMsg :errors="detailError(item.idx_xyz)" />
+              </template>
+              <template #FechaVencimiento="{ item }">
+                <v-text-field
+                  dense
+                  hide-details="auto"
+                  class="rm-inputline"
+                  tabindex="-1"
+                  :background-color="detailsColor"
+                  v-model="item.FechaVencimiento"
+                  :readonly="readonly"
+                  type="date"
+                >
+                </v-text-field>
+              </template>
+              <template #Cantidad="{ item, index }">
+                <v-text-field
+                  dense
+                  v-mask="'############'"
+                  :ref="`cantRef${index}`"
+                  hide-details="auto"
+                  class="rm-inputline"
+                  append-icon=""
+                  :background-color="detailsCantColor"
+                  v-model="item.Cantidad"
+                  @keydown.enter="
+                    () => {
+                      addCleanDetail();
+                      changeCantidad(item);
+                    }
+                  "
+                  @keyup="changeCantidad(item)"
+                  :readonly="readonly || disabled.Detalles"
+                >
+                </v-text-field>
+              </template>
+              <template #SaldoGen="{ item }">
+                <v-menu top offset-y>
+                  <template v-slot:activator="{ on, attrs }">
+                    <v-btn
+                      :color="item.SaldoGen > 0 ? 'success' : 'error'"
+                      v-bind="attrs"
+                      v-on="on"
+                      small
+                      label
+                    >
+                      {{ item.SaldoGen }}
+                    </v-btn>
+                  </template>
 
-                <v-list dense>
-                  <v-list-item v-for="(row, idx) in item._Saldos" :key="idx">
-                    <v-list-item-title>{{ row.Text }}</v-list-item-title>
-                  </v-list-item>
-                </v-list>
-              </v-menu>
-            </template>
-            <template #actions="{ item }">
-              <v-btn
-                icon
-                @click="removeDetail(item.idx_xyz)"
-                small
-                :disabled="readonly"
-                tabindex="-1"
-              >
-                <v-icon color="error">mdi-minus-circle-outline</v-icon>
-              </v-btn>
-            </template>
-          </CSlimDataTable>
-          <small v-if="showFarmBtn" class="error--text">(F10)AGREGAR</small>
-          <ErrorsMsg :errors="form.errors.get(`Detalles`)" />
-          <ModalPreventaInfo ref="info" />
-          <StockWarning ref="stockWarning" />
-        </v-col>
-      </v-row>
-      <v-row justify="end" dense>
-        <v-col md="1" cols="12" class="text-right">
-          <v-text-field
-            v-model="form.Total"
-            outlined
-            dense
-            hide-details="auto"
-            label="total"
-            background-color="#5DA4D6"
-          >
-          </v-text-field>
-        </v-col>
-      </v-row>
-      <ConsultaReniec
-        ref="ConsultaReniec"
-        show-save-btn
-        @success="handlePacienteExt"
-      />
-      <ConsultaFiliacionSis
-        ref="ConsultaFiliacion"
-        hide-button-accept
-        @click:accept="handleConsultaFiliacion"
-      />
-      <PrescripcionHistoryFloating
-        ref="PrescripcionHistory"
-        :IdEvolucion="IdEvolucion"
-        :Cuenta="form.IdCuenta"
-      />
-      <RecetaHistoryFloating
-        ref="RecetaHistory"
-        :IdEvolucion="IdEvolucion"
-        :Cuenta="form.IdCuenta"
-      />
-    </template>
-  </CDataForm>
+                  <v-list dense>
+                    <v-list-item v-for="(row, idx) in item._Saldos" :key="idx">
+                      <v-list-item-title>{{ row.Text }}</v-list-item-title>
+                    </v-list-item>
+                  </v-list>
+                </v-menu>
+              </template>
+              <template #actions="{ item }">
+                <v-btn
+                  icon
+                  @click="removeDetail(item.idx_xyz)"
+                  small
+                  :disabled="readonly"
+                  tabindex="-1"
+                >
+                  <v-icon color="error">mdi-minus-circle-outline</v-icon>
+                </v-btn>
+              </template>
+            </CSlimDataTable>
+            <small v-if="showFarmBtn" class="error--text">(F10)AGREGAR</small>
+            <ErrorsMsg :errors="form.errors.get(`Detalles`)" />
+            <ModalPreventaInfo ref="info" />
+            <StockWarning ref="stockWarning" />
+          </v-col>
+        </v-row>
+        <v-row justify="end" dense>
+          <v-col md="1" cols="12" class="text-right">
+            <v-text-field
+              v-model="form.Total"
+              outlined
+              dense
+              hide-details="auto"
+              label="total"
+              background-color="#5DA4D6"
+            >
+            </v-text-field>
+          </v-col>
+        </v-row>
+        <ConsultaReniec
+          ref="ConsultaReniec"
+          show-save-btn
+          @success="handlePacienteExt"
+        />
+        <ConsultaFiliacionSis
+          ref="ConsultaFiliacion"
+          hide-button-accept
+          @click:accept="handleConsultaFiliacion"
+        />
+        <PrescripcionHistoryFloating
+          ref="PrescripcionHistory"
+          :IdEvolucion="IdEvolucion"
+          :Cuenta="form.IdCuenta"
+        />
+        <RecetaHistoryFloating
+          ref="RecetaHistory"
+          :IdEvolucion="IdEvolucion"
+          :Cuenta="form.IdCuenta"
+        />
+        <v-overlay :value="loadingControlado" relative>
+          <div>
+            <v-progress-circular indeterminate size="40" color="primary"></v-progress-circular>
+            <p>Validando producto controlado...</p>
+          </div>
+        </v-overlay>
+      </template>
+    </CDataForm>
+    
 </template>
 
 <script>
@@ -698,6 +705,7 @@ export default {
 
     }),
     IdEvolucion: null, //add
+    loadingControlado: false,
   }),
   computed: {
     ...mapState({
@@ -734,7 +742,11 @@ export default {
       return this.action === "create" ? "mdi-file-plus" : "mdi-pencil";
     },
     esRecetaEspecial(){
-      return this.form.IdTipoRecetaAtencion == 5
+        if(this.form.IdReceta){
+          return this.form.IdTipoRecetaAtencion == 5
+        } else {
+          return this.form.Detalles.some(item => item.EsControlado)
+        }
     },
     showFarmBtn() {
       return (
@@ -1035,20 +1047,37 @@ export default {
       //replace
       Object.assign(this.form.Detalles[idx], temp);
     },
-    handleBuscar({ item, isPack }) {
+    async handleBuscar({ item, isPack }) {
       if (isPack) {
         this.handleSelectPack(item);
       } else {
         if (this.form.Detalles.some((x) => x.IdProducto == item.IdProducto))
           return;
-        this.form.Detalles.push({
+        
+        if(item.EsControlado){
+          const res =  await this.validaProductoControlado(item);
+          if(res?.idPreventa){
+            const message = `El Paciente tiene una receta para la fecha ${res.FechaCreacion} `
+            this.$store.dispatch("DIALOG_CONFIRM", {
+                title: "PRODUCTO CONTROLADO",
+                message: message,
+                callback: () => {
+                  this.handleProducto(item)
+                },
+            });
+          }
+        } else this.handleProducto(item)
+      }
+    },
+    handleProducto(item){
+      this.form.Detalles.push({
           Cantidad: 0,
           Total: 0,
           ...item,
         });
         this.$toast2("success", item.Nombre + " agregado correctamente");
-      }
     },
+
     handleSelectPack(item) {
       this.form.IdPaquete = item.IdFactPaquete;
       item.Detalles.forEach((x) => {
@@ -1405,6 +1434,7 @@ export default {
       this.calcTotal();
     },
     validateForm() {
+      this.form.IdTipoRecetaAtencion = this.esRecetaEspecial ? 5 : this.form.IdTipoRecetaAtencion // add receta especial
       this.form.errors.clear();
       this.form.Detalles.forEach((element, idx) => {
         // if (this.isNull(element.Cantidad) || element.Cantidad == 0) {
@@ -1448,6 +1478,22 @@ export default {
         this.$refs.PrescripcionHistory.getData();
       }
     },
+
+    async validaProductoControlado(item) {
+      try {
+        this.loadingControlado = true
+        const params = {
+          DocIdentidadExt: this.form.DocIdentidadExt,
+          IdProducto: item.IdProducto
+        }
+        const { data } = await axios.get('/farmacia/preventa/search/producto-controlado', { params } )
+        return data
+      } catch (error) {
+        return null
+      } finally {
+        this.loadingControlado = false;
+      }
+    }
   },
 };
 </script>

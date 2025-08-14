@@ -9,6 +9,8 @@ class TipoRecetaAtencion extends ModelSIGH
     protected $primaryKey   = "Id";
     protected $table = 'TipoRecetaAtencion';
 
+    const RECETA_ESPECIAL = 5;
+
     protected $fillable = [
         'Tipo',
         'Activo',

@@ -11,7 +11,7 @@ class CreateVentaDatosAdicionalesTable extends Migration
     {
         Schema::connection('sigh')->create('VentaDatosAdicionales', function (Blueprint $table) {
             $table->id('Id');
-            $table->foreignId('IdReceta');
+            $table->foreignId('IdReceta')->nullable();
             $table->foreignId('MovNumero')->nullable()->index('MovNumero_idx');
             $table->foreignId('IdPreVenta')->nullable()->index('IdPreVenta_idx');
             $table->foreignId('IdTipoDocumento');

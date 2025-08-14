@@ -5,6 +5,7 @@ namespace Modules\Farmacia\Http\Requests;
 use App\SIGH\Models\Common\Atencion;
 use Carbon\Carbon;
 use Illuminate\Foundation\Http\FormRequest;
+use Modules\Common\Models\TipoRecetaAtencion;
 use Modules\Farmacia\Rules\RecetaFarmDespachoRule;
 use Modules\Farmacia\Rules\StockPuedeDispensarRule;
 use Modules\Facturacion\Models\TipoFinanciamiento;
@@ -25,6 +26,7 @@ class VentaStoreRequest extends FormRequest
         $param247 = $this->Parametros->where('IdParametro', 247)->first()->ValorTexto; //MAX_ITEM_TICKET
         $current = Carbon::now();
         $current->addMinute();
+        $recetaEspecial = TipoRecetaAtencion::RECETA_ESPECIAL;
         return [
             // 'MovNumero'               => 'required',
             'DocumentoNumero'         => 'nullable',
@@ -73,10 +75,10 @@ class VentaStoreRequest extends FormRequest
             'Detalles.*.Total'          => 'required|numeric|gt:0',
 
             // receta especial
-            'Recibe.IdTipoDocumento'  => 'required_if:IdTipoRecetaAtencion,5',
-            'Recibe.NroDocumento'     => 'required_if:IdTipoRecetaAtencion,5',
-            'Recibe.ApellidosNombre'  => 'required_if:IdTipoRecetaAtencion,5',
-            'Recibe.Direccion'        => 'required_if:IdTipoRecetaAtencion,5',
+            'Recibe.IdTipoDocumento'  => 'required_if:IdTipoRecetaAtencion,'.$recetaEspecial,
+            'Recibe.NroDocumento'     => 'required_if:IdTipoRecetaAtencion,'.$recetaEspecial,
+            'Recibe.ApellidosNombre'  => 'required_if:IdTipoRecetaAtencion,'.$recetaEspecial,
+            'Recibe.Direccion'        => 'required_if:IdTipoRecetaAtencion,'.$recetaEspecial,
 
         ];
     }

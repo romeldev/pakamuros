@@ -40,6 +40,7 @@ class CatalogoMedicamentoResource extends JsonResource
             '_SaldosFarm' => $this->Saldos,
             'TipoProducto' => $this->TipoProducto,
             'TipoProductoSismed' => $this->TipoProductoSismed,
+            'EsControlado' => $this->EsControlado,
         ];
     }
 }
