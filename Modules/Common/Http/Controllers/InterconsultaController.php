@@ -3,6 +3,7 @@
 namespace Modules\Common\Http\Controllers;
 
 use App\Services\TicketGenerator;
+use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\ConsultaExterna\ProgramacionMedica;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -12,6 +13,7 @@ use Modules\Common\Http\Requests\InterconsultaRequest;
 use Modules\Common\Http\Resources\InterconsultaResource;
 use Modules\Common\Models\Interconsulta;
 use Modules\Common\Http\Requests\InterconsultaRespuestaRequest;
+use Modules\Common\Http\Resources\InterconsultaEspecialistaResource;
 use Modules\Common\Http\Resources\InterconsultaInfoResource;
 use Modules\Common\Http\Resources\InterEspecialidadProgramadResource;
 use Modules\Common\Http\Resources\InterconsultaShowResource;
@@ -228,5 +230,22 @@ class InterconsultaController extends Controller
         $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
         $pdf->loadHTML($view);
         return $pdf->inline();
+    }
+
+    public function buscarEspecialistas(Request $request) {
+        $data = Medico::with('Empleado')
+            ->whereHas('Especialidades', function ($query) use ($request) {
+                $query->where('Especialidades.IdEspecialidad', $request->IdEspecialidad);
+            })
+            ->get();
+
+        return InterconsultaEspecialistaResource::collection($data);
+    }
+
+    public function asignarEspecialista(Interconsulta $interconsulta, Request $request)
+    {
+        $interconsulta->IdMedicoSolicitado = $request->IdMedico;
+        $interconsulta->save();
+        return new InterconsultaSolicitudResource($interconsulta);
     }
 }

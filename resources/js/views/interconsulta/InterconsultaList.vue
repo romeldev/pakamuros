@@ -51,12 +51,13 @@
                             {{ item.Fecha | moment('DD/MM/YYYY HH:mm A')}}
                         </template>
                         <template v-slot:[`item.Especialista`]="{ item }" >
-                            <div v-if="!!item.IdMedicoSolicitado">
-                                {{ item.MedicoSolicitado }}
+                            <div v-if="!!item.IdEspecialista">
+                                {{ item.Especialista }}
+                                <v-icon small @click="openSeleccionarEspecialista(item)">mdi-pencil</v-icon>
                             </div>
                             <v-btn v-else
                                 color="amber darken-3"
-                                @click="onAsignarEspecialista(item)"
+                                @click="openSeleccionarEspecialista(item)"
                                 icon
                                 class="d-flex mx-auto"
                                 title="Asignar Especialista"
@@ -67,13 +68,13 @@
                         
                         <template v-slot:[`item.actions`]="{ item }" >
                             <v-btn
-                                color="amber darken-3"
-                                @click="onAsignarEspecialista(item)"
+                                color="info"
+                                @click="onResponderSolicitud(item)"
                                 icon
                                 class="d-flex mx-auto"
-                                title="Asignar Especialista"
+                                title="Responder"
                             >
-                                <v-icon>mdi-account-plus</v-icon>
+                                <v-icon>mdi-clipboard-edit-outline</v-icon>
                             </v-btn>
                         </template>
                     </v-data-table>
@@ -97,13 +98,22 @@
                 </v-col>
             </v-row>
         </v-card-text>
+        <SeleccionarEspecialista
+            ref="AsignarEspecialista"
+            @submited="handleSeleccionarEspecialista"
+        />
     </v-card>
 </template>
 
 <script>
 import {mapState}  from 'vuex'
+import SeleccionarEspecialista from './SeleccionarEspecialista.vue'
 
 export default {
+    components: {
+        SeleccionarEspecialista,
+    },
+
     data() {
         return {
             icon: 'mdi-handshake',
@@ -160,6 +170,22 @@ export default {
     },
 
     methods: {
+
+        onResponderSolicitud() {
+
+        },
+
+        openSeleccionarEspecialista(solicitud) {
+            this.$refs.AsignarEspecialista.open(solicitud)
+        },
+
+        handleSeleccionarEspecialista(solicitud) {
+            let item = this.items.find(i => i.IdInterconsulta === solicitud.IdInterconsulta)
+            console.log("actualiza solicitud", item)
+            item.IdEspecialista = solicitud.IdEspecialista
+            item.Especialista = solicitud.Especialista
+        },
+
         goAtencion(interconsulta) {
             // console.log('goAtencion', interconsulta)
             this.$router.push({

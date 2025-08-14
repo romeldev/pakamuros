@@ -22,11 +22,12 @@ class InterconsultaSolicitudResource extends JsonResource
             'Fecha' => $this->FechaSolicitud,
             'Estado' => $this->Estado,
             'Servicio' => $this->Servicio->Nombre,
+            'IdEspecialidad' => $this->IdEspecialidadSolicitada,
             'Especialidad' => $this->EspecialidadSolicitada->Nombre,
             'Motivo' => $this->MotivoInterconsulta->Descripcion,
 
-            'IdMedicoSolicitado' => $this->MedicoSolicitado->IdMedico,
-            'MedicoSolicitado' => $this->MedicoSolicitado->Empleado->ApellidosNombres,
+            'IdEspecialista' => $this->MedicoSolicitado->IdMedico,
+            'Especialista' => $this->MedicoSolicitado->Empleado->ApellidosNombres,
         ];
     }
 }

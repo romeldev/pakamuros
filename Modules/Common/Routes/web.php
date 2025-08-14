@@ -36,6 +36,8 @@ Route::prefix('common')->group(function() {
 
 
     // INTERCONSULTAS
+
+
     Route::get('/interconsultas/solicitudes', 'InterconsultaController@solicitudes');
     Route::apiResource('/interconsultas', 'InterconsultaController');
 
@@ -45,6 +47,10 @@ Route::prefix('common')->group(function() {
     Route::get('/interconsultas/especialidades/programadas', 'InterconsultaController@especialidadesProgramadas');
     Route::get('/interconsultas/{interconsulta}/info', 'InterconsultaController@info');
     Route::get('/interconsultas/{interconsulta}/formato', 'InterconsultaController@formato');
+
+
+    Route::get('/interconsultas/buscar/especialistas', 'InterconsultaController@buscarEspecialistas');
+    Route::put('/interconsultas/{interconsulta}/especialista', 'InterconsultaController@asignarEspecialista');
 
 
     Route::apiResource('solicitudes-procedimientos', 'SolicitudProcedimientoController')
