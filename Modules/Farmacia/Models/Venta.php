@@ -165,7 +165,7 @@ class Venta extends ModelSIGH
             $this->movTipo = $request->MovTipo;
         }
         $this->save();
-        if ($this->Receta->EsRecetaEspecial) {
+        if ($this->idReceta && $this->Receta->EsRecetaEspecial) {
            $this->DatosAdicionales->saveData($request);
         }
         
