@@ -1,6 +1,6 @@
 <template>
     <v-row>
-        <v-col cols="12" sm="8">
+        <v-col cols="12" sm="12" md="12" lg="7">
             <DiagnosticosEgreso
                 :readonly="!ateProcEditable"
                 :IdAtencion="atencion.IdAtencion"
@@ -11,7 +11,7 @@
             />
         </v-col>
 
-        <v-col cols="12" sm="4">
+        <v-col cols="12" sm="12" md="12" lg="5">
             <v-textarea :clearable="ateProcEditable"
                 v-model="form.DescripcionResultado"
                 filled

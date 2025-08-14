@@ -1,6 +1,6 @@
 <template>
     <v-row>
-        <v-col cols="12" sm="12" md="7">
+        <v-col cols="12" sm="12" md="12" lg="7">
             <Procedimientos
                 :readonly="!ateProcEditable"
                 :IdAtencion="atencion.IdAtencion"
@@ -13,7 +13,7 @@
                 :HisProgramas="showLabs"            
             />
         </v-col>
-        <v-col cols="12" sm="12" md="5">
+        <v-col cols="12" sm="12" md="12" lg="5">
             <Recetas ref="Recetas"
                 :readonly="!ateProcEditable"
                 :atencion="atencion"
@@ -35,9 +35,7 @@
                 background-color="grey lighten-5"
                 label="Descripción"
                 rows="6"
-                append-icon="mdi-comment"
                 shaped
-                hide-details="auto"
                 :readonly="!ateProcEditable"
                 ></v-textarea>
             <div class="text-right mt-2">

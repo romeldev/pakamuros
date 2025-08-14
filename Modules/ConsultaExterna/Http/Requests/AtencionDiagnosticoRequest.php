@@ -29,7 +29,15 @@ class AtencionDiagnosticoRequest extends FormRequest
         $id = ($model = $this->route('atencionDiagnostico'))? $model->IdAtencionDiagnostico : 'NULL';
         $rules = [
             'IdAtencion' => 'required|integer',
-            'IdDiagnostico' => "required|integer|unique:sigh.AtencionesDiagnosticos,IdDiagnostico,$id,IdAtencionDiagnostico,IdAtencion,$this->IdAtencion",
+            //'IdDiagnostico' => "required|integer|unique:sigh.AtencionesDiagnosticos,IdDiagnostico,$id,IdAtencionDiagnostico,IdAtencion,$this->IdAtencion",
+            'IdDiagnostico' => [
+                'required',
+                'integer',
+                Rule::unique('sigh.AtencionesDiagnosticos', 'IdDiagnostico')
+                    ->where('IdAtencion', $this->IdAtencion)
+                    ->where('IdClasificacionDx', $this->IdClasificacionDx)
+                    ->ignore($this->IdAtencionDiagnostico, 'IdAtencionDiagnostico'),
+            ],
             'IdClasificacionDx' => 'required|integer',
             'IdSubClasificacionDx' => 'required|integer',
             //'IdHisLab'    => 'required'

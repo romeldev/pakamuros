@@ -1,6 +1,6 @@
 <template>
     <v-row>
-        <v-col cols="12" sm="8">
+        <v-col cols="12" lg="8" md="12" sm="12">
             <Diagnosticos
                 :readonly="!ateProcEditable"
                 :IdAtencion="atencion.IdAtencion"
@@ -11,8 +11,8 @@
             />
         </v-col>
 
-        <v-col cols="12" sm="4">
-            <v-textarea 
+        <v-col cols="12" lg="4" md="12" sm="12">
+            <v-textarea
                 :clearable="ateProcEditable"
                 v-model="form.DescripcionMotivo"
                 filled
@@ -21,7 +21,6 @@
                 background-color="grey lighten-5"
                 label="Descripción"
                 rows="3"
-                append-icon="mdi-comment"
                 shaped
                 hide-details="auto"
                 :readonly="!ateProcEditable"
@@ -98,6 +97,5 @@ export default {
 }
 </script>
 
-<style>
-
+<style scoped>
 </style>

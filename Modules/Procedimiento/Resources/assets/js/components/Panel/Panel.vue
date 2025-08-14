@@ -111,7 +111,7 @@ export default {
                 { text: 'Motivo', path: 'procedimiento.orden.motivo', icon: 'mdi-account-file-text-outline' },
                 { text: 'Procedimientos', path: 'procedimiento.orden.procedimientos', icon: 'mdi-hammer-screwdriver' },
                 { text: 'Resultado', path: 'procedimiento.orden.resultado', icon: 'mdi-file-document-outline' },
-                { text: 'Anatomía Patológica', path: 'procedimiento.orden.anatomiaPatologica', icon: 'mdi-microscope' },
+                { text: 'Solicitudes', path: 'procedimiento.orden.solicitudes', icon: 'mdi-microscope' },
                 { text: 'Egreso', path: 'procedimiento.orden.egreso', icon: 'mdi-door-open' },
             ],
         }

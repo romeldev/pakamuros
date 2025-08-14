@@ -1,12 +1,22 @@
 <template>
     <v-row>
-        <v-col cols="12" sm="12">
+        <v-col cols="12" sm="12" md="12" lg="7">
             <Solicitudes ref="Solicitudes"
                 :IdAtencion="atencion.IdAtencion"
                 :Atencion="atencion"
                 :Paciente="paciente"
                 :readMode="!ateProcEditable"
                 :IdOrdenProcedimiento="orden.IdOrden"
+            />
+        </v-col>
+        <v-col cols="12" sm="12" md="12" lg="5">
+            <ApoyoDx ref="ApoyoDx"
+                :readonly="!ateProcEditable"
+                :atencion="atencion"
+                :diagnosticos="diagnosticos"
+                :IdMedico="atencion.IdMedicoIngreso"
+                :IdServicio="atencion.IdServicioIngreso"
+                :items="recetasServ"
             />
         </v-col>
     </v-row>
@@ -17,6 +27,7 @@
 
 import { mapState } from 'vuex'
 import Solicitudes from '@moduleAnatoPato/components/Solicitudes/Index.vue'
+import ApoyoDx from '../../components/ApoyoDx/Index.vue'
 
 export default {
     components: {

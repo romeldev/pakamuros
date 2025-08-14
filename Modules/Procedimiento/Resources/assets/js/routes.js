@@ -36,9 +36,9 @@ export default [
                 component: require('@moduleProcedimiento/views/atencion/resultado').default,
             },
             {
-                path: "anatomia-patologica",
-                name: "procedimiento.orden.anatomiaPatologica",
-                component: require('@moduleProcedimiento/views/atencion/anatomiaPatologica').default,
+                path: "solicitudes",
+                name: "procedimiento.orden.solicitudes",
+                component: require('@moduleProcedimiento/views/atencion/solicitudes').default,
             },
             {
                 path: "egreso",

@@ -26,7 +26,7 @@
             <v-divider class="ma-0"></v-divider>
             <v-card-text class="px-0 py-0">
                 <v-data-table dense
-                    :headers="headers"
+                    :headers="headers.filter(h => !h.value.includes('HisLab') || items.some(i => i[h.value]))"
                     :items="items"
                     disable-sort
                     disable-filtering
@@ -43,15 +43,15 @@
                     </template>
 
                     <template v-slot:[`item.HisLab`]="{ item }" >
-                        {{ (item.HisLab.Codigo == LAB_NUMERIC && item.HisLab.Estado == '1')  ? item.LabNumeric : item.HisLab.Valor}}
+                        {{ (item.HisLab?.Codigo == LAB_NUMERIC && item.HisLab?.Estado == '1')  ? item.LabNumeric : item.HisLab?.Valor}}
                     </template>
 
                     <template v-slot:[`item.HisLab2`]="{ item }" >
-                        {{ (item.HisLab2.Codigo == LAB_NUMERIC && item.HisLab2.Estado == '1')  ? item.Lab2Numeric : item.HisLab2.Valor}}
+                        {{ (item.HisLab2?.Codigo == LAB_NUMERIC && item.HisLab2?.Estado == '1')  ? item.Lab2Numeric : item.HisLab2?.Valor}}
                     </template>
 
                     <template v-slot:[`item.HisLab3`]="{ item }" >
-                        {{ (item.HisLab3.Codigo == LAB_NUMERIC && item.HisLab3.Estado == '1')  ? item.Lab3Numeric : item.HisLab3.Valor}}
+                        {{ (item.HisLab3?.Codigo == LAB_NUMERIC && item.HisLab3?.Estado == '1')  ? item.Lab3Numeric : item.HisLab3?.Valor}}
                     </template>
 
                     <template v-slot:[`item.IdSubClasificacionDx`]="{ item, index }" >
