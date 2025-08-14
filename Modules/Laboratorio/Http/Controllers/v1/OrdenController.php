@@ -111,7 +111,7 @@ class OrdenController extends Controller
             $watermark = $user->generateWatermark();
             $pdf->getMpdf()->SetWatermarkImage($watermark, 0.12, 'P', 'P');
         } else {
-            $pdf->getMpdf()->SetWatermarkImage(public_path("img/hosp-svg.jpg"), 0.1, 'F', 'P');
+            $pdf->getMpdf()->SetWatermarkImage(logoHospital('path'), 0.1, 'F', 'P');
         }
         $html = view('laboratorio::reports.pdf.orden.header', compact('orden'))->render();
         $pdf->loadHeaderHtml($html);
