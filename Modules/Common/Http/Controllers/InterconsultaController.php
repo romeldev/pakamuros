@@ -5,6 +5,7 @@ namespace Modules\Common\Http\Controllers;
 use App\Services\TicketGenerator;
 use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\ConsultaExterna\ProgramacionMedica;
+use App\SIGH\Models\Maestra\TipoServicio;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -150,12 +151,16 @@ class InterconsultaController extends Controller
             'MedicoSolicitado.Empleado',
             'MotivoInterconsulta',
         ])
+        ->whereHas('Atencion', function($query) use ($request) {
+            $query->whereIn('IdTipoServicio', [TipoServicio::EMERGENCIA, TipoServicio::HOSPITALIZACION]);
+        })
         ->when($request->IdEspecialidad, function ($query) use ($request) {
             return $query->where('IdEspecialidadSolicitada', $request->IdEspecialidad);
         })
         ->when($request->Fecha, function ($query) use ($request) {
-            return $query->whereDate('FechaSolicitud', $request->Fecha);
+            return $query->whereDate('FechaSolicitud', '<=', $request->Fecha);
         })
+        ->orderBy('FechaSolicitud', 'desc')
         ->paginate($request->itemsPerPage?? 10);
 
         return InterconsultaSolicitudResource::collection($data);

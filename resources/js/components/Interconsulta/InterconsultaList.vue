@@ -106,7 +106,7 @@
 </template>
 
 <script>
-import {mapState}  from 'vuex'
+import { mapState }  from 'vuex'
 import SeleccionarEspecialista from './SeleccionarEspecialista.vue'
 
 export default {
@@ -171,8 +171,8 @@ export default {
 
     methods: {
 
-        onResponderSolicitud() {
-
+        onResponderSolicitud(solicitud) {
+            this.$emit('click:responder', solicitud)
         },
 
         openSeleccionarEspecialista(solicitud) {

@@ -51,6 +51,9 @@ Route::prefix('common')->group(function() {
 
     Route::get('/interconsultas/buscar/especialistas', 'InterconsultaController@buscarEspecialistas');
     Route::put('/interconsultas/{interconsulta}/especialista', 'InterconsultaController@asignarEspecialista');
+    
+    
+    Route::get('/interconsultas/solicitudes/{interconsulta}', 'InterconsultaSolicitudController@show');
 
 
     Route::apiResource('solicitudes-procedimientos', 'SolicitudProcedimientoController')

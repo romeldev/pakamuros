@@ -1,16 +1,13 @@
 <template>
-    <div>
-        <InterconsultaList ref="InterconsultaList" />
-    </div>
+    <Interconsultas />
 </template>
 
 <script>
-
-import InterconsultaList from './InterconsultaList.vue'
+import Interconsultas from '../../components/Interconsulta/Index.vue'
 
 export default {
     components: {
-        InterconsultaList,
+        Interconsultas,
     },
 }
 </script>
