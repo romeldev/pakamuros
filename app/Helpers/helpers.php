@@ -550,7 +550,7 @@ if (!function_exists('make_watermark')) {
         // Libera la memoria utilizada por la imagen
         imagedestroy($im);
 
-        return asset("storage/watermark/" . $uuid);
+        return public_path("storage/watermark/" . $uuid);
     }
 }
 
