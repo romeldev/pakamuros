@@ -5,10 +5,10 @@
           <b>{{ title }}</b>
 
           <v-btn small icon color="primary" class="ml-1"
-                        @click="clickCrud()">
-                        <v-icon>mdi-plus</v-icon>
-                    </v-btn>
-                    <v-spacer></v-spacer>
+            @click="clickCrud()">
+            <v-icon>mdi-plus</v-icon>
+          </v-btn>
+          <v-spacer></v-spacer>
                 <!-- Botón para mostrar/ocultar
                 <v-btn text
                     :color="isVisible ? 'error' : 'primary'"
@@ -17,6 +17,14 @@
                     <v-icon left>{{ isVisible ? 'mdi-minus' : 'mdi-plus' }}</v-icon>
                     {{ isVisible ? 'Ocultar Filtros' : 'Mostrar Filtros' }}
                 </v-btn>-->
+          <!-- Boton para exportar en excel -->
+          <v-btn
+            color = "#107D42" dark small
+            @click="generateReport()"
+            title="Generar Reporte">
+            <v-icon>mdi-microsoft-excel</v-icon>
+            Exportar
+          </v-btn>
     </v-card-title>
     <v-divider class="ma-0"></v-divider>
     <v-card-text>
@@ -223,7 +231,15 @@ export default {
     updateItem({ action, item }) {
       this.getData();
     },
-
+    //hacer la peticion get a la ruta /
+    generateReport(){
+      let query = QueryString.stringify(
+        {
+          ...this.form.data()
+        }
+      )
+      window.open(`/programacion/turnos/asistencial/excel?${query}`,'_blank')
+    }
   },
 };
 </script>

@@ -36,4 +36,6 @@ Route::prefix('programacion')->group(function() {
       Route::get('prog-medica/excel', 'ReporteController@programacionMedicaExportExcel');
       Route::post('buscar-medico', 'ReporteController@buscarMedico');
     //});
+    // ruta para reporte de formato programacines minsa
+    Route::get('turnos/asistencial/excel', 'ReporteController@programacionAsistencialExcel');
 });
