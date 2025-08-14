@@ -352,7 +352,7 @@ class ReporteController extends Controller
                 } else {
                     // Día sin turno
                     $fila['dias'][] = [
-                        'codigo' => '-',
+                        'codigo' => ' ',
                         'horas' => 0
                     ];
                 }
@@ -433,13 +433,17 @@ class ReporteController extends Controller
       $mesDias = $this->getMesDias($encabezado->anio, $encabezado->mes);
       
       $data = $this->formatoreporte($results, $mesDias);
-
       //dd($data);
+      $total_horas = 0;
+      foreach ($data as $row) {
+          $total_horas += $row['horas_totales'];
+      }
 
       return [
          'encabezado' => $encabezado,
          'data' => $data,
-         'mesDias' => $mesDias
+         'mesDias' => $mesDias,
+         'total_horas' => $total_horas
       ];
    }
 
@@ -450,9 +454,10 @@ class ReporteController extends Controller
       $data = $dataoriginal['data'];
       $dataEncabezado = $dataoriginal['encabezado'];
       $mesDias = $dataoriginal['mesDias'];
+      $total_horas = $dataoriginal['total_horas'];
       //dd($mesDias);
       //dd($dataEncabezado);
-      return Excel::download(new ProgramacionAsistencial($dataEncabezado, $data, $mesDias), 'ProgramacionAsistencial2025.xlsx');
+      return Excel::download(new ProgramacionAsistencial($dataEncabezado, $data, $mesDias, $total_horas), 'ProgramacionAsistencial2025.xlsx');
 
    }
 

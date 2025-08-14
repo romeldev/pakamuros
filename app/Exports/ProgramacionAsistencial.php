@@ -19,12 +19,14 @@ class ProgramacionAsistencial implements FromView
     protected $dataEncabezado;
     protected $data;
     protected $mesDias;
+    protected $total_horas;
 
-    public function __construct($dataEncabezado, $data, $mesDias)
+    public function __construct($dataEncabezado, $data, $mesDias, $total_horas)
     {
         $this->dataEncabezado = $dataEncabezado;
         $this->data = $data;
         $this->mesDias = $mesDias;
+        $this->total_horas = $total_horas;
     }
 
     public function view(): View
@@ -32,7 +34,8 @@ class ProgramacionAsistencial implements FromView
         return view('excel.common.programacionAsistencial', [
             'data' => $this->data,
             'dataEncabezado'       => $this->dataEncabezado,
-            'mesDias'              => $this->mesDias
+            'mesDias'              => $this->mesDias,
+            'total_horas'          => $this->total_horas
         ]);
     }
 }

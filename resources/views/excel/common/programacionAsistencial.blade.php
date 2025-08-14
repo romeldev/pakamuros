@@ -28,20 +28,20 @@
         <tr>
             <td></td>
             <td></td>
-            <td><strong>AÑO</strong></td>
-            <td colspan="4">{{ $dataEncabezado->anio ?? '' }}</td>
+            <td style="background-color: #e7e6e6; border: 1px solid black;"><strong>AÑO</strong></td>
+            <td colspan="4" style="background-color: #e7e6e6; border: 1px solid black;">{{ $dataEncabezado->anio ?? '' }}</td>
             <td colspan="10"></td>
-            <td><strong>DEPARTAMENTO</strong></td>
-            <td>{{ $dataEncabezado->departamento ?? '' }}</td>
+            <td colspan="4" style="background-color: #e7e6e6; border: 1px solid black;"><strong>DEPARTAMENTO</strong></td>
+            <td style="background-color: #e7e6e6; border: 1px solid black;">{{ $dataEncabezado->departamento ?? '' }}</td>
         </tr>
         <tr>
             <td></td>
             <td></td>
-            <td><strong>MES</strong></td>
-            <td colspan="4">{{ $dataEncabezado->mes ?? '' }}</td>
-            <td colspan="10"></td>
-            <td><strong>SERVICIO</strong></td>
-            <td>{{ $dataEncabezado->servicio ?? '' }}</td>
+            <td style="background-color: #e7e6e6; border: 1px solid black;"><strong>MES</strong></td>
+            <td colspan="4" style="background-color: #e7e6e6; border: 1px solid black;">{{ $dataEncabezado->mes ?? '' }}</td>
+            <td colspan="10" style="background-color: #e7e6e6; border: 1px solid black;"></td>
+            <td colspan="4" style="background-color: #e7e6e6; border: 1px solid black;"><strong>SERVICIO</strong></td>
+            <td style="background-color: #e7e6e6; border: 1px solid black;">{{ $dataEncabezado->servicio ?? '' }}</td>
         </tr>
         <tr>
             <td></td>
@@ -92,12 +92,12 @@
         <tr></tr>
 
         <!-- Encabezados de tabla principal -->
-        <tr style="text-align: center; font-weight: bold; background-color: #f0f0f0;">
-            <th rowspan="2">ITEM</th>
-            <th rowspan="2">DNI</th>
-            <th rowspan="2">APELLIDOS Y NOMBRES</th>
-            <th rowspan="2">REGIMEN LABORAL</th>
-            <th rowspan="2">N° HORAS TOTALES</th>
+        <tr style="text-align: center; font-weight: bold; background-color: #e7e6e6;">
+            <th rowspan="2" style="font-weight: bold; text-align: center; width: 10px">ITEM</th>
+            <th rowspan="2" style="font-weight: bold; text-align: center; width: 15px">DNI</th>
+            <th rowspan="2" style="font-weight: bold; text-align: center; width: 30px">APELLIDOS Y NOMBRES</th>
+            <th rowspan="2" style="font-weight: bold; text-align: center; width: 15px">REGIMEN <br> LABORAL</th>
+            <th rowspan="2" style="font-weight: bold; text-align: center; width: 10px">N° HORAS <br> TOTALES</th>
             {{-- <th>M</th> --}}
             @foreach($mesDias as $dia)
                 <th>{{ $dia['nombre'] }}</th>
@@ -106,7 +106,7 @@
         <tr>
             {{-- <th>1</th> --}}
             @foreach($mesDias as $dia)
-                <th>{{ $dia['dia'] }}</th>
+                <th style="width: 5px">{{ $dia['dia'] }}</th>
             @endforeach
             <th>M</th>
             <th>T</th>
@@ -130,10 +130,13 @@
         <td>{{ $row['apellido_paterno'] . ' ' . $row['apellido_materno'] . ' ' . $row['nombres'] }}</td>
         <td>{{ $row['regimen_laboral'] }}</td>
 
+        {{-- Total --}}
+        <td>{{ $row['horas_totales'] }}</td>
+
         {{-- Días --}}
         @foreach($row['dias'] as $dia)
             <td>
-                {{ $dia['horas'] }}
+                {{ $dia['codigo'] }}
 
                 {{-- {{ $dia['codigo'] }}
                 <small>({{ $dia['horas'] }})</small> --}}
@@ -145,13 +148,12 @@
             <td>{{ $horas }}</td>
         @endforeach
 
-        {{-- Total --}}
-        <td>{{ $row['horas_totales'] }}</td>
     </tr>
 @endforeach
         <tr>
             <td colspan="2"></td>
-            <td> TOTAL </td>
+            <td colspan="2" > TOTAL </td>
+            <td>{{ $total_horas }}</td>
         </tr>
         <tr></tr>
         <tr>
