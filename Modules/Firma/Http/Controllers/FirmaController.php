@@ -348,6 +348,10 @@ class FirmaController extends Controller
             $fileUrl = "http://{$dockerService}{$filePath}";
         }
 
+
+        \Log::info("Sign doc stream from: {$fileUrl}");
+
+
         $contents = base64_encode(file_get_contents($fileUrl));
         // $client = new \GuzzleHttp\Client();
         // $response = $client->get($fileUrl);

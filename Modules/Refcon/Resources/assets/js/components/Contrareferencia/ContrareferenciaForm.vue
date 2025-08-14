@@ -127,14 +127,14 @@
 
                 <v-spacer />
 
-                <v-btn class="orange" dark
+                <!--v-btn class="orange" dark
                     v-if="this.form.IdSolicitud && !form.Enviado && action=='edit'"
                     @click="onSend(form.IdSolicitud)"
                     :loading="sending"
                 >
                     <v-icon left>mdi-send</v-icon>
                     Enviar
-                </v-btn>
+                </v-btn-->
 
                 <v-btn color="primary"
                     v-if="action=='create'"
