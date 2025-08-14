@@ -300,7 +300,7 @@ class SOPSolicitud extends Model
         $this->intervencionesPivot()->saveMany($intervenciones);
 
         \App\Models\Auditoria::Registrar(auth()->id(), 'cqx_solicitud_sala_operaciones', 'Registrar', $this->id);
-
+        $this->saveReporteSolicitudSop();
         return $this;
     }
 }

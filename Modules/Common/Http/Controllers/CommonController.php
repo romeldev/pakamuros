@@ -488,7 +488,8 @@ class CommonController extends Controller
         $meta['cargos'] = TipoCargo::orderBy('Cargo')->displaySelect();
         $meta['departamentos'] = DepartamentoHospital::query()
             ->with(['Especialidades' => function ($query) {
-                $query->orderBy('Nombre');
+                $query->where('Estado', 1)
+                    ->orderBy('Nombre');
             }])
             ->orderBy('Nombre')
             ->get();
@@ -1193,7 +1194,12 @@ class CommonController extends Controller
 
     public function getMetaCamaForm($request)
     {
-        $servicios = CommonServicio::with('TipoServicio')->has('Camas')->orderBy('Nombre')->get();
+        $servicios = CommonServicio::with('TipoServicio')
+            ->has('camas')
+            ->orderBy('Nombre')
+            ->get(['IdServicio','Nombre','IdTipoServicio']);
+
+        $serviceIds = $servicios->pluck('IdServicio')->toArray();
 
         $tiposServicios = $servicios->pluck('TipoServicio')->unique()->values();
 
@@ -1213,12 +1219,32 @@ class CommonController extends Controller
                 'Descripcion' => $item->Descripcion,
             ];
         });
+        $serviceIds = $servicios->pluck('IdServicio')->toArray();
 
-        $data['servicios'] = $servicios->map(function ($item) {
+        // Consulta agrupada: por servicio y por estado
+        $counts = DB::connection('sigh')->table('Camas')
+            ->select('IdServicioPropietario as IdServicio', 'IdEstadoCama', DB::raw('COUNT(*) as total'))
+            ->whereIn('IdServicioPropietario', $serviceIds)
+            ->groupBy('IdServicioPropietario', 'IdEstadoCama')
+            ->get();
+        // Convertir a mapa: serviceId => [estadoId => count, total => x]
+        $map = [];
+        foreach ($counts as $r) {
+            $sid = $r->IdServicio;
+            $estado = $r->IdEstadoCama;
+            $map[$sid]['by_estado'][$estado] = $r->total;
+            $map[$sid]['total'] = ($map[$sid]['total'] ?? 0) + $r->total;
+        }
+        $data['servicios'] = $servicios->map(function($item) use ($map) {
+                $sid = $item->IdServicio;
+                $byEstado = $map[$sid]['by_estado'] ?? [];
             return [
                 'IdServicio' => $item->IdServicio,
                 'Nombre' => $item->Nombre,
                 'IdTipoServicio' => $item->IdTipoServicio,
+                'TotalCamas' => (int) ($map[$sid]['total'] ?? 0),
+                'Disponibles' => (int) ($byEstado[1] ?? 0),
+                'Ocupadas'   => (int) ($byEstado[3] ?? 0),
             ];
         });
 
