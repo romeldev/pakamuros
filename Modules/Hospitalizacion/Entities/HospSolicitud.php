@@ -136,6 +136,7 @@ class HospSolicitud extends Model
         });
         $this->diagnosticosPivot()->delete();
         $this->diagnosticosPivot()->saveMany($diagnosticos);
+        $this->saveReporteSolicitudHosp();
         return $this;
     }
 }
