@@ -233,7 +233,7 @@ class FarmPreVenta extends ModelSIGH
 
         $this->save();
 
-        if($this->RecetaFarm->EsRecetaEspecial){
+        if( $this->IdReceta && $this->RecetaFarm->EsRecetaEspecial){
             $this->DatosAdicionales->saveData($request);
         }
         auditSIGH($this, $action);
