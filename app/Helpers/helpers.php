@@ -525,7 +525,7 @@ if (!function_exists('make_watermark')) {
         $uuid = str_replace(' ', '', $text) . '.png';
         $path = $dir . '/' . $uuid;
         if (file_exists($path) && !$regenerate) {
-            return asset("storage/watermark/" . $uuid);
+            return public_path("storage/watermark/" . $uuid);
         }
         // Crea una nueva imagen en blanco
         $im = imagecreate(1000, 1500);
