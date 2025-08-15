@@ -27,6 +27,9 @@ export default {
         recetasFarm: [],
         recetasFarmLoaded: false,
 
+        recetasServ: [],
+        recetasServLoaded: false,
+
         procedimientos: [],
         procedimientosLoaded: false,
 
@@ -101,6 +104,11 @@ export default {
         SET_RECETAS_FARM: (state, value) => {
             state.recetasFarm = value
             state.recetasFarmLoaded = true
+        },
+
+        SET_RECETAS_SERV: (state, value) => {
+            state.recetasServ = value
+            state.recetasServLoaded = true
         },
 
         SET_PROCEDIMIENTOS: (state, value) => {
@@ -195,6 +203,9 @@ export default {
             state.recetasFarm = []
             state.recetasFarmLoaded = false
 
+            state.recetasServ = []
+            state.recetasServLoaded = false
+
             state.datosOrden =  {},
             state.datosOrdenLoaded = false,
 
@@ -266,6 +277,7 @@ export default {
 
                 commit('SET_PROCEDIMIENTOS', data.Procedimientos)
                 commit('SET_RECETAS_FARM', data.RecetasFarm)
+                commit('SET_RECETAS_SERV', data.RecetasServ)
 
                 commit('SET_CONTRAREFERENCIA', data.Atencion.Contrareferencia)
                 delete data.Atencion.Contrareferencia
@@ -295,6 +307,15 @@ export default {
                 method: 'GET',
             }).then( data => {
                 commit('SET_RECETAS_FARM', data)
+            })
+        },
+
+        fetchRecetasServ({ state, dispatch, commit }) {
+            return dispatch('fetch', {
+                url: `/common/receta-servs?IdAtencion=${state.IdAtencion}`,
+                method: 'GET',
+            }).then( data => {
+                commit('SET_RECETAS_SERV', data)
             })
         },
 
@@ -337,6 +358,14 @@ export default {
                 return state.recetasFarm
             }else {
                 return dispatch('fetchRecetasFarm')
+            }
+        },
+
+        getRecetasServ({dispatch, state}) {
+            if(state.recetasServLoaded) {
+                return state.recetasServ
+            }else {
+                return dispatch('fetchRecetasServ')
             }
         },
 

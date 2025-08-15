@@ -46,6 +46,7 @@ class RecetaServ extends Receta {
             $this->IdAtencion = $request->IdAtencion;
             $this->SecuenciaEstancia = $request->SecuenciaEstancia;
             $this->IdEvolucion = $request->IdEvolucion;
+            $this->IdOrdenProcedimiento = $request->IdOrdenProcedimiento; // modulo procedimientos
             $this->save();
         }else{
             $this->detalles()->delete();

@@ -14,6 +14,7 @@ class DatosOrdenResource extends JsonResource
             'DescripcionProcedimiento' => $this->DescripcionProcedimiento,
             'DescripcionResultado' => $this->DescripcionResultado,
             'Recomendaciones' => $this->Recomendaciones,
+            'Hallazgo' => $this->Hallazgo,
         ];
     }
 

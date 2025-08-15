@@ -197,7 +197,7 @@ class FuaShowResource extends JsonResource
                 return $detalle->Codigo;
             }),
 
-
+            'OrdenProcedimiento' => $this->OrdenProcedimiento,
             'Error' => $this->getFuaError(),
         ];
     }

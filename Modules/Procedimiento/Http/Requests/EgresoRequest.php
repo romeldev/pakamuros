@@ -29,9 +29,20 @@ class EgresoRequest extends FormRequest
         $rules = [
             'Complicacion' => 'required|boolean',
             'ComplicacionText' => 'required_if:Complicacion,true',
-            'Condicion' => 'required',
-            'OtraCondicion' => 'required_if:Condicion,OT',
-            'ProximaCita' => 'required_if:IdDestinoAtencion,60|nullable',
+            //'Condicion' => 'required',
+            //'OtraCondicion' => 'required_if:Condicion,OT',
+            'ProximaCita' => [ 'required_if:IdDestinoAtencion,60,91', 'nullable', 'date',
+                function ($attribute, $value, $fail) {
+                    // Comparar solo la parte de fecha (ignorar hora)
+                    $egresoDate = \Carbon\Carbon::parse($this->FechaHoraEgreso)->startOfDay();
+                    $citaDate = \Carbon\Carbon::parse($value)->startOfDay();
+                    
+                    if ($citaDate->lessThan($egresoDate)) {
+                        $fail('La próxima cita no puede ser anterior a la fecha de egreso');
+                    }
+                }
+            ],
+            'IdCondicionAlta' => 'required|integer',
             
         ];
 
@@ -53,6 +64,20 @@ class EgresoRequest extends FormRequest
                 // validar que al menos tenga un diagnostico
                 if($diagnosticos->count()==0) {
                     $validator->errors()->add('Diagnosticos', 'La atencion no tiene diagnósticos');
+                }
+
+                // DESTINO REFERENCIA
+                $atencion = $this->orden->AtencionProcedimiento;
+                if($this->IdDestinoAtencion){
+                    $atencion->IdDestinoAtencion = $this->IdDestinoAtencion;
+                    if ($atencion->DestinoAtencion->Codigo == 'R' && ($atencion->RecetasServ->count() > 0 || $atencion->SolicitudesAnato->count() > 0)) {
+                        $validator->errors()->add('Diagnosticos', 'La atención con destino referencia no debe contener solicitudes');
+                    }
+                }
+
+                // DESTINO ES HOSPITALIZACION
+                if($atencion->DestinoAtencion->Codigo == 'H' && ($atencion->RecetasServ->count() > 0 || $atencion->SolicitudesAnato->count() > 0)){
+                    $validator->errors()->add('Diagnosticos', "La atención con destino {$atencion->DestinoAtencion->Descripcion } solo debe contener el procedimiento...");
                 }
 
             });

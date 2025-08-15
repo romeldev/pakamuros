@@ -160,6 +160,7 @@ export default {
         atencion: { type: Object, default: () => {} },
         diagnosticos: { type: Array, default: () => [] },
         IdServicio: { type: Number, default: null },
+        IdOrden: { type: Number },
     },
 
     components: {
@@ -188,6 +189,7 @@ export default {
                 SecuenciaEstancia: null,
                 IdEvolucion: null,
                 PuntoCarga: null,
+                IdOrdenProcedimiento: null,
             }),
 
             index: null,
@@ -371,6 +373,7 @@ export default {
             try {
                 this.saving = true
                 this.form.clear()
+                this.form.IdOrdenProcedimiento = this.IdOrden
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
                 const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.IdReceta}`
                 const {data} = await this.form.submit(method, url)

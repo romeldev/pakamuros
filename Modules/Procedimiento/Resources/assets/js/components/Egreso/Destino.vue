@@ -4,6 +4,39 @@
             <v-card-subtitle class="d-flex py-2">
                 <v-icon size="20" left>{{icon}}</v-icon>
                 <b class="mt-1">{{ title }}</b>
+                <v-spacer></v-spacer>
+                <!--v-btn color="info" rounded small
+                    @click="openFua()"
+                    v-if="fua.IdFua"
+                >
+                    <v-icon size="16">mdi-grid</v-icon>&nbsp;FUA
+                </v-btn-->
+
+                <v-menu offset-y v-if="fua.IdFua">
+                    <template v-slot:activator="{ on, attrs }">
+                        <v-btn icon small v-bind="attrs" v-on="on"
+                            :loading="synchronizingFua"
+                            title="Sincronizar FUA"
+                            :disabled="!ateProcEditable"
+                        >
+                            <v-icon size="20">mdi-update</v-icon>
+                        </v-btn>
+                    </template>
+                    <v-list dense class="py-0">
+                        <v-list-item @click="onSyncFua(fua.IdFua, 'farmacia')">
+                            <v-icon small left class="pink--text">mdi-hospital-building</v-icon>
+                            <v-list-item-title class="pink--text">Farmacia</v-list-item-title>
+                        </v-list-item>
+                        <v-list-item @click="onSyncFua(fua.IdFua, 'diagnosticos')">
+                            <v-icon small left class="primary--text">mdi-loupe</v-icon>
+                            <v-list-item-title class="primary--text">Diagnósticos</v-list-item-title>
+                        </v-list-item>
+                        <v-list-item @click="onSyncFua(fua.IdFua, 'procedimientos')">
+                            <v-icon small left class="warning--text">mdi-tools</v-icon>
+                            <v-list-item-title class="warning--text">Procedimientos</v-list-item-title>
+                        </v-list-item>
+                    </v-list>
+                </v-menu>
             </v-card-subtitle>
             <v-divider class="ma-0"></v-divider>
             <v-card-text>
@@ -71,7 +104,7 @@
 
                     </v-col>
                     <v-col cols="12" sm="12" :md=" _esConsultaExterna ? 6 : 12">
-                        <v-col cols="12">
+                        <v-col cols="12" class="pl-0">
                             <v-textarea
                                 dense outlined :clearable="!readonly"
                                 rows="2" auto-grow
@@ -120,7 +153,7 @@
                         </v-row>
                     </v-container>
 
-                    <v-container fluid class="pt-0">
+                    <!--v-container fluid class="pt-0">
                         <label><strong>CONDICIÓN</strong></label>
                         <hr style="margin: 0px; margin-bottom: 15px;">
                         <v-row>
@@ -155,13 +188,13 @@
                                 ></v-text-field>
                             </v-col>
                         </v-row>
-                    </v-container>
+                    </v-container-->
                     </v-col>
                 </v-row>
             </v-card-text>
             <v-card-actions>
 
-                <BtnFormato />
+                <!--BtnFormato /--->
 
                 <v-spacer></v-spacer>
                 <v-btn
@@ -226,6 +259,7 @@ export default {
             title: 'EGRESO',
             saving: false,
             deleting: false,
+            synchronizingFua: false,
 
             form: new Form({
                 TieneEgreso: false,
@@ -303,6 +337,7 @@ export default {
             atencion: (state) => state.procedimiento.orden.atencion,
             docInformeProcedimiento: (state) => state.procedimiento.orden.docInformeProcedimiento,
             orden: (state) => state.procedimiento.orden.orden,
+            fua: (state) => state.procedimiento.orden.fua,
         }),
 
         _destinos() {
@@ -386,12 +421,60 @@ export default {
                 this.deleting = false
             }
         },
+
         async openHospForm(){
             await this.$refs.frmRef.openForm({action: 'create'})
             this.$refs.frmRef.form.IdCuenta = this.orden.Atencion.IdCuenta;
             await this.$nextTick();
             this.$refs.frmRef.searchCuenta();
-        }
+        },
+
+        async onSyncFua(IdFua, Context) {
+            try {
+                this.synchronizingFua = true;
+                const params = { Context };
+                
+                // Usar await con la petición completa para capturar errores
+                const response = await this.form.get(`/sis/fuas/${IdFua}/sync`, { params });
+                const data = response.data;
+
+                // Manejo de éxito para cada contexto
+                if (Context === 'farmacia') {
+                    this.$toast('success', 'Medicamentos sincronizados correctamente');
+                } else if (Context === 'procedimientos') {
+                    this.$toast('success', 'Procedimientos sincronizados correctamente');
+                } else if (Context === 'diagnosticos') {
+                    this.$toast('success', 'Diagnósticos sincronizados correctamente');
+                }
+
+            } catch (error) {
+                console.log(error);
+                
+                // Manejo de errores de Axios
+                if (error.response) {
+                    // El servidor respondió con un código de error (4xx/5xx)
+                    const errorMessage = error.response.data.error || 
+                                        error.response.data.message || 
+                                        'Error desconocido al sincronizar';
+                    
+                    this.$toast('error', errorMessage, {timeout: 5000, clickClose: true});
+                } else if (error.request) {
+                    // La petición fue hecha pero no hubo respuesta
+                    this.$toast('error', 'No se recibió respuesta del servidor', {timeout: 5000, clickClose: true});
+                } else {
+                    // Error al configurar la petición
+                    this.$toast('error', error.message || 'Error en la configuración de la solicitud', {timeout: 5000, clickClose: true});
+                }
+            } finally {
+                this.loading = false;
+                this.synchronizingFua = false;
+            }
+        },
+
+        openFua() {
+            window.open(`/sis/fuas/${this.Atencion.IdFua}/pdf`, '_blank')
+        },
+
     }
 }
 </script>

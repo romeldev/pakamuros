@@ -10,6 +10,7 @@ use App\SIGH\Models\Maestra\Establecimiento;
 use App\Traits\HasCompositePrimaryKey;
 use Awobaz\Compoships\Compoships;
 use Carbon\Carbon;
+use Modules\Procedimiento\Models\Orden;
 use Modules\SIS\Models\FuaError;
 use Modules\SISPRO\Models\Generador as FuaGenerator;
 use Modules\SISPRO\Models\Maestra\CategoriaEess;
@@ -391,6 +392,11 @@ class Fua extends ModelSISPRO {
     public function estado()
     {
         return $this->belongsTo(EstadoFua::class, 'IdEstado', 'IdEstado')->withDefault();
+    }
+
+    public function ordenProcedimiento()
+    {
+        return $this->hasOne(Orden::class, 'IdAtencion', 'IdAtencion');
     }
 
     public function getIsSentAttribute()

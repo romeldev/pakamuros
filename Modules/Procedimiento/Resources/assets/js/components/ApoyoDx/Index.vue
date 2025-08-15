@@ -12,6 +12,8 @@
             :SecuenciaEstancia="SecuenciaEstancia"
             :IdEvolucion="IdEvolucion"
 
+            :IdOrden="IdOrden"
+
             :items="items"
             :loading="loading"
         />
@@ -21,6 +23,7 @@
             :atencion="atencion"
             :diagnosticos="diagnosticos"
             :IdServicio="IdServicio"
+            :IdOrden="IdOrden"
         />
     </div>
 </template>
@@ -40,6 +43,7 @@ export default {
 
         SecuenciaEstancia: { type: Number, default: null },
         IdEvolucion: { type: Number, default: null },
+        IdOrden: { type: Number },
 
         items: { type: Array, default: () => [] },
         loading: { type: Boolean, default: false },

@@ -5,6 +5,7 @@ namespace Modules\Procedimiento\Http\Resources;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Modules\His\Http\Resources\DocResource;
 use Modules\Common\Http\Resources\RecetaFarmResource;
+use Modules\Common\Http\Resources\RecetaServResource;
 
 class OrdenShowResource extends JsonResource
 {
@@ -39,7 +40,8 @@ class OrdenShowResource extends JsonResource
 
             'Diagnosticos' => AtencionDiagnosticoResource::collection( $this->EsConsultaExterna ? $this->AtencionProcedimiento->DiagnosticosIngresoProc :  $this->DiagnosticosIngresoProc ),
             'DiagnosticosEgreso' => AtencionDiagnosticoResource::collection( $this->EsConsultaExterna ? $this->AtencionProcedimiento->DiagnosticosEgresoProc : $this->DiagnosticosEgresoProc),
-            'RecetasFarm' =>  RecetaFarmResource::collection($this->EsConsultaExterna ?  $this->AtencionProcedimiento->RecetasFarm : $this->RecetasFarm),
+            'RecetasFarm' =>  RecetaFarmResource::collection($this->EsConsultaExterna ? $this->AtencionProcedimiento->RecetasFarm : $this->RecetasFarm),
+            'RecetasServ' =>  RecetaServResource::collection($this->EsConsultaExterna ? $this->AtencionProcedimiento->RecetasServ : $this->RecetasServ),
             'Procedimientos' => AtencionProcedimientoResource::collection($this->EsConsultaExterna ? $this->AtencionProcedimiento->Procedimientos : $this->Procedimientos),
 
             'Triaje' => new TriajeCeResource( $this->EsConsultaExterna ? $this->AtencionProcedimiento->AtencionCe : $this->Evolucion->SignoVital),

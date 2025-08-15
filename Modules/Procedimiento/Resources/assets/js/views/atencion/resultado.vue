@@ -12,26 +12,53 @@
         </v-col>
 
         <v-col cols="12" sm="12" md="12" lg="5">
-            <v-textarea :clearable="ateProcEditable"
-                v-model="form.DescripcionResultado"
-                filled
-                auto-grow
-                class="mx-2"
-                background-color="grey lighten-5"
-                label="Descripción"
-                rows="3"
-                append-icon="mdi-comment"
-                shaped
-                hide-details="auto"
-                :readonly="!ateProcEditable"
-                ></v-textarea>
+            <v-tabs v-model="tab">
+                <v-tab>Descripción</v-tab>
+                <v-tab>Hallazgos</v-tab>
+            </v-tabs>
+
+            <v-tabs-items v-model="tab">
+                <v-tab-item>
+                    <v-card flat>
+                        <v-card-text class="p-0 pt-1">
+                            <v-textarea :clearable="ateProcEditable"
+                                v-model="form.DescripcionResultado"
+                                filled
+                                auto-grow
+                                class="mx-2"
+                                background-color="grey lighten-5"
+                                rows="5"
+                                hide-details="auto"
+                                :readonly="!ateProcEditable"
+                            ></v-textarea>
+                        </v-card-text>
+                    </v-card>
+                </v-tab-item>
+
+                <v-tab-item>
+                    <v-card flat>
+                        <v-card-text class="p-0 pt-1">
+                            <v-textarea :clearable="ateProcEditable"
+                                v-model="form.Hallazgo"
+                                filled
+                                auto-grow
+                                class="mx-2"
+                                background-color="grey lighten-5"
+                                rows="5"
+                                hide-details="auto"
+                                :readonly="!ateProcEditable"
+                            ></v-textarea>
+                        </v-card-text>
+                    </v-card>
+                </v-tab-item>
+            </v-tabs-items>
             <div class="text-right mt-2">
                 <v-btn color="primary" dark small
-                    :loading="saving"
-                    @click="saveDatos()"
-                    :disabled="!ateProcEditable"
-                    >
-                    Guardar
+                :loading="saving"
+                @click="saveDatos()"
+                :disabled="!ateProcEditable"
+                >
+                Guardar
                 </v-btn>
             </div>
         </v-col>
@@ -54,10 +81,11 @@ export default {
         return {
             apiUrl: '/procedimiento/ordenes',
             form: new Form({
-                DescripcionResultado: null
+                DescripcionResultado: null,
+                Hallazgo: null,
             }),
             saving: false,
-            
+            tab: 0             
         }
 
     },
@@ -94,6 +122,6 @@ export default {
 }
 </script>
 
-<style>
+<style scoped>
 
 </style>

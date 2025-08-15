@@ -220,12 +220,12 @@
                     <v-icon>mdi-printer</v-icon>
                 </v-btn>
                 <v-btn color="externa" dark
-                    @click="goHistoria()"
+                    @click="esOrdenProcedimiento ? goInforme() : goHistoria()"
                     v-if="form.IdCuentas.length"
-                    title="HISTORIA"
+                    :title="esOrdenProcedimiento ? 'INFORME' : 'HISTORIA'"
                 >
                     <v-icon>mdi-file-pdf-box</v-icon>
-                    HISTORIA
+                    {{ esOrdenProcedimiento ? 'INFORME' : 'HISTORIA' }}
                 </v-btn>
 
                 <span title="Responsable final" v-if="form.IdResponsableFinal">
@@ -423,7 +423,7 @@ export default {
                 FuaVinculado: null,
                 IdResponsableFinal: null,
                 ServiciosAdicionales: [],
-
+                OrdenProcedimiento: null,
                 Error: null, // errores devueltos por el soasis
             }),
 
@@ -522,6 +522,10 @@ export default {
             return false
         },
 
+        esOrdenProcedimiento(){
+            return !!this.form.OrdenProcedimiento
+        }
+
     },
 
     methods: {
@@ -534,6 +538,10 @@ export default {
             // const IdAtencion = this.form.IdCuentas[0]; no es el id de la cuenta
             const IdAtencion = this.form.IdAtencion
             window.open(`/externa/reportes/${IdAtencion}/formato`, '_blank')
+        },
+
+        goInforme(){
+            window.open(`/reporte/informe-procedimiento/${this.form.OrdenProcedimiento.IdOrden}`, '_blank')
         },
 
         openFuaObservaciones() {

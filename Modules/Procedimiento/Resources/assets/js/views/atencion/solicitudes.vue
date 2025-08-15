@@ -1,6 +1,6 @@
 <template>
     <v-row>
-        <v-col cols="12" sm="12" md="12" lg="7">
+        <v-col cols="12" sm="12" md="12" lg="6">
             <Solicitudes ref="Solicitudes"
                 :IdAtencion="atencion.IdAtencion"
                 :Atencion="atencion"
@@ -9,7 +9,7 @@
                 :IdOrdenProcedimiento="orden.IdOrden"
             />
         </v-col>
-        <v-col cols="12" sm="12" md="12" lg="5">
+        <v-col cols="12" sm="12" md="12" lg="6">
             <ApoyoDx ref="ApoyoDx"
                 :readonly="!ateProcEditable"
                 :atencion="atencion"
@@ -17,6 +17,7 @@
                 :IdMedico="atencion.IdMedicoIngreso"
                 :IdServicio="atencion.IdServicioIngreso"
                 :items="recetasServ"
+                :IdOrden="orden.IdOrden"
             />
         </v-col>
     </v-row>
@@ -31,7 +32,8 @@ import ApoyoDx from '../../components/ApoyoDx/Index.vue'
 
 export default {
     components: {
-        Solicitudes
+        Solicitudes,
+        ApoyoDx
     },
 
     data(){
@@ -50,7 +52,8 @@ export default {
         ...mapState({
             orden: (state) => state.procedimiento.orden.orden,
             atencion: (state) => state.procedimiento.orden.atencion,
-            //diagnosticos: (state) => state.imagenologia.atencion.diagnosticos,
+            diagnosticos: (state) => state.procedimiento.orden.diagnosticos,
+            recetasServ: (state) => state.procedimiento.orden.recetasServ,
             paciente: (state) => state.procedimiento.orden.paciente,
         }),
     },

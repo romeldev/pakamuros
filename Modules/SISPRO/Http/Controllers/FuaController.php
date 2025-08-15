@@ -139,6 +139,7 @@ class FuaController extends Controller
             'FuaDiagnosticos.Diagnostico',
             'FuaSmis.Preventivo',
             'FuaObservaciones.Usuario',
+            'OrdenProcedimiento',
         ]);
 
         // dd($fua->FuaProcedimientos->toArray());

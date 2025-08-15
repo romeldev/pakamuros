@@ -42,10 +42,13 @@
         $paciente = $atencion->Paciente;
 
         $medicamentos = $orden->RecetasFarm->pluck('Detalles')->flatten()->where('Item.TipoProducto', 0);
+        $solicitudes = $orden->RecetasServ->pluck('Detalles')->flatten();
         $procedimientos = $IdTipoServicio == 1 ? $atencion->Procedimientos : $orden->Procedimientos;
 
         $diagnosticosEgreso = $IdTipoServicio == 1 ? $atencion->DiagnosticosEgresoProc : $orden->DiagnosticosEgresoProc;
         $diagnosticosIngreso = $IdTipoServicio == 1 ? $atencion->DiagnosticosIngresoProc : $orden->DiagnosticosIngresoProc;
+
+        $esCitado = $atencion->DestinoAtencion->Codigo == 'I';
 
 
     @endphp
@@ -285,26 +288,44 @@
 
         {{-- ANATOMIA PATOLOGICA --}}
         <li style="margin-top: 12px;">
-            <div class="text-bold">ANATOMÍA PATOLÓGICA</div>
-            @foreach ($orden->SolicitudesAnato as $item)
-                <ol class="list list-bold-marker">
-                    <li>
-                        <div class="text-bold">{{ $item->SolicitudAnato->Descripcion }}</div>
-                        <div class="text-bold">Datos de muestra</div>
-                        <div>
-                            @if( in_array($item->SolicitudAnato->IdTipoSolicitud, [1,2,6]))
-                                {!! nl2br(e(optional($item->DetallesBiospia)->DatosMuestra)) !!}
-                            @endif
+            <div class="text-bold">SOLICITUDES</div>
+            <ol class="list list-bold-marker">
+                <li>
+                    <div class="text-bold">Anatomía Patológica</div>
+                    <ul class="list">
+                        @foreach ($orden->SolicitudesAnato as $item)
+                            
+                            <li>
+                                <div class="text-bold">{{ $item->SolicitudAnato->Descripcion }}</div>
+                                <div class="text-bold">Datos de muestra</div>
+                                <div>
+                                    @if( in_array($item->SolicitudAnato->IdTipoSolicitud, [1,2,6]))
+                                        {!! nl2br(e(optional($item->DetallesBiospia)->DatosMuestra)) !!}
+                                    @endif
 
-                            @if( in_array($item->SolicitudAnato->IdTipoSolicitud, [4,5]))
-                                {!! nl2br(e(optional($item->DetalleCitologia)->DatosMuestraCito)) !!}
-                            @endif
-                          
-                        </div>
-                    </li>
-                </ol>
+                                    @if( in_array($item->SolicitudAnato->IdTipoSolicitud, [4,5]))
+                                        {!! nl2br(e(optional($item->DetalleCitologia)->DatosMuestraCito)) !!}
+                                    @endif
+                                    
+                                </div>
+                            </li>
+                            
+                        @endforeach
+                    </ul>
+                </li>
 
-            @endforeach
+                <li>
+                    <div class="text-bold">Apoyo Dx y Procedimientos</div>
+                    <ul class="list">
+                        @foreach ($solicitudes as $item)
+                            <li>
+                                <div><strong>{{ $item->Producto->Codigo }}</strong> {{ $item->Producto->Nombre }}</div>
+                            </li>
+                        @endforeach
+                    </ul>
+                </li>
+            </ol>
+
         </li>
 
         {{-- COMPLICACIONES --}}
@@ -326,7 +347,7 @@
         </li>
 
         {{-- CONDICION --}}
-        <li style="margin-top: 12px;">
+        <!--li style="margin-top: 12px;">
             <div class="text-bold">CONDICIÓN</div>
                 <div style="margin-top: 5px">
                     <label>
@@ -351,7 +372,7 @@
                 <br><br>
                 {!! nl2br(e( $orden->OtraCondicion)) !!}
                 </div>
-        </li>
+        </li-->
 
 
     {{-- RECOMENDACIONES --}}
@@ -361,6 +382,17 @@
             <div>{!! nl2br(e( $orden->Recomendaciones)) !!}</div>
         </div>
     </li>
+
+    {{-- PRÓXIMA CITA --}}
+    @if ($esCitado)
+        <li style="margin-top: 12px;">
+        <div style="margin-top: 12px;">
+            <strong>PRÓXIMA CITA: </strong>
+            <div>{{ $atencion->DatosAdicionales->ProximaCita->format('d/m/Y')}}</div>
+        </div>
+    </li>
+    @endif
+    
 
 </body>
 

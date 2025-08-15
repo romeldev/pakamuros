@@ -62,6 +62,7 @@ class Orden extends ModelBase {
         'IdUsuarioAnula',
         'MotivoAnula',
         'FechaAnula',
+        'Hallazgo',
     ];
 
     protected $casts = [
@@ -186,6 +187,11 @@ class Orden extends ModelBase {
         return $this->hasMany(RecetaFarm::class, 'IdOrdenProcedimiento', 'IdOrden');
     }
 
+    public function recetasServ()
+    {
+        return $this->hasMany(RecetaServ::class, 'IdOrdenProcedimiento', 'IdOrden');
+    }
+
     public function evolucion()
     {
         return $this->belongsTo(Evolucion::class, 'IdEvolucion', 'IdEvolucion');
@@ -213,7 +219,8 @@ class Orden extends ModelBase {
             'DescripcionMotivo',
             'DescripcionProcedimiento',
             'DescripcionResultado',
-            'Recomendaciones'
+            'Recomendaciones',
+            'Hallazgo',
         ]))->save();
     }
 

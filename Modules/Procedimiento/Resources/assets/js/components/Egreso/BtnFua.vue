@@ -31,7 +31,6 @@
                 <v-icon small class="text-white">mdi-auto-fix</v-icon>
             </v-btn>
 
-
             <v-menu offset-y>
                 <template v-slot:activator="{ on, attrs }">
                     <v-btn

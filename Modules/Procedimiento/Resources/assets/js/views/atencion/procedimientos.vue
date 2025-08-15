@@ -34,8 +34,8 @@
                 class="mx-2"
                 background-color="grey lighten-5"
                 label="Descripción"
+                hide-details="auto"
                 rows="6"
-                shaped
                 :readonly="!ateProcEditable"
                 ></v-textarea>
             <div class="text-right mt-2">

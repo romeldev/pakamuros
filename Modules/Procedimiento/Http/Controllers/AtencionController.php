@@ -126,10 +126,17 @@ class AtencionController extends Controller
             'Procedimientos.Producto',
             'Procedimientos.Diagnostico',
 
-            'RecetasFarm',
             'RecetasFarm.Estado',
             'RecetasFarm.PuntoCarga',
             'RecetasFarm.Detalles.Item',
+            'RecetasFarm.Detalles.Via',
+            'RecetasFarm.Detalles.FrecuenciaModel',
+            'RecetasFarm.Detalles.diagnostico',
+
+            'RecetasServ.Estado',
+            'RecetasServ.PuntoCarga',
+            'RecetasServ.Detalles.Item',
+            'RecetasServ.Detalles.diagnostico'
 
         ];
 
