@@ -22,6 +22,8 @@ Route::prefix('his')->group(function() {
     //Route::delete('delete/{programacion}', 'HisController@destroyProgramacion');
     Route::get('programacion/{programacion}/atenciones', 'HisController@atencionesProgramacion');
 
+    Route::get('genera-hoja/{programacion}', 'HisController@generaHojaHis');
+
     Route::post('atenciones-his/{his}/send', 'HisMinsaController@send');
     
     Route::post('registrar', 'HisController@registrar');

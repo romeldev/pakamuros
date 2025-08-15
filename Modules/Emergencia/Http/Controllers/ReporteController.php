@@ -2,10 +2,12 @@
 
 namespace Modules\Emergencia\Http\Controllers;
 
+use App\Exports\EstanciaExport;
 use App\Exports\IngresosDiagnosticosNoTrasmisiblesExport;
 use App\Exports\TriajeExport;
 use App\Exports\ViewExport;
 use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\Cama;
 use App\SIGH\Models\Common\CuentaAtencion;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\Servicio;
@@ -17,9 +19,11 @@ use Illuminate\Support\Facades\DB;
 use Modules\Emergencia\Http\Resources\ReporteAtencionIngresoResource;
 use Illuminate\Support\Facades\Validator;
 use Maatwebsite\Excel\Facades\Excel;
+use Modules\Common\Http\Resources\CamaResource;
 use Modules\Emergencia\Http\Resources\AtencionDiagnosticoReportResource;
 use Modules\Emergencia\Http\Resources\AtencionesExcelExport;
 use Modules\Emergencia\Http\Resources\IngresoDiagnosticoNoTrasmisibleResource;
+use Modules\Emergencia\Http\Resources\PacienteActualResource;
 use Modules\Emergencia\Http\Resources\ReporteServicioCamaResource;
 use Modules\Emergencia\Http\Resources\ReporteTriajeResource;
 use Modules\Emergencia\Models\Ingreso;
@@ -271,9 +275,9 @@ class ReporteController extends Controller
 
     public function excel(Request $request)
     {   
-
-        if($request->tipoServicio == 'H')$archivoName = 'Hospitalizacion.xlsx';
-        if($request->tipoServicio == 'E')$archivoName = 'Emergencia.xlsx';
+        $archivoName = 'DiagnosticoEmerHospi.xlsx';
+        // if($request->tipoServicio == 'H')$archivoName = 'Hospitalizacion.xlsx';
+        // if($request->tipoServicio == 'E')$archivoName = 'Emergencia.xlsx';
         $data = $this->getRecortsHospitalizacion($request)->get();
         $view =  view('emergencia::reports.diagnostico.reportExcel', ['atenciones' => $data, 
                                                                         'fechaInicio'=> $request->fecha_desde, 
@@ -360,4 +364,45 @@ class ReporteController extends Controller
                                                                         'FechaFin'=> $request->FechaHasta]);
         return Excel::download(new IngresosDiagnosticosNoTrasmisiblesExport ($view), 'NoTrasmisible.xlsx');
     }
+
+    public function pacientesactuales(Request $request){
+
+        $query = Cama::with(['paciente']) // si quieres traer los datos
+            ->where('IdEstadoCama', 3)
+            ->when($request->BuscarPor == 'ApellidosNombres' && $request->BuscarTexto, function($q) use ($request) { 
+                $q->whereHas('paciente', function($subQuery) use ($request) {
+                    $value = str_replace(' ', '', $request->BuscarTexto);
+                    $subQuery->whereRaw("
+                        REPLACE(CONCAT(ApellidoPaterno, ApellidoMaterno, PrimerNombre, SegundoNombre, TercerNombre), ' ', '') 
+                        LIKE ?", ["%{$value}%"]);
+                });
+            })
+            ->when($request->BuscarPor == 'NroDocumento' && $request->BuscarTexto, function($q) use ($request) {
+                $q->whereHas('paciente', function($subQuery) use ($request) {
+                    $subQuery->where('NroDocumento', 'like', '%' . $request->BuscarTexto . '%');
+                });
+            })
+            ->when($request->BuscarPor == 'NroCuenta' && $request->BuscarTexto, function($q) use ($request) {
+                $q->whereHas('atencion', function($subQuery) use ($request) {
+                    $subQuery->where('IdCuentaAtencion', 'like', '%' . $request->BuscarTexto . '%');
+                });
+            })
+            ->when($request->servicioId, function($query) use($request){
+                return $query->where('IdServicioUbicacionActual', $request->servicioId);
+            })
+            ->orderByDesc('IdAtencion');
+
+            if ($request->format === 'excel') {
+                $camas = $query->get();
+                $view = view('emergencia::reports.estancias', ['camas' => $camas]); // View instance
+                return Excel::download(new EstanciaExport($view), 'Estancia_Actual_Pacientes.xlsx');
+            }else {
+                
+                $perPage = $request->itemsPerPage ?? 10;
+                $camas = $query->paginate($perPage);
+                
+                return PacienteActualResource::collection($camas);
+            }
+    }
+
 }
