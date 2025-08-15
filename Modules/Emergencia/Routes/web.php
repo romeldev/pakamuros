@@ -75,6 +75,10 @@ Route::prefix('emergencia')->middleware('auth')->group(function() {
     Route::delete('/atenciones/{atencion}/historia-emergencia', 'AtencionController@deleteHistoriaEmergencia');
     Route::put('/atenciones/{atencion}/historia-emergencia', 'AtencionController@saveHistoriaEmergencia');
 
+    //HISTORIAL REVERT ALTA
+    Route::get('/atenciones/{atencion}/historial-reversion-alta', 'AtencionController@historyReversionAlta');
+    
+
     //PRE-ALTA
     Route::get('/atenciones/{atencion}/prealta', 'AtencionController@getPreAlta');
     Route::put('/atenciones/{atencion}/prealta', 'AtencionController@savePreAlta');
@@ -159,6 +163,9 @@ Route::prefix('emergencia')->middleware('auth')->group(function() {
 
     // REPORTE ATENCIONES INGRESOS
     Route::get('reporte/atencion-diagnostico','ReporteController@emergenciaHospitalizacionIngreso');
+
+    Route::get('reporte/pacientesactuales','ReporteController@pacientesactuales');
+
     Route::get('reporte/ingreso-diagnostico-no-trasmisible','ReporteController@ingresosDiagnosticoNoTrasmisible');
     Route::get('reportes/{atencion}/{formato}', 'ReporteController@emergenciaHospitalizacionIngresoExport');
     Route::get('excel/', 'ReporteController@excel');

@@ -29,11 +29,14 @@
                             <v-col cols="12">
                                 <b>Profesional de la Salud:</b> {{ form.Medico }} <br>
                             </v-col>
-                            <v-col cols="12" sm="6">
+                            <v-col cols="12" sm="12">
                                 <b>Frecuencia:</b> {{ form.Frecuencia }} <br>
                             </v-col>
-                            <v-col cols="12" sm="6">
-                                <b>Progreso:</b> {{ form.Sesiones.length }}/{{ form.Cantidad}} <br>
+                            <v-col cols="6" sm="6">
+                                <b>Ejecutadas:</b> <v-chip x-small rounded color="success">{{ form.Ejecutadas}}</v-chip> <br>
+                            </v-col>
+                            <v-col cols="6" sm="6">
+                                <b>Canceladas:</b> <v-chip x-small rounded color="error">{{ form.Canceladas}}</v-chip> <br>
                             </v-col>
 
                             <v-col cols="12">
@@ -176,6 +179,8 @@ export default {
                 Medico: null,
                 Indicaciones: null,
                 Frecuencia: null,
+                Ejecutadas: null,
+                Canceladas: null,
 
                 Evolucion: null,
                 Observacion: null,

@@ -1,68 +1,114 @@
 <template>
-    <v-card elevation="0">
-        <v-card-subtitle>
-            <CDataFilter v-model="form.seeMore" :iconTag="icon" :textTag="title" @click:search="getData()"
-                @click:clean="clearForm()" filter clearable :crud="$can('OrdenesPatologia', 'A')"
-                @click:create="$emit('click:crud')">
-                <template #body.append>
-                    <v-col cols="6" sm="6" md="3" lg="2">
-                        <PacienteField v-model="form.hc" @keydown:enter="getData()" @change="getData()" clearable>
-                        </PacienteField>
-                    </v-col>
-                    <v-col cols="6" sm="6" md="3" lg="2">
-                        <v-text-field label="N° Cuenta" v-model="form.Cuenta" hide-details dense outlined clearable
-                            v-mask="'################'" @change="getData()" @keydown.enter="getData()">
-                        </v-text-field>
-                    </v-col>
-                    <v-col cols="12" sm="8" md="3" lg="3">
-                        <v-text-field label="Apellidos y Nombres" v-model="form.ApellidosNombres" hide-details dense
-                            outlined clearable @change="getData()" @keydown.enter="getData()">
-                        </v-text-field>
-                    </v-col>
-                    <v-col cols="6" sm="4" md="3" lg="3">
-                        <v-select label="Área" :items="meta['areas']" v-model="form.IdArea" hide-details dense outlined
-                            clearable @change="getData()" @keydown.enter="getData()">
-                        </v-select>
-                    </v-col>
-                    <v-col cols="6" sm="4" md="3" lg="2">
-                        <v-select label="Estados" :items="estados" v-model="form.Estado" hide-details dense outlined
-                            clearable @change="getData()" @keydown.enter="getData()">
-                        </v-select>
-                    </v-col>
-                    <v-col cols="6" sm="4" md="3" lg="3">
-                        <v-text-field label="Fecha Inicio" type="date" v-model="form.fechaInicio" hide-details dense
-                            outlined clearable @change="getData()" @keydown.enter="getData()">
-                        </v-text-field>
-                    </v-col>
-                    <v-col cols="6" sm="4" md="3" lg="3">
-                        <v-text-field label="Fecha Final" type="date" v-model="form.fechaFin" hide-details dense
-                            outlined clearable @change="getData()" @keydown.enter="getData()">
-                        </v-text-field>
-                    </v-col>
-                    <v-col cols="12" sm="5" md="3" lg="2">
-                        <v-text-field label="N° Orden Médica" v-model="form.IdReceta" hide-details dense outlined clearable
-                            v-mask="'################'" @change="getData()" @keydown.enter="getData()">
-                        </v-text-field>
-                    </v-col>
-                    <v-col cols="10" sm="5" md="3" lg="2">
-                        <v-text-field label="Referencia" v-model="form.CodigoReferencia" hide-details dense outlined
-                            clearable @change="getData()" @keydown.enter="getData()">
-                        </v-text-field>
-                    </v-col>
-                    <!-- <v-spacer></v-spacer> -->
-                </template>
-            </CDataFilter>
-        </v-card-subtitle>
+    <v-card class="elevation-0">
+        <v-card-title>
+            <v-icon left>{{ icon }}</v-icon>
+            <b>{{ title }}</b>
+            <v-btn v-if="$can('OrdenesPatologia', 'A')" small icon color="primary" class="ml-1" @click="$emit('click:crud')">
+                <v-icon>mdi-plus</v-icon>
+            </v-btn>
+        </v-card-title>
+        <v-divider class="ma-0 mb-2"></v-divider>
         <v-card-text>
-            <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" autoSearch queryActions
+            <v-row dense>
+                <!-- Campo combinado para búsqueda -->
+                <v-col cols="12" sm="6" md="5" lg="4">
+                    <v-text-field dense outlined
+                        type="search" clearable
+                        label="Buscar"
+                        v-model="form.BuscarTexto"
+                        hide-details
+                        @keyup.enter="getData"
+                        class="input-prepend"
+                    >
+                        <template #prepend>
+                            <div style="width: 150px;">
+                                <v-select dense outlined
+                                    :items="filtros"
+                                    label="Filtro"
+                                    v-model="form.BuscarPor"
+                                    hide-details
+                                ></v-select>
+                            </div>
+                        </template>
+                    </v-text-field>
+                </v-col>
+                
+                <!-- Área -->
+                <v-col cols="12" sm="6" md="4" lg="2">
+                    <v-select label="Área" 
+                              :items="meta['areas']" 
+                              v-model="form.IdArea" 
+                              hide-details dense outlined clearable
+                              @change="getData" 
+                              @keydown.enter="getData" />
+                </v-col>
+                
+                <!-- Fecha Inicio -->
+                <v-col cols="12" sm="4" md="3">
+                    <v-text-field label="Fecha Inicio" 
+                                  type="date" 
+                                  v-model="form.fechaInicio" 
+                                  hide-details dense outlined clearable
+                                  @change="getData" 
+                                  @keydown.enter="getData" />
+                </v-col>
+                
+                <!-- Fecha Final -->
+                <v-col cols="12" sm="4" md="3">
+                    <v-text-field label="Fecha Final" 
+                                  type="date" 
+                                  v-model="form.fechaFin" 
+                                  hide-details dense outlined clearable
+                                  @change="getData" 
+                                  @keydown.enter="getData" />
+                </v-col>
+                <!-- Estados -->
+                <v-col cols="12" sm="4" md="3" lg="2">
+                    <v-select label="Estados" 
+                              :items="estados" 
+                              v-model="form.Estado" 
+                              hide-details dense outlined clearable
+                              @change="getData" 
+                              @keydown.enter="getData" />
+                </v-col>
+                <!-- N° Orden Médica -->
+                <v-col cols="10" sm="4" md="3" lg="2">
+                    <v-text-field label="N° Orden Médica" 
+                                  v-model="form.IdReceta" 
+                                  hide-details dense outlined clearable
+                                  v-mask="'################'"
+                                  @change="getData" 
+                                  @keydown.enter="getData" />
+                </v-col>
+                
+                <!-- Referencia -->
+                <!-- <v-col cols="12" sm="5" md="3">
+                    <v-text-field label="Referencia" 
+                                  v-model="form.CodigoReferencia" 
+                                  hide-details dense outlined clearable
+                                  @change="getData" 
+                                  @keydown.enter="getData" />
+                </v-col>
+                 -->
+                <!-- Botones de Acción -->
+                <v-col cols="auto" class="d-flex align-center">
+                    <v-btn class="primary" fab small @click="getData">
+                        <v-icon>mdi-magnify</v-icon>
+                    </v-btn>
+                    <!-- <v-btn class="error ml-1" fab small @click="clearForm">
+                        <v-icon>mdi-close</v-icon>
+                    </v-btn> -->
+                </v-col>
+                <v-col cols="12">
+                    <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" autoSearch queryActions
                 :filters="form">
                 <template slot="IdOrdenLaboratorio" slot-scope="{ item }">
                     <v-chip label x-small outlined>{{ item.IdOrdenLaboratorio }}</v-chip>
                     <v-chip label x-small outlined
                         :color="item.GeneraPago && isNull(item.CodigoReferencia) ? 'error' : ''">
-                        <v-icon left v-if="item.GeneraPago && isNull(item.CodigoReferencia)"
-                            title="NO TIENE PAGO EN CAJA">mdi-alert</v-icon>
-                        {{ item.CodigoReferencia }}
+                        <v-icon v-if="item.GeneraPago && isNull(item.CodigoReferencia)"
+                            title="NO TIENE PAGO EN CAJA" small>mdi-alert</v-icon>
+                            <span v-if="item.CodigoReferencia != null">{{ item.CodigoReferencia }}</span>
                     </v-chip>
                 </template>
                 <template slot="ApellidosNombres" slot-scope="{ item }">
@@ -161,7 +207,10 @@
                     </v-menu>
                 </template>
             </CDataTable>
+                </v-col>
+            </v-row>
         </v-card-text>
+            
         <ModalEditarExamenes ref="editExamns" />
         <DialogTipoReporte :parametro="idOrdenSelected" :lista="areas" :showDialog.sync="reportByArea" />
         <DialogCustomReports :parametro="idOrdenSelected" :lista="customViews" :showDialog.sync="reportByCustomView" />
@@ -188,8 +237,8 @@ export default {
         ModalAsociarPago,
     },
     data: () => ({
-        title: "ÓRDENES LABORATORIO",
-        icon: "gif-jeringuilla",
+        title: "ÓRDENES DE LABORATORIO",
+        icon: "mdi-clipboard-edit-outline",
         apiUrl: "/lab/orden",
         showModalEditarExamenes: false,
         reportByCustomView: false,
@@ -206,8 +255,9 @@ export default {
             { text: "Completado", value: "Completado" },
         ],
         form: new Form({
-            hc: null,
-            ApellidosNombres: null,
+            // hc: null,
+            BuscarPor: 'Cuenta', // Valor por defecto
+            BuscarTexto: null,
             Estado: null,
             fechaInicio: moment().startOf('month').format('YYYY-MM-DD'),
             fechaFin: moment().format('YYYY-MM-DD'),
@@ -216,12 +266,19 @@ export default {
             Cuenta: null,
             CodigoReferencia: null,
         }),
+        filtros: [
+            { text: 'N° Cuenta', value: 'Cuenta' },
+            { text: 'N° Historia Clínica', value: 'hc' },
+            { text: 'Apellidos y Nombres', value: 'ApellidosNombres' },
+            // { text: 'N° Orden Médica', value: 'IdReceta' },
+            // { text: 'Referencia', value: 'CodigoReferencia' },
+        ],
         headers: [
-            { text: "N° Orden/Código", value: "IdOrdenLaboratorio", width: "4rem", align: 'center' },
+            { text: "N° Orden Lab/Código", value: "IdOrdenLaboratorio", width: "4rem", align: 'center' },
             { text: "N° Orden Médica", value: "IdReceta", width: "6rem", align: 'center' },
             { text: "Estado", value: "Estado", width: "5rem", sortable: false, align: 'center' },
             { text: "N° Cuenta", value: "IdCuenta", width: "4rem", align: 'center' },
-            { text: "N° H. Clínica", value: "NroDocumento", sortable: false, align: 'center' },
+            { text: "N° Historia Clínica", value: "NroDocumento", sortable: false, align: 'center' },
             // { text: "N° Archivo", value: "NroHistoriaClinica", sortable: false },
             { text: "Paciente", value: "ApellidosNombres", sortable: false },
             { text: "Sexo/Edad", value: "Sexo", sortable: false, align: 'center' },
@@ -482,4 +539,7 @@ export default {
 .fix-check-lbl>>>label {
     margin-bottom: 0px !important;
 }
+    .input-prepend >>> .v-input__prepend-outer {
+        margin-top: 0px !important;
+    }
 </style>

@@ -141,7 +141,7 @@ class Atencion extends ModelSIGH
         'IdTriajeIngreso',
         'IntraExtraMural',
         'Interconsulta',
-        'IdOrden'
+        'IdOrdenTerapia'
     ];
 
     protected $casts = [
@@ -454,6 +454,11 @@ class Atencion extends ModelSIGH
         return $this->hasMany(OrdenTerapia::class, 'IdAtencion', 'IdAtencion');
     }
 
+    public function sesionTerapia()
+    {
+        return $this->hasOne(OrdenTerapia::class, 'IdAtencion', 'IdAtencion');
+    }
+
     public function historiaEmergencia()
     {
         return $this->hasOne(HistoriaEmergencia::class, 'IdAtencion', 'IdAtencion')->withDefault();
@@ -473,9 +478,13 @@ class Atencion extends ModelSIGH
         return $this->belongsTo(CondicionAlta::class, 'IdCondicionAlta', 'IdCondicionAlta')->withDefault();
     }
 
-    public function motivoEliminarAlta()
+    /*public function motivoEliminarAlta()
     {
         return $this->hasOne(AtencionMotivoEliminarAlta::class, 'IdAtencion', 'IdAtencion')->withDefault();
+    }*/
+    public function motivoEliminarAlta()
+    {
+        return $this->hasMany(AtencionMotivoEliminarAlta::class, 'IdAtencion', 'IdAtencion');
     }
 
     public function movimientoHistoriaClinia()

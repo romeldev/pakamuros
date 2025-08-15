@@ -51,7 +51,7 @@
                             class="elevation-2 rounded"
                         >
                             <template v-slot:[`item.actions`]="{ item }" >
-                                <v-btn v-if="mostrarMensaje(item) == ''"  @click="onSelect(item)" icon small title="Reprogramar Cita">
+                                <v-btn v-if="mostrarMensaje(item) == ''" :loading="saveLoading" @click="onSelect(item)" icon small title="Reprogramar Cita">
                                     <v-icon>mdi-cursor-pointer</v-icon>
                                 </v-btn>
                                 <v-tooltip v-if="mostrarMensaje(item) != '' " top >
@@ -106,6 +106,7 @@ export default {
             }),
 
             loading: false,
+            saveLoading: false,
             items: [],
             page: 1,
             pageCount: 0,
@@ -217,6 +218,7 @@ export default {
 
         async transferirCita(cita){
             try {
+                this.saveLoading = true
                 const {data} = await axios.post(`/externa/transferir-cita`, {
                     cita: cita,
                     cupo: this.item
@@ -233,7 +235,8 @@ export default {
                     this.$toast("error", error.message);
                     console.log(error);
                 }
-                
+            } finally{
+                this.saveLoading = false
             }
         },
 

@@ -196,7 +196,16 @@
                                             'input-invalid': form.errors.has(`Procedimientos.${index}.Cantidad`)
                                         }"
                                     >
-                                    </input>
+                                </template>
+                                <template v-slot:[`item.Precio`]="{ item, index }" >
+                                    <input
+                                        v-model="item.Precio"
+                                        readonly
+                                        :class="{
+                                            'input-cell': true,
+                                            'input-invalid': form.errors.has(`Procedimientos.${index}.Precio`)
+                                        }"
+                                    >
                                 </template>
 
                                 <template v-if="!disabled" v-slot:[`item.delete`]="{ item }">
@@ -303,9 +312,18 @@ export default {
 
         changeProcedimiento(data){
 
+            if (!data) return;
+
+            // Si no está disponible o precio es null -> mostrar mensaje y no permitir selección
+            if (data.Precio === null) {
+                this.$toast("error", "Este Procedimiento no tiene Precio para este financiamiento", { timeout: 5000 });
+                this.$refs.SelectProcedimiento.$refs.autocomplete.internalValue = null;
+                return;
+            }
             let proc = {
                 'IdProducto'    : null,
                 'Nombre'        : null,
+                'Precio'        : null
             }
 
             if(data) {

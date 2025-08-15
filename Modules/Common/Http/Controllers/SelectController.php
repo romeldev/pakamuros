@@ -56,6 +56,7 @@ class SelectController extends Controller
     public function procedimientos(Request $request)
     {
         $IdPuntoCarga = $request->IdPuntoCarga;
+        $IdTipoFinanciamiento = $request->IdTipoFinanciamiento;
         if ($request->findId) {
             $data = CatalogoServicio::find($request->findId);
             return new ProcedimientosResource($data);
@@ -71,7 +72,7 @@ class SelectController extends Controller
             $IdPuntoCarga = $puntoCarga->IdPuntoCarga;
         }
 
-        // dd($IdPuntoCarga);
+        // dd($IdTipoFinanciamiento);
 
         // 99214
 
@@ -80,7 +81,7 @@ class SelectController extends Controller
             ->whereHas('Puntos', function ($q) use ($IdPuntoCarga) {
                 return $q->where('IdPuntoCarga', $IdPuntoCarga);
             })
-            ->with(['Precios' => function ($q) use ($request) {
+            ->with(['precios' => function ($q) use ($request) {
                 $q->where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento)
                 ->where(function ($subQ) {
                     $subQ->where('PrecioUnitario', '>', 0)

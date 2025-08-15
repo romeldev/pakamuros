@@ -3,7 +3,7 @@
         <v-card outlined>
             <v-card-subtitle class="d-flex py-2">
                 <v-icon size="20" left>{{icon}}</v-icon>
-                <b class="mt-1">{{ title }}</b> <!-- {{ IdCuentaAsociada }} -->
+                <b class="mt-1 mr-1">{{ title }} [{{ SesionActual }}]</b> 
                 <v-spacer></v-spacer>
             </v-card-subtitle>
             <v-divider class="ma-0"></v-divider>
@@ -66,6 +66,7 @@ export default {
         HisProgramas: { type: Boolean },
         IdCuentaAsociada: { type: Number },
         IdOrdenAsociada: { type: Number },
+        SesionActual: { type: Number },
     },
     components: {
         TerapiaSessiones
@@ -73,7 +74,7 @@ export default {
     data() {
         return {
             icon: 'mdi-account-injury',
-            title: 'TERAPIAS',
+            title: 'TERAPIA',
             loading: false,
             pageCount: 0,
             itemsPerPage: 10,

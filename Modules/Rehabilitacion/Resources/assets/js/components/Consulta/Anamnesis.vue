@@ -9,7 +9,7 @@
             <v-row>
                 <v-col cols="12">
                     <v-textarea dense outlined rows="1" auto-grow
-                        label="Motivo de Consulta"
+                        label="Descripción de Sesión"
                         v-model="form.Anamnesis.MotivoConsulta"
                         hide-details="auto"
                         :error="form.errors.has('Anamnesis.MotivoConsulta')"
@@ -64,7 +64,7 @@ export default {
         return {
             icon: 'mdi-file-account-outline',
             // title: 'ANAMNESIS',
-            title: 'MOTIVO DE CONSULTA',
+            title: 'MOTIVO DE SESIÓN',
         }
     },
 }

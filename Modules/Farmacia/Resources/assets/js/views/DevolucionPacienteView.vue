@@ -5,7 +5,7 @@
 </template>
 
 <script>
-import DevolucionPacienteList from "@moduleFarm/components/devoluciones/DevolucionPacienteList.vue"
+import DevolucionPacienteList from "@moduleFarm/components/devolucionPaciente/DevolucionPacienteList.vue"
 export default {
     components: {
         DevolucionPacienteList,

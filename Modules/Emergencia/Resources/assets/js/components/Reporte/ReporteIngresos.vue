@@ -20,7 +20,7 @@
                     </v-row>
                 </legend>
                 <v-row dense>
-                    <v-col cols="12" sm="8" md="5" lg="4">
+                    <v-col cols="12" sm="8" md="4" lg="4">
                         <v-text-field dense outlined
                             type="search" clearable
                             label="Buscar"
@@ -46,7 +46,7 @@
                             </template>
                         </v-text-field>
                     </v-col>
-                    <v-col cols="12" sm="5" md="4" lg="3">
+                    <v-col cols="12" sm="5" md="3" lg="3">
                         <v-text-field dense outlined
                             type="datetime-local"
                             label="Buscar"
@@ -55,7 +55,7 @@
                             @keyup.enter="getData()"
                         ></v-text-field>
                     </v-col>
-                    <v-col cols="12" sm="5" md="4" lg="3">
+                    <v-col cols="12" sm="5" md="3" lg="3">
                         <v-text-field dense outlined
                             type="datetime-local"
                             label="Buscar"
@@ -64,7 +64,7 @@
                             @keyup.enter="getData()"
                         ></v-text-field>
                     </v-col>
-                    <v-col cols="2" sm="2" md="1">
+                    <v-col cols="auto">
                         <v-btn fab small color="primary" @click="getData()" :loading="loading">
                             <v-icon>mdi-magnify</v-icon>
                         </v-btn>

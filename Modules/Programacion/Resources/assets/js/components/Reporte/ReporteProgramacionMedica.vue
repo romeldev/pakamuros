@@ -19,11 +19,11 @@
                     </v-col>
                     <v-spacer></v-spacer>
                     <v-col class="text-right">
-                        <v-btn color="orange lighten-2" class="" small :href="urlPowerBi" target="_blank" style="text-decoration: none;">
+                        <v-btn color="orange lighten-2" class="mr-2" small dark :block="$vuetify.breakpoint.xsOnly" :href="urlPowerBi" target="_blank">
                             <img src="./img/powerbi_icon.svg" alt="Power BI" style="width: 24px; height: 24px;"/>
                             Power BI
                         </v-btn>
-                        <v-btn color="#107D42" small dark @click="exportExcel()">
+                        <v-btn color="#107D42" small dark :block="$vuetify.breakpoint.xsOnly" @click="exportExcel()">
                             <v-icon left> mdi-microsoft-excel </v-icon>Exportar
                         </v-btn>
                     </v-col>
@@ -122,8 +122,7 @@
         </v-row>
     </v-card-text>
     </v-card>
-
-  </template>
+</template>
 
   <script>
 import { capitalize } from 'lodash';
@@ -135,7 +134,7 @@ import CBuscadorMedico from '../../../../../../../resources/js/components/common
         title: "DISPONIBILIDAD DE CITAS",
         loading: false,
         apiReport: "/programacion/prog-medica",
-        urlPowerBi: "https://app.powerbi.com/view?r=eyJrIjoiMzhmODA4N2EtMmJlOS00N2ViLTgyOTctYzNmZjg4NTcxOTkyIiwidCI6ImQ1NjU3MDA4LTBlYzItNDA3MS04YjZmLTNjYjg0MDUzYjAwMiJ9&pageName=ReportSectionf6d8bfd6b565e694e799",
+        urlPowerBi: null,
         headers: [],
         medicos: [],
         isVisible: true,  //Controla la visibilidad
@@ -237,6 +236,7 @@ import CBuscadorMedico from '../../../../../../../resources/js/components/common
                 this.items = data.data
                 this.totalItems = data.total;
                 this.pageCount = data.last_page;
+                this.urlPowerBi = data.urlPowerBi || null;
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {

@@ -144,6 +144,7 @@ class AdmisionRequest extends FormRequest
                 'Procedimientos.*.IdProducto' => 'required',
                 'Procedimientos.*.IdDiagnostico' => 'required',
                 'Procedimientos.*.Cantidad' => 'required',
+                'Procedimientos.*.Precio' => 'required',
             ]);
             
         }

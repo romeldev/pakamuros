@@ -312,21 +312,21 @@
                 <v-spacer />
                 <v-btn color="primary"
                     v-if="action=='create'"
-                    @click="onSubmit()"
+                    @click="confirmAction()"
                     :loading="saving"
                 >
                     Crear
                 </v-btn>
                 <v-btn color="success"
                     v-if="action=='edit'"
-                    @click="onSubmit()"
+                    @click="confirmAction()"
                     :loading="saving"
                 >
                     Actualizar
                 </v-btn>
                 <v-btn color="error"
                     v-if="action=='delete'"
-                    @click="onSubmit()"
+                    @click="confirmAction()"
                     :loading="saving"
                 >
                     Eliminar
@@ -347,7 +347,6 @@ export default {
             dialog: false,
             saving: false,
             loading: false,
-
             form: new Form({
                 IdProducto: null,
                 Codigo: null,
@@ -372,6 +371,12 @@ export default {
                 Puntos: [],
                 IdTipoActividad: null,
                 CodigoHis: null,
+
+                //verificar
+                Comentario: null,
+                IdCatalogoServicio: null,
+                action: null,
+                IdUserAutoriza: null,
             }),
 
             action: null,
@@ -433,6 +438,16 @@ export default {
     },
 
     methods: {
+        confirmAction() {
+            this.$emit('confirmAction')
+        },
+        aceptarConfirmacion({comt = null, id = null}) {
+            this.form.Comentario = comt
+            this.form.IdUserAutoriza = id
+            this.form.IdCatalogoServicio = this.form.IdProducto
+            this.form.action = this.action
+            this.onSubmit() // Ejecuta la acción real
+        },
         setPrecioUnicio(e) {
             const value = e.target.value
             if(value >= 0) {

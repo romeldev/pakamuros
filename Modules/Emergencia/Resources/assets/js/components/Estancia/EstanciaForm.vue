@@ -36,9 +36,9 @@
                             :error-messages="form.errors.get('IdMedicoEnvia')"
                             readonly
                         >
-                            <template slot="append" v-if="!readonly">
+                            <!-- <template slot="append" v-if="!readonly">
                                 <BuscadorMedico btnText="" btnIcon @click:row="handleBuscadorMedico"/>
-                            </template>
+                            </template> -->
                         </v-text-field>
                     </v-col>
 
@@ -84,7 +84,7 @@
                     <v-col cols="12">
                         <v-autocomplete dense outlined
                             :items="evolucionDiagnosticos"
-                            label="Diagnóstico"
+                            :label="`Diagnóstico ${form.IdDiagnostico||''}`"
                             v-model="form.IdDiagnostico"
                             hide-details="auto"
                             :error="form.errors.has('IdDiagnostico')"

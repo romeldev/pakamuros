@@ -12,9 +12,9 @@
                             mdi-close
                         </v-icon>
                     </v-btn>
-                    <v-btn :disabled="disabled || disabledSearchedCmp" icon small @click="openEvent()">
+                    <v-btn :disabled="disabled || disabledSearchedCmp" icon small @click="$emit('keydown:enter')">
                         <v-icon>
-                            mdi-file-search-outline
+                            mdi-magnify
                         </v-icon>
                     </v-btn>
                 </template>

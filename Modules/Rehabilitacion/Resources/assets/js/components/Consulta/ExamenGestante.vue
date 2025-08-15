@@ -12,7 +12,7 @@
                         <v-col cols="12">
                             <v-autocomplete dense outlined label="Condición Materna" :items="meta.condicionMaterna"
                                 v-model="form.Gestante.IdCondicionMaterna" hide-details="auto" @change="onChangeCondicionMaterna"
-                                :error-messages="form.errors.get('Gestante.IdCondicionMaterna')" :readonly="readonly">
+                                :error-messages="form.errors.get('Gestante.IdCondicionMaterna')" readonly>
                             </v-autocomplete>
                         </v-col>
                         <v-col cols="12">

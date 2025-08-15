@@ -2,6 +2,7 @@
 
 namespace Modules\Rehabilitacion\Http\Resources;
 
+use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Maestra\TipoServicio;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -18,7 +19,14 @@ use Modules\His\Http\Resources\OtraActividadResource;
 class AtencionShowResource extends JsonResource
 {
     public function toArray($request)
-    {
+    {   
+        // Obtener las sesiones a través de la relación completa
+        $sesiones = optional(optional(optional($this->ordenTerapia)->atencion)->sesionTerapia)->sesiones ?? collect();
+
+        // Calcular los contadores
+        $totalSesiones = $sesiones->count();
+        $progreso = $sesiones->where('Estado', 2)->count();
+        $canceladas = $sesiones->where('Estado', 0)->count();
         return [
             'IdAtencion' => $this->IdAtencion,
             'IdPaciente' => $this->IdPaciente,
@@ -48,7 +56,13 @@ class AtencionShowResource extends JsonResource
             'CodigoPrestacion' => $this->DatosAdicionales->FuaCodigoPrestacion,
             'IdSiaSis' => $this->DatosAdicionales->IdSiaSis,
             'CodigoEstablAdscripcion' => null,
-
+            'SesionActual' => Atencion::where('IdOrdenTerapia', $this->IdOrdenTerapia)
+                ->where(function ($q) { $q->where('IdAtencion', '<=', $this->IdAtencion); })->count(),
+            // Asignar los valores
+            'Progreso' => $progreso,
+            'EjecuSiguiente' => $progreso +1,
+            'Canceladas' => $canceladas,
+            'Total' => $totalSesiones,
             // Control
             'IdEspecialidad' => $this->IdEspecialidadMedico,
 

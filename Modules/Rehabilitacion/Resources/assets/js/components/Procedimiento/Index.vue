@@ -11,6 +11,7 @@
             :HisProgramas="HisProgramas"
             :IdAtencion="IdAtencion"
             class="pa-3"
+            :atencion="atencion" 
         />
         <ResourceList ref="resourceList"
             @click:crud="$refs.resourceForm.open($event)"

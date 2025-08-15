@@ -34,7 +34,18 @@
                     <template v-if="item.CodigoDx">                        
                         <v-chip x-small outlined color="success">{{ item.CodigoDx }}</v-chip>
                     </template>
-                </template>  
+                </template> 
+                <template v-slot:[`item.HisLab`]="{ item }" >
+                    {{ (item.HisLab.Codigo == LAB_NUMERIC && item.HisLab.Estado == '1')  ? item.LabNumeric : item.HisLab.Valor}}
+                </template>
+
+                <template v-slot:[`item.HisLab2`]="{ item }" >
+                    {{ (item.HisLab2.Codigo == LAB_NUMERIC && item.HisLab2.Estado == '1')  ? item.Lab2Numeric : item.HisLab2.Valor}}
+                </template>
+
+                <template v-slot:[`item.HisLab3`]="{ item }" >
+                    {{ (item.HisLab3.Codigo == LAB_NUMERIC && item.HisLab3.Estado == '1')  ? item.Lab3Numeric : item.HisLab3.Valor}}
+                </template> 
 
                 <template v-slot:[`item.CantidadEjecutada`]="{ item }">                
                     <template v-if="item.CantidadEjecutada">         
@@ -53,7 +64,21 @@
                     <template v-if="item.Resultado" >         
                         <v-icon :color="item.Resultado.length <= 50 ? 'success' : 'danger'">mdi-check</v-icon>                        
                     </template>
-                </template>  
+                </template> 
+                <template v-slot:[`item.NombreProducto`]="{ item }">
+                    <!-- Contenedor grid con n columnas fijas -->
+                    <div class="status-grid">
+                        <!-- Columna 1: Triaje -->
+                        <div class="status-cell">
+                            {{ item.NombreProducto }}
+                        </div>
+                        <div class="status-cell">
+                            <v-icon size="20" title="Presuntivo" v-if="item.IdSubclasificacionDx === 101">mdi-alpha-p-circle</v-icon>
+                            <v-icon size="20" title="Definitivo" v-else-if="item.IdSubclasificacionDx === 102">mdi-alpha-d-circle</v-icon>
+                            <v-icon size="20" title="Repetido" v-else-if="item.IdSubclasificacionDx === 103">mdi-alpha-r-circle</v-icon>
+                        </div>
+                    </div>
+                </template> 
 
                 <template v-slot:[`item.actions`]="{ item }" >
                     <!-- Menu -->
@@ -108,6 +133,7 @@ export default {
             icon: 'mdi-hammer-screwdriver',
             title: 'PROCEDIMIENTOS',
             loading: false,
+            LAB_NUMERIC: 999999,
             apiResource: '/rehabilitacion/procedimiento-rehabilitacion',
             apiSincroniza:'/rehabilitacion/atenciones',
             form: new Form({
@@ -117,6 +143,9 @@ export default {
                 { text: "Código", value: "CodigoProducto", align: "center" },
                 { text: "Descripción", value: "NombreProducto" },                             
                 { text: "Diagnóstico", value: "CodigoDx", align: "center" },
+                { text: 'Lab 1', value: 'HisLab', width: 80, align: 'center' },
+                { text: 'Lab 2', value: 'HisLab2', width: 80, align: 'center' },
+                { text: 'Lab 3', value: 'HisLab3', width: 80, align: 'center' },
                 { text: "Resultado", value: "Resultado", align: "center" },
                 { text: "Ejecutado", value: "CantidadEjecutada", align: "center" },
                 { text: "Acciones", value: "actions", width: 100, align: "center" },
@@ -195,6 +224,30 @@ export default {
 }
 </script>
 
-<style>
+<style scoped>
+    .status-grid {
+        display: grid;
+        grid-template-columns: 95% 5%; /* Nombre 95%, P 5% */
+        gap: 4px; /* Espacio entre celdas */
+        justify-items: center; /* Centra horizontalmente */
+        align-items: center; /* Centra verticalmente */
+        width: 100%;
+    }
 
+    .status-cell {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        min-height: 24px; /* Altura mínima para mantener espacio */
+    }
+    /* Primera columna: alineada a la izquierda */
+    .status-cell:first-child {
+        justify-content: flex-start;
+    }
+
+    /* Segunda columna: centrada */
+    .status-cell:last-child {
+        justify-content: center;
+    }
 </style>

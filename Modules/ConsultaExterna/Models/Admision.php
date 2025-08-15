@@ -573,12 +573,16 @@ class Admision extends Atencion
 
             $diagnostico = $diagnosticos->where('IdDiagnostico',$item['IdDiagnostico'])->first();
 
+            // VALIDACIÓN: Forzar 102 si es terapia
+            $subclasificacionDx = ($this->ServicioIngreso->EsTerapia == 1) ? 102
+                : ($diagnostico['IdSubClasificacionDx'] ?? null);
+
             AtencionProcedimiento::create([
                 'IdAtencion'    => $this->IdAtencion,
                 'IdProducto'    => $item['IdProducto'],
                 'IdDiagnostico' => $item['IdDiagnostico'],
                 'CantidadSolicitada'=> $item['Cantidad'],
-                'IdSubclasificacionDx' => $diagnostico['IdSubClasificacionDx'],
+                'IdSubclasificacionDx' => $subclasificacionDx, // Aplicado aquí
                 'CantidadEjecutada' => 0,
                 'IdResponsable' => $this->MedicoIngreso->Empleado->IdEmpleado,
                 'FechaRegistro' => now(),
@@ -589,6 +593,7 @@ class Admision extends Atencion
                 'IdProducto'    => $item['IdProducto'],
                 'IdDiagnostico' => $item['IdDiagnostico'],
                 'CantidadSolicitada'=> $item['Cantidad'],
+                'Precio'=> $item['Precio'],
             ]);
         }
     }
@@ -597,17 +602,28 @@ class Admision extends Atencion
 
         if($this->ServicioIngreso->GeneraOrden){
 
-            // Diagnosticos que solo estan en los procedimientos
-            $idDiagnosticos = array_column($request->Procedimientos, 'IdDiagnostico');
-            $idDiagnosticos = array_unique($idDiagnosticos);
+            // proteger si no vienen campos
+            $diagnosticosRequest = $request->Diagnosticos ?? [];
+            $procedimientosRequest = $request->Procedimientos ?? [];
 
-            $diagnosticosFiltrados = array_filter($request->Diagnosticos, function($diagnostico) use ($idDiagnosticos) {
-                return in_array($diagnostico['IdDiagnostico'], $idDiagnosticos);
-            });
+            // Si es terapia: tomar TODOS los diagnósticos enviados.
+            // Si NO es terapia: tomar solo los IdDiagnostico que aparecen en los procedimientos.
+            if ($this->ServicioIngreso->EsTerapia == 1) {
+                $idDiagnosticos = array_column($diagnosticosRequest, 'IdDiagnostico');
+                $idDiagnosticos = array_unique(array_filter($idDiagnosticos));
+                $diagnosticosFiltrados = $diagnosticosRequest;
+            } else {
+                $idDiagnosticos = array_column($procedimientosRequest, 'IdDiagnostico');
+                $idDiagnosticos = array_unique(array_filter($idDiagnosticos));
+
+                $diagnosticosFiltrados = array_filter($diagnosticosRequest, function ($diagnostico) use ($idDiagnosticos) {
+                    return in_array($diagnostico['IdDiagnostico'], $idDiagnosticos);
+                });
+            }
 
             $receta = null;
 
-            if($request->IdRecetaV){
+            if($request->IdRecetaV && $this->ServicioIngreso->EsTerapia != 1){
                 $receta = Receta::find($request->IdRecetaV);
                 $atencion = Atencion::firstWhere('IdCuentaAtencion',$receta->idCuentaAtencion);
 
@@ -618,6 +634,14 @@ class Admision extends Atencion
                 // receta a estado despachado
                 $receta->idEstado = Receta::ESTADO_DESPACHO;
                 $receta->save();
+            }
+            if($request->IdRecetaV && $this->ServicioIngreso->EsTerapia == 1){
+                $receta = OrdenTerapia::find($request->IdRecetaV);
+                $atencion = Atencion::firstWhere('IdCuentaAtencion',$receta->IdAtencion);
+
+                $this->IdAtencionV  = $atencion->IdAtencion;
+
+                // $receta->save();
             }
 
             $diagnosticos = collect($diagnosticosFiltrados);
@@ -766,7 +790,7 @@ class Admision extends Atencion
             $data['Diagnosticos'] = $atencion->atencionDiagnosticos->map(function ($item) {
                 $subClasificacionDx = $item->subClasificacionDx;
                 
-                if (trim($item->subClasificacionDx->Codigo) == 'D') {
+                if (trim($item->subClasificacionDx->Codigo) == 'D' || trim($item->subClasificacionDx->Codigo) == 'P') {
                     $subClasificacion = SubclasificacionDiagnostico::where('IdClasificacionDx', $item->IdClasificacionDx)
                         ->where('Codigo', 'R')
                         ->first();
@@ -805,7 +829,7 @@ class Admision extends Atencion
             'Diagnosticos' => $atencion->atencionDiagnosticos->map(function ($item) {
                 $subClasificacionDx = $item->subClasificacionDx;
                 
-                if (trim($item->subClasificacionDx->Codigo) == 'D') {
+                if (trim($item->subClasificacionDx->Codigo) == 'D' || trim($item->subClasificacionDx->Codigo) == 'P') {
                     $subClasificacion = SubclasificacionDiagnostico::where('IdClasificacionDx', $item->IdClasificacionDx)
                         ->where('Codigo', 'R')
                         ->first();
@@ -869,7 +893,7 @@ class Admision extends Atencion
     }
     public function deleteAtencionVinculada(){
 
-        if($this->IdRecetaV || $this->OrdenExterna){
+        if($this->IdRecetaV || $this->OrdenExterna || $this->IdOrdenTerapia){
             $this->procedimientos()->delete();
             $this->admisionProcedimientos()->delete();
             $this->atencionDiagnosticos()->delete();

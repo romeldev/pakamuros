@@ -8,6 +8,7 @@
                     :IdClasificacionDx="1"
                     :IdPaciente="paciente.IdPaciente"
                     :IdCuentaAsociada="atencion.IdCuentaAsociada"
+                    :SesionActual="atencion.SesionActual"
                     :IdOrdenAsociada="atencion.IdOrdenTerapia"
                     :IdFuenteFinanciamiento="atencion.IdFuenteFinanciamiento"
                     :OtrasActividades="OtrasActividades"

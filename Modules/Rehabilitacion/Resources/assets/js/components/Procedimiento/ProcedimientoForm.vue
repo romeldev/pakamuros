@@ -1,9 +1,9 @@
 <template>
-    <v-dialog v-model="dialog" width="920" scrollable persistent :fullscreen="$vuetify.breakpoint.xsOnly">
+    <v-dialog v-model="dialog" width="960" scrollable persistent :fullscreen="$vuetify.breakpoint.xsOnly">
         <v-card :loading="loading">
             <v-card-title>
                 <v-icon left v-if="icon">{{ icon }}</v-icon>
-                {{ title }}
+                {{ title }} [{{ atencion.EjecuSiguiente }}]
                 <v-spacer></v-spacer>
                 <v-btn dark fab x-small color="error" @click="close()">
                     <v-icon>mdi-close</v-icon>
@@ -13,21 +13,28 @@
             <v-card-text class="pt-3">
                 <v-row>
                     <!-- IdProducto -->
-                    <v-col cols="12" sm="12">
+                    <v-col cols="12" sm="12" md="9">
                         <SelectProcedimiento v-model="form.IdProducto" label="Procedimiento"
                             :error="form.errors.has('IdProducto')" :error-messages="form.errors.get('IdProducto')"
                             ref="SelectProcedimiento" :IdTipoFinanciamiento="IdTipoFinanciamiento"
-                            :IdPuntoCarga="IdPuntoCarga" 
-                            :readonly="readonly" :clearable="clearable"/>
+                            :IdPuntoCarga="IdPuntoCarga" :readonly="readonly" :clearable="clearable"/>
                     </v-col>
-
+                    <!-- tipo diagnostico -->
+                    <v-col cols="12" v-if="HisProgramas" sm="12" md="3">
+                        <v-select dense outlined 
+                            :items="SubClasificacionesDx.filter(x => x.IdClasificacionDx==IdClasificacionDx)" 
+                            label="Tipo" v-model="form.IdSubclasificacionDx" hide-details="auto" 
+                            :error="form.errors.has('IdSubclasificacionDx')"
+                            :error-messages="form.errors.get('IdSubclasificacionDx')"
+                            :readonly="readonly" :clearable="clearable">
+                        </v-select>
+                    </v-col>
                     <!-- IdDiagnostico -->
-                    <v-col cols="12" sm="12">
+                    <v-col cols="12" sm="12" md="6">
                         <v-select dense outlined item-value="IdDiagnostico"
                             :item-text="x => `${x.Codigo} - ${x.Diagnostico}`" :items="diagnosticos" label="Diagnóstico"
                             v-model="form.IdDiagnostico" hide-details="auto" :error="form.errors.has('IdDiagnostico')"
                             :error-messages="form.errors.get('IdDiagnostico')" @change="onDiagnosticoChange"
-                            
                             :readonly="readonly" :clearable="clearable">
                         </v-select>
                     </v-col>
@@ -40,21 +47,8 @@
                         </v-select>
                     </v-col> -->
 
-                    <!-- tipo diagnostico -->
-                    <v-col cols="12" v-if="HisProgramas" sm="4">
-                        <v-select dense outlined 
-                            :items="SubClasificacionesDx.filter(x => x.IdClasificacionDx==IdClasificacionDx)" 
-                            label="Tipo"
-                            v-model="form.IdSubclasificacionDx"
-                            hide-details="auto" 
-                            :error="form.errors.has('IdSubclasificacionDx')"
-                            :error-messages="form.errors.get('IdSubclasificacionDx')"
-                            :readonly="readonly" :clearable="clearable">
-                        </v-select>
-                    </v-col>
-
                     <!-- CantidadSolicitada -->
-                    <v-col cols="6" :sm="HisProgramas ? 4 : 4">
+                    <v-col cols="6" :sm="HisProgramas ? 6 : 6" md="3">
                         <v-text-field dense outlined type="number" min="1" :label="`Cant. Solicitada ${!loadingDiagnostico && form.NuevaCantidadSoli ? form.NuevaCantidadSoli : ''}`"
                             v-model="form.CantidadSolicitada" hide-details="auto"
                             :error="form.errors.has('CantidadSolicitada')"
@@ -67,7 +61,7 @@
                     </v-col>
 
                     <!-- CantidadEjecutada -->
-                    <v-col cols="6" :sm="HisProgramas ? 4 : 4">
+                    <v-col cols="6" :sm="HisProgramas ? 6 : 6" md="3">
                         <v-text-field dense outlined type="number" min="1" :label="`Cant. Ejecutada ${!loadingDiagnostico && form.NuevaCantidadEje ? form.NuevaCantidadEje : ''}`"
                             v-model="form.CantidadEjecutada" hide-details="auto"
                             :error="form.errors.has('CantidadEjecutada')"
@@ -79,7 +73,7 @@
                         </v-text-field>
                     </v-col>
                     <!-- LABS -->
-                    <LabForm :meta="meta" :form="form" v-if="HisProgramas"/>
+                    <LabForm :meta="meta" :form="form" :readonly="readonly" :lab="atencion.EjecuSiguiente" :clearable="clearable" v-if="HisProgramas"/>
 
                     <!-- Resultado -->
                     <v-col cols="12">
@@ -145,6 +139,7 @@ export default {
         IdClasificacionDx: { type: Number },
         SubClasificacionesDx: { type: Array, default: () => [] },
         HisProgramas: { type: Boolean },
+        atencion:{type:Object,default:()=>{}},
     },
 
     components: {

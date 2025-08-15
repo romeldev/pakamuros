@@ -255,7 +255,7 @@
                 </v-alert>
                 <div v-if="atencion.FechaEgreso != null" class="text-center mt-1">
                                 <v-alert type="warning" dense text>
-                                    <b>NO SE PUEDES HACER ESTA ACCIÓN. PACIENTE CON EGRESO</b>
+                                    <b>NO SE PUEDE HACER ESTA ACCIÓN. PACIENTE CON EGRESO</b>
                                 </v-alert>
                         </div>
 

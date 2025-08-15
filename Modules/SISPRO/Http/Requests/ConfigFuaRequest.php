@@ -25,10 +25,14 @@ class ConfigFuaRequest extends FormRequest
             'CorreWeb.Inicial' => 'required|integer',
             'CorreWeb.Final' => 'required|integer|gt:CorreWeb.Inicial',
             'CorreWeb.Actual' => 'required|integer|gt:CorreWeb.Inicial|lt:CorreWeb.Final',
+            'CorreWeb.Disa' => 'required|integer',
+            'CorreWeb.Lote' => 'required|integer',
 
             'CorreDesk.Inicial' => 'required|integer',
             'CorreDesk.Final' => 'required|integer|gt:CorreDesk.Inicial',
             'CorreDesk.Actual' => 'required|integer|gt:CorreDesk.Inicial|lt:CorreDesk.Final',
+            'CorreDesk.Disa' => 'required|integer',
+            'CorreDesk.Lote' => 'required|integer',
         ];
         return $rules;
     }

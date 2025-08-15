@@ -6,9 +6,23 @@ export default {
     items: [
         {
             icon: "mdi-file-document",
-            title: "Resultados por Servicios",
-            to: { name: "laboratorio.reportes.resultados.servicio" },
-            clave: "ID_LabTipoAnalisisResultados",
+            title: "Atenciones Diarias",
+            to: { name: "lb.reportes.atencion.diaria" },
+            clave: "ID_LabProduccion",
+            color: "",
+        },
+        {
+            icon: "mdi-file-document",
+            title: "Consolidado por Paciente",
+            to: { name: "laboratorio.reportes.consolidado.mensual.paciente" },
+            clave: "ID_LabProduccion",
+            color: "",
+        },
+        {
+            icon: "mdi-file-document",
+            title: "Exámenes",
+            to: { name: "laboratorio.reportes.examenes" },
+            clave: "ID_LabProduccion",
             color: "",
         },
         {
@@ -16,6 +30,13 @@ export default {
             title: "Producción por Área",
             to: { name: "lab.reporte.produccion_area" },
             clave: "ID_LabProduccion",
+            color: "",
+        },
+        {
+            icon: "mdi-file-document",
+            title: "Resultados por Servicios",
+            to: { name: "laboratorio.reportes.resultados.servicio" },
+            clave: "ID_LabTipoAnalisisResultados",
             color: "",
         },
         // {
@@ -39,19 +60,5 @@ export default {
         //     clave: "ID_LabProduccion",
         //     color: "",
         // },
-        {
-            icon: "mdi-file-document",
-            title: "Consolidado por Paciente",
-            to: { name: "laboratorio.reportes.consolidado.mensual.paciente" },
-            clave: "ID_LabProduccion",
-            color: "",
-        },
-        {
-            icon: "mdi-file-document",
-            title: "Atenciones Diarias",
-            to: { name: "lb.reportes.atencion.diaria" },
-            clave: "ID_LabProduccion",
-            color: "",
-        },
     ],
 };
