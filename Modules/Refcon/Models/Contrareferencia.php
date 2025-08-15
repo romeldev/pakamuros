@@ -254,6 +254,7 @@ class Contrareferencia extends Solicitud {
             $this->FechaEnvio = now();
             $this->IdEstado = Estado::PENDIENTE;
             $this->save();
+            $this->saveReporteHojaContrareferencia();
 
             $this->Atencion->DatosAdicionales->update([
                 'NroReferenciaDestino' => $numero,

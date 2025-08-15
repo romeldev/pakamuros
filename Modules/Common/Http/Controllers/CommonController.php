@@ -489,7 +489,8 @@ class CommonController extends Controller
         $meta['cargos'] = TipoCargo::orderBy('Cargo')->displaySelect();
         $meta['departamentos'] = DepartamentoHospital::query()
             ->with(['Especialidades' => function ($query) {
-                $query->orderBy('Nombre');
+                $query->where('Estado', 1)
+                    ->orderBy('Nombre');
             }])
             ->orderBy('Nombre')
             ->get();
