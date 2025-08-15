@@ -231,8 +231,18 @@ export default {
     updateItem({ action, item }) {
       this.getData();
     },
-    //hacer la peticion get a la ruta /
+
     generateReport(){
+      // Validar campos obligatorios
+      if (!this.form.IdPeriodoProgramacion || 
+          !this.form.IdDepartamento || 
+          !this.form.IdUps || 
+          !this.form.IdEspecialidad) {
+          
+          this.$toast("error", "Debe seleccionar todos los filtros obligatorios.");
+          return;
+      }
+
       let query = QueryString.stringify(
         {
           ...this.form.data()
