@@ -193309,7 +193309,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
   components: {
     'menu-buttons': {
       props: ['menus'],
-      template: "\n                <div class=\"d-flex align-center\">\n                    <template v-for=\"(menu, key) in menus\">\n                        <v-tooltip bottom :key=\"key\">\n                            <template v-slot:activator=\"{ on, attrs }\">\n                                <v-btn class=\"ma-0\"\n                                    fab dark\n                                    icon small\n                                    v-bind=\"attrs\"\n                                    v-on=\"on\"\n                                    :to=\"{ name: menu.path }\"\n                                >\n                                    <v-icon>{{ menu.icon }}</v-icon>\n                                </v-btn>\n                            </template>\n                            <span>{{ menu.text }}</span>\n                        </v-tooltip>\n                    </template>\n                    \n                    <v-tooltip bottom>\n                        <template v-slot:activator=\"{ on, attrs }\">\n                            <v-btn icon v-bind=\"attrs\" v-on=\"on\" @click=\"$emit('goAtencionMed')\">\n                                <v-avatar size=\"32\">\n                                    <img src=\"/img/icon/doctor.png\">\n                                </v-avatar>\n                            </v-btn>\n                        </template>\n                        <span>Ir a la atenci\xF3n m\xE9dica</span>\n                    </v-tooltip>\n                </div>\n            "
+      template: "\n                <div class=\"d-flex align-center\">\n                    <template v-for=\"(menu, key) in menus\">\n                        <v-tooltip bottom :key=\"key\">\n                            <template v-slot:activator=\"{ on, attrs }\">\n                                <v-btn class=\"ma-0\"\n                                    fab dark\n                                    icon small\n                                    v-bind=\"attrs\"\n                                    v-on=\"on\"\n                                    :to=\"{ name: menu.path }\"\n                                >\n                                    <v-icon>{{ menu.icon }}</v-icon>\n                                </v-btn>\n                            </template>\n                            <span>{{ menu.text }}</span>\n                        </v-tooltip>\n                    </template>\n                    \n                    <v-tooltip bottom>\n                        <template v-slot:activator=\"{ on, attrs }\">\n                            <v-btn icon v-bind=\"attrs\" v-on=\"on\" @click=\"$emit('goAtencionMed')\">\n                                <v-avatar size=\"32\">\n                                    <img src=\"/img/icon/medico.png\">\n                                </v-avatar>\n                            </v-btn>\n                        </template>\n                        <span>Ir a la atenci\xF3n m\xE9dica</span>\n                    </v-tooltip>\n                </div>\n            "
     },
     'paciente-info': {
       props: ['paciente', 'descripcion'],
@@ -477776,7 +477776,7 @@ var render = function render() {
     }
   }, [_c("img", {
     attrs: {
-      src: "/img/icon/doctor.png"
+      src: "/img/icon/medico.png"
     }
   })])], 1)], 1), _vm._v(" "), _c("v-navigation-drawer", {
     attrs: {
