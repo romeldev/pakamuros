@@ -4,6 +4,7 @@ namespace Modules\ConsultaExterna\Http\Controllers;
 
 use App\SIGH\Models\Common\Auditoria;
 use App\SIGH\Models\Common\Paciente;
+use App\SIGH\Models\ConsultaExterna\AtencionCe;
 use App\SIGH\Models\Maestra\EstadoAtencion;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -75,9 +76,12 @@ class AdmisionController extends Controller
             
             // 1. Validación para servicios de Triaje
             if ($admision->servicioIngreso->Triaje == 1) {
-                $tieneTriaje = DB::connection('sigh_externa')
-                    ->table('atencionesCE')
-                    ->where('IdAtencion', $cita->Atencion->IdAtencion)
+                // $tieneTriaje = DB::connection('sigh_externa')
+                //     ->table('atencionesCE')
+                //     ->where('IdAtencion', $cita->Atencion->IdAtencion)
+                //     ->whereNotNull('TriajeFecha')
+                //     ->exists();
+                $tieneTriaje = AtencionCe::where('IdAtencion', $cita->Atencion->IdAtencion)
                     ->whereNotNull('TriajeFecha')
                     ->exists();
                 
