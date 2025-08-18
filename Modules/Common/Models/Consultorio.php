@@ -62,6 +62,7 @@ class Consultorio  extends ModelSIGH
         'EsProcedimiento',
         'EsAnatomiaPatologica',
         'GeneraCitaRefcon',
+        'EsTerapia'
     ];
 
     protected $casts = [
@@ -102,6 +103,7 @@ class Consultorio  extends ModelSIGH
         'EsProcedimiento' => 'boolean',
         'EsAnatomiaPatologica' => 'boolean',
         'GeneraCitaRefcon' => 'boolean',
+        'EsTerapia' => 'boolean',
     ];
 
     public function scopeDisplaySelect($builder)
@@ -189,6 +191,7 @@ class Consultorio  extends ModelSIGH
         $this->EsProcedimiento = $request->EsProcedimiento;
         $this->EsAnatomiaPatologica = $request->EsAnatomiaPatologica;
         $this->GeneraCitaRefcon = $request->GeneraCitaRefcon;
+        $this->EsTerapia = $request->EsTerapia;
         $this->save();
 
         $this->saveServicios($request);

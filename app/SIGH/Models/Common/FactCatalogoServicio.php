@@ -30,4 +30,9 @@ class FactCatalogoServicio extends ModelSIGH {
         'idProveedor',
         'equipoCodigo',
     ];
+
+    public function productos()
+    {
+        return $this->hasMany(FactCatalogoServiciosHosp::class, 'IdProducto', 'IdProducto');
+    }
 }

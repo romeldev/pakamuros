@@ -88,7 +88,7 @@
                 <!-- IdTipo -->
                 <v-col cols="12" sm="6">
                     <v-autocomplete dense rows="2" outlined
-                        :items="meta.tiposAlta"
+                        :items="tiposAlta"
                         label="Tipo"
                         v-model="form.IdTipo"
                         hide-details="auto"
@@ -282,6 +282,7 @@ export default {
                 condicionesAlta: [],
             },
             loadingMeta: false,
+            TRASLADO_HOSPITALIZACION: 6,
         }
     },
 
@@ -343,6 +344,14 @@ export default {
             const esMorgue = destino?.Codigo.trim() == 'M'
             if(!esMorgue) this.form.NroActaDef = null
             return esMorgue
+        },
+
+        tiposAlta(){
+            if(this.esHospi){
+                return this.meta.tiposAlta.filter(item => item.value != this.TRASLADO_HOSPITALIZACION)
+            }else{
+                return this.meta.tiposAlta
+            }
         }
 
     },

@@ -1,7 +1,7 @@
 <template>
     <v-card outlined :loading="loading">
         <v-card-subtitle class="d-flex py-2">
-            <b>ATENCIÓN VINCULADA</b>
+            <b>ATENCIÓN VINCULADA</b> {{ form.IdServicioIngreso }}
             <!--v-btn color="info" x-small
                 @click="buscarReceta('ver')"
                 v-if="disabled && form.IdRecetaV"
@@ -40,14 +40,14 @@
                                 hide-details="auto"
                                 :error="form.errors.has('IdRecetaV')"
                                 :error-messages="form.errors.get('IdRecetaV')"
-                                type="number"
-                                min="1"
+                                @keypress="onlyNumber($event)"
+                                maxlength="10"
                                 :disabled="disabled || form.OrdenExterna || tieneProcedimientos"
                                 @keyup.enter="buscarReceta('validar')"
                             >
                                 <template #append>
-                                    <v-icon @click="buscarReceta('validar')" v-if="!tieneProcedimientos && !form.OrdenExterna" :disabled="disabled">mdi-magnify</v-icon>
-                                    <v-icon @click="resetReceta()" v-if="tieneProcedimientos && !disabled">mdi-delete-empty-outline</v-icon>
+                                    <v-icon @click="buscarReceta('validar')" v-if="!tieneProcedimientos && !form.OrdenExterna" :disabled="disabled" color="primary">mdi-magnify</v-icon>
+                                    <v-icon @click="resetReceta()" v-if="tieneProcedimientos && !disabled" small color="error">mdi-delete</v-icon>
                                 </template>
                             </v-text-field>
                         </v-col>
@@ -88,13 +88,13 @@
 
                     <v-row class="mt-1">
                         <!-- DIAGNOSTICOS -->
-                        <v-col cols="12" sm="12">
+                        <v-col cols="12" sm="12" v-if="form.OrdenExterna">
                             <SelectDx
                                 v-if="form.OrdenExterna"
                                 ref="SelectDx"
                                 :IdFuenteFinanciamiento="form.IdFuenteFinanciamiento"
                                 @change="changeDiagnostico"
-                                return-object
+                                return-object :itemsPerPage="this.itemsPerPage"
                                 :readonly="disabled"
 
                             />
@@ -102,7 +102,7 @@
                         </v-col>
                         <v-col cols="12">
                             <v-data-table disable-sort disable-filtering hide-default-footer
-                                v-if="form.Diagnosticos.length > 0"
+                                
                                 :headers="headersDx" dense
                                 :items="form.Diagnosticos"
                                 :items-per-page="20"
@@ -145,22 +145,22 @@
                 <v-tab-item>
                     <v-row class="mt-1">
                         <!-- PROCEDIMIENTOS -->
-                        <v-col cols="12" sm="12">
+                        <v-col cols="12" sm="12" v-if="form.OrdenExterna && form.IdTipoFinanciamiento && form.IdServicioIngreso">
                             <SelectProcedimiento label="Procedimiento"
                                 v-if="form.OrdenExterna && form.IdTipoFinanciamiento && form.IdServicioIngreso"
                                 ref="SelectProcedimiento"
                                 :IdTipoFinanciamiento="form.IdTipoFinanciamiento"
                                 :IdServicioIngreso="form.IdServicioIngreso"
                                 @change="changeProcedimiento"
-                                return-object
+                                return-object :itemsPerPage="this.itemsPerPage"
                                 :readonly="disabled"
                             />
                             <error-message class="ml-2" :message="this.form.errors.get('Procedimientos')"></error-message>
                         </v-col>
                         <v-col cols="12">
                             <v-data-table disable-sort disable-filtering hide-default-footer
-                                v-if="form.Procedimientos.length > 0"
-                                :headers="headersProc" dense
+                                dense
+                                :headers="headersProc"
                                 :items="form.Procedimientos"
                                 :items-per-page="20"
                                 class="rounded elevation-2">
@@ -196,7 +196,16 @@
                                             'input-invalid': form.errors.has(`Procedimientos.${index}.Cantidad`)
                                         }"
                                     >
-                                    </input>
+                                </template>
+                                <template v-slot:[`item.Precio`]="{ item, index }" >
+                                    <input
+                                        v-model="item.Precio"
+                                        readonly
+                                        :class="{
+                                            'input-cell': true,
+                                            'input-invalid': form.errors.has(`Procedimientos.${index}.Precio`)
+                                        }"
+                                    >
                                 </template>
 
                                 <template v-if="!disabled" v-slot:[`item.delete`]="{ item }">
@@ -240,6 +249,7 @@ export default {
         return {
             tab: 0,
             loading: false,
+            itemsPerPage: 4,
 
             headersDx: [
                 { text: "Diagnóstico", value: "Nombre" },
@@ -250,6 +260,7 @@ export default {
                 { text: "Procedimiento", value: "Nombre" },
                 { text: "Diagnóstico", value: "IdDiagnostico", align: "center" },
                 { text: "Cant. Solicitada", value: "Cantidad", align: "center" },
+                { text: "Precio", value: "Precio", align: "center" },
                 { text: "Acciones", value: "delete", align: "center" },
             ],
 
@@ -265,7 +276,16 @@ export default {
     },
 
     methods:{
+        onlyNumber(event) {
+            const charCode = event.which ? event.which : event.keyCode;
 
+            // Permitir números (0-9) y guion (-)
+            if (
+                (charCode < 48 || charCode > 57) // no es número
+            ) {
+                event.preventDefault();
+            }
+        },
         changeDiagnostico(data) {
 
             let dx = {
@@ -292,9 +312,18 @@ export default {
 
         changeProcedimiento(data){
 
+            if (!data) return;
+
+            // Si no está disponible o precio es null -> mostrar mensaje y no permitir selección
+            if (data.Precio === null) {
+                this.$toast("error", "Este Procedimiento no tiene Precio para este financiamiento", { timeout: 5000 });
+                this.$refs.SelectProcedimiento.$refs.autocomplete.internalValue = null;
+                return;
+            }
             let proc = {
                 'IdProducto'    : null,
                 'Nombre'        : null,
+                'Precio'        : null
             }
 
             if(data) {
@@ -307,6 +336,7 @@ export default {
                 }
                 proc.IdProducto = data.IdProducto
                 proc.Nombre = data.Codigo+' '+data.Nombre
+                proc.Precio = data.Precio
                 this.form.Procedimientos.push(proc)
             }
             this.$refs.SelectProcedimiento.$refs.autocomplete.internalValue = null
@@ -370,11 +400,13 @@ export default {
                     IdRecetaV: this.form.IdRecetaV,
                     IdPaciente: this.form.Paciente.IdPaciente,
                     IdAtencion: this.form.IdAtencion,
+                    IdServicioIngreso: this.form.IdServicioIngreso,
                     action: action
                 }
                 const {data} = await this.form.get(`/externa/receta-vinculada`, {params})
                 this.form.Diagnosticos.push(...data.Diagnosticos || [])
                 this.form.Procedimientos.push(...data.Procedimientos || [])
+                console.log('Se cargaron', data.Procedimientos)
                 if(data.Procedimientos.length > 0){
                     this.tab = 2
                     this.$toast('success', 'Orden extraida')

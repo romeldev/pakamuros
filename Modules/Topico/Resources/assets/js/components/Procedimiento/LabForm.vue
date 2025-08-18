@@ -4,9 +4,8 @@
             <!-- campo lab 1 -->
             <v-col cols="12" sm="4" v-if="!isLabNumeric(form.IdHisLab)">
                 <v-autocomplete
-                    dense
-                    outlined
-                    clearable
+                    dense outlined
+                    :readonly="readonly" :clearable="clearable"
                     :items="meta.hisLab"
                     label="Lab 1"
                     v-model="form.IdHisLab"
@@ -23,18 +22,20 @@
                     v-model="form.LabNumeric"
                     hide-details="auto"
                     dense outlined
+                    :readonly="readonly" :clearable="clearable"
                     :error="form.errors.has('LabNumeric')"
                     :error-messages="form.errors.get('LabNumeric')" 
-                    append-icon="mdi-close-circle-outline"
+                    :append-icon="clearable ? 'mdi-close-circle-outline' : undefined"
                     @click:append="removeTypeNumeric(1)" 
                 />
             </v-col>
 
             <!-- campo lab 2 -->
             <v-col cols="12" sm="4" v-if="!isLabNumeric(form.IdHisLab2)">
-                <v-autocomplete dense outlined clearable
+                <v-autocomplete dense outlined 
                     :items="meta.hisLab"
                     label="Lab 2"
+                    :readonly="readonly" :clearable="clearable"
                     v-model="form.IdHisLab2"
                     hide-details="auto"
                     :error="form.errors.has('IdHisLab2')"
@@ -49,18 +50,20 @@
                     v-model="form.Lab2Numeric"
                     hide-details="auto"
                     dense outlined
+                    :readonly="readonly" :clearable="clearable"
                     :error="form.errors.has('Lab2Numeric')"
                     :error-messages="form.errors.get('Lab2Numeric')" 
-                    append-icon="mdi-close-circle-outline"
+                    :append-icon="clearable ? 'mdi-close-circle-outline' : undefined"
                     @click:append="removeTypeNumeric(2)" 
                 />
             </v-col>
 
             <!-- campo lab 3 -->
             <v-col cols="12" sm="4" v-if="!isLabNumeric(form.IdHisLab3)">
-                <v-autocomplete dense outlined clearable
+                <v-autocomplete dense outlined
                     :items="meta.hisLab"
                     label="Lab 3"
+                    :readonly="readonly" :clearable="clearable"
                     v-model="form.IdHisLab3"
                     hide-details="auto"
                     :error="form.errors.has('IdHisLab3')"
@@ -75,9 +78,10 @@
                     v-model="form.Lab3Numeric"
                     hide-details="auto"
                     dense outlined
+                    :readonly="readonly" :clearable="clearable"
                     :error="form.errors.has('Lab3Numeric')"
                     :error-messages="form.errors.get('Lab3Numeric')" 
-                    append-icon="mdi-close-circle-outline"
+                    :append-icon="clearable ? 'mdi-close-circle-outline' : undefined"
                     @click:append="removeTypeNumeric(3)" 
                 />
             </v-col>
@@ -90,7 +94,9 @@
 export default {
     props: {
         form: { type: Object },
-        meta: { type: Object}
+        meta: { type: Object},
+        readonly: {type: Boolean},
+        clearable: {type: Boolean},
     },
 
     components: {

@@ -23,7 +23,8 @@
             >
                 <template v-slot:[`item.nombreSubescala`]="{ item }">
                     <div v-for="detalle in item.escalaDetalles" :key="detalle.IdEscalaAtencionDetalle">
-                        <v-chip x-small dark :style="{ backgroundColor: detalle.ColorPuntaje || '#3fa1f8' }">{{ detalle.nombreSubescala }} - {{ detalle.Rango ? detalle.Rango : 'Sin rango' }}</v-chip>
+                        <v-chip x-small dark :style="{ backgroundColor: detalle.ColorPuntaje || '#3fa1f8' }">{{ detalle.nombreSubescala }}</v-chip>
+                        <v-chip x-small dark :style="{ backgroundColor: detalle.ColorPuntaje || '#3fa1f8' }">{{ detalle.Rango ? detalle.Rango : 'Sin rango' }}</v-chip>
                     </div>
 
                 </template>

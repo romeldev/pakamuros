@@ -7,15 +7,17 @@
     >
         <v-card outlined>
             <v-card-title>
-                <v-row>
-                    <v-col cols="12" class="d-flex">
+                <!-- <v-row>
+                    <v-col cols="12"> -->
                         <v-icon left>{{icon}}</v-icon>
-                        <span class="mt-1">{{ title }}</span>
+                        <b>{{ title }}</b>
+                        <v-btn small icon color="primary" class="ml-1" @click="onNew()">
+                            <v-icon>mdi-plus</v-icon>
+                        </v-btn>
 
-
-                        <div style="width: 300px;">
+                        <div style="width: 250px;">
                             <v-text-field dense outlined rounded
-                                class="ml-5"
+                                class="ml-2"
                                 label="N° Documento | Nombre"
                                 v-model="form.BuscarTexto"
                                 hide-details="auto"
@@ -26,17 +28,11 @@
 
                         <v-spacer></v-spacer>
 
-                        <v-chip rounded class="mt-2 mr-3" small color="primary"
-                            @click="onNew()"
-                        >
-                            <v-icon small>mdi-plus</v-icon>&nbsp;Nuevo
-                        </v-chip>
-
                         <v-btn dark fab x-small color="error" @click="close()" tabindex="-1">
                             <v-icon>mdi-close</v-icon>
                         </v-btn>
-                    </v-col>
-                </v-row>
+                    <!-- </v-col>
+                </v-row> -->
             </v-card-title>
             <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text>

@@ -40,7 +40,9 @@ import { mapState } from 'vuex'
 export default {
     props: {
         form: { type: Object },
-        meta: { type: Object}
+        meta: { type: Object},
+        readonly: {type: Boolean},
+        clearable: {type: Boolean},
     },
 
     components: {

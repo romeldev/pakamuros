@@ -25,12 +25,14 @@ class Informes extends ModelSIGH
         'FechaRecepcion',
         'IdUsuario',
         'UsuarioFinaliza',
+        'EsPositivo'
     ];
 
     protected $casts = [
         'IdSolicitud' => 'integer',
         'FechaRecepcion' => 'datetime',
         'EstadoPro' => 'integer',
+        'EsPositivo' => 'boolean',
     ];
 
     public function scopeDisplaySelect($builder)
@@ -48,6 +50,7 @@ class Informes extends ModelSIGH
         $this->IdSolicitud = $request->IdSolicitud;
         $this->FechaRecepcion = $request->FechaRecepcion;
         $this->IdUsuario = $request->IdUsuario;
+        $this->EsPositivo = $request->EsPositivo;
 
         $this->save();
 

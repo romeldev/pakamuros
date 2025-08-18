@@ -491,6 +491,17 @@
                                             <v-col cols="12" class="py-0">
                                                 <v-checkbox dense
                                                     class="custom-checkbox"
+                                                    label="¿Es Terapia Física?"
+                                                    v-model="form.EsTerapia"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('EsTerapia')"
+                                                    :error-messages="form.errors.get('EsTerapia')"
+                                                    :readonly="readonly"
+                                                ></v-checkbox>
+                                            </v-col>
+                                            <v-col cols="12" class="py-0">
+                                                <v-checkbox dense
+                                                    class="custom-checkbox"
                                                     label="Es Procedimiento"
                                                     v-model="form.EsProcedimiento"
                                                     hide-details="auto"
@@ -610,6 +621,7 @@ export default {
                 VigenciaReceta: 1,
                 EsAnatomiaPatologica: null,
                 GeneraCitaRefcon: false,
+                EsTerapia: null,
 
                 EsProcedimiento: false,
             }),

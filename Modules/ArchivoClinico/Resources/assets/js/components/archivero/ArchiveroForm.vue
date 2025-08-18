@@ -1,5 +1,5 @@
 <template>
-    <CDataForm dialogWidth="40rem" :title="title" :loading="form.busy" :saving="form.busy" :showReqMssg="false"
+    <CDataForm dialogWidth="40rem" icon="mdi-text-box-check-outline" :title="title" :loading="form.busy" :saving="form.busy" :showReqMssg="false"
         :dialog="dialog" :action="action" @click:close="closeForm()" @click:submit="submit">
         <template v-slot:body>
             <v-row>
@@ -10,31 +10,31 @@
                     </v-autocomplete>
                 </v-col>
                 <v-col cols="12">
-                    <v-select :items="meta['digitos']" dense hide-details="auto" label="Digitos" v-model="form.digitos_id"
+                    <v-autocomplete :items="meta['digitos']" dense hide-details="auto" label="Digitos" v-model="form.digitos_id"
                         :error-messages="form.errors.get('digitos_id')" :clearable="!readonly" :readonly="readonly" outlined
                         multiple>
                         <template #selection="{ item }">
-                            <v-chip v-if="item !== null" :style="`background-color:${item.color}`" small>
-                                <div style="background-color:white; border-radius: 10px;">
+                            <v-chip v-if="item !== null" small dark :color="item.color">
+                                <!-- <div style=" border-radius: 10px;"> -->
                                     <strong class="px-1">{{ item.text }}</strong>
-                                </div>
+                                 <!-- </div> -->
                             </v-chip>
                         </template>
                         <template #item="{ item }">
                             <v-list-item-content>
-                                <v-list-item-title :style="`background-color:${item.color}`">
-                                    <input type="checkbox" :value="item.value" v-model="form.digitos_id"
-                                        style="height: 1rem!important; width: 1rem!important;">
-                                    <v-chip small>
+                                <v-list-item-title>
+                                    <input type="checkbox" class="mt-2" :value="item.value" v-model="form.digitos_id"
+                                        style="height: 1.2rem!important; width: 1.2rem!important;">
+                                    <v-chip class="mt-n3" small dark :color="item.color">
                                         <strong>{{ item.text }}</strong>
                                     </v-chip>
                                 </v-list-item-title>
                             </v-list-item-content>
                         </template>
-                    </v-select>
+                    </v-autocomplete>
                 </v-col>
                 <v-col cols="12">
-                    <v-textarea dense hide-details="auto" label="Observaciones" v-model="form.observaciones"
+                    <v-textarea dense hide-details="auto" auto-grow rows="4" label="Observaciones" v-model="form.observaciones"
                         :error-messages="form.errors.get('observaciones')" :clearable="!readonly" :readonly="readonly"
                         outlined>
                     </v-textarea>

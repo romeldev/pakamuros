@@ -68,7 +68,11 @@ class AtencionController extends Controller
             ->where('IdTipoServicio', [TipoServicio::CONSULTA_EXTERNA])
             ->where('EsPacienteExterno', '<>', 1)
             ->whereHas('ServicioIngreso', function ($q) {
-                $q->where('TopicoAmbulatorio', '<>', 1);
+                $q->where('TopicoAmbulatorio', '<>', 1)
+                ->where(function ($query) {
+                    $query->where('EsTerapia', '<>', 1)
+                            ->orWhereNull('EsTerapia');
+                });
                 $q->where('EsProcedimiento', false);
             });
 

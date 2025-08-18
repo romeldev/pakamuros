@@ -16,6 +16,8 @@ Route::group(['prefix' => 'laboratorio', 'middleware' => 'auth'], function () {
     Route::get('carga-fuas', "CargaFuaController@index");
     Route::get('listar-examenes-plantillas', "CargaFuaController@getExamenesPlantillas");
     Route::group(['prefix' => 'reports', 'namespace' => 'Reports'], function () {
+        
+        Route::get('examenes', 'ExamenesController@examanes');
         Route::group(['prefix' => 'produccion'], function () {
 
             //Producción por servicio de laboratorio
@@ -70,6 +72,5 @@ Route::group(['prefix' => 'lab', 'middleware' => 'auth'], function () {
         Route::get('resultados', 'ResultadosController@export');
         Route::get('produccion_area', 'ProduccionPorAreaController@produccionPorAreaExcel');
         Route::get('consolidado', 'ResultadosController@data');
-
     });
 });

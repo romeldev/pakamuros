@@ -5,31 +5,31 @@
                 @click:clean="clearForm()" filter clearable :crud="$can(permissions, 'A')"
                 @click:create="$emit('click:crud')">
                 <template #body.append>
-                    <v-col md="2">
+                    <v-col cols="12" sm="6" md="3">
                         <v-autocomplete label="Farmacia" :items="meta.almacenes" v-model="form.almacenId" hide-details
                             dense outlined clearable></v-autocomplete>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="12" sm="6" md="3">
                         <v-text-field label="N° Movimiento" v-model="form.movNumero" hide-details dense
                             v-mask="'################'" outlined clearable @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="12" sm="6" md="3">
                         <v-text-field label="N° Documento" v-model="form.documentoNumero" hide-details dense outlined
                             clearable @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="12" sm="6" md="3">
                         <v-text-field label="Fecha Inicio" type="date" v-model="form.fechaInicio" hide-details dense
                             outlined clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="10" sm="6" md="3">
                         <v-text-field label="Fecha Fin" type="date" v-model="form.fechaFin" hide-details dense outlined
                             clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-spacer></v-spacer>
+                    <!-- <v-spacer></v-spacer> -->
                 </template>
             </CDataFilter>
         </v-card-subtitle>
@@ -52,20 +52,22 @@
                     {{ $moment(item.FechaCreacion, "YYYY-MM-DD HH:mm").format("DD/MM/YYYY HH:mm") }}
                 </template>
                 <template #Estado="{ item }">
-                    <v-chip :color="item.EstadoColor" label outlined small>{{ item.Estado }}</v-chip>
+                    <v-chip :color="item.EstadoColor" x-small>{{ item.Estado }}</v-chip>
                 </template>
                 <template #actions="{ item }">
                     <CDataActionsDial hiddeEdit :hiddeDelete="item.EstadoId == 0"
                         @click="$emit('click:crud', $event, item)" :permissions="permissions">
-                        <template #body.prepend>
-                            <v-btn v-if="$can(permissions, 'C')" fab x-small color="success" title="TICKET"
+                        <template #body.append>
+                            <v-list-item v-if="$can(permissions, 'C')" title="Ticket"
                                 @click="formato(item)">
-                                <v-icon>mdi-invoice-text-outline </v-icon>
-                            </v-btn>
-                            <v-btn v-if="$can(permissions, 'C')" fab x-small color="warning" title="OFICIO"
+                                <v-icon small left class="warning--text">mdi-invoice-text-outline</v-icon>
+                                <v-list-item-title class="warning--text">Ticket</v-list-item-title>
+                            </v-list-item>
+                            <v-list-item v-if="$can(permissions, 'C')" title="Oficio"
                                 @click="formato(item, 'oficio')">
-                                <v-icon>mdi-file-document </v-icon>
-                            </v-btn>
+                                <v-icon small left class="cyan--text">mdi-file-document</v-icon>
+                                <v-list-item-title class="cyan--text">Oficio</v-list-item-title>
+                            </v-list-item>
                         </template>
                     </CDataActionsDial>
                 </template>
@@ -95,15 +97,15 @@ export default {
         }),
         meta: [],
         headers: [
-            { text: 'Guia', value: 'DocumentoNumero' },
-            { text: 'Origen', value: 'AlmacenOrigen' },
-            { text: 'N°Archivo', value: 'NroHistoriaClinica' },
-            { text: 'Paciente', value: 'Paciente' },
-            { text: 'Estado', value: 'Estado' },
-            { text: 'Concepto', value: 'TipoConcepto' },
-            { text: 'Total', value: 'Total' },
-            { text: 'Fecha', value: 'FechaCreacion' },
-            { text: '', value: 'actions', sortable: false, "width": "1rem" },
+            { text: 'Guia', value: 'DocumentoNumero', align: 'center' },
+            { text: 'Origen', value: 'AlmacenOrigen', align: 'left' },
+            // { text: 'N°Archivo', value: 'NroHistoriaClinica', align: 'center' },
+            { text: 'Paciente', value: 'Paciente', align: 'left' },
+            { text: 'Estado', value: 'Estado', align: 'center' },
+            { text: 'Concepto', value: 'TipoConcepto', align: 'center' },
+            { text: 'Total', value: 'Total', align: 'center' },
+            { text: 'Fecha Registro', value: 'FechaCreacion', align: 'center' },
+            { text: 'Acciones', value: 'actions', sortable: false, "width": "1rem", align: 'center' },
         ],
     }),
     computed: {

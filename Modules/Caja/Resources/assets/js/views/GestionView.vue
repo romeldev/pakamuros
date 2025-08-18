@@ -28,45 +28,45 @@
                     </v-col>
                 </template>
                 <template #body.append>
-                    <v-col cols="6" sm="6" md="3" class="custom-campo">
+                    <v-col cols="6" sm="6" md="3" class="custom-campo custom-campoMD">
                         <v-autocomplete v-model="filters.serie" :items="meta['series']" label="Serie" hide-details outlined
                             dense clearable />
                     </v-col>
-                    <v-col cols="6" sm="6" md="3" class="custom-campo">
+                    <v-col cols="6" sm="6" md="3" class="custom-campo custom-campoMD">
                         <v-text-field v-model="filters.numero" label="N° Comprobante" hide-details outlined dense v-mask="'############'"
                             clearable @keydown.enter="getData()" />
                     </v-col>
-                    <v-col cols="6" sm="6" md="3" class="custom-campo">
+                    <v-col cols="6" sm="6" md="3" class="custom-campo custom-campoMD">
                         <v-text-field label="N° Archivo" hide-details outlined dense v-model="filters.hc"
                             append-icon="mdi-account-search-outline" clearable clear-icon="mdi-close-circle"
                             @click:append="buscarPaciente" @click:clear="limpiarVista"
                             v-on:keyup.enter="buscarPaciente" />
                     </v-col>
-                    <v-col cols="6" sm="6" md="3" class="custom-campo">
+                    <v-col cols="6" sm="6" md="3" class="custom-campo custom-campoMD">
                         <v-text-field v-model="filters.RUC" label="N° Documento Identidad" hide-details outlined dense
                             clearable @keydown.enter="getData()" />
                     </v-col>
-                    <v-col cols="6" sm="6" md="3" class="custom-campo">
+                    <v-col cols="6" sm="6" md="3" class="custom-campo custom-campoMD">
                         <v-text-field v-model="filters.Cuenta" v-mask="'#############'" label="N° Cuenta" hide-details
                             outlined dense clearable @keydown.enter="getData()" />
                     </v-col>
-                    <v-col cols="6" sm="6" md="3" class="custom-campo">
+                    <v-col cols="6" sm="6" md="3" class="custom-campo custom-campoMD">
                         <v-select v-model="filters.estado_id" :items="meta['estados']" label="Estado" hide-details
                             outlined dense clearable />
                     </v-col>
-                    <v-col cols="12" sm="6" md="6" class="custom-campo">
+                    <v-col cols="12" sm="6" md="6" class="custom-campo custom-campoMD">
                         <v-autocomplete v-model="filters.cajero_id" :items="meta['cajeros']" label="Cajero" hide-details
                             outlined dense clearable />
                     </v-col>
-                    <v-col cols="6" sm="6" md="3" class="custom-campo">
+                    <v-col cols="6" sm="6" md="3" class="custom-campo custom-campoMD">
                         <v-autocomplete v-model="filters.caja_id" :items="meta['cajas']" label="Caja" hide-details outlined
                             dense clearable />
                     </v-col>
-                    <v-col cols="6" sm="6" md="3" class="custom-campo">
+                    <v-col cols="6" sm="6" md="3" class="custom-campo custom-campoMD">
                         <v-select v-model="filters.turno_id" :items="meta['turnos']" label="Turno" hide-details outlined
                             dense clearable />
                     </v-col>
-                    <v-col cols="6" sm="6" md="6" class="custom-campo">
+                    <v-col cols="6" sm="6" md="6" class="custom-campo custom-campoMD">
                         <v-text-field v-model="filters.razon" label="Razón Social" hide-details outlined dense clearable
                             @keydown.enter="getData()" />
                     </v-col>
@@ -168,7 +168,7 @@ export default {
     },
     data: () => ({
         icon: "mdi-cash-register",
-        title: "CAJA - GESTION",
+        title: "CAJA - GESTIÓN",
         permissions: "GestionCaja",
         donwload: false,
         apiResource: "caja/gestion",
@@ -340,6 +340,12 @@ export default {
         .custom-campo {
             flex: 0 0 20.00% !important;  /* 2.5/12 = 20.8333% */
             max-width: 20.00% !important;
+        }
+    }
+    @media (min-width: 960px) and (max-width: 1263px) {
+        .custom-campoMD {
+            flex: 0 0 25% !important;
+            max-width: 25% !important;
         }
     }
 </style>

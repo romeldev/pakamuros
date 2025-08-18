@@ -1,7 +1,7 @@
 <template>
     <v-card class="elevation-0">
         <v-card-title>
-            <v-icon left>{{ icon }}</v-icon>
+            <v-icon left @click="getData">{{ icon }}</v-icon>
                     <b>{{ title }}</b>
                     <v-btn small icon color="primary" class="ml-1"
                         @click="clickCrud()">

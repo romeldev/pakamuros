@@ -3,6 +3,7 @@
 namespace Modules\Emergencia\Http\Controllers;
 
 use App\Services\Identidad;
+use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\PacienteDatosAdd;
 use App\SIGH\Models\Maestra\DocIdentidad;
@@ -95,7 +96,12 @@ class PacienteController extends Controller
     }
 
     public function destroy(Request $request, PacienteAdmin $paciente)
-    {
+    {   
+        if (Atencion::where('IdPaciente', $paciente->IdPaciente)->exists()) {
+            return response()->json([
+                'error' => 'No se puede eliminar el Paciente porque tiene Atenciones asociadas'
+            ], 400); // Código 400: Bad Request
+        }
         DB::connection('sigh')->beginTransaction();
         try {
             $paciente->deleteData();

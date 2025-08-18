@@ -124,10 +124,10 @@ class PuntoCarga extends ModelSIGH {
         );
     }
 
-    public function getDescripcionAttribute()
-    {
-        return trim($this->attributes['Descripcion']);
-    }
+    // public function getDescripcionAttribute()
+    // {
+    //     return trim($this->attributes['Descripcion']);
+    // }
     public function saveData($request){
         $this->GeneraOrdenMedica = $request->GeneraOrdenMedica?? false;
         $this->IdPuntoCarga = $request->IdPuntoCarga;

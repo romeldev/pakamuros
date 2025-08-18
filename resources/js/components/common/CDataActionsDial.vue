@@ -1,48 +1,56 @@
 <template>
-    <v-speed-dial class="fix-dial" v-model="fab" :transition="transition" :direction="direction">
-        <template v-slot:activator>
-            <v-btn v-model="fab" color="primary" fab x-small text :disabled="disabled" title="Acciones" :loading="loading">
-                <v-icon v-if="fab">
-                    mdi-close
-                </v-icon>
-                <v-icon v-else>
-                    mdi-cog
-                </v-icon>
+    <v-menu offset-y>
+        <template v-slot:activator="{ on, attrs }">
+            <v-btn 
+                icon 
+                small
+                v-bind="attrs"
+                v-on="on"
+                :disabled="disabled"
+                :loading="loading"
+                title="Acciones"
+            >
+                <v-icon small>mdi-cog</v-icon>
             </v-btn>
         </template>
-        <slot name="body">
-            <slot name="body.append"></slot>
-            <slot name="opt.watch">
-                <v-tooltip bottom v-if="!(hiddeWatch || !can('C'))">
-                    <template v-slot:activator="{ on, attrs }">
-                        <v-btn @click="$emit('click', 'read')" v-bind="attrs" v-on="on" fab x-small color="primary">
-                            <v-icon>mdi-eye</v-icon>
-                        </v-btn>
-                    </template>
-                    <span>VISUALIZAR</span>
-                </v-tooltip>
-            </slot>
-            <v-tooltip bottom v-if="!(hiddeEdit || !can('M'))">
-                <template v-slot:activator="{ on, attrs }">
-                    <v-btn @click="$emit('click', 'edit')" v-bind="attrs" v-on="on" fab x-small color="success">
-                        <v-icon>mdi-pencil</v-icon>
-                    </v-btn>
-                </template>
-                <span>EDITAR</span>
-            </v-tooltip>
-            <slot name="opt.delete">
-                <v-tooltip bottom v-if="!(hiddeDelete || !can('E'))">
-                    <template v-slot:activator="{ on, attrs }">
-                        <v-btn @click="$emit('click', 'delete')" v-bind="attrs" v-on="on" fab x-small color="error">
-                            <v-icon>mdi-delete</v-icon>
-                        </v-btn>
-                    </template>
-                    <span>ELIMINAR</span>
-                </v-tooltip>
-            </slot>
+
+        <v-list dense>
+            <!-- Slot para opciones personalizadas al principio -->
             <slot name="body.prepend"></slot>
-        </slot>
-    </v-speed-dial>
+
+            <!-- Opción de Ver -->
+            <slot name="opt.watch">
+                <v-list-item 
+                    v-if="!(hiddeWatch || !can('C'))"
+                    @click="$emit('click', 'read')"
+                >
+                    <v-icon small left>mdi-eye</v-icon>
+                    <v-list-item-title>Ver</v-list-item-title>
+                </v-list-item>
+            </slot>
+
+            <!-- Opción de Editar -->
+            <v-list-item 
+                v-if="!(hiddeEdit || !can('M'))"
+                @click="$emit('click', 'edit')"
+            >
+                <v-icon small left class="success--text">mdi-pencil</v-icon>
+                <v-list-item-title class="success--text">Editar</v-list-item-title>
+            </v-list-item>
+            <!-- Slot para opciones personalizadas al final -->
+            <slot name="body.append"></slot>
+            <!-- Opción de Eliminar -->
+            <slot name="opt.delete">
+                <v-list-item 
+                    v-if="!(hiddeDelete || !can('E'))"
+                    @click="$emit('click', 'delete')"
+                >
+                    <v-icon small left class="error--text">mdi-delete</v-icon>
+                    <v-list-item-title class="error--text">Eliminar</v-list-item-title>
+                </v-list-item>
+            </slot>
+        </v-list>
+    </v-menu>
 </template>
 
 <script>

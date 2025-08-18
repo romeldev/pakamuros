@@ -8,8 +8,12 @@ use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use App\SIGH\Models\Maestra\DocIdentidad;
 use App\SIGH\Models\Maestra\Establecimiento;
 use App\SIGH\Models\Maestra\TipoServicio;
+use Carbon\Carbon;
 use Modules\Common\Models\Consultorio;
 use Modules\Common\Models\Medico;
+use Modules\ConsultaExterna\Models\AtencionProcedimiento;
+use Modules\Rehabilitacion\Models\OrdenTerapia;
+use Modules\Rehabilitacion\Models\SesionTerapia;
 use Modules\SISPRO\Models\FuaDiagnostico;
 use Modules\SISPRO\Models\FuaInsumo;
 use Modules\SISPRO\Models\FuaMedicamento;
@@ -158,8 +162,58 @@ trait FuaBuilder
             $this->DestinoRefNumero = null;
         }
 
-        $obs = trim($this->Atencion->AtencionCe->CitaObservaciones);
-        $this->Observacion = $obs? substr($obs, 0, 250): null;
+        $obs = '';
+
+        // Verificar si es terapia y tiene IdOrdenTerapia
+        if (($this->Atencion->servicioIngreso->EsTerapia ?? 0) && $this->Atencion->IdOrdenTerapia) {
+
+            // Obtener sesiones relacionadas por IdOrdenTerapia (ordenadas por FechaEjecucion asc)
+            $sesiones = SesionTerapia::where('IdOrdenTerapia', $this->Atencion->IdOrdenTerapia)
+                ->whereIn('Estado', [SesionTerapia::ESTADO_CANCELADO, SesionTerapia::ESTADO_EJECUTADO])
+                ->orderBy('FechaEjecucion', 'asc') // ordenar por fecha ejecución
+                ->get();
+
+            $detallesSesiones = [];
+
+            foreach ($sesiones as $sesion) {
+                // Si no hay FechaEjecucion, saltar
+                if (empty($sesion->FechaEjecucion)) {
+                    continue;
+                }
+
+                // Formatear fecha de forma segura
+                try {
+                    $fechaFormateada = Carbon::parse($sesion->FechaEjecucion)->format('d/m/Y H:i');
+                } catch (\Exception $e) {
+                    // Si no se parsea, usar el valor tal cual (o saltar)
+                    $fechaFormateada = (string) $sesion->FechaEjecucion;
+                }
+
+                // Mapear estado a texto (compatibilidad con versiones < PHP8)
+                $estadoTexto = 'REGISTRADA';
+                if ($sesion->Estado == SesionTerapia::ESTADO_EJECUTADO) {
+                    $estadoTexto = 'EJECUTADA';
+                } elseif ($sesion->Estado == SesionTerapia::ESTADO_CANCELADO) {
+                    $estadoTexto = 'CANCELADA';
+                }
+
+                $detallesSesiones[] = "{$fechaFormateada} ({$estadoTexto})";
+            }
+
+            if (!empty($detallesSesiones)) {
+                $obs = 'Sesiones de terapia: ' . implode('; ', $detallesSesiones);
+            } else {
+                // fallback a la observación normal si no hay sesiones
+                $obs = trim($this->Atencion->AtencionCe->CitaObservaciones ?? '');
+            }
+
+        } else {
+            // No es terapia → observación usual
+            $obs = trim($this->Atencion->AtencionCe->CitaObservaciones ?? '');
+        }
+
+        // Truncar de forma segura para UTF-8 (250 chars)
+        $this->Observacion = $obs ? mb_substr($obs, 0, 250) : null;
 
         // dd($consultorio->toArray());
         $consultorio = Consultorio::find($this->Atencion->IdServicioIngreso);
@@ -256,10 +310,45 @@ trait FuaBuilder
         });
 
         // dd($fuaProcedimientos->toArray());
+        /** Antes del foreach: precomputos para evitar N+1 */
+        $esTerapia = $this->Atencion->ServicioIngreso->EsTerapia ?? 0;
+        $idOrdenTerapia = $this->Atencion->IdOrdenTerapia ?? null;
 
+        $atencionesIdsConMismaOrden = collect([]);
+        if ($esTerapia && $idOrdenTerapia) {
+            // Obtener las IdAtencion que comparten la misma IdOrdenTerapia
+            $atencionesIdsConMismaOrden = Atencion::where('IdOrdenTerapia', $idOrdenTerapia)
+                ->pluck('IdAtencion'); // Collection de ids
+        }
+
+        /** Si quieres el objeto OrdenTerapia (ej. para obtener Cantidad por terapia) */
+        $ordenTerapia = null;
+        if ($esTerapia && $idOrdenTerapia) {
+            $ordenTerapia = OrdenTerapia::where('IdOrdenTerapia', $idOrdenTerapia)->first();
+        }
+
+        /** Precalcular sumas ejecutadas por IdProducto (para evitar consultas dentro del foreach) */
+        $cantEjecutadaPorProducto = collect();
+        if ($esTerapia && $atencionesIdsConMismaOrden->isNotEmpty()) {
+            $sums = AtencionProcedimiento::selectRaw('IdProducto, SUM(CantidadEjecutada) as totalEjecutada')
+                ->whereIn('IdAtencion', $atencionesIdsConMismaOrden)
+                ->groupBy('IdProducto')
+                ->get();
+            $cantEjecutadaPorProducto = $sums->pluck('totalEjecutada', 'IdProducto'); // [IdProducto => suma]
+        }
+
+        /** Si quieres una cantidad prescrita global sacada de la orden (si aplica).
+         *  Aquí asumo que si hay una orden se puede obtener la Cantidad desde el campo Cantidad de la orden.
+         *  Si tienes varias órdenes o lógica distinta, hay que adaptar.
+         */
+        $cantidadPrescritaDesdeOrden = null;
+        if ($esTerapia && $ordenTerapia) {
+            $cantidadPrescritaDesdeOrden = $ordenTerapia->Cantidad; // suposición: un valor aplicable a todos
+        }
         // Procedimientos ejecutados en la consulta
         foreach($this->Atencion->Procedimientos as $procedimiento)
         {
+            // precio (igual que antes)
             $precio = $procedimiento->Producto->Precios()->where('IdTipoFinanciamiento', TipoFinanciamiento::SIS)->first();
 
             $responsable = $this->IdResponsableFinal? $this->ResponsableFinal: $this->Atencion->MedicoIngreso->Empleado;
@@ -267,10 +356,23 @@ trait FuaBuilder
             $IdTipoPersonal = $responsable->TipoEmpleado->TipoEmpleadoSIS;
             $IdTipoPersonal = $IdTipoPersonal? str_pad($IdTipoPersonal, 2, '0', STR_PAD_LEFT): null;
 
+            // Si es terapia, priorizamos cantidad prescrita desde la orden; si no, usamos lo que tiene el procedimiento
+            if ($esTerapia) {
+                // 1) Cantidad prescrita: preferir valor desde la orden; si no hay, usar la del procedimiento
+                $cantidadPrescrita = $cantidadPrescritaDesdeOrden ?? $procedimiento->CantidadSolicitada;
+
+                // 2) Cantidad ejecutada: sumar por producto entre atenciones que comparten la misma orden
+                $cantidadEjecutada = $cantEjecutadaPorProducto->get($procedimiento->IdProducto, 0);
+            } else {
+                // comportamiento por defecto si no es terapia
+                $cantidadPrescrita = $procedimiento->CantidadSolicitada;
+                $cantidadEjecutada = $procedimiento->CantidadEjecutada;
+            }
+
             $x = new FuaProcedimiento([
                 'Codigo' => $procedimiento->Producto->CodigoCpt,
-                'CantidadPrescrita' => $procedimiento->CantidadSolicitada,
-                'CantidadEjecutada' => $procedimiento->CantidadEjecutada,
+                'CantidadPrescrita' => $cantidadPrescrita,
+                'CantidadEjecutada' => $cantidadEjecutada,
                 'PrecioUnitario' => $precio? $precio->PrecioUnitario: 0,
                 'Descripcion' => trim($procedimiento->Producto->Nombre),
 
