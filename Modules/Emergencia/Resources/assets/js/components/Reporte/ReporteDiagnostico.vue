@@ -78,6 +78,20 @@
                     >
                     </v-autocomplete>
                 </v-col> -->
+                <v-col cols="12" sm="6" md="3">
+                    <v-autocomplete dense outlined clearable
+                        :items="_tiposServicios"
+                        label="Tipo de servicio"
+                        v-model="form.tipoServicio"
+                        hide-details="auto"
+                        :error="form.errors.has('tipoServicio')"
+                        :error-messages="form.errors.get('tipoServicio')"
+                        @change="() => {
+                            form.servicioId = null
+                            getData()
+                        }"
+                    ></v-autocomplete>
+                </v-col>
                 <v-col cols="12" sm="6" md="3" lg="3">
                     <v-autocomplete dense outlined clearable
                         :items="serviciosCe"
@@ -189,7 +203,7 @@ export default {
             // departamentoId: null,
             // especialidadId: null,
             servicioId: null,
-            // tipoServicio: null,
+            tipoServicio: null,
             pacienteId: null,
             fecha_desde : Moment().format("YYYY-MM-DD"),
             fecha_hasta: Moment().format("YYYY-MM-DD"),
@@ -247,11 +261,27 @@ export default {
     computed: {
         ...mapState({
             servicios: state => state.repo.maestras.servicios.sort((a, b) => a.text.localeCompare(b.text)),
+            tiposServicios: state => state.repo.maestras.tiposServicios,
         }),
-
-        serviciosCe() {
-            return this.servicios.filter(servicio => servicio.IdTipoServicio == 2 || servicio.IdTipoServicio == 3)
+        _tiposServicios() {
+            return [
+                { text: "Emergencia", value: 'E' },
+                { text: "Hospitalización", value: 'H' }
+            ];
         },
+        serviciosCe() {
+            if (!this.form.tipoServicio) return [];
+            
+            // Mapea los valores del backend a IDs reales
+            const tipoMap = {
+                'E': [2, 4],  // IDs para Emergencia
+                'H': [3]      // ID para Hospitalización
+            };
+            
+            return this.servicios.filter(servicio => 
+                tipoMap[this.form.tipoServicio]?.includes(servicio.IdTipoServicio)
+            );
+        }
 
     },
     mounted() {

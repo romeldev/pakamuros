@@ -220,10 +220,10 @@ class ReporteController extends Controller
                     })
                     ->when($request->tipoServicio, function($q, $value) use($parametroFecha){ // H:hospitalización ; E:emergencia
                         if($value == 'H'){
-                            $q->where('IdTipoServicio', TipoServicio::HOSPITALIZACION) //Hospitalización:3
+                            $q->where('IdTipoServicio', 3) //Hospitalización:3
                             ->with('atencionCe:idAtencion,TriajePresion,TriajeTemperatura,TriajeSaturacion,TriajeFrecRespiratoria,TriajeFrecCardiaca');
                         }if($value == 'E'){
-                            $q->whereIn('IdTipoServicio', [TipoServicio::EMERGENCIA, TipoServicio::EMERGENCIA_OBS]); //Emergencia
+                            $q->whereIn('IdTipoServicio', [2,4]); //Emergencia
                             if($parametroFecha == 'FechaIngreso'){
                                 $q->with('triajeIngreso.signosVitales:IdIngreso,Presion,Temp,Sato2,Fr,Fc');
                             }else $q->with('ultimosSignosVitalesEnf:IdAtencion,Presion,Temp,Sato2,Fr,Fc');
