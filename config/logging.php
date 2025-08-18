@@ -37,8 +37,11 @@ return [
     'channels' => [
         'stack' => [
             'driver' => 'stack',
-            'channels' => ['single'],
-            'ignore_exceptions' => false,
+            // 'channels' => ['single'],
+            'channels' => ['daily'],
+            // 'channels' => ['daily','stderr'],
+            // 'channels' => ['daily','stderr','slack'],
+            'ignore_exceptions' => true,
         ],
 
         'single' => [
@@ -59,7 +62,7 @@ return [
             'url' => env('LOG_SLACK_WEBHOOK_URL'),
             'username' => 'Laravel Log',
             'emoji' => ':boom:',
-            'level' => 'critical',
+            // 'level' => 'critical',
         ],
 
         'papertrail' => [
@@ -96,8 +99,29 @@ return [
             'handler' => NullHandler::class,
         ],
 
-        'emergency' => [
-            'path' => storage_path('logs/laravel.log'),
+        'dev' => [
+            'driver' => 'single',
+            'path'   => storage_path('logs/dev.log'),
+        ],
+
+        'telegram' => [
+            'driver'  => 'monolog',
+            // 'level'   => 'critical', // o 'error' si quieres más mensajes
+            'handler' => Monolog\Handler\TelegramBotHandler::class,
+            'with'    => [
+                'apiKey'  => env('TELEGRAM_BOT_TOKEN'),
+                'channel' => env('TELEGRAM_CHAT_ID'),
+                // extra opcionales del handler:
+                // 'timeout' => 5,
+                // 'proxy'   => 'tcp://usuario:pass@host:puerto',
+            ],
+            // formato de línea (opcional)
+            'formatter' => Monolog\Formatter\LineFormatter::class,
+            'formatter_with' => [
+                'dateFormat' => 'Y-m-d H:i:s',
+                'format' => "[%datetime%] %level_name%: %message% %context%\n",
+                // 'format' => "[%datetime%] %level_name%: %message% %context% %extra%\n",
+            ],
         ],
     ],
 

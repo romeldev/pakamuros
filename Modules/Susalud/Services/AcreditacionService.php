@@ -211,7 +211,7 @@ class AcreditacionService
         }
 
         if(!$paciente->DocIdentidad->CodigoSuSalud) {
-            Log::error("El DocIdentidad ({$paciente->IdDocIdentidad}) del Paciente ({$paciente->IdPaciente}) no tiene configurado el TipoDocumento SUSALUD");
+            Log::channel('dev')->error("El DocIdentidad ({$paciente->IdDocIdentidad}) del Paciente ({$paciente->IdPaciente}) no tiene configurado el TipoDocumento SUSALUD");
             return null;
         // throw new \Exception("El IdDocIdentidad ({$paciente->IdDocIdentidad}) del paciente no tiene un código válido en SUSALUD");
         }
@@ -219,7 +219,7 @@ class AcreditacionService
         // verificar si ya existe una "solicitud de acreditacion" en la ASEGURADORA para el PACIENTE en la FECHA DE ATENCION
         $exists = $this->dailyRequestAcreditacion($coAseguradora, $fechaAtencion, $idPaciente);
         if ($exists) {
-            Log::info("Ya existe una acreditación para el paciente ID: {$idPaciente} en la fecha {$fechaAtencion->toDateString()} con aseguradora {$coAseguradora}");
+            Log::channel('dev')->info("Ya existe una acreditación para el paciente ID: {$idPaciente} en la fecha {$fechaAtencion->toDateString()} con aseguradora {$coAseguradora}");
             return $exists;
         }
 
@@ -266,13 +266,13 @@ class AcreditacionService
         }
 
         if ($fechaAtencion->toDateString() < $now->toDateString()) {
-            Log::warning("No se puede registrar una solicitud de acreditación para la fecha ({$fechaAtencion->toDateString()}) de atención ({$atencion->IdAtencion}) que es anterior a hoy ({$now->toDateString()})");
+            Log::channel('dev')->warning("No se puede registrar una solicitud de acreditación para la fecha ({$fechaAtencion->toDateString()}) de atención ({$atencion->IdAtencion}) que es anterior a hoy ({$now->toDateString()})");
             return null;
         }
 
         $coAseguradora = $atencion->TipoFinanciamiento->CodigoIafas ?? null;
         if (!$coAseguradora) {
-            Log::warning("El TipoFinanciamiento ({$atencion->IdTipoFinanciamiento}) de la Atencion ({$atencion->IdAtencion}) no registra acreditacion");
+            Log::channel('dev')->warning("El TipoFinanciamiento ({$atencion->IdTipoFinanciamiento}) de la Atencion ({$atencion->IdAtencion}) no registra acreditacion");
             return null;
         }
 
@@ -346,13 +346,13 @@ class AcreditacionService
         // $now = Carbon::createFromFormat('Y-m-d', '2025-07-31'); // TODO: testing purpose
         $fechaAtencion = $acreditacion->FECHA_ATENCION;
         if (!$fechaAtencion->isSameDay($now)) {
-            Log::info("La fecha de atención ({$fechaAtencion->toDateString()}) de la Acreditación ({$acreditacion->ID}) no es igual a hoy ({$now->toDateString()}).");
+            Log::channel('dev')->info("La fecha de atención ({$fechaAtencion->toDateString()}) de la Acreditación ({$acreditacion->ID}) no es igual a hoy ({$now->toDateString()}).");
             return $acreditacion;
         }
 
         // Verificar si la acreditacion no tiene codigo de autorización
         if ($acreditacion->NRO_AUTORIZACION) {
-            Log::info("La acreditación ({$acreditacion->ID}) ya tiene código de autorización: {$acreditacion->NRO_AUTORIZACION}");
+            Log::channel('dev')->info("La acreditación ({$acreditacion->ID}) ya tiene código de autorización: {$acreditacion->NRO_AUTORIZACION}");
             return $acreditacion;
         }
 
@@ -385,7 +385,7 @@ class AcreditacionService
         $endTime = microtime(true); // ⏱️ Fin
         $duration = round($endTime - $startTime, 3); //
 
-        Log::info('⏱️ Tiempo Autorizacion', [
+        Log::channel('dev')->info('⏱️ Tiempo Autorizacion', [
             'id' => $acreditacion->ID,
             'duration' => $duration, // ⏱️ Tiempo total
             'estado' => $acreditacion->ESTADO ?? null,

@@ -110,10 +110,6 @@ abstract class TransactionService
 
     public function send(array $payload, bool $hydrate = false) : array
     {
-        // Log::info('Iniciando transacción', [
-        //     'txn_code' => $this->getTxnCodeRequest(),
-        //     'payload' => $payload,
-        // ]);
 
         $this->payload = $payload;
         $this->hydrate = $hydrate;
@@ -139,10 +135,7 @@ abstract class TransactionService
                 $this->getXmlRequest()
             );
 
-
-            
-    
-            Log::info('📧 Transaction', [
+            Log::channel('dev')->info('📧 Transaction', [
                 'txn_code' => $this->getTxnCodeRequest(),
                 'endpoint' => $this->getSoapEndpoint(),
                 'action'   => $this->getSoapAction(),
@@ -153,15 +146,6 @@ abstract class TransactionService
             ]);
     
             if($response->failed()) {
-
-                // Log::error('❌ HTTP request failed', [
-                //     'txn_code' => $this->getTxnCodeRequest(),
-                //     'status'    => $response->status(),
-                //     'xml_sent'  => $this->getXmlRequest(),
-                //     'payload'   => $this->payload,
-                //     'body'      => $response->body(),
-                // ]);
-
                 throw new \RuntimeException("❌ HTTP request failed: " . $response->status() . ' ' . $response->body());
             }
     
@@ -171,14 +155,6 @@ abstract class TransactionService
             $data = $this->extractDataResponse($this->getXmlResponse());
     
             if (count($data) === 0) {
-
-                // Log::warning('⚠️ Invalid response format', [
-                //     'txn_code' => $this->getTxnCodeRequest(),
-                //     'xml_sent'     => $this->getXmlRequest(),
-                //     'xml_received' => $xmlResponse,
-                //     'payload'      => $this->payload,
-                // ]);
-
                 throw new \RuntimeException("⚠️ Invalid response format: " . $response->body());
             }
     

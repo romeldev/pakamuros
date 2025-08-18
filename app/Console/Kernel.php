@@ -34,14 +34,8 @@ class Kernel extends ConsoleKernel
         // $schedule->command('sis:consultar-paquetes')->everyMinute();
         // $schedule->command('sis:consultar-paquetes')->everyTwoMinutes();
 
-        \Log::info('Ejecutando schedule ' . now()->toDateTimeString());
-
-        $schedule->call(function () {
-            Artisan::call('susalud:registrar-acreditaciones');
-            Artisan::call('susalud:autorizar-acreditaciones');
-        })
-        ->daily('00:00')
-        ->name('registrar-autoriza-acreditaciones')
+        $schedule->command('susalud:acreditar-pacientes')
+        ->daily('10:00')
         ->withoutOverlapping();
     }
 

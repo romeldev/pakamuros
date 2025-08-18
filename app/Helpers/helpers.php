@@ -693,3 +693,30 @@ function digemid_scrap($registro_sanitario)
 
     return $res;
 }
+
+
+if (!function_exists('timerStart')) {
+    function timerStart(): float
+    {
+        return microtime(true);
+    }
+}
+
+if (!function_exists('timerEnd')) {
+    function timerEnd(float $start, string $unit = 'ms'): float
+    {
+        $seconds = microtime(true) - $start;
+        switch ($unit) {
+            case 'ms': // milisegundos
+                return round($seconds * 1000, 3);
+            case 's': // segundos
+                return round($seconds, 3);
+            case 'm': // minutos
+                return round($seconds / 60, 3);
+            case 'h': // horas
+                return round($seconds / 3600, 3);
+            default: // por defecto milisegundos
+                return round($seconds * 1000, 3);
+        }
+    }
+}
