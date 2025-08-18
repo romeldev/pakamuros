@@ -13,7 +13,7 @@
             <v-card-text class="pt-3">
                 <v-row>
                     <!-- Fecha -->
-                    <v-col cols="6">
+                    <v-col cols="12">
                         <!-- <v-autocomplete dense outlined label="Categoría" :items="meta.tipos" hide-details="auto"
                             :loading="loadingMeta" clearable readonly></v-autocomplete> -->
                         <v-autocomplete v-model="form.IdTipoAntecedente" dense outlined label="Categoría"
@@ -21,10 +21,10 @@
                             :readonly="readonly" />
                     </v-col>
                     <template v-if="form.IdTipoAntecedente === 1">
-                        <v-col cols="6">
+                        <!-- <v-col cols="6">
                             <v-text-field dense outlined type="date" label="Fecha" v-model="form.FechaPatologica"
                                 hide-details="auto"></v-text-field>
-                        </v-col>
+                        </v-col> -->
                         <v-col cols="12">
                             <Diagnosticos :form="form" formKey="Diagnosticos" />
                             <div class="red--text text-caption ml-3" v-if="form.errors.has('Diagnosticos')"
@@ -48,7 +48,7 @@
                         </v-col>
                     </template>
                     <template v-if="form.IdTipoAntecedente === 2">
-                        <v-col cols="6">
+                        <v-col cols="12">
                             <v-autocomplete dense outlined label="Tipo Familiar" :items="meta.parentesco"
                                 v-model="form.IdTipoFamiliar" hide-details="auto" :loading="loadingMeta"
                                 clearable></v-autocomplete>
@@ -60,10 +60,10 @@
                         </v-col>
                     </template>
                     <template v-if="form.IdTipoAntecedente === 3">
-                        <v-col cols="6">
+                        <!-- <v-col cols="6">
                             <v-text-field dense outlined type="date" label="Fecha" v-model="form.FechaQuirurgica"
                                 hide-details="auto"></v-text-field>
-                        </v-col>
+                        </v-col> -->
                         <v-col cols="12">
                             <Diagnosticos :form="form" formKey="Diagnosticos" />
                             <div class="red--text text-caption ml-3" v-if="form.errors.has('Diagnosticos')"
@@ -81,10 +81,10 @@
                         </v-col>
                     </template>
                     <template v-if="form.IdTipoAntecedente === 4">
-                        <v-col cols="6">
+                        <!-- <v-col cols="6">
                             <v-text-field dense outlined type="date" label="Fecha" v-model="form.FechaGinecologica"
                                 hide-details="auto"></v-text-field>
-                        </v-col>
+                        </v-col> -->
                         <v-col cols="12">
                             <Diagnosticos :form="form" formKey="Diagnosticos" />
                             <div class="red--text text-caption ml-3" v-if="form.errors.has('Diagnosticos')"
@@ -132,7 +132,7 @@
                         </v-col>
                     </template>
                     <template v-if="form.IdTipoAntecedente === 6">
-                        <v-col cols="6">
+                        <v-col cols="12">
                             <v-autocomplete dense outlined label="Tipos Alergias" :items="meta.alergia"
                                 v-model="form.IdTipoAlergia" hide-details="auto" :loading="loadingMeta"
                                 clearable></v-autocomplete>
@@ -148,10 +148,10 @@
                         </v-col>
                     </template>
                     <template v-if="form.IdTipoAntecedente === 7">
-                        <v-col cols="6">
+                        <!-- <v-col cols="6">
                             <v-text-field dense outlined type="date" label="Fecha" v-model="form.FechaNeuro"
                                 hide-details="auto"></v-text-field>
-                        </v-col>
+                        </v-col> -->
                         <v-col cols="12">
                             <Diagnosticos :form="form" formKey="Diagnosticos" />
                             <div class="red--text text-caption ml-3" v-if="form.errors.has('Diagnosticos')"
@@ -169,7 +169,7 @@
                         </v-col>
                     </template>
                     <template v-if="form.IdTipoAntecedente === 8">
-                        <v-col cols="6">
+                        <v-col cols="12">
                             <v-autocomplete dense outlined label="Tipo Social" :items="meta.social" hide-details="auto"
                                 :loading="loadingMeta" clearable></v-autocomplete>
                         </v-col>

@@ -385309,7 +385309,7 @@ var render = function render() {
     staticClass: "pt-3"
   }, [_c("v-row", [_c("v-col", {
     attrs: {
-      cols: "6"
+      cols: "12"
     }
   }, [_c("v-autocomplete", {
     attrs: {
@@ -385330,25 +385330,6 @@ var render = function render() {
       expression: "form.IdTipoAntecedente"
     }
   })], 1), _vm._v(" "), _vm.form.IdTipoAntecedente === 1 ? [_c("v-col", {
-    attrs: {
-      cols: "6"
-    }
-  }, [_c("v-text-field", {
-    attrs: {
-      dense: "",
-      outlined: "",
-      type: "date",
-      label: "Fecha",
-      "hide-details": "auto"
-    },
-    model: {
-      value: _vm.form.FechaPatologica,
-      callback: function callback($$v) {
-        _vm.$set(_vm.form, "FechaPatologica", $$v);
-      },
-      expression: "form.FechaPatologica"
-    }
-  })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12"
     }
@@ -385408,7 +385389,7 @@ var render = function render() {
     }
   })], 1)] : _vm._e(), _vm._v(" "), _vm.form.IdTipoAntecedente === 2 ? [_c("v-col", {
     attrs: {
-      cols: "6"
+      cols: "12"
     }
   }, [_c("v-autocomplete", {
     attrs: {
@@ -385442,25 +385423,6 @@ var render = function render() {
       innerHTML: _vm._s(_vm.form.errors.get("Diagnosticos"))
     }
   }) : _vm._e()], 1)] : _vm._e(), _vm._v(" "), _vm.form.IdTipoAntecedente === 3 ? [_c("v-col", {
-    attrs: {
-      cols: "6"
-    }
-  }, [_c("v-text-field", {
-    attrs: {
-      dense: "",
-      outlined: "",
-      type: "date",
-      label: "Fecha",
-      "hide-details": "auto"
-    },
-    model: {
-      value: _vm.form.FechaQuirurgica,
-      callback: function callback($$v) {
-        _vm.$set(_vm.form, "FechaQuirurgica", $$v);
-      },
-      expression: "form.FechaQuirurgica"
-    }
-  })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12"
     }
@@ -385509,25 +385471,6 @@ var render = function render() {
       expression: "form.DocumentoQuirurgico"
     }
   })], 1)] : _vm._e(), _vm._v(" "), _vm.form.IdTipoAntecedente === 4 ? [_c("v-col", {
-    attrs: {
-      cols: "6"
-    }
-  }, [_c("v-text-field", {
-    attrs: {
-      dense: "",
-      outlined: "",
-      type: "date",
-      label: "Fecha",
-      "hide-details": "auto"
-    },
-    model: {
-      value: _vm.form.FechaGinecologica,
-      callback: function callback($$v) {
-        _vm.$set(_vm.form, "FechaGinecologica", $$v);
-      },
-      expression: "form.FechaGinecologica"
-    }
-  })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12"
     }
@@ -385695,7 +385638,7 @@ var render = function render() {
     }
   })], 1)] : _vm._e(), _vm._v(" "), _vm.form.IdTipoAntecedente === 6 ? [_c("v-col", {
     attrs: {
-      cols: "6"
+      cols: "12"
     }
   }, [_c("v-autocomplete", {
     attrs: {
@@ -385733,25 +385676,6 @@ var render = function render() {
       expression: "form.DescripcionAlergia"
     }
   })], 1)] : _vm._e(), _vm._v(" "), _vm.form.IdTipoAntecedente === 7 ? [_c("v-col", {
-    attrs: {
-      cols: "6"
-    }
-  }, [_c("v-text-field", {
-    attrs: {
-      dense: "",
-      outlined: "",
-      type: "date",
-      label: "Fecha",
-      "hide-details": "auto"
-    },
-    model: {
-      value: _vm.form.FechaNeuro,
-      callback: function callback($$v) {
-        _vm.$set(_vm.form, "FechaNeuro", $$v);
-      },
-      expression: "form.FechaNeuro"
-    }
-  })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12"
     }
@@ -385805,7 +385729,7 @@ var render = function render() {
     }
   })], 1)] : _vm._e(), _vm._v(" "), _vm.form.IdTipoAntecedente === 8 ? [_c("v-col", {
     attrs: {
-      cols: "6"
+      cols: "12"
     }
   }, [_c("v-autocomplete", {
     attrs: {
@@ -386238,10 +386162,14 @@ var render = function render() {
     attrs: {
       cols: "4"
     }
-  }, [_c("v-card", [_c("v-card-text", [_c("v-list", {
+  }, [_c("v-card", {
+    attrs: {
+      height: "250px"
+    }
+  }, [_c("v-card-text", [_c("v-list", {
     staticClass: "pa-2 overflow-y-auto",
     style: {
-      "max-height": _vm.$vuetify.breakpoint.smAndDown ? "25vh" : "30vh"
+      "max-height": _vm.$vuetify.breakpoint.smAndDown ? "20vh" : "20vh"
     },
     attrs: {
       dense: ""
@@ -386305,10 +386233,14 @@ var render = function render() {
     attrs: {
       cols: "4"
     }
-  }, [_c("v-card", [_c("v-card-text", [_c("v-list", {
+  }, [_c("v-card", {
+    attrs: {
+      height: "250px"
+    }
+  }, [_c("v-card-text", [_c("v-list", {
     staticClass: "pa-2 overflow-y-auto",
     style: {
-      "max-height": _vm.$vuetify.breakpoint.smAndDown ? "25vh" : "30vh"
+      "max-height": _vm.$vuetify.breakpoint.smAndDown ? "20vh" : "20vh"
     },
     attrs: {
       dense: ""
@@ -386561,10 +386493,14 @@ var render = function render() {
     attrs: {
       cols: "4"
     }
-  }, [_c("v-card", [_c("v-card-text", [_c("v-list", {
+  }, [_c("v-card", {
+    attrs: {
+      height: "250px"
+    }
+  }, [_c("v-card-text", [_c("v-list", {
     staticClass: "pa-2 overflow-y-auto",
     style: {
-      "max-height": _vm.$vuetify.breakpoint.smAndDown ? "255vh" : "30vh"
+      "max-height": _vm.$vuetify.breakpoint.smAndDown ? "20vh" : "20vh"
     },
     attrs: {
       dense: ""
@@ -386656,15 +386592,22 @@ var render = function render() {
     attrs: {
       cols: "4"
     }
-  }, [_c("v-card", [_c("v-card-text", [_c("v-list", {
+  }, [_c("v-card", {
+    attrs: {
+      height: "250px"
+    }
+  }, [_c("v-card-text", {
+    staticClass: "pa-0"
+  }, [_c("v-list", {
+    staticClass: "pa-2 overflow-y-auto",
+    style: {
+      "max-height": _vm.$vuetify.breakpoint.smAndDown ? "20vh" : "20vh"
+    },
     attrs: {
       dense: ""
     }
   }, [_c("v-list", {
     staticClass: "pa-2 overflow-y-auto",
-    style: {
-      "max-height": _vm.$vuetify.breakpoint.smAndDown ? "25vh" : "53vh"
-    },
     attrs: {
       dense: ""
     }
@@ -386724,10 +386667,14 @@ var render = function render() {
     attrs: {
       cols: "4"
     }
-  }, [_c("v-card", [_c("v-card-text", [_c("v-list", {
+  }, [_c("v-card", {
+    attrs: {
+      height: "250px"
+    }
+  }, [_c("v-card-text", [_c("v-list", {
     staticClass: "pa-2 overflow-y-auto",
     style: {
-      "max-height": _vm.$vuetify.breakpoint.smAndDown ? "25vh" : "30vh"
+      "max-height": _vm.$vuetify.breakpoint.smAndDown ? "20vh" : "20vh"
     },
     attrs: {
       dense: ""
@@ -386945,7 +386892,78 @@ var render = function render() {
     }, [_vm._v(" "), _c("span", [_vm._v("F.U.R.")])]), _vm._v(" "), _c("v-expansion-panel-content", {
       staticClass: "pt-0"
     }, [_c("p"), _vm._v(" "), _c("p", [_vm._v(_vm._s(antecedente.DetalleObstetrico.Parto) + " partos a término")]), _vm._v(" "), _c("p", [_vm._v(_vm._s(antecedente.DetalleObstetrico.Preterminos) + " pretérmino")]), _vm._v(" "), _c("p", [_vm._v(_vm._s(antecedente.DetalleObstetrico.Abortos) + " aborto")]), _vm._v(" "), _c("p", [_vm._v(_vm._s(antecedente.DetalleObstetrico.HijosVivos) + " hijos vivos")])])], 1)] : _vm._e()], 2);
-  }), 1)], 1)], 1)], 1)], 1)], 1)], 1)], 1)], 1)], 1)], 1)], 1);
+  }), 1)], 1)], 1)], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "4"
+    }
+  }, [_c("v-card", {
+    attrs: {
+      height: "250px"
+    }
+  }, [_c("v-card-text", [_c("v-list", {
+    staticClass: "pa-2 overflow-y-auto",
+    style: {
+      "max-height": _vm.$vuetify.breakpoint.smAndDown ? "20vh" : "20vh"
+    },
+    attrs: {
+      dense: ""
+    }
+  }, [_c("v-icon", [_vm._v("mdi-brain")]), _vm._v(" NEUROPSIQUITRICOS\n                                    "), _c("v-divider", {
+    staticClass: "ma-0 mb-2"
+  }), _vm._v(" "), _c("v-expansion-panels", {
+    attrs: {
+      flat: "",
+      multiple: ""
+    }
+  }, [_vm._l(_vm.antecedentesTipo1, function (antecedente) {
+    var _antecedente$DettaleP2;
+    return [antecedente !== null && antecedente !== void 0 && (_antecedente$DettaleP2 = antecedente.DettalePatologico) !== null && _antecedente$DettaleP2 !== void 0 && (_antecedente$DettaleP2 = _antecedente$DettaleP2.DiagnosticosPatologicos) !== null && _antecedente$DettaleP2 !== void 0 && _antecedente$DettaleP2.length ? _vm._l(antecedente.DettalePatologico.DiagnosticosPatologicos, function (proc, i) {
+      return _c("v-expansion-panel", {
+        key: "proc-".concat(i, "-").concat(antecedente.IdPacienteAntecedente)
+      }, [_c("v-expansion-panel-header", {
+        staticClass: "py-0 px-0"
+      }, [_c("v-subheader", {
+        staticClass: "pl-0 d-flex align-center"
+      }, [_c("v-icon", {
+        staticClass: "mr-2",
+        attrs: {
+          color: "orange",
+          small: ""
+        }
+      }, [_vm._v("mdi-check-circle")]), _vm._v(" "), _c("span", [_vm._v(_vm._s(proc.Descripcion))]), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _c("strong", [_vm._v(" " + _vm._s(_vm._f("moment")(proc.FechaAntecedente, "YYYY")))])], 1)], 1), _vm._v(" "), _c("v-expansion-panel-content", {
+        staticClass: "pt-0"
+      }, [_c("p", [_c("strong", [_vm._v("Fecha Antecedente:")]), _vm._v(" " + _vm._s(_vm._f("moment")(proc.FechaAntecedente, "DD/MM/YYYY") || "Sin Fecha") + "               \n                                                            "), _c("v-tooltip", {
+        attrs: {
+          bottom: ""
+        },
+        scopedSlots: _vm._u([{
+          key: "activator",
+          fn: function fn(_ref17) {
+            var on = _ref17.on,
+              attrs = _ref17.attrs;
+            return [_c("v-btn", _vm._g(_vm._b({
+              staticClass: "ml-2",
+              staticStyle: {
+                padding: "0"
+              },
+              attrs: {
+                icon: ""
+              }
+            }, "v-btn", attrs, false), on), [_c("v-avatar", {
+              attrs: {
+                size: "24"
+              }
+            }, [_c("img", {
+              attrs: {
+                src: "/img/icon/medico.png",
+                alt: "Doctor"
+              }
+            })])], 1)];
+          }
+        }], null, true)
+      }, [_vm._v(" "), _c("span", [_vm._v("Médico que registró: " + _vm._s(antecedente.NombreEmpleado))])])], 1), _vm._v(" "), _c("p", [_c("strong", [_vm._v("Medicación Actual:")]), _vm._v("\n                                                            " + _vm._s(proc.MedicacionActual))])])], 1);
+    }) : _vm._e()];
+  })], 2)], 1)], 1)], 1)], 1)], 1)], 1)], 1)], 1)], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;

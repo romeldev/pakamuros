@@ -22,48 +22,11 @@
                 <!-- <v-list dense  class="pa-0"> -->
                 <v-card-text class="pt-3">
                     <v-row>
-                        <!-- Compartimiento 1 que le corresponde a detalle patologico -->
-                        <!-- <v-col cols="4">
-                            <v-card>
-                                <v-card-text>
-                                    <v-list dense class="pa-2 overflow-y-auto"
-                                        :style="{ 'max-height': $vuetify.breakpoint.smAndDown ? '35vh' : '50vh' }">
-                                        <v-icon>mdi-account</v-icon>&nbsp;PERSONALES PATOLÓGICOS
-                                        <v-divider class="ma-0 mb-2"></v-divider>
-                                        <v-expansion-panels flat multiple>
-                                            <v-expansion-panel v-for="antecedente in antecedentesTipo1"
-                                                :key="antecedente.IdPacienteAntecedente">
-                                                <v-expansion-panel-header class="py-0 px-0">
-                                                    <v-subheader class="pl-0 d-flex align-center">
-                                                        <v-icon color="orange" class="mr-2">mdi-check-circle</v-icon>
-                                                        <span>{{ diagnosticosDe(antecedente) }}</span>
-                                                    </v-subheader>
-                                                </v-expansion-panel-header>
-
-                                                <v-expansion-panel-content class="pt-0">
-                                                    <p>
-                                                        <strong>Medicación Actual:</strong>
-                                                        {{ antecedente.DettalePatologico &&
-                                                            antecedente.DettalePatologico.MedicacionActual }}
-                                                    </p>
-                                                    <p>
-                                                        <strong>Fecha Antecedente:</strong>
-                                                        {{ antecedente.FechaCreacion | moment('DD/MM/YYYY') }}
-                                                    </p>
-                                                    <p><strong>Médico:</strong> {{ antecedente.NombreEmpleado }}</p>
-                                                    <p><strong>Id Atención:</strong> {{ antecedente.IdAtencion }}</p>
-                                                </v-expansion-panel-content>
-                                            </v-expansion-panel>
-                                        </v-expansion-panels>
-                                    </v-list>
-                                </v-card-text>
-                            </v-card>
-                        </v-col> -->
                         <v-col cols="4">
-                            <v-card>
+                            <v-card height="250px">
                                 <v-card-text>
                                     <v-list dense class="pa-2 overflow-y-auto"
-                                        :style="{ 'max-height': $vuetify.breakpoint.smAndDown ? '25vh' : '30vh' }">
+                                        :style="{ 'max-height': $vuetify.breakpoint.smAndDown ? '20vh' : '20vh' }">
                                         <v-icon>mdi-account</v-icon>&nbsp;PERSONALES PATOLÓGICOS
                                         <v-divider class="ma-0 mb-2"></v-divider>
                                         <v-expansion-panels flat multiple>
@@ -114,43 +77,11 @@
                                 </v-card-text>
                             </v-card>
                         </v-col>
-                        <!-- <v-col cols="4">
-                            <v-card>
-                                <v-card-text>
-                                    <v-list dense class="pa-2 overflow-y-auto"
-                                        :style="{ 'max-height': $vuetify.breakpoint.smAndDown ? '35vh' : '50vh' }">
-                                        <v-icon>mdi-account-group</v-icon>&nbsp;FAMILIARES
-                                        <v-divider class="ma-0 mb-2"></v-divider>
-                                        <v-expansion-panels flat multiple>
-                                            <v-expansion-panel v-for="antecedente in antecedentesTipo2"
-                                                :key="antecedente.IdPacienteAntecedente">
-                                                <v-expansion-panel-header class="py-0 px-0">
-                                                    <v-subheader class="pl-0 d-flex align-center">
-                                                        <v-icon>mdi-account-circle</v-icon>
-                                                        <span>{{ antecedente.DetalleFamiliar.DescripcionFamiliar
-                                                        }}</span>
-                                                    </v-subheader>
-                                                </v-expansion-panel-header>
-
-                                                <v-expansion-panel-content class="pt-0">
-                                                    <span>{{ diagnosticosFamiliares(antecedente) }}</span>
-                                                    <p>
-                                                        <strong>Fecha Antecedente:</strong>
-                                                        {{ antecedente.FechaCreacion | moment('DD/MM/YYYY') }}
-                                                    </p>
-                                                    <p><strong>Médico:</strong> {{ antecedente.NombreEmpleado }}</p>
-                                                </v-expansion-panel-content>
-                                            </v-expansion-panel>
-                                        </v-expansion-panels>
-                                    </v-list>
-                                </v-card-text>
-                            </v-card>
-                        </v-col> -->
                         <v-col cols="4">
-                            <v-card>
+                            <v-card height="250px">
                                 <v-card-text>
                                     <v-list dense class="pa-2 overflow-y-auto"
-                                        :style="{ 'max-height': $vuetify.breakpoint.smAndDown ? '25vh' : '30vh' }">
+                                       :style="{ 'max-height': $vuetify.breakpoint.smAndDown ? '20vh' : '20vh' }">
                                         <v-icon>mdi-account-group</v-icon>&nbsp;FAMILIARES
                                         <v-divider class="ma-0 mb-2"></v-divider>
                                           <v-expansion-panels flat multiple>
@@ -256,37 +187,6 @@
                                                         </template>
                                                         <span>{{ proc.Codigo }}</span>
                                                         </v-tooltip>
-                                                        <!-- <v-tooltip bottom>
-                                                        <template v-slot:activator="{ on, attrs }">
-                                                            <v-chip
-                                                            class="font-weight-bold"
-                                                            label
-                                                            outlined
-                                                            x-small
-                                                            style="margin-left: 20px;"
-                                                            v-text="$moment(antecedente.FechaCreacion).format('DD/MM/YYYY')"
-                                                            v-bind="attrs"
-                                                            v-on="on"
-                                                            ></v-chip>
-                                                        </template>
-                                                        <span>Fecha de registro</span>
-                                                        </v-tooltip> -->
-                                                    <!-- <v-tooltip bottom>
-                                                        <template v-slot:activator="{ on, attrs }">
-                                                            <v-btn
-                                                            icon
-                                                            v-bind="attrs"
-                                                            v-on="on"
-                                                            class="ml-2"
-                                                            style="padding: 0;"
-                                                            >
-                                                            <v-avatar size="24">
-                                                                <img src="/img/icon/medico.png" alt="Doctor">
-                                                            </v-avatar>
-                                                            </v-btn>
-                                                        </template>
-                                                          <span>{{ antecedente.NombreEmpleado}}</span>
-                                                        </v-tooltip> -->
                                                     </span>
                                                 </v-subheader>
                                                 </v-expansion-panel-header>
@@ -353,37 +253,6 @@
                                                         </template>
                                                         <span>{{ proc.Codigo }}</span>
                                                         </v-tooltip>
-                                                        <!-- <v-tooltip bottom>
-                                                        <template v-slot:activator="{ on, attrs }">
-                                                            <v-chip
-                                                            class="font-weight-bold"
-                                                            label
-                                                            outlined
-                                                            x-small
-                                                            style="margin-left: 20px;"
-                                                            v-text="$moment(antecedente.FechaCreacion).format('DD/MM/YYYY')"
-                                                            v-bind="attrs"
-                                                            v-on="on"
-                                                            ></v-chip>
-                                                        </template>
-                                                        <span>Fecha de registro</span>
-                                                        </v-tooltip> -->
-                                                    <!-- <v-tooltip bottom>
-                                                        <template v-slot:activator="{ on, attrs }">
-                                                            <v-btn
-                                                            icon
-                                                            v-bind="attrs"
-                                                            v-on="on"
-                                                            class="ml-2"
-                                                            style="padding: 0;"
-                                                            >
-                                                            <v-avatar size="24">
-                                                                <img src="/img/icon/medico.png" alt="Doctor">
-                                                            </v-avatar>
-                                                            </v-btn>
-                                                        </template>
-                                                          <span>{{ antecedente.NombreEmpleado}}</span>
-                                                        </v-tooltip> -->
                                                     </span>
                                                 </v-subheader>
                                                   </v-expansion-panel-header>
@@ -422,10 +291,10 @@
                         </v-col>
                         <!-- Compartimiento 3 que le corresponde a detalle quirurgicos -->
                         <v-col cols="4">
-                            <v-card>
+                            <v-card height="250px">
                                 <v-card-text>
                                     <v-list dense class="pa-2 overflow-y-auto"
-                                        :style="{ 'max-height': $vuetify.breakpoint.smAndDown ? '255vh' : '30vh' }">
+                                          :style="{ 'max-height': $vuetify.breakpoint.smAndDown ? '20vh' : '20vh' }">
                                         <v-icon>mdi-knife</v-icon>&nbsp;QUIRÚRGICOS
                                         <v-divider class="ma-0 mb-2"></v-divider>
                                         <v-expansion-panels flat multiple>
@@ -493,22 +362,6 @@
                                                         </v-expansion-panel-content>
                                                     </v-expansion-panel>
                                                 </template>
-                                                <!-- <v-expansion-panel v-else
-                                                    :key="`sin-proc-${antecedente.IdPacienteAntecedente}`">
-                                                    <v-expansion-panel-header class="py-0 px-0">
-                                                        <v-subheader class="pl-0 d-flex align-center">
-                                                            <v-icon color="grey" small
-                                                                class="mr-2">mdi-information</v-icon>
-                                                            <span>{{ antecedente.Descripcion || 'Sin descripción'
-                                                            }}</span>
-                                                        </v-subheader>
-                                                    </v-expansion-panel-header>
-                                                    <v-expansion-panel-content class="pt-0">
-                                                        <p><strong>Médico:</strong> {{ antecedente.NombreEmpleado }}</p>
-                                                        <p><strong>Atención ID:</strong> {{ antecedente.IdAtencion }}
-                                                        </p>
-                                                    </v-expansion-panel-content>
-                                                </v-expansion-panel> -->
                                             </template>
                                         </v-expansion-panels>
                                     </v-list>
@@ -517,12 +370,13 @@
                         </v-col>
                         <v-col cols="4">
                             <!-- Compartimiento 4 que le corresponde a detalle alergias -->
-                            <v-card>
-                                <v-card-text>
-                                    <v-list dense>
+                            <v-card height="250px">
+                                <v-card-text class="pa-0">
+                                    <v-list dense class="pa-2 overflow-y-auto" 
+                                    :style="{ 'max-height': $vuetify.breakpoint.smAndDown ? '20vh' : '20vh' }">
                                         <!-- Item 1 -->
                                         <v-list dense class="pa-2 overflow-y-auto"
-                                            :style="{ 'max-height': $vuetify.breakpoint.smAndDown ? '25vh' : '53vh' }">
+                                           >
                                             <v-icon>mdi-alert</v-icon>&nbsp;ALERGIAS
                                             <v-divider class="ma-0 mb-2"></v-divider>
                                             <v-expansion-panels flat multiple>
@@ -567,10 +421,10 @@
                         </v-col>
                         <v-col cols="4">
                             <!-- Compartimiento 5 que le corresponde a detalle ginecologico -->
-                            <v-card>
-                                <v-card-text>
+                            <v-card height="250px">
+                                <v-card-text >
                                     <v-list dense class="pa-2 overflow-y-auto"
-                                        :style="{ 'max-height': $vuetify.breakpoint.smAndDown ? '25vh' : '30vh' }">
+                                        :style="{ 'max-height': $vuetify.breakpoint.smAndDown ? '20vh' : '20vh' }">
                                         <v-icon>mdi-human-pregnant</v-icon>&nbsp;GINECO-OBSTÉTRICOS
                                         <v-divider class="ma-0 mb-2"></v-divider>
                                     <v-expansion-panels flat multiple>
@@ -608,38 +462,6 @@
                                                         </template>
                                                         <span>{{ proc.Codigo }}</span>
                                                         </v-tooltip>
-                                                        <!-- <v-tooltip bottom>
-                                                        <template v-slot:activator="{ on, attrs }">
-                                                            <span
-                                                            class="font-weight-bold ml-2"
-                                                            v-bind="attrs"
-                                                            v-on="on"
-                                                            style="cursor: pointer;"
-                                                            >
-                                                            {{
-                                                                    antecedente.DetalleGinecologico.FechaCreacion
-                                                                    | moment('YYYY/MM')  }}
-                                                            </span>
-                                                        </template>
-                                                        <span>Fecha de antecedente</span>
-                                                        </v-tooltip> -->
-                                                              <!-- <v-tooltip bottom>
-                                                        <template v-slot:activator="{ on, attrs }">
-                                                            <v-btn
-                                                            icon
-                                                            v-bind="attrs"
-                                                            v-on="on"
-                                                            class="ml-2"
-                                                            style="padding: 0;"
-                                                            >
-                                                            <v-avatar size="24">
-                                                                <img src="/img/icon/medico.png" alt="Doctor">
-                                                            </v-avatar>
-                                                            </v-btn>
-                                                        </template>
-                                                          <span>Médico que registró: {{ antecedente.NombreEmpleado}}</span>
-                                                        </v-tooltip> -->
-                                                          
                                                     </span>
                                                          <v-spacer></v-spacer>
                                                                 
@@ -675,7 +497,6 @@
                                                                 <p><strong>Establecimiento:</strong>
                                                                 {{ proc.MedicacionActual }}   
                                                               </p> 
-                                                    
                                                     </v-expansion-panel-content>
                                                 </v-expansion-panel>
                                                 </template>                                       
@@ -786,6 +607,61 @@
                                             </v-expansion-panels>
                                             </v-expansion-panel-content>
                                         </v-expansion-panel>
+                                        </v-expansion-panels>
+                                    </v-list>
+                                </v-card-text>
+                            </v-card>
+                        </v-col>
+                        <v-col cols="4">
+                            <v-card height="250px">
+                                <v-card-text>
+                                    <v-list dense class="pa-2 overflow-y-auto"
+                                        :style="{ 'max-height': $vuetify.breakpoint.smAndDown ? '20vh' : '20vh' }">
+                                        <v-icon>mdi-brain</v-icon>&nbsp;NEUROPSIQUITRICOS
+                                        <v-divider class="ma-0 mb-2"></v-divider>
+                                        <v-expansion-panels flat multiple>
+                                                 <template v-for="antecedente in antecedentesTipo1">
+                                                <template
+                                                    v-if="antecedente?.DettalePatologico?.DiagnosticosPatologicos?.length">
+                                                    <v-expansion-panel
+                                                        v-for="(proc, i) in antecedente.DettalePatologico.DiagnosticosPatologicos"
+                                                        :key="`proc-${i}-${antecedente.IdPacienteAntecedente}`">
+                                                        <v-expansion-panel-header class="py-0 px-0">
+                                                            <v-subheader class="pl-0 d-flex align-center">
+                                                                <v-icon color="orange" small
+                                                                    class="mr-2">mdi-check-circle</v-icon>
+                                                                <span>{{ proc.Descripcion }}</span> 
+                                                                 <v-spacer></v-spacer>
+                                                                    <strong> {{proc.FechaAntecedente | moment('YYYY') }}</strong>
+                                                                
+                                                            </v-subheader>
+                                                        </v-expansion-panel-header>
+                                                        <v-expansion-panel-content class="pt-0">
+                                                            <p><strong>Fecha Antecedente:</strong> {{
+                                                                proc.FechaAntecedente |
+                                                                moment('DD/MM/YYYY') || 'Sin Fecha' }}               
+                                                                <v-tooltip bottom>
+                                                                    <template v-slot:activator="{ on, attrs }">
+                                                                        <v-btn
+                                                                        icon
+                                                                        v-bind="attrs"
+                                                                        v-on="on"
+                                                                        class="ml-2"
+                                                                        style="padding: 0;"
+                                                                        >
+                                                                        <v-avatar size="24">
+                                                                            <img src="/img/icon/medico.png" alt="Doctor">
+                                                                        </v-avatar>
+                                                                        </v-btn>
+                                                                    </template>
+                                                                 <span>Médico que registró: {{ antecedente.NombreEmpleado}}</span>
+                                                               </v-tooltip></p>
+                                                                <p><strong>Medicación Actual:</strong>
+                                                                {{ proc.MedicacionActual }}</p>                                                         
+                                                        </v-expansion-panel-content>
+                                                    </v-expansion-panel>
+                                                </template>
+                                            </template>
                                         </v-expansion-panels>
                                     </v-list>
                                 </v-card-text>

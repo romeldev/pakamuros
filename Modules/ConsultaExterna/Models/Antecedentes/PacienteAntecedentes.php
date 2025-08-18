@@ -5,6 +5,7 @@ namespace Modules\ConsultaExterna\Models\Antecedentes;
 use App\Models\ModelBase;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Empleado;
+use Modules\ConsultaExterna\Models\Antecedentes\DetalleQuirurgico;
 
 class PacienteAntecedentes extends ModelBase
 {
@@ -67,6 +68,10 @@ class PacienteAntecedentes extends ModelBase
     public function detalleObstetrico()
     {
         return $this->belongsTo(DetalleObstetrico::class, 'IdPacienteAntecedente', 'IdPacienteAntecedente')->withDefault();
+    }
+    public function detalleNeuro()
+    {
+        return $this->belongsTo(DetalleNeuro::class, 'IdPacienteAntecedente', 'IdPacienteAntecedente')->withDefault();
     }
     public function empleados()
     {

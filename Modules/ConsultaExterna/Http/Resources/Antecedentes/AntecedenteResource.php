@@ -37,6 +37,9 @@ class AntecedenteResource extends JsonResource
             'DetalleObstetrico' => $this->DetalleObstetrico
                 ? new DetalleObstetricoResource($this->DetalleObstetrico)
                 : null,
+            'DetalleNeuro' => $this->DetalleNeuro
+                ? new DetalleANeuroResource($this->DetalleObstetrico)
+                : null,
 
 
             // 'tipo_oclusal'     => new TipoOclusalResource($this->tipoOclusal),
