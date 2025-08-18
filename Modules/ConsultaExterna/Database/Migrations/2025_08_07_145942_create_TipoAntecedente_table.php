@@ -23,10 +23,10 @@ class CreateTipoAntecedenteTable extends Migration
             ['Descripcion' => 'Familiares'],
             ['Descripcion' => 'Quirúrgicos'],
             ['Descripcion' => 'Ginecológicos'],
-            ['Descripcion' => 'Obstetricos'],
+            ['Descripcion' => 'Obstétricos'],
             ['Descripcion' => 'Alergias '],
-            ['Descripcion' => 'NEUROPSIQUITRICOS'],
-            ['Descripcion' => 'SOCIALES'],
+            ['Descripcion' => 'Neuropsiquitricos'],
+            ['Descripcion' => 'Sociales'],
             ['Descripcion' => 'Fisiológicos'],
         ]);
     }

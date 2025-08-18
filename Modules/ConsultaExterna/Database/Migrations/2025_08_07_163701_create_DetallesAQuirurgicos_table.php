@@ -16,11 +16,18 @@ class CreateDetallesAQuirurgicosTable extends Migration
         Schema::create('DetallesAQuirurgicos', function (Blueprint $table) {
             $table->id('IdDetalleQuirurgico');
             $table->foreignId('IdPacienteAntecedente')->nullable();
+             $table->foreignId('IdPaciente')->nullable();
+            $table->foreignId('IdAtencion')->nullable();
+            $table->foreignId('IdEmpleado')->nullable();
             $table->foreignId('IdTipoAntecedente')->nullable();
+             $table->unsignedBigInteger('Codigo')->nullable();
+            $table->foreignId('IdProducto')->nullable();//procedimientos
             $table->foreignId('IdDiagnostico')->nullable();//procedimientos
-            $table->foreignId('IdEstado')->nullable();
+            $table->string('Tipo')->nullable();//procedimientos
             $table->string('Descripcion')->nullable();
-            $table->string('NivelImpacto')->nullable();
+           $table->foreignId('IdNivelImpacto')->nullable();
+            $table->string('Documento')->nullable();
+            $table->foreignId('IdEstado')->nullable();
             $table->datetime('FechaCreacion')->nullable();
             $table->timestamps();
         });

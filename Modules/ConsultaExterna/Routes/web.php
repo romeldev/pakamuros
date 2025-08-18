@@ -45,6 +45,17 @@ Route::group(['prefix' => 'externa'], function () {
 
     Route::apiResource('atenciones', 'AtencionController')->only(['index', 'show'])->parameters(['atenciones' => 'atencion']);
 
+    //ANTECEDENTES 
+     Route::post('detalles-patologicos', 'AntecedenteController@registrarDetallePatologico');
+     Route::post('detalles-familiares', 'AntecedenteController@registrarDetalleFamiliar');
+     Route::post('detalles-quirurgicos', 'AntecedenteController@registrarDetalleQuirurgico');
+     Route::post('detalles-alergia', 'AntecedenteController@registrarDetalleAlergia');
+     Route::post('detalles-ginecologica', 'AntecedenteController@registrarDetalleGinecologico');
+     Route::post('detalles-obstetrico', 'AntecedenteController@registrarDetalleObstetrico');
+      Route::get('fuente-financiamiento', 'AntecedenteController@servicios');
+    
+    
+    
     Route::get('report-citas', 'ReporteCitasController@records');
     Route::get('records', 'ReporteCitasController@records');
     // Route::get('report-citas', 'ReporteCitasController@reporteCitas');

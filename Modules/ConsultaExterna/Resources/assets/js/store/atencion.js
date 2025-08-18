@@ -18,6 +18,10 @@ export default {
         consulta: {},
         consultaLoaded: false,
 
+        antecedentes: [],
+        antecedentesLoaded: false,
+
+
         diagnosticos: [],
         diagnosticosLoaded: false,
 
@@ -45,8 +49,8 @@ export default {
         odontoEvaluacion: {},
         odontoEvaluacionLoaded: false,
 
-        servicioIngreso:{},
-        servicioIngresoLoaded:false,
+        servicioIngreso: {},
+        servicioIngresoLoaded: false,
 
 
         canNavCe: true,
@@ -83,6 +87,11 @@ export default {
         SET_CAN_NAV_CE: (state, value) => {
             state.canNavCe = value
         },
+        SET_ANTECEDENTES: (state, value) => {
+            state.antecedentes = value
+            state.antecedentesLoaded = true
+        },
+
 
         SET_ID_ATENCION: (state, value) => {
             state.IdAtencion = value
@@ -173,37 +182,37 @@ export default {
             state.otrasActividadesLoaded = true
         },
 
-        SET_ATENCION_PROP: (state, {prop, value}) => {
+        SET_ATENCION_PROP: (state, { prop, value }) => {
             // console.log('SET_ATENCION_PROP', prop, value)
             state.atencion[prop] = value
         },
 
-        SET_CONTRAREFERENCIA: (state, value={}) => {
+        SET_CONTRAREFERENCIA: (state, value = {}) => {
             state.contrareferencia = value
             state.contrareferenciaLoaded = true
         },
 
-        SET_REFERENCIA: (state, value={}) => {
+        SET_REFERENCIA: (state, value = {}) => {
             state.referencia = value
             state.referenciaLoaded = true
         },
 
-        SET_FUA: (state, value={}) => {
+        SET_FUA: (state, value = {}) => {
             state.fua = value
             state.fuaLoaded = true
         },
 
-        SET_HIS: (state, value={}) => {
+        SET_HIS: (state, value = {}) => {
             state.his = value
             state.hisLoaded = true
         },
 
-        SET_HISTORIA_CE: (state, value={}) => {
+        SET_HISTORIA_CE: (state, value = {}) => {
             state.historiaCe = value
             state.historiaCeLoaded = true
         },
 
-        SET_RIA: (state, value) =>  state.ria = value,
+        SET_RIA: (state, value) => state.ria = value,
 
         RESET_STATE: (state) => {
             state.IdAtencion = null
@@ -211,10 +220,13 @@ export default {
             state.atencionLoaded = false
 
             state.diagnosticos = [],
-            state.diagnosticosLoaded = false
+                state.diagnosticosLoaded = false
 
             state.paciente = {}
             state.pacienteLoaded = false
+
+            state.antecedentes = []
+            state.evolucionesLoaded = false
 
             state.recetasFarm = []
             state.recetasFarmLoaded = false
@@ -246,7 +258,7 @@ export default {
             state.canNavCe = true
 
             state.otrasActividades = [], //His
-            state.otrasActividadesLoaded = false //His
+                state.otrasActividadesLoaded = false //His
 
             state.contrareferencia = {}
             state.contrareferenciaLoaded = false
@@ -265,23 +277,28 @@ export default {
 
             state.ria = 0
         },
+
+        ADD_ANTECEDENTE: (state, value) => {
+            state.antecedentes.unshift(value)
+        },
+
     },
 
     actions: {
-        fetch( store, {url, method, data={}, params={}} ) {
+        fetch(store, { url, method, data = {}, params = {} }) {
             return new Promise((resolve, reject) => {
-                axios({ method, url, data, params})
-                .then( ({data}) => {
-                    resolve(data.data)
-                    return data.data
-                }, err => {
-                    reject(err)
-                    return null
-                })
+                axios({ method, url, data, params })
+                    .then(({ data }) => {
+                        resolve(data.data)
+                        return data.data
+                    }, err => {
+                        reject(err)
+                        return null
+                    })
             })
         },
 
-        resetState({commit}) {
+        resetState({ commit }) {
             commit('RESET_STATE')
         },
 
@@ -289,12 +306,12 @@ export default {
             commit('SET_ID_ATENCION', IdAtencion)
 
             var url = `/externa/atenciones/${IdAtencion}`
-            if(state.ria) url += '?ria=1'
+            if (state.ria) url += '?ria=1'
 
             return dispatch('fetch', {
                 url: url,
                 method: 'GET',
-            }).then( data => {
+            }).then(data => {
                 commit('SET_CONSULTA', data.Consulta)
                 commit('SET_PACIENTE', data.Paciente)
                 commit('SET_DIAGNOSTICOS', data.Diagnosticos)
@@ -334,7 +351,7 @@ export default {
             return dispatch('fetch', {
                 url: `/common/receta-farms?IdAtencion=${state.IdAtencion}`,
                 method: 'GET',
-            }).then( data => {
+            }).then(data => {
                 commit('SET_RECETAS_FARM', data)
             })
         },
@@ -343,7 +360,7 @@ export default {
             return dispatch('fetch', {
                 url: `/common/receta-servs?IdAtencion=${state.IdAtencion}`,
                 method: 'GET',
-            }).then( data => {
+            }).then(data => {
                 commit('SET_RECETAS_SERV', data)
             })
         },
@@ -352,7 +369,7 @@ export default {
             return dispatch('fetch', {
                 url: `/common/interconsultas?IdAtencion=${state.IdAtencion}`,
                 method: 'GET',
-            }).then( data => {
+            }).then(data => {
                 commit('SET_INTERCONSULTAS', data)
             })
         },
@@ -361,7 +378,7 @@ export default {
             return dispatch('fetch', {
                 url: `/externa/atenciones/${state.IdAtencion}/consulta`,
                 method: 'GET',
-            }).then( data => {
+            }).then(data => {
                 commit('SET_CONSULTA', data)
             })
         },
@@ -369,86 +386,86 @@ export default {
         fetchTerapias({ state, dispatch, commit }) {
             return new Promise((resolve, reject) => {
                 axios.get(`/rehabilitacion/ordenes-ordenesTerapias?IdAtencion=${state.IdAtencion}`)
-                .then( ({data}) => {
-                    commit('SET_ORDENES_TERAPIAS', data.data)
-                    resolve(data.data)
-                }, error => {
-                    console.error('fetchTerapias', error.message)
-                    reject([])
-                })
+                    .then(({ data }) => {
+                        commit('SET_ORDENES_TERAPIAS', data.data)
+                        resolve(data.data)
+                    }, error => {
+                        console.error('fetchTerapias', error.message)
+                        reject([])
+                    })
             })
         },
 
         fetchHistorial({ state, commit }) {
             return new Promise((resolve, reject) => {
                 axios.get(`/externa/atenciones/${state.IdAtencion}/historial`)
-                .then( ({data}) => {
-                    commit('SET_HISTORIAL', data.data)
-                    resolve(data.data)
-                }, error => {
-                    console.error('fetchTerapias', error.message)
-                    reject([])
-                })
+                    .then(({ data }) => {
+                        commit('SET_HISTORIAL', data.data)
+                        resolve(data.data)
+                    }, error => {
+                        console.error('fetchTerapias', error.message)
+                        reject([])
+                    })
             })
         },
 
 
         // GET DE DATOS
 
-        getAtencion({dispatch, state}, IdAtencion) {
-            if(state.atencionLoaded) {
+        getAtencion({ dispatch, state }, IdAtencion) {
+            if (state.atencionLoaded) {
                 return state.atencion
-            }else {
+            } else {
                 return dispatch('fetchAtencion', IdAtencion)
             }
         },
         //Para Farmacia y Servicios
-        getRecetasFarm({dispatch, state}) {
-            if(state.recetasFarmLoaded) {
+        getRecetasFarm({ dispatch, state }) {
+            if (state.recetasFarmLoaded) {
                 return state.recetasFarm
-            }else {
+            } else {
                 return dispatch('fetchRecetasFarm')
             }
         },
 
-        getRecetasServ({dispatch, state}) {
-            if(state.recetasServLoaded) {
+        getRecetasServ({ dispatch, state }) {
+            if (state.recetasServLoaded) {
                 return state.recetasServ
-            }else {
+            } else {
                 return dispatch('fetchRecetasServ')
             }
         },
 
 
-        getInterconsultas({dispatch, state}) {
-            if(state.interconsultasLoaded) {
+        getInterconsultas({ dispatch, state }) {
+            if (state.interconsultasLoaded) {
                 return state.interconsultas
-            }else {
+            } else {
                 return dispatch('fetchInterconsultas')
             }
         },
 
-        getConsulta({dispatch, state}) {
-            if(state.consultaLoaded) {
+        getConsulta({ dispatch, state }) {
+            if (state.consultaLoaded) {
                 return state.consulta
-            }else {
+            } else {
                 return dispatch('fetchConsulta')
             }
         },
 
-        getTerapias({dispatch, state}) {
-            if(state.ordenesTerapiasLoaded) {
+        getTerapias({ dispatch, state }) {
+            if (state.ordenesTerapiasLoaded) {
                 return state.ordenesTerapias
-            }else {
+            } else {
                 return dispatch('fetchTerapias')
             }
         },
 
 
-        getHistorial({dispatch, state}) {
-            if(state.historialLoaded) {
+        getHistorial({ dispatch, state }) {
+            if (state.historialLoaded) {
                 return state.historial
-            }else {
+            } else {
                 return dispatch('fetchHistorial')
             }
         },

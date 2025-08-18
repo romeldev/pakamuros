@@ -3,20 +3,21 @@
 namespace Modules\ConsultaExterna\Http\Resources;
 
 use App\SIGH\Models\Common\Paciente;
+use Modules\His\Models\OtraActividad;
 use Illuminate\Http\Resources\Json\JsonResource;
-use Modules\Common\Http\Resources\AtencionFileResource;
-use Modules\Common\Http\Resources\InterconsultaOldShowResource;
-use Modules\Common\Http\Resources\InterconsultaShowResource;
-use Modules\Emergencia\Http\Resources\PacienteShowResource;
-
 use Modules\Common\Http\Resources\RecetaFarmResource;
 use Modules\Common\Http\Resources\RecetaServResource;
-use Modules\Common\Http\Resources\SolicitudProcedimientoResource;
-use Modules\Emergencia\Http\Resources\EstanciaResource;
 use Modules\His\Http\Resources\OtraActividadResource;
-use Modules\His\Models\OtraActividad;
+
+use Modules\Common\Http\Resources\AtencionFileResource;
+use Modules\Emergencia\Http\Resources\EstanciaResource;
 use Modules\Odonto\Http\Resources\EvaluacionShowResource;
+use Modules\Emergencia\Http\Resources\PacienteShowResource;
+use Modules\Common\Http\Resources\InterconsultaShowResource;
+use Modules\Common\Http\Resources\InterconsultaOldShowResource;
 use Modules\Rehabilitacion\Http\Resources\OrdenTerapiaResource;
+use Modules\Common\Http\Resources\SolicitudProcedimientoResource;
+use Modules\ConsultaExterna\Http\Resources\Antecedentes\AntecedenteResource;
 
 class AtencionShowResource extends JsonResource
 {
@@ -55,6 +56,7 @@ class AtencionShowResource extends JsonResource
 
             // FINANCIAMIENTO
             'IdFuenteFinanciamiento' => $this->idFuenteFinanciamiento,
+            //'idFuenteFinanciamiento' => $this->idFuenteFinanciamiento,
             'IdTipoFinanciamiento' => $this->idTipoFinanciamiento,
             'IdFormaPago' => $this->IdFormaPago,
             'CodigoPrestacion' => $this->DatosAdicionales->FuaCodigoPrestacion ?? null,
@@ -118,6 +120,7 @@ class AtencionShowResource extends JsonResource
             'Paciente' => new PacienteShowResource($this->Paciente),
 
             'Diagnosticos' => AtencionDiagnosticoResource::collection($this->AtencionDiagnosticos),
+            'Antecedentes' => AntecedenteResource::collection($this->Antecedentes),
 
             'RecetasFarm' =>  RecetaFarmResource::collection($this->RecetasFarm),
 

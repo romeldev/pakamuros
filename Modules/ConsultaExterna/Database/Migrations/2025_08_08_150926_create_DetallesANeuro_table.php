@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateDetallesAPatologicosTable extends Migration
+class CreateDetallesANeuroTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,15 +13,20 @@ class CreateDetallesAPatologicosTable extends Migration
      */
     public function up()
     {
-        Schema::create('DetallesAPatologicos', function (Blueprint $table) {
-            $table->id('IdDetallePatologico');
+        Schema::create('DetallesANeuro', function (Blueprint $table) {
+            $table->id('IdDetalleNeuro');
             $table->foreignId('IdPacienteAntecedente')->nullable();
+             $table->foreignId('IdPaciente')->nullable();
+            $table->foreignId('IdAtencion')->nullable();
+            $table->foreignId('IdEmpleado')->nullable();
             $table->foreignId('IdTipoAntecedente')->nullable();
+             $table->unsignedBigInteger('Codigo')->nullable();
             $table->foreignId('IdDiagnostico')->nullable();
-            $table->foreignId('IdEstado')->nullable();
             $table->string('Descripcion')->nullable();
             $table->string('MedicacionActual')->nullable();
-            $table->string('NivelImpacto')->nullable();
+             $table->foreignId('IdNivelImpacto')->nullable();
+            $table->string('Documento')->nullable();
+            $table->foreignId('IdEstado')->nullable();
             $table->datetime('FechaCreacion')->nullable();
             $table->timestamps();
         });
@@ -34,6 +39,6 @@ class CreateDetallesAPatologicosTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('DetallesAPatologicos');
+        Schema::dropIfExists('DetallesANeuro');
     }
 }

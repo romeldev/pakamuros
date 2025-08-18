@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateDetallesAGinecologicosTable extends Migration
+class CreateDetallesASocialesTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,15 +13,17 @@ class CreateDetallesAGinecologicosTable extends Migration
      */
     public function up()
     {
-        Schema::create('DetallesAGinecologicos', function (Blueprint $table) {
-           $table->id('IdDetalleGinecologico');
+        Schema::create('DetallesASociales', function (Blueprint $table) {
+            $table->id('IdDetalleSocial');
             $table->foreignId('IdPacienteAntecedente')->nullable();
+             $table->foreignId('IdPaciente')->nullable();
+            $table->foreignId('IdAtencion')->nullable();
+            $table->foreignId('IdEmpleado')->nullable();
             $table->foreignId('IdTipoAntecedente')->nullable();
-            $table->foreignId('IdDiagnostico')->nullable();
-            $table->foreignId('IdEstado')->nullable();
+            $table->foreignId('IdTipoSocial')->nullable();
+            $table->unsignedBigInteger('Codigo')->nullable();
             $table->string('Descripcion')->nullable();
-            $table->string('MedicacionActual')->nullable();
-            $table->string('NivelImpacto')->nullable();
+            $table->foreignId('IdEstado')->nullable();
             $table->datetime('FechaCreacion')->nullable();
             $table->timestamps();
         });
@@ -34,6 +36,6 @@ class CreateDetallesAGinecologicosTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('DetallesAGinecologicos');
+        Schema::dropIfExists('DetallesASociales');
     }
 }

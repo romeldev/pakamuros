@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreatePacienteAntecedentesTable extends Migration
+class CreateCatalogoDiagnosticosAntecedentesTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,7 +13,7 @@ class CreatePacienteAntecedentesTable extends Migration
      */
     public function up()
     {
-        Schema::create('PacienteAntecedentes', function (Blueprint $table) {
+        Schema::create('CatalogoDiagnosticosAntecedentes', function (Blueprint $table) {
             $table->id();
 
             $table->timestamps();
@@ -27,6 +27,6 @@ class CreatePacienteAntecedentesTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('PacienteAntecedentes');
+        Schema::dropIfExists('CatalogoDiagnosticosAntecedentes');
     }
 }
