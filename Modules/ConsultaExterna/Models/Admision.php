@@ -6,15 +6,16 @@ use App\Models\Configuracion\SubclasificacionDiagnostico;
 use App\Models\HistoriaClinica\HistoriaClinica;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\AtencionDiagnostico;
+use App\SIGH\Models\Common\FactCatalogoServicio;
 use App\SIGH\Models\Common\Parametro;
 use App\SIGH\Models\Common\Receta;
 use App\SIGH\Models\Common\RecetaDetalle;
+use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\Maestra\OrigenAtencion;
 use App\SIGH\Models\Maestra\SubClasificacionDx;
 use App\SIGH\Models\Maestra\TipoReferencia;
 use Carbon\Carbon;
 use Modules\Common\Models\Consultorio;
-use Modules\Common\Models\Medico;
 use Modules\Facturacion\Models\CatalogoServicioHosp;
 use Modules\Facturacion\Models\EstadoFacturacion;
 use Modules\Facturacion\Models\OrdenServicio;
@@ -23,8 +24,10 @@ use Modules\Facturacion\Models\PuntoCarga;
 use Modules\Facturacion\Models\ServicioDespacho;
 use Modules\Facturacion\Models\ServicioFinanciamiento;
 use Modules\Facturacion\Models\ServicioPago;
+use Modules\Procedimiento\Models\Orden;
 use Modules\Refcon\Models\Maestro\Estado;
 use Modules\Refcon\Models\RecibirCita;
+use Modules\Rehabilitacion\Models\OrdenTerapia;
 use Modules\SISPRO\Models\Rc\Rc24;
 
 class Admision extends Atencion
@@ -105,11 +108,13 @@ class Admision extends Atencion
         // 8. eliminar citas
         $this->cita()->delete();
 
-        // elimina procedimientos y diagnosticos si tiene receta vinculada
-        $this->deleteRecetaVinculada();
+        // elimina atncion vinculada
+        $this->deleteAtencionVinculada();
+
+        //$this->deleteRecetaVinculada();
 
         // elimina si tiene orden externa
-        $this->deleteOrdenExterna();
+       // $this->deleteOrdenExterna();
 
         // 9. eliminar atencion
         $this->delete();
@@ -142,17 +147,18 @@ class Admision extends Atencion
         // 5. guardar solicitud historia
         $this->saveSolicitudHistoria2($request);
 
-        // 6. guardar facturacion
-        $this->saveOrdenServicio();
 
         // 7. guardar programacion
         $this->saveProgramacion();
 
         // guarda dx y procedimientos de atencion vinculada
+        //$this->saveAtencionVinculada($request);
+
+        // orden interna y externa
         $this->saveAtencionVinculada($request);
 
-        // con orden externa
-        $this->saveProcedimientosAdmision($request);
+        // 6. guardar facturacion
+        $this->saveOrdenServicio();
 
         // citar refcon
         $this->citarRefcon($request);
@@ -191,7 +197,13 @@ class Admision extends Atencion
         $this->HoraIngreso = $request->HoraInicio;
         $this->IdTipoCondicionAlServicio = null; //TODO: calcular
         $this->IdTipoCondicionALEstab = null; //TODO: calcular
-        $this->IdServicioIngreso = $request->IdServicioIngreso;
+        $this->IdServicioIngreso = $request->IdServicioIngreso; 
+        $servicioIngreso = Servicio::find($request->IdServicioIngreso);
+        $esTerapia = $servicioIngreso && (bool)$servicioIngreso->EsTerapia;
+        if ($esTerapia) {
+            $this->IdOrdenTerapia = $request->IdRecetaV;
+            // dd($esTerapia);
+        }
         $this->IdMedicoIngreso = $request->IdMedicoIngreso;
         $this->IdEspecialidadMedico = $request->IdEspecialidad;
         $this->IdOrigenAtencion = $request->IdOrigenAtencion;
@@ -278,45 +290,98 @@ class Admision extends Atencion
     public function saveOrdenServicio()
     {
         $generaPago = $this->TipoFinanciamiento->GeneraPago == 1;
+        $generaOrden = $this->servicioIngreso->GeneraOrden == 1;
+        $esPacienteNuevo = Atencion::where('IdPaciente', $this->IdPaciente)
+            ->where('IdEstadoAtencion', '<>', 0)
+            ->where('IdAtencion', '<>', $this->IdAtencion)
+            ->count() == 0;
 
-        $esPacienteNuevo = Atencion::where('IdPaciente', $this->IdPaciente)->where('IdEstadoAtencion', '<>', 0)->where('IdAtencion', '<>', $this->IdAtencion)->count()===0;
-        // TODO: simular que siempre es un paciente nuevo
-        // $esPacienteNuevo = true;
+        // =================================================================
+        // NUEVA LÓGICA PARA FINANCIAMIENTO PARTICULAR (IdTipoFinanciamiento=1)
+        // =================================================================
+        $productos = [];
+        
+        if ($this->IdTipoFinanciamiento == 1 && $generaOrden) {
+            // 1. Obtener todos los procedimientos de la admisión
+            $procedimientos = AdmisionProcedimiento::where('IdAtencion', $this->IdAtencion)->get();
+            // dd($procedimientos);
+            // 2. Calcular precios por cada procedimiento
+            foreach ($procedimientos as $proc) {
+                $precio = CatalogoServicioHosp::where('IdProducto', $proc->IdProducto)
+                    ->where('IdTipoFinanciamiento', $this->IdTipoFinanciamiento)
+                    ->first()->PrecioUnitario ?? 0;
 
-        // dd([
-        //     'generaPago' => $generaPago,
-        //     'esPacienteNuevo' => $esPacienteNuevo,
-        // ]);
-
-        $IdProductoConsulta = $this->Cita->IdProducto;
-        $PrecioConsulta = CatalogoServicioHosp::where('IdProducto', $IdProductoConsulta)
-            ->where('IdTipoFinanciamiento', $this->IdTipoFinanciamiento)
-            ->first()->PrecioUnitario?? 0;
-
-        $productos[] = [
-            'IdProducto' => $IdProductoConsulta,
-            'Precio' => $PrecioConsulta,
-            'IdTipoFinanciamiento' => $this->IdTipoFinanciamiento,
-            'IdFuenteFinanciamiento' => $this->idFuenteFinanciamiento,
-        ];
-
-        if($esPacienteNuevo) {
-            $historia = HistoriaClinica::where('IdPaciente',$this->IdPaciente)->first();
-            if(empty($historia->FechaPago)){ // verifica si tiene fecha de pago (migraciones)
-
-                $IdProductoFolder = Parametro::find(17)->ValorInt; // Producto apertura de historia
-                $PrecioFolder = CatalogoServicioHosp::where('IdProducto', $IdProductoFolder)->where('IdTipoFinanciamiento', $this->IdTipoFinanciamiento)->first()->PrecioUnitario?? 0;
                 $productos[] = [
-                    'IdProducto' => $IdProductoFolder,
-                    'Precio' => $PrecioFolder,
+                    'IdProducto' => $proc->IdProducto,
+                    'Precio' => $precio,
+                    'Cantidad' => $proc->CantidadSolicitada,
                     'IdTipoFinanciamiento' => $this->IdTipoFinanciamiento,
                     'IdFuenteFinanciamiento' => $this->idFuenteFinanciamiento,
                 ];
             }
+
+            // 3. Agregar apertura de historia si es paciente nuevo
+            if ($esPacienteNuevo) {
+                $historia = HistoriaClinica::where('IdPaciente', $this->IdPaciente)->first();
+                if (empty($historia->FechaPago)) {
+                    $IdProductoFolder = Parametro::find(17)->ValorInt;
+                    $precioFolder = CatalogoServicioHosp::where('IdProducto', $IdProductoFolder)
+                        ->where('IdTipoFinanciamiento', $this->IdTipoFinanciamiento)
+                        ->first()->PrecioUnitario ?? 0;
+                    
+                    $productos[] = [
+                        'IdProducto' => $IdProductoFolder,
+                        'Precio' => $precioFolder,
+                        'Cantidad' => 1,
+                        'IdTipoFinanciamiento' => $this->IdTipoFinanciamiento,
+                        'IdFuenteFinanciamiento' => $this->idFuenteFinanciamiento,
+                    ];
+                }
+            }
+        } 
+        // =================================================================
+        // LÓGICA ORIGINAL PARA OTROS FINANCIAMIENTOS
+        // =================================================================
+        else {
+            $IdProductoConsulta = $this->Cita->IdProducto;
+            $PrecioConsulta = CatalogoServicioHosp::where('IdProducto', $IdProductoConsulta)
+                ->where('IdTipoFinanciamiento', $this->IdTipoFinanciamiento)
+                ->first()->PrecioUnitario ?? 0;
+
+            $productos = [
+                [
+                    'IdProducto' => $IdProductoConsulta,
+                    'Precio' => $PrecioConsulta,
+                    'Cantidad' => 1,
+                    'IdTipoFinanciamiento' => $this->IdTipoFinanciamiento,
+                    'IdFuenteFinanciamiento' => $this->idFuenteFinanciamiento,
+                ]
+            ];
+
+            if ($esPacienteNuevo) {
+                $historia = HistoriaClinica::where('IdPaciente', $this->IdPaciente)->first();
+                if (empty($historia->FechaPago)) {
+                    $IdProductoFolder = Parametro::find(17)->ValorInt;
+                    $PrecioFolder = CatalogoServicioHosp::where('IdProducto', $IdProductoFolder)
+                        ->where('IdTipoFinanciamiento', $this->IdTipoFinanciamiento)
+                        ->first()->PrecioUnitario ?? 0;
+                    
+                    $productos[] = [
+                        'IdProducto' => $IdProductoFolder,
+                        'Precio' => $PrecioFolder,
+                        'Cantidad' => 1,
+                        'IdTipoFinanciamiento' => $this->IdTipoFinanciamiento,
+                        'IdFuenteFinanciamiento' => $this->idFuenteFinanciamiento,
+                    ];
+                }
+            }
         }
 
+        // =================================================================
+        // CREACIÓN DE ORDEN DE SERVICIO (COMÚN PARA AMBOS CASOS)
+        // =================================================================
         $ordenServicio = $this->OrdenServicioAdmisionCe;
-        if($ordenServicio->IdOrden===null) {
+        if ($ordenServicio->IdOrden === null) {
             $ordenServicio->IdUsuario = auth()->id();
             $ordenServicio->IdUsuarioDespacho = auth()->id();
             $ordenServicio->FechaCreacion = now();
@@ -329,93 +394,86 @@ class Admision extends Atencion
         $ordenServicio->idFuenteFinanciamiento = $this->idFuenteFinanciamiento;
         $ordenServicio->save();
 
-        if($this->beforeIdTipoFinanciamiento!==null && $this->beforeIdTipoFinanciamiento!==$this->IdTipoFinanciamiento) {
+        if ($this->beforeIdTipoFinanciamiento !== null && 
+            $this->beforeIdTipoFinanciamiento !== $this->IdTipoFinanciamiento) {
             dd('ha cambiado de financiamiento');
         }
 
-        if($generaPago) {
-
-            // Se crea un solo despacho para todos los productos
-            $servicioDespacho = ServicioDespacho::firstWhere([
-                'idOrden' => $ordenServicio->IdOrden,
-                'IdProducto' => $IdProductoConsulta,
-            ])?? ServicioDespacho::create([
-                'idOrden' => $ordenServicio->IdOrden,
-                'IdProducto' => $IdProductoConsulta,
-                'Cantidad' => 1,
-                'Precio' => $PrecioConsulta,
-                'Total' => $PrecioConsulta,
-            ]);
-
-
+        // =================================================================
+        // LÓGICA DE PAGOS/FINANCIAMIENTO (ACTUALIZADA)
+        // =================================================================
+        if ($generaPago) {
             // Cabecera de la orden de pago
             $ordenPago = OrdenServicioPago::firstWhere([
                 'idOrden' => $ordenServicio->IdOrden,
-            ])?? OrdenServicioPago::create([
+            ]) ?? OrdenServicioPago::create([
                 'idOrden' => $ordenServicio->IdOrden,
                 'FechaCreacion' => now(),
-                'IdEstadoFacturacion' => EstadoFacturacion::ATENDIDO,   //'Registrado
+                'IdEstadoFacturacion' => EstadoFacturacion::ATENDIDO,
                 'IdUsuario' => auth()->id(),
                 'ImporteExonerado' => 0,
             ]);
 
-            foreach($productos as $key => $producto)
-            {
-                ServicioPago::firstWhere([
-                    'idOrdenPago' => $ordenPago->idOrdenPago,
-                    'idProducto' => $producto['IdProducto'],
-                ])?? ServicioPago::create([
-                    'idOrdenPago' => $ordenPago->idOrdenPago,
-                    'idProducto' => $producto['IdProducto'],
-                    'Cantidad' => 1,
-                    'Precio' => $producto['Precio'],
-                    'Total' => $producto['Precio'],
-                ]);
-            }
-            // dd('ordenPago', $ordenPago->serviciosPago->toArray());
-        }else {
-            // se crean despachos por cada producto
-            foreach($productos as $key => $producto)
-            {
-                $despacho = ServicioDespacho::updateOrCreate([
-                    'idOrden' => $ordenServicio->IdOrden,
-                    'IdProducto' => $producto['IdProducto'],
-                ], [
-                    'Cantidad' => 1,
-                    'Precio' => $producto['Precio'],
-                    'Total' => $producto['Precio'],
-                ]);
+            // Crear despachos y pagos para cada producto
+            foreach ($productos as $producto) {
+                $servicioDespacho = ServicioDespacho::updateOrCreate(
+                    [
+                        'idOrden' => $ordenServicio->IdOrden,
+                        'IdProducto' => $producto['IdProducto'],
+                    ],
+                    [
+                        'Cantidad' => $producto['Cantidad'],
+                        'Precio' => $producto['Precio'],
+                        'Total' => $producto['Precio'] * $producto['Cantidad'],
+                    ]
+                );
 
-                ServicioFinanciamiento::firstWhere([
-                    'idOrden' => $despacho->idOrden,
-                    'idProducto' => $despacho->IdProducto,
-                    'IdTipoFinanciamiento' => $producto['IdTipoFinanciamiento'],
-                ])?? ServicioFinanciamiento::create([
-                    'idOrden' => $despacho->idOrden,
-                    'idProducto' => $despacho->IdProducto,
-                    'IdTipoFinanciamiento' => $producto['IdTipoFinanciamiento'],
-                    'idFuenteFinanciamiento' => $producto['IdFuenteFinanciamiento'],
-                    'CantidadFinanciada' => $despacho->Cantidad,
-                    'PrecioFinanciado' => $despacho->Precio,
-                    'TotalFinanciado' => $despacho->Total,
-                    'FechaAutoriza' => now(),
-                    'IdUsuarioAutoriza' => auth()->id(),
-                    'IdEstadoFacturacion' => EstadoFacturacion::ATENDIDO,
-                ]);
+                ServicioPago::updateOrCreate(
+                    [
+                        'idOrdenPago' => $ordenPago->idOrdenPago,
+                        'idProducto' => $producto['IdProducto'],
+                    ],
+                    [
+                        'Cantidad' => $producto['Cantidad'],
+                        'Precio' => $producto['Precio'],
+                        'Total' => $producto['Precio'] * $producto['Cantidad'],
+                    ]
+                );
+            }
+        } else {
+            // Lógica para financiamiento (no genera pago directo)
+            foreach ($productos as $producto) {
+                $despacho = ServicioDespacho::updateOrCreate(
+                    [
+                        'idOrden' => $ordenServicio->IdOrden,
+                        'IdProducto' => $producto['IdProducto'],
+                    ],
+                    [
+                        'Cantidad' => $producto['Cantidad'],
+                        'Precio' => $producto['Precio'],
+                        'Total' => $producto['Precio'] * $producto['Cantidad'],
+                    ]
+                );
+
+                ServicioFinanciamiento::updateOrCreate(
+                    [
+                        'idOrden' => $despacho->idOrden,
+                        'idProducto' => $despacho->IdProducto,
+                        'IdTipoFinanciamiento' => $producto['IdTipoFinanciamiento'],
+                    ],
+                    [
+                        'idFuenteFinanciamiento' => $producto['IdFuenteFinanciamiento'],
+                        'CantidadFinanciada' => $despacho->Cantidad,
+                        'PrecioFinanciado' => $despacho->Precio,
+                        'TotalFinanciado' => $despacho->Total,
+                        'FechaAutoriza' => now(),
+                        'IdUsuarioAutoriza' => auth()->id(),
+                        'IdEstadoFacturacion' => EstadoFacturacion::ATENDIDO,
+                    ]
+                );
             }
         }
-
-        // $admision = $this->load([
-        //     'cuenta',
-        //     'datosAdicionales',
-        //     'cita',
-        //     'solicitudHistoria',
-        //     'ordenesServicio.serviciosDespacho.serviciosFinanciamiento',
-        //     'ordenesServicio.ordenesServicioPago.serviciosPago',
-        // ]);
-        // dd('admision', $admision->toArray());
     }
-
     public function saveDespachoFinanciado($IdOrden, $productos)
     {
         foreach($productos as $key => $producto)
@@ -459,56 +517,11 @@ class Admision extends Atencion
         }
     }
 
-    public function saveAtencionVinculada($request){
+    public function saveDiagnosticos($diagnosticos, $receta){
 
-        if (!empty($request->IdRecetaV) && !$request->OrdenExterna) {
-
-            $medico = Medico::find($request->IdMedicoIngreso);
-            $receta = Receta::find($request->IdRecetaV);
-            $atencion = Atencion::firstWhere('IdCuentaAtencion',$receta->idCuentaAtencion);
-
-            $atencionCodigosPrestacion = $atencion->ServicioIngreso->CodigosPrestacionales->pluck('FuaCodigoPrestacion')->toArray();
-            $aplicaRC24 = count(array_intersect($atencionCodigosPrestacion, ['056', '906', '908'])) > 0;
-
-            if ($aplicaRC24) {
-
-                // Obtengo los productos que no esten en la tabla Rc24
-                $detalle = RecetaDetalle::where('idReceta',$request->IdRecetaV)
-                                            ->whereHas('producto', function($q){
-                                                $q->whereNotIn('Codigo',Rc24::pluck('CodigoCpms')->toArray());
-                                            });
-
-                // obtengo solo los diagnosticos del detalle
-                $diagnosticos = AtencionDiagnostico::where('IdAtencion',$atencion->IdAtencion)
-                                ->whereIn('IdDiagnostico',$detalle->distinct()->pluck('idDiagnostico')->toArray())
-                                ->get();
-
-                $this->saveDiagnosticos($diagnosticos, $receta);
-
-                $this->saveProcedimientos($detalle->get(), $diagnosticos, $medico);
-
-                $this->IdAtencionV  = $atencion->IdAtencion;
-                $this->IdRecetaV    = $request->IdRecetaV;
-                $this->save();
-
-                $this->Cita->IdEmpleadoPrueba = $request->IdEmpleadoPrueba;
-                $this->Cita->EsPrograma = $request->EsPrograma;
-                $this->Cita->save();
-
-                // receta a estado despachado
-                $receta->idEstado = Receta::ESTADO_DESPACHO;
-                $receta->save();
-
-            }
-
-        }
-
-    }
-
-    public function saveDiagnosticos($diagnosticos,$receta){
-
-        // si punto de carga es Patología Clínica ID=2 agrega diagnostico Z01.7
-        if ($receta->IdPuntoCarga == 2) {
+        $sincronizaLab = $this->servicioIngreso->SincronizaLab == 1;
+        // si es receta si punto de carga es Patología Clínica ID=2 agrega diagnostico Z01.7
+        if ($receta && $receta->IdPuntoCarga == 2 || $sincronizaLab) {
             AtencionDiagnostico::create([
                 'IdAtencion'        =>$this->IdAtencion,
                 'IdClasificacionDx' => 1,
@@ -526,158 +539,368 @@ class Admision extends Atencion
         }
 
         foreach ($diagnosticos as $diagnostico) {
+            
+            $subClasificacionDx = SubClasificacionDx::find($diagnostico['IdSubClasificacionDx']);
 
-            $subClasificacionDx   = $diagnostico->subClasificacionDx;
-
-            // si DX es Definitivo pasa a Repetitivo
-            if(trim($subClasificacionDx->Codigo) == 'D'){
-                $subClasificacion = SubclasificacionDiagnostico::where('IdClasificacionDx',$diagnostico->IdClasificacionDx)
+            // si viene de una receta DX es Definitivo pasa a Repetitivo
+            if($receta && trim($subClasificacionDx->Codigo) == 'D'){
+                $subClasificacion = SubclasificacionDiagnostico::where('IdClasificacionDx',$subClasificacionDx->IdClasificacionDx)
                                                 ->where('Codigo','R')
                                                 ->first();
                 if($subClasificacion) $subClasificacionDx = $subClasificacion;
             }
 
             AtencionDiagnostico::create([
-                'IdAtencion'        =>$this->IdAtencion,
-                'IdClasificacionDx' => $diagnostico->IdClasificacionDx,
-                'IdDiagnostico'     => $diagnostico->IdDiagnostico,
+                'IdAtencion'        => $this->IdAtencion,
+                'IdClasificacionDx' => $subClasificacionDx->IdClasificacionDx,
+                'IdDiagnostico'     => $diagnostico['IdDiagnostico'],
                 'IdSubclasificacionDx'=> $subClasificacionDx->IdSubclasificacionDx,
             ]);
 
             AdmisionDiagnostico::create([
                 'IdAtencion'        => $this->IdAtencion,
-                'IdClasificacionDx' => $diagnostico->IdClasificacionDx,
-                'IdDiagnostico'     => $diagnostico->IdDiagnostico,
+                'IdClasificacionDx' => $subClasificacionDx->IdClasificacionDx,
+                'IdDiagnostico'     => $diagnostico['IdDiagnostico'],
                 'IdSubclasificacionDx'=> $subClasificacionDx->IdSubclasificacionDx,
                 'Tipo'              => $subClasificacionDx->Codigo
             ]);
         }
     }
 
-    public function saveProcedimientos($detalle, $diagnosticos, $medico){
+    public function saveProcedimientos($procedimientos, $diagnosticos){
+        
+        foreach ($procedimientos as $item) {
 
-        foreach ($detalle as $item) {
+            $diagnostico = $diagnosticos->where('IdDiagnostico',$item['IdDiagnostico'])->first();
 
-            $diagnostico = $diagnosticos->where('IdDiagnostico',$item->idDiagnostico)->first();
+            // VALIDACIÓN: Forzar 102 si es terapia
+            $subclasificacionDx = ($this->ServicioIngreso->EsTerapia == 1) ? 102
+                : ($diagnostico['IdSubClasificacionDx'] ?? null);
 
             AtencionProcedimiento::create([
                 'IdAtencion'    => $this->IdAtencion,
-                'IdProducto'    => $item->idItem,
-                'IdDiagnostico' => $item->idDiagnostico,
-                'CantidadSolicitada'=> $item->CantidadPedida,
-                'IdSubclasificacionDx' => $diagnostico->IdSubclasificacionDx,
+                'IdProducto'    => $item['IdProducto'],
+                'IdDiagnostico' => $item['IdDiagnostico'],
+                'CantidadSolicitada'=> $item['Cantidad'],
+                'IdSubclasificacionDx' => $subclasificacionDx, // Aplicado aquí
                 'CantidadEjecutada' => 0,
-                'Observacion'   => $item->observaciones,
-                'IdResponsable' => $medico->IdEmpleado,
+                'IdResponsable' => $this->MedicoIngreso->Empleado->IdEmpleado,
                 'FechaRegistro' => now(),
             ]);
 
             AdmisionProcedimiento::create([
                 'IdAtencion'    => $this->IdAtencion,
-                'IdProducto'    => $item->idItem,
-                'IdDiagnostico' => $item->idDiagnostico,
-                'CantidadSolicitada'=> $item->CantidadPedida,
+                'IdProducto'    => $item['IdProducto'],
+                'IdDiagnostico' => $item['IdDiagnostico'],
+                'CantidadSolicitada'=> $item['Cantidad'],
+                'Precio'=> $item['Precio'],
             ]);
         }
     }
 
-    public function saveProcedimientosAdmision($request){
+    public function saveAtencionVinculada($request){
 
-        $medico = Medico::find($request->IdMedicoIngreso);
+        if($this->ServicioIngreso->GeneraOrden){
 
-        if(empty($request->IdRecetaV) && $request->OrdenExterna){
+            // proteger si no vienen campos
+            $diagnosticosRequest = $request->Diagnosticos ?? [];
+            $procedimientosRequest = $request->Procedimientos ?? [];
 
-            // Diagnosticos que solo estan en los procedimientos
-            $idDiagnosticos = array_column($request->Procedimientos, 'IdDiagnostico');
-            $idDiagnosticos = array_unique($idDiagnosticos);
+            // Si es terapia: tomar TODOS los diagnósticos enviados.
+            // Si NO es terapia: tomar solo los IdDiagnostico que aparecen en los procedimientos.
+            if ($this->ServicioIngreso->EsTerapia == 1) {
+                $idDiagnosticos = array_column($diagnosticosRequest, 'IdDiagnostico');
+                $idDiagnosticos = array_unique(array_filter($idDiagnosticos));
+                $diagnosticosFiltrados = $diagnosticosRequest;
+            } else {
+                $idDiagnosticos = array_column($procedimientosRequest, 'IdDiagnostico');
+                $idDiagnosticos = array_unique(array_filter($idDiagnosticos));
 
-            $diagnosticosFiltrados = array_filter($request->Diagnosticos, function($diagnostico) use ($idDiagnosticos) {
-                return in_array($diagnostico['IdDiagnostico'], $idDiagnosticos);
-            });
-
-            foreach ($diagnosticosFiltrados as $diagnostico) {
-                AtencionDiagnostico::create([
-                    'IdAtencion'        =>$this->IdAtencion,
-                    'IdClasificacionDx' => $diagnostico['IdClasificacionDx'],
-                    'IdDiagnostico'     => $diagnostico['IdDiagnostico'],
-                    'IdSubclasificacionDx'=> $diagnostico['IdSubClasificacionDx'],
-                ]);
-
-                $subClasificacionDx = SubClasificacionDx::find($diagnostico['IdSubClasificacionDx']);
-
-                AdmisionDiagnostico::create([
-                    'IdAtencion'        => $this->IdAtencion,
-                    'IdClasificacionDx' => $diagnostico['IdClasificacionDx'],
-                    'IdDiagnostico'     => $diagnostico['IdDiagnostico'],
-                    'IdSubclasificacionDx'=> $diagnostico['IdSubClasificacionDx'],
-                    'Tipo'              => $subClasificacionDx->Codigo
-                ]);
-            }
-
-            // Registro procedimientos
-            $diagnosticos = collect($diagnosticosFiltrados);
-            foreach ($request->Procedimientos as $procedimiento) {
-                
-                $idDiagnostico =  $procedimiento['IdDiagnostico'];
-                $diagnostico = $diagnosticos->first(function($diagnostico) use ($idDiagnostico) {
-                    return $diagnostico['IdDiagnostico'] == $idDiagnostico;
+                $diagnosticosFiltrados = array_filter($diagnosticosRequest, function ($diagnostico) use ($idDiagnosticos) {
+                    return in_array($diagnostico['IdDiagnostico'], $idDiagnosticos);
                 });
-
-                AtencionProcedimiento::create([
-                    'IdAtencion'    => $this->IdAtencion,
-                    'IdProducto'    => $procedimiento['IdProducto'],
-                    'IdDiagnostico' => $idDiagnostico, //$procedimiento['IdDiagnostico'],
-                    'CantidadSolicitada'=> $procedimiento['Cantidad'],
-                    'CantidadEjecutada' => 0,
-                    'IdSubclasificacionDx' => $diagnostico['IdSubClasificacionDx'],
-                    'IdResponsable' => $medico->IdEmpleado,
-                    'FechaRegistro' => now(),
-                ]);
-
-                AdmisionProcedimiento::create([
-                    'IdAtencion'    => $this->IdAtencion,
-                    'IdProducto'    => $procedimiento['IdProducto'],
-                    'IdDiagnostico' => $procedimiento['IdDiagnostico'],
-                    'CantidadSolicitada'=> $procedimiento['Cantidad'],
-                ]);
             }
 
-            $this->Cita->IdEmpleadoPrueba = $request->IdEmpleadoPrueba;
-            $this->Cita->EsPrograma = $request->EsPrograma;
-            $this->Cita->save();
+            $receta = null;
 
-            $this->OrdenExterna = true;
+            if($request->IdRecetaV && $this->ServicioIngreso->EsTerapia != 1){
+                $receta = Receta::find($request->IdRecetaV);
+                $atencion = Atencion::firstWhere('IdCuentaAtencion',$receta->idCuentaAtencion);
+
+                $this->IdAtencionV  = $atencion->IdAtencion;
+                $this->IdRecetaV    = $request->IdRecetaV;
+
+
+                // receta a estado despachado
+                $receta->idEstado = Receta::ESTADO_DESPACHO;
+                $receta->save();
+            }
+            if($request->IdRecetaV && $this->ServicioIngreso->EsTerapia == 1){
+                $receta = OrdenTerapia::find($request->IdRecetaV);
+                $atencion = Atencion::firstWhere('IdCuentaAtencion',$receta->IdAtencion);
+
+                $this->IdAtencionV  = $atencion->IdAtencion;
+
+                // $receta->save();
+            }
+
+            $diagnosticos = collect($diagnosticosFiltrados);
+
+            $this->saveDiagnosticos($diagnosticos, $receta);
+            $this->saveProcedimientos($request->Procedimientos, $diagnosticos);
+
+            if($this->ServicioIngreso->SincronizaLab == '1'){
+                $this->Cita->IdEmpleadoPrueba = $request->IdEmpleadoPrueba;
+                $this->Cita->EsPrograma = $request->EsPrograma;
+                $this->Cita->save();
+            }
+            
+            $this->OrdenExterna = $request->OrdenExterna;
             $this->save();
 
+
+
         }
     }
 
+    public function getRecetaAtencionVinculada($request)
+    {
+        $servicioIngreso = Servicio::find($request->IdServicioIngreso);
+        $esTerapia = $servicioIngreso && (bool)$servicioIngreso->EsTerapia;
 
+        if ($esTerapia) {
+            return $this->getTerapiaVinculada($request);
+        }
+        
+        return $this->getRecetaNormalVinculada($request);
+    }
 
+    private function getRecetaNormalVinculada($request)
+    {
+        $receta = Receta::find($request->IdRecetaV);
+        $atencion = Atencion::firstWhere('IdCuentaAtencion', $receta->idCuentaAtencion);
+        
+        if ($atencion->idFuenteFinanciamiento == 1) {
+            return $this->recetaParticular($request, $atencion);
+        }
+        
+        $codigosPrestacion = $atencion->servicioIngreso->codigosPrestacionales
+            ->pluck('FuaCodigoPrestacion')
+            ->toArray();
+        
+        $aplicaRC24 = count(array_intersect($codigosPrestacion, ['056', '906', '908'])) > 0;
+        $data = [];
 
+        if ($aplicaRC24) {
+            $detalle = RecetaDetalle::where('idReceta', $request->IdRecetaV)
+                ->whereHas('producto', function($q) {
+                    $q->whereNotIn('Codigo', Rc24::pluck('CodigoCpms')->toArray());
+                });
 
+            $data['Procedimientos'] = $detalle->get()->map(function($item) {
+                return [
+                    'IdProducto' => $item->idItem,
+                    'IdDiagnostico' => $item->idDiagnostico,
+                    'Cantidad' => $item->CantidadPedida,
+                    'Nombre' => $item->producto->Codigo.' '.$item->producto->Nombre,
+                    'Precio' => $item->Precio,
+                ];
+            });
 
+            $diagnosticos = AtencionDiagnostico::where('IdAtencion', $atencion->IdAtencion)
+                ->whereIn('IdDiagnostico', $detalle->distinct()->pluck('idDiagnostico')->toArray())
+                ->get();
 
+            $data['Diagnosticos'] = $diagnosticos->map(function($item) {
+                $subClasificacionDx = $item->subClasificacionDx;
+                
+                if (trim($item->subClasificacionDx->Codigo) == 'D') {
+                    $subClasificacion = SubclasificacionDiagnostico::where('IdClasificacionDx', $item->IdClasificacionDx)
+                        ->where('Codigo', 'R')
+                        ->first();
+                    if ($subClasificacion) {
+                        $subClasificacionDx = $subClasificacion;
+                    }
+                }
+                
+                return [
+                    'IdDiagnostico' => $item->IdDiagnostico,
+                    'IdSubClasificacionDx' => $subClasificacionDx->IdSubclasificacionDx,
+                    'Nombre' => $item->diagnostico->Codigo.' '.$item->diagnostico->Descripcion
+                ];
+            });
+        }
+        
+        return $data;
+    }
 
+    private function getTerapiaVinculada($request)
+    {
+        $ordenTerapia = OrdenTerapia::with([
+                'procedimientos',
+                'atencion.servicioIngreso.codigosPrestacionales',
+                'atencion.atencionDiagnosticos.subClasificacionDx',
+                'atencion.atencionDiagnosticos.diagnostico',
+                'atencion.procedimientos' // AÑADIR ESTA RELACIÓN CRUCIAL
+            ])->find($request->IdRecetaV);
 
-    public function deleteRecetaVinculada(){
-        if($this->IdRecetaV){
+        if (!$ordenTerapia) {
+            return [];
+        }
+
+        $atencion = $ordenTerapia->atencion;
+
+        // Obtener procedimientos de la atención indexados por IdProducto
+        $procedimientosAtencion = $atencion->procedimientos->keyBy('IdProducto');
+
+        if ($atencion->idFuenteFinanciamiento == 1) {
+            return $this->terapiaParticular($ordenTerapia, $atencion, $procedimientosAtencion);
+        }
+
+        $codigosPrestacion = $atencion->servicioIngreso->codigosPrestacionales
+            ->pluck('FuaCodigoPrestacion')
+            ->toArray();
+        
+        $aplicaRC24 = count(array_intersect($codigosPrestacion, ['056', '906', '908'])) > 0;
+        $data = [];
+
+        if ($aplicaRC24) {
+            $codigosRc24 = Rc24::pluck('CodigoCpms')->toArray();
+            $idsProductosFiltrados = FactCatalogoServicio::whereNotIn('Codigo', $codigosRc24)
+                ->pluck('IdProducto')
+                ->toArray();
+
+            $procedimientosFiltrados = $ordenTerapia->procedimientos
+                ->filter(function ($proc) use ($idsProductosFiltrados) {
+                    return in_array($proc->pivot->IdProducto, $idsProductosFiltrados);
+                });
+
+            $data['Procedimientos'] = $procedimientosFiltrados->map(function ($proc) use ($procedimientosAtencion) {
+                $primerDiagnostico = $procedimientosAtencion->pluck('IdProducto', 'IdDiagnostico')->keys()->first();
+                
+                return [
+                    'IdProducto' => $proc->pivot->IdProducto,
+                    'IdDiagnostico' => $primerDiagnostico ?? null,
+                    'Cantidad' => 1,
+                    'Nombre' => $proc->Codigo.' '.$proc->Descripcion,
+                    'Precio' => $proc->pivot->Precio,
+                ];
+            });
+
+            $data['Diagnosticos'] = $atencion->atencionDiagnosticos->map(function ($item) {
+                $subClasificacionDx = $item->subClasificacionDx;
+                
+                if (trim($item->subClasificacionDx->Codigo) == 'D' || trim($item->subClasificacionDx->Codigo) == 'P') {
+                    $subClasificacion = SubclasificacionDiagnostico::where('IdClasificacionDx', $item->IdClasificacionDx)
+                        ->where('Codigo', 'R')
+                        ->first();
+                    if ($subClasificacion) {
+                        $subClasificacionDx = $subClasificacion;
+                    }
+                }
+                
+                return [
+                    'IdDiagnostico' => $item->IdDiagnostico,
+                    'IdSubClasificacionDx' => $subClasificacionDx->IdSubclasificacionDx,
+                    'Nombre' => $item->diagnostico->Codigo.' '.$item->diagnostico->Descripcion
+                ];
+            });
+        }
+        
+        return $data;
+    }
+
+    private function terapiaParticular($ordenTerapia, $atencion, $procedimientosAtencion)
+    {   
+        // dd($procedimientosAtencion);
+        return [
+            
+            'Procedimientos' => $ordenTerapia->procedimientos->map(function ($proc) use ($procedimientosAtencion) {
+                $primerDiagnostico = $procedimientosAtencion->pluck('IdProducto', 'IdDiagnostico')->keys()->first();
+
+                return [
+                    'IdProducto' => $proc->pivot->IdProducto,
+                    'IdDiagnostico' => $primerDiagnostico ?? null,
+                    'Cantidad' => 1,
+                    'Nombre' => $proc->Codigo.' '.$proc->Descripcion,
+                    'Precio' => $proc->pivot->Precio,
+                ];
+            }),
+            'Diagnosticos' => $atencion->atencionDiagnosticos->map(function ($item) {
+                $subClasificacionDx = $item->subClasificacionDx;
+                
+                if (trim($item->subClasificacionDx->Codigo) == 'D' || trim($item->subClasificacionDx->Codigo) == 'P') {
+                    $subClasificacion = SubclasificacionDiagnostico::where('IdClasificacionDx', $item->IdClasificacionDx)
+                        ->where('Codigo', 'R')
+                        ->first();
+                    if ($subClasificacion) {
+                        $subClasificacionDx = $subClasificacion;
+                    }
+                }
+                
+                return [
+                    'IdDiagnostico' => $item->IdDiagnostico,
+                    'IdSubClasificacionDx' => $subClasificacionDx->IdSubclasificacionDx,
+                    'Nombre' => $item->diagnostico->Codigo.' '.$item->diagnostico->Descripcion
+                ];
+            })
+        ];
+    }
+    // Función auxiliar para fuente de financiamiento 1
+    private function recetaParticular($request, $atencion)
+    {
+        $data = [];
+        
+        // Obtener TODOS los productos sin filtros
+        $detalle = RecetaDetalle::where('idReceta', $request->IdRecetaV)->get();
+
+        $data['Procedimientos'] = $detalle->map(function($item) {
+            return [
+                'IdProducto' => $item->idItem,
+                'IdDiagnostico' => $item->idDiagnostico,
+                'Cantidad' => $item->CantidadPedida,
+                'Nombre' => $item->Producto->Codigo.' '.$item->Producto->Nombre,
+                'Precio' => $item->Precio,
+            ];
+        });
+
+        // Obtener todos los diagnosticos vinculados
+        $diagnosticos = AtencionDiagnostico::where('IdAtencion', $atencion->IdAtencion)
+            ->whereIn('IdDiagnostico', $detalle->pluck('idDiagnostico')->unique()->toArray())
+            ->get();
+
+        $data['Diagnosticos'] = $diagnosticos->map(function($item) {
+            $subClasificacionDx = $item->subClasificacionDx;
+            
+            // Si DX es Definitivo pasa a Repetitivo
+            if (trim($item->subClasificacionDx->Codigo) == 'D') {
+                $subClasificacion = SubclasificacionDiagnostico::where('IdClasificacionDx', $item->IdClasificacionDx)
+                    ->where('Codigo', 'R')
+                    ->first();
+                if ($subClasificacion) {
+                    $subClasificacionDx = $subClasificacion;
+                }
+            }
+            
+            return [
+                'IdDiagnostico' => $item->IdDiagnostico,
+                'IdSubClasificacionDx' => $subClasificacionDx->IdSubclasificacionDx,
+                'Nombre' => $item->Diagnostico->Codigo.' '.$item->Diagnostico->Descripcion
+            ];
+        });
+
+        return $data;
+    }
+    public function deleteAtencionVinculada(){
+
+        if($this->IdRecetaV || $this->OrdenExterna || $this->IdOrdenTerapia){
             $this->procedimientos()->delete();
             $this->admisionProcedimientos()->delete();
             $this->atencionDiagnosticos()->delete();
             $this->admisionDiagnosticos()->delete();
-            Receta::find($this->IdRecetaV)->update(['idEstado'=>1]);
+            if($this->IdRecetaV) Receta::find($this->IdRecetaV)->update(['idEstado'=>1]);
         }
        
-    }
-
-    public function deleteOrdenExterna(){
-        if($this->OrdenExterna){ // si tiene orden externa
-            $this->procedimientos()->delete();
-            $this->admisionProcedimientos()->delete();
-            $this->atencionDiagnosticos()->delete();
-            $this->admisionDiagnosticos()->delete();
-        }
     }
 
     public function citarRefcon($request){

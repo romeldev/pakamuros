@@ -30,4 +30,10 @@ export default [
         name: "lab.reporte.produccion_area",
         component: require('./views/reports/ProduccionArea.vue').default,
     },
+    //Examenes
+     {
+        path: "/spa/laboratorio/reportes/examenes",
+        name: "laboratorio.reportes.examenes",
+        component: require('@moduleLab/views/reports/ExamenesList.vue').default,
+    },
 ];

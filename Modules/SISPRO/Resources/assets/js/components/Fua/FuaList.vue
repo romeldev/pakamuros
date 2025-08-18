@@ -58,7 +58,7 @@
                     ></v-autocomplete>
                 </v-col>
                 <!-- Estado -->
-                <v-col cols="12" sm="6" md="3" lg="2">
+                <v-col cols="12" sm="6" md="3">
                     <v-autocomplete dense outlined multiple
                         :items="meta.fuaEstados"
                         label="Estado"
@@ -98,7 +98,7 @@
 
                 <!-- Envio (estado) -->
                 <v-col cols="12" sm="6" md="3">
-                    <v-select dense outlined clearable
+                    <v-autocomplete dense outlined clearable
                         :items="estadosEnvio"
                         label="Envío"
                         v-model="form.EstadoEnvio"
@@ -106,7 +106,7 @@
                         :error="form.errors.has('EstadoEnvio')"
                         :error-messages="form.errors.get('EstadoEnvio')"
                         @keyup.enter="getData()"
-                    ></v-select>
+                    ></v-autocomplete>
                 </v-col>
                 
                 <!-- FormatoManual -->

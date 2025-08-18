@@ -20,6 +20,7 @@ class AdmisionProcedimiento extends ModelBase {
         'IdProducto',
         'IdDiagnostico',
         'CantidadSolicitada',
+        'Precio'
     ];
 
     protected $casts = [
@@ -27,6 +28,7 @@ class AdmisionProcedimiento extends ModelBase {
         'IdProducto' => 'integer',
         'IdDiagnostico' => 'integer',
         'CantidadSolicitada' => 'integer',
+        'Precio' => 'float',
     ];
 
     public function atencion()

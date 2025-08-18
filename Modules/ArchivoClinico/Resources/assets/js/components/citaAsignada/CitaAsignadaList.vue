@@ -1,81 +1,78 @@
 <template>
     <v-card elevation="0">
         <v-card-subtitle>
-            <CDataFilter iconTag="mdi-text-box-check-outline" textTag="Citas Asignadas"
+            <CDataFilter iconTag="mdi-clipboard-text-clock" textTag="CITAS ASIGNADAS"
                 @click:search="$refs.dataTable.getRecords()" filter crud>
                 <template #crud>
                     <v-col cols="auto">
                         <v-spacer></v-spacer>
-                        <v-btn color="success" small outlined @click="$emit('click:crud')" :loading="form.busy">
-                            <v-icon left>mdi-plus</v-icon>
-                            REGENERAR CITAS
+                        <v-btn color="success" small @click="$emit('click:crud')" :loading="form.busy">
+                            <v-icon small>mdi-plus</v-icon>&nbsp;REGENERAR CITAS
                         </v-btn>
-                        <v-btn v-if="!haveGestion" color="primary" small outlined @click="abrir_gestion"
+                        <v-btn v-if="!haveGestion" color="primary" small @click="abrir_gestion"
                             :loading="form.busy">
-                            <v-icon left>mdi-plus</v-icon>
-                            APERTURAR GESTIÓN
+                            <v-icon small>mdi-plus</v-icon>&nbsp;APERTURAR GESTIÓN
                         </v-btn>
-                        <v-btn v-else color="error" small outlined @click="cerrar_gestion" :loading="form.busy">
-                            <v-icon left>mdi-minus</v-icon>
-                            CERRAR GESTIÓN
+                        <v-btn v-else color="error" small @click="cerrar_gestion" :loading="form.busy">
+                            <v-icon small>mdi-minus</v-icon>&nbsp;CERRAR GESTIÓN
                         </v-btn>
                     </v-col>
                 </template>
                 <template #body.append>
-                    <v-row>
-                        <div class="col-md-2 col-lg-2">
+                    <!-- <v-row dense> -->
+                        <v-col cols="12" sm="6" md="3">
                             <PacienteField v-model="form.hc" @keydown:enter="getData()" @change="getData()" clearable>
                             </PacienteField>
-                        </div>
-                        <div class="col-md-2 col-lg-2">
+                        </v-col>
+                        <v-col cols="12" sm="6" md="3">
                             <v-select dense hide-details="auto" clearable label="Estado" v-model="form.estado_id" outlined
                                 :items="meta['estados']">
                             </v-select>
-                        </div>
-                        <div class="col-md-2 col-lg-2">
+                        </v-col>
+                        <v-col cols="12" sm="6" md="3">
                             <v-autocomplete dense hide-details="auto" clearable label="Servicio" v-model="form.servicio_id"
                                 outlined :items="servicios">
                             </v-autocomplete>
-                        </div>
-                        <div class="col-md-2 col-lg-2">
+                        </v-col>
+                        <v-col cols="12" sm="6" md="3">
                             <v-select dense hide-details="auto" clearable label="Archivador" v-model="form.empleado_id"
                                 outlined :items="meta['archiveros']">
                             </v-select>
-                        </div>
-                        <v-col cols="12" md="4">
-                            <v-select :items="meta['digitos']" dense hide-details="auto" label="Digitos"
+                        </v-col>
+                        <v-col cols="12" sm="6" md="3">
+                            <v-autocomplete :items="meta['digitos']" dense hide-details="auto" label="Dígitos"
                                 v-model="form.digitos_id" clearable outlined multiple>
                                 <template #selection="{ item }">
-                                    <v-chip v-if="item !== null" :style="`background-color:${item.color}`" small>
-                                        <div style="background-color:white; border-radius: 10px;">
+                                    <v-chip v-if="item !== null" small dark :color="item.color">
+                                        <!-- <div style=" border-radius: 10px;"> -->
                                             <strong class="px-1">{{ item.text }}</strong>
-                                        </div>
+                                        <!-- </div> -->
                                     </v-chip>
                                 </template>
                                 <template #item="{ item }">
                                     <v-list-item-content>
-                                        <v-list-item-title :style="`background-color:${item.color}`">
-                                            <input type="checkbox" :value="item.value" v-model="form.digitos_id"
-                                                style="height: 1rem!important; width: 1rem!important;">
-                                            <v-chip small>
+                                        <v-list-item-title>
+                                            <input type="checkbox" class="mt-2" :value="item.value" v-model="form.digitos_id"
+                                                style="height: 1.2rem!important; width: 1.2rem!important;">
+                                            <v-chip class="mt-n3" small dark :color="item.color">
                                                 <strong>{{ item.text }}</strong>
                                             </v-chip>
                                         </v-list-item-title>
                                     </v-list-item-content>
                                 </template>
-                            </v-select>
+                            </v-autocomplete>
                         </v-col>
-                        <div class="col-md-2 col-lg-2">
+                        <v-col cols="12" sm="6" md="3">
                             <v-text-field dense hide-details="auto" clearable type="date" label="Fecha Cita"
                                 v-model="form.fecha_cita" outlined>
                             </v-text-field>
-                        </div>
-                        <div class="col-md-2 col-lg-2">
+                        </v-col>
+                        <v-col cols="12" sm="6" md="3">
                             <v-select dense hide-details="auto" clearable label="Turno" v-model="form.turno" outlined
                                 :items="meta['turnos']">
                             </v-select>
-                        </div>
-                    </v-row>
+                        </v-col>
+                    <!-- </v-row> -->
                 </template>
             </CDataFilter>
         </v-card-subtitle>
@@ -107,22 +104,17 @@
                     <v-chip x-small :color="item.estado_color">{{ item.estado_busqueda }}</v-chip>
                 </template>
                 <template #actions="{ item }">
-                    <v-menu bottom offset-y v-if="haveGestion">
+                    <v-menu bottom offset-y >
                         <template v-slot:activator="{ on, attrs }">
-                            <v-btn class="ma-0" v-bind="attrs" v-on="on" color="primary" x-small :loading="form.busy">
-                                ACCIONES
-                                <v-icon right>
-                                    mdi-arrow-down-drop-circle-outline
-                                </v-icon></v-btn>
+                            <v-btn icon small v-bind="attrs" v-on="on" :loading="form.busy">
+                                <v-icon small>mdi-cog</v-icon></v-btn>
                         </template>
                         <v-list dense>
                             <template v-for="(row, index) in meta['estados']">
                                 <v-list-item @click="update(item, row.value)" :key="index"
                                     v-if="item.estado_busqueda_id !== row.value">
-                                    <v-list-item-title>
-                                        <v-icon left x-small :color="row.color"> mdi-alert-decagram </v-icon>
-                                        {{ row.text }}
-                                    </v-list-item-title>
+                                    <v-icon small left :color="row.color"> mdi-alert-decagram </v-icon>
+                                    <v-list-item-title :class="`text-${row.color}`">{{ row.text }}</v-list-item-title>
                                 </v-list-item>
                             </template>
                         </v-list>
@@ -160,18 +152,18 @@ export default {
             turno: null,
         }),
         headers: [
-            { text: 'Ubicación', value: 'ubicacion', 'sortable': true },
-            { text: 'N° Cuenta', value: 'atencion_cuenta_id', 'sortable': true },
-            { text: 'N° Archivo', value: 'hc', 'sortable': true },
-            { text: 'Dígito', value: 'digito_hc', 'sortable': true },
+            { text: 'Ubicación', value: 'ubicacion', 'sortable': true, align: 'center' },
+            { text: 'N° Cuenta', value: 'atencion_cuenta_id', 'sortable': true, align: 'center' },
+            { text: 'N° Archivo', value: 'hc', 'sortable': true, align: 'center' },
+            { text: 'Dígito', value: 'digito_hc', 'sortable': true, align: 'center' },
             { text: 'Servicio', value: 'servicio', 'sortable': true },
             { text: 'Paciente', value: 'paciente', 'sortable': true },
-            { text: 'Archivador', value: 'empleado', 'sortable': true },
-            { text: 'Fecha Cita', value: 'fecha_cita', 'sortable': true },
-            { text: 'Obs.', value: 'motivoHcNoUbicada', 'sortable': true },
-            { text: 'Estado', value: 'estado_busqueda', 'sortable': true },
-            { text: 'Fecha Actualización', value: 'updated_at' },
-            { text: 'Acciones', value: 'actions', sortable: false },
+            { text: 'Archivador', value: 'empleado', 'sortable': true, align: 'center' },
+            { text: 'Fecha Cita', value: 'fecha_cita', 'sortable': true, align: 'center' },
+            // { text: 'Obs.', value: 'motivoHcNoUbicada', 'sortable': true },
+            { text: 'Estado', value: 'estado_busqueda', 'sortable': true, align: 'center' },
+            { text: 'Fecha Actualización', value: 'updated_at', align: 'center' },
+            { text: 'Acciones', value: 'actions', sortable: false, align: 'center' },
         ],
     }),
     computed: {

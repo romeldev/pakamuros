@@ -1,43 +1,44 @@
 <template>
-    <v-card-text>
-        <v-row justify="center">
+    <v-card-text class="pt-0 mt-0">
+        <v-row justify="center" dense>
             <v-col class="text-center">
                 Exámenes disponibles
-                <v-icon>mdi-arrow-right-bold-outline</v-icon> Exámenes seleccionados
+                <v-icon>mdi-arrow-right</v-icon>Exámenes seleccionados
             </v-col>
         </v-row>
-        <v-row>
-            <v-col cols="12" sm="6">
+        <v-row dense>
+            <v-col cols="12" sm="12" md="6">
                 <v-card>
                     <v-card-title>
-                        <v-btn v-show="items.length > 0" @click="addAll"
-                            color="primary"><v-col><v-row>Agregar</v-row><v-row>todos</v-row></v-col></v-btn>
+                        <v-btn v-show="items.length > 0" @click="addAll" hide-details dense
+                            color="primary">Agregar todos
+                        </v-btn>
                         <v-spacer></v-spacer>
-                        <v-text-field v-model="searchItems" append-icon="mdi-magnify" label="Buscar" single-line
+                        <v-text-field style="width: 180px" clearable v-model="searchItems" outlined dense append-icon="mdi-magnify" label="Buscar"
                             hide-details></v-text-field>
                     </v-card-title>
-                    <v-data-table :headers="headers" :items="items" :search="searchItems">
+                    <v-data-table :headers="headers" :items="items" :search="searchItems" dense disable-sort>
                         <template v-slot:item.actions="{ item }">
-                            <v-btn color="primary" fab x-small dark @click="add(item)">
-                                <v-icon>mdi-plus</v-icon>
+                            <v-btn style="width: 24px; height: 24px;" fab dark color="primary" @click="add(item)">
+                                <v-icon small>mdi-plus</v-icon>
                             </v-btn>
                         </template>
                     </v-data-table>
                 </v-card>
             </v-col>
-            <v-col cols="12" sm="6">
+            <v-col cols="12" sm="12" md="6">
                 <v-card>
                     <v-card-title>
-                        <v-btn v-show="itemsSelected.length > 0" @click="removeAll"
-                            color="error"><v-col><v-row>Remover</v-row><v-row>todos</v-row></v-col></v-btn>
+                        <v-btn v-show="itemsSelected.length > 0" @click="removeAll" hide-details dense
+                            color="error">Remover todos</v-btn>
                         <v-spacer></v-spacer>
-                        <v-text-field v-model="searchItemsSelected" append-icon="mdi-magnify" label="Buscar" single-line
+                        <v-text-field style="width: 180px" clearable v-model="searchItemsSelected" append-icon="mdi-magnify" label="Buscar" outlined dense
                             hide-details></v-text-field>
                     </v-card-title>
-                    <v-data-table :headers="headers" :items="rawItemsSelected" :search="searchItemsSelected">
+                    <v-data-table :headers="headers" :items="rawItemsSelected" :search="searchItemsSelected" dense disable-sort>
                         <template v-slot:item.actions="{ item }">
-                            <v-btn color="error" fab x-small dark @click="remove(item)">
-                                <v-icon>mdi-minus</v-icon>
+                            <v-btn style="width: 24px; height: 24px;" fab dark color="error" @click="remove(item)">
+                                <v-icon small>mdi-minus</v-icon>
                             </v-btn>
                         </template>
                     </v-data-table>
@@ -93,9 +94,9 @@ export default {
     created() {
         this.fetchExamenes();
         this.headers = [
-            { text: "CPT", value: "codigo", width: "5rem" },
+            { text: "CPT", value: "codigo", width: "5rem", align: 'center' },
             { text: "Descripción", value: "Descripcion" },
-            { text: "", value: "actions", width: "3rem" },
+            { text: "Acciones", value: "actions", width: "3rem", align: 'center' },
         ];
     },
     methods: {

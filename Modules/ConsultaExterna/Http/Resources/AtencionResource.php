@@ -32,7 +32,7 @@ class AtencionResource extends JsonResource
 
             'TipoNumeracion' => $this->Paciente->TipoNumeracion->Descripcion,
             'Plan' => $this->FuenteFinanciamiento->Descripcion,
-
+            'IdFuenteFinanciamiento' => $this->idFuenteFinanciamiento,
             'IdEstado' => $this->idEstadoAtencion,
             'Estado' => $this->Estado->Descripcion,
             'EstadoColor' => $this->Estado->Color,
@@ -68,7 +68,16 @@ class AtencionResource extends JsonResource
             'EsRecibidoRefcon' => isset($this->DatosAdicionales->RecibirPacienteRefcon->IdRecibirReferenciaPaciente),
             'GeneraCitaRefcon' => $this->ServicioIngreso->GeneraCitaRefcon,
             'EstadoHis' =>  $this->HisAtencion->Estado,
-           
+            
+            'Procedimientos' => $this->procedimientos->map(function ($proc) {
+                return [
+                    'IdAtencionProcedimiento' => $proc->IdAtencionProcedimiento,
+                    'Descripcion' => $proc->producto->Nombre ?? null,
+                    'Codigo' => $proc->producto->Codigo ?? null,
+                    'IdProducto' => $proc->IdProducto ?? null,
+                    'IdAtencion' => $proc->IdAtencion ?? null,
+                ];
+            }),
         ];
     }
 }

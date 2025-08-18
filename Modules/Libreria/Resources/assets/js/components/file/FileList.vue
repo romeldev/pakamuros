@@ -53,11 +53,12 @@
                 <template #actions="{ item }">
                     <CDataActionsDial :hiddeDelete="item.Enviado" @click="$emit('click:crud', $event, item)"
                         :permissions="permissions">
-                        <template #body.prepend>
-                            <v-btn v-if="$can(permissions, 'C')" fab x-small color="warning" title="OFICIO"
+                        <template #body.append>
+                            <v-list-item v-if="$can(permissions, 'C')" title="Oficio"
                                 @click="verReporte(item)">
-                                <v-icon>mdi-file-document </v-icon>
-                            </v-btn>
+                                <v-icon small left class="warning--text">mdi-file-document</v-icon>
+                                <v-list-item-title class="warning--text">Oficio</v-list-item-title>
+                            </v-list-item>
                         </template>
                     </CDataActionsDial>
                 </template>

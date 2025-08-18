@@ -29,11 +29,14 @@
                             <v-col cols="12">
                                 <b>Profesional de la Salud:</b> {{ form.Medico }} <br>
                             </v-col>
-                            <v-col cols="12" sm="6">
+                            <v-col cols="12" sm="12">
                                 <b>Frecuencia:</b> {{ form.Frecuencia }} <br>
                             </v-col>
-                            <v-col cols="12" sm="6">
-                                <b>Progreso:</b> {{ form.Sesiones.length }}/{{ form.Cantidad}} <br>
+                            <v-col cols="6" sm="6">
+                                <b>Ejecutadas:</b> <v-chip x-small rounded color="success">{{ form.Ejecutadas}}</v-chip> <br>
+                            </v-col>
+                            <v-col cols="6" sm="6">
+                                <b>Canceladas:</b> <v-chip x-small rounded color="error">{{ form.Canceladas}}</v-chip> <br>
                             </v-col>
 
                             <v-col cols="12">
@@ -108,14 +111,15 @@
 
                             <v-col cols="12" sm="12" md="12">
                                 <Sesiones
-                                    ref="Sesiones"
+                                    ref="Sesiones" :loading="loading"
                                     :IdOrdenTerapia="form.IdOrdenTerapia"
                                     :items="form.Sesiones"
+                                    :IdAtencion="IdAtencion"
                                     :Paciente="form.Info?.Paciente || {}"
-                                    :loadedOrder="loadedOrder"
                                     :estados="meta.sesionEstados"
                                 />
                             </v-col>
+                                    <!-- :loadedOrder="loadedOrder" -->
                         </v-row>
                     </v-col>
                 </v-row>
@@ -143,6 +147,8 @@ export default {
     },
     props: {
         readMode: { type: Boolean, default: false },
+        action: { type: String },
+        IdAtencion: { type: Number },
     },
     components: {
         Sesiones,
@@ -176,6 +182,8 @@ export default {
                 Medico: null,
                 Indicaciones: null,
                 Frecuencia: null,
+                Ejecutadas: null,
+                Canceladas: null,
 
                 Evolucion: null,
                 Observacion: null,
@@ -195,6 +203,8 @@ export default {
             loadingMeta: false,
 
             loadedOrder: false,
+
+            initialSesionesCount: 0,  // aquí guardamos la cantidad inicial
         }
     },
 
@@ -205,7 +215,7 @@ export default {
         },
 
         handleUpdateSesiones(data) {
-            // console.log('handleUpdateSesiones', data)
+            console.log('handleUpdateSesiones', data)
             this.$emit('submited', { action: 'edit', item: this.form.data()})
         },
 
@@ -213,14 +223,21 @@ export default {
             this.form.clear()
             this.form.reset()
             this.dialog = true
-
+            console.log(this.action)
             if(!this.loadedMeta) this.getMeta()
 
             await this.getOrden(item.IdOrdenTerapia)
-
+            this.initialSesionesCount = this.form.Sesiones.length
         },
 
         close(){
+            const currentCount = this.form.Sesiones.length
+
+            if (currentCount !== this.initialSesionesCount) {
+                // 👈 solo emite si cambió el número de sesiones
+                this.$emit('closed', { changed: true })
+            }
+
             this.form.clear()
             this.form.reset()
             this.item = null

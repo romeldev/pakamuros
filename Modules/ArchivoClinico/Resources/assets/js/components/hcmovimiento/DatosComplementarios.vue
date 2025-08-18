@@ -1,39 +1,45 @@
 <template>
-    <v-container class="mt-3">
-        <v-row justify="space-between" >
-            <v-col  cols="12" md="4" >
-                <v-text-field dense outlined placeholder="Responsable de Salida"
+<div>
+        <v-row dense class="mt-4 mr-0">
+            <v-col  cols="12" sm="12" md="4" >
+                <v-text-field dense outlined
                     v-model="empleadoArchivo"
-                    readonly
+                    readonly hide-details="auto"
                     label="Responsable de Salida"
                 ></v-text-field>
             </v-col>
-            <v-col  cols="12" md="4" >
+            <v-col  cols="12" sm="6" md="4" >
                 <BuscadorEmpleados @selected="selected"
                     label="Responsable de Transporte"
-                    opcional="T"
+                    opcional="T" hide-details="auto"
                     :empleado="empleadosTransporte"
+                    :readonly="readonly"
+                    :clearable="clearable"
                     :error="form.errors.has('IdEmpleadoTransporte')"
                     :errorMessages="form.errors.get('IdEmpleadoTransporte')"
                 />
             </v-col>
-            <v-col  cols="12" md="4" >
+            <v-col  cols="12" sm="6" md="4" >
                 <BuscadorEmpleados @selected="selected"
                     label="Responsable de Recepción"
-                    opcional="R"
+                    opcional="R" hide-details="auto"
                     :empleado="empleadosRecepcion"
+                    :readonly="readonly"
+                    :clearable="clearable"
                     :error="form.errors.has('IdEmpleadoRecepcion')"
                     :errorMessages="form.errors.get('IdEmpleadoRecepcion')" 
                 />
             </v-col>
-            <v-col  cols="12" md="6" class="pt-0">
-                <v-text-field
+            <v-col  cols="12" md="12">
+                <v-text-field outlined dense hide-details="auto"
                     v-model="form.Observacion"
                     label="Oservación"
+                    :readonly="readonly"
+                    :clearable="clearable"
                 ></v-text-field>
             </v-col>
         </v-row>
-    </v-container>
+        </div>
 </template>
 
 <script>
@@ -62,7 +68,12 @@ export default {
     },
 
     computed:{
-
+        readonly() {
+            return ['delete', 'show'].includes(this.action)
+        },
+        clearable() {
+            return ['create', 'edit'].includes(this.action)
+        },
     },
 
     methods: {

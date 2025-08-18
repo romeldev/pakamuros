@@ -112,7 +112,7 @@
                 <v-select
                   v-model="form.fact_doc_id"
                   :items="documentosPaciente"
-                  label="Documento"
+                  label="Tipo Documento"
                   hide-details
                   outlined
                   dense
@@ -122,7 +122,7 @@
               <v-col cols="6" sm="3" md="6" lg="3">
                 <v-text-field
                   v-model="form.RUC"
-                  label="N°Documento"
+                  label="N° Documento"
                   :error-messages="form.errors.get('RUC')"
                   hide-details="auto"
                   :loading="loadingPerson"
@@ -142,13 +142,10 @@
                   v-model="form.RazonSocial"
                   :error-messages="form.errors.get('RazonSocial')"
                   background-color="blue lighten-5"
-                  :loading="loadingPerson"
-                  hide-details="auto"
-                  clearable
-                  outlined
-                  dense
+                  :loading="loadingPerson" label="Apellidos y Nombres (Paciente)"
+                  hide-details="auto" clearable outlined dense
                 >
-                  <template #label>
+                  <!-- <template #label>
                     <span>Apellidos y Nombres</span>
                     <v-btn
                       class="font-weight-bold font-custom control-label"
@@ -160,7 +157,7 @@
                     >
                       <strong>(PACIENTE)</strong>
                     </v-btn>
-                  </template>
+                  </template> -->
                 </v-text-field>
               </v-col>
               <v-col cols="12" v-if="sisData?.filiacion?.idSiasis">
@@ -176,72 +173,68 @@
             </v-row>
             <v-row dense>
               <v-col cols="12">
-                <fieldset>
-                  <legend>
-                    <v-btn
-                      class="font-weight-bold font-custom control-label"
-                      small
-                      text
-                      @click="receptorEsPaciente = !receptorEsPaciente"
-                    >
-                      <v-icon>
-                        {{
-                          receptorEsPaciente
-                            ? "mdi-checkbox-marked-outline"
-                            : "mdi-checkbox-blank-outline"
-                        }}
+                <v-card>
+                  <v-card-subtitle class="pt-2 pb-2 d-flex justify-center align-center" 
+                    dark style="background-color: #144c6f">
+                    <v-btn class="font-weight-bold font-custom control-label white--text "
+                      small text @click="receptorEsPaciente = !receptorEsPaciente">
+                      <v-icon class="white--text">
+                        {{ receptorEsPaciente ? "mdi-checkbox-marked-outline" : "mdi-checkbox-blank-outline" }}
                       </v-icon>
                       <strong> PACIENTE REALIZA PAGO </strong>
                     </v-btn>
-                  </legend>
-                  <v-row dense>
-                    <v-col cols="6" sm="3" md="6" lg="3">
-                      <v-select
-                        v-model="form.fact_doc_id_receptor"
-                        :items="meta['tipos_documento']"
-                        label="Documento"
-                        hide-details="auto"
-                        outlined
-                        dense
-                        :error-messages="
-                          form.errors.get('fact_doc_id_receptor')
-                        "
-                      ></v-select>
-                    </v-col>
-                    <v-col cols="6" sm="3" md="6" lg="3">
-                      <v-text-field
-                        v-model="form.nro_doc_receptor"
-                        label="N°Documento"
-                        :error-messages="form.errors.get('nro_doc_receptor')"
-                        hide-details="auto"
-                        :loading="loadingPerson"
-                        :type="docReglas.type"
-                        :rules="docReglas.rules"
-                        clearable
-                        outlined
-                        dense
-                        @keydown.enter="searchPerson($event, false)"
-                        background-color="blue lighten-5"
-                        @click:clear="clearEmisor"
-                      ></v-text-field>
-                    </v-col>
-                    <v-col cols="12" sm="6" md="12" lg="6">
-                      <v-text-field
-                        v-model="form.razon_social_receptor"
-                        label="Razón Social ó Apellidos y Nombres"
-                        dense
-                        :error-messages="
-                          form.errors.get('razon_social_receptor')
-                        "
-                        hide-details="auto"
-                        clearable
-                        outlined
-                        background-color="blue lighten-5"
-                        :loading="loadingPerson"
-                      ></v-text-field>
-                    </v-col>
-                  </v-row>
-                </fieldset>
+                  </v-card-subtitle>
+                  <v-divider class="ma-0"></v-divider>
+                  <v-card-text>
+                    <v-row dense>
+                      <v-col cols="6" sm="3" md="6" lg="3">
+                        <v-select
+                          v-model="form.fact_doc_id_receptor"
+                          :items="meta['tipos_documento']"
+                          label="Tipo Documento"
+                          hide-details="auto"
+                          outlined
+                          dense
+                          :error-messages="
+                            form.errors.get('fact_doc_id_receptor')
+                          "
+                        ></v-select>
+                      </v-col>
+                      <v-col cols="6" sm="3" md="6" lg="3">
+                        <v-text-field
+                          v-model="form.nro_doc_receptor"
+                          label="N° Documento"
+                          :error-messages="form.errors.get('nro_doc_receptor')"
+                          hide-details="auto"
+                          :loading="loadingPerson"
+                          :type="docReglas.type"
+                          :rules="docReglas.rules"
+                          clearable
+                          outlined
+                          dense :min="10000000"
+                          @keydown.enter="searchPerson($event, false)"
+                          background-color="blue lighten-5"
+                          @click:clear="clearEmisor"
+                        ></v-text-field>
+                      </v-col>
+                      <v-col cols="12" sm="6" md="12" lg="6">
+                        <v-text-field
+                          v-model="form.razon_social_receptor"
+                          label="Razón Social o Apellidos y Nombres"
+                          dense
+                          :error-messages="
+                            form.errors.get('razon_social_receptor')
+                          "
+                          hide-details="auto"
+                          clearable
+                          outlined
+                          background-color="blue lighten-5"
+                          :loading="loadingPerson"
+                        ></v-text-field>
+                      </v-col>
+                    </v-row>
+                  </v-card-text>
+                </v-card>
               </v-col>
               <v-col cols="12">
                 <ErrorMsg :errors="form.errors.get('IdReceta')"></ErrorMsg>
@@ -253,7 +246,7 @@
                 <v-select
                   v-model="form.IdTipoComprobante"
                   :items="rawDocuments"
-                  label="Tipo Documento"
+                  label="Tipo Comprobante"
                   outlined
                   dense
                   hide-details="auto"
@@ -262,7 +255,7 @@
               <v-col cols="6" sm="4" md="6" lg="4">
                 <v-text-field
                   v-model="comprobante.NroSerie"
-                  label="N°Serie"
+                  label="N° Serie"
                   hide-details="auto"
                   readonly
                   disabled
@@ -274,7 +267,7 @@
               <v-col cols="6" sm="4" md="6" lg="4">
                 <v-text-field
                   v-model="comprobante.NroDocumento"
-                  label="N°Comprobante"
+                  label="N° Comprobante"
                   hide-details="auto"
                   readonly
                   outlined

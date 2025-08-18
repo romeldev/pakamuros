@@ -64,6 +64,7 @@ class InformesResource extends JsonResource
             'ServicioOrigen' => $this->solicitudes->atencionAnato->servicioIngreso->Nombre ?? null,
             'CodigoMuestra' => $this->solicitudes->CodigoMuestra,
             'IdUsuario' => $this->IdUsuario,
+            'EsPositivo' => $this->EsPositivo ?? null,
             'UsuarioFinaliza' => $this->usuarioFin->ApellidosNombres ?? null,
             'FechaFinaliza' => $this->updated_at ? $this->updated_at->format('Y-m-d H:i') : null,
             'FechaRecepcion' => $this->FechaRecepcion ? $this->FechaRecepcion->format('Y-m-d H:i') : null,

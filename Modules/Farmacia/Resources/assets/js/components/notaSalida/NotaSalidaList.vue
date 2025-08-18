@@ -5,40 +5,40 @@
                 @click:clean="clearForm()" filter clearable :crud="$can(permissions, 'A')"
                 @click:create="$emit('click:crud')">
                 <template #body.append>
-                    <v-col md="2">
+                    <v-col cols="12" sm="6" md="3">
                         <v-autocomplete label="Farmacia" :items="almacenes" v-model="form.almacenId" hide-details dense
                             outlined clearable></v-autocomplete>
                     </v-col>
-                    <v-col md="2">
+                    <v-col cols="12" sm="6" md="3">
                         <v-autocomplete label="Concepto" :items="meta.conceptos" v-model="form.conceptoId" hide-details
                             dense outlined clearable></v-autocomplete>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="12" sm="6" md="3">
                         <v-text-field label="N° Comprobante" v-model="form.comprobante" hide-details dense outlined
                             clearable @keydown.enter="getData()" placeholder="B001-000000">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="6" sm="6" md="3">
                         <v-text-field label="N° Movimiento" v-model="form.movNumero" hide-details dense
                             v-mask="'################'" outlined clearable @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="6" sm="6" md="3">
                         <v-text-field label="N° Documento" v-model="form.documentoNumero" hide-details dense outlined
                             clearable @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="12" sm="6" md="3">
                         <v-text-field label="Fecha Inicio" type="date" v-model="form.fechaInicio" hide-details dense
                             outlined clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="10" sm="6" md="3">
                         <v-text-field label="Fecha Fin" type="date" v-model="form.fechaFin" hide-details dense outlined
                             clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-spacer></v-spacer>
+                    <!-- <v-spacer></v-spacer> -->
                 </template>
             </CDataFilter>
         </v-card-subtitle>
@@ -61,23 +61,25 @@
                     {{ $moment(item.FechaCreacion, "YYYY-MM-DD HH:mm").format("DD/MM/YYYY HH:mm") }}
                 </template>
                 <template #Estado="{ item }">
-                    <v-chip :color="item.EstadoColor" label outlined small>{{ item.Estado }}</v-chip>
+                    <v-chip :color="item.EstadoColor" x-small>{{ item.Estado }}</v-chip>
                 </template>
                 <template  #EstadoRecepcion="{ item }">
-                    <v-chip v-if="!isNull(item.EstadoRecepcion)" :color="item.EstadoRecepcionColor" label outlined small>{{ item.EstadoRecepcion }}</v-chip>
+                    <v-chip v-if="!isNull(item.EstadoRecepcion)" :color="item.EstadoRecepcionColor" dark x-small>{{ item.EstadoRecepcion }}</v-chip>
                 </template>
                 <template #actions="{ item }">
                     <CDataActionsDial hiddeEdit :hiddeDelete="item.EstadoId == 0" @click="$emit('click:crud', $event, item)"
                         :permissions="permissions">
-                        <template #body.prepend>
-                            <v-btn v-if="$can(permissions, 'C')" fab x-small color="success" title="TICKET"
+                        <template #body.append>
+                            <v-list-item v-if="$can(permissions, 'C')" fab x-small color="success" title="Ticket"
                                 @click="formato(item)">
-                                <v-icon>mdi-file-document</v-icon>
-                            </v-btn>
-                            <v-btn v-if="$can(permissions, 'C')" fab x-small color="warning" title="OFICIO"
+                                <v-icon small left class="warning--text">mdi-invoice-text-outline</v-icon>
+                                <v-list-item-title class="warning--text">Ticket</v-list-item-title>
+                            </v-list-item>
+                            <v-list-item v-if="$can(permissions, 'C')" fab x-small color="warning" title="Oficio"
                                 @click="formato(item, 'oficio')">
-                                <v-icon>mdi-file</v-icon>
-                            </v-btn>
+                                <v-icon small left class="cyan--text">mdi-file-document</v-icon>
+                                <v-list-item-title class="cyan--text">Oficio</v-list-item-title>
+                            </v-list-item>
                         </template>
                     </CDataActionsDial>
                 </template>
@@ -94,7 +96,7 @@ import { mapState, mapActions } from "vuex";
 export default {
     data: () => ({
         apiUrl: "/farmacia/nota/salida",
-        title: "FARMACIA-NOTA-SALIDA",
+        title: "FARMACIA - NOTA SALIDA",
         icon: "mdi-clipboard-arrow-up-outline",
         permissions: "NSF",
         form: new Form({
@@ -108,18 +110,18 @@ export default {
         }),
         meta: [],
         headers: [
-            { text: 'N° Movimiento', value: 'MovNumero' },
-            { text: 'Tipo', value: 'MovTipo' },
-            { text: 'Origen', value: 'AlmacenOrigen' },
-            { text: 'Destino', value: 'AlmacenDestino' },
-            { text: 'Tipo Doc.', value: 'TipoDocAbreviatura' },
-            { text: 'N° Documento', value: 'DocumentoNumero' },
-            { text: 'Estado', value: 'Estado' },
-            { text: 'EstadoRecepcion', value: 'EstadoRecepcion' },
-            { text: 'Concepto', value: 'TipoConcepto' },
-            { text: 'Total', value: 'Total' },
-            { text: 'Fecha', value: 'FechaCreacion' },
-            { text: '', value: 'actions', sortable: false, "width": "1rem" },
+            { text: 'N° Movimiento', value: 'MovNumero', align: 'center' },
+            { text: 'Tipo', value: 'MovTipo', align: 'center' },
+            { text: 'Origen', value: 'AlmacenOrigen', align: 'center' },
+            { text: 'Destino', value: 'AlmacenDestino', align: 'center' },
+            { text: 'Tipo Documento', value: 'TipoDocAbreviatura', align: 'center' },
+            { text: 'N° Documento', value: 'DocumentoNumero', align: 'center' },
+            { text: 'Estado', value: 'Estado', align: 'center' },
+            { text: 'Estado Recepción', value: 'EstadoRecepcion', align: 'center' },
+            { text: 'Concepto', value: 'TipoConcepto', align: 'center' },
+            { text: 'Total', value: 'Total', align: 'center' },
+            { text: 'Fecha Registro', value: 'FechaCreacion', align: 'center' },
+            { text: 'Acciones', value: 'actions', sortable: false, "width": "1rem", align: 'center' },
         ],
     }),
     computed: {

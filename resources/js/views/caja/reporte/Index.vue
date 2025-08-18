@@ -10,8 +10,7 @@
                 <v-col cols="12">
                     <v-tabs class="mb-0 rounded elevation-2"
                         v-model="tab" dense
-                        background-color="#0c3d5b"
-                        dark
+                        background-color="#0c3d5b" dark
                         align-tabs="center">
                             <v-tab>REPORTE POR CAJERO</v-tab>
                             <v-tab>REPORTE POR CAJA</v-tab>

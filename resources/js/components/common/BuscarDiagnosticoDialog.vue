@@ -10,15 +10,14 @@
         >
             <template v-slot:activator="{ on, attrs }">
                 <v-btn
-                    color="info"
-                    dark
+                    dark class="mt-0 mb-0"
                     v-bind="attrs"
                     v-on="on"
                     rounded
-                    small
+                    x-small
                     icon
                 >
-                    <v-icon>mdi-magnify</v-icon>
+                    <v-icon size="16" color="info">mdi-magnify</v-icon>
                 </v-btn>
             </template>
 

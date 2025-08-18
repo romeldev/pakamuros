@@ -131,7 +131,7 @@
                         </template>
                         <v-list dense>
                             <v-list-item
-                                v-if="barItem('SalaOp', 'Modificar') && !item.Firma?.IdDoc && item.EstadoProgramacion !== -1"
+                                v-if="barItem('SalaOp', 'Modificar') && !item.Firma?.IsSigned && item.EstadoProgramacion !== -1"
                                 @click="$emit('click:crud', { action: 'edit', item: item })">
                                 <v-list-item-title class="primary--text">
                                     <v-icon left x-small color="primary"> mdi-pencil </v-icon>
@@ -139,14 +139,14 @@
                                 </v-list-item-title>
                             </v-list-item>
                             <v-list-item
-                                v-if="abrir(item) && item.EstadoProgramacion !== 1 && item.EstadoProgramacion !== -1 && !item.Firma?.IdDoc"
+                                v-if="abrir(item) && item.EstadoProgramacion !== 1 && item.EstadoProgramacion !== -1 && !item.Firma?.IsSigned"
                                 @click="updateStatus(item, 1)">
                                 <v-list-item-title class="primary--text">
                                     <v-icon left x-small color="primary">mdi-calendar-clock</v-icon>
                                     PROGRAMAR SOP
                                 </v-list-item-title>
                             </v-list-item>
-                            <v-list-item v-if="abrir(item) && !item.Firma?.IdDoc"
+                            <v-list-item
                                 @click="$emit('click:crud', { action: 'check-form', item: item })">
                                 <v-list-item-title class="primary--text">
                                     <v-icon left x-small color="primary">mdi-format-list-checks</v-icon>
@@ -167,7 +167,7 @@
                             </v-list-item>
                             <!-- Condición para mostrar el ítem "Denegar SOP" -->
                             <v-list-item
-                                v-if="abrir(item) && item.EstadoProgramacion !== 1 && item.EstadoProgramacion !== -1 && !item.Firma?.IdDoc"
+                                v-if="abrir(item) && item.EstadoProgramacion !== 1 && item.EstadoProgramacion !== -1 && !item.Firma?.IsSigned"
                                 @click="updateStatus(item, -1)">
                                 <v-list-item-title class="error--text">
                                     <v-icon left x-small color="error">mdi-block-helper</v-icon>
@@ -176,7 +176,7 @@
                             </v-list-item>
                             <!-- <v-list-item v-if="barItem('SalaOp', 'Eliminar') && !item.Firma?.IdDoc" -->
                             <v-list-item
-                                v-if="barItem('SalaOp', 'Eliminar') && !item.Firma?.IdDoc && item.EstadoProgramacion !== 1 && item.EstadoProgramacion !== -1"
+                                v-if="barItem('SalaOp', 'Eliminar') && !item.Firma?.IsSigned && item.EstadoProgramacion !== 1 && item.EstadoProgramacion !== -1"
                                 @click="$emit('click:crud', { action: 'delete', item: item })">
                                 <v-list-item-title class="error--text">
                                     <v-icon left x-small color="error"> mdi-trash-can-outline </v-icon>

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\SIGH\Models\Common\Cama;
 use Illuminate\Database\Eloquent\Model;
 
 class Servicio extends ModelSIGH
@@ -35,5 +36,9 @@ class Servicio extends ModelSIGH
     public function tipoServicio()
     {
         return $this->belongsTo(TipoServicio::class,'IdTipoServicio','IdTipoServicio');
+    }
+    public function camas()
+    {
+        return $this->hasMany(Cama::class, 'IdServicioPropietario');
     }
 }
