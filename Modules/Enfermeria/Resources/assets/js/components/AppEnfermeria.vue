@@ -109,7 +109,7 @@ export default {
                         <template v-slot:activator="{ on, attrs }">
                             <v-btn icon v-bind="attrs" v-on="on" @click="$emit('goAtencionMed')">
                                 <v-avatar size="32">
-                                    <img src="/img/icon/doctor.png">
+                                    <img src="/img/icon/medico.png">
                                 </v-avatar>
                             </v-btn>
                         </template>

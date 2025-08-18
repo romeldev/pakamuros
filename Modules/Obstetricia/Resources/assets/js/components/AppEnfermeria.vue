@@ -38,7 +38,7 @@
 
             <v-btn icon title="Ir a la atención médica"  @click="goAtencionMed()">
                 <v-avatar size="32">
-                    <img src="/img/icon/doctor.png">
+                    <img src="/img/icon/medico.png">
                 </v-avatar>
             </v-btn>
            
