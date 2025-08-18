@@ -248,7 +248,10 @@ class ReporteController extends Controller
          ->where('PR.IdPeriodoProgramacion', $request->IdPeriodoProgramacion)
          ->where('PR.IdDepartamento', $request->IdDepartamento)
          ->where('UPS.IdUps', $request->IdUps)
-         ->where('ES.IdEspecialidad', $request->IdEspecialidad)
+         // ->where('ES.IdEspecialidad', $request->IdEspecialidad)
+         ->when($request->IdEspecialidad, function ($query, $IdEspecialidad) {
+            return $query->where('ES.IdEspecialidad', $IdEspecialidad);
+         })
          ->where('TUR.IdTipoHorario', 2)
          ->orderBy('PR.Fecha')
          ->select([
@@ -268,19 +271,41 @@ class ReporteController extends Controller
          ->get();
 
       //dd($results, $request->all());
+      $datosEncabezado = DB::connection('sigh')->table('VwProgramacionServicios')
+         ->when($request->IdPeriodoProgramacion, function ($query, $IdPeriodoProgramacion) {
+            return $query->where('IdPeriodoProgramacion', $IdPeriodoProgramacion);
+         })
+         ->when($request->IdDepartamento, function ($query, $IdDepartamento) {
+            return $query->where('IdDepartamento', $IdDepartamento);
+         })
+         ->when($request->IdUps, function ($query, $IdUps) {
+            return $query->where('IdUps', $IdUps);
+         })
+         ->when($request->IdEspecialidad, function ($query, $IdEspecialidad) {
+            return $query->where('IdEspecialidad', $IdEspecialidad);
+         })
+         ->select(
+            'Anio',
+            'Mes',
+            'DenominacionDepartamento',
+            'DenominacionUps',
+            'DenominacionServicio'
+         )
+         ->first();
 
-      $query2 = DB::connection('sigh')->table('PeriodoProgramacion')
-            ->where('IdPeriodoProgramacion', $request->IdPeriodoProgramacion);
+
+      // $query2 = DB::connection('sigh')->table('PeriodoProgramacion')
+      //       ->where('IdPeriodoProgramacion', $request->IdPeriodoProgramacion);
          
-      $query3 = DB::connection('sigh')->table('DepartamentosHospital')
-            ->where('IdDepartamento', $request->IdDepartamento);
+      // $query3 = DB::connection('sigh')->table('DepartamentosHospital')
+      //       ->where('IdDepartamento', $request->IdDepartamento);
 
-      $query4 = DB::connection('sigh')->table('Ups')
-            ->where('IdUps', $request->IdUps);
+      // $query4 = DB::connection('sigh')->table('Ups')
+      //       ->where('IdUps', $request->IdUps);
 
-      $query5 = DB::connection('sigh')->table('Especialidades')
-            ->where('IdEspecialidad', $request->IdEspecialidad)
-            ->select('Nombre')->first();
+      // $query5 = DB::connection('sigh')->table('Especialidades')
+      //       ->where('IdEspecialidad', $request->IdEspecialidad)
+      //       ->select('Nombre')->first();
 
       $medico = DB::connection('sigh')->table('Medicos')
         ->where('IdEmpleado', auth()->user()->IdEmpleado)
@@ -289,20 +314,15 @@ class ReporteController extends Controller
         ->first();
       
       $parametros = Parametro::whereIn('Codigo', ['NOMBRE', 'CATEGORIA_EESS'])->pluck('ValorTexto', 'Codigo');
-      /*
-      //Datos para el encabezado 
-      año, mes, hospital, categoria, especialiad cmp, rne, departamento, servicio
-      // datos de departamento
-      apellidos, nombre, dni, celular
-      */
-     $encabezado = (object)[
-         'anio' => $query2->first()->Anio,
-         'mes' => $query2->first()->Mes,
-         'departamento' => $query3->first()->Nombre,
-         'servicio' => $query4->first()->Denominacion,
+    
+      $encabezado = (object)[
+         'anio' => $datosEncabezado->Anio,
+         'mes' => $datosEncabezado->Mes,
+         'departamento' => $datosEncabezado->DenominacionDepartamento,
+         'servicio' => $datosEncabezado->DenominacionUps,
          'hospital' => $parametros['NOMBRE'] ?? null,
          'categoria' => $parametros['CATEGORIA_EESS'] ?? null,
-         'especialidad' => $query5->Nombre,
+         'especialidad' => $datosEncabezado->DenominacionServicio ?? null,
          'cmp' => $medico->colegioMedico ?? 'No disponible',
          'rne' => $medico->rne ?? 'N/A',
          'apellidos' => auth()->user()->ApellidoPaterno . ' ' . auth()->user()->ApellidoMaterno,

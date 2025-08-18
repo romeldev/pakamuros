@@ -40,7 +40,7 @@
             <td style="background-color: #e7e6e6; border: 1px solid black;"><strong>MES</strong></td>
             <td colspan="4" style="border: solid 1px black; text-align: left;">{{ $dataEncabezado->mes ?? '' }}</td>
             <td colspan="10"></td>
-            <td colspan="4" style="background-color: #e7e6e6; border: 1px solid black;"><strong>SERVICIO</strong></td>
+            <td colspan="4" style="background-color: #e7e6e6; border: 1px solid black;"><strong>SERVICIO (UPS)</strong></td>
             <td colspan="6" style="border: solid 1px black; text-align: left;">{{ $dataEncabezado->servicio ?? '' }}</td>
         </tr>
         <tr></tr>

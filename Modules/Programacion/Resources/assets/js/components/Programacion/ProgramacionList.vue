@@ -236,8 +236,7 @@ export default {
       // Validar campos obligatorios
       if (!this.form.IdPeriodoProgramacion || 
           !this.form.IdDepartamento || 
-          !this.form.IdUps || 
-          !this.form.IdEspecialidad) {
+          !this.form.IdUps) {
           
           this.$toast("error", "Debe seleccionar todos los filtros obligatorios.");
           return;
