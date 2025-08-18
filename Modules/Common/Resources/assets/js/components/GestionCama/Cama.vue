@@ -13,7 +13,7 @@
             <v-spacer></v-spacer>
             
 
-            <v-btn icon small dark title="Recibir" @click="onRecibir()">
+            <v-btn icon small dark title="Recibir" v-if="cama.IdEstado == 1 || cama.IdEstado == 3" @click="onRecibir()">
                 <v-icon>mdi-hand-extended</v-icon>
             </v-btn>
 
@@ -28,10 +28,10 @@
                         <v-icon>mdi-cog</v-icon>
                     </v-btn>
                 </template>
-                <v-list dense class="py-0">
+                <!-- <v-list dense class="py-0">
                     <v-list-item @click="onLiberar()" v-if="cama.IdEstado===3">
                         <v-list-item-title>Liberar</v-list-item-title>
-                    </v-list-item>
+                    </v-list-item> -->
                     <!-- <v-list-item>
                         <v-list-item-title>Atencion médica</v-list-item-title>
                     </v-list-item>
@@ -41,7 +41,7 @@
                     <v-list-item>
                         <v-list-item-title>Atencion obstétrica</v-list-item-title>
                     </v-list-item> -->
-                </v-list>
+                <!-- </v-list> -->
             </v-menu>
 
         </v-card-subtitle>
