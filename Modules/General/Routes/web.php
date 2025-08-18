@@ -19,6 +19,7 @@ Route::prefix('general')->group(function () {
     Route::post('/regulalizar-codigo-siga', 'CommonController@regularizarCodigosSiga');
 
     Route::apiResource('diagnosticos', 'DiagnosticoController');
+    Route::apiResource('sem', 'SemController');
     Route::apiResource('tareas-programadas', 'TareaProgramadaController')->only(['index', 'store', 'show', 'update', 'destroy'])->parameter('tareas-programadas', 'tareaProgramada');
     Route::apiResource('transaccion', 'TransactionController')->only(['index', 'destroy']);
     
