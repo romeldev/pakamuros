@@ -26,7 +26,7 @@ class ExamenesResource extends JsonResource
             "FechaCreacion"         => $this->FechaCreacion,
             "EstadoReceta"          => $this->orden->receta->estado->Estado ?? null,
             "EstadoColor"           => $this->orden->receta->estado->Color ?? null,
-            "PuntoCarga"            => $this->orden->receta->puntoCarga->Descripcion ?? null,
+            "PuntoCarga"            => $this->orden->receta->puntoCarga->DescripcionPunto ?? null,
             'Catalogo'              => $idPunto === null ? null : ($idPunto == 5 ? 'Bienes e Insumos' : 'Servicios'),
 
             "Medico"                => $this->orden->medico->empleado->apellidos_nombres ?? null,
