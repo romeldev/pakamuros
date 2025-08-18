@@ -2,6 +2,8 @@
 
 namespace Modules\SISPRO\Http\Requests;
 
+use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Maestra\TipoServicio;
 use Illuminate\Foundation\Http\FormRequest;
 use Modules\SISPRO\Models\Generador;
 use Modules\SISPRO\Models\Maestra\OrigenPersonal;
@@ -235,6 +237,7 @@ class FuaRequest extends FormRequest
             $validator->after(function ($validator) {
                 // validar que el fua siguiente sea menor que el tope maximo
                 $this->validarFuaSiguiente();
+                $this->validarDestinoAtencion();
             });
         }
     }
@@ -259,5 +262,13 @@ class FuaRequest extends FormRequest
                 $this->validator->errors()->add('Responsable.IdEspecialidad', 'Ingrese el RNE o Marque egresado');
             }
         }
+    }
+
+    public function validarDestinoAtencion()
+    {
+        $atencion = Atencion::with(['DestinoAtencion'])->find($this->IdAtencion);
+        if($atencion->IdTipoServicio == TipoServicio::CONSULTA_EXTERNA &&  optional($atencion->DestinoAtencion)->Codigo == 'H'){
+            $this->validator->errors()->add('IdAtencion', 'Atención con destino Hospitalización no genera Fua');
+        } 
     }
 }

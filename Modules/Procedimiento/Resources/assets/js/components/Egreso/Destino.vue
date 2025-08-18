@@ -217,7 +217,7 @@
             </v-card-actions>
     
             <v-card-actions v-if="form.IdDestinoAtencion == 11">
-                <v-btn dark color="error" @click="openHospForm()" :loading="saving" >
+                <v-btn dark color="error"  @click="openHospForm()" :loading="saving">
                     HOSPITALIZAR
                 </v-btn>
             </v-card-actions>
@@ -383,7 +383,13 @@ export default {
                 if (error.response?.status != 422) {
                     console.error(error.message)
                     this.$toast('error', 'Ocurrió un error al guardar datos del egreso')
+                }else {
+                    const errors = error.response.data.errors.Hospitalizacion
+                    const lis = errors.reduce((acc, item) => acc + `<li>${item}</li>`, '')
+                    this.$toast('info', `Para destino Hospitalización debe:<br><ul>${lis}</ul>`)
                 }
+                
+                
             } finally {
                 this.saving = false
             }
@@ -482,5 +488,12 @@ export default {
 <style scoped>
     .custom-radio >>> .v-label {
         margin-bottom: 0 !important;
+    }
+
+    .btn-disabled-red {
+        background-color: #f44336 !important;
+        opacity: 0.6;
+        pointer-events: none;
+        cursor: not-allowed;
     }
 </style>

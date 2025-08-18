@@ -33,7 +33,7 @@
             <BtnFua
                 class="mt-3"
                 ref="BtnFua"
-                v-show="_tieneEgreso && _esSis && _esConsultaExterna"
+                v-show="_tieneEgreso && _esSis && _esConsultaExterna && _codigoDestino != 'H'"
                 :IdAtencion="atencion.IdAtencion"
                 :IdCuenta="atencion.IdCuenta"
                 :Fua="fua"
@@ -179,7 +179,8 @@ export default {
                 && this._esSis === true
                 && this._generaFuaEnBuzon === false
                 && this.atencion.IdFua == null
-                && this._esConsultaExterna;
+                && this._esConsultaExterna
+                && this._codigoDestino != 'H'
         },
 
         registrarHis() {

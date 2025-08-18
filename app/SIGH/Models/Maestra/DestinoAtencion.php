@@ -10,6 +10,8 @@ class DestinoAtencion extends ModelSIGH {
 
     protected $primaryKey = 'IdDestinoAtencion';
 
+    const CP_HOSPITALIZACION = ['99214','99215'];
+
     protected $fillable = [
         'Codigo',
         'Descripcion',

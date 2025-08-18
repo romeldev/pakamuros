@@ -76,8 +76,17 @@ class EgresoRequest extends FormRequest
                 }
 
                 // DESTINO ES HOSPITALIZACION
-                if($atencion->DestinoAtencion->Codigo == 'H' && ($atencion->RecetasServ->count() > 0 || $atencion->SolicitudesAnato->count() > 0)){
-                    $validator->errors()->add('Diagnosticos', "La atención con destino {$atencion->DestinoAtencion->Descripcion } solo debe contener el procedimiento...");
+                if($atencion->DestinoAtencion->Codigo == 'H'){
+
+                    $addError = fn($msg) => $validator->errors()->add('Hospitalizacion', $msg);
+                    if($atencion->RecetasFarm->count() > 0) $addError("Eliminar las Recetas");
+                    if($atencion->RecetasServ->count() > 0) $addError("Eliminar las Solicitudes de Apoyo Dx");
+                    if($atencion->SolicitudesAnato->count() > 0) $addError("Eliminar las Solicitudes de Anatomía Patológica");
+
+                    $codePorcedicmiento = $atencion->Procedimientos->pluck('Producto.Codigo')->values();
+
+                    if($codePorcedicmiento->isNotEmpty() && $codePorcedicmiento->diff(DestinoAtencion::CP_HOSPITALIZACION)->isNotEmpty()) $addError("Sólo puede usar los procedimientos: ['99214', '99215']");
+                    
                 }
 
             });

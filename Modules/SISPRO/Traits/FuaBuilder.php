@@ -239,6 +239,13 @@ trait FuaBuilder
             ]);
             return $x;
         });
+
+        // eliminar los diagnosticos repetidos(Ingreso-Egreso) y quedarme con el de ingreso
+        $fuaDiagnosticos = $fuaDiagnosticos
+                            ->groupBy('CodigoDx')
+                            ->flatMap(fn($group) => $group->count()>1 ? $group->where('TipoIE', 'I') : $group)
+                            ->values()
+                            ->map(fn($item, $i) => tap($item, fn($it) => $it->NumeroDx = $i + 1));
         // dd($fuaDiagnosticos->toArray());
         $this->setRelation('FuaDiagnosticos', $fuaDiagnosticos);
 
