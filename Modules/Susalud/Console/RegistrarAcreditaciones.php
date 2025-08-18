@@ -50,7 +50,7 @@ class RegistrarAcreditaciones extends Command
                 TipoServicio::HOSPITALIZACION
             ])
             ->get();
-        // dd($fechaAtencion->toDateString(), $codigosIafas, $atenciones->count());
+        dd($fechaAtencion->toDateString(), $codigosIafas, $atenciones->count());
 
         $acreditacionIds = [];
 
