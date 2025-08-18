@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\DB;
 use Modules\Common\Http\Requests\ParametroRequest;
 use Modules\Common\Http\Resources\ParametroResource;
 use Modules\Common\Models\Parametro;
+use App\SIGH\Models\Common\Auditoria;
 
 class ParametroController extends Controller
 {
@@ -34,6 +35,16 @@ class ParametroController extends Controller
         try {
             $parametro = (new Parametro())->saveData($request);
             // return new ParametroResource($parametro);
+            if ($parametro->Codigo === 'AutorizaCatalogoServicio') {
+                $a = Auditoria::Agregar(
+                    auth()->id(),                   // ID usuario
+                    Auditoria::AGREGAR,             // Acción (AGREGAR)
+                    $parametro->IdParametro,       // ID registro afectado
+                    $parametro->getTable(),        // Tabla (ej: "solicitudes")
+                    deviceName(),                  // Dispositivo
+                    $parametro->toArray()          // Datos completos
+                );
+            }
             DB::connection('sigh')->commit();
             return new ParametroResource($parametro);
         } catch (\Exception $e) {
@@ -48,6 +59,16 @@ class ParametroController extends Controller
         try {
             $parametro->saveData($request);
             // return new ParametroResource($parametro);
+            if ($parametro->Codigo === 'AutorizaCatalogoServicio') {
+                $a = Auditoria::Agregar(
+                    auth()->id(),                   // ID usuario
+                    Auditoria::MODIFICAR,             // Acción (Modificar)
+                    $parametro->IdParametro,       // ID registro afectado
+                    $parametro->getTable(),        // Tabla (ej: "solicitudes")
+                    deviceName(),                  // Dispositivo
+                    $parametro->toArray()          // Datos completos
+                );
+            }
             DB::connection('sigh')->commit();
             return new ParametroResource($parametro);
         } catch (\Exception $e) {
@@ -67,6 +88,16 @@ class ParametroController extends Controller
         try {
             $deleted = $parametro->deleteData();
             // return response()->json(['deleted' => $deleted]);
+            if ($parametro->Codigo == 'AutorizaCatalogoServicio') {
+                $a = Auditoria::Agregar(
+                    auth()->id(),                   // ID usuario
+                    Auditoria::ELIMINAR,             // Acción (Modificar)
+                    $parametro->IdParametro,       // ID registro afectado
+                    $parametro->getTable(),        // Tabla (ej: "solicitudes")
+                    deviceName(),                  // Dispositivo
+                    $parametro->toArray()          // Datos completos
+                );
+            }
             DB::connection('sigh')->commit();
             return response()->json(['deleted' => $deleted]);
         } catch (\Exception $e) {
