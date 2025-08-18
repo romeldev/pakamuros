@@ -404,14 +404,18 @@ export default {
                     action: action
                 }
                 const {data} = await this.form.get(`/externa/receta-vinculada`, {params})
-                this.form.Diagnosticos.push(...data.Diagnosticos || [])
-                this.form.Procedimientos.push(...data.Procedimientos || [])
-                console.log('Se cargaron', data.Procedimientos)
-                if(data.Procedimientos.length > 0){
+                // normalizar a array por si el backend devolvió un object con índices 1..N
+                const dxArray = Array.isArray(data.Diagnosticos) ? data.Diagnosticos : Object.values(data.Diagnosticos || {})
+                const procArray = Array.isArray(data.Procedimientos) ? data.Procedimientos : Object.values(data.Procedimientos || {})
+
+                // puedes reemplazar el array completo (más simple y reactivo)
+                this.form.Diagnosticos = dxArray
+                this.form.Procedimientos = procArray
+                        console.log('Se cargaron', data.Procedimientos)
+                        if(procArray.length > 0){
                     this.tab = 2
                     this.$toast('success', 'Orden extraida')
-                } 
-                else this.$toast('info', 'Orden sin resultados')
+                } else this.$toast('info', 'Orden sin resultados')
 
             } catch (error) {
                 if (error.response && error.response.status != 422) {
@@ -421,7 +425,6 @@ export default {
             } finally {
                 this.loading = false
             }
-
         },
 
         OrdenExterna(){
