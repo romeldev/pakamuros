@@ -375,10 +375,9 @@ export default {
                 //verificar
                 Comentario: null,
                 IdCatalogoServicio: null,
-                action: null,
                 IdUserAutoriza: null,
             }),
-
+            preciosOriginales: [], 
             action: null,
 
             meta: {
@@ -439,13 +438,21 @@ export default {
 
     methods: {
         confirmAction() {
-            this.$emit('confirmAction')
+            //verificar si hay cambios en el formulario de precios
+            const cambios = this.form.Precios.some((precio, index) => {
+                return precio.PrecioUnitario !== this.PreciosOriginales[index].PrecioUnitario
+            })
+            //si hay cambios o la accion es delete
+            if(cambios || this.action === 'delete') {
+                this.$emit('confirmAction')
+            } else {
+                this.onSubmit()
+            }
         },
         aceptarConfirmacion({comt = null, id = null}) {
             this.form.Comentario = comt
             this.form.IdUserAutoriza = id
             this.form.IdCatalogoServicio = this.form.IdProducto
-            this.form.action = this.action
             this.onSubmit() // Ejecuta la acción real
         },
         setPrecioUnicio(e) {
@@ -506,6 +513,8 @@ export default {
                 }).sort((a, b) => a.Descripcion.localeCompare(b.Descripcion))
 
                 this.form.fill(itemTmp)
+                //guardamos los datos en preciosOriginales
+                this.PreciosOriginales = JSON.parse(JSON.stringify(itemTmp.Precios))
             }else {
                 let precios = this.meta.tiposFinanciamiento.map(x => {
                     return {
@@ -515,6 +524,7 @@ export default {
                     }
                 })
                 this.form.Precios = precios
+                this.PreciosOriginales = JSON.parse(JSON.stringify(precios))
             }
         },
 

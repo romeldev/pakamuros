@@ -47,17 +47,21 @@ class CatalogoServicioController extends Controller
             $catalogoServicio = (new CatalogoServicio())->saveData($request);
             // return new CatalogoServicioResource($catalogoServicio);
 
-            //Crea registro de autorización
-            $autoriza = new AutorizaCatalogoServicio();
-            $autoriza->IdUsuario = auth()->id(); // Id del usuario que realiza el cambio
-            $autoriza->IdUsuarioAutoriza = $request->IdUserAutoriza; // Id del usuario que autoriza el cambio
-            $autoriza->IdCatalogoServicio = $catalogoServicio->IdProducto;
-            $autoriza->action = $request->action;
-            $autoriza->Comentario = $request->Comentario;
-            $autoriza->Detalle = json_encode($catalogoServicio->getOriginal());
-
-            $autoriza->save();
-
+            if (session('confirm_passed')) {
+                $autoriza = new AutorizaCatalogoServicio();
+                $autoriza->IdUsuario = auth()->id(); 
+                $autoriza->IdUsuarioAutoriza = $request->IdUserAutoriza;
+                $autoriza->IdCatalogoServicio = $catalogoServicio->IdProducto;
+                $autoriza->action = 'create';
+                $autoriza->Comentario = $request->Comentario;
+                $autoriza->Detalle = json_encode([
+                    'catalogo_servicio' => $catalogoServicio->getOriginal(),
+                    'Precios' => $request->get('Precios'),
+                ]);
+                $autoriza->save();    
+                session()->forget('confirm_passed');
+            }
+            
             DB::connection('sigh')->commit();
             return new CatalogoServicioResource($catalogoServicio);
         } catch (\Exception $e) {
@@ -73,16 +77,23 @@ class CatalogoServicioController extends Controller
             $catalogoServicio->saveData($request);
             // return new CatalogoServicioResource($catalogoServicio);
 
-            //Crea registro de autorización
-            $autoriza = new AutorizaCatalogoServicio();
-            $autoriza->IdUsuario = auth()->id(); // Id del usuario que realiza el cambio
-            $autoriza->IdUsuarioAutoriza = $request->IdUserAutoriza; // Id del usuario que autoriza el cambio
-            $autoriza->IdCatalogoServicio = $request->IdCatalogoServicio;
-            $autoriza->action = $request->action;
-            $autoriza->Comentario = $request->Comentario;
-            $autoriza->Detalle = json_encode($catalogoServicio->getOriginal());
-
-            $autoriza->save();
+            // Verificar si pasó la autorización
+            if (session('confirm_passed')) {
+                $autoriza = new AutorizaCatalogoServicio();
+                $autoriza->IdUsuario = auth()->id(); // Id del usuario que realiza el cambio
+                $autoriza->IdUsuarioAutoriza = $request->IdUserAutoriza; 
+                $autoriza->IdCatalogoServicio = $request->IdCatalogoServicio;
+                $autoriza->action = 'edit';
+                $autoriza->Comentario = $request->Comentario;
+                // $autoriza->Detalle = json_encode($catalogoServicio->getOriginal());
+                $autoriza->Detalle = json_encode([
+                    'catalogo_servicio' => $catalogoServicio->getOriginal(),
+                    'Precios' => $request->get('Precios'),
+                ]);
+                $autoriza->save();
+                // Limpiar sesión para evitar reutilización
+                session()->forget('confirm_passed');
+            }
             DB::connection('sigh')->commit();
             return new CatalogoServicioResource($catalogoServicio);
         } catch (\Exception $e) {
@@ -100,19 +111,27 @@ class CatalogoServicioController extends Controller
     {
         DB::connection('sigh')->beginTransaction();
         try {
+            // Validar confirmación de seguridad
+            if (!session('confirm_passed')) {
+                return response()->json([
+                    'message' => 'Autorización requerida para eliminar este servicio'
+                ], 403);
+            }
             $deleted = $catalogoServicio->deleteData();
             // return response()->json(['deleted' => $deleted]);
             
-            //Crea registro de autorización
             $autoriza = new AutorizaCatalogoServicio();
-            $autoriza->IdUsuario = auth()->id(); // Id del usuario que realiza el cambio
-            $autoriza->IdUsuarioAutoriza = $request->IdUserAutoriza; // Id del usuario que autoriza el cambio
+            $autoriza->IdUsuario = auth()->id();
+            $autoriza->IdUsuarioAutoriza = $request->IdUserAutoriza;
             $autoriza->IdCatalogoServicio = $request->IdCatalogoServicio;
-            $autoriza->action = $request->action;
+            $autoriza->action = 'delete';
             $autoriza->Comentario = $request->Comentario;
-            $autoriza->Detalle = json_encode($catalogoServicio->getOriginal());
-
+            $autoriza->Detalle = json_encode([
+                'catalogo_servicio' => $catalogoServicio->getOriginal(),
+                'Precios' => $request->get('Precios'),
+            ]);
             $autoriza->save();
+            session()->forget('confirm_passed');
             DB::connection('sigh')->commit();
             return response()->json(['deleted' => $deleted]);
         } catch (\Exception $e) {
@@ -123,17 +142,23 @@ class CatalogoServicioController extends Controller
 
     public function validarUsuario(AutorizaCatalogoServicioRequest $request)
     {
-        // Obtener el parametro AutorizaCatalogoServicio
-        $parametro = Parametro::where('Codigo', 'AutorizaCatalogoServicio')->first();
-        $dni = $parametro ? $parametro->ValorTexto : null;
+        // Obtener dni del usuario autorizado
+       $dniAutorizado = Parametro::where('Codigo', 'AutorizaCatalogoServicio')
+        ->value('ValorTexto');
 
-        $user = User::where('DNI', $dni)->where('esActivo', 1)->first();
+        // Buscar usuario activo por DNI
+        $user = User::where([
+            ['DNI', '=', $dniAutorizado],
+            ['esActivo', '=', 1]
+        ])->first();
 
         if (!$user || !Hash::check($request->Password, $user->password)) {
             return response()->json([
                 'message' => 'Credenciales inválidas'
             ], 401);
         }
+        // Guardar en sesión que pasó la confirmación
+        session(['confirm_passed' => true]);
         return response()->json([
             'message' => 'Autorización correcta'
         ], 200);
