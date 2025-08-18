@@ -3,7 +3,7 @@
         <v-card outlined>
             <v-card-subtitle class="d-flex py-2">
                 <v-icon size="20" left>{{icon}}</v-icon>
-                <b class="mt-1 mr-1">{{ title }} [{{ SesionActual }}]</b> 
+                <b class="mt-1 mr-1">{{ title }} [{{ SesionActual }}]</b> {{ IdAtencion }}
                 <v-spacer></v-spacer>
             </v-card-subtitle>
             <v-divider class="ma-0"></v-divider>
@@ -48,7 +48,7 @@
                             </v-btn>
                         </template>
                     </v-data-table>
-            <TerapiaSessiones ref="TerapiaSessiones" @submited="handleTerapiaSesiones" />
+            <TerapiaSessiones ref="TerapiaSessiones" :action="'edit'" @closed="onClosedTerapiaSesiones" :IdAtencion="IdAtencion" @submited="handleTerapiaSesiones" />
             </v-card-text>
         </v-card>
     </div>
@@ -124,12 +124,16 @@ export default {
     },
 
     methods: {
-
+        onClosedTerapiaSesiones({ changed }) {
+            if (changed) {
+                this.getData()
+            }
+        },
         handleTerapiaSesiones({action, item}) {
             // console.log('handleTerapiaSesiones', data)
             if(action == 'edit') {
                 const index = this.items.findIndex(x => x.IdOrdenTerapia == item.IdOrdenTerapia)
-                this.items.splice(index, 1, item)
+                this.getData()
             }
         },
 

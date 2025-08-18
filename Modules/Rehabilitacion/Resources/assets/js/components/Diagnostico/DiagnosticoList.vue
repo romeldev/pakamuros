@@ -196,7 +196,7 @@ export default {
     },
     created() {
         // Escuchar el evento 'solicitud-procesada' de Solicitudes a Procesamientos
-        EventBus.$on('diagnostico-guardado', this.actualizarVista);
+        // EventBus.$on('diagnostico-guardado', this.actualizarVista);
     },
 
     methods: {
@@ -208,9 +208,9 @@ export default {
             }
             this.$emit('click:crud', {action, item})
         },
-        actualizarVista() {
-            this.getData(); // Actualizar la vista
-        },
+        // actualizarVista() {
+        //     this.getData(); // Actualizar la vista
+        // },
         async getData() {
             try {
                 this.loading = true
@@ -263,7 +263,7 @@ export default {
     },
     beforeDestroy() {
         // Limpiar el listener cuando el componente se destruye
-        EventBus.$off('diagnostico-guardado', this.actualizarVista);
+        // EventBus.$off('diagnostico-guardado', this.actualizarVista);
     }
 }
 </script>

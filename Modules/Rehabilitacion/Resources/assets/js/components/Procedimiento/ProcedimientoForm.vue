@@ -3,7 +3,7 @@
         <v-card :loading="loading">
             <v-card-title>
                 <v-icon left v-if="icon">{{ icon }}</v-icon>
-                {{ title }} [{{ atencion.EjecuSiguiente }}]
+                {{ title }} [{{ atencion.Progreso }}]
                 <v-spacer></v-spacer>
                 <v-btn dark fab x-small color="error" @click="close()">
                     <v-icon>mdi-close</v-icon>
@@ -73,7 +73,7 @@
                         </v-text-field>
                     </v-col>
                     <!-- LABS -->
-                    <LabForm :meta="meta" :form="form" :readonly="readonly" :lab="atencion.EjecuSiguiente" :clearable="clearable" v-if="HisProgramas"/>
+                    <LabForm :meta="meta" :form="form" :readonly="readonly" :lab="atencion.Progreso" :clearable="clearable" v-if="HisProgramas"/>
 
                     <!-- Resultado -->
                     <v-col cols="12">

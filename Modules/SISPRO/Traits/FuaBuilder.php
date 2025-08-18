@@ -8,10 +8,12 @@ use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use App\SIGH\Models\Maestra\DocIdentidad;
 use App\SIGH\Models\Maestra\Establecimiento;
 use App\SIGH\Models\Maestra\TipoServicio;
+use Carbon\Carbon;
 use Modules\Common\Models\Consultorio;
 use Modules\Common\Models\Medico;
 use Modules\ConsultaExterna\Models\AtencionProcedimiento;
 use Modules\Rehabilitacion\Models\OrdenTerapia;
+use Modules\Rehabilitacion\Models\SesionTerapia;
 use Modules\SISPRO\Models\FuaDiagnostico;
 use Modules\SISPRO\Models\FuaInsumo;
 use Modules\SISPRO\Models\FuaMedicamento;
@@ -160,8 +162,58 @@ trait FuaBuilder
             $this->DestinoRefNumero = null;
         }
 
-        $obs = trim($this->Atencion->AtencionCe->CitaObservaciones);
-        $this->Observacion = $obs? substr($obs, 0, 250): null;
+        $obs = '';
+
+        // Verificar si es terapia y tiene IdOrdenTerapia
+        if (($this->Atencion->servicioIngreso->EsTerapia ?? 0) && $this->Atencion->IdOrdenTerapia) {
+
+            // Obtener sesiones relacionadas por IdOrdenTerapia (ordenadas por FechaEjecucion asc)
+            $sesiones = SesionTerapia::where('IdOrdenTerapia', $this->Atencion->IdOrdenTerapia)
+                ->whereIn('Estado', [SesionTerapia::ESTADO_CANCELADO, SesionTerapia::ESTADO_EJECUTADO])
+                ->orderBy('FechaEjecucion', 'asc') // ordenar por fecha ejecución
+                ->get();
+
+            $detallesSesiones = [];
+
+            foreach ($sesiones as $sesion) {
+                // Si no hay FechaEjecucion, saltar
+                if (empty($sesion->FechaEjecucion)) {
+                    continue;
+                }
+
+                // Formatear fecha de forma segura
+                try {
+                    $fechaFormateada = Carbon::parse($sesion->FechaEjecucion)->format('d/m/Y H:i');
+                } catch (\Exception $e) {
+                    // Si no se parsea, usar el valor tal cual (o saltar)
+                    $fechaFormateada = (string) $sesion->FechaEjecucion;
+                }
+
+                // Mapear estado a texto (compatibilidad con versiones < PHP8)
+                $estadoTexto = 'REGISTRADA';
+                if ($sesion->Estado == SesionTerapia::ESTADO_EJECUTADO) {
+                    $estadoTexto = 'EJECUTADA';
+                } elseif ($sesion->Estado == SesionTerapia::ESTADO_CANCELADO) {
+                    $estadoTexto = 'CANCELADA';
+                }
+
+                $detallesSesiones[] = "{$fechaFormateada} ({$estadoTexto})";
+            }
+
+            if (!empty($detallesSesiones)) {
+                $obs = 'Sesiones de terapia: ' . implode('; ', $detallesSesiones);
+            } else {
+                // fallback a la observación normal si no hay sesiones
+                $obs = trim($this->Atencion->AtencionCe->CitaObservaciones ?? '');
+            }
+
+        } else {
+            // No es terapia → observación usual
+            $obs = trim($this->Atencion->AtencionCe->CitaObservaciones ?? '');
+        }
+
+        // Truncar de forma segura para UTF-8 (250 chars)
+        $this->Observacion = $obs ? mb_substr($obs, 0, 250) : null;
 
         // dd($consultorio->toArray());
         $consultorio = Consultorio::find($this->Atencion->IdServicioIngreso);

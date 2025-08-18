@@ -21,12 +21,24 @@ class AtencionShowResource extends JsonResource
     public function toArray($request)
     {   
         // Obtener las sesiones a través de la relación completa
-        $sesiones = optional(optional(optional($this->ordenTerapia)->atencion)->sesionTerapia)->sesiones ?? collect();
+        // Calcular progreso: suma de CantidadEjecutada del primer procedimiento
+        $progreso = 0;
 
-        // Calcular los contadores
-        $totalSesiones = $sesiones->count();
-        $progreso = $sesiones->where('Estado', 2)->count();
-        $canceladas = $sesiones->where('Estado', 0)->count();
+        if ($this->IdOrdenTerapia) {
+            $atencionesAnteriores = Atencion::where('IdOrdenTerapia', $this->IdOrdenTerapia)
+                ->where('IdAtencion', '<', $this->IdAtencion)
+                ->with(['procedimientos' => function ($q) {
+                    $q->orderBy('IdAtencionProcedimiento'); // para asegurar el primero
+                }])
+                ->get();
+
+            foreach ($atencionesAnteriores as $atencion) {
+                $primerProcedimiento = $atencion->procedimientos->first();
+                if ($primerProcedimiento) {
+                    $progreso += $primerProcedimiento->CantidadEjecutada ?? 0;
+                }
+            }
+        }
         return [
             'IdAtencion' => $this->IdAtencion,
             'IdPaciente' => $this->IdPaciente,
@@ -59,10 +71,7 @@ class AtencionShowResource extends JsonResource
             'SesionActual' => Atencion::where('IdOrdenTerapia', $this->IdOrdenTerapia)
                 ->where(function ($q) { $q->where('IdAtencion', '<=', $this->IdAtencion); })->count(),
             // Asignar los valores
-            'Progreso' => $progreso,
-            'EjecuSiguiente' => $progreso +1,
-            'Canceladas' => $canceladas,
-            'Total' => $totalSesiones,
+            'Progreso' => $progreso + 1,
             // Control
             'IdEspecialidad' => $this->IdEspecialidadMedico,
 

@@ -96,7 +96,7 @@ export default {
     props: {
         form: { type: Object },
         meta: { type: Object},
-        // readonly: {type: Boolean},
+        readonly: {type: Boolean},
         clearable: {type: Boolean},
         lab: {type: Number}
     },

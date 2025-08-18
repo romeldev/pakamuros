@@ -75,6 +75,7 @@ use Modules\Reporte\Traits\ReporteTopico;
 // use Modules\Topico\Models\DiagnosticoTopico;
 use Modules\Topico\Models\MotivoTopico;
 use Modules\Common\Models\Empleado as ModelsEmpleado;
+use Modules\Rehabilitacion\Models\SesionTerapia;
 
 class Atencion extends ModelSIGH
 {
@@ -457,6 +458,10 @@ class Atencion extends ModelSIGH
     public function sesionTerapia()
     {
         return $this->hasOne(OrdenTerapia::class, 'IdAtencion', 'IdAtencion');
+    }
+    public function sesionesTerapia()
+    {
+        return $this->hasMany(SesionTerapia::class, 'IdAtencion');
     }
 
     public function historiaEmergencia()

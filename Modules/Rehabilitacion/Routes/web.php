@@ -28,6 +28,8 @@ Route::prefix('rehabilitacion')->group(function() {
     Route::apiResource('procedimiento-rehabilitacion', 'ProcedimientoTerapiaController')->parameters([
         'procedimiento-rehabilitacion' => 'atencionProcedimiento'
     ]);
+    Route::delete('atencion-procedimientos/{atencionProcedimiento}', 
+        'ProcedimientoTerapiaController@destroy');
     Route::apiResource('diagnostico-rehabilitacion', 'DiagnosticoTerapiaController')->parameters([
         'diagnostico-rehabilitacion' => 'atencionDiagnostico'
     ]);

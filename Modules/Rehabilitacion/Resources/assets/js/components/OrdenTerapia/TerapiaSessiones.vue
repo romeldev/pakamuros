@@ -111,14 +111,15 @@
 
                             <v-col cols="12" sm="12" md="12">
                                 <Sesiones
-                                    ref="Sesiones"
+                                    ref="Sesiones" :loading="loading"
                                     :IdOrdenTerapia="form.IdOrdenTerapia"
                                     :items="form.Sesiones"
+                                    :IdAtencion="IdAtencion"
                                     :Paciente="form.Info?.Paciente || {}"
-                                    :loadedOrder="loadedOrder"
                                     :estados="meta.sesionEstados"
                                 />
                             </v-col>
+                                    <!-- :loadedOrder="loadedOrder" -->
                         </v-row>
                     </v-col>
                 </v-row>
@@ -146,6 +147,8 @@ export default {
     },
     props: {
         readMode: { type: Boolean, default: false },
+        action: { type: String },
+        IdAtencion: { type: Number },
     },
     components: {
         Sesiones,
@@ -200,6 +203,8 @@ export default {
             loadingMeta: false,
 
             loadedOrder: false,
+
+            initialSesionesCount: 0,  // aquí guardamos la cantidad inicial
         }
     },
 
@@ -210,7 +215,7 @@ export default {
         },
 
         handleUpdateSesiones(data) {
-            // console.log('handleUpdateSesiones', data)
+            console.log('handleUpdateSesiones', data)
             this.$emit('submited', { action: 'edit', item: this.form.data()})
         },
 
@@ -218,14 +223,21 @@ export default {
             this.form.clear()
             this.form.reset()
             this.dialog = true
-
+            console.log(this.action)
             if(!this.loadedMeta) this.getMeta()
 
             await this.getOrden(item.IdOrdenTerapia)
-
+            this.initialSesionesCount = this.form.Sesiones.length
         },
 
         close(){
+            const currentCount = this.form.Sesiones.length
+
+            if (currentCount !== this.initialSesionesCount) {
+                // 👈 solo emite si cambió el número de sesiones
+                this.$emit('closed', { changed: true })
+            }
+
             this.form.clear()
             this.form.reset()
             this.item = null

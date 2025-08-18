@@ -23,6 +23,7 @@ class SesionTerapiaSVRequest extends FormRequest
     {
         $rules = [
             'IdOrdenTerapia' => 'required|integer',
+            'IdAtencion' => 'required|integer',
             'FechaEjecucion' => 'required|date',
         ];
 

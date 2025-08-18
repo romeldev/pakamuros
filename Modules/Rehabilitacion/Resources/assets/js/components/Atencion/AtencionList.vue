@@ -196,6 +196,12 @@
                                                 title="Atender" 
                                                 color="info" size="20">mdi-arrow-right-drop-circle</v-icon>
                                     </v-btn>
+                                    <v-btn icon v-if="item.IdFuenteFinanciamiento == 1 && !item.TieneAlta && item.FechaTriaje == null && isToday(item.FechaHoraIngreso)"
+                                        @click="abrirModalProcedimientos(item)"
+                                        title="Ver procedimientos"
+                                    >
+                                        <v-icon size="20">mdi-clipboard-list</v-icon>
+                                    </v-btn>
                         </template>
                     </v-data-table>
                 </v-col>
@@ -218,6 +224,35 @@
                 </v-col>
             </v-row>
         </v-card-text>
+        <!-- Modal de Procedimientos -->
+        <v-dialog v-model="modalProcedimientos" max-width="800px">
+            <v-card>
+                <v-card-title >
+                    Procedimientos de atención: {{ atencionSeleccionada }}
+                    <v-spacer></v-spacer>
+                    <v-btn dark fab x-small color="error" @click="modalProcedimientos = false">
+                        <v-icon>mdi-close</v-icon>
+                    </v-btn>
+                </v-card-title>
+                <v-divider class="ma-0 mb-2"></v-divider>
+                <v-card-text class="pt-3">
+                    <v-data-table dense
+                        :headers="headersProcedimientos"
+                        :items="procedimientos"
+                        :loading="loadingProcedimientos"
+                        hide-default-footer disable-sort
+                        class="elevation-2"
+                    >
+                        <template v-slot:[`item.Descripcion`]="{ item }">
+                            {{ item.Descripcion || 'Sin descripción' }}
+                        </template>
+                        <template v-slot:[`item.Delete`]="{ item }" >
+                            <v-btn text small @click="removeDetalle(item)"><v-icon small color="error">mdi-delete</v-icon></v-btn>        
+                        </template>
+                    </v-data-table>
+                </v-card-text>
+            </v-card>
+        </v-dialog>
     </v-card>
 </template>
 
@@ -275,6 +310,19 @@ export default {
             meta: { servicios: [] },
 
             itemPlaying: null,
+
+            // Nuevas variables para el modal de procedimientos
+            modalProcedimientos: false,
+            loadingProcedimientos: false,
+            atencionSeleccionada: null,
+            procedimientos: [],
+            headersProcedimientos: [
+                // { text: 'ID', value: 'IdAtencionProcedimiento', align: 'center', width: 100 },
+                { text: 'ID Producto', value: 'IdProducto', align: 'center', width: 120 },
+                { text: 'Código', value: 'Codigo', align: 'center', width: 80 },
+                { text: 'Descripción', value: 'Descripcion' },
+                { text: 'Acciones', value: 'Delete', align: 'center' },
+            ],
         }
     },
 
@@ -296,6 +344,29 @@ export default {
 
 
     methods: {
+        isToday(date) {
+            if (!date) return false;
+            // Compara la fecha del item con la fecha actual (mismo día)
+            return this.$moment(date).isSame(this.$moment(), 'day');
+        },
+        abrirModalProcedimientos(item) {
+            this.atencionSeleccionada = item.IdAtencion
+            this.procedimientos = item.Procedimientos
+            this.modalProcedimientos = true
+        },
+        getObservacionTitle(item) {
+            const messages = [];
+            
+            if (item.IdEstadoFua === 5 && item.Fua?.Estado?.Descripcion) {
+                messages.push(`FUA: ${item.Fua.Estado.Descripcion}`);
+            }
+            
+            if (item.EstadoHis?.Id === 4 && item.EstadoHis.Descripcion) {
+                messages.push(`HIS: ${item.EstadoHis.Descripcion}`);
+            }
+            
+            return messages.join(' | ') || 'Observado';
+        },
         goHojaHis(){
             //this.$router.push({ name: 'his.reportes.atenciones', query: { Fecha: this.form.Fecha } });
             const ruta = this.$router.resolve({ name: 'his.reportes.atenciones', query: { Fecha: this.form.Fecha } }).href;
@@ -307,16 +378,51 @@ export default {
 
         async goToConsulta(item) {
             // validar triaje
-            if(this.servicioRequiereTriaje(item.IdServicioIngreso) && !item.FechaTriaje) {
-            alert('El paciente no pasó por Triaje. Este consultorio se configuró para que los pacientes pasen por triaje antes de ser atendidos.')
-            return
+            if (this.servicioRequiereTriaje(item.IdServicioIngreso) && !item.FechaTriaje) {
+                // Asegurarse que exista FechaHoraIngreso
+                if (!item.FechaHoraIngreso) {
+                    alert('No hay fecha de ingreso registrada. Este consultorio requiere Triaje.');
+                    return;
+                }
+
+                const ingreso = this.$moment(item.FechaHoraIngreso);
+                const ahora = this.$moment();
+                const diffMinutes = ahora.diff(ingreso, 'minutes');
+
+                // 1) Si la fecha de ingreso está en el futuro o dentro de las 3 horas posteriores => requiere triaje
+                if (diffMinutes < 0 || diffMinutes <= 180) {
+                    alert('Este consultorio requiere Triaje. El paciente aún no pasó por Triaje.');
+                    return;
+                }
+
+                // 2) Si ya pasaron más de 3 horas, preguntar si llegó a la atención
+                const llego = confirm('¿Llegó a la atención?'); // true = Sí, false = No
+
+                if (llego) {
+                    // Usuario indica que sí llegó → indicar que requiere triaje y no navegar
+                    alert('El paciente requiere Triaje.');
+                    return;
+                } else {
+                    // Usuario indica que NO llegó → abrir la ruta de procedimientos solo si es el mismo día
+                    if (ingreso.isSame(ahora, 'day')) {
+                        this.$router.push({
+                            name: 'rehabilitacion.atencion.terapias',
+                            params: { id: item.IdAtencion }
+                        });
+                        return;
+                    } else {
+                        // Si no es el mismo día, siempre requiere triaje
+                        alert('Este paciente siempre requiere Triaje. No se permite acceder en días posteriores.');
+                        return;
+                    }
+                }
             }
-            
-            // Si pasa la validación, redirigir
-            this.$router.push({ 
-            name: 'rehabilitacion.atencion.index', 
-            params: { id: item.IdAtencion } 
-            })
+
+            // Si no aplica la validación, redirigir a la atención (comportamiento original)
+            this.$router.push({
+                name: 'rehabilitacion.atencion.index',
+                params: { id: item.IdAtencion }
+            });
         },
 
         clickCrud(action='create', item=null, index=null){
@@ -358,6 +464,37 @@ export default {
                 this.items.splice(index, 1, item)
             }else{
                 this.clearFiltro()
+            }
+        },
+        async removeDetalle(item) {
+            if (!confirm('¿Está seguro de eliminar este procedimiento?')) {
+                return;
+            }
+
+            try {
+                this.loadingProcedimientos = true;
+                const response = await axios.delete(`/rehabilitacion/atencion-procedimientos/${item.IdAtencionProcedimiento}`);
+
+                if (response.data && response.data.success) {
+                    // Eliminar el procedimiento de la lista local
+                    const index = this.procedimientos.findIndex(p => 
+                        p.IdAtencionProcedimiento == item.IdAtencionProcedimiento
+                    );
+                    
+                    if (index !== -1) {
+                        this.procedimientos.splice(index, 1);
+                    }
+                    
+                    this.$toast('success', 'Procedimiento eliminado correctamente');
+                }
+            } catch (error) {
+                let message = 'Error al eliminar el procedimiento';
+                if (error.response && error.response.data) {
+                    message = error.response.data.message || message;
+                }
+                this.$toast('error', message);
+            } finally {
+                this.loadingProcedimientos = false;
             }
         },
     }

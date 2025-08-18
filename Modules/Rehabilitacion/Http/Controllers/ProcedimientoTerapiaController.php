@@ -79,6 +79,7 @@ class ProcedimientoTerapiaController extends Controller
             $idFuenteFinanciamiento = $atencionProcedimiento->atencion->idFuenteFinanciamiento;
             // dd($idFuenteFinanciamiento );
             // 1. Eliminar en AdmisionProcedimiento (siempre se ejecuta)
+            //  dd($idFuenteFinanciamiento, $atencionProcedimiento);
             AdmisionProcedimiento::where('IdAtencion', $idAtencion)
                 ->where('IdProducto', $idProducto)
                 ->delete();
@@ -106,7 +107,7 @@ class ProcedimientoTerapiaController extends Controller
             $deleted = $atencionProcedimiento->deleteData();
 
             DB::connection('sigh')->commit();
-            return response()->json(['data' => $deleted]);
+            return response()->json(['success' => true, 'data' => $deleted]);
         } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);
