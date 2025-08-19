@@ -199,7 +199,7 @@ class OrdenController extends Controller
                     $query->where('id_atencion', $request->BuscarTexto);
                     break;
                 case 'hc': // Historia Clínica
-                    $query->where('NroHistoriaClinica', $request->BuscarTexto);
+                    $query->where('NroDocumento', $request->BuscarTexto);
                     break;
                 case 'ApellidosNombres':
                     $query->where('ApellidosNombres', 'like', '%' . $request->BuscarTexto . '%');

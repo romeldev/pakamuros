@@ -23,6 +23,7 @@
             <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text class="pt-3">
                 <v-row dense>
+                    <template>
                     <!-- Filtro -->
                     <v-col cols="12" sm="6">
                                 <v-autocomplete dense outlined
@@ -35,6 +36,7 @@
                                     @change="() => {
                                         form.IdServicio = null
                                     }"
+                                    disabled
                                 ></v-autocomplete>
                             </v-col>
                             <!-- IdServicio -->
@@ -46,6 +48,7 @@
                                     label="Servicio"
                                     v-model="form.IdServicio"
                                     hide-details="auto"
+                                    disabled
                                 ></v-autocomplete>
                             </v-col>
                             <!-- BuscarPor -->
@@ -55,6 +58,7 @@
                                     label="Buscar por"
                                     v-model="form.BuscarPor"
                                     hide-details="auto"
+                                    v-if="!form.IdAtencion"
                                 ></v-select>
                             </v-col>
                             <!-- BuscarTexto -->
@@ -63,10 +67,11 @@
                                     label="Buscar texto"
                                     v-model="form.BuscarTexto"
                                     hide-details="auto"
+                                    v-if="!form.IdAtencion"
                                 ></v-text-field>
                             </v-col>
                             <!-- CambiarCama -->
-                            <v-col cols="5" sm="6" md="3">
+                            <v-col cols="auto" v-if="this.form.CambiarCama == 0 && !loading">
                                 <v-switch clearable dense outlined
                                     inset
                                     true-value="1"
@@ -74,15 +79,19 @@
                                     label="Cambiar cama"
                                     v-model="form.CambiarCama"
                                     hide-details="auto"
-                                    class="mt-1"
+                                    class="mt-1 mr-2"
                                     @change="getData()"
                                 ></v-switch>
                             </v-col>
 
                             <!-- Actions -->
-                            <v-col cols="2" sm="2" md="2">
+                            <v-col cols="auto" v-if="!form.IdAtencion">
                                 <v-btn @click="getData()" fab small hide-details="auto" dark class="primary" title="BUSCAR"><v-icon>mdi-magnify</v-icon></v-btn>
                             </v-col>
+                    </template>
+                    <template>
+
+                    </template>
 
                             <!-- Atenciones -->
                             <v-col cols="12" sm="12">
@@ -316,6 +325,7 @@ export default {
                 IdCuenta: null,
                 Historia: null,
                 CambiarCama: 0,
+                IdAtencion: null, // <-- agregar aquí
 
                 ConOxigeno: null,
                 ConVentilador: null,
@@ -379,19 +389,36 @@ export default {
 
         async open(cama) {
             this.dialog = true
-            this.cama = cama
+            this.cama = cama || null
 
-            const servicio = this.servicios.find(x => x.IdServicio === cama.IdServicioActual)
-            //const servicio = this.servicios.find(x => x.IdServicio === cama.IdServicioPropietario)
-            if(servicio) {
-                this.form.IdTipoServicio = servicio.IdTipoServicio
-                this.form.IdServicio = servicio.IdServicio
+            if (this.cama) {
+                const servicio = this.servicios.find(x => x.IdServicio === this.cama.IdServicioActual)
+                if (servicio) {
+                    this.form.IdTipoServicio = servicio.IdTipoServicio
+                    this.form.IdServicio = servicio.IdServicio
+                }
+
+                // Si la cama viene con paciente/atención, usamos IdAtencion para filtrar
+                if (this.cama.IdAtencion) {
+                    this.form.IdAtencion = this.cama.IdAtencion
+                    
+                    // Forzamos CambiarCama = 1 cuando abrimos desde una cama ocupada
+                    this.form.CambiarCama = 1
+                } else {
+                    // Si la cama no tiene IdAtencion pero tiene paciente, podríamos usar IdPaciente
+                    this.form.IdAtencion = null
+                }
+            } else {
+                this.form.IdAtencion = null
             }
 
-            this.getData();
+            this.getData()
         },
 
+
         close() {
+            this.form.clear()
+            this.form.reset()
             this.dialog = false
             this.cama = null
         },
