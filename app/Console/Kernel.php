@@ -35,7 +35,7 @@ class Kernel extends ConsoleKernel
         // $schedule->command('sis:consultar-paquetes')->everyTwoMinutes();
 
         $schedule->command('susalud:acreditar-pacientes')
-        ->dailyAt('11:05')
+        ->dailyAt('00:00')
         ->withoutOverlapping();
     }
 
