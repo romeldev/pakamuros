@@ -69,7 +69,7 @@ trait FuaSync
             $seUsaEnRecetasFarm = $recetaDetallesFarm->where('idDiagnostico', $atencionDiagnostico->IdDiagnostico)->count()>0;
             $seUsaEnRecetasServ = $recetaDetallesServ->where('idDiagnostico', $atencionDiagnostico->IdDiagnostico)->count()>0;
 
-            if($seUsaEnProcedimientos || $seUsaEnRecetasFarm || $seUsaEnRecetasServ) {
+            if($seUsaEnProcedimientos || $seUsaEnRecetasFarm || $seUsaEnRecetasServ || $atencionDiagnostico->TipoIE == 'E') {
                 $counterDx++;
                 $x = new FuaDiagnostico([
                     'NumeroDx' => $counterDx,
