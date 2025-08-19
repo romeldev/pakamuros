@@ -23,7 +23,7 @@
                     <!-- tipo diagnostico -->
                     <v-col cols="12" v-if="HisProgramas" sm="3">
                         <v-select dense outlined 
-                            :items="SubClasificacionesDx.filter(x => x.IdClasificacionDx==IdClasificacionDx)" 
+                            :items="_subClasificacionesDx" 
                             label="Tipo"
                             v-model="form.IdSubclasificacionDx"
                             hide-details="auto" 
@@ -173,6 +173,10 @@ export default {
         apiResource(){
             if (this.orden.IdTipoServicio == 1) return '/externa/atencion-procedimientos'
             else return '/procedimiento/atencion-procedimientos'
+        },
+
+        _subClasificacionesDx(){
+            return this.SubClasificacionesDx.filter(x => x.IdClasificacionDx == this.IdClasificacionDx)
         }
 
     },
@@ -195,6 +199,10 @@ export default {
                 this.form.IdAtencion = item.IdAtencion
                 this.form.CantidadSolicitada = 1
                 this.form.CantidadEjecutada = 1
+
+                const subClasificacion = this._subClasificacionesDx.find(item => item.Codigo == 'D')
+                this.form.IdSubclasificacionDx = subClasificacion?.IdSubclasificacionDx
+                
             }
         },
 
