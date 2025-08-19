@@ -189,6 +189,6 @@ export default {
     }
 
     .imagenologia{
-        background-color: #4b6584;
+        background-color: #ff8c00;
     }
 </style>
