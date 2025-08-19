@@ -271,10 +271,10 @@ export default {
             form: new Form({
                 // Fecha: this.$moment().format('YYYY-MM-DD'),
                 Fecha: this.$moment().format('YYYY-MM-DD'),
-                BuscarPor: 'NroCuenta',
+                BuscarPor: 'NroDocumento',
                 BuscarTexto: null,
                 IdServicio: null,
-                Orden: 'DESC',
+                Orden: 'ASC',
             }),
 
             filtros: [
