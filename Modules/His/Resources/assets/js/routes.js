@@ -15,6 +15,11 @@ export default [
         name: "his.reportes.atenciones",
         component: require('@moduleHis/views/HisAtenciones.vue').default,
     },
+    { // atenciones odonto - agrupados
+        path: "/spa/his/reportes/his-grupo",
+        name: "his.reportes.odonto",
+        component: require('@moduleHis/views/HisGrupo.vue').default,
+    },
     { // REPORTE PRODUCTIVIDAD
         path: "/spa/his/reportes/productividad",
         name: "his.reportes.productividad",

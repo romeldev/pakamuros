@@ -18,6 +18,15 @@ export default {
             clave: "ID_HojaHIS",
             color: "",
         },
+
+        {
+            icon: "mdi-file-document-multiple",
+            title: "Hoja HIS Odonto",
+            to: { name: "his.reportes.odonto"},
+            clave: "ID_HojaHIS",
+            color: "",
+        },
+
         {
             icon: "mdi-file-document-multiple",
             title: "Productividad",
