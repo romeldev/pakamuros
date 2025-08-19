@@ -27,6 +27,8 @@
                         <v-col cols="12">
                             <RespuestaDiagnosticos
                                 v-model="form.Diagnosticos"
+                                :Tipo="2"
+                                :IdInterconsulta="solicitud?.IdInterconsulta"
                                 :IdFuenteFinanciamiento="solicitud?.IdFuenteFinanciamiento"
                                 :IdTipoServicio="solicitud?.IdTipoServicio"
                             />

@@ -28,6 +28,7 @@
                                 rounded
                                 filled
                                 @change="onSubmit"
+                                clearable
                             >
                                 <template #append>
                                     <v-icon>mdi-magnify</v-icon>

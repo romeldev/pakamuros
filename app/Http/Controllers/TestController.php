@@ -2,8 +2,6 @@
 namespace App\Http\Controllers;
 
 use Modules\Firma\Http\Controllers\FirmaController;
-use Modules\SIS\Models\FuaError;
-use Modules\SISPRO\Models\Fua;
 
 class TestController extends Controller
 {

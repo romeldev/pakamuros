@@ -55,6 +55,10 @@ Route::prefix('common')->group(function() {
     
     Route::get('/interconsultas/solicitudes/{interconsulta}', 'InterconsultaSolicitudController@show');
 
+    Route::apiResource('/interconsulta-diagnosticos', 'InterconsultaDiagnosticoController')
+        ->parameters(['interconsulta-diagnosticos   ' => 'interconsultaDiagnostico'])
+        ->only(['store']);
+
 
     Route::apiResource('solicitudes-procedimientos', 'SolicitudProcedimientoController')
         ->parameters(['solicitudes-procedimientos' => 'solicitudProcedimiento']);
