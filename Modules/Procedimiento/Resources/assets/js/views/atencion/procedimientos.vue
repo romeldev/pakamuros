@@ -17,7 +17,7 @@
             <Recetas ref="Recetas"
                 :readonly="!ateProcEditable"
                 :atencion="atencion"
-                :diagnosticos="diagnosticos"
+                :diagnosticos="_diagnosticos"
                 :IdMedico="atencion.IdMedicoIngreso"
                 :IdServicio="atencion.IdServicioIngreso"
                 :items="recetasFarm"
@@ -78,7 +78,7 @@ export default {
     },
 
     mounted(){
-        this.form.fill(this.datosOrden)
+        this.form.fill(this.datosOrden) 
     },
 
     computed: {
@@ -86,6 +86,7 @@ export default {
             orden: (state) => state.procedimiento.orden.orden,
             atencion: (state) => state.procedimiento.orden.atencion,           
             diagnosticos: (state) => state.procedimiento.orden.diagnosticos,
+            diagnosticosEgreso: (state) => state.procedimiento.orden.diagnosticosEgreso,
             procedimientos: (state) => state.procedimiento.orden.procedimientos,
             atencionFechaExacta: (state) => state.system.config.AtencionCeFechaExacta=='1',
             servicios: (state) => state.repo.maestras.servicios,
@@ -101,6 +102,10 @@ export default {
 
         showLabs(){
             return this.orden.EsConsultaExterna && this.atencion.HisProgramas
+        },
+
+        _diagnosticos(){
+            return this.diagnosticos.concat(this.diagnosticosEgreso)
         }
     },
 

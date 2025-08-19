@@ -91,20 +91,20 @@ trait HisBuilder
 
     public function getDiagnosticos(){
 
-        return $this->Atencion->Actividades->filter(function($item){
-            return $item->TipoAct == 'DX';
-        })->map(function($item){
-            return new HisDiagnostico([
-                'Codigo' => $item->Codigo,
-                'CodigoLote' => $item->CodigoLote,
-                'TipoDx' => $item->TipoDx,
-                'Orden' => $item->Orden,
-                'IdHisLab' => $item->IdHisLab,
-                'IdHisLab2' => $item->IdHisLab2,
-                'IdHisLab3' => $item->IdHisLab3,
-                'TipoItem' => $item->TipoItem,
-                'ValorNumericoLabs' => $item->ValorNumericoLabs,
-            ]);
+        return $this->Atencion->Actividades
+                ->filter(fn($item) => $item->TipoAct == 'DX')
+                ->map(function($item, $index){
+                    return new HisDiagnostico([
+                        'Codigo' => $item->Codigo,
+                        'CodigoLote' => $item->CodigoLote,
+                        'TipoDx' => $item->TipoDx,
+                        'Orden' => $index+1,
+                        'IdHisLab' => $item->IdHisLab,
+                        'IdHisLab2' => $item->IdHisLab2,
+                        'IdHisLab3' => $item->IdHisLab3,
+                        'TipoItem' => $item->TipoItem,
+                        'ValorNumericoLabs' => $item->ValorNumericoLabs,
+                    ]);
         });
     }
 

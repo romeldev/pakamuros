@@ -81,6 +81,13 @@ trait FuaSync
             }
         }
 
+        // quedarme con el diagnostico de ingreso si es el mismo el de egreso
+        $items = $items
+                ->groupBy('CodigoDx')
+                ->flatMap(fn($group) => $group->count()>1 ? $group->where('TipoIE', 'I') : $group)
+                ->values()
+                ->map(fn($item, $i) => tap($item, fn($it) => $it->NumeroDx = $i + 1));
+
         $this->FuaDiagnosticos()->delete();
         $this->FuaDiagnosticos()->saveMany($items);
         return true;

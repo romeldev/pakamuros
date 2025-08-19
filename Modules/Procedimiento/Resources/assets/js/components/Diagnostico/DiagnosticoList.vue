@@ -141,6 +141,20 @@ export default {
             deleting: -1,
 
             updating: [],
+            
+            headers: [
+                { text: 'Codigo', value: 'Codigo', align: 'center', width: 100 },
+                { text: 'Codigo SIS', value: 'CodigoSis', align: 'center', width: 100 },
+                { text: 'Código HIS', value: 'CodigoHis', align: 'center', width: 100 },
+                { text: 'Descripcion', value: 'Diagnostico' },
+                { text: 'Tipo Dx', value: 'IdSubClasificacionDx', width: 120, align: 'center' },
+                { text: 'Lab 1', value: 'HisLab', width: 80, align: 'center' },
+                { text: 'Lab 2', value: 'HisLab2', width: 80, align: 'center' },
+                { text: 'Lab 3', value: 'HisLab3', width: 80, align: 'center' },
+                
+                { text: 'Acciones', value: 'actions', width: 100, align: 'center' },
+            ],
+
             LAB_NUMERIC:999999,
         }
     },
@@ -164,27 +178,6 @@ export default {
 
             // retornar solo registros unicos por CodigoSIS
             return duplicados.filter((x, index, self) => self.findIndex(y => y.CodigoSis==x.CodigoSis) === index)
-        },
-
-        headers() {
-            const headers = [
-                { text: 'Código CIE10', value: 'Codigo', align: 'center', width: 120 },
-                { text: 'Código SIS', value: 'CodigoSis', align: 'center', width: 100 },
-                { text: 'Código HIS', value: 'CodigoHis', align: 'center', width: 100 },
-                { text: 'Descripción', value: 'Diagnostico' },
-                { text: 'Tipo Dx', value: 'IdSubClasificacionDx', width: 120, align: 'center' },
-            ];
-            if (this.HisProgramas) {
-                headers.push(
-                    { text: 'Lab 1', value: 'HisLab', width: 80, align: 'center' },
-                    { text: 'Lab 2', value: 'HisLab2', width: 80, align: 'center' },
-                    { text: 'Lab 3', value: 'HisLab3', width: 80, align: 'center' }
-                );
-            }
-            headers.push(
-                { text: 'Acciones', value: 'actions', width: 100, align: 'center' }
-            );
-            return headers;
         },
 
         apiResource(){

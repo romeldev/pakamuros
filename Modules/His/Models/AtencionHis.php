@@ -2,6 +2,7 @@
 
 namespace Modules\His\Models;
 use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Maestra\ClasificacionDx;
 use Modules\ConsultaExterna\Models\HisLab;
 
 class AtencionHis extends Atencion
@@ -10,7 +11,13 @@ class AtencionHis extends Atencion
     public function getActividadesAttribute(){
         $counter = 1;
         $detalles = collect([]);
-        foreach ($this->AtencionDiagnosticos as $dx) {
+
+        $diagnosticos = $this->AtencionDiagnosticos
+                        ->groupBy('IdDiagnostico')
+                        ->flatMap(fn($group) => $group->count()>1 ? [$group->first(fn($item) => $item->IdClasificacionDx !== ClasificacionDx::EGRESO)] : $group)
+                        ->values();
+
+        foreach ($diagnosticos as $dx) {
             $item = (object) [
                 'Orden' => $counter,
                 'Descripcion' => $dx->Diagnostico->Descripcion,

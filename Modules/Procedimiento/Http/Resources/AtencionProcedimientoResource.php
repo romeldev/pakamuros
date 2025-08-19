@@ -42,9 +42,9 @@ class AtencionProcedimientoResource extends JsonResource
             'IdHisLab2' => $this->IdHisLab2,
             'IdHisLab3' => $this->IdHisLab3,
 
-            'HisLab' => $this->HisLab,
-            'HisLab2' => $this->HisLab2,
-            'HisLab3' => $this->HisLab3,
+            'HisLab' => $this->IdHisLab ? $this->HisLab : null,
+            'HisLab2' => $this->IdHisLab2 ? $this->HisLab2 : null,
+            'HisLab3' => $this->IdHisLab3 ? $this->HisLab3 : null,
 
             'LabNumeric' => $this->getValorNumeric(1),
             'Lab2Numeric' => $this->getValorNumeric(2),

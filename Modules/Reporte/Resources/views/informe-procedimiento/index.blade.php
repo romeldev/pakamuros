@@ -283,6 +283,10 @@
                     <div class="text-bold">Descripción</div>
                     <div>{!! nl2br(e( $orden->DescripcionResultado)) !!}</div>
                 </li>
+                <li>
+                    <div class="text-bold">Hallazgo</div>
+                    <div>{!! nl2br(e( $orden->Hallazgo)) !!}</div>
+                </li>
             </ol>
         </li>
 

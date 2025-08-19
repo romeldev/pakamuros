@@ -240,7 +240,7 @@ trait FuaBuilder
             return $x;
         });
 
-        // eliminar los diagnosticos repetidos(Ingreso-Egreso) y quedarme con el de ingreso
+        // quedarme con el diagnostico de ingreso si es el mismo el de egreso
         $fuaDiagnosticos = $fuaDiagnosticos
                             ->groupBy('CodigoDx')
                             ->flatMap(fn($group) => $group->count()>1 ? $group->where('TipoIE', 'I') : $group)

@@ -23,58 +23,10 @@
         </v-card-subtitle>
         <v-divider class="ma-0" v-if="items.length"></v-divider>
         <v-card-text class="pa-0" v-if="items.length">
-            
-            <!-- <template v-for="(item, key) in items">
-                <v-card :key="`card-${key}`" tile flat>
-                    <v-row no-gutters class="pa-2">
-                        <v-col cols="12">                           
-                            <v-menu offset-y tabindex="-1">
-                                <template v-slot:activator="{ on, attrs }">
-                                    <v-btn icon small
-                                        v-bind="attrs"
-                                        v-on="on"
-                                        tabindex="-1"
-                                    >
-                                        <v-icon small>mdi-cog</v-icon>
-                                    </v-btn>
-                                </template>
-                                <v-list dense class="py-0">
-                                    <v-list-item @click="clickCrud('show', item)">
-                                        <v-list-item-title>
-                                            Ver
-                                        </v-list-item-title>
-                                    </v-list-item>
-                                    <v-list-item @click="clickCrud('edit', item)" v-if="!readonly">
-                                        <v-list-item-title>
-                                            Editar
-                                        </v-list-item-title>
-                                    </v-list-item>
-                                    <v-list-item @click="clickCrud('delete', item)" v-if="!readonly">
-                                        <v-list-item-title>
-                                            Eliminar
-                                        </v-list-item-title>
-                                    </v-list-item>
-                                </v-list>
-                            </v-menu>
-
-                            <span>{{ `${item.CodigoProducto} - ${item.NombreProducto}` }}</span>
-
-                            <b>{{ `(EJE: ${item.CantidadEjecutada===null? '__' :item.CantidadEjecutada}/${item.CantidadSolicitada})` }}</b>
-
-                            <v-chip x-small outlined color="success">DX: {{ item.CodigoDx }}</v-chip>
-                        </v-col>
-                        <v-col cols="12" class="text-caption">
-                            <span>{{ item.Observacion }}</span>
-                        </v-col>                    
-                    </v-row>
-                </v-card>
-                <v-divider class="ma-0" :key="`divider-${key}`"></v-divider>
-            </template> 
-        -->
 
             <v-data-table
                 dense
-                :headers="headers"
+                :headers="headers.filter(h => !h.value.includes('HisLab') || items.some(i => i[h.value]))"
                 :items="items"
                 disable-sort
                 disable-filtering
@@ -102,7 +54,19 @@
                     <template v-if="item.Resultado" >         
                         <v-icon :color="item.Resultado.length <= 50 ? 'success' : 'danger'">mdi-check</v-icon>                        
                     </template>
-                </template>  
+                </template>
+                
+                <template v-slot:[`item.HisLab`]="{ item }" >
+                        {{ (item.HisLab?.Codigo == LAB_NUMERIC && item.HisLab?.Estado == '1')  ? item.LabNumeric : item.HisLab?.Valor}}
+                </template>
+
+                <template v-slot:[`item.HisLab2`]="{ item }" >
+                    {{ (item.HisLab2?.Codigo == LAB_NUMERIC && item.HisLab2?.Estado == '1')  ? item.Lab2Numeric : item.HisLab2?.Valor}}
+                </template>
+
+                <template v-slot:[`item.HisLab3`]="{ item }" >
+                    {{ (item.HisLab3?.Codigo == LAB_NUMERIC && item.HisLab3?.Estado == '1')  ? item.Lab3Numeric : item.HisLab3?.Valor}}
+                </template>
 
                 <template v-slot:[`item.actions`]="{ item }" >
                     <!-- Menu -->
@@ -138,8 +102,6 @@
                     </v-menu>
                 </template>
 
-                           
-            
             </v-data-table>
 
         </v-card-text>
@@ -171,12 +133,17 @@ export default {
             }),
             headers: [
                 { text: "Código", value: "CodigoProducto", align: "center" },
+                //{ text: "Código His", value: "CodigoHis", align: "center" },
                 { text: "Descripción", value: "NombreProducto" },                             
                 { text: "Diagnóstico", value: "CodigoDx", align: "center" },
                 { text: "Resultado", value: "Resultado", align: "center" },
                 { text: "Ejecutado", value: "CantidadEjecutada", align: "center" },
+                { text: 'Lab 1', value: 'HisLab', width: 80, align: 'center' },
+                { text: 'Lab 2', value: 'HisLab2', width: 80, align: 'center' },
+                { text: 'Lab 3', value: 'HisLab3', width: 80, align: 'center' },
                 { text: "Acciones", value: "actions", width: 100, align: "center" },
             ],
+            LAB_NUMERIC:999999,
         }
         
     },

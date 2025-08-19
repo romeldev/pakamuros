@@ -74,7 +74,7 @@
 
             <v-data-table
                 dense
-                :headers="headers"
+                :headers="headers.filter(h => !h.value.includes('HisLab') || items.some(i => i[h.value]))"
                 :items="items"
                 disable-sort
                 disable-filtering
@@ -91,7 +91,20 @@
                     <template v-if="item.CodigoDx">                        
                         <v-chip x-small outlined color="success">{{ item.CodigoDx }}</v-chip>
                     </template>
-                </template>  
+                </template>
+                
+                <template v-slot:[`item.HisLab`]="{ item }" >
+                        {{ (item.HisLab?.Codigo == LAB_NUMERIC && item.HisLab?.Estado == '1')  ? item.LabNumeric : item.HisLab?.Valor}}
+                </template>
+
+                <template v-slot:[`item.HisLab2`]="{ item }" >
+                    {{ (item.HisLab2?.Codigo == LAB_NUMERIC && item.HisLab2?.Estado == '1')  ? item.Lab2Numeric : item.HisLab2?.Valor}}
+                </template>
+
+                <template v-slot:[`item.HisLab3`]="{ item }" >
+                    {{ (item.HisLab3?.Codigo == LAB_NUMERIC && item.HisLab3?.Estado == '1')  ? item.Lab3Numeric : item.HisLab3?.Valor}}
+                </template>
+
 
                 <template v-slot:[`item.CantidadEjecutada`]="{ item }">                
                     <template v-if="item.CantidadEjecutada">         
@@ -184,8 +197,12 @@ export default {
                 { text: "Diagnóstico", value: "CodigoDx", align: "center" },
                 { text: "Resultado", value: "Resultado", align: "center" },
                 { text: "Ejecutado", value: "CantidadEjecutada", align: "center" },
+                { text: 'Lab 1', value: 'HisLab', width: 80, align: 'center' },
+                { text: 'Lab 2', value: 'HisLab2', width: 80, align: 'center' },
+                { text: 'Lab 3', value: 'HisLab3', width: 80, align: 'center' },
                 { text: "Acciones", value: "actions", width: 100, align: "center" },
             ],
+            LAB_NUMERIC:999999,
         }
         
     },
