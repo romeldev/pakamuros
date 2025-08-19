@@ -176,31 +176,55 @@ class PacienteRequest extends FormRequest
     }
 
     public function historiaUnica() {
-        $errors = null;
-        if( in_array($this->IdTipoNumeracion, [sghTipoNumeracionDeNroHistoria_sghHistoriaDefinitivaManual, sghTipoNumeracionDeNroHistoria_sghHistoriaDefinitivaAutomatica, sghTipoNumeracionDeNroHistoria_sghHistoriaDefinitivaReciclada])) {
-            // rsPacientes = mo_AdminAdmision.PacientesObtenerConElMismoNroHistoriaDefinitiva(oDOPaciente)
+        // Siempre devolvemos un array (vacío si no hay errores)
+        $errors = [];
 
-            $NroHistoriaClinica = GeneradorNroHistoriaClinica::nextNumero($this->IdTipoNumeracion);
+        $tiposValidos = [
+            sghTipoNumeracionDeNroHistoria_sghHistoriaDefinitivaManual,
+            sghTipoNumeracionDeNroHistoria_sghHistoriaDefinitivaAutomatica,
+            sghTipoNumeracionDeNroHistoria_sghHistoriaDefinitivaReciclada
+        ];
 
-            $IdPaciente = $this->IdPaciente;
-
-            $pacienteExiste = Paciente::whereIn('IdTipoNumeracion', [1,2,3])
-                ->where('NroHistoriaClinica', $NroHistoriaClinica)
-                ->where('IdPaciente', '<>', $IdPaciente)
-                ->first();
-
-            if($pacienteExiste) {
-                $nombrePaciente = implode(" ", [
-                    $pacienteExiste->IdPaciente,
-                    $pacienteExiste->ApellidoPaterno,
-                    $pacienteExiste->ApellidoMaterno,
-                    $pacienteExiste->PrimerNombre,
-                ]);
-
-                $errors['NroHistoriaClinica'] = "Existe un paciente con el mismo numero de historia clinica: $nombrePaciente";
-            }
-
+        if (!in_array($this->IdTipoNumeracion, $tiposValidos, true)) {
             return $errors;
+        }
+
+        // Si ya existe NroHistoriaClinica (por ejemplo al actualizar), lo usamos.
+        // Solo generamos uno nuevo si está vacío o si se ha cambiado explícitamente el tipo.
+        $NroHistoriaClinica = trim((string) ($this->NroHistoriaClinica ?? ''));
+
+        // Opcional: si quieres regenerar solo cuando cambia el tipo, descomenta:
+        // if ($this->exists) {
+        //     $oldTipo = $this->getOriginal('IdTipoNumeracion');
+        //     if ($oldTipo != $this->IdTipoNumeracion) {
+        //         $NroHistoriaClinica = '';
+        //     }
+        // }
+
+        if ($NroHistoriaClinica === '') {
+            $NroHistoriaClinica = GeneradorNroHistoriaClinica::nextNumero($this->IdTipoNumeracion);
+            if (empty($NroHistoriaClinica)) {
+                $errors['NroHistoriaClinica'] = 'No se pudo generar el número de historia clínica';
+                return $errors;
+            }
+        }
+
+        $IdPaciente = $this->IdPaciente;
+
+        $pacienteExiste = Paciente::select('IdPaciente', 'ApellidoPaterno', 'ApellidoMaterno', 'PrimerNombre')
+            ->whereIn('IdTipoNumeracion', [1,2,3])
+            ->where('NroHistoriaClinica', $NroHistoriaClinica)
+            ->where('IdPaciente', '<>', $IdPaciente)
+            ->first();
+
+        if ($pacienteExiste) {
+            $nombres = array_filter([
+                $pacienteExiste->ApellidoPaterno,
+                $pacienteExiste->ApellidoMaterno,
+                $pacienteExiste->PrimerNombre,
+            ]);
+            $nombrePaciente = trim(implode(' ', $nombres));
+            $errors['NroHistoriaClinica'] = "Existe un paciente con el mismo número de historia clínica: {$pacienteExiste->IdPaciente} {$nombrePaciente}";
         }
 
         return $errors;

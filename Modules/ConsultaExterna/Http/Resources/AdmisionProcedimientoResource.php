@@ -20,6 +20,7 @@ class AdmisionProcedimientoResource extends JsonResource
             'Nombre' => $producto->Codigo.' '.$producto->Nombre,
             'IdDiagnostico' => $this->IdDiagnostico,
             'Cantidad' => $this->CantidadSolicitada,
+            'Precio' => $this->Precio,
 
         ];
     }

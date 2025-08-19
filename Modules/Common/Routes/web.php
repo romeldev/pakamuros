@@ -94,7 +94,10 @@ Route::prefix('common')->group(function() {
 
     Route::apiResource('catalogo-servicios', 'CatalogoServicioController')
         ->parameters(['catalogo-servicios' => 'catalogoServicio']);
-
+    // ruta para autorizacino de modificacin en catalogo servicios
+    Route::get('/informacion-usuario','CatalogoServicioController@getInformacionUserAutoriza');
+    Route::post('/catalogo/validar-usuario', 'CatalogoServicioController@validarUsuario');
+    
     Route::apiResource('parametros', 'ParametroController')
         ->parameters(['parametros' => 'parametro']);
     // UPS

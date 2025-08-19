@@ -6,13 +6,14 @@
                 @click:create="$emit('click:crud')">
                 <template #body.append>
                     <v-col cols="12" md="4">
-                        <v-text-field label="Nombre|Codigo" v-model="form.Search" hide-details dense outlined clearable
+                        <v-text-field label="Nombre | Código" v-model="form.Search" hide-details dense outlined clearable
                             @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
                     <v-col cols="12" md="3">
-                        <v-autocomplete label="Examén" v-model="form.IdExamenPlantilla" :items="meta.examenes" hide-details dense
-                            outlined clearable @change="getData()" @keydown.enter="getData()" />
+                        <v-autocomplete label="Examen" :menu-props="{ maxWidth: 600, }" v-model="form.IdExamenPlantilla" 
+                            :items="meta.examenes" hide-details dense outlined
+                            clearable @change="getData()" @keydown.enter="getData()" />
                     </v-col>
                 </template>
             </CDataFilter>
@@ -33,21 +34,25 @@
                     </v-chip>
                 </template>
                 <template #EnUso="{ item }">
-                    <v-chip :color="item.EnUso ? 'primary' : 'error'" x-small outlined>
+                    <v-chip :color="item.EnUso ? 'primary' : 'error'" x-small>
                         {{ item.EnUso ? 'Si' : 'No' }}
                     </v-chip>
                 </template>
                 <template #Estado="{ item }">
-                    <v-chip :color="item.Estado ? 'primary' : 'error'" x-small outlined>
+                    <v-chip :color="item.Estado ? 'primary' : 'error'" x-small>
                         {{ item.Estado ? 'ACTIVO' : 'INACTIVO' }}
                     </v-chip>
                 </template>
                 <template #ExamenesPlantillas="{ item }">
                     <template v-if="item.ExamenesPlantillas.length > 0">
-                        <v-chip v-for="(row, index) in item.ExamenesPlantillas" :key="index" class="mr-2" x-small
-                            outlined>
-                            {{ row }}
-                        </v-chip>
+                        <v-tooltip bottom v-for="(row, index) in item.ExamenesPlantillas" :key="index">
+                            <template v-slot:activator="{ on, attrs }">
+                                <v-chip class="mr-2" x-small outlined v-bind="attrs" v-on="on" >
+                                {{ truncateText(row, 30) }}
+                                </v-chip>
+                            </template>
+                            <span v-if="row.length > 30">{{ row }}</span>
+                        </v-tooltip>
                     </template>
                     <template else></template>
                 </template>
@@ -65,7 +70,7 @@
 export default {
     data: () => ({
         permissions: 'LabPlantillas',
-        title: "Pruebas de Laboratorio",
+        title: "PRUEBAS DE LABORATORIO",
         icon: "mdi-test-tube",
         apiUrl: "/lab/plantilla/prueba",
         meta: {},
@@ -75,19 +80,19 @@ export default {
             IdExamenPlantilla: null,
         }),
         headers: [
-            { text: "Id", value: "IdPruebaPlantilla" },
-            { text: "CodigoCPMS", value: "CodigoInterno" },
-            { text: "Descripción", value: "Descripcion" },
-            { text: "Medida", value: "Medida" },
-            { text: "Tipo de referencial", value: "TipoValorReferencial" },
-            { text: "Valor referencial", value: "MinimoValorReferencial" },
-            { text: "Tipo Campo", value: "TipoCampoText" },
-            { text: "Datos seleccionables", value: "DatosCombo" },
-            { text: "Método", value: "Metodo" },
-            { text: "EnUso", value: "EnUso" },
-            { text: "Estado", value: "Estado" },
-            { text: "ExamenesPlantillas", value: "ExamenesPlantillas" },
-            { text: "Actions", value: "actions" },
+            // { text: "Id", value: "IdPruebaPlantilla" },
+            { text: "Código CPMS", value: "CodigoInterno", align: 'center' },
+            { text: "Descripción", value: "Descripcion", align: 'center' },
+            { text: "Medida", value: "Medida", align: 'center' },
+            { text: "T. de referencial", value: "TipoValorReferencial", align: 'center' },
+            { text: "Valor referencial", value: "MinimoValorReferencial", align: 'center' },
+            { text: "Tipo Campo", value: "TipoCampoText", align: 'center' },
+            { text: "Datos seleccionables", value: "DatosCombo", align: 'center' },
+            { text: "Método", value: "Metodo", align: 'center' },
+            { text: "En Uso", value: "EnUso", align: 'center' },
+            { text: "Estado", value: "Estado", align: 'center' },
+            { text: "Exámenes Plantillas", value: "ExamenesPlantillas", align: 'center' },
+            { text: "Acciones", value: "actions", align: 'center' },
         ]
     }),
     mounted() {
@@ -112,6 +117,11 @@ export default {
             } catch (error) {
                 this.$toast2('error', error)
             }
+        },
+        truncateText(text, maxLength) {
+            if (!text) return '';
+            if (text.length <= maxLength) return text;
+            return text.substring(0, maxLength) + '...';
         },
         getValorReferencial(item) {
             let tipoValorReferencial = item.TipoValorReferencial;

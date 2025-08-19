@@ -13,7 +13,7 @@
         <v-divider class="ma-0"></v-divider>
         <v-card-text>
             <v-row dense>
-                <v-col cols="12" sm="6" md="5" lg="5">
+                <v-col cols="12" sm="7" md="5" lg="5">
                     <v-text-field dense outlined
                         type="search" clearable
                         label="Buscar Filtro"
@@ -25,7 +25,7 @@
                         class="input-prepend"
                     >
                         <template #prepend>
-                            <div style="width: 200px;">
+                            <div style="width: 170px;">
                                 <v-select dense outlined
                                     :items="filtros"
                                     label="Filtro"
@@ -40,14 +40,14 @@
                     </v-text-field>
                 </v-col>
 
-                <v-col cols="6" sm="4" md="3">
+                <v-col cols="5" sm="5" md="3">
                     <v-text-field dense outlined clearable hide-details="auto" 
                         v-model="form.Desde" 
                         label="Fecha Inicio" 
                         type="date">
                     </v-text-field>
                 </v-col>
-                <v-col cols="6" sm="4" md="3">
+                <v-col cols="5" sm="6" md="3">
                     <v-text-field dense outlined clearable hide-details="auto" 
                         v-model="form.Hasta" 
                         label="Fecha Fin" 

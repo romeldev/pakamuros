@@ -62,7 +62,7 @@
                             :readonly="readonly" :clearable="clearable"></v-text-field>
                     </v-col>
                     <!-- LABS -->
-                    <LabForm :meta="meta" :form="form" v-if="HisProgramas"/>
+                    <LabForm :meta="meta" :form="form" v-if="HisProgramas" :clearable="clearable" :readonly="readonly"/>
 
                     <!-- Resultado -->
                     <v-col cols="12">

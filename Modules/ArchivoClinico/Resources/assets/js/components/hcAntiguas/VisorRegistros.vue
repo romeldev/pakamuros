@@ -1,8 +1,8 @@
 <template>
     <v-card elevation="0">
-        <v-card-title class="p-0">
+        <v-card-title>
             <v-tabs centered next-icon="mdi-arrow-right-bold-box-outline" prev-icon="mdi-arrow-left-bold-box-outline"
-                show-arrows v-model="tab" color="primary" icons-and-text>
+                show-arrows v-model="tab" color="primary" dense icons-and-text background-color="blue lighten-5">
                 <v-tab href="#tab-1" dense>
                     <v-icon>mdi-information-outline</v-icon>
                     INFO
@@ -21,36 +21,62 @@
                 <span>SUBIR ARCHIVO</span>
             </v-tooltip> -->
         </v-card-title>
-        <v-card-text>
+        <v-card-text class="mt-0">
             <v-tabs-items v-model="tab">
                 <v-tab-item value="tab-1">
                     <!-- <div style="width: 100vw; height: 100vh;"> -->
-                    <v-row>
-                        <v-col cols="12" sm="4" md="4" lg="4" xl="4">
+                    <v-row class="ma-0">
+                        <v-col cols="12">
                             <HCIdentificacion ref="hcIdentRef"></HCIdentificacion>
                         </v-col>
-                        <v-col v-if="ident" cols="12" sm="8" md="8" lg="8" xl="8">
-                            <iframe v-if="ident" type="application/pdf" id="printf" name="printf" frameborder="0"
-                                :style="`overflow: hidden; height: 100%; width: 100%`" height="100%" width="100%"
-                                :src="url_formatted(ident)" eager>
-                            </iframe>
+                        <v-col v-if="ident" cols="12">
+                            <v-btn v-if="!showPDF" 
+                                color="primary" 
+                                @click="showPDF = true"
+                                block>
+                                <v-icon left>mdi-file-pdf-box</v-icon>
+                                Ver Documento PDF
+                            </v-btn><!-- Contenedor del PDF que aparece al hacer clic -->
+                            <div v-if="showPDF" style="position: relative; height: 50vh;">
+                                <iframe 
+                                    type="application/pdf" 
+                                    frameborder="0"
+                                    style="height: 100%; width: 100%;"
+                                    :src="url_formatted(ident)" 
+                                    eager>
+                                </iframe>
+                                
+                                <!-- Botón para cerrar/mostrar de nuevo -->
+                                <v-btn 
+                                    dark fab x-small color="error"
+                                    style="position: absolute; top: 16px; right: 16px;"
+                                    @click="showPDF = false">
+                                    <v-icon>mdi-close</v-icon>
+                                </v-btn>
+                            </div>
                         </v-col>
                     </v-row>
                 </v-tab-item>
                 <v-tab-item value="tab-2">
-                    <v-card width="100vw">
-                        <v-text-field v-model="search" append-icon="mdi-magnify" label="Buscador" single-line
-                            hide-details="auto">
-                        </v-text-field>
-                        <v-data-table :headers="headers" :items="atenciones" :search="search">
-                            <template #item.actions="{ item }">
-                                <v-btn fab x-small outlined color="success" title="Visualizar" @click="openPDF(item)">
-                                    <v-icon x-small color="success"> mdi-eye </v-icon>
-                                </v-btn>
-                            </template>
-                        </v-data-table>
+                    <!-- <v-card> -->
+                        <v-row class="ma-0">
+                            <v-col cols="12">
+                                <v-text-field v-model="search" append-icon="mdi-magnify" label="Buscador" dense
+                                    hide-details="auto" outlined clearable>
+                                </v-text-field>
+                            </v-col>
+                            <v-col cols="12">
+                                <v-data-table disable-sort class="elevation-2 rounded" :headers="headers" :items="atenciones" :search="search">
+                                    <template #item.actions="{ item }">
+                                        <v-btn title="Ver PDF" icon @click="openPDF(item)">
+                                            <v-icon size="20" color="red"> mdi-file-pdf-box </v-icon>
+                                        </v-btn>
+                                    </template>
+                                </v-data-table>
+                            </v-col>
+                        </v-row>
                         <PDFDialog ref="pdfDialog"></PDFDialog>
-                    </v-card>
+                    <!-- </v-card> -->
                 </v-tab-item>
             </v-tabs-items>
             <UploadFile ref="uploadFile"></UploadFile>
@@ -78,6 +104,7 @@ export default {
     },
     data: () => ({
         tab: 'tab-1',
+        showPDF: false,
         search: null,
         ident: new Object(),
         atenciones: [],
@@ -86,9 +113,9 @@ export default {
             { text: 'Atenciones', icon: 'mdi-file-cabinet', value: "tab-2" },
         ],
         headers: [
-            { text: 'Archivo', value: 'name' },
-            { text: 'F.Actualización', value: 'date', 'width': '15rem' },
-            { text: '', value: 'actions', sortable: false, "width": "5rem" },
+            { text: 'Archivo', value: 'name', align: 'left' },
+            { text: 'F. Actualización', value: 'date', 'width': '15rem', align: 'center' },
+            { text: 'Acciones', value: 'actions', sortable: false, "width": "5rem", align: 'center' },
         ]
     }),
     mounted() {

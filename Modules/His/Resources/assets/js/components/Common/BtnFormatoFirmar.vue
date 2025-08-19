@@ -73,7 +73,8 @@ export default {
             this.$emit("submited", this.item)
         },
 
-        firmar() {
+        async firmar() {
+            // await this.generarHojaHis()
             const originUrl = window.location.origin
             const config = {
                 onSignature: true, // Abre el formulario y se ejecuta la firma directamente
@@ -109,6 +110,14 @@ export default {
                     this.anular()
                 },
             });
+        },
+
+        async generarHojaHis(){
+            try {
+                const {data} = await axios.get(`/his/genera-hoja/${this.doc.IdReporte}`)
+            } catch (error) {
+                this.$toast('error', 'Error al generar hoja his')
+            }
         },
 
         async anular() {

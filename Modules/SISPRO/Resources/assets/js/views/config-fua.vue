@@ -52,6 +52,31 @@
                                         :readonly="readonly"
                                     ></v-text-field>
                                 </v-col>
+                                <v-col cols="12">
+                                    <v-text-field
+                                    dense outlined
+                                    type = "number" clearable
+                                    label = "Disa"
+                                    v-model="form.CorreWeb.Disa"
+                                    hide-details = "auto"
+                                    :error = "form.errors.has('CorreWeb.Disa')"
+                                    :error-messages = "form.errors.get('CorreWeb.Disa')"
+                                    :readonly = "readonly"
+                                    ></v-text-field>
+                                </v-col>
+                                <v-col cols="12">
+                                    <v-autocomplete
+                                    dense outlined
+                                    clearable
+                                    label = "Lote"
+                                    v-model="form.CorreWeb.Lote"
+                                    hide-details = "auto"
+                                    :items = "yearItems"
+                                    :error = "form.errors.has('CorreWeb.Lote')"
+                                    :error-messages = "form.errors.get('CorreWeb.Lote')"
+                                    :readonly = "readonly"
+                                    ></v-autocomplete>
+                                </v-col>
                             </v-row>
                         </v-card-text>
                     </v-card>
@@ -94,6 +119,31 @@
                                         :readonly="readonly"
                                     ></v-text-field>
                                 </v-col>
+                                <v-col cols="12">
+                                    <v-text-field
+                                    dense outlined
+                                    type = "number" clearable
+                                    label = "Disa"
+                                    v-model="form.CorreDesk.Disa"
+                                    hide-details = "auto"
+                                    :error = "form.errors.has('CorreDesk.Disa')"
+                                    :error-messages = "form.errors.get('CorreDesk.Disa')"
+                                    :readonly = "readonly"
+                                    ></v-text-field>
+                                </v-col>
+                                <v-col cols="12">
+                                    <v-autocomplete
+                                    dense outlined
+                                    clearable
+                                    label = "Lote"
+                                    v-model="form.CorreDesk.Lote"
+                                    hide-details = "auto"
+                                    :items = "yearItems"
+                                    :error = "form.errors.has('CorreDesk.Lote')"
+                                    :error-messages = "form.errors.get('CorreDesk.Lote')"
+                                    :readonly = "readonly"
+                                    ></v-autocomplete>
+                                </v-col>
                             </v-row>
                         </v-card-text>
                     </v-card>
@@ -122,12 +172,16 @@ export default {
                     Inicial: '',
                     Final: '',
                     Actual: '',
+                    Disa: null,
+                    Lote: null,
                 },
 
                 CorreDesk: {
                     Inicial: '',
                     Final: '',
                     Actual: '',
+                    Disa: null,
+                    Lote: null,
                 },
             }),
 
@@ -143,7 +197,18 @@ export default {
     computed: {
         readonly() {
             return false;
+        },
+
+        yearItems() {
+        const currentYear = new Date().getFullYear();
+        const digitos = parseInt(currentYear.toString().slice(-2)) + 5
+        const startYear = 10;
+        const years = [];
+        for (let year = digitos; year >= startYear; year--) {
+          years.push(year);
         }
+        return years;
+      },
     },
 
     methods: {

@@ -38,7 +38,7 @@
                             clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-spacer></v-spacer>
+                    <!-- <v-spacer></v-spacer> -->
                 </template>
             </CDataFilter>
         </v-card-subtitle>

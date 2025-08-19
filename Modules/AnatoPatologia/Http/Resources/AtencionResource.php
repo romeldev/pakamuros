@@ -5,6 +5,7 @@ namespace Modules\AnatoPatologia\Http\Resources;
 use App\SIGH\Models\Maestra\OrigenAtencion;
 use Carbon\Carbon;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Modules\ConsultaExterna\Http\Resources\AtencionFuaResource;
 
 class AtencionResource extends JsonResource
 {
@@ -61,16 +62,22 @@ class AtencionResource extends JsonResource
 
             'TipoNumeracion' => $this->Paciente->TipoNumeracion->Descripcion,
             'Plan' => $this->FuenteFinanciamiento->Descripcion,
-            'LlegoAlServicio' => $this->estanciaActual->LlegoAlServicio,
+            'LlegoAlServicio' => ($this->servicioIngreso->EsAnatomiaPatologica ?? false)
+                ? ($this->FechaEgreso !== null) // Cambia por tu propiedad real de fecha de egreso
+                : $this->estanciaActual->LlegoAlServicio,
             'IdEstanciaActual' => $this->estanciaActual->IdEstanciaHospitalaria,
 
             // CALCULADOS
             'FechaHoraIngreso' => $this->FechaHoraIngreso,
-
+            'IdEstado' => $this->idEstadoAtencion,
+            'Estado' => $this->Estado->Descripcion,
+            'EstadoColor' => $this->Estado->Color,
             // RELACIONES
             'IdEstadoCuenta' => $this->Cuenta->IdEstado,
             'EstadoCuenta' => $this->Cuenta->Estado->Descripcion,
             'EstadoCuentaColor' => $this->Cuenta->Estado->Color,
+            'IdServicioIngreso' => $this->IdServicioIngreso,
+            'ServicioIngreso' => $this->ServicioIngreso->Nombre,
 
             'Estancias' => $this->Estancias->map(function($estancia) {
                 return [
@@ -85,6 +92,9 @@ class AtencionResource extends JsonResource
             // 'UsuarioModifica' => $this->Cuenta->UsuarioModifica->Usuario,
 
             'TieneAlta' => $this->TieneAlta,
+            'IdFua' => $this->Fua->IdFua?? null,
+            'IdEstadoFua' => $this->Fua->IdEstado?? null,
+            'Fua' => new AtencionFuaResource($this->Fua),
         ];
     }
 }

@@ -14,7 +14,7 @@
                 <v-col cols="12" sm="6" md="4">
                     <v-autocomplete dense outlined
                         :items="meta.servicios"
-                        label="Servicio Origen"
+                        label="Servicio Propietario de Cama"
                         v-model="form.IdServicioPropietario"
                         hide-details="auto"
                         :loading="loadingMeta"
@@ -26,7 +26,7 @@
                 <v-col cols="12" sm="6" md="4">
                     <v-autocomplete dense outlined
                         :items="meta.servicios"
-                        label="Servicio Actual"
+                        label="Servicio Actual de Cama"
                         v-model="form.IdServicioUbicacionActual"
                         hide-details="auto"
                         :loading="loadingMeta"

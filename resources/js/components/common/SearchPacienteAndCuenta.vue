@@ -1,20 +1,20 @@
 <template>
-    <div class="row">
-        <div class="col-sm-12 col-md-4">
+    <v-row>
+        <v-col cols="12" sm="6" md="6">
             <v-select dense :outlined="outlined" v-model="filter.type" :items="tiposBusquedasPac" hide-details="auto"
-                label="TIPO FILTRO"></v-select>
-        </div>
-        <div class="col-sm-12 col-md-8">
-            <v-text-field dense :outlined="outlined" v-model="filter.parameter" label="PACIENTE" hide-details="auto"
+                label="Filtro"></v-select>
+        </v-col>
+        <v-col cols="12" sm="6" md="6">
+            <v-text-field dense :outlined="outlined" v-model="filter.parameter" label="Paciente" hide-details="auto"
                 :error="error" :error-messages="errorMessages" append-icon="mdi-account-search-outline" clearable
                 clear-icon="mdi-close-circle" @click:append="buscarInterfaz" @click:clear="limpiarVista"
                 v-on:keyup.enter="buscarInterfaz" @change="form.isUpdated = true"></v-text-field>
-        </div>
+        </v-col>
         <c-modal-paciente ref="pacienteRef" :apiResource="apiPacienteResource" :metaService="metaPacienteService"
             @selected="cargarPaciente($event)"></c-modal-paciente>
         <c-modal-atencion ref="atencionRef" :apiResource="apiAtencionResource" :metaService="metaAtencionService"
             validateEstate @selected="cargarAtencion($event)"></c-modal-atencion>
-    </div>
+    </v-row>
 </template>
 
 <script>
@@ -22,7 +22,7 @@ export default {
     components: {},
     props: {
         error: { type: Boolean, default: false },
-        outlined: { type: Boolean, default: false },
+        outlined: { type: Boolean, default: true },
         errorMessages: { type: Array / String, default: () => Array() },
         dialogWidth: { type: String, default: "80rem" },
         apiResource: { type: String, default: "/common" },
@@ -34,10 +34,10 @@ export default {
     },
     data: () => ({
         tiposBusquedasPac: [
-            { value: "NroHistoriaClinica", text: "Historia Clínica" },
+            { value: "NroHistoriaClinica", text: "N° H. Clínica" },
             { value: "NroDocumento", text: "N° Documento" },
-            { value: "ApeNom", text: "Apellidos y nombres" },
-            { value: "IdPaciente", text: "ID de Paciente" },
+            { value: "ApeNom", text: "Apellidos y Nombres" },
+            { value: "IdPaciente", text: "ID Paciente" },
         ],
         // Interfaz
         filter: new Form({

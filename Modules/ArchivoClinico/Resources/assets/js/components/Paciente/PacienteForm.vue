@@ -1,5 +1,5 @@
 <template>
-    <v-dialog v-model="dialog" scrollable width="800" persistent :fullscreen="$vuetify.breakpoint.smAndDown">
+    <v-dialog v-model="dialog" scrollable width="950" persistent :fullscreen="$vuetify.breakpoint.smAndDown">
         <v-card :loading="loading">
             <v-card-title>
                     <v-icon left>{{icon}}</v-icon>
@@ -111,7 +111,12 @@
                         </v-card>
                     </v-col>
 
-
+                    <!-- Mensaje de error al eliminar -->
+                    <v-col cols="12" class="mb-0 pb-0" v-if="deleteError">
+                        <v-alert type="error" outlined dense dismissible @input="deleteError = null">
+                        {{ deleteError }}
+                        </v-alert>
+                    </v-col>
                     <!-- DATOS PACIENTE -->
                     <v-col cols="12" class="mt-2">
                         <v-card outlined>
@@ -535,6 +540,7 @@ export default {
             dialog: false,
             saving: false,
             loading: false,
+            deleteError: null,
             today: new Date().toISOString().substr(0, 10), // Formato YYYY-MM-DD
 
             form: new Form({
@@ -840,6 +846,7 @@ export default {
             this.form.reset()
             this.dialog = true
             this.action = action
+            this.deleteError = null;
 
             !this.loadedMeta && this.getMeta()
 
@@ -876,6 +883,7 @@ export default {
             this.form.clear()
             this.form.reset()
             this.dialog = false
+            this.deleteError = null;
         },
 
         async getMeta() {
@@ -912,6 +920,7 @@ export default {
             try {
                 this.saving = true
                 this.form.clear()
+                this.deleteError = null;
 
                 this.form.EsConsultaExterna = this.ce
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
@@ -930,13 +939,28 @@ export default {
                 }
                 this.close()
             } catch (error) {
-                if(error.response && error.response.status == 422){
-                    if(this.form.errors.has('autogenerado'))  this.$toast('error', this.form.errors.get('autogenerado'))
-                }else {
-                    this.$toast('error', error.message)
+                if (error.response) {
+                    // Manejo de errores 422 (validación) - Manteniendo tu lógica original
+                    if (error.response.status == 422) {
+                        if (this.form.errors.has('autogenerado')) {
+                            this.$toast('error', this.form.errors.get('autogenerado'));
+                        }
+                    } 
+                    // Manejo específico para eliminación (400)
+                    else if (error.response.status === 400 && this.action === 'delete') {
+                        this.deleteError = error.response.data.error || 'No se puede eliminar el Paciente';
+                    }
+                    // Otros errores de respuesta HTTP
+                    else {
+                        this.$toast("error", error.message);
+                    }
+                } 
+                // Errores sin response (network, etc.)
+                else {
+                    this.$toast("error", error.message);
                 }
             } finally {
-                this.saving = false
+                this.saving = false;
             }
         },
         handleCondicionMaternaUpdated(data) {

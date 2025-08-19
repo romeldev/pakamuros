@@ -80,7 +80,8 @@
                         <div class="panel-custom">
                             <b>Fecha: </b> {{ $sesion->Fecha->format('d/m/Y') }} <br>
                             <b>Responsable: </b> {{ $sesion->Empleado->ApellidosNombres }} <br>
-                            <b>Comentario: </b>{{ $sesion->Comentario }}
+                            <b>Estado: </b>{{ $sesion->Estado == 0 ? 'CANCELADO' : ($sesion->Estado == 2 ? 'EJECUTADO' : '') }}<br>
+                            <b>Comentario: </b>{{ $sesion->Estado == 0 ? ($sesion->MotivoAusencia ?? 'Sin motivo') : ($sesion->Comentario ?? 'Sin comentario') }}
                         </div>
                     </div>
                 @endforeach

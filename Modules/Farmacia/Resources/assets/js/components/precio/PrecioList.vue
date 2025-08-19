@@ -4,32 +4,32 @@
             <CDataFilter :iconTag="icon" :textTag="title" @click:search="getData()" @click:clean="clearForm()" filter
                 clearable @click:create="$emit('click:crud')" :crud="$can(permissions, 'A')">
                 <template #body.append>
-                    <v-col cols="12" md="2">
+                    <v-col cols="12" sm="6" md="4" class="custom-campo">
                         <v-text-field label="Código" v-model="form.Codigo" hide-details dense outlined
                             clearable @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="12" sm="6" md="4" class="custom-campo">
                         <v-text-field label="Nombre" v-model="form.Nombre" hide-details dense outlined clearable
                             @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="12" sm="5" md="4" class="custom-campo">
                         <v-text-field label="Fecha Inicio" type="date" v-model="form.fechaInicio" hide-details dense
                             outlined clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="10" sm="5" md="4" class="custom-campo">
                         <v-text-field label="Fecha Fin" type="date" v-model="form.fechaFin" hide-details dense outlined
                             clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-spacer></v-spacer>
+                    <!-- <v-spacer></v-spacer> -->
                 </template>
             </CDataFilter>
         </v-card-subtitle>
         <v-card-text>
-            <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headersComp" autoSearch queryActions
+            <CDataTable :apiResource="apiUrl" ref="dataTable" :perPage="9" :headers="headersComp" autoSearch queryActions
                 :filters="form">
 
                 <template slot="Nombre" slot-scope="{ item }">
@@ -76,7 +76,7 @@ import { mapState, mapActions } from "vuex";
 export default {
     data: () => ({
         apiUrl: "/farmacia/precio",
-        title: "Precios Históricos",
+        title: "PRECIOS HISTÓRICOS",
         icon: "mdi-cash",
         permissions: "FarmAlmacen",
         items: [],
@@ -91,15 +91,15 @@ export default {
         }),
         meta: [],
         headers: [
-            { text: 'Fecha', value: 'fecha' },
-            { text: 'Código', value: 'Codigo' },
-            { text: 'Nombre', value: 'Nombre' },
-            { text: 'PrecioCompra', value: 'PrecioCompra' },
-            { text: 'PrecioDistribución', value: 'PrecioDistribucion' },
-            { text: 'PrecioVenta', value: 'PrecioVenta' },
-            { text: 'PrecioDonación', value: 'PrecioDonacion' },
+            { text: 'Fecha Registro', value: 'fecha', align: 'center', align: 'center' },
+            { text: 'Código', value: 'Codigo', align: 'center', align: 'center' },
+            { text: 'Nombre', value: 'Nombre', align: 'left' },
+            { text: 'Precio Compra', value: 'PrecioCompra', align: 'center', align: 'center' },
+            { text: 'Precio Distribución', value: 'PrecioDistribucion', align: 'center', align: 'center' },
+            { text: 'Precio Venta', value: 'PrecioVenta', align: 'center', align: 'center' },
+            { text: 'Precio Donación', value: 'PrecioDonacion', align: 'center', align: 'center' },
             // { text: 'idHistPrecio', value: 'idHistPrecio' },
-            { text: '', value: 'actions', width: '2rem' },
+            { text: 'Acciones', value: 'actions', width: '2rem', align: 'center', align: 'center' },
         ],
     }),
     computed: {
@@ -201,4 +201,10 @@ export default {
 .fix-check-lbl>>>label {
     margin-bottom: 0px !important;
 }
+    @media (min-width: 1264px) {  /* breakpoint lg de Vuetify */
+        .custom-campo {
+            flex: 0 0 22.00% !important;  /* 2.5/12 = 20.8333% */
+            max-width: 22.00% !important;
+        }
+    }
 </style>

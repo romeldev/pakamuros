@@ -4,6 +4,7 @@ namespace Modules\Programacion\Http\Controllers;
 
 use App\Exports\ProgramacionMedica;
 use App\Exports\ProgramacionAsistencial;
+use App\SIGH\Models\Common\Parametro;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -110,10 +111,21 @@ class ReporteController extends Controller
       $data = $this->getProgramacionMedica($request)->get();
       return Excel::download(new ProgramacionMedica ($data,$request->fecha_desde,$request->fecha_hasta), 'ProgramacionMedica.xlsx');
    }
-   public function programacionMedica(Request $request){
+   public function programacionMedica(Request $request)
+   {
+      // obtenemos la paginación
+      $paginado = $this->getProgramacionMedica($request)->paginate($request->itemsPerPage);
 
-      return $this->getProgramacionMedica($request)->paginate($request->itemsPerPage);
+      // obtenemos el valor del parámetro
+      $urlPowerBi = Parametro::where('Tipo', 'ADMISION')
+                     ->where('Codigo', 'CitasDisponibles')
+                     ->value('ValorTexto');
 
+      // Convertimos el paginador a array y añadimos la url en el mismo nivel
+      $response = $paginado->toArray();
+      $response['urlPowerBi'] = $urlPowerBi;
+
+      return response()->json($response);
    }
 
    public function buscarMedico(Request $request){

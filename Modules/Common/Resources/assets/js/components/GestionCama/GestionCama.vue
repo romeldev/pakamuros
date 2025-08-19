@@ -53,7 +53,36 @@
                             v-model="form.IdServicio"
                             hide-details="auto"
                             @change="getData()"
-                        ></v-autocomplete>
+                        ><!-- Cómo se muestra cada item en el dropdown -->
+                            <template v-slot:item="{ item }">
+                                <div class="d-flex align-center justify-space-between" style="width:100%;">
+                                    <div class="text-truncate" style="max-width: 60%;">
+                                        {{ item.Nombre }}
+                                    </div>
+                                    <div class="d-flex align-center">
+                                        <v-chip small rounded class="ma-1" title="Libres" color="primary" v-if="item.Disponibles !== undefined">
+                                            {{ Number(item.Disponibles) }}
+                                        </v-chip>
+                                        <v-chip small rounded class="ma-1" title="Ocupadas" color="warning" text-color="white" v-if="item.Ocupadas !== undefined">
+                                            {{ Number(item.Ocupadas) }}
+                                        </v-chip>
+                                    </div>
+                                </div>
+                            </template>
+
+                            <!-- Cómo se muestra el item seleccionado dentro del input -->
+                            <template v-slot:selection="{ item }">
+                                <div class="d-flex align-center">
+                                    <span v-if="item && item.Nombre" class="mr-2">{{ item.Nombre }}</span>
+                                    <v-chip small rounded class="ma-0" color="primary" v-if="item && item.Disponibles !== undefined">
+                                        {{ Number(item.Disponibles) }}
+                                    </v-chip>
+                                    <v-chip small rounded class="ma-0 ml-1" color="warning" text-color="white" v-if="item && item.Ocupadas !== undefined">
+                                        {{ Number(item.Ocupadas) }}
+                                    </v-chip>
+                                </div>
+                            </template>
+                        </v-autocomplete>
                     </v-col>
 
                     <!-- BuscarPor -->
@@ -97,7 +126,8 @@
                             <v-expansion-panels multiple v-model="panelesAbiertos">
                                 <v-expansion-panel v-for="(servicio, i) in _serviciosYCamas" :key="i">
                                     <v-expansion-panel-header class="font-weight-bold text-uppercase">
-                                    <h5><b>{{ servicio.Nombre }} ({{ servicio.Camas.length }} camas)</b></h5>
+                                    <h5><b>{{ servicio.Nombre }} </b></h5>
+                                    <!-- ({{ servicio.Camas.length }} camas) -->
                                     </v-expansion-panel-header>
                                     <v-expansion-panel-content>
                                         <div class="pr-2 pb-2" style="max-height: 480px; overflow-y: auto;">
@@ -225,8 +255,9 @@ export default {
             let servicios = [...new Set(IdServicios)].map(IdServicio => {
                 let servicio =  this.meta.servicios.find(x => x.IdServicio === IdServicio)
                 if(servicio) {
-                    //let camas = this.items.filter(cama => cama.IdServicioPropietario === IdServicio)
-                    let camas = this.items.filter(cama => cama.IdServicioActual === IdServicio)
+                    let camas = this.items
+                        .filter(cama => cama.IdServicioActual === IdServicio)
+                        .sort((a, b) => this.naturalCompare(a.Codigo, b.Codigo));  // Usar la función aquí
                     servicio.Camas = camas
                     return servicio
                 }else {
@@ -245,7 +276,29 @@ export default {
     },
 
     methods: {
-
+        naturalCompare(a, b) {
+            const ax = [], bx = [];
+            
+            // Procesar cadena 'a'
+            a.replace(/(\d+)|(\D+)/g, (_, $1, $2) => {
+                ax.push([$1 || Infinity, $2 || ""]);
+            });
+            
+            // Procesar cadena 'b'
+            b.replace(/(\d+)|(\D+)/g, (_, $1, $2) => {
+                bx.push([$1 || Infinity, $2 || ""]);
+            });
+            
+            // Comparar segmento por segmento
+            while (ax.length && bx.length) {
+                const an = ax.shift();
+                const bn = bx.shift();
+                const nn = (an[0] - bn[0]) || an[1].localeCompare(bn[1]);
+                if (nn) return nn;
+            }
+            
+            return ax.length - bx.length;
+        },
         startSocket() {
             Echo.private('auth').listen('.cama-desocupar', (e) => {
                 const data = e.payload

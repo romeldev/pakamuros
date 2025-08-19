@@ -152,7 +152,7 @@
             <v-card-actions>
                 <v-checkbox dense
                     color="red" class="custom-checkbox"
-                    label="Cancelado"
+                    label="Cancelado" @change="limpiarMotivo"
                     v-model="form.Cancelado"
                     hide-details="auto"
                     :error="form.errors.has('Cancelado')"
@@ -192,6 +192,7 @@ import {mapState} from 'vuex'
 export default {
     props: {
         Paciente: { type: Object, default: {} },
+        IdAtencion: { type: Number }
     },
 
     data() {
@@ -219,6 +220,7 @@ export default {
                 Presion: null,
                 Cancelado: false,
                 MotivoAusencia: null,
+                IdAtencion: null
             }),
 
             item: null,
@@ -308,6 +310,10 @@ export default {
             return ''
         },
 
+        limpiarMotivo() {
+            this.form.MotivoAusencia = '';
+        },
+
         rangeArr(vn) {
             let range = []
             if(vn){
@@ -346,6 +352,7 @@ export default {
             this.action = action
             if(action==='create'){
                 this.form.IdOrdenTerapia = item.IdOrdenTerapia
+                this.form.IdAtencion = this.IdAtencion
                 this.form.FechaEjecucion = this.$moment().format('YYYY-MM-DDTHH:mm')
                 const data = await this.getTriajeCE(item.IdOrdenTerapia);
                 if(data){

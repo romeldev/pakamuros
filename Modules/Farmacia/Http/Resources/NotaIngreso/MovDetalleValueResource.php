@@ -20,7 +20,7 @@ class MovDetalleValueResource extends JsonResource
             'MovNumeroE'        => $this->MovNumeroE,
             'Lote'              => $this->Lote,
             'IdComprobante'     => $this->IdComprobante,
-            'IdEstadoDevolucion'=> $this->IdEstadoDevolucion,
+            'IdEstadoDevolucion' => $this->IdEstadoDevolucion,
             'FechaVencimiento'  => $this->FechaVencimiento->format('Y-m-d'),
             'Cantidad'          => $this->CantidadAdevolver,
             'CantidadAdevolver' => $this->CantidadAdevolver,

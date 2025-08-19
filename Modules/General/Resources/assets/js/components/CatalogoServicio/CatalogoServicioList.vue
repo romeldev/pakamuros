@@ -15,7 +15,7 @@
         <v-divider class="ma-0"></v-divider>
         <v-card-text>
             <v-row dense>
-                <v-col cols="12" sm="6" md="5">
+                <v-col cols="12" sm="6" md="5" lg="3">
                     <v-select dense outlined
                         clearable
                         :items="meta.tiposFinanciamiento"
@@ -26,7 +26,7 @@
                         @change="getData()"
                     ></v-select>
                 </v-col>
-                <v-col cols="4" sm="6" md="3">
+                <v-col cols="4" sm="6" md="3" lg="2">
                     <v-text-field dense outlined
                         type="search" clearable
                         label="Código"
@@ -35,7 +35,7 @@
                         @keyup.enter="getData()"
                     ></v-text-field>
                 </v-col>
-                <v-col cols="8" sm="6" md="4">
+                <v-col cols="8" sm="6" md="4" lg="3">
                     <v-text-field dense outlined
                         type="search" clearable
                         label="Descripción"
@@ -55,17 +55,17 @@
                         @change="getData()"
                     ></v-checkbox>
                 </v-col> -->
-                <v-col cols="8" sm="5" md="3" class="mt-n3">
+                <v-col cols="auto">
                     <v-switch dense inset
                         label="Tiene Financiamiento"
-                        true-value="1"
+                        true-value="1" class="mt-1 mr-2"
                         false-value="0"
                         v-model="form.TieneFinanciamiento"
                         hide-details
                         @change="getData()"
                     ></v-switch>
                 </v-col>
-                <v-col cols="2" md="2" sm="1" class="text-left">
+                <v-col cols="auto" class="text-left">
                     <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
                 </v-col>
                 <v-col cols="12" class="mb-2">

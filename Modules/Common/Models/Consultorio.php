@@ -61,6 +61,7 @@ class Consultorio  extends ModelSIGH
         'VigenciaReceta',
         'EsAnatomiaPatologica',
         'GeneraCitaRefcon',
+        'EsTerapia'
     ];
 
     protected $casts = [
@@ -100,6 +101,7 @@ class Consultorio  extends ModelSIGH
         'GeneraOrdenTerapia' => 'boolean',
         'EsAnatomiaPatologica' => 'boolean',
         'GeneraCitaRefcon' => 'boolean',
+        'EsTerapia' => 'boolean',
     ];
 
     public function scopeDisplaySelect($builder)
@@ -186,6 +188,7 @@ class Consultorio  extends ModelSIGH
         $this->VigenciaReceta = $request->VigenciaReceta ?? 1;
         $this->EsAnatomiaPatologica = $request->EsAnatomiaPatologica;
         $this->GeneraCitaRefcon = $request->GeneraCitaRefcon;
+        $this->EsTerapia = $request->EsTerapia;
         $this->save();
 
         $this->saveServicios($request);

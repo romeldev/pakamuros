@@ -1,7 +1,7 @@
 <template>
   <v-dialog
     v-model="dialog"
-    width="450"
+    width="600"
     scrollable
     persistent
     :fullscreen="$vuetify.breakpoint.xsOnly"
@@ -32,6 +32,12 @@
               :clearable="clearable"
               :readonly="readonly"
             ></v-text-field>
+          </v-col>
+          <!-- Mensaje de error al eliminar -->
+          <v-col cols="12" v-if="deleteError">
+            <v-alert type="error" outlined dense dismissible @input="deleteError = null">
+              {{ deleteError }}
+            </v-alert>
           </v-col>
         </v-row>
       </v-card-text>
@@ -75,6 +81,7 @@ export default {
       title: "GESTIÓN - PERIODOS",
       dialog: false,
       saving: false,
+      deleteError: null,
       loading: false,
       loadingForm: false,
       form: new Form({
@@ -99,6 +106,7 @@ export default {
       this.form.reset();
       this.dialog = true;
       this.action = action;
+      this.deleteError = null;
 
       if (action != "create") {
         this.form.fill(item);
@@ -113,6 +121,7 @@ export default {
       this.action = null;
       this.item = null;
       this.dialog = false;
+      this.deleteError = null;
     },
 
     async onSubmit() {
@@ -120,6 +129,7 @@ export default {
       try {
         this.saving = true;
         this.form.clear();
+        this.deleteError = null;
 
         const method =
           this.action == "edit"
@@ -159,7 +169,14 @@ export default {
         }
         this.closeForm();
       } catch (error) {
-        if (error.response && error.response.status != 422) {
+        if (error.response) {
+          // Capturar error específico de eliminación
+          if (error.response.status === 400 && this.action === 'delete') {
+            this.deleteError = error.response.data.error || 'No se puede eliminar el periodo';
+          } else {
+            this.$toast("error", error.message);
+          }
+        } else {
           this.$toast("error", error.message);
         }
       } finally {
@@ -174,6 +191,7 @@ export default {
       this.item = null;
       this.index = null;
       this.dialog = false;
+      this.deleteError = null;
     },
   },
 };

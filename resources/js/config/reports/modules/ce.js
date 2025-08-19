@@ -6,15 +6,6 @@ export default {
     items: [
         {
             icon: "mdi-file-document",
-            title: "Órdenes Médicas",
-            to: {
-                name: "ce.ordenes",
-            },
-            clave: "ID_EgresosConsultaExterna(Epicrisis)",
-            color: "",
-        },
-        {
-            icon: "mdi-file-document",
             title: "Citas Solicitadas",
             to: { name: "report-hc-solicitudes" },
             clave: "ID_EgresosConsultaExterna(Epicrisis)", //ID_HCSOLICPORSERV clave de archivo clinico
@@ -34,6 +25,15 @@ export default {
             title: "Disponibilidad de Citas",
             to: { name: "prog.reporte.progMedica"},
             clave: "ID_ImprimeFormatoHIS",
+            color: "",
+        },
+        {
+            icon: "mdi-file-document",
+            title: "Órdenes Médicas",
+            to: {
+                name: "ce.ordenes",
+            },
+            clave: "ID_EgresosConsultaExterna(Epicrisis)",
             color: "",
         },
     //    {

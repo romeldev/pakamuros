@@ -4,36 +4,35 @@
             <CDataFilter iconTag="mdi-text-box-check-outline" textTag="REPOSITORIO HC INFORMATIZADAS"
                 @click:search="$refs.dataTable.getRecords()" @click:clean="clearFilter()" filter clearable>
                 <template #body.append>
-                    <v-col md="2">
+                    <v-col cols="12" sm="6" md="3">
                         <PacienteField v-model="form.hc" @keydown:enter="getData()" @change="getData()" clearable>
                         </PacienteField>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="12" sm="6" md="3">
                         <v-text-field label="N° Cuenta" v-model="form.idCuenta" hide-details dense outlined clearable
                             @change="getData()" @keydown.enter="getData()"></v-text-field>
                     </v-col>
                   
-                    <v-col cols="12" md="2">
+                    <v-col cols="12" sm="6" md="3">
                         <v-autocomplete dense hide-details v-model="form.especialidadId" label="Especialidad" outlined
                             :items="especialidades" clearable @change="getData()" @keydown.enter="getData()">
                         </v-autocomplete>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="12" sm="6" md="3">
                         <v-autocomplete dense hide-details v-model="form.servicioId" label="Servicio" outlined
                             :items="servicios" clearable @change="getData()" @keydown.enter="getData()">
                         </v-autocomplete>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="12" sm="5" md="3">
                         <v-text-field label="Fecha Inicio" type="date" v-model="form.fechaInicio" hide-details dense
                             outlined clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="10" sm="5" md="3">
                         <v-text-field label="Fecha Fin" type="date" v-model="form.fechaFin" hide-details dense outlined
                             clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-spacer></v-spacer>
                 </template>
             </CDataFilter>
         </v-card-subtitle>
@@ -62,9 +61,8 @@
 
                 <template #actions="{ item }">
                     <!-- <CDataActions @click="$emit('click:crud', $event, item)"></CDataActions> -->
-                    <v-btn fab x-small outlined color="success" title="Visualizar"
-                        :to="{ name: `archivo.informatizado.index`, params: { id: item.IdAtencion } }">
-                        <v-icon x-small color="success"> mdi-eye </v-icon>
+                    <v-btn icon :to="{ name: `archivo.informatizado.index`, params: { id: item.IdAtencion } }">
+                        <v-icon title="Visualizar" color="info" size="20">mdi-arrow-right-drop-circle</v-icon>
                     </v-btn>
                 </template>
             </CDataTable>
@@ -94,15 +92,15 @@ export default {
             fechaFin: moment().format('YYYY-MM-DD'),
         }),
         headers: [
-            { text: 'N° Archivo', value: 'HC' },
-            { text: 'Fecha Ingreso', value: 'FechaIngreso' },
-            { text: 'N° Cuenta', value: 'Cuenta' },
+            { text: 'N° Archivo', value: 'HC', align: 'center' },
+            { text: 'Fecha Ingreso', value: 'FechaIngreso', align: 'center' },
+            { text: 'N° Cuenta', value: 'Cuenta', align: 'center' },
             { text: 'Paciente', value: 'Paciente' },
             { text: 'Medico Ingreso', value: 'MedicoIngreso' },
             { text: 'Servicio Ingreso', value: 'ServicioIngreso' },
             { text: 'Especialidad', value: 'Especialidad' },
-            { text: 'Fecha Egreso', value: 'FechaEgreso' },
-            { text: '', value: 'actions', sortable: false, "width": "5rem" },
+            { text: 'Fecha Egreso', value: 'FechaEgreso', align: 'center' },
+            { text: 'Acciones', value: 'actions', sortable: false, "width": "5rem", align: 'center' },
         ],
     }),
     computed: {

@@ -53,7 +53,7 @@
                 </v-text-field>
             </v-col>
 
-                <v-col cols="12" sm="6" md="3">
+                <!-- <v-col cols="12" sm="6" md="3">
                     <v-autocomplete dense outlined clearable
                         :items="meta.departamentos"
                         :loading="loadingMeta"
@@ -65,8 +65,8 @@
                         @change="departamentoChange()"
                     >
                     </v-autocomplete>
-                </v-col>
-                <v-col cols="12" sm="4" md="3">
+                </v-col> -->
+                <!-- <v-col cols="12" sm="4" md="3">
                     <v-autocomplete dense outlined clearable
                         :items="especialidades"
                         label="Servicio Ingreso"
@@ -77,10 +77,24 @@
                         @change="especialidadChange()"
                     >
                     </v-autocomplete>
-                </v-col>
-                <v-col cols="12" sm="4" md="4">
+                </v-col> -->
+                <v-col cols="12" sm="6" md="3">
                     <v-autocomplete dense outlined clearable
-                        :items="servicios"
+                        :items="_tiposServicios"
+                        label="Tipo de servicio"
+                        v-model="form.tipoServicio"
+                        hide-details="auto"
+                        :error="form.errors.has('tipoServicio')"
+                        :error-messages="form.errors.get('tipoServicio')"
+                        @change="() => {
+                            form.servicioId = null
+                            getData()
+                        }"
+                    ></v-autocomplete>
+                </v-col>
+                <v-col cols="12" sm="6" md="3" lg="3">
+                    <v-autocomplete dense outlined clearable
+                        :items="serviciosCe"
                         label="Consultorio Ingreso"
                             v-model="form.servicioId"
                         hide-details="auto"
@@ -89,7 +103,7 @@
                         >
                     </v-autocomplete>
                 </v-col>
-                <v-col cols="6" sm="4" md="4">
+                <v-col cols="6" sm="6" md="3" lg="3">
                     <v-select hide-details dense
                         :items="tipoFiltro"
                         v-model="form.filtroFecha"
@@ -98,7 +112,7 @@
                         @change="getData()"
                     ></v-select>
                 </v-col>
-                <v-col cols="6" sm="4" md="4">
+                <v-col cols="6" sm="6" md="4" lg="3">
                     <v-text-field v-model="form.fecha_desde" type="date" clearable
                         value-format="yyyy-MM-dd"
                         format="dd/MM/yyyy"
@@ -108,7 +122,7 @@
                         @keyup.enter="getData()"
                         ></v-text-field>
                 </v-col>
-                <v-col cols="10" sm="4" md="4">
+                <v-col cols="10" sm="6" md="4" lg="3">
                     <v-text-field v-model="form.fecha_hasta" type="date" clearable
                         value-format="yyyy-MM-dd"
                         format="dd/MM/yyyy"
@@ -118,7 +132,7 @@
                         @keyup.enter="getData()"
                         outlined></v-text-field>
                 </v-col>
-                <v-col cols="2" sm="2" md="2">
+                <v-col cols="auto">
                     <v-btn color="primary" small fab @click="getData()">
                         <v-icon>mdi-magnify</v-icon>
                     </v-btn>
@@ -158,24 +172,24 @@
                     </v-select>
                 </v-col>
                 <v-col cols="12" sm="10" md="10">
-                    <v-pagination v-model="page" :length="pageCount" total-visible="6"
+                    <v-pagination v-model="page" :length="pageCount" total-visible="5"
                         @input="getData(false)">
                     </v-pagination>
                 </v-col>
             </v-row>
         </v-card-text>
     </v-card>
-  </template>
+</template>
 
   <script>
-
+import {mapState} from 'vuex'
 export default {
     props: {
         tipo: String,
     },
     data: () => ({
         icon: "mdi-clipboard-account",
-        title: "Emergencia Diagnóstico",
+        title: "DIAGNÓSTICO - EMERGENCIA Y HOSPI",
         loading: false,
         apiReport: "/emergencia/reporte/atencion-diagnostico",
         headers: [],
@@ -186,22 +200,22 @@ export default {
             BuscarTexto: null,
             filtroFecha: 'I',
             archivo: null,
-            departamentoId: null,
-            especialidadId: null,
+            // departamentoId: null,
+            // especialidadId: null,
             servicioId: null,
             tipoServicio: null,
             pacienteId: null,
             fecha_desde : Moment().format("YYYY-MM-DD"),
             fecha_hasta: Moment().format("YYYY-MM-DD"),
         }),
-        meta: {
-            departamentos : [],
-            especialidades: [],
-            servicios: [],
-        },
+        // meta: {
+        //     departamentos : [],
+        //     especialidades: [],
+        //     servicios: [],
+        // },
         loadingMeta: false,
-        especialidades: [],
-        servicios: [],
+        // especialidades: [],
+        // servicios: [],
 
 
         items: [],
@@ -244,9 +258,35 @@ export default {
 
         ],
     }),
+    computed: {
+        ...mapState({
+            servicios: state => state.repo.maestras.servicios.sort((a, b) => a.text.localeCompare(b.text)),
+            tiposServicios: state => state.repo.maestras.tiposServicios,
+        }),
+        _tiposServicios() {
+            return [
+                { text: "Emergencia", value: 'E' },
+                { text: "Hospitalización", value: 'H' }
+            ];
+        },
+        serviciosCe() {
+            if (!this.form.tipoServicio) return [];
+            
+            // Mapea los valores del backend a IDs reales
+            const tipoMap = {
+                'E': [2, 4],  // IDs para Emergencia
+                'H': [3]      // ID para Hospitalización
+            };
+            
+            return this.servicios.filter(servicio => 
+                tipoMap[this.form.tipoServicio]?.includes(servicio.IdTipoServicio)
+            );
+        }
+
+    },
     mounted() {
-        this.title = this.tipo == 'H' ? "HOSPITALIZACIÓN DIAGNÓSTICO" :  "EMERGENCIA DIAGNÓSTICO"
-        this.form.tipoServicio = this.tipo ? this.tipo : 'E'
+        // this.title = this.tipo == 'H' ? "HOSPITALIZACIÓN DIAGNÓSTICO" :  "EMERGENCIA DIAGNÓSTICO"
+        // this.form.tipoServicio = this.tipo ? this.tipo : 'E'
         this.getMeta()
         this.getData()
 
@@ -259,18 +299,18 @@ export default {
         toggleVisibility() {
             this.isVisible = !this.isVisible; // Cambia la visibilidad
         },
-        departamentoChange(){
-            this.getData()
-            this.servicios = []
-            this.form.especialidadId = null
-            this.form.servicioId = null
-            this.especialidades = this.meta.especialidades.filter(x => x.IdDepartamento == this.form.departamentoId)
-        },
-        especialidadChange(){
-            this.getData()
-            this.form.servicioId = null
-            this.servicios = this.meta.servicios.filter(x => x.IdEspecialidad == this.form.especialidadId)
-        },
+        // departamentoChange(){
+        //     this.getData()
+        //     this.servicios = []
+        //     this.form.especialidadId = null
+        //     this.form.servicioId = null
+        //     this.especialidades = this.meta.especialidades.filter(x => x.IdDepartamento == this.form.departamentoId)
+        // },
+        // especialidadChange(){
+        //     this.getData()
+        //     this.form.servicioId = null
+        //     this.servicios = this.meta.servicios.filter(x => x.IdEspecialidad == this.form.especialidadId)
+        // },
         exportPdf(item) {
             window.open(`/emergencia/reportes/${item.IdAtencion}/formato`, '_blank')
         },
