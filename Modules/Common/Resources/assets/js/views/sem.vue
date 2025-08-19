@@ -25,14 +25,14 @@
                 </v-col>
         
                 <v-row dense justify="end">
-                    <v-col cols="2" class="text-right mt-2">
+                    <v-col cols="3" class="text-right mt-2">
                         <v-btn color="primary" block @click="generarReporte">
-                            <v-icon>mdi-file-document</v-icon>Reporte Emergencia
+                            <v-icon>mdi-file-document</v-icon>Reporte Sem Emergencia
                         </v-btn>
                     </v-col>
-                    <v-col cols="2" class="text-right mt-2">
-                        <v-btn color="primary" block @click="generarReporte">
-                            <v-icon>mdi-file-document</v-icon>Reporte Emergencia
+                    <v-col cols="3" class="text-right mt-2">
+                        <v-btn color="primary" block @click="generarReporteHospi">
+                            <v-icon>mdi-file-document</v-icon>Reporte Sem Hospitalización
                         </v-btn>
                     </v-col>
                 </v-row>

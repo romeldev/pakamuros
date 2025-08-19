@@ -6,7 +6,7 @@ export default {
     items: [
          {
             icon: "mdi-file-document",
-            title: "SEM",
+            title: "Reportes Sem",
             to: { name: "common.sem" },
             clave: "ID_LabProduccion",
             color: "",
