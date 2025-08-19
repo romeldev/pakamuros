@@ -22,17 +22,26 @@ class TestController extends Controller
         // $duration = timerEnd($start, 'h');
 
         // dd("ok", $duration);
+
+        $this->sendEmail();
     }
 
     private function sendEmail() {
+        Mail::to('romeldira95@gmail.com')
+        ->send(new TestMail('Envio de correo a travez de zimbra desde laravel'));
+        dd('Correo enviado!');
+    }
+
+    private function sendEmail2() {
         $contents = file_get_contents("http://pakamuros-dev.test/reporte/formato-ce/1072427");
 
-        Mail::to('romeldira95@gmail.com')
+        $x = Mail::to('romeldira95@gmail.com')
+        // Mail::to('osber.ruiz@hospitaljaen.gob.pe')
         ->send(
-            (   new TestMail('Envio de la atencion de consulta externa con ID = 1072427'))
-            ->attachData($contents, 'atencion.pdf', [
-                'mime' => 'application/pdf',
-            ])
+            (   new TestMail('Envio de correo a travez de zimbra desde laravel'))
+            // ->attachData($contents, 'atencion.pdf', [
+            //     'mime' => 'application/pdf',
+            // ])
         );
         dd('Correo enviado!');
     }

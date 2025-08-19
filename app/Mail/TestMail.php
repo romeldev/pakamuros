@@ -30,9 +30,13 @@ class TestMail extends Mailable
      */
     public function build()
     {
-        return $this->subject('Correo de prueba desde Laravel')
+        return $this->subject('Envio de historia clínica')
                     ->view('emails.test')
                     ->with(['mensaje' => $this->mensaje])
+
+                    // ->withSwiftMessage(function ($message) {
+                    //         $message->getHeaders()->addTextHeader('Disposition-Notification-To', 'romel.diaz@hospitaljaen.gob.pe');
+                    //     });
                     ;
     }
 }
