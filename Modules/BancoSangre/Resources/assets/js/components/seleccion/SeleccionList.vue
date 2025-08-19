@@ -1,17 +1,15 @@
 <template>
     <v-card elevation="0">
         <v-card-title>
-            <VueIcon :icon="icon" class="mr-1" />
+            <v-icon size="28" left>mdi-water-alert</v-icon>
             <b>{{ title }}</b>
+            <v-btn color="primary ml-1" icon small @click="$emit('click:crud', 'create')">
+                <v-icon>mdi-plus</v-icon>
+            </v-btn>
             <v-spacer></v-spacer>
 
             <v-btn class="mr-2" dark color="#107D42" small @click="exportExcel()">
                 <v-icon left> mdi-microsoft-excel </v-icon>Exportar
-            </v-btn>
-
-            <v-btn color="primary" small @click="$emit('click:crud', 'create')">
-                <v-icon left>mdi-plus</v-icon>
-                Nuevo
             </v-btn>
         </v-card-title>
         <v-divider class="ma-0"></v-divider>
@@ -129,10 +127,10 @@
                         <template #edad_postulante_anos="{ item }">
                             <v-chip class="ma-2 py-0 my-0" label small outlined :set="isMen = (item.idTipoSexo == 1)"
                                 :color="isMen ? 'primary' : 'error'">
-                                <v-icon left>
+                                <v-icon size="20" left>
                                     {{ isMen ? 'mdi-face-man' : 'mdi-face-woman' }}
                                 </v-icon>
-                                <b>{{ item.edad_postulante_anos }}</b>
+                                <b>{{ item.edad_postulante_anos }}</b>&nbsp;años
                             </v-chip>
                         </template>
 
@@ -141,17 +139,23 @@
                         </template>
 
                         <template #actions="{ item }">
-                            <CDataActionsDial @click="$emit('click:crud', $event, item)" hiddeWatch permissions="bs.seleccion">
-                                <template #opt.delete>
-                                    <v-btn @click="eliminar(item)" :disabled="!$can('bs.seleccion', 'E')" fab x-small
-                                        color="error" title="ELIMINAR">
-                                        <v-icon>mdi-delete</v-icon>
-                                    </v-btn>
-                                </template>
+                            <CDataActionsDial @click="$emit('click:crud', $event, item)" hiddeWatch permissions="bs.seleccion">                               
+                                <!-- Slot para acciones adicionales -->
                                 <template #body.append>
-                                    <v-btn fab x-small color="warning" title="TICKET" @click="generateDoc(item.id)">
-                                        <v-icon>mdi-file-document </v-icon>
-                                    </v-btn>
+                                    <v-list-item @click="generateDoc(item.id)">
+                                        <v-icon small left class="warning--text">mdi-invoice-text-outline</v-icon>
+                                        <v-list-item-title class="warning--text">Ticket</v-list-item-title>
+                                    </v-list-item>
+                                </template>
+                                <!-- Slot personalizado para eliminar -->
+                                <template #opt.delete>
+                                    <v-list-item 
+                                        @click="eliminar(item)" 
+                                        :disabled="!$can('bs.seleccion', 'E')"
+                                    >
+                                        <v-icon small left class="error--text">mdi-delete</v-icon>
+                                        <v-list-item-title class="error--text">Eliminar</v-list-item-title>
+                                    </v-list-item>
                                 </template>
                             </CDataActionsDial>
                             <!-- <CEmptyActionsBtn>
@@ -208,12 +212,12 @@ export default {
             { text: "Código Donante", sortable: false, value: "codigoDonante", align: 'center' },
             { text: "N° Documento", sortable: false, value: "nroDocumento", align: 'center' },
             { text: "Postulante", sortable: false, value: "postulante" },
-            { text: "Edad Años", sortable: false, value: "edad_postulante_anos", align: 'center' },
+            { text: "Edad", sortable: false, value: "edad_postulante_anos", align: 'center' },
             { text: "Tipo Donante", sortable: false, value: "tipodonante_text", align: 'center' },
             { text: "Diferido", sortable: false, value: "motivo_diferido", align: 'center' },
             { text: "Exámen Fisico", sortable: false, value: "estadoexamenfisico", align: 'center' },
             { text: "Precalificación", sortable: false, value: "precalificacion", align: 'center' },
-            { text: "", sortable: false, value: "actions", width: "2rem", align: 'center'},
+            { text: "Acciones", sortable: false, value: "actions", width: "2rem", align: 'center'},
         ],
 
         filtros: [

@@ -312,21 +312,21 @@
                 <v-spacer />
                 <v-btn color="primary"
                     v-if="action=='create'"
-                    @click="onSubmit()"
+                    @click="confirmAction()"
                     :loading="saving"
                 >
                     Crear
                 </v-btn>
                 <v-btn color="success"
                     v-if="action=='edit'"
-                    @click="onSubmit()"
+                    @click="confirmAction()"
                     :loading="saving"
                 >
                     Actualizar
                 </v-btn>
                 <v-btn color="error"
                     v-if="action=='delete'"
-                    @click="onSubmit()"
+                    @click="confirmAction()"
                     :loading="saving"
                 >
                     Eliminar
@@ -347,7 +347,6 @@ export default {
             dialog: false,
             saving: false,
             loading: false,
-
             form: new Form({
                 IdProducto: null,
                 Codigo: null,
@@ -372,8 +371,13 @@ export default {
                 Puntos: [],
                 IdTipoActividad: null,
                 CodigoHis: null,
-            }),
 
+                //verificar
+                Comentario: null,
+                IdCatalogoServicio: null,
+                IdUserAutoriza: null,
+            }),
+            preciosOriginales: [], 
             action: null,
 
             meta: {
@@ -433,6 +437,24 @@ export default {
     },
 
     methods: {
+        confirmAction() {
+            //verificar si hay cambios en el formulario de precios
+            const cambios = this.form.Precios.some((precio, index) => {
+                return precio.PrecioUnitario !== this.PreciosOriginales[index].PrecioUnitario
+            })
+            //si hay cambios o la accion es delete
+            if(cambios || this.action === 'delete') {
+                this.$emit('confirmAction')
+            } else {
+                this.onSubmit()
+            }
+        },
+        aceptarConfirmacion({comt = null, id = null}) {
+            this.form.Comentario = comt
+            this.form.IdUserAutoriza = id
+            this.form.IdCatalogoServicio = this.form.IdProducto
+            this.onSubmit() // Ejecuta la acción real
+        },
         setPrecioUnicio(e) {
             const value = e.target.value
             if(value >= 0) {
@@ -491,6 +513,8 @@ export default {
                 }).sort((a, b) => a.Descripcion.localeCompare(b.Descripcion))
 
                 this.form.fill(itemTmp)
+                //guardamos los datos en preciosOriginales
+                this.PreciosOriginales = JSON.parse(JSON.stringify(itemTmp.Precios))
             }else {
                 let precios = this.meta.tiposFinanciamiento.map(x => {
                     return {
@@ -500,6 +524,7 @@ export default {
                     }
                 })
                 this.form.Precios = precios
+                this.PreciosOriginales = JSON.parse(JSON.stringify(precios))
             }
         },
 

@@ -5,6 +5,7 @@
             @click:triaje-crud="$refs.SesionTriaje.open($event)"
             :IdOrdenTerapia="IdOrdenTerapia"
             :items="items"
+            :IdAtencion="IdAtencion"
             :loading="loading"
             @update:items="$emit('update:items', $event)"
             :loadedOrder="loadedOrder"
@@ -13,11 +14,14 @@
         <SesionEjecutar ref="SesionEjecutar"
             @submited="$refs.ResourceList.updateItem($event)"
             :estados="estados"
+            :IdAtencion="IdAtencion"
+            :items="items"
         />
 
         <SesionTriaje ref="SesionTriaje"
             @submited="$refs.ResourceList.updateItem($event)"
             :Paciente="Paciente"
+            :IdAtencion="IdAtencion"
         />
     </div>
 </template>
@@ -42,6 +46,7 @@ export default {
         loading: { type: Boolean, default: false },
         loadedOrder: { type: Boolean, default: false },
         estados: { type: Array, default: () => [] },
+        IdAtencion: { type: Number },
     }
 }
 </script>

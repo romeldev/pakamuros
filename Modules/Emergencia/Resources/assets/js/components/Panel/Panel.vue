@@ -3,14 +3,17 @@
         <v-card-subtitle class="emergencia white--text" dark>
             <v-row no-gutters>
                 <v-col cols="12" v-if="$vuetify.breakpoint.xsOnly">
-                    <v-btn icon small class="mr-2" dark title="Volver a ATENCIONES"
-                        @click="$router.push('/spa/emergencia/atenciones')">
-                        <v-icon>mdi-arrow-left-bold</v-icon>
-                    </v-btn>
-                    <v-chip class="mr-2" color="white" label small title="Cuenta">
-                        <v-icon left>mdi-cash</v-icon>
-                        <b>{{ atencion.IdCuenta }}</b>
-                    </v-chip>
+                    <v-btn icon small class="mr-2" dark title="Volver a ATENCIONES" @click="$router.push('/spa/emergencia/atenciones')">
+                            <v-icon>mdi-arrow-left-bold</v-icon>
+                        </v-btn>
+                        <v-chip class="mr-2"
+                            color="white" style="min-width: 90px;"
+                            label small
+                            title="Cuenta"
+                        >
+                            <v-icon left>mdi-cash</v-icon>
+                            <b>{{atencion.IdCuenta}}</b>
+                        </v-chip>
                 </v-col>
                 <v-col cols="12" class="d-flex justify-center align-center">
                     <template v-if="$vuetify.breakpoint.smAndUp">
@@ -18,7 +21,11 @@
                             @click="$router.push('/spa/emergencia/atenciones')">
                             <v-icon>mdi-arrow-left-bold</v-icon>
                         </v-btn>
-                        <v-chip class="mr-2" color="white" label small title="Cuenta">
+                        <v-chip class="mr-2"
+                            color="white"
+                            label small style="min-width: 90px;"
+                            title="Cuenta"
+                        >
                             <v-icon left>mdi-cash</v-icon>
                             <b>{{ atencion.IdCuenta }}</b>
                         </v-chip>

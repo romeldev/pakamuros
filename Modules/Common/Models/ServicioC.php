@@ -3,6 +3,7 @@
 namespace Modules\Common\Models;
 
 use App\Models\ModelSIGH;
+use App\SIGH\Models\Common\Cama;
 use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\Maestra\Especialidad;
 use App\SIGH\Models\Maestra\TipoServicio;
@@ -101,6 +102,14 @@ class ServicioC  extends ModelSIGH
         return $this->belongsTo(Ups::class,'IdUps')->withDefault()->withDefault();;
     }
     
+    public function camasProp()
+    {
+        return $this->hasMany(Cama::class, 'IdServicioPropietario');
+    }
+    public function camasAct()
+    {
+        return $this->hasMany(Cama::class, 'IdServicioPropietario');
+    }
     
     public function saveData($request){                  
              

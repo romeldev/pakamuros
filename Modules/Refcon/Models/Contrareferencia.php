@@ -94,6 +94,7 @@ class Contrareferencia extends Solicitud {
             'ResponsableSolicitud',
             'ResponsableRegistro',
         ]);
+        $this->saveReporteHojaContrareferencia();
         // dd('contrareferencia', $this->toArray());
         return $this;
     }
@@ -253,6 +254,7 @@ class Contrareferencia extends Solicitud {
             $this->FechaEnvio = now();
             $this->IdEstado = Estado::PENDIENTE;
             $this->save();
+            $this->saveReporteHojaContrareferencia();
 
             $this->Atencion->DatosAdicionales->update([
                 'NroReferenciaDestino' => $numero,

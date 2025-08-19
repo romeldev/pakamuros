@@ -8,6 +8,9 @@
                 <v-icon >mdi-magnify</v-icon>
             </v-btn> -->
             <v-spacer></v-spacer>
+            <v-btn color="indigo" fab x-small title="Ir a Hoja His" dark @click="goHojaHis">
+              <v-icon>mdi-file-document-arrow-right-outline</v-icon>
+            </v-btn>
         </v-card-title>
         <v-divider class="ma-0"></v-divider>
         <v-card-text>
@@ -91,7 +94,7 @@
                     >
                         <template v-slot:[`item.IdCuentaAtencion`]="{ item }" >
                             {{ item.IdCuentaAtencion }}
-                            <!-- <v-icon color="firma" v-if="item.Firma.EstaFirmado">mdi-seal-variant</v-icon> -->
+                            <!-- <v-icon color="firma" v-if="item.Firma.IsSigned">mdi-seal-variant</v-icon> -->
                         </template>
                         <template v-slot:[`item.FechaHoraIngreso`]="{ item }" >
                             {{ item.FechaHoraIngreso | moment('DD/MM/YYYY HH:mm') }}
@@ -151,12 +154,12 @@
                                 <!-- Columna 1: Atendido -->
                                 <div class="status-cell">
                                             <v-icon 
-                                                v-if="item.TieneAlta && !item.Firma.EstaFirmado" 
+                                                v-if="item.TieneAlta && !item.Firma.IsSigned" 
                                                 color="success" 
                                                 size="18" title="Atendido"
                                             >mdi-check-bold</v-icon>
                                             <v-icon 
-                                                v-else-if="(item.Firma.EstaFirmado && item.TieneAlta)" 
+                                                v-else-if="(item.Firma.IsSigned && item.TieneAlta)" 
                                                 color="firma" 
                                                 size="18" title="Firmado"
                                             >mdi-check-bold</v-icon>
@@ -290,6 +293,11 @@ export default {
 
 
     methods: {
+        goHojaHis(){
+            //this.$router.push({ name: 'his.reportes.atenciones', query: { Fecha: this.form.Fecha } });
+            const ruta = this.$router.resolve({ name: 'his.reportes.atenciones', query: { Fecha: this.form.Fecha } }).href;
+            window.open(ruta, '_blank');
+        },
         getObservacionTitle(item) {
             const messages = [];
             

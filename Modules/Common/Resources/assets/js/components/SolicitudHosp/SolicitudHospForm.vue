@@ -1,5 +1,5 @@
 <template>
-    <c-resource-form :icon="icon" :title="title" :dialogWidth="dialogWidth" :loading="loading" :saving="form.busy"
+    <c-resource-form :icon="icon" :title="title" :showReqMssg="false" :dialogWidth="dialogWidth" :loading="loading" :saving="form.busy"
         :dialog="dialog" :action="action" @click-close="closeForm()" @click-submit="submit"
         :fullscreen="$vuetify.breakpoint.smAndDown">
         <template v-slot:titleappend> </template>
@@ -59,31 +59,31 @@
                         :error-messages="form.errors.get('ServDestId')">
                     </v-autocomplete>
                 </v-col>
-                <v-col cols="12" sm="4">
+                <v-col cols="12" sm="4" md="3">
                     <v-text-field dense outlined hide-details="auto" type="date" label="Fecha (Hospitalización)"
                         v-model="form.FechaHospitalizacion" :error="form.errors.has('FechaHospitalizacion')"
                         :error-messages="form.errors.get('FechaHospitalizacion')">
                     </v-text-field>
                 </v-col>
-                <v-col cols="12" sm="4">
+                <v-col cols="12" sm="4" md="3">
                     <v-text-field dense outlined hide-details="auto" type="time" label="Hora (Hospitalización)"
                         v-model="form.HoraHospitalizacion" :error="form.errors.has('HoraHospitalizacion')"
                         :error-messages="form.errors.get('HoraHospitalizacion')">
                     </v-text-field>
                 </v-col>
-                <v-col cols="12" sm="4">
+                <v-col cols="12" sm="4" md="3">
                     <v-text-field dense outlined hide-details="auto" type="date" label="Fecha (Cirugía)"
                         v-model="form.FechaEstimadaQx" :error="form.errors.has('FechaEstimadaQx')"
                         :error-messages="form.errors.get('FechaEstimadaQx')">
                     </v-text-field>
                 </v-col>
-                <v-col cols="12" sm="3">
+                <v-col cols="12" sm="3" md="3">
                     <v-text-field dense outlined hide-details="auto" label="Teléfono (Apoderado)"
                         v-model="form.TelefonoApoderado" :error="form.errors.has('TelefonoApoderado')"
                         :error-messages="form.errors.get('TelefonoApoderado')">
                     </v-text-field>
                 </v-col>
-                <v-col cols="12" sm="9">
+                <v-col cols="12" sm="9" md="12">
                     <v-text-field dense outlined hide-details="auto" label="Apellidos y Nombres (Apoderado)"
                         v-model="form.Apoderado" :error="form.errors.has('Apoderado')"
                         :error-messages="form.errors.get('Apoderado')">
@@ -102,14 +102,14 @@
                                 </template>
                                     <span>NUEVO DIAGNOSTICO</span>
                                     </v-tooltip> -->
-                        <v-col cols="12">
+                        <!-- <v-col cols="12"> -->
                             <div class="mb-6">
                                 <Diagnosticos :form="form" formKey="Diagnosticos" :readonly="readonly" />
                                 <div class="red--text text-caption ml-3" v-if="form.errors.has('Diagnosticos')"
                                     v-html="form.errors.get('Diagnosticos')"></div>
                             </div>
-                        </v-col>
-                    <v-spacer></v-spacer>
+                        <!-- </v-col> -->
+                    <!-- <v-spacer></v-spacer> -->
                     <!-- </v-card-subtitle> -->
                     <!-- <v-data-table dense :headers="RespHeaders" :items-per-page="-1" :items="form.Diagnosticos"
                             :footer-props="{ 'items-per-page-options': [-1], }">

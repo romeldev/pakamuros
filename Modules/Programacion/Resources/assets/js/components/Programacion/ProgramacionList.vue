@@ -1,7 +1,7 @@
 <template>
   <v-card class="elevation-0">
     <v-card-title>
-          <v-icon left>{{ icon }}</v-icon>
+          <v-icon @click="getData" left>{{ icon }}</v-icon>
           <b>{{ title }}</b>
 
           <v-btn small icon color="primary" class="ml-1"
@@ -22,22 +22,22 @@
     <v-card-text>
         <!-- <v-row v-if="isVisible"> -->
         <v-row dense>
-            <v-col cols="6" sm="3" md="3">
+            <v-col cols="12" sm="6" md="3">
                 <v-autocomplete  label="Periodo" :items="meta.periodoOptions" v-model="form.IdPeriodoProgramacion"
                             hide-details dense outlined clearable @change="getData()">
                 </v-autocomplete>
             </v-col>
-            <v-col cols="6" sm="3" md="3">
+            <v-col cols="12" sm="6" md="3">
                 <v-autocomplete label="Departamento" :items="meta.departamentoOptions" v-model="form.IdDepartamento"
                             hide-details dense outlined clearable @change="getData()">
                 </v-autocomplete>
             </v-col>
-            <v-col cols="6" sm="3" md="3">
+            <v-col cols="12" sm="6" md="3">
                 <v-autocomplete label="UPS" :items="meta.upsDepartamentoHospitalOptions" v-model="form.IdUps"
                             hide-details dense outlined clearable @change="getData()">
                 </v-autocomplete>
             </v-col>
-            <v-col cols="6" sm="3" md="3">
+            <v-col cols="12" sm="6" md="3">
                 <v-autocomplete label="Servicio" :items="meta.servicioOptions" v-model="form.IdEspecialidad"
                             hide-details dense outlined clearable @change="getData()">
                 </v-autocomplete>
@@ -152,7 +152,7 @@ export default {
       },
       headers: [
         { text: "Periodo", value: "PeriodoProgramacion", align: "center", width: 160 },
-        { text: "Departamento", value: "DenominacionDepartamento", width: 220 },
+        { text: "Departamento", value: "DenominacionDepartamento", width: 220, align: 'center' },
         { text: "UPS", value: "DenominacionUps", align: "center" },
         { text: "Servicio", value: "DenominacionServicio" },
         { text: "Programaciones", value: "Programaciones", align: "center" },

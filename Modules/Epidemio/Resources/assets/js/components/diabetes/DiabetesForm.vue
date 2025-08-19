@@ -5,7 +5,7 @@
                 <v-icon left> {{ icon }} </v-icon> {{ title }} &nbsp; &nbsp;
                 <AtencionField ref="atencionFieldRef" :clearable="!readonly" disabledSearched v-model="form.IdCuentaAtencion"
                     @handleItem="(item) => loadByCuenta(item.IdAtencion)" :readonly="readonly || !isCreate"
-                    :disableSelectFunction="(x) => x.IdEstadoCuenta != 1" :loading="form.busy"
+                    :disableSelectFunction="(x) => x.IdEstadoCuenta == 9" :loading="form.busy"
                     :error="form.errors.has('IdCuentaAtencion')" :error-messages="form.errors.get('IdCuentaAtencion')"
                     @keydown:enter="searchCuenta()" @click:clear="clearCuenta()">
                 </AtencionField>

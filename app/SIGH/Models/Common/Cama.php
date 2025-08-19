@@ -98,7 +98,7 @@ class Cama extends ModelSIGH {
 
     public function estancia()
     {
-        return $this->belongsTo(Estancia::class, 'IdEstancia', 'IdEstancia')->withDefault();
+        return $this->belongsTo(Estancia::class, 'IdEstancia', 'IdEstanciaHospitalaria')->withDefault();
     }
 
     public function paciente()

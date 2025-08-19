@@ -12,10 +12,10 @@
             <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text class="pt-3">
                 <v-row>
-                    <v-col cols="12" sm="12" md="6">
-                        <v-row>
+                    <!-- <v-col cols="12" sm="12" md="6">
+                        <v-row> -->
                             <!-- Fecha -->
-                            <v-col cols="12" sm="6" md="12">
+                            <v-col cols="12" sm="6" md="6">
                                 <v-text-field dense outlined
                                     type="datetime-local"
                                     label="Fecha"
@@ -27,7 +27,7 @@
                                 ></v-text-field>
                             </v-col>
                             <!-- IdTerapia -->
-                            <v-col cols="12" sm="6" md="12">
+                            <v-col cols="12" sm="6" md="6">
                                 <v-select dense outlined
                                     :items="meta.terapias"
                                     item-value="IdTerapia"
@@ -43,7 +43,7 @@
                                 ></v-select>
                             </v-col>
                             <!-- Frecuencia -->
-                            <v-col cols="6" md="12">
+                            <v-col cols="6" md="6">
                                 <v-text-field dense outlined
                                     label="Frecuencia"
                                     v-model="form.Frecuencia"
@@ -55,7 +55,7 @@
                                 ></v-text-field>
                             </v-col>
                             <!-- Cantidad -->
-                            <v-col cols="6" md="12">
+                            <v-col cols="6" md="6">
                                 <v-text-field dense outlined
                                     label="Número de sesiones"
                                     v-model="form.Cantidad"
@@ -68,7 +68,7 @@
                             </v-col>
                             <!-- Indicaciones -->
                             <v-col cols="12" md="12">
-                                <v-textarea dense outlined rows="3" auto-grow
+                                <v-textarea dense outlined rows="2" auto-grow
                                     label="Indicaciones"
                                     v-model="form.Indicaciones"
                                     hide-details="auto"
@@ -78,10 +78,10 @@
                                     :clearable="clearable"
                                 ></v-textarea>
                             </v-col>
-                        </v-row>
+                        <!-- </v-row>
                     </v-col>
                     <v-col cols="12" sm="12" md="6">
-                        <v-row>
+                        <v-row> -->
                             <!-- Procedimientos -->
                             <v-col cols="12">
                                 <v-data-table dense
@@ -98,20 +98,30 @@
                                     hide-default-footer
                                 >
                                     <template v-slot:top>
-                                        <v-toolbar flat>
+                                        <v-toolbar flat v-if="!readonly">
                                             <v-autocomplete dense outlined rounded
                                                 :items="meta.procedimientos.filter(x => x.IdTerapia==form.IdTerapia)"
                                                 item-value="IdProcedimiento"
                                                 :item-text="item => `[${item.Codigo}] - ${item.Descripcion}`"
                                                 label="Buscar procedimientos"
                                                 hide-details="auto"
-                                                return-object :menu-props="{ maxWidth: 500, }"
+                                                return-object
                                                 @change="onAddProcedimiento"
                                                 ref="BuscarProcedimiento"
                                                 :readonly="readonly"
                                                 :clearable="clearable"
-                                            ></v-autocomplete>
+                                            >
+                                            <!-- Slot para personalizar los ítems del dropdown -->
+                                            <template v-slot:item="data">
+                                                <v-list-item-content>
+                                                    <v-list-item-title>
+                                                        {{ truncateText(`[${data.item.Codigo}] - ${data.item.Descripcion}`, 145) }}
+                                                    </v-list-item-title>
+                                                </v-list-item-content>
+                                            </template>
+                                            </v-autocomplete>
                                         </v-toolbar>
+                                        <!-- cambiar el menuprops por un truncate text para que se acomple al tamaño de pantalla -->
                                     </template>
                                     <template v-slot:expanded-item="{ headers, item }">
                                         <td :colspan="headers.length" class="px-1">
@@ -131,8 +141,8 @@
                                     </template>
                                 </v-data-table>
                             </v-col>
-                        </v-row>
-                    </v-col>
+                        <!-- </v-row>
+                    </v-col> -->
                 </v-row>
 
             </v-card-text>
@@ -233,6 +243,17 @@ export default {
     },
 
     methods: {
+        truncateText(text, maxLength) {
+            if (!text) return '';
+            if (text.length <= maxLength) return text;
+            
+            const truncated = text.substr(0, maxLength);
+            const lastSpace = truncated.lastIndexOf(' ');
+            
+            return lastSpace > 0 
+                ? truncated.substr(0, lastSpace) + '...' 
+                : truncated + '...';
+        },
         onAddProcedimiento(item){
             const foundItem = this.form.Procedimientos.find(x => x.IdProcedimiento==item.IdProcedimiento)
             if(foundItem){

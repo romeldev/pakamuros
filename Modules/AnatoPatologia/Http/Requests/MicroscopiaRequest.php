@@ -29,6 +29,7 @@ class MicroscopiaRequest extends FormRequest
             'FechaRecepcion' => 'nullable|string',
             'EstadoPro' => 'nullable|integer',
             'IdUsuario' => 'nullable|integer',
+            'EsPositivo' => 'required|boolean'
         ];
 
         // Reglas condicionales según el tipo de informe

@@ -17,10 +17,6 @@ use Modules\Firma\Models\Doc;
 
 class FirmaController extends Controller
 {
-    public function getBaseUrl()
-    {
-        return "http://pakamuros.test";
-    }
 
     public function workspace($token)
     {
@@ -241,7 +237,7 @@ class FirmaController extends Controller
                     $doc = Doc::create([
                         'TipoReporte' => $row['TipoReporte'],
                         'IdReporte' => $row['IdReporte'],
-                        'Original' => base64_encode(file_get_contents($row['Source'])),
+                        'Original' => $this->getContentsFromUrl($row['Source']),
                     ]);
                 }
             }
@@ -338,6 +334,30 @@ class FirmaController extends Controller
         \Log::info("processCancel", $request->all());
     }
 
+
+    public function getContentsFromUrl(string $fileUrl)
+    {
+        $appUrl = config("app.url");
+        $appHost = parse_url($appUrl, PHP_URL_HOST);
+        $fileHost = parse_url($fileUrl, PHP_URL_HOST);
+        
+        if($fileHost === $appHost) {
+            $dockerService = trim(config("app.docker_service"));
+            $dockerService = $dockerService !== '' ? $dockerService : 'localhost';
+            $filePath = parse_url($fileUrl, PHP_URL_PATH);
+            $fileUrl = "http://{$dockerService}{$filePath}";
+        }
+
+
+        \Log::info("Sign doc stream from: {$fileUrl}");
+
+
+        $contents = base64_encode(file_get_contents($fileUrl));
+        // $client = new \GuzzleHttp\Client();
+        // $response = $client->get($fileUrl);
+        // $contents = base64_encode($response->getBody()->getContents());
+        return $contents;
+    }
 
     // TODO: only demo
     public function atenciones(Request $request)

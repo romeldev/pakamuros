@@ -56,7 +56,8 @@ class AtencionController extends Controller
         }, function($query){
             $query->whereIn('IdTipoServicio', [TipoServicio::EMERGENCIA, TipoServicio::EMERGENCIA_OBS, TipoServicio::HOSPITALIZACION]);
         })
-        ->where('EsPacienteExterno', '<>', 1);
+        ->where('EsPacienteExterno', '<>', 1)
+        ->where('idEstadoAtencion', '<>', 0);
 
         $query->when($request->Fecha, function($query) use($request){
             return $query->whereDate('FechaIngreso', $request->Fecha);

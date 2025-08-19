@@ -70,13 +70,13 @@
                 <v-btn color="error"
                     @click="onDelete()"
                     :loading="deleting"
-                    :disabled="saving"
+                    :disabled="saving || (this.IdAtencion !== this.form.IdCuenta)"
                 >Descartar</v-btn>
                 <v-spacer></v-spacer>
                 <v-btn color="success"
                     @click="onSubmit()"
                     :loading="saving"
-                    :disabled="deleting"
+                    :disabled="deleting || (this.IdAtencion !== this.form.IdCuenta)"
                 >Guardar</v-btn>
             </v-card-actions>
         </v-card>
@@ -88,6 +88,7 @@ export default {
     props: {
         readMode: { type: Boolean, default: false },
         estados: { type: Array, default: () => []},
+        IdAtencion: { type: Number },
     },
     data() {
         return {
@@ -109,6 +110,7 @@ export default {
                 Fecha: null,
                 FechaEjecucion: null,
                 Comentario: null,
+                IdCuenta: null
             }),
 
             item: null,
@@ -133,6 +135,7 @@ export default {
             this.action = action
             this.item = JSON.parse(JSON.stringify(item))
             this.form.IdSesion = this.item.IdSesion
+            this.form.IdCuenta = this.item.IdCuenta
             this.form.Fecha = this.$moment(this.item.Fecha).format('YYYY-MM-DDTHH:mm')
             this.form.Comentario = this.item.Comentario
 
@@ -143,7 +146,7 @@ export default {
                     : this.$moment().format('YYYY-MM-DDTHH:mm')
             }
 
-            console.log(item, action, this.form.data())
+            console.log(item, action, this.form.data(), this.IdAtencion)
         },
 
         close(){

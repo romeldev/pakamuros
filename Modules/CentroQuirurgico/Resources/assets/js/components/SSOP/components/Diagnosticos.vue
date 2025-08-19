@@ -24,7 +24,7 @@
                 hide-default-footer
             >
                 <template v-slot:[`item.actions`]="{ item }" >
-                    <v-btn icon small @click="removeItem(item)" :disabled="readonly">
+                    <v-btn icon small @click="removeItem(item)" v-if="!readonly">
                         <v-icon small color="error">mdi-delete</v-icon>
                     </v-btn>
                 </template>
@@ -61,7 +61,7 @@ export default {
         return {
 
             headers: [
-                { text: 'Código', value: 'CodigoCIE10', width: 100 , align: 'center'},
+                { text: 'Código', value: 'CodigoCIE10', width: 100, align: 'center'},
                 { text: 'Descripción', value: 'Descripcion' },
                 { text: 'Acciones', value: 'actions', width: 50, align: 'center' }
             ],

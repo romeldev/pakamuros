@@ -72,7 +72,7 @@
 
         <tr>
             <td class="pl-2 f-13">
-                 H.C.: {{ $data['hc'] }}
+                H.C.: {{ $data['nroDoc'] }}
             </td>
             <td class="f-13" colspan="3">
                 F.INGRESO: {{ $data['fechaHoraIngreso'] }}

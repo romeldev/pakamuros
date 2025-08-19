@@ -1,16 +1,17 @@
 <template>
     <v-card flat class="d-flex">
-        <v-autocomplete dense outlined clearable
+        <v-autocomplete dense outlined
             :loading="loading"
             :label="label"
             :items="empleados"
-            placeholder="Apellidos y Nombres"
             v-model="empleadoId"
-
+            hide-details="auto"
             @change="empleadoChange()"
             @keyup="buscarEmpleado($event)"
             prepend-inner-icon="mdi-account-search"
             :error="error"
+            :readonly="readonly"
+            :clearable="clearable"
             :error-messages="errorMessages"
         >
         </v-autocomplete>
@@ -22,6 +23,8 @@
 export default {
 
     props:{
+        readonly: { type: Boolean },
+        clearable: { type: Boolean },
         label: { type: String, default: '' },
         opcional: { type: String, default: '' },
         empleado: { type: Array, default: []},

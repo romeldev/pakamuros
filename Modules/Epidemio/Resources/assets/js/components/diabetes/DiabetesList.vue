@@ -39,12 +39,12 @@
                         ></v-text-field>
                     </v-col> -->
 
-                    <v-col cols="12" sm="8" md="4">
+                    <v-col cols="12" sm="8" md="4" lg="3">
                         <v-autocomplete dense outlined v-model="form.Medico" :items="meta.medicoregistra" label="Médico"
                             clearable hide-details="auto" @change="getData()"></v-autocomplete>
                     </v-col>
 
-                    <v-col cols="10" sm="4" md="3">
+                    <v-col cols="10" sm="4" md="3" lg="2">
                         <v-select dense outlined label="Tipo" :items="['CAPTACIÓN', 'CONTROL']" v-model="form.EsControl"
                             hide-details="auto" clearable :error="form.errors.has('EsControl')"
                             :error-messages="form.errors.get('EsControl')" @change="getData()"></v-select>
@@ -76,7 +76,7 @@
                             <template v-slot:activator="{ on, attrs }">
                                 <v-btn @click="send(item)" small :loading="form.busy" v-bind="attrs" v-on="on"
                                     :disabled="!(item.PuedeEnviar && $canPermissions('CDC-Enviar Diabetes'))">
-                                    <v-icon>mdi-send</v-icon>
+                                    <v-icon small>mdi-send</v-icon>
                                 </v-btn>
                             </template>
                             <span>ENVIAR A CDC</span>
@@ -84,16 +84,16 @@
                         <v-tooltip bottom v-if="isNull(item.HashResponse) && item.ApiResponse"
                             @click="showMessage(item)">
                             <template v-slot:activator="{ on, attrs }">
-                                <v-btn small color="error" v-bind="attrs" v-on="on">
-                                    <v-icon>mdi-alert-decagram-outline </v-icon>
+                                <v-btn small dark color="error" v-bind="attrs" v-on="on">
+                                    <v-icon small>mdi-alert-decagram-outline </v-icon>
                                 </v-btn>
                             </template>
                             <span>ERROR EN EL ENVIO, RESPUESTA DE CDC</span>
                         </v-tooltip>
                         <v-tooltip bottom v-if="item.Enviado">
                             <template v-slot:activator="{ on, attrs }">
-                                <v-btn small :color="item.Alterado ? 'warning' : 'success'" v-bind="attrs" v-on="on">
-                                    <v-icon>mdi-check-decagram-outline </v-icon>
+                                <v-btn small dark :color="item.Alterado ? 'warning' : 'success'" v-bind="attrs" v-on="on">
+                                    <v-icon small>mdi-check-decagram-outline </v-icon>
                                 </v-btn>
                             </template>
                             <span>{{ item.Alterado ? 'SE ALTERO DESPUES DE HABER SIDO ENVIADO' : 'ENVIADO EXITOSAMENTE'
@@ -104,16 +104,17 @@
                 <template #actions="{ item }">
                     <CDataActionsDial :hiddeDelete="item.Enviado" @click="dispatchEvent($event, item)"
                         :permissions="permissions">
-                        <template #body.prepend>
-                            <v-btn v-if="$can(permissions, 'C')" fab x-small color="warning" title="OFICIO"
+                        <template #body.append>
+                            <v-list-item v-if="$can(permissions, 'C')" title="Oficio"
                                 @click="formato(item, 'oficio')">
-                                <v-icon>mdi-file-document </v-icon>
-                            </v-btn>
+                                <v-icon small left class="warning--text">mdi-file-document</v-icon>
+                                <v-list-item-title class="warning--text">Oficio</v-list-item-title>
+                            </v-list-item>
                         </template>
                     </CDataActionsDial>
-                    <v-btn fab x-small icon color="purple" @click="openRegistro(item)" :loading="form.busy"
+                    <v-btn icon title="Atender" color="info" @click="openRegistro(item)" :loading="form.busy"
                         :disabled="!($can(permissions, 'C') || $can(permissions, 'M'))">
-                        <v-icon>mdi-arrow-right-bold-circle </v-icon>
+                        <v-icon>mdi-arrow-right-drop-circle</v-icon>
                     </v-btn>
                 </template>
             </CDataTable>
@@ -159,7 +160,7 @@ export default {
             { text: 'Tipo', value: 'EsControl', align: 'center' },
             { text: 'Fecha Creación', value: 'FechaCreacion', align: 'center' },
             { text: 'Paciente', value: 'Paciente' },
-            { text: 'N° Archivo', value: 'NroHistoriaClinica', align: 'center' },
+            // { text: 'N° Archivo', value: 'NroHistoriaClinica', align: 'center' },
             { text: 'N° Historia Clínica', value: 'NroDocumento', align: 'center' },
             // { text: 'EESS', value: 'EESS' }, MedicoRegistra
 

@@ -111,7 +111,7 @@ class OrdenController extends Controller
             $watermark = $user->generateWatermark();
             $pdf->getMpdf()->SetWatermarkImage($watermark, 0.12, 'P', 'P');
         } else {
-            $pdf->getMpdf()->SetWatermarkImage(asset("img/hosp-svg.jpg"), 0.1, 'F', 'P');
+            $pdf->getMpdf()->SetWatermarkImage(logoHospital('path'), 0.1, 'F', 'P');
         }
         $html = view('laboratorio::reports.pdf.orden.header', compact('orden'))->render();
         $pdf->loadHeaderHtml($html);
@@ -192,14 +192,34 @@ class OrdenController extends Controller
         isset($request->IdExamenPlantilla) && $query->whereHas('Examenes', function ($q) use ($request) {
             $q->where('clave_e', $request->IdExamenPlantilla);
         });
-        isset($request->NroDocumento) && $query->where('NroDocumento', $request->NroDocumento);
+        // Manejo del campo combinado de búsqueda
+        if ($request->BuscarTexto) {
+            switch ($request->BuscarPor) {
+                case 'Cuenta': // N° Cuenta (id_atencion)
+                    $query->where('id_atencion', $request->BuscarTexto);
+                    break;
+                case 'hc': // Historia Clínica
+                    $query->where('NroHistoriaClinica', $request->BuscarTexto);
+                    break;
+                case 'ApellidosNombres':
+                    $query->where('ApellidosNombres', 'like', '%' . $request->BuscarTexto . '%');
+                    break;
+                // case 'IdReceta':
+                //     $query->where('IdReceta', $request->BuscarTexto);
+                //     break;
+                // case 'CodigoReferencia':
+                //     $query->where('CodigoReferencia', $request->BuscarTexto);
+                //     break;
+            }
+        }
+        // isset($request->NroDocumento) && $query->where('NroDocumento', $request->NroDocumento);
         isset($request->IdServicio) && $query->where('IdServicio', $request->IdServicio);
         isset($request->Estado) && $query->where('Estado', $request->Estado);
-        isset($request->hc) && $query->where('NroHistoriaClinica', $request->hc);
+        // isset($request->hc) && $query->where('NroHistoriaClinica', $request->hc);
         isset($request->IdReceta) && $query->where('IdReceta', $request->IdReceta);
-        isset($request->Cuenta) && $query->where('id_atencion', $request->Cuenta);
+        // isset($request->Cuenta) && $query->where('id_atencion', $request->Cuenta);
         isset($request->CodigoReferencia) && $query->where('CodigoReferencia', $request->CodigoReferencia);
-        isset($request->ApellidosNombres) && $query->where('ApellidosNombres', 'like', '%' . $request->ApellidosNombres . '%');
+        // isset($request->ApellidosNombres) && $query->where('ApellidosNombres', 'like', '%' . $request->ApellidosNombres . '%');
         isset($request->fechaInicio) && $query->whereDate('fechaCreacion', '>=', $request->fechaInicio);
         isset($request->fechaFin) && $query->whereDate('fechaCreacion', '<=', $request->fechaFin);
         isset($request->IdArea) && $query->whereHas('Examenes', function ($q) use ($request) {
