@@ -10,7 +10,7 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Maatwebsite\Excel\Facades\Excel;
 use Modules\Programacion\Models\Medico;
-use Modules\Common\Models\Parametro;
+// use Modules\Common\Models\Parametro;
 use DateTime;
 class ReporteController extends Controller
 {
