@@ -71,5 +71,8 @@ class PeriodoProgramacion extends ModelSIGH
         return $this->delete();
     }  
     
-    
+    public function programacionesMedicas()
+    {
+        return $this->hasMany(ProgramacionMedica::class, 'IdPeriodoProgramacion');
+    }
 }

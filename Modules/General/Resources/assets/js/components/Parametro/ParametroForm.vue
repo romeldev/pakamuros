@@ -1,23 +1,24 @@
 <template>
     <v-dialog
         v-model="dialog"
-        scrollable width="500"
+        scrollable width="600"
         persistent
-        :fullscreen="$vuetify.breakpoint.smAndDown"
+        :fullscreen="$vuetify.breakpoint.xsOnly"
     >
         <v-card outlined>
             <v-card-title>
                 <v-icon left>{{icon}}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
-                <v-btn icon @click="close()">
+                <v-btn dark fab x-small color="error" @click="close()">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
+            <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text class="pt-3">
                 <v-row>
                     <!-- Tipo -->
-                    <v-col cols="12">
+                    <v-col cols="12" sm="12" md="6">
                         <v-text-field dense outlined
                             label="Tipo"
                             v-model="form.Tipo"
@@ -25,10 +26,11 @@
                             :error="form.errors.has('Tipo')"
                             :error-messages="form.errors.get('Tipo')"
                             :readonly="readonly"
+                            :clearable="clearable"
                         ></v-text-field>
                     </v-col>
                     <!-- Codigo -->
-                    <v-col cols="12">
+                    <v-col cols="12" sm="12" md="6">
                         <v-text-field dense outlined
                             label="Código"
                             v-model="form.Codigo"
@@ -37,6 +39,7 @@
                             :error-messages="form.errors.get('Codigo')"
                             :loading="loadingMeta"
                             :readonly="readonly"
+                            :clearable="clearable"
                         ></v-text-field>
                     </v-col>
                     <!-- ValorTexto -->
@@ -48,6 +51,7 @@
                             :error="form.errors.has('ValorTexto')"
                             :error-messages="form.errors.get('ValorTexto')"
                             :readonly="readonly"
+                            :clearable="clearable"
                         ></v-text-field>
                     </v-col>
                     <!-- ValorInt -->
@@ -59,6 +63,7 @@
                             :error="form.errors.has('ValorInt')"
                             :error-messages="form.errors.get('ValorInt')"
                             :readonly="readonly"
+                            :clearable="clearable"
                         ></v-text-field>
                     </v-col>
                     
@@ -71,18 +76,20 @@
                             :error="form.errors.has('ValorFloat')"
                             :error-messages="form.errors.get('ValorFloat')"
                             :readonly="readonly"
+                            :clearable="clearable"
                         ></v-text-field>
                     </v-col>
 
                     <!-- Descripcion -->
                     <v-col cols="12">
                         <v-textarea dense outlined rows="1"
-                            label="Descripción"
+                            label="Descripción" auto-grow
                             v-model="form.Descripcion"
                             hide-details="auto"
                             :error="form.errors.has('Descripcion')"
                             :error-messages="form.errors.get('Descripcion')"
                             :readonly="readonly"
+                            :clearable="clearable"
                         ></v-textarea>
                     </v-col>
 
@@ -96,6 +103,7 @@
                             :error="form.errors.has('Grupo')"
                             :error-messages="form.errors.get('Grupo')"
                             :readonly="readonly"
+                            :clearable="clearable"
                         ></v-autocomplete>
                     </v-col>
              
@@ -104,21 +112,21 @@
 
             <v-card-actions>
                 <v-spacer />
-                <v-btn text color="primary"
+                <v-btn color="primary"
                     v-if="action=='create'"
                     @click="onSubmit()"
                     :loading="saving"
                 >
-                    Agregar
+                    Crear
                 </v-btn>
-                <v-btn text color="success"
+                <v-btn color="success"
                     v-if="action=='edit'"
                     @click="onSubmit()"
                     :loading="saving"
                 >
-                    Modificar
+                    Actualizar
                 </v-btn>
-                <v-btn text color="error"
+                <v-btn color="error"
                     v-if="action=='delete'"
                     @click="onSubmit()"
                     :loading="saving"
@@ -135,8 +143,8 @@ export default {
     data() {
         return {
             tab: 0,
-            icon: 'mdi-table',
-            title: 'PARAMETRO',
+            icon: 'mdi-alpha-p-circle',
+            title: 'PARÁMETRO',
             apiResource: '/common/parametros',
             dialog: false,
             saving: false,
@@ -164,8 +172,11 @@ export default {
     },
 
     computed: {
-        readonly() {
-            return (this.action=='create' || this.action=='edit')? false: true
+        readonly(){
+            return ['delete', 'show'].includes(this.action)
+        },
+        clearable(){
+            return ['create', 'edit'].includes(this.action)
         },
     },
 

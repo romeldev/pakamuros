@@ -14,9 +14,6 @@
         :return-object="returnObject"
         :readonly="readonly"
         :clearable="clearable"
-        :menu-props="{
-            maxWidth: '820px',   // Ancho mínimo del menú
-        }"
     >
         <template #append>
             <v-icon>mdi-magnify</v-icon>
@@ -24,7 +21,7 @@
 
         <template v-slot:item="data">
             <v-list-item-content>
-                <v-list-item-title>{{`${data.item.Codigo} - ${data.item.Descripcion}`}}</v-list-item-title>
+                <v-list-item-title>{{ truncateText(`${data.item.Codigo} - ${data.item.Descripcion}`, 150) }}</v-list-item-title>
             </v-list-item-content>
         </template>
 
@@ -54,6 +51,7 @@ export default {
         clearable: { type: Boolean },
         disabled: { type: Boolean },
         IdFuenteFinanciamiento: { type: Number },
+        itemsPerPage: { type: Number, default: 10 },
     },
 
     data() {
@@ -85,6 +83,18 @@ export default {
             this.$nextTick(() => {
                 this.$refs.autocomplete.focus()
             })
+        },
+        truncateText(text, maxLength) {
+            if (!text) return '';
+            if (text.length <= maxLength) return text;
+            
+            // Truncar conservando palabras completas
+            const truncated = text.substr(0, maxLength);
+            const lastSpace = truncated.lastIndexOf(' ');
+            
+            return lastSpace > 0 
+                ? truncated.substr(0, lastSpace) + '...' 
+                : truncated + '...';
         },
 
         reset() {
@@ -132,6 +142,7 @@ export default {
                 const params = {
                     search: this.search,
                     page: this.page,
+                    itemsPerPage: this.itemsPerPage,
                     IdFuenteFinanciamiento: this.IdFuenteFinanciamiento,
                 }
                 const {data} = await axios.get(this.apiResource, {params})

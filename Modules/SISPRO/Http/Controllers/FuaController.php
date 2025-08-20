@@ -268,19 +268,32 @@ class FuaController extends Controller
 
     public function sync(Request $request, Fua $fua)
     {
+        // Estados permitidos: 1 (Activo), 5 (Pendiente), 6 (Revisión)
+        $estadosPermitidos = [1, 5, 6];
+        
+        // Verificar si el FUA está en un estado permitido
+        if (!in_array($fua->IdEstado, $estadosPermitidos)) {
+            $estadoDesc = $fua->estado->Descripcion ?? 'Desconocido';
+            return response()->json([
+                'error' => "El FUA está en estado: '$estadoDesc'. NO se permite sincronizar."
+            ], 422);
+        }
+
         DB::connection('sispro')->beginTransaction();
         try {
             if($request->Context=='diagnosticos') {
                 $data = $fua->syncDiagnosticos();
             }
-            if($request->Context=='farmacia') {
-                // $fua->syncDiagnosticos();
+            elseif($request->Context=='farmacia') {
                 $data = $fua->syncMedicamentosInsumos();
             }
-            if($request->Context=='procedimientos') {
+            elseif($request->Context=='procedimientos') {
                 $data = $fua->syncProcedimientos();
             }
-            // return response()->json(['success' => $data]);
+            else {
+                throw new \Exception("Contexto no válido");
+            }
+            
             DB::connection('sispro')->commit();
             return response()->json(['success' => $data]);
         } catch (\Exception $e) {

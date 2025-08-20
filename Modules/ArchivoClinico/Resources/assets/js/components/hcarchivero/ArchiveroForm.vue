@@ -20,7 +20,7 @@
         <v-row dense>
           <v-col cols="12">
             <v-card outlined>
-              <v-card-subtitle class="pt-2 pb-2 d-flex">
+              <v-card-subtitle class="pt-2 pb-2 d-flex white--text" dark style="background-color: #144c6f">
                 <b>Asignación de Servicios</b>
               </v-card-subtitle>
               <v-divider class="ma-0"></v-divider>

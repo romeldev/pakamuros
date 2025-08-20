@@ -8,6 +8,9 @@
                 <v-icon >mdi-magnify</v-icon>
             </v-btn> -->
             <v-spacer></v-spacer>
+            <v-btn color="indigo" fab x-small title="Ir a Hoja His" dark @click="goHojaHis">
+              <v-icon>mdi-file-document-arrow-right-outline</v-icon>
+            </v-btn>
         </v-card-title>
         <v-divider class="ma-0"></v-divider>
         <v-card-text>
@@ -91,7 +94,7 @@
                     >
                         <template v-slot:[`item.IdCuentaAtencion`]="{ item }" >
                             {{ item.IdCuentaAtencion }}
-                            <v-icon color="firma" v-if="item.Firma.EstaFirmado">mdi-seal-variant</v-icon>
+                            <!-- <v-icon color="firma" v-if="item.Firma.IsSigned">mdi-seal-variant</v-icon> -->
                         </template>
                         <template v-slot:[`item.FechaHoraIngreso`]="{ item }" >
                             {{ item.FechaHoraIngreso | moment('DD/MM/YYYY HH:mm') }}
@@ -119,44 +122,77 @@
                                 :color="item.EstadoColor"
                             >{{item.Estado}}</v-chip>
                         </template>
-                        <template v-slot:[`item.TieneAlta`]="{ item }" >
-                            <v-icon v-if="item.TieneAlta" color="success" small>mdi-check-bold</v-icon>
-                        </template>
 
-                        <template v-slot:[`item.FechaTriaje`]="{ item }" >
-                            <div v-if="servicioRequiereTriaje(item.IdServicioIngreso)">
-                                <v-icon v-if="item.FechaTriaje" color="pink lighten-2" small
-                                    :title="item.FechaTriaje | moment('DD/MM/YYYY HH:mm')"
-                                >mdi-stethoscope</v-icon>
-                                <v-icon v-else color="grey" small
-                                    title="Requiere triaje"
-                                >mdi-stethoscope</v-icon>
+                        <template v-slot:[`item.FechaTriaje`]="{ item }">
+                            <!-- Contenedor grid con 5 columnas fijas -->
+                            <div class="status-grid">
+                                <!-- Columna 1: Triaje -->
+                                <div class="status-cell">
+                                            <template v-if="servicioRequiereTriaje(item.IdServicioIngreso)">
+                                                <v-icon 
+                                                    v-if="item.FechaTriaje" 
+                                                    color="pink lighten-2" 
+                                                    size="18" :title="$options.filters.moment(item.FechaTriaje, 'DD/MM/YYYY HH:mm')"
+                                                >mdi-stethoscope</v-icon>
+                                                <v-icon 
+                                                    v-else 
+                                                    color="grey" 
+                                                    size="18" title="Requiere triaje"
+                                                >mdi-stethoscope</v-icon>
+                                            </template>
+                                            <v-icon 
+                                                v-else 
+                                                color="white" 
+                                                size="18" title="No requiere triaje"
+                                            >mdi-stethoscope</v-icon>
+                                </div>
                             </div>
                         </template>
-                        <template v-slot:[`item.EstadoHis`]="{ item }" >
-                            <v-chip x-small dark v-if="item.EstadoHis?.Descripcion"
-                                :color="item.EstadoHis?.Color"
-                            >{{item.EstadoHis?.Descripcion}}</v-chip>
-
-                            <v-chip x-small outlined v-if="!item.EstadoHis?.Descripcion"
-                                color="#A1887F"
-                            >Sin His</v-chip>
+                        <template v-slot:[`item.TieneAlta`]="{ item }">
+                            <!-- Contenedor grid con 5 columnas fijas -->
+                            <div class="status-grid">
+                                <!-- Columna 1: Atendido -->
+                                <div class="status-cell">
+                                            <v-icon 
+                                                v-if="item.TieneAlta && !item.Firma.IsSigned" 
+                                                color="success" 
+                                                size="18" title="Atendido"
+                                            >mdi-check-bold</v-icon>
+                                            <v-icon 
+                                                v-else-if="(item.Firma.IsSigned && item.TieneAlta)" 
+                                                color="firma" 
+                                                size="18" title="Firmado"
+                                            >mdi-check-bold</v-icon>
+                                            <v-icon 
+                                                v-else-if="!item.TieneAlta" 
+                                                color="white" 
+                                                size="18" title="No atendido"
+                                            >mdi-check-bold</v-icon>
+                                </div>
+                            </div>
                         </template>
 
-                        <template v-slot:[`item.actions`]="{ item }" >
-                            <v-btn icon
-                                color="info"
-                                title="Atender"
-                                @click="goToConsulta(item)"
-                                :loading="itemPlaying===item.IdAtencion"
-                                :disabled="itemPlaying!==null"
-
-                                v-if="item.IdEstado!==0"
-                            >
-                                <!-- Atencion -->
-                                <v-icon>mdi-arrow-right-drop-circle</v-icon>
-                            </v-btn>
-
+                        <template v-slot:[`item.actions`]="{ item }">
+                                    <v-btn icon
+                                        @click="goToConsulta(item)"
+                                        :loading="itemPlaying===item.IdAtencion"
+                                        :disabled="itemPlaying!==null"
+                                        v-if="item.IdEstado!==0"
+                                    >
+                                        <!-- 1. Si tiene alta y está observado (FUA o HIS) -->
+                                        <v-icon v-if="item.TieneAlta && (item.IdEstadoFua == 5 || item.EstadoHis?.Id == 4)"
+                                                :title="getObservacionTitle(item)"
+                                                color="warning" size="20">mdi-alert</v-icon>
+                                        
+                                        <!-- 2. Si tiene alta y no está observado -->
+                                        <v-icon v-else-if="item.TieneAlta" 
+                                                title="Visualizar" size="20">mdi-eye</v-icon>
+                                        
+                                        <!-- 3. Si no tiene alta -->
+                                        <v-icon v-else 
+                                                title="Atender" 
+                                                color="info" size="20">mdi-arrow-right-drop-circle</v-icon>
+                                    </v-btn>
                         </template>
                     </v-data-table>
                 </v-col>
@@ -215,16 +251,16 @@ export default {
                 { text: 'N° Cuenta', value: 'IdCuentaAtencion', align: 'center' },
                 { text: 'Fecha Ingreso', value: 'FechaHoraIngreso', align: 'center' },
                 { text: 'Paciente', value: 'Paciente' },
-                { text: 'N° Archivo', value: 'NroHistoriaClinica', align: 'center' },
+                // { text: 'N° Archivo', value: 'NroHistoriaClinica', align: 'center' },
                 { text: 'N° Historia Clínica', value: 'NroDocumento', align: 'center' },
                 // { text: 'C.Estado', value: 'EstadoCuenta', align: 'center' },
                 { text: 'Estado Atención', value: 'Estado', align: 'center' },
                 { text: 'Financiamiento', value: 'Plan', align: 'center' },
                 { text: 'Consultorio', value: 'ServicioIngreso' },
                 { text: 'Profesional de la Salud', value: 'MedicoIngreso' },
-                { text: 'Atendido', value: 'TieneAlta', align: 'center' },
                 { text: 'Triaje', value: 'FechaTriaje', align: 'center' },
-                { text: 'Estado His', value: 'EstadoHis', align: 'center' },
+                { text: 'Atención', value: 'TieneAlta', align: 'center' },
+                // { text: 'Estado His', value: 'EstadoHis', align: 'center' },
                 { text: 'Acciones', value: 'actions', align: 'center' },
             ],
 
@@ -245,7 +281,7 @@ export default {
         }),
 
         serviciosCE() {
-            return this.servicios.filter(servicio => servicio.IdTipoServicio == 1)
+            return this.servicios.filter(servicio => servicio.IdTipoServicio == 1 && servicio.TopicoAmbulatorio == 1)
         },
 
     },
@@ -257,7 +293,58 @@ export default {
 
 
     methods: {
-
+        goHojaHis(){
+            //this.$router.push({ name: 'his.reportes.atenciones', query: { Fecha: this.form.Fecha } });
+            const ruta = this.$router.resolve({ name: 'his.reportes.atenciones', query: { Fecha: this.form.Fecha } }).href;
+            window.open(ruta, '_blank');
+        },
+        getObservacionTitle(item) {
+            const messages = [];
+            
+            if (item.IdEstadoFua === 5 && item.Fua?.Estado?.Descripcion) {
+                messages.push(`FUA: ${item.Fua.Estado.Descripcion}`);
+            }
+            
+            if (item.EstadoHis?.Id === 4 && item.EstadoHis.Descripcion) {
+                messages.push(`HIS: ${item.EstadoHis.Descripcion}`);
+            }
+            
+            return messages.join(' | ') || 'Observado';
+        },
+        // Método para obtener el color del estado
+        getEstadoHisColor(estado) {
+            if (Array.isArray(estado) && estado.length === 0) {
+                return '#ffffff'; // Blanco cuando es array vacío
+            }
+            return estado?.Color || '#ffffff'; // Color normal o blanco si no existe
+        },
+        // Método para obtener la descripción
+        getEstadoHisDescripcion(estado) {
+            if (Array.isArray(estado) && estado.length === 0) {
+                return 'Sin HIS'; // Descripción para array vacío
+            }
+            return estado?.Descripcion || 'Sin HIS'; // Descripción normal o por defecto
+        },
+        getFuaColor(item) {
+            // Caso PARTICULAR - No genera FUA
+            if (item.Plan === "PARTICULAR") return '#ffffff';
+            
+            // Caso sin FUA definido
+            else if (item.IdFua == null) return '#ffffff';
+            
+            // Caso con FUA y estado definido
+            else return item.Fua.Estado.Color;
+        },
+        getFuaTooltip(item) {
+            // Caso PARTICULAR
+            if (item.Plan === "PARTICULAR") return 'No Genera FUA';
+            
+            // Caso sin FUA definido
+            else if (item.IdFua == null) return 'Sin FUA';
+            
+            // Caso con FUA y estado definido
+            else return item.Fua.Estado.Descripcion;
+        },
         servicioRequiereTriaje(IdServicio) {
             return this.serviciosCE.find(x => x.IdServicio == IdServicio)?.Triaje || false
         },

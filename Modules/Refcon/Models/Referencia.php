@@ -340,8 +340,8 @@ class Referencia extends Solicitud {
             $this->ResEnvio = $data['res'];
             $this->FechaEnvio = now();
             $this->IdEstado = Estado::PENDIENTE;
-            $this->saveReporteHojaReferencia();
             $this->save();
+            $this->saveReporteHojaReferencia();
         }
 
         return $data;

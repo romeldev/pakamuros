@@ -107,7 +107,7 @@
                             </v-btn>
                         </template>
                         <v-list dense>
-                            <v-list-item v-if="barItem('KH.OH', 'Modificar') && !item.Firma?.IdDoc"
+                            <v-list-item v-if="barItem('KH.OH', 'Modificar') && !item.Firma?.IsSigned"
                                 @click="$refs.frmRef.openForm({ action: 'edit', item: item })">
                                 <v-icon class="success--text" small left>mdi-pencil</v-icon>
                                 <v-list-item-title class="success--text">Editar</v-list-item-title>
@@ -120,7 +120,7 @@
                                 <v-icon class="primary--text" small left>mdi-printer</v-icon>
                                 <v-list-item-title class="primary--text">Imprimir</v-list-item-title>
                             </v-list-item>
-                            <v-list-item v-if="barItem('KH.OH', 'Eliminar') && !item.Firma?.IdDoc"
+                            <v-list-item v-if="barItem('KH.OH', 'Eliminar') && !item.Firma?.IsSigned"
                                 @click="$refs.frmRef.openForm({ action: 'delete', item: item })">
                                 <v-icon class="error--text" small left>mdi-delete</v-icon>
                                 <v-list-item-title class="error--text">Eliminar</v-list-item-title>

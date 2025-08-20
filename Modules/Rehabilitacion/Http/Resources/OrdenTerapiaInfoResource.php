@@ -30,7 +30,9 @@ class OrdenTerapiaInfoResource extends JsonResource
             'EstadoText' => $this->EstadoText,
             'Medico' => $this->Medico->Empleado->ApellidosNombres,
             'Servicio' => $this->Servicio->Nombre,
-
+            
+            'Ejecutadas'   => ($this->Sesiones ? $this->Sesiones->where('Estado', 2)->count() : 0) . '/' . $this->Cantidad,
+            'Canceladas' => ($this->Sesiones ? $this->Sesiones->where('Estado', 0)->count() : 0) . '/' . $this->Cantidad,
             'Evolucion' => $this->Evolucion,
             'Observacion' => $this->Observacion,
 

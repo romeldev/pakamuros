@@ -29,6 +29,8 @@ class ConfigFuaResource extends JsonResource
             'Inicial' => $generador? (int) $generador->NumeroInicial : null,
             'Final' => $generador? (int) $generador->NumeroFinal : null,
             'Actual' => $generador? (int) $generador->UltimoGenerado : null,
+            'Disa' => $generador? (int) $generador -> Disa : null,
+            'Lote' => $generador? (int) $generador -> Lote : null,
         ];
     }
 
@@ -39,6 +41,8 @@ class ConfigFuaResource extends JsonResource
             'Inicial' => $generador? (int) $generador->FuaNumeroInicial : null,
             'Final' => $generador? (int) $generador->FuaNumeroFinal : null,
             'Actual' => $generador? (int) $generador->FuaUltimoGenerado : null,
+            'Disa' => $generador? (int) $generador -> FuaDisa : null,
+            'Lote' => $generador? (int) $generador -> FuaLote : null,
         ];
     }
 

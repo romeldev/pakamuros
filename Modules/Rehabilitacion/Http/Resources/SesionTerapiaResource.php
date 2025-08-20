@@ -17,6 +17,7 @@ class SesionTerapiaResource extends JsonResource
         return [
             'IdSesion' => $this->IdSesion,
             'IdOrdenTerapia' => $this->IdOrdenTerapia,
+            'IdCuenta' => $this->IdAtencion,
             'IdEmpleado' => $this->IdEmpleado,
             'Fecha' => $this->Fecha,
             'Estado' => $this->Estado,

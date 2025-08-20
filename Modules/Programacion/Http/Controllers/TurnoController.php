@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Programacion\Http\Resources\TurnoResource;
-
+use Modules\Programacion\Models\ProgramacionMedica;
 
 class TurnoController extends Controller
 {
@@ -77,7 +77,12 @@ class TurnoController extends Controller
      * @return Renderable
      */
     public function destroy(Turno $turno)
-    {
+    {   
+        if (ProgramacionMedica::where('IdTurno', $turno->IdTurno)->exists()) {
+            return response()->json([
+                'error' => 'No se puede eliminar el Turno porque tiene programaciones médicas asociadas'
+            ], 400); // Código 400: Bad Request
+        }
         DB::connection('sigh')->beginTransaction();
         try {
             $deleted = $turno->deleteData();

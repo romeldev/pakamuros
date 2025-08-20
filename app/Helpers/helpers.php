@@ -525,7 +525,7 @@ if (!function_exists('make_watermark')) {
         $uuid = str_replace(' ', '', $text) . '.png';
         $path = $dir . '/' . $uuid;
         if (file_exists($path) && !$regenerate) {
-            return asset("storage/watermark/" . $uuid);
+            return public_path("storage/watermark/" . $uuid);
         }
         // Crea una nueva imagen en blanco
         $im = imagecreate(1000, 1500);
@@ -550,7 +550,7 @@ if (!function_exists('make_watermark')) {
         // Libera la memoria utilizada por la imagen
         imagedestroy($im);
 
-        return asset("storage/watermark/" . $uuid);
+        return public_path("storage/watermark/" . $uuid);
     }
 }
 
@@ -683,4 +683,25 @@ function digemid_scrap($registro_sanitario)
     $res = $resultado === 0 && isset($salida[0]) ? json_decode($salida[0]) : null;
 
     return $res;
+}
+
+if (! function_exists('memory_size')) {
+    /**
+     * Devuelve el tamaño estimado en memoria de una variable.
+     *
+     * @param mixed $var Variable a medir
+     * @param int $precision Decimales
+     * @return string Tamaño formateado (KB, MB, etc.)
+     */
+    function memory_size($var, $precision = 2)
+    {
+        // Tamaño en bytes usando serialize
+        $bytes = strlen(serialize($var));
+
+        // Elegir unidad
+        $units = ['B', 'KB', 'MB', 'GB', 'TB'];
+        $power = $bytes > 0 ? floor(log($bytes, 1024)) : 0;
+
+        return number_format($bytes / pow(1024, $power), $precision) . ' ' . $units[$power];
+    }
 }

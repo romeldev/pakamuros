@@ -1,7 +1,7 @@
 <template>
     <v-card outlined>
         <v-card-subtitle class="d-flex py-2">
-            <v-icon left>{{icon}}</v-icon>
+            <v-icon size="20" left>{{icon}}</v-icon>
             <b class="mt-1">{{ title }}</b>
             <v-btn small color="primary" class="ml-1"
                 icon
@@ -26,6 +26,11 @@
             >
                 <template v-slot:[`item.Fecha`]="{ item }" >
                     {{ item.Fecha | moment('DD/MM/YYYY HH:mm A') }}
+                </template>
+                <template v-slot:[`item.EstadoText`]="{ item }" >
+                    <v-chip x-small rounded dark :color="colorEstado(item.EstadoText)">
+                        {{ item.EstadoText }}
+                    </v-chip>
                 </template>
 
                 <template v-slot:[`item.actions`]="{ item, index }" >
@@ -96,7 +101,7 @@ export default {
             apiResource:  '/rehabilitacion/ordenes-terapias',
 
             headers: [
-                { text: 'Orden', value: 'IdOrdenTerapia', align: 'center' },
+                { text: 'N° Orden', value: 'IdOrdenTerapia', align: 'center' },
                 { text: 'Fecha', value: 'Fecha', align: 'center' },
                 { text: 'Terapia', value: 'Terapia', align: 'center' },
                 { text: 'Estado', value: 'EstadoText', align: 'center' },
@@ -126,7 +131,14 @@ export default {
             }
             this.$emit('click:crud', {action, item, index})
         },
-
+        colorEstado(estadoText) {
+            switch(estadoText) {
+            case 'REGISTRADO': return 'primary'
+            case 'FINALIZADO': return 'success'
+            case 'CANCELADO': return 'red'
+            default: return 'default'
+            }
+        },
         async getData() {
             try {
                 this.loading = true

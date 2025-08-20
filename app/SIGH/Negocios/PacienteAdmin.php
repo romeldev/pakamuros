@@ -136,7 +136,7 @@ class PacienteAdmin extends Paciente {
         // SUNASA
         $this->saveSunasa();
 
-        Auditoria::AgregarV(auth()->id(), ($this->isNew? 'A': 'E'), $this->IdPaciente, "Pacientes", "0", deviceName(), "");      // 'ListBarItems.idListItem
+        Auditoria::AgregarV(auth()->id(), ($this->isNew? 'A': 'M'), $this->IdPaciente, "Pacientes", "0", deviceName(), "");      // 'ListBarItems.idListItem
 
         // dd('atencion success', $this->toArray());
         return $this;

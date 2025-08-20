@@ -3,6 +3,7 @@
 namespace Modules\Rehabilitacion\Models;
 
 use App\Models\ModelBase;
+use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Empleado;
 
 class SesionTerapia extends ModelBase {
@@ -28,6 +29,7 @@ class SesionTerapia extends ModelBase {
         'IdEmpleadoSV',
         'MotivoAusencia',
         'FechaEjecucion',
+        'IdAtencion'
     ];
 
     protected $casts = [
@@ -40,6 +42,7 @@ class SesionTerapia extends ModelBase {
 
         'IdEmpleadoSV' => 'integer',
         'SignosVitales' => 'array',
+        'IdAtencion' => 'integer',
     ];
 
     public static function estados()
@@ -64,6 +67,10 @@ class SesionTerapia extends ModelBase {
     public function empleado()
     {
         return $this->belongsTo(Empleado::class, 'IdEmpleado', 'IdEmpleado')->withDefault();
+    }
+    public function atencionSesion()
+    {
+        return $this->belongsTo(Atencion::class, 'IdAtencion', 'IdAtencion')->withDefault();
     }
     public function empleadoSV()
     {
@@ -114,7 +121,7 @@ class SesionTerapia extends ModelBase {
         }
 
         $this->FechaEjecucion = $request->FechaEjecucion;
-
+        $this->IdAtencion = $request->IdAtencion;
 
         if($request->Cancelado) {
             $this->Estado = self::ESTADO_CANCELADO;
