@@ -19,7 +19,7 @@
 
         <template v-slot:item="data">
             <v-list-item-content>
-                <v-list-item-title>{{`${data.item.Codigo} - ${data.item.Nombre}`}}</v-list-item-title>
+                <v-list-item-title>{{ truncateText(`${data.item.Codigo} - ${data.item.Nombre}`, 150) }}</v-list-item-title>
             </v-list-item-content>
         </template>
 

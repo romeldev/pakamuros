@@ -4,13 +4,13 @@
         :label="label"
         :items="items"
         :value="value"
-        @input="onInput"
+        @input="$emit('input', $event)"
         :loading="loading"
         :search-input.sync="search"
         hide-details="auto"
         :error="error"
         :error-messages="errorMessages"
-        @change="onChange"
+        @change="$emit('change', $event)"
         :return-object="returnObject"
         :readonly="readonly" :clearable="clearable"
     >
@@ -46,7 +46,7 @@ export default {
         value: { type: undefined },
         error: { type: Boolean },
         errorMessages: { type: Array },
-        returnObject: { type: Boolean, default: true }, // Cambiar default a true
+        returnObject: { type: Boolean },
         readonly: {type: Boolean},
         clearable: {type: Boolean},
         IdPuntoCarga: { type: Number },
@@ -78,18 +78,6 @@ export default {
     },
 
     methods: {
-        onInput(event) {
-            if (event && typeof event === 'object') {
-                // Si es un objeto, emitir solo el ID para compatibilidad con v-model
-                this.$emit('input', event.IdProducto);
-            } else {
-                this.$emit('input', event);
-            }
-        },
-        onChange(event) {
-            // Emitir el evento change con el objeto completo
-            this.$emit('change', event);
-        },
         truncateText(text, maxLength) {
             if (!text) return '';
             if (text.length <= maxLength) return text;
@@ -116,18 +104,11 @@ export default {
                 this.items.push(data.data)
 
 
-                // Verificar si encontramos el procedimiento
-                if (data.data) {
-                    this.items.push(data.data)
-                    
-                    // Selecciona el primer elemento del autocomplete
-                    this.$nextTick(() => {
-                        this.$refs.autocomplete.selectItem(this.items[0])
-                        // Emitir tanto el ID como el objeto completo
-                        this.$emit('input', data.data.IdProducto)
-                        this.$emit('change', data.data)
-                    })
-                }
+                //selecciona el primer elemento del autocomplete
+                this.$nextTick(() => {
+                    this.$refs.autocomplete.selectItem(this.items[0])
+                    this.$emit('input', id)
+                })
                 
             } catch (error) {
                 console.error(error.message)

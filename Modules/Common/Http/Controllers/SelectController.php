@@ -83,6 +83,13 @@ class SelectController extends Controller
             ->whereHas('Puntos', function ($q) use ($IdPuntoCarga) {
                 return $q->where('IdPuntoCarga', $IdPuntoCarga);
             })
+            ->whereHas('precios', function ($q) use ($request) {
+                $q->where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento)
+                ->where(function ($subQ) {
+                    $subQ->where('PrecioUnitario', '>', 0)
+                            ->orWhere('SeUsaSinPrecio', 1);
+                });
+            })
             ->with(['precios' => function ($q) use ($request) {
                 $q->where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento)
                 ->where(function ($subQ) {
