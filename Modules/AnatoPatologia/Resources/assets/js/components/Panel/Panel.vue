@@ -10,7 +10,9 @@
             </v-btn>
 
             <!-- <v-toolbar-title>ENFERMERIA</v-toolbar-title> -->
-            <v-chip small label color="#693ba2" class="font-weight-bold mr-2" style="color: white; font-weight: bold;"><v-icon left>mdi-cash</v-icon>{{ atencion.IdCuenta }}</v-chip>
+                    <v-chip small label color="white" class="font-weight-bold mr-2"><v-icon left>mdi-cash</v-icon>{{
+                                atencion.IdCuenta
+                                }}</v-chip>
             <template v-if="isScreenWide">
             <v-avatar color="white" size="28" title="Masculino" v-if="paciente.IdTipoSexo==1">
                         <v-icon dark color="blue">
@@ -24,7 +26,7 @@
                             mdi-face-woman
                         </v-icon>
                     </v-avatar>
-            <span class="ml-1 font-weight-bold">{{ descripcionPaciente }}</span>
+            <span class="ml-1 ">{{ descripcionPaciente }}</span>
             </template>
 
             <v-spacer></v-spacer>

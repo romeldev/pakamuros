@@ -1,38 +1,45 @@
 <template>
     <v-card flat>
-        <v-card-subtitle class=" white--text" dark style="background-color: #54956f;">
+        <v-card-subtitle class="quirurgico white--text" dark>
             <v-row no-gutters>
-                <v-col cols="12" class="d-flex">
-                    <v-btn icon small class="mr-2" dark title="Volver" @click="$router.go(-1)">
-                        <v-icon>mdi-arrow-left-bold</v-icon>
-                    </v-btn>
-                    <v-chip class="custom-chip mr-3" small label title="cuenta" elevation="15">
+                <v-col cols="12">
+                    <div class="d-flex align-center">
+                        <v-btn icon small class="mr-1" dark title="Volver" @click="$router.go(-1)">
+                            <v-icon>mdi-arrow-left-bold</v-icon>
+                        </v-btn>
+                        <!-- <v-chip class="custom-chip mr-3" small label title="cuenta" elevation="15">
                         <v-icon left>
                             mdi-cash
                         </v-icon>
                         <b>{{ atencion.IdCuenta }}</b>
-                    </v-chip>
-                    <span class="mr-3">{{ paciente.ApellidosNombres }}</span>
-                    <span class="mr-3">({{ atencion.FuenteFinanciamiento }})</span>
-                    <!-- <span>({{ atencion.ServicioIngreso }})</span> -->
-                    <span>({{ atencion.ServicioEgreso }})</span>
-                    <!-- <v-alert v-if="!atencion.Recibido" type="error" dense outlined border="left" class="my-2">
-                        El paciente debe ser recibido antes de ingresar a la sección de anestesiólogo, cirujano y
-                        enfermería.
-                    </v-alert> -->
-                    <v-spacer></v-spacer>
-                    <!-- <v-chip v-if="!atencion.Recibido"  class="custom-chip mr-3 blinking-chip" label color="warning" text-color="black">
-                        ⚠️ <span class="big-text">¡Debe recibir al paciente!</span>
                     </v-chip> -->
-                    <v-spacer></v-spacer>
-                    <v-btn icon small class="white--text" dark @click="navigateTo('emer.atencion.derivacion')">
-                        <v-icon>mdi-swap-horizontal</v-icon>
-                    </v-btn>
-                    <v-btn icon small class="white--text" dark @click="navigateTo('emer.atencion.egreso')">
-                        <v-icon>mdi-door-open</v-icon>
-                    </v-btn>
-                    
-
+                        <v-chip small label color="white" class="font-weight-bold; mr-2"
+                            style=" font-weight: bold;"><v-icon left>mdi-cash</v-icon>{{ atencion.IdCuenta }}</v-chip>
+                        <v-avatar color="white" size="28" title="Masculino" v-if="paciente.IdTipoSexo == 1">
+                            <v-icon dark color="blue">
+                                <!-- mdi-gender-male -->
+                                mdi-face-man
+                            </v-icon>
+                        </v-avatar>
+                        <v-avatar color="white" size="28" title="Femenino" v-else>
+                            <v-icon dark color="pink">
+                                <!-- mdi-gender-female -->
+                                mdi-face-woman
+                            </v-icon>
+                        </v-avatar>
+                        <!-- <span class="ml-2 font-weight-bold">{{ apellidosNombres }} ({{ paciente.edadEscalaTexto }} - {{atencion.TipoFinanciamiento }}) ({{atencion.ServicioIngreso }}) </span> -->
+                        <span class="ml-2">{{ apellidosNombres }} ({{ paciente.edadEscalaTexto }} - {{ atencion.TipoFinanciamiento}}) ({{ atencion.ServicioEgreso }}) </span>
+                        <v-spacer></v-spacer>
+                        <!-- <span class="mr-3">{{ paciente.ApellidosNombres }}</span>
+                    <span class="mr-3">({{ atencion.FuenteFinanciamiento }})</span> -->
+                        <!-- <span>({{ atencion.ServicioEgreso }})</span> -->
+                        <v-btn icon small class="mr-1" dark @click="navigateTo('emer.atencion.derivacion')">
+                            <v-icon>mdi-swap-horizontal</v-icon>
+                        </v-btn>
+                        <v-btn icon small dark @click="navigateTo('emer.atencion.egreso')">
+                            <v-icon>mdi-door-open</v-icon>
+                        </v-btn>
+                    </div>
                 </v-col>
             </v-row>
         </v-card-subtitle>
@@ -48,8 +55,7 @@
 </v-bottom-navigation> -->
         <v-bottom-navigation dense v-model="btnNav" color="cqx">
             <template v-for="(menu, key) in menus">
-                <v-btn :key="`btn-${key}`"
-                    @click="navigateTo(menu.path)">
+                <v-btn :key="`btn-${key}`" @click="navigateTo(menu.path)">
                     <v-icon>{{ menu.icon }}</v-icon>
                     <span v-if="!$vuetify.breakpoint.smAndDown">{{ menu.text }}</span>
                 </v-btn>
@@ -92,6 +98,7 @@ export default {
     },
 
     mounted() {
+        console.log('paciente', this.paciente);
         const id = this.$route.params.id;
         const menuIndex = this.menus.findIndex((menu) => menu.path === this.$router.currentRoute.name)
         this.btnNav = menuIndex || 0
@@ -147,6 +154,19 @@ export default {
             paciente: (state) => state.cqx.atencion.data.Paciente || {},
             emerHosp: (state) => state.enfermeria.atencion.atencion.EmerHosp,
         }),
+        apellidosNombres() {
+            let text = this.paciente.ApellidoPaterno
+            if (this.paciente.ApellidoMaterno) {
+                text += ` ${this.paciente.ApellidoMaterno}`
+            }
+            if (this.paciente.PrimerNombre) {
+                text += ` ${this.paciente.PrimerNombre}`
+            }
+            if (this.paciente.SegundoNombre) {
+                text += ` ${this.paciente.SegundoNombre}`
+            }
+            return text
+        },
         tieneAlta() {
             return false
         },
