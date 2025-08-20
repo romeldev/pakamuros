@@ -57,6 +57,8 @@ class SelectController extends Controller
     {
         $IdPuntoCarga = $request->IdPuntoCarga;
         $IdTipoFinanciamiento = $request->IdTipoFinanciamiento;
+        $servicioCE = $request->IdServicioIngreso;
+        $servicioEmer = $request->IdServicio;
         if ($request->findId) {
             $data = CatalogoServicio::find($request->findId);
             return new ProcedimientosResource($data);
@@ -72,7 +74,7 @@ class SelectController extends Controller
             $IdPuntoCarga = $puntoCarga->IdPuntoCarga;
         }
 
-        // dd($IdTipoFinanciamiento);
+        // dd($servicioCE, $servicioEmer);
 
         // 99214
 

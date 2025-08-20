@@ -3,7 +3,8 @@
         <v-card :loading="loading">
             <v-card-title>
                 <v-icon left v-if="icon">{{ icon }}</v-icon>
-                {{ title }}
+                {{ title }} 
+                <!-- - {{ IdTipoFinanciamiento }} -->
                 <v-spacer></v-spacer>
                 <v-btn dark fab x-small color="error" @click="close()">
                     <v-icon>mdi-close</v-icon>
@@ -15,10 +16,11 @@
                     <!-- IdProducto -->
                     <v-col cols="12" :sm="HisProgramas ? 9 : 12">
                         <SelectProcedimiento v-model="form.IdProducto" label="Procedimiento"
-                            :error="form.errors.has('IdProducto')" :error-messages="form.errors.get('IdProducto')"
+                            :error="form.errors.has('IdProducto') || hasNullPriceError" 
+                            :error-messages="form.errors.get('IdProducto') || (hasNullPriceError ? 'Este procedimiento no tiene precio' : '')"
                             ref="SelectProcedimiento" :IdTipoFinanciamiento="IdTipoFinanciamiento"
-                            :IdPuntoCarga="IdPuntoCarga" 
-                            :readonly="readonly" :clearable="clearable"/>
+                            :IdPuntoCarga="IdPuntoCarga" :IdServicioIngreso="IdServicioIngreso"
+                            :readonly="readonly" :clearable="clearable" @change="changeProcedimiento"/>
                     </v-col>
                     <!-- tipo diagnostico -->
                     <v-col cols="12" v-if="HisProgramas" sm="3">
@@ -108,6 +110,7 @@ export default {
         IdClasificacionDx: { type: Number },
         SubClasificacionesDx: { type: Array, default: () => [] },
         HisProgramas: { type: Boolean },
+        IdServicioIngreso: { type: Number},
     },
 
     components: {
@@ -122,7 +125,7 @@ export default {
             dialog: false,
             saving: false,
             loading: false,
-
+hasNullPriceError: false,
             form: new Form({
                 IdAtencionProcedimiento: null,
                 IdAtencion: null,
@@ -165,11 +168,42 @@ export default {
     },
 
     methods: {
+        changeProcedimiento(data) {
+            if (!data) {
+                this.selectedProcedimiento = null;
+                this.hasNullPriceError = false;
+                return;
+            }
+
+            // Guardar el objeto completo del procedimiento seleccionado
+            this.selectedProcedimiento = data;
+            
+            // Verificar si el precio es null, undefined, vacío o 0
+            const precio = parseFloat(data.Precio);
+            if (isNaN(precio) || precio <= 0) {
+                this.hasNullPriceError = true;
+                this.$toast("warning", "Este Procedimiento no tiene Precio para este financiamiento", { timeout: 5000 });
+                
+                // Limpiar el campo después de un breve delay
+                setTimeout(() => {
+                    this.form.IdProducto = null;
+                    this.hasNullPriceError = false;
+                    
+                    // Limpiar el campo del autocomplete
+                    if (this.$refs.SelectProcedimiento && this.$refs.SelectProcedimiento.$refs.autocomplete) {
+                        this.$refs.SelectProcedimiento.$refs.autocomplete.internalValue = null;
+                    }
+                }, 100);
+            } else {
+                this.hasNullPriceError = false;
+            }
+        },
         open({ action = 'create', item = null }) {
             this.form.clear()
             this.form.reset()
             this.dialog = true
             this.action = action
+            this.selectedProcedimiento = null; 
 
             if (action != 'create') {
                 this.form.fill(item)

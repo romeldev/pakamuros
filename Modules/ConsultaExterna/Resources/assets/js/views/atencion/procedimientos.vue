@@ -9,6 +9,7 @@
                 :IdPuntoCarga="atencion.IdPuntoCargaSI"
                 :items="procedimientos"
                 :atencion="atencion"
+                :IdServicioIngreso="atencion.IdServicioIngreso"
                 :IdClasificacionDx="1"
                 :HisProgramas="atencion.HisProgramas"            
             />

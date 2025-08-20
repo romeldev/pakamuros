@@ -2,7 +2,8 @@
     <v-card outlined>
         <v-card-subtitle class="d-flex py-2">
             <v-icon size="20" left>{{icon}}</v-icon>
-            {{ title }} - {{ IdAtencion }} {{ this.esCuenta }}
+            {{ title }} 
+            <!-- - {{ IdAtencion }} {{ this.esCuenta }} -->
 
             <v-spacer></v-spacer>
 
