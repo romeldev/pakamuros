@@ -77,6 +77,18 @@ export default {
     },
 
     methods: {
+        truncateText(text, maxLength) {
+            if (!text) return '';
+            if (text.length <= maxLength) return text;
+            
+            // Truncar conservando palabras completas
+            const truncated = text.substr(0, maxLength);
+            const lastSpace = truncated.lastIndexOf(' ');
+            
+            return lastSpace > 0 
+                ? truncated.substr(0, lastSpace) + '...' 
+                : truncated + '...';
+        },
         initFocus() {
             this.$nextTick(() => {
                 this.$refs.autocomplete.focus()
