@@ -55,6 +55,10 @@ class EstanciaRequest extends FormRequest
                 if( $errors = $this->validarFechaTransferencia($atencion) ){
                     foreach($errors as $key => $message) $validator->errors()->add($key, $message);
                 }
+
+                if( $errors = $this->validarRecibidoUltimaEstancia($atencion) ){
+                    foreach($errors as $key => $message) $validator->errors()->add($key, $message);
+                }
             });
         }
     }
@@ -90,6 +94,18 @@ class EstanciaRequest extends FormRequest
             }
         }
 
+        return $errors;
+    }
+
+    public function validarRecibidoUltimaEstancia(Atencion $atencion)
+    {
+        $errors = null;
+        $ultimaEstancia = $atencion->estancias()->orderBy('Secuencia', 'desc')->first();
+        if($ultimaEstancia){
+            if(!$ultimaEstancia->Recibido){
+                $errors['FechaRegistro'][] = "La última derivación a :  ". $ultimaEstancia->Servicio->Nombre." no ha sido recibido";
+            }
+        }
         return $errors;
     }
 }
