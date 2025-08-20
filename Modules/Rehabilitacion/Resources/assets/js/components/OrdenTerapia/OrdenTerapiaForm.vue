@@ -3,7 +3,8 @@
         <v-card :loading="loading">
             <v-card-title>
                 <v-icon left v-if="icon">{{icon}}</v-icon>
-                {{ title }} - {{ IdTipoFinanciamiento }}
+                {{ title }} 
+                <!-- - {{ IdTipoFinanciamiento }} -->
                 <v-spacer></v-spacer>
                 <v-btn dark fab x-small color="error" @click="close()">
                     <v-icon>mdi-close</v-icon>

@@ -35,7 +35,33 @@
                     </v-row>
                 </legend>
                 <v-row dense v-if="isVisible">
-                    <v-col cols="6" sm="4" md="3">
+                    <v-col cols="12" sm="6" md="5" lg="4">
+                        <v-text-field dense outlined
+                            type="search" clearable
+                            label="Buscar Filtro"
+                            v-model="form.BuscarTexto"
+                            hide-details="auto"
+                            :error="form.errors.has('BuscarTexto')"
+                            :error-messages="form.errors.get('BuscarTexto')"
+                            @keyup.enter="getData()"
+                            class="input-prepend"
+                        >
+                            <template #prepend>
+                                <div style="width: 150px;">
+                                    <v-select dense outlined
+                                        :items="filtros"
+                                        label="Filtro"
+                                        v-model="form.BuscarPor"
+                                        hide-details="auto"
+                                        :error="form.errors.has('BuscarPor')"
+                                        :error-messages="form.errors.get('BuscarPor')"
+                                        @search="getData()"
+                                    ></v-select>
+                                </div>
+                            </template>
+                        </v-text-field>
+                    </v-col>
+                    <!-- <v-col cols="6" sm="4" md="3">
                         <PacienteField v-model="form.hc" @keydown:enter="getData()" @change="getData()" clearable>
                         </PacienteField>
                     </v-col>
@@ -47,9 +73,9 @@
                     <v-col cols="6" sm="4" md="3">
                         <v-text-field label="N° Documento" v-model="form.NroDocumento" hide-details dense outlined
                             clearable @change="getData()" @keydown.enter="getData()">
-                        </v-text-field>
-                    </v-col>
-                    <v-col cols="6" sm="4" md="3">
+                        </v-text-field> 
+                    </v-col>-->
+                    <v-col cols="6" sm="6" md="4" lg="2">
                         <v-select label="Estados" :items="estados" v-model="form.Estado" hide-details dense outlined
                             clearable @change="getData()" @keydown.enter="getData()">
                         </v-select>
@@ -64,44 +90,44 @@
                             outlined clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="6" sm="4" md="3">
+                    <v-col cols="6" sm="4" md="3" lg="3">
                         <v-text-field label="N° Orden Médica" v-model="form.IdReceta" hide-details dense outlined clearable
                             v-mask="'################'" @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="6" sm="4" md="3">
+                    <!-- <v-col cols="6" sm="4" md="3">
                         <v-text-field label="N° Cuenta" v-model="form.Cuenta" hide-details dense outlined clearable
                             v-mask="'################'" @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
-                    </v-col>
-                    <v-col cols="6" sm="4" md="4">
+                    </v-col> -->
+                    <v-col cols="6" sm="4" md="3" lg="3">
                         <v-text-field label="Referencia" v-model="form.CodigoReferencia" hide-details dense outlined
                             clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="6" sm="6" md="4">
+                    <v-col cols="6" sm="4" md="3" lg="3">
                         <v-select label="Área" :items="meta['areas']" v-model="form.IdArea" hide-details dense outlined
                             clearable @change="getData()" @keydown.enter="getData()">
                         </v-select>
                     </v-col>
-                    <v-col cols="12" sm="6" md="4">
+                    <v-col cols="12" sm="4" md="3" lg="3">
                         <v-autocomplete label="Consultorio" :items="meta['servicios']" v-model="form.IdServicio"
                             hide-details dense outlined clearable @change="getData()" @keydown.enter="getData()">
                         </v-autocomplete>
                     </v-col>
-                    <v-col cols="10" sm="6" md="4">
+                    <v-col cols="10" sm="6" md="3" lg="3">
                         <v-autocomplete label="Examen" :items="meta['examenes']" v-model="form.IdExamenPlantilla"
                             hide-details dense outlined clearable @change="getData()" @keydown.enter="getData()">
                         </v-autocomplete>
                     </v-col>
-                    <v-col cols="2" sm="2" md="2" small class="text-left">
+                    <v-col cols="auto" small class="text-left">
                         <v-btn class="primary" small fab @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
                     </v-col>
                 </v-row>
                 </fieldset>
             </v-card-subtitle>
             <v-card-text>
-                <v-data-table :headers="headers" :items="items" :loading="form.busy" dense disable-sort
+                <v-data-table :headers="headers" :items="items" :loading="form.busy" disable-sort
                     :items-per-page="pagination.per_page" class="elevation-2 rounded" @update:page="handlePageChange"
                     @update:items-per-page="handlePageSizeChange" :server-items-length="pagination.total"
                     :loading-text="'Consultando items...'">
@@ -181,17 +207,19 @@ export default {
         ],
         items: [],
         form: new Form({
-            hc: null,
-            ApellidosNombres: null,
-            NroDocumento: null,
+            // hc: null,
+            // ApellidosNombres: null,
+            // NroDocumento: null,
             Estado: null,
             fechaInicio: moment().startOf('month').format('YYYY-MM-DD'),
             fechaFin: moment().format('YYYY-MM-DD'),
             IdReceta: null,
             IdServicio: null,
             IdExamenPlantilla: null,
-            Cuenta: null,
+            // Cuenta: null,
             CodigoReferencia: null,
+            BuscarPor: 'hc',
+            BuscarTexto: null,
         }),
         pagination: new Form({
             per_page: 10,
@@ -199,9 +227,15 @@ export default {
             page: 1,
             total: 0,
         }),
+        filtros: [
+            { text: 'N° Cuenta', value: 'Cuenta' },
+            { text: 'N° Historia Clínica', value: 'hc' },
+            // { text: 'N° Documento', value: 'NroDocumento' },
+            { text: 'Apellidos y Nombres', value: 'ApellidosNombres' },
+        ],
         headers: [
             { text: "N° Orden/Código", value: "IdOrdenLaboratorio", width: "4rem", align: 'center' },
-            { text: "N° Orden P. de la Salud", value: "IdReceta", width: "6rem", align: 'center' },
+            { text: "N° Orden Médica", value: "IdReceta", width: "6rem", align: 'center' },
             { text: "Estado", value: "Estado", width: "5rem", sortable: false, align: 'center' },
             { text: "N° Cuenta", value: "IdCuenta", width: "4rem", align: 'center' },
             { text: "N° Historia Clínica", value: "NroDocumento", sortable: false, align: 'center' },
@@ -216,6 +250,7 @@ export default {
         ],
     }),
     async mounted() {
+        this.getData()
         await this.getMeta();
     },
     methods: {
@@ -282,6 +317,9 @@ export default {
 </script>
 
 <style scoped>
+    .input-prepend >>> .v-input__prepend-outer {
+        margin-top: 0px !important;
+    }
 fieldset {
     display: block;
     margin-inline-start: 2px !important;

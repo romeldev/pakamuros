@@ -93,9 +93,9 @@ export default {
         menus: [
             { text: 'Filiación', path: 'rehabilitacion.atencion.filiacion', icon: 'mdi-account-file-text' },
             { text: 'Consulta', path: 'rehabilitacion.atencion.consulta', icon: 'mdi-file-sign' },
+            { text: 'Terapias', path: 'rehabilitacion.atencion.terapias', icon: 'mdi-account-injury' },
             { text: 'Diagnósticos', path: 'rehabilitacion.atencion.diagnosticos', icon: 'mdi-loupe' },
             { text: 'Procedimientos', path: 'rehabilitacion.atencion.procedimientos', icon: 'mdi-tools' },
-            { text: 'Terapias', path: 'rehabilitacion.atencion.terapias', icon: 'mdi-account-injury' },
             { text: 'Egreso', path: 'rehabilitacion.atencion.egreso', icon: 'mdi-door-open' },
         ],
     }),

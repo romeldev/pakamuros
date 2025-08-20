@@ -9,6 +9,7 @@
             :IdClasificacionDx="IdClasificacionDx"
             :SubClasificacionesDx="SubClasificacionesDx"
             :HisProgramas="HisProgramas"
+            :IdServicioIngreso="IdServicioIngreso"
             class="pa-3"
         />
         <ResourceList ref="resourceList"
@@ -37,6 +38,7 @@ export default {
         atencion:{type:Object,default:()=>{}},
         IdClasificacionDx: { type: Number },
         HisProgramas: { type: Boolean },  
+        IdServicioIngreso: { type: Number},
     },
 
     components: {

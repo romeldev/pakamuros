@@ -69,7 +69,7 @@
                                                     <v-tab-item :value="0">
                                                         <v-row class="pr-1 pt-1">
                                                             <v-col cols="12" sm="4" md="4">
-                                                                <OrdenSrvField 
+                                                                <OrdenSrvField
                                                                     v-model="form.orden_id"
                                                                     :puntoCarga="[2, 3]"
                                                                     @keydown:enter="getOrdenMed(form.orden_id)"
@@ -88,7 +88,7 @@
                                                             </v-col>
                                                         </v-row>
                                                     </v-tab-item>
-                                                    
+
                                                     <!-- Tab Particular -->
                                                     <v-tab-item :value="1">
                                                         <v-row class="pr-1 pt-1">
@@ -571,6 +571,7 @@ export default {
                     this.form.TipoReferencia = "N° Orden";
                     this.form.CodigoReferencia = ordenId;
                     this.handlerAtencion(data);
+                    this.form.IdMedicoTratante = data.orden.idMedicoReceta;
                 }
             } catch (error) {
                 this.$store.dispatch("SHOW_ERROR", error);

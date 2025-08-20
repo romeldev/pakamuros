@@ -253,6 +253,50 @@
                 </v-card-text>
             </v-card>
         </v-dialog>
+
+        <!-- Diálogo de confirmación personalizado -->
+        <v-dialog v-model="confirmDialog" persistent max-width="500">
+            <v-card>
+                <v-card-title class="grey lighten-2 d-flex text-center justify-center">
+                    <div class="d-flex text-center justify-center">
+                        {{ confirmMessage }}
+                    </div>
+                </v-card-title>
+                <v-divider class="ma-0 mb-2"></v-divider>
+                <v-card-text class="pt-0"></v-card-text>
+                <v-card-actions>
+                    <v-btn color="warning" @click="confirmResponse(false)">
+                        No
+                    </v-btn>
+                    <v-spacer></v-spacer>
+                    <v-btn color="success" @click="confirmResponse(true)">
+                        Sí
+                    </v-btn>
+                </v-card-actions>
+            </v-card>
+        </v-dialog>
+
+        <!-- Diálogo de alerta personalizado -->
+        <v-dialog v-model="alertDialog" persistent max-width="500">
+            <v-card>
+                <v-card-title class="lighten-2" :class="alertType">
+                    <v-icon left>{{ alertIcon }}</v-icon>
+                    {{ alertTitle }}
+                </v-card-title>
+                <v-divider class="ma-0 mb-2"></v-divider>
+                <v-card-text class="pt-3">
+                    <div class="d-flex text-center justify-center">
+                        <b>{{ alertMessage }}</b>
+                    </div>
+                </v-card-text>
+                <v-card-actions>
+                    <v-spacer></v-spacer>
+                    <v-btn color="primary" @click="alertDialog = false">
+                        Aceptar
+                    </v-btn>
+                </v-card-actions>
+            </v-card>
+        </v-dialog>
     </v-card>
 </template>
 
@@ -271,10 +315,10 @@ export default {
             form: new Form({
                 // Fecha: this.$moment().format('YYYY-MM-DD'),
                 Fecha: this.$moment().format('YYYY-MM-DD'),
-                BuscarPor: 'NroCuenta',
+                BuscarPor: 'NroDocumento',
                 BuscarTexto: null,
                 IdServicio: null,
-                Orden: 'DESC',
+                Orden: 'ASC',
             }),
 
             filtros: [
@@ -323,6 +367,16 @@ export default {
                 { text: 'Descripción', value: 'Descripcion' },
                 { text: 'Acciones', value: 'Delete', align: 'center' },
             ],
+
+            // Variables para los diálogos modales
+            confirmDialog: false,
+            confirmMessage: '',
+            alertDialog: false,
+            alertTitle: '',
+            alertMessage: '',
+            alertType: '',
+            alertIcon: '',
+            resolveConfirm: null,
         }
     },
 
@@ -344,6 +398,47 @@ export default {
 
 
     methods: {
+        showConfirm(title, message) {
+            this.confirmMessage = message;
+            this.confirmDialog = true;
+            
+            return new Promise((resolve) => {
+                this.resolveConfirm = resolve;
+            });
+        },
+        
+        confirmResponse(response) {
+            this.confirmDialog = false;
+            if (this.resolveConfirm) {
+                this.resolveConfirm(response);
+                this.resolveConfirm = null;
+            }
+        },
+        
+        showAlert(type, title, message) {
+            this.alertTitle = title;
+            this.alertMessage = message;
+            this.alertType = type;
+            
+            switch(type) {
+                case 'success':
+                    this.alertIcon = 'mdi-check-circle';
+                    break;
+                case 'error':
+                    this.alertIcon = 'mdi-alert-circle';
+                    break;
+                case 'warning':
+                    this.alertIcon = 'mdi-alert';
+                    break;
+                case 'info':
+                    this.alertIcon = 'mdi-information';
+                    break;
+                default:
+                    this.alertIcon = 'mdi-information';
+            }
+            
+            this.alertDialog = true;
+        },
         isToday(date) {
             if (!date) return false;
             // Compara la fecha del item con la fecha actual (mismo día)
@@ -376,53 +471,64 @@ export default {
             return this.serviciosCE.find(x => x.IdServicio == IdServicio)?.Triaje || false
         },
 
+        // Modificación de la función goToConsulta
         async goToConsulta(item) {
-            // validar triaje
-            if (this.servicioRequiereTriaje(item.IdServicioIngreso) && !item.FechaTriaje) {
-                // Asegurarse que exista FechaHoraIngreso
-                if (!item.FechaHoraIngreso) {
-                    alert('No hay fecha de ingreso registrada. Este consultorio requiere Triaje.');
-                    return;
-                }
-
-                const ingreso = this.$moment(item.FechaHoraIngreso);
-                const ahora = this.$moment();
-                const diffMinutes = ahora.diff(ingreso, 'minutes');
-
-                // 1) Si la fecha de ingreso está en el futuro o dentro de las 3 horas posteriores => requiere triaje
-                if (diffMinutes < 0 || diffMinutes <= 180) {
-                    alert('Este consultorio requiere Triaje. El paciente aún no pasó por Triaje.');
-                    return;
-                }
-
-                // 2) Si ya pasaron más de 3 horas, preguntar si llegó a la atención
-                const llego = confirm('¿Llegó a la atención?'); // true = Sí, false = No
-
-                if (llego) {
-                    // Usuario indica que sí llegó → indicar que requiere triaje y no navegar
-                    alert('El paciente requiere Triaje.');
-                    return;
-                } else {
-                    // Usuario indica que NO llegó → abrir la ruta de procedimientos solo si es el mismo día
-                    if (ingreso.isSame(ahora, 'day')) {
+            this.itemPlaying = item.IdAtencion;
+            
+            try {
+                // Validar si el servicio requiere triaje
+                if (this.servicioRequiereTriaje(item.IdServicioIngreso)) {
+                    // Si ya pasó triaje, redirigir directamente
+                    if (item.FechaTriaje) {
                         this.$router.push({
-                            name: 'rehabilitacion.atencion.terapias',
+                            name: 'rehabilitacion.atencion.index',
                             params: { id: item.IdAtencion }
                         });
                         return;
-                    } else {
-                        // Si no es el mismo día, siempre requiere triaje
-                        alert('Este paciente siempre requiere Triaje. No se permite acceder en días posteriores.');
+                    }
+                    
+                    // Si no tiene fecha de ingreso, no puede continuar
+                    if (!item.FechaHoraIngreso) {
+                        this.showAlert('error', 'Error', 'No hay fecha de ingreso registrada. Este consultorio requiere Triaje.');
                         return;
                     }
+                    
+                    const ingreso = this.$moment(item.FechaHoraIngreso);
+                    const ahora = this.$moment();
+                    
+                    // Verificar si la fecha de ingreso es de hoy
+                    if (ingreso.isSame(ahora, 'day')) {
+                        // Para fechas de hoy, preguntar si llegó a la atención
+                        const llego = await this.showConfirm('Confirmación', '¿LLEGÓ A LA ATENCIÓN?');
+                        
+                        if (llego) {
+                            this.showAlert('warning', 'Triaje requerido', 'El paciente requiere Triaje antes de poder ser atendido.');
+                        } else {
+                            this.$router.push({
+                                name: 'rehabilitacion.atencion.terapias',
+                                params: { id: item.IdAtencion }
+                            });
+                        }
+                    } else {
+                        // Para fechas que no son de hoy, redirigir directamente
+                        this.$router.push({
+                            name: 'rehabilitacion.atencion.index',
+                            params: { id: item.IdAtencion }
+                        });
+                    }
+                } else {
+                    // Si no requiere triaje, redirigir a la atención
+                    this.$router.push({
+                        name: 'rehabilitacion.atencion.index',
+                        params: { id: item.IdAtencion }
+                    });
                 }
+            } catch (error) {
+                console.error('Error en goToConsulta:', error);
+                this.showAlert('error', 'Error', 'Ha ocurrido un error inesperado.');
+            } finally {
+                this.itemPlaying = null;
             }
-
-            // Si no aplica la validación, redirigir a la atención (comportamiento original)
-            this.$router.push({
-                name: 'rehabilitacion.atencion.index',
-                params: { id: item.IdAtencion }
-            });
         },
 
         clickCrud(action='create', item=null, index=null){
