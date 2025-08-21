@@ -7,11 +7,8 @@ const mixin = {
 
         ...mapState({
             atencionCe: state => state.externa.atencion.atencion,
-<<<<<<< HEAD
-=======
             atencionTopico: state => state.topico.atencion.atencion,
             atencionReh: state => state.rehabilitacion.atencion.atencion,
->>>>>>> 3a8a8e732b26ebfd8e2b5cba08d57a4586eae2ab
             consultaCe: (state) => state.externa.atencion.consulta,
             triajeCe: (state) => state.externa.atencion.atencion.Triaje,
             atencionFechaExacta: (state) => state.system.config.AtencionCeFechaExacta == '1',
@@ -112,9 +109,9 @@ const mixin = {
             const fuaEditable = atencion.IdFua ? [1, 5].includes(atencion.IdEstadoFua) : true
 
             // Validar que la atencion no tenga egreso
-            const atencionSinEgreso = !atencion.Egreso?.FechaHoraEgreso            
+            const atencionSinEgreso = !atencion.Egreso?.FechaHoraEgreso
 
-            return esDiaAtencion && esMedicoAtencion && fuaEditable && atencionSinEgreso            
+            return esDiaAtencion && esMedicoAtencion && fuaEditable && atencionSinEgreso
 
         },
 
@@ -133,8 +130,8 @@ const mixin = {
 
             // Validar que la atencion no tenga egreso
             const atencionSinEgreso = !orden?.Egreso.TieneEgreso
-            
-            return esDiaAtencion && esMedicoAtencion && fuaEditable && atencionSinEgreso            
+
+            return esDiaAtencion && esMedicoAtencion && fuaEditable && atencionSinEgreso
 
         },
 
