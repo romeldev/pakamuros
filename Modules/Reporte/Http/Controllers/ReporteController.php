@@ -77,16 +77,8 @@ class ReporteController extends Controller
         return $atencion->reporteTopicoPdf();
     }
 
-<<<<<<< HEAD
-    public function informeProcedimiento(Orden $orden)
-    {
-        return $orden->reporteInformeProcedimientoPdf();
-    }
-
-=======
     public function hojaHis(ProgramacionMedica $programacion)
     {
         return $programacion->reporteHojaHisPdf();
     }
->>>>>>> edbd52bcc6062514c5fbb2783b40a65e64cf7d40
 }
