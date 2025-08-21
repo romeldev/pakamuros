@@ -4,6 +4,7 @@ namespace Modules\ConsultaExterna\Http\Controllers;
 
 use App\SIGH\Models\Common\Auditoria;
 use App\SIGH\Models\Common\Paciente;
+use App\SIGH\Models\ConsultaExterna\AtencionCe;
 use App\SIGH\Models\Maestra\EstadoAtencion;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -30,7 +31,7 @@ class AdmisionController extends Controller
         DB::connection('sigh')->beginTransaction();
         try {
             $admision = (new Admision())->saveAdmision($request);
-
+            // dd($admision);
             $cita = $admision->Cita->load('Atencion.Cuenta');
             CitaAsignadaJob::dispatch($cita->IdCita);
             $a = Auditoria::Agregar( auth()->id(), Auditoria::AGREGAR, $cita->IdCita, $cita->getTable(), deviceName(), $cita->toArray() );
@@ -70,7 +71,53 @@ class AdmisionController extends Controller
     {
         DB::connection('sigh')->beginTransaction();
         try {
-            $cita = $admision->Cita->load('Atencion.Cuenta','Atencion.AdmisionDiagnosticos','Atencion.AdmisionProcedimientos');
+            $cita = $admision->Cita->load('Atencion.Cuenta','Atencion.AdmisionDiagnosticos','Atencion.AdmisionProcedimientos', 'Atencion.procedimientos');
+
+
+            // 1. Validación para servicios de Triaje
+            if ($admision->servicioIngreso->Triaje == 1) {
+                // $tieneTriaje = DB::connection('sigh_externa')
+                //     ->table('atencionesCE')
+                //     ->where('IdAtencion', $cita->Atencion->IdAtencion)
+                //     ->whereNotNull('TriajeFecha')
+                //     ->exists();
+                $tieneTriaje = AtencionCe::where('IdAtencion', $cita->Atencion->IdAtencion)
+                    ->whereNotNull('TriajeFecha')
+                    ->exists();
+
+                if ($tieneTriaje) {
+                    throw new \Exception("No se puede eliminar la admisión porque tiene triaje registrado");
+                }
+            }
+            // 2. Validación para procedimientos en servicios no-Triaje
+            else {
+                // Considerar el estado de $beforeIdTipoFinanciamiento si es necesario
+                $procedimientos = $cita->Atencion->procedimientos;
+
+                // Verificar si hay procedimientos ejecutados
+                $tieneEjecuciones = $procedimientos->contains('CantidadEjecutada', '>', 0);
+
+                // Verificar si hay procedimientos pendientes
+                $tieneSolicitados = $procedimientos->contains('CantidadSolicitada', '>', 0);
+                // dd($tieneEjecuciones);
+                if ($tieneEjecuciones) {
+                    throw new \Exception("No se puede eliminar la admisión porque tiene procedimientos ejecutados");
+                }
+            }
+
+            // 3. Eliminar órdenes de laboratorio asociadas
+            if ($admision->servicioIngreso->SincronizaLab) {
+                $orden = Orden::where('id_atencion', $admision->IdCuentaAtencion)->first();
+                if ($orden) {
+                    // Validar estado de la orden antes de anular
+                    if ($orden->Estado === 'Completado') {
+                        throw new \Exception("No se puede anular órdenes de laboratorio completadas");
+                    }
+                    $orden->anular();
+                }
+            }
+
+            // 4. Continuar con eliminación normal
             $data['success'] = $admision->deleteAdmision($request);
 
             $a = Auditoria::Agregar( auth()->id(), Auditoria::ELIMINAR, $cita->IdCita, $cita->getTable(), deviceName(), $cita->toArray() );

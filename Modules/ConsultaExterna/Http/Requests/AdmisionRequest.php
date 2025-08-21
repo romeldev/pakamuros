@@ -20,6 +20,7 @@ use Modules\ConsultaExterna\Models\ProgramacionMedica;
 use Modules\Facturacion\Models\CatalogoServicio;
 use Modules\Facturacion\Models\PuntoCarga;
 use Modules\Facturacion\Models\TipoFinanciamiento as ModelsTipoFinanciamiento;
+use Modules\Rehabilitacion\Models\OrdenTerapia;
 
 class AdmisionRequest extends FormRequest
 {
@@ -61,10 +62,10 @@ class AdmisionRequest extends FormRequest
             'IdEstadoCita' => 'required',
             'IdProductoCita' => 'required',
 
-            
+
             'EsCitaAdicional' => 'nullable|boolean',
             'IntraExtraMural' => 'required',
-            
+
             'Telefono' => [
                 'required',
                 // 'regex:/^\d{7,9}$/',  // Permitir solo números de 7 a 9 dígitos
@@ -72,7 +73,7 @@ class AdmisionRequest extends FormRequest
                 'min:7', // Longitud mínima de 7
                 'max:9', // Longitud máxima de 9
             ],
-            
+
 
             'NombreSolicitante' => [
                 'required',
@@ -96,7 +97,7 @@ class AdmisionRequest extends FormRequest
             ],
 
         ];
-        
+
 
         if($this->IdTipoFinanciamiento== TipoFinanciamiento::SIS) {
             $rules['Filiacion.IdSiaSis'] = 'required';
@@ -105,7 +106,7 @@ class AdmisionRequest extends FormRequest
         }
 
         if($this->IdTipoFinanciamiento==TipoFinanciamiento::SIS) {
-            
+
             if($origenAtencion->Codigo === 'R'){
                 $rules['IdTipoReferenciaOrigen'] = 'required';
                 $rules['IdEstablecimientoOrigen'] = 'required';
@@ -128,13 +129,13 @@ class AdmisionRequest extends FormRequest
             $rules['IdEmpleadoPrueba'] = 'required';
             $rules['EsPrograma'] = 'required';
         }
-    
+
         // Verificar el campo GeneraOrden
         if ($this->servicio->GeneraOrden) {
             $rules['IdRecetaV'] = 'required';
-    
+
             if ($this->OrdenExterna) $rules['IdRecetaV'] = 'nullable';
-               
+
             $rules = array_merge($rules, [
                 'Diagnosticos' => 'required|array',
                 'Diagnosticos.*.IdDiagnostico' => 'required',
@@ -143,10 +144,11 @@ class AdmisionRequest extends FormRequest
                 'Procedimientos.*.IdProducto' => 'required',
                 'Procedimientos.*.IdDiagnostico' => 'required',
                 'Procedimientos.*.Cantidad' => 'required',
+                'Procedimientos.*.Precio' => 'required',
             ]);
-            
+
         }
-    
+
 
         return $rules;
     }
@@ -162,7 +164,7 @@ class AdmisionRequest extends FormRequest
             'NombreSolicitante.max' => 'El nombre no puede tener más de 50 caracteres.',
             'NombreSolicitante.regex' => 'El nombre solo puede contener letras y espacios.',
             'Telefono.regex' => 'El número de teléfono debe tener exactamente 7 (fijo) o 9 (celular) dígitos.',
-            
+
         ];
     }
     public function prepareForValidation()
@@ -173,7 +175,7 @@ class AdmisionRequest extends FormRequest
             'NombreSolicitante' => trim($this->input('NombreSolicitante'))
         ]);
     }
-    
+
     public function withValidator($validator)
     {
         if( !$validator->fails() ) {
@@ -202,7 +204,7 @@ class AdmisionRequest extends FormRequest
                 // validar que la hora de inicio y fin no se crucen
                 if( !$this->validarHoraInicioFin($validator) ) return;
 
-                if( !$this->validaCruceProgramacionMedico($validator)) return; 
+                if( !$this->validaCruceProgramacionMedico($validator)) return;
 
                 // Validar precio para el producto de admision
                 $producto = CatalogoServicio::find($this->IdProductoCita);
@@ -298,7 +300,7 @@ class AdmisionRequest extends FormRequest
             $validator->errors()->add('FechaIngreso', $message);
             return false;
         }
-            
+
         return true;
     }
 
@@ -350,10 +352,10 @@ class AdmisionRequest extends FormRequest
     }
 
     public function validaCruceProgramacionMedico($validator){
-        $fechaFormateada = date('Y-m-d', strtotime($this->FechaIngreso)); 
+        $fechaFormateada = date('Y-m-d', strtotime($this->FechaIngreso));
         $horaInicio= Carbon::parse($this->HoraInicio);
         $horaFin= Carbon::parse($this->HoraFin);
-        
+
         $programacionMedico = ProgramacionMedica::whereDate("Fecha", $fechaFormateada)
               ->where('IdMedico', $this->IdMedicoIngreso)
               ->where('IdProgramacion','<>', $this->IdProgramacion)
@@ -365,57 +367,87 @@ class AdmisionRequest extends FormRequest
             return $horaInicio->between($progInicio, $progFin->addMinutes(-1)) || $horaFin->between($progInicio->addMinutes(1), $progFin)
                     || $progInicio->between($horaInicio, $horaFin->addMinutes(-1)) || $progFin->between($horaInicio->addMinutes(1), $horaFin);
         });
-        
+
         if($programacion){
             $message = "El Profesional tiene programación con ({$programacion->Servicio->Nombre}) en este horario";
             $validator->errors()->add('FechaIngreso', $message);
             return false;
         }
-        return true;    
+        return true;
     }
 
     public function validarCuentaVinculadaYOrden($validator)
-    {   
-        if ( $this->servicio->GeneraOrden && !$this->OrdenExterna /*!empty($this->IdRecetaV)*/ ) {
+    {
+        if ($this->servicio->GeneraOrden && !$this->OrdenExterna) {
+            // Determinar si es terapia
+            $servicioIngreso = Servicio::find($this->IdServicioIngreso);
+            $esTerapia = $servicioIngreso && (bool)$servicioIngreso->EsTerapia;
 
-            // validamos si orden pertenece al paciente
-            $receta = Receta::find($this->IdRecetaV);
-            if ($receta) {
-                                              
+            if ($esTerapia) {
+                // VALIDACIÓN PARA TERAPIA
+                $ordenTerapia = OrdenTerapia::with('atencion')->find($this->IdRecetaV);
+
+                if (!$ordenTerapia) {
+                    $validator->errors()->add('IdRecetaV', 'No se encontró orden de terapia');
+                    return false;
+                }
+
+                // Validar pertenencia al paciente
+                if ($ordenTerapia->atencion->IdPaciente != $this->Paciente['IdPaciente']) {
+                    $validator->errors()->add('IdRecetaV', 'La orden de terapia no pertenece al paciente');
+                    return false;
+                }
+
+                // Validar vinculación previa
+                if (Atencion::where('IdRecetaV', $this->IdRecetaV)
+                        ->whereNotNull('FechaEgreso')
+                        ->exists()) {
+                    $validator->errors()->add('IdRecetaV', 'La orden de terapia ya fue vinculada');
+                    return false;
+                }
+            } else {
+                // VALIDACIÓN ORIGINAL (NO TERAPIA)
+                $receta = Receta::find($this->IdRecetaV);
+
+                if (!$receta) {
+                    $validator->errors()->add('IdRecetaV', 'No se encontró orden');
+                    return false;
+                }
+
                 $cuenta = CuentaAtencion::find($receta->idCuentaAtencion);
-                
-                if(!$cuenta){
-                    $validator->errors()->add('IdRecetaV', 'Cuenta de orden no existe'); 
+
+                if (!$cuenta) {
+                    $validator->errors()->add('IdRecetaV', 'Cuenta de orden no existe');
                     return false;
                 }
 
-                if($cuenta->IdPaciente != $this->Paciente['IdPaciente']){
-                    $validator->errors()->add('IdRecetaV', 'Orden no pertenece al paciente'); 
+                if ($cuenta->IdPaciente != $this->Paciente['IdPaciente']) {
+                    $validator->errors()->add('IdRecetaV', 'Orden no pertenece al paciente');
                     return false;
                 }
 
+                // Validación específica para laboratorio
                 $servicio = Servicio::find($this->IdServicioIngreso);
-                if($servicio->SincronizaLab == 1){
-                    if($receta->IdPuntoCarga != 2){ // punto carga patologia clinica
-                        $validator->errors()->add('IdRecetaV', 'Orden no pertenece a Laboratorio'); 
+                if ($servicio->SincronizaLab == 1) {
+                    if ($receta->IdPuntoCarga != 2) { // punto carga patologia clinica
+                        $validator->errors()->add('IdRecetaV', 'Orden no pertenece a Laboratorio');
                         return false;
                     }
                 }
 
-                if(Atencion::where('IdRecetaV',$this->IdRecetaV)->where('FechaEgreso','<>', null)->first()){
+                // Validar vinculación previa
+                if (Atencion::where('IdRecetaV', $this->IdRecetaV)
+                        ->whereNotNull('FechaEgreso')
+                        ->first()) {
                     $validator->errors()->add('IdRecetaV', 'Orden ya fue vinculada');
                     return false;
                 }
 
-                if ($receta->IdPuntoCarga == PuntoCarga::FARMACIA ) {
-                    $validator->errors()->add('IdRecetaV', 'Orden pertence a farmacia'); 
+                // Validar no sea farmacia
+                if ($receta->IdPuntoCarga == PuntoCarga::FARMACIA) {
+                    $validator->errors()->add('IdRecetaV', 'Orden pertenece a farmacia');
                     return false;
                 }
-                
-            }else{
-
-                $validator->errors()->add('IdRecetaV', 'No se encontró orden'); 
-                return false;
             }
         }
         return true;
@@ -425,7 +457,7 @@ class AdmisionRequest extends FormRequest
 
         $servicio = Servicio::find($this->IdServicioIngreso);
         $resp = true;
-        
+
         // validamos sexo en el servicio
         if ($servicio->soloTipoSexo == Sexo::MASCULINO || $servicio->soloTipoSexo == Sexo::FEMENINO) {
             if($servicio->soloTipoSexo != $this->Paciente['IdTipoSexo']){
@@ -453,7 +485,7 @@ class AdmisionRequest extends FormRequest
     }
 
     public function validarCitaAdicionalSiguienteDia($validator){
-        
+
         $citaAdicional = $this->EsCitaAdicional?? false;
 
         if($citaAdicional){
@@ -461,7 +493,7 @@ class AdmisionRequest extends FormRequest
             $programacion = ProgramacionMedica::find($this->IdProgramacion);
             $inicio = Carbon::parse($programacion->HoraInicio);
             $fin = Carbon::parse($this->HoraFin);
-            
+
             if ($fin->lessThan($inicio)) {
                 $message = "La cita toma el siguiente día";
                 $validator->errors()->add('Paciente.IdPaciente', $message);

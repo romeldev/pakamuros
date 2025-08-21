@@ -1,30 +1,22 @@
 <template>
     <v-menu bottom offset-y>
         <template v-slot:activator="{ on, attrs }">
-            <v-btn class="ma-0" v-bind="attrs" v-on="on" color="primary" x-small>
-                ACCIONES
-                <v-icon right>
-                    mdi-arrow-down-drop-circle-outline
-                </v-icon></v-btn>
+            <v-btn v-bind="attrs" v-on="on" icon small>
+                <v-icon small>mdi-cog</v-icon>
+            </v-btn>
         </template>
         <v-list dense>
             <v-list-item v-if="!hiddeWatch" @click="$emit('click', 'show')" color="success">
-                <v-list-item-title class="success--text">
-                    <v-icon left x-small color="success"> mdi-eye </v-icon>
-                    VER
-                </v-list-item-title>
+                <v-icon small left>mdi-eye</v-icon>
+                <v-list-item-title>Ver</v-list-item-title>
             </v-list-item>
             <v-list-item v-if="!hiddeEdit" @click="$emit('click', 'edit')" color="primary">
-                <v-list-item-title class="primary--text">
-                    <v-icon left x-small color="primary"> mdi-pencil </v-icon>
-                    EDITAR
-                </v-list-item-title>
+                <v-icon class="success--text" small left>mdi-pencil</v-icon>
+                <v-list-item-title class="success--text">Editar</v-list-item-title>
             </v-list-item>
             <v-list-item v-if="!hiddeDelete" @click="$emit('click', 'delete')" color="red">
-                <v-list-item-title class="red--text">
-                    <v-icon left x-small color="red">mdi-trash-can-outline</v-icon>
-                    ELIMINAR
-                </v-list-item-title>
+                <v-icon class="error--text" small left>mdi-delete</v-icon>
+                <v-list-item-title class="error--text">Eliminar</v-list-item-title>
             </v-list-item>
         </v-list>
     </v-menu>

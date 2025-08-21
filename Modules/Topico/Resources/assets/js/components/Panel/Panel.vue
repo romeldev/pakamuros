@@ -1,6 +1,6 @@
 
 <template>
-    <v-card flat class="elevation-0 overflow-hidden" tile>
+    <v-card flat >
         <v-card-subtitle class="topico white--text" dark>
             <!-- Layout unificado -->
             <v-row no-gutters>
@@ -11,7 +11,8 @@
 
             <!-- <v-toolbar-title>ENFERMERIA</v-toolbar-title> -->
 
-            <v-chip small label color="#9c816d" class="font-weight-bold; mr-2" style="color: white; font-weight: bold;"><v-icon left>mdi-cash</v-icon>{{ atencion.IdCuenta }}</v-chip>
+            <!-- <v-chip small label color="#9c816d" class="font-weight-bold; mr-2" style="color: white; font-weight: bold;"><v-icon left>mdi-cash</v-icon>{{ atencion.IdCuenta }}</v-chip> -->
+             <v-chip small label color="white" class="font-weight-bold; mr-2" style=" font-weight: bold;"><v-icon left>mdi-cash</v-icon>{{ atencion.IdCuenta }}</v-chip>
             <template v-if="$vuetify.breakpoint.smAndUp">
             <v-avatar color="white" size="28" title="Masculino" v-if="paciente.IdTipoSexo==1">
                         <v-icon dark color="blue">
@@ -25,8 +26,9 @@
                             mdi-face-woman
                         </v-icon>
                     </v-avatar>
-            <span class="ml-2 font-weight-bold">{{ apellidosNombres }} ({{ paciente.edadEscalaTexto }} - {{atencion.TipoFinanciamiento }}) ({{atencion.ServicioIngreso }}) </span>
-
+            <!-- <span class="ml-2 font-weight-bold">{{ apellidosNombres }} ({{ paciente.edadEscalaTexto }} - {{atencion.TipoFinanciamiento }}) ({{atencion.ServicioIngreso }}) </span> -->
+            <span >{{ apellidosNombres }} ({{ paciente.edadEscalaTexto }} - {{atencion.TipoFinanciamiento }}) ({{atencion.ServicioIngreso }}) </span>
+            
             <v-spacer></v-spacer>
 
             <!-- size tab app: {{  _heightCard  }} -->
@@ -37,6 +39,7 @@
                 </v-avatar>
             </v-btn> -->
             </template>
+            
             </v-col>
             <v-col cols="12" v-if="$vuetify.breakpoint.xsOnly">
                     <v-avatar color="white" size="28" title="Masculino" v-if="paciente.IdTipoSexo==1">

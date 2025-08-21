@@ -5,7 +5,14 @@ export default {
     title: "Rehabilitación",
     items: [
         {
-            icon: "mdi-file",
+            // icon: "mdi-file-document-arrow-right",
+            icon: "mdi-home-clock-outline",
+            title: "Atenciones",
+            to: { name: "rehabilitacion.atenciones" },
+            clave: "OrdenTerapia",
+        },
+        {
+            icon: "mdi-account-file-text",
             // icon: "mdi-checkbox-blank-circle-outline",
             // icon: "mdi-check-bold",
             title: "Órdenes Terapia",

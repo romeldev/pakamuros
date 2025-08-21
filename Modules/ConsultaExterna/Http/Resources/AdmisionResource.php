@@ -18,6 +18,22 @@ class AdmisionResource extends JsonResource
     {
         $orderServicio = $this->OrdenServicioAdmisionCe;
 
+        // Determinar el valor correcto de IdRecetaV según el tipo de servicio
+        $idRecetaV = $this->IdRecetaV;
+        $esTerapia = $this->ServicioIngreso->EsTerapia;
+
+        if ($esTerapia) {
+            // Obtener la primera orden de terapia relacionada
+            $ordenTerapia = $this->ordenTerapia;
+
+            if ($ordenTerapia) {
+                $idRecetaV = $ordenTerapia->IdOrdenTerapia;
+            }
+        }
+
+        // Determinar si mostrar diagnosticos y procedimientos
+        $mostrarDetalles = $this->OrdenExterna || $idRecetaV;
+
         return [
             'IdAtencion' => $this->IdAtencion,
             'IdTipoServicio' => $this->IdTipoServicio,
@@ -33,9 +49,10 @@ class AdmisionResource extends JsonResource
             'HoraFin' => $this->Cita->HoraFin,
             'IdTipoEdad' => $this->IdTipoEdad,
             'Edad' => $this->Edad,
-            'IdRecetaV' => $this->IdRecetaV,
+            'Terapia' => $esTerapia,
+            'IdRecetaV' => $idRecetaV,
             'GeneraOrden' => $this->ServicioIngreso->GeneraOrden,
-            
+
 
             // Financiamiento:
             'IdFuenteFinanciamiento' => $this->idFuenteFinanciamiento,
@@ -70,8 +87,8 @@ class AdmisionResource extends JsonResource
 
             'IdFua' => $this->Fua->IdFua,
 
-            'Diagnosticos' => ($this->OrdenExterna || $this->IdRecetaV ) ? AdmisionDiagnosticoResource::collection($this->AdmisionDiagnosticos) : [],
-            'Procedimientos' => ($this->OrdenExterna || $this->IdRecetaV ) ? AdmisionProcedimientoResource::collection($this->AdmisionProcedimientos) : [],
+            'Diagnosticos' => $mostrarDetalles ? AdmisionDiagnosticoResource::collection($this->AdmisionDiagnosticos) : [],
+            'Procedimientos' => $mostrarDetalles ? AdmisionProcedimientoResource::collection($this->AdmisionProcedimientos) : [],
             'OrdenExterna' => $this->OrdenExterna,
             'IntraExtraMural' => $this->IntraExtraMural,
             'Interconsulta' => $this->Interconsulta,

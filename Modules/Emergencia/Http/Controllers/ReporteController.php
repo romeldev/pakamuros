@@ -199,6 +199,7 @@ class ReporteController extends Controller
                                 'paciente.ultimoMovimiento.empleadoArchivo:IdEmpleado,ApellidoPaterno,ApellidoMaterno,Nombres',
                             ])
                     ->where('idEstadoAtencion','!=',0)
+                    ->whereIn('IdTipoServicio',[2,3,4]) // emergencia, hospitalización
                     ->when($request->BuscarPor=='NroCuenta' && $request->BuscarTexto, function($q){
                         $q->where('IdCuentaAtencion', request()->BuscarTexto);
                     })
@@ -220,10 +221,10 @@ class ReporteController extends Controller
                     })
                     ->when($request->tipoServicio, function($q, $value) use($parametroFecha){ // H:hospitalización ; E:emergencia
                         if($value == 'H'){
-                            $q->where('IdTipoServicio', TipoServicio::HOSPITALIZACION) //Hospitalización:3
+                            $q->where('IdTipoServicio', 3) //Hospitalización:3
                             ->with('atencionCe:idAtencion,TriajePresion,TriajeTemperatura,TriajeSaturacion,TriajeFrecRespiratoria,TriajeFrecCardiaca');
                         }if($value == 'E'){
-                            $q->whereIn('IdTipoServicio', [TipoServicio::EMERGENCIA, TipoServicio::EMERGENCIA_OBS]); //Emergencia
+                            $q->whereIn('IdTipoServicio', [2,4]); //Emergencia
                             if($parametroFecha == 'FechaIngreso'){
                                 $q->with('triajeIngreso.signosVitales:IdIngreso,Presion,Temp,Sato2,Fr,Fc');
                             }else $q->with('ultimosSignosVitalesEnf:IdAtencion,Presion,Temp,Sato2,Fr,Fc');
@@ -232,17 +233,17 @@ class ReporteController extends Controller
                     ->when($request->servicioId, function($q, $value){
                         $q->where('IdServicioIngreso',$value);
                     })
-                    ->when(!$request->servicioId, function($q) use($request){
-                        if($request->especialidadId){
-                            $q->whereHas('servicioIngreso',function($q) use($request){
-                                $q->where('IdEspecialidad',$request->especialidadId);
-                            });
-                        }elseif($request->departamentoId){
-                            $q->whereHas('servicioIngreso.especialidad',function($q) use($request){
-                                $q->where('IdDepartamento',$request->departamentoId);
-                            });
-                        }
-                    })
+                    // ->when(!$request->servicioId, function($q) use($request){
+                    //     if($request->especialidadId){
+                    //         $q->whereHas('servicioIngreso',function($q) use($request){
+                    //             $q->where('IdEspecialidad',$request->especialidadId);
+                    //         });
+                    //     }elseif($request->departamentoId){
+                    //         $q->whereHas('servicioIngreso.especialidad',function($q) use($request){
+                    //             $q->where('IdDepartamento',$request->departamentoId);
+                    //         });
+                    //     }
+                    // })
                     //->where('EsPacienteExterno', '<>', 1)
                     ->when($request->fecha_desde, function($q, $value) use ($parametroFecha){
                         $q->whereDate($parametroFecha, '>=', $value);

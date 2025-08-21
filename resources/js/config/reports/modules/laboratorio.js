@@ -20,6 +20,13 @@ export default {
         },
         {
             icon: "mdi-file-document",
+            title: "Exámenes",
+            to: { name: "laboratorio.reportes.examenes" },
+            clave: "ID_LabProduccion",
+            color: "",
+        },
+        {
+            icon: "mdi-file-document",
             title: "Producción por Área",
             to: { name: "lab.reporte.produccion_area" },
             clave: "ID_LabProduccion",

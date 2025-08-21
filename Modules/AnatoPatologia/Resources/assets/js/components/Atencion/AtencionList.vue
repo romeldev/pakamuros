@@ -9,6 +9,10 @@
             >
                 <v-icon>mdi-plus</v-icon>
             </v-btn> -->
+            <v-spacer></v-spacer>
+            <v-btn color="indigo" fab x-small title="Ir a Hoja His" dark @click="goHojaHis">
+              <v-icon>mdi-file-document-arrow-right-outline</v-icon>
+            </v-btn>
         </v-card-title>
         <v-divider class="ma-0"></v-divider>
         <v-card-text>
@@ -266,6 +270,11 @@ export default {
     },
 
     methods: {
+        goHojaHis(){
+            //this.$router.push({ name: 'his.reportes.atenciones', query: { Fecha: this.form.Fecha } });
+            const ruta = this.$router.resolve({ name: 'his.reportes.atenciones', query: { Fecha: this.form.Fecha } }).href;
+            window.open(ruta, '_blank');
+        },
         getObservacionTitle(item) {
             const messages = [];
             

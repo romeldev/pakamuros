@@ -165,18 +165,18 @@ export default [
         // props: { clave: "Especialidad" }, CajaNroDocumentoController
     },
     {
-         path: "/spa/common/factcatalogopaquete",
-         name: "common.factcatalogopaquete",
+        path: "/spa/common/factcatalogopaquete",
+        name: "common.factcatalogopaquete",
         //  component: require('./views/ordenes.vue').default,
-         //component: require('./views/paquetes-medicamentos.vue').default,
+        //component: require('./views/paquetes-medicamentos.vue').default,
         component: require('./views/factcatalogopaquete.vue').default,
     },
     {
         path: "/spa/common/nuevonuevo",
         name: "common.nuevonuevo",
-       //  component: require('./views/ordenes.vue').default,
+        //  component: require('./views/ordenes.vue').default,
         //component: require('./views/paquetes-medicamentos.vue').default,
-       component: require('./views/nuevonuevo.vue').default,
+        component: require('./views/nuevonuevo.vue').default,
     },
 
     {
@@ -195,22 +195,28 @@ export default [
         name: "common.hiscolegios",
         component: require('./views/hiscolegios.vue').default,
     },
-     {
-         path: "/spa/common/upsigh",
-         name: "common.upsigh",
-         component: require('./views/upsigh.vue').default,
-     },
-     // Agrupaciones de servicios
-     {
-         path: "/spa/common/agrupaciones",
-         name: "common.agrupaciones",
-         component: require('./views/agrupaciones.vue').default,
-     },
-     // Servicios TUA
-     {
-         path: "/spa/common/serviciostua",
-         name: "common.serviciostua",
-         component: require('./views/serviciostua.vue').default,
-     }
+    {
+        path: "/spa/common/upsigh",
+        name: "common.upsigh",
+        component: require('./views/upsigh.vue').default,
+    },
+    // Agrupaciones de servicios
+    {
+        path: "/spa/common/agrupaciones",
+        name: "common.agrupaciones",
+        component: require('./views/agrupaciones.vue').default,
+    },
+    // Servicios TUA
+    {
+        path: "/spa/common/serviciostua",
+        name: "common.serviciostua",
+        component: require('./views/serviciostua.vue').default,
+    },
+    // SEM
+    {
+        path: "/spa/common/sem",
+        name: "common.sem",
+        component: require('./views/sem.vue').default,
+    }
 
 ];

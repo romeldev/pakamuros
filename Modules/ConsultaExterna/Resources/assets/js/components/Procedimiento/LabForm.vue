@@ -6,29 +6,83 @@
         <v-row class="mt-1" v-if="labs.length">
             <v-col cols="12" sm="4" v-for="(item, index) in formLabs" :key="index">
                 <v-autocomplete
-                    v-if="!isLabNumeric(form[item.form])"
-                    dense
-                    outlined
-                    clearable
-                    :items="labs"
-                    :label="`Lab ${item.value}`"
-                    v-model="form[item.form]"
+                    dense outlined
+                    :clearable="clearable" :readonly="readonly"
+                    :items="meta.hisLab"
+                    label="Lab 1"
+                    v-model="form.IdHisLab"
                     hide-details="auto"
                     :error="form.errors.has(item.form)"
                     :error-messages="form.errors.get(item.form)"
-                    
+
                 />
                 <v-text-field
-                    v-if="isLabNumeric(form[item.form])"
-                    :label="`Número Lab ${item.value}`"
-                    type="Number"
-                    v-model="form[item.formNumeric]"
+                    label="Número Lab 1"
+                    type="number"
+                    :clearable="clearable" :readonly="readonly"
+                    v-model="form.LabNumeric"
                     hide-details="auto"
                     dense outlined
-                    :error="form.errors.has(item.formNumeric)"
-                    :error-messages="form.errors.get(item.formNumeric)" 
-                    append-icon="mdi-close-circle-outline"
-                    @click:append="removeTypeNumeric(item.value)" 
+                    :error="form.errors.has('LabNumeric')"
+                    :error-messages="form.errors.get('LabNumeric')"
+                    :append-icon="clearable ? 'mdi-close-circle-outline' : undefined"
+                    @click:append="removeTypeNumeric(1)"
+                />
+            </v-col>
+
+            <!-- campo lab 2 -->
+            <v-col cols="12" sm="4" v-if="!isLabNumeric(form.IdHisLab2)">
+                <v-autocomplete dense outlined
+                    :items="meta.hisLab"
+                    label="Lab 2"
+                    :clearable="clearable" :readonly="readonly"
+                    v-model="form.IdHisLab2"
+                    hide-details="auto"
+                    :error="form.errors.has('IdHisLab2')"
+                    :error-messages="form.errors.get('IdHisLab2')"
+                >
+                </v-autocomplete>
+            </v-col>
+            <v-col cols="12" sm="4" v-if="isLabNumeric(form.IdHisLab2)">
+                <v-text-field
+                    label="Número Lab 2"
+                    type="number"
+                    v-model="form.Lab2Numeric"
+                    hide-details="auto"
+                    dense outlined
+                    :clearable="clearable" :readonly="readonly"
+                    :error="form.errors.has('Lab2Numeric')"
+                    :error-messages="form.errors.get('Lab2Numeric')"
+                    :append-icon="clearable ? 'mdi-close-circle-outline' : undefined"
+                    @click:append="removeTypeNumeric(2)"
+                />
+            </v-col>
+
+            <!-- campo lab 3 -->
+            <v-col cols="12" sm="4" v-if="!isLabNumeric(form.IdHisLab3)">
+                <v-autocomplete dense outlined
+                    :items="meta.hisLab"
+                    label="Lab 3"
+                    :clearable="clearable" :readonly="readonly"
+                    v-model="form.IdHisLab3"
+                    hide-details="auto"
+                    :error="form.errors.has('IdHisLab3')"
+                    :error-messages="form.errors.get('IdHisLab3')"
+                >
+                </v-autocomplete>
+            </v-col>
+            <v-col cols="12" sm="4" v-if="isLabNumeric(form.IdHisLab3)">
+                <v-text-field
+                    label="Número Lab 3"
+                    type="number"
+                    v-model="form.Lab3Numeric"
+                    hide-details="auto"
+                    dense outlined
+                    :clearable="clearable" :readonly="readonly"
+                    :error="form.errors.has('Lab3Numeric')"
+                    :error-messages="form.errors.get('Lab3Numeric')"
+                    :append-icon="clearable ? 'mdi-close-circle-outline' : undefined"
+                    @click:append="removeTypeNumeric(3)"
                 />
             </v-col>
         </v-row>
@@ -40,11 +94,13 @@ import { mapState } from 'vuex'
 export default {
     props: {
         form: { type: Object },
-        meta: { type: Object}
+        meta: { type: Object},
+        readonly: {type: Boolean},
+        clearable: {type: Boolean},
     },
 
     components: {
-        
+
     },
 
     data() {
@@ -73,7 +129,7 @@ export default {
     },
 
     methods: {
-        isLabNumeric(IdHisLab){ 
+        isLabNumeric(IdHisLab){
             return this.labs.find(item => item.value == IdHisLab)?.data.Codigo == this.COD_LAB_NUMERICO
         },
 

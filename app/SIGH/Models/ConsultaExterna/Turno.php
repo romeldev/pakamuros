@@ -82,6 +82,9 @@ class Turno extends ModelSIGH {
     //     // Obtener solo los turnos con estado = 1
     //     return self::where('Estado', 1)->pluck('Descripcion', 'IdTurno');
     // }
-
+    public function programacionMedica()
+    {
+        return $this->hasMany(ProgramacionMedica::class, 'IdPeriodoProgramacion');
+    }
 
 }

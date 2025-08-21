@@ -1,7 +1,7 @@
 <template>
     <v-card outlined>
-        <v-card-subtitle class="d-flex py-2">
-            <span class="font-weight-bold mr-3">
+        <v-card-subtitle class="pt-2 pb-2 d-flex white--text" dark style="background-color: #144c6f">
+            <span>
                 {{ title }}
             </span>
 
@@ -25,7 +25,7 @@
             >
                 <template v-slot:[`item.actions`]="{ item }" >
                     <v-btn icon small @click="removeItem(item)" v-if="!readonly">
-                        <v-icon small>mdi-delete</v-icon>
+                        <v-icon small color="error">mdi-delete</v-icon>
                     </v-btn>
                 </template>
             </v-data-table>
@@ -61,9 +61,9 @@ export default {
         return {
 
             headers: [
-                { text: 'Código', value: 'Codigo', width: 100 },
+                { text: 'Código', value: 'Codigo', width: 100, align: 'center' },
                 { text: 'Descripción', value: 'Descripcion' },
-                { text: '', value: 'actions', width: 50 }
+                { text: 'Acciones', value: 'actions', width: 50, align: 'center' }
             ],
         }
     },

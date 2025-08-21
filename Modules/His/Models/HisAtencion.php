@@ -27,7 +27,7 @@ class HisAtencion extends ModelBase
     public $timestamps      = false;
 
     const TURNOS = [
-            'Mañana' => ['Inicio' => '07:30', 'Fin' => '13:59', 'Codigo' => 'M'],
+            'Mañana' => ['Inicio' => '06:00', 'Fin' => '13:59', 'Codigo' => 'M'],
             'Tarde'  => ['Inicio' => '14:00', 'Fin' => '23:59', 'Codigo' => 'T'],
             //'Noche'  => ['inicio' => '22:00', 'fin' => '05:59'],
     ];

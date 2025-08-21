@@ -40,6 +40,5 @@ class OrdenProcedimiento extends ModelBase {
     {
         return $this->belongsTo(FactCatalogoServicio::class, 'IdProducto', 'IdProducto');
     }
-
 }
 

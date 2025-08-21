@@ -1,281 +1,245 @@
 <template>
-    <v-dialog persistent v-model="showDialog" max-width="1400px" scrollable>
+    <v-dialog persistent v-model="showDialog" width="1250" scrollable :fullscreen="$vuetify.breakpoint.mdAndDown">
         <v-card>
-            <v-card-title class="title font-weight-regular justify-space-between">
-                <span>{{ currentTitle }}</span>
-                <v-avatar color="primary lighten-2" class="subheading white--text" size="24" v-text="step">
+            <v-card-title>
+                <v-icon left>mdi-file-document-edit</v-icon>
+                <span>{{ currentTitle }}</span> <v-spacer></v-spacer>
+                <v-avatar color="primary" class="white--text" size="24" v-text="step">
                 </v-avatar>
             </v-card-title>
-            <v-card-text>
+            <v-divider class="ma-0"></v-divider>
+            <v-card-text class="pt-3">
                 <v-window v-model="step">
                     <v-window-item :value="1">
                         <v-card>
-                            <v-card-text>
+                            <v-card-text class="mt-0 pt-0">
                                 <!-- Es Programa-->
-                                <v-row justify="space-between">
-                                    <v-col cols="auto" class="py-0">
-                                        <div class="d-flex flex-row">
-                                            <div class="p-2">Es programa? *</div>
-                                            <div class="p-2">
-                                                <input type="radio" id="one" value="true" v-model="form.EsPrograma" />
-                                                <label for="one">SI</label>
-                                            </div>
-                                            <div class="p-2">
-                                                <input type="radio" id="two" value="false" v-model="form.EsPrograma" />
-                                                <label for="two">NO</label>
-                                            </div>
-                                            <div class="p-2 red--text" v-if="form.errors.has('EsPrograma')">
+                                <v-row dense>
+                                    <!-- Columna Es Programa -->
+                                    <v-col cols="12" sm="5" md="7" class="d-flex align-center justify-center">
+                                        <div class="d-flex align-center">
+                                            <b class="ml-2 mr-2 mt-1">¿Es programa?*</b>
+                                            <v-radio-group
+                                                v-model="form.EsPrograma"
+                                                :error="form.errors.has('EsPrograma')"
+                                                :error-messages="form.errors.get('EsPrograma')"
+                                                row dense hide-details="auto" class="mt-0"
+                                            >
+                                                <v-radio dense label="SI" class="custom-checkbox mr-2" :value="true"></v-radio>
+                                                <v-radio dense label="NO" class="custom-checkbox" :value="false"></v-radio>
+                                            </v-radio-group>
+                                            <!-- <div v-if="form.errors.has('EsPrograma')" class="red--text ml-2">
                                                 *{{ form.errors.get("EsPrograma") }}
-                                            </div>
+                                            </div> -->
                                         </div>
                                     </v-col>
-                                    <v-col cols="auto" class="py-0 grey--text">
-                                        <div class="d-flex flex-row">
-                                            <div class="p-2 small">
-                                                Buscar automáticamente Ordenes previas 24hrs del
-                                                paciente seleccionado?
-                                            </div>
-                                            <div class="p-2">
-                                                <input type="radio" id="oneSearch" value="true"
-                                                    v-model="automaticSearchOrdenPrevias" />
-                                                <label for="oneSearch" class="small">SI</label>
-                                            </div>
-                                            <div class="p-2 small">
-                                                <input type="radio" id="twoSearch" value="false"
-                                                    v-model="automaticSearchOrdenPrevias" />
-                                                <label for="twoSearch">NO</label>
-                                            </div>
+
+                                    <!-- Columna Búsqueda Automática -->
+                                    <v-col cols="12" sm="7" md="5" class="d-flex align-center justify-center">
+                                        <div class="d-flex align-center">
+                                            <v-tooltip top>
+                                                <template v-slot:activator="{ on, attrs }">
+                                                    <b class="ml-2 mr-2 mt-1" v-bind="attrs" v-on="on" style="cursor: help;">Buscar órdenes</b>
+                                                </template>
+                                                <span>¿Buscar automáticamente Órdenes previas 24h del Paciente seleccionado?</span>
+                                                </v-tooltip>
+                                            <v-radio-group
+                                                v-model="automaticSearchOrdenPrevias"
+                                                row dense hide-details class="mt-0"
+                                            >
+                                                <v-radio dense label="SI" class="custom-checkbox mr-2" :value="true"></v-radio>
+                                                <v-radio dense label="NO" class="custom-checkbox" :value="false"></v-radio>
+                                            </v-radio-group>
                                         </div>
                                     </v-col>
                                 </v-row>
-                                <div class="row">
-                                    <div class="col-md-8">
-                                        <div class="row">
-                                            <div class="col-12">
-                                                <fieldset>
-                                                    <legend
-                                                        style="display: flex !important; justify-content: space-around !important;">
-                                                        <div class="form-check form-check-inline">
-                                                            <input type="radio" class="form-check-input"
-                                                                name="procedencia" id="cf_paciente" v-model="tab"
-                                                                value="1" />
-                                                            <label class="form-check-label" for="cf_paciente">
-                                                                Paciente (Con N° de cuenta)
-                                                            </label>
-                                                        </div>
-                                                        <div class="form-check form-check-inline">
-                                                            <input type="radio" class="form-check-input" id="cf_boleta"
-                                                                name="procedencia" v-model="tab" value="0" />
-                                                            <label class="form-check-label" for="cf_boleta">
-                                                                Particular (Con Boleta)
-                                                            </label>
-                                                        </div>
-                                                    </legend>
-                                                    <v-tabs-items v-model="tab">
-                                                        <v-tab-item value="1">
-                                                            <v-card>
-                                                                <v-card-text>
-                                                                    <div class="row">
-                                                                        <div class="col-sm-12 col-md-3">
-                                                                            <OrdenSrvField v-model="form.orden_id"
-                                                                                :puntoCarga="[2, 3]"
-                                                                                @keydown:enter="getOrdenMed(form.orden_id)"
-                                                                                @handleItem="handleOrden">
-                                                                            </OrdenSrvField>
-                                                                            <!-- <v-text-field dense hide-details
-                                                                                label="N°Orden Med" v-model="form.orden_id"
-                                                                                @click:append="
-                                                                                    getOrdenMed(form.orden_id)
-                                                                                    "
-                                                                                @keyup.enter="getOrdenMed(form.orden_id)"
-                                                                                append-icon="mdi-magnify" clearable
-                                                                                clear-icon="mdi-close-circle">
-                                                                            </v-text-field> -->
-                                                                        </div>
-                                                                        <div class="col-sm-12 col-md-9">
-                                                                            <SearchPacienteAndCuenta
-                                                                                :error="form.errors.has('atencion_id')"
-                                                                                :errorMessages="form.errors.get('atencion_id')
-                                                                                    " ref="nroCuentaRef"
-                                                                                @selected="handlerAtencion($event)"
-                                                                                @onlyPaciente="
-                                                                                    handlerPaciente($event)
-                                                                                    " @cleared="cleanForm">
-                                                                            </SearchPacienteAndCuenta>
-                                                                        </div>
-                                                                    </div>
-                                                                </v-card-text>
-                                                            </v-card>
-                                                        </v-tab-item>
-                                                        <v-tab-item value="0">
-                                                            <v-card>
-                                                                <v-card-text>
-                                                                    <div class="row">
-                                                                        <div class="col-12">
-                                                                            <v-btn-toggle multiple>
-                                                                                <v-text-field dense hide-details
-                                                                                    outlined label="SERIE"
-                                                                                    v-model="boleta.serie"></v-text-field>
-                                                                                <v-text-field dense hide-details
-                                                                                    outlined label="CORRELATIVO"
-                                                                                    v-model="boleta.nro_doc"
-                                                                                    append-icon="mdi-account-search-outline"
-                                                                                    clearable
-                                                                                    clear-icon="mdi-close-circle"
-                                                                                    @click:append="searchComprobante"
-                                                                                    @click:clear="cleanForm"
-                                                                                    v-on:keyup.enter="searchComprobante"></v-text-field>
-                                                                            </v-btn-toggle>
-                                                                        </div>
-                                                                    </div>
-                                                                </v-card-text>
-                                                            </v-card>
-                                                        </v-tab-item>
-                                                    </v-tabs-items>
-                                                </fieldset>
-                                            </div>
-                                            <div class="col-md-3">
-                                                <v-select :items="tiposReferencias" v-model="form.TipoReferencia" dense
-                                                    outlined hide-details="auto" label="TIPO REF"
-                                                    :error-messages="form.errors.get('TipoReferencia')"></v-select>
-                                            </div>
-                                            <div class="col-md-3">
-                                                <v-text-field dense outlined hide-details="auto" label="N° Correlativo"
-                                                    v-model="form.CodigoReferencia"
-                                                    :error-messages="form.errors.get('CodigoReferencia')"></v-text-field>
-                                            </div>
-                                            <div class="col-md-6">
-                                                <v-autocomplete :error-messages="form.errors.get('IdMedicoTratante')"
-                                                    tabIndex="-4" dense outlined hide-details="auto"
-                                                    label="Medico Tratante" v-model="form.IdMedicoTratante"
-                                                    :items="medicos">
-                                                </v-autocomplete>
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="col-md-6">
-                                                <v-autocomplete :error-messages="form.errors.get('IdTomaMuestra')" dense
-                                                    outlined label="Toma Muestra" hide-details="auto"
-                                                    v-model="form.IdTomaMuestra" :items="personal">
-                                                </v-autocomplete>
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="col-md-6">
-                                                <v-autocomplete :error-messages="form.errors.get('IdProcedencia')" dense
-                                                    outlined label="Especialidad" v-model="form.IdProcedencia"
-                                                    :items="procedencias" item-value="IdDepartamento" item-text="Nombre"
-                                                    clearable tabIndex="-3">
-                                                </v-autocomplete>
-                                            </div>
-                                            <div class="col-md-6">
-                                                <v-autocomplete :error-messages="form.errors.get('IdServicio')" dense
-                                                    outlined label="Servicio" tabIndex="-2" v-model="form.IdServicio"
-                                                    :items="servicios" item-value="IdServicio" item-text="Nombre">
-                                                </v-autocomplete>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-4">
-                                        <table width="100%">
-                                            <thead>
-                                                <tr>
-                                                    <th colspan="2">Datos Paciente</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                                <tr>
-                                                    <td>H.C:</td>
-                                                    <td>
-                                                        <v-text-field dense flat readonly
+                                <v-row>
+                                    <v-col cols="12" sm="12" md="7">
+                                        <v-card>
+                                            <!-- <v-card-subtitle class="pt-2 pb-2"> -->
+                                                <v-tabs v-model="tab" grow background-color="#144c6f" dark>
+                                                    <v-tab :value="0">Paciente (N° Cuenta)</v-tab>
+                                                    <v-tab :value="1">Particular (Boleta)</v-tab>
+                                                </v-tabs>
+                                            <!-- </v-card-subtitle> -->
+                                            <v-divider class="ma-0"></v-divider>
+                                            <v-card-text>
+                                                <v-tabs-items v-model="tab">
+                                                    <!-- Tab Paciente -->
+                                                    <v-tab-item :value="0">
+                                                        <v-row class="pr-1 pt-1">
+                                                            <v-col cols="12" sm="4" md="4">
+                                                                <OrdenSrvField
+                                                                    v-model="form.orden_id"
+                                                                    :puntoCarga="[2, 3]"
+                                                                    @keydown:enter="getOrdenMed(form.orden_id)"
+                                                                    @handleItem="handleOrden"
+                                                                />
+                                                            </v-col>
+                                                            <v-col cols="12" sm="8" md="8">
+                                                                <SearchPacienteAndCuenta
+                                                                    :error="form.errors.has('atencion_id')"
+                                                                    :error-messages="form.errors.get('atencion_id')"
+                                                                    ref="nroCuentaRef"
+                                                                    @selected="handlerAtencion($event)"
+                                                                    @onlyPaciente="handlerPaciente($event)"
+                                                                    @cleared="cleanForm"
+                                                                />
+                                                            </v-col>
+                                                        </v-row>
+                                                    </v-tab-item>
+
+                                                    <!-- Tab Particular -->
+                                                    <v-tab-item :value="1">
+                                                        <v-row class="pr-1 pt-1">
+                                                            <v-col cols="12" sm="6" md="6">
+                                                                <v-text-field
+                                                                    dense
+                                                                    outlined
+                                                                    label="N° Serie"
+                                                                    v-model="boleta.serie"
+                                                                    hide-details
+                                                                ></v-text-field>
+                                                            </v-col>
+                                                            <v-col cols="12" sm="6" md="6">
+                                                                <v-text-field
+                                                                    dense
+                                                                    outlined
+                                                                    label="Correlativo"
+                                                                    v-model="boleta.nro_doc"
+                                                                    append-icon="mdi-account-search-outline"
+                                                                    clearable
+                                                                    clear-icon="mdi-close-circle"
+                                                                    @click:append="searchComprobante"
+                                                                    @click:clear="cleanForm"
+                                                                    @keyup.enter="searchComprobante"
+                                                                    hide-details
+                                                                ></v-text-field>
+                                                            </v-col>
+                                                        </v-row>
+                                                    </v-tab-item>
+                                                </v-tabs-items>
+                                            </v-card-text>
+                                        </v-card>
+                                        <!-- <v-card class="elevation-0 mt-3">
+                                            <v-card-text> -->
+                                                <v-row class="mt-3">
+                                                    <v-col cols="6" sm="3" md="3">
+                                                        <v-autocomplete :items="tiposReferencias" v-model="form.TipoReferencia" dense
+                                                            outlined hide-details="auto" label="Tipo Referencia"
+                                                            :error-messages="form.errors.get('TipoReferencia')">
+                                                        </v-autocomplete>
+                                                    </v-col>
+                                                    <v-col cols="6" sm="3" md="3">
+                                                        <v-text-field dense outlined hide-details="auto" label="N° Correlativo"
+                                                            v-model="form.CodigoReferencia"
+                                                            :error-messages="form.errors.get('CodigoReferencia')">
+                                                        </v-text-field>
+                                                    </v-col>
+                                                    <v-col cols="12" sm="6" md="6">
+                                                        <v-autocomplete :error-messages="form.errors.get('IdMedicoTratante')"
+                                                            tabIndex="-4" dense outlined hide-details="auto"
+                                                            label="Medico Tratante" v-model="form.IdMedicoTratante"
+                                                            :items="medicos">
+                                                        </v-autocomplete>
+                                                    </v-col>
+                                                    <v-col cols="12" sm="4" md="6">
+                                                        <v-autocomplete :error-messages="form.errors.get('IdTomaMuestra')" dense
+                                                            outlined label="Toma Muestra" hide-details="auto"
+                                                            v-model="form.IdTomaMuestra" :items="personal">
+                                                        </v-autocomplete>
+                                                    </v-col>
+                                                    <v-col cols="12" sm="4" md="6">
+                                                        <v-autocomplete :error-messages="form.errors.get('IdProcedencia')" dense
+                                                            outlined label="Especialidad" v-model="form.IdProcedencia" hide-details="auto"
+                                                            :items="procedencias" item-value="IdDepartamento" item-text="Nombre"
+                                                            clearable tabIndex="-3">
+                                                        </v-autocomplete>
+                                                    </v-col>
+                                                    <v-col cols="12" sm="4" md="12">
+                                                        <v-autocomplete :error-messages="form.errors.get('IdServicio')" dense
+                                                            outlined label="Servicio" tabIndex="-2" v-model="form.IdServicio"
+                                                            :items="servicios" item-value="IdServicio" hide-details="auto" item-text="Nombre">
+                                                        </v-autocomplete>
+                                                    </v-col>
+                                                </v-row>
+                                            <!-- </v-card-text>
+                                        </v-card> -->
+                                    </v-col>
+                                    <v-col cols="12" sm="12" md="5">
+                                        <v-card>
+                                            <v-card-subtitle class="pt-2 pb-2 d-flex white--text justify-center align-center" dark style="background-color: #144c6f">
+                                                DATOS PACIENTE
+                                            </v-card-subtitle>
+                                            <v-divider class="ma-0"></v-divider>
+                                            <v-card-text>
+                                                <v-row dense>
+                                                    <v-col cols="12" sm="6" md="6">
+                                                        <v-text-field dense outlined readonly type="text" label="N° Historia Clínica"
                                                             v-model="form.NroHistoriaClinica" hide-details="auto"
-                                                            :error-messages="form.errors.get('NroHistoriaClinica')
-                                                                " type="text" />
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td>N°Cuenta:</td>
-                                                    <td>
-                                                        <v-text-field dense flat v-model="form.id_atencion"
-                                                            hide-details="auto"
-                                                            :error-messages="form.errors.get('id_atencion')"
-                                                            type="text" />
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td>Paciente:</td>
-                                                    <td>
-                                                        <v-text-field dense flat readonly
-                                                            v-model="form.ApellidosNombres" hide-details="auto"
-                                                            :error-messages="form.errors.get('ApellidosNombres')
-                                                                " type="text" />
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td>N° Doc:</td>
-                                                    <td>
-                                                        <v-text-field dense flat readonly v-model="form.NroDocumento"
-                                                            hide-details="auto"
-                                                            :error-messages="form.errors.get('NroDocumento')"
-                                                            type="text" />
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td>Sexo:</td>
-                                                    <td>
-                                                        <v-select dense :items="sexos" flat :readonly="!isExterno"
-                                                            v-model="form.Sexo" hide-details="auto"
-                                                            :error-messages="form.errors.get('Sexo')" type="text" />
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td>Fecha Nacimiento:</td>
-                                                    <td>
-                                                        <v-text-field dense flat :readonly="!isExterno"
-                                                            v-model="paciente.FechaNacimientoText" hide-details="auto"
-                                                            :error-messages="form.errors.get('FechaNacimiento')
-                                                                " type="date" />
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td>Edad:</td>
-                                                    <td>
-                                                        <v-text-field dense flat :readonly="!isExterno"
-                                                            v-model="form.Edad" hide-details="auto"
-                                                            :error-messages="form.errors.get('Edad')" type="text" />
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td>Dirección:</td>
-                                                    <td>
-                                                        <v-text-field dense flat readonly
-                                                            v-model="form.DireccionDomicilio" hide-details="auto"
-                                                            :error-messages="form.errors.get('DireccionDomicilio')
-                                                                " type="text" />
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td>Seguro:</td>
-                                                    <td>
-                                                        <v-select dense :items="fuentesFinanciamiento" flat
-                                                            v-model="form.IdTipoSeguro"
-                                                            item-value="IdFuenteFinanciamiento" item-text="Descripcion"
-                                                            hide-details="auto"
-                                                            :error-messages="form.errors.get('TipoSeguro')" />
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td>Confirmar:</td>
-                                                    <td>
+                                                            :error-messages="form.errors.get('NroHistoriaClinica')">
+                                                        </v-text-field>
+                                                    </v-col>
+                                                    <v-col cols="12" sm="6" md="6">
+                                                        <v-text-field dense outlined v-model="form.id_atencion"
+                                                                hide-details="auto" type="text" label="N° Cuenta"
+                                                                :error-messages="form.errors.get('id_atencion')">
+                                                        </v-text-field>
+                                                    </v-col>
+                                                    <v-col cols="12" sm="6" md="12">
+                                                        <v-text-field dense outlined readonly label="Paciente"
+                                                                v-model="form.ApellidosNombres" hide-details="auto"
+                                                                :error-messages="form.errors.get('ApellidosNombres')">
+                                                        </v-text-field>
+                                                    </v-col>
+                                                    <v-col cols="12" sm="6" md="6">
+                                                        <v-text-field dense outlined readonly v-model="form.NroDocumento"
+                                                                hide-details="auto" type="text" label="N° Documento"
+                                                                :error-messages="form.errors.get('NroDocumento')">
+                                                        </v-text-field>
+                                                    </v-col>
+                                                    <v-col cols="12" sm="6" md="6">
+                                                        <v-select dense :items="sexos" outlined :readonly="!isExterno"
+                                                                v-model="form.Sexo" hide-details="auto" label="Sexo"
+                                                                :error-messages="form.errors.get('Sexo')">
+                                                        </v-select>
+                                                    </v-col>
+                                                    <v-col cols="6" sm="6" md="6">
+                                                        <v-text-field dense outlined :readonly="!isExterno" type="date" label="F. Nacimiento"
+                                                                v-model="paciente.FechaNacimientoText" hide-details="auto"
+                                                                :error-messages="form.errors.get('FechaNacimiento')">
+                                                        </v-text-field>
+                                                    </v-col>
+                                                    <v-col cols="6" sm="6" md="6">
+                                                        <v-text-field dense outlined :readonly="!isExterno"
+                                                                v-model="form.Edad" hide-details="auto" label="Edad"
+                                                                :error-messages="form.errors.get('Edad')" type="text">
+                                                        </v-text-field>
+                                                    </v-col>
+                                                    <v-col cols="12" sm="6" md="12">
+                                                        <v-text-field dense outlined readonly type="text" label="Dirección"
+                                                                v-model="form.DireccionDomicilio" hide-details="auto"
+                                                                :error-messages="form.errors.get('DireccionDomicilio')">
+                                                        </v-text-field>
+                                                    </v-col>
+                                                    <v-col cols="12" sm="6" md="12">
+                                                        <v-autocomplete dense :items="fuentesFinanciamiento" outlined
+                                                                v-model="form.IdTipoSeguro" hide-details="auto" label="F. Financiamiento"
+                                                                item-value="IdFuenteFinanciamiento" item-text="Descripcion"
+                                                                :error-messages="form.errors.get('TipoSeguro')">
+                                                        </v-autocomplete>
+                                                    </v-col>
+                                                    <v-col cols="auto">
                                                         <v-checkbox dense v-model="form.EsNueva" hide-details="auto"
-                                                            :error-messages="form.errors.get('EsNueva')"
-                                                            label="REGISTRAR NUEVA ORDEN" />
-                                                    </td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                </div>
+                                                                :error-messages="form.errors.get('EsNueva')"
+                                                                label="Registrar Nueva Orden" class="custom-checkbox">
+                                                        </v-checkbox>
+                                                    </v-col>
+                                                </v-row>
+                                            </v-card-text>
+                                        </v-card>
+                                    </v-col>
+                                </v-row>
                             </v-card-text>
                         </v-card>
                     </v-window-item>
@@ -286,13 +250,13 @@
             </v-card-text>
             <v-card-actions app class="text--accent-3 pb-5" style="height: 3rem">
                 <v-btn v-if="step === 1" @click="closeDialog" color="error">
-                    <v-icon left dark color="white" class="mx-0">
+                    <v-icon dark color="white" size="20">
                         mdi-close-box-outline
                     </v-icon>
                     Cancelar
                 </v-btn>
-                <v-btn :disabled="step === 1" @click="step--" v-if="step != 1" color="blue-grey" class="white--text">
-                    <v-icon left dark color="white" class="mx-0">
+                <v-btn :disabled="step === 1" @click="step--" v-if="step != 1" color="warning" class="white--text">
+                    <v-icon dark color="white" size="20">
                         mdi-arrow-left-bold-box-outline
                     </v-icon>
                     Atrás
@@ -300,8 +264,8 @@
                 <v-spacer></v-spacer>
                 <v-btn :disabled="step === 3 || form.busy" color="primary" :loading="form.busy" depressed
                     @click="siguiente">
-                    <v-icon left dark color="white" class="mx-0">
-                        {{ textoBotonSiguiente === 'Siguiente' ? 'mdi-arrow-right-bold-box-outline' : 'mdi-content-save'
+                    <v-icon size="20" dark color="white">
+                        {{ textoBotonSiguiente === 'Siguiente' ? 'mdi-arrow-right-bold-box-outline' : ''
                         }}
                     </v-icon>
                     {{ textoBotonSiguiente }}
@@ -331,8 +295,8 @@ export default {
         dialogoBusquedaOrdenesPrevias: false,
         api: "/lab/orden",
         step: 1,
-        tab: "1",
-        currentTitle: "Orden de Laboratorio",
+        tab: 0,
+        currentTitle: "ORDEN DE LABORATORIO",
         newForm: {
             paciente: null,
             cuenta: null,
@@ -417,7 +381,7 @@ export default {
             // serviciosRaw: "GET_SERVICIOS",
         }),
         isExterno() {
-            this.form.EsExterno = this.tab == "0";
+            this.form.EsExterno = this.tab == 0;
             return true;
             return this.form.EsExterno;
         },
@@ -425,7 +389,7 @@ export default {
             if (this.step != 2) {
                 return "Siguiente";
             } else {
-                return "Guardar orden";
+                return "Guardar";
             }
         },
         servicios() {
@@ -607,6 +571,7 @@ export default {
                     this.form.TipoReferencia = "N° Orden";
                     this.form.CodigoReferencia = ordenId;
                     this.handlerAtencion(data);
+                    this.form.IdMedicoTratante = data.orden.idMedicoReceta;
                 }
             } catch (error) {
                 this.$store.dispatch("SHOW_ERROR", error);
@@ -686,4 +651,13 @@ export default {
 };
 </script>
 
-<style></style>
+<style scoped>
+    .custom-checkbox >>> .v-label {
+        margin: 0px !important;
+    }
+
+    .custom-checkbox{
+        margin: 0px !important;
+    }
+
+</style>

@@ -56,6 +56,9 @@ class SelectController extends Controller
     public function procedimientos(Request $request)
     {
         $IdPuntoCarga = $request->IdPuntoCarga;
+        $IdTipoFinanciamiento = $request->IdTipoFinanciamiento;
+        $servicioCE = $request->IdServicioIngreso;
+        $servicioEmer = $request->IdServicio;
         if ($request->findId) {
             $data = CatalogoServicio::find($request->findId);
             return new ProcedimientosResource($data);
@@ -71,7 +74,7 @@ class SelectController extends Controller
             $IdPuntoCarga = $puntoCarga->IdPuntoCarga;
         }
 
-        // dd($IdPuntoCarga);
+        // dd($servicioCE, $servicioEmer);
 
         // 99214
 
@@ -80,15 +83,19 @@ class SelectController extends Controller
             ->whereHas('Puntos', function ($q) use ($IdPuntoCarga) {
                 return $q->where('IdPuntoCarga', $IdPuntoCarga);
             })
-            ->whereHas('Precios', function ($q) use ($request) {
-                return $q->where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento)
-                    ->where(function ($q) {
-                        return $q->where('PrecioUnitario', '>', 0)
+            ->whereHas('precios', function ($q) use ($request) {
+                $q->where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento)
+                ->where(function ($subQ) {
+                    $subQ->where('PrecioUnitario', '>', 0)
                             ->orWhere('SeUsaSinPrecio', 1);
-                    });
+                });
             })
-            ->with(['Precios' => function ($q) use ($request) {
-                return $q->where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento);
+            ->with(['precios' => function ($q) use ($request) {
+                $q->where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento)
+                ->where(function ($subQ) {
+                    $subQ->where('PrecioUnitario', '>', 0)
+                            ->orWhere('SeUsaSinPrecio', 1);
+                });
             }])
             ->where(function ($q) use ($request) {
                 return $q->where('Nombre', 'like', "%{$request->search}%")

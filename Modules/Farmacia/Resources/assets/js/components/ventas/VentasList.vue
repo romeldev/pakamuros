@@ -95,10 +95,11 @@
                 <template #actions="{ item }">
                     <CDataActionsDial @click="$emit('click:crud', $event, item)" :hiddeEdit="!item.CanEdit"
                         :hiddeDelete="!item.CanDelete" :permissions="permissions">
-                        <template #body.prepend>
-                            <v-btn fab x-small color="success" title="TICKET" @click="ticket(item)">
-                                <v-icon>mdi-file-document </v-icon>
-                            </v-btn>
+                        <template #body.append>
+                            <v-list-item title="Ticket" @click="ticket(item)">
+                                <v-icon small left class="warning--text">mdi-invoice-text-outline</v-icon>
+                                <v-list-item-title class="warning--text">Ticket</v-list-item-title>
+                            </v-list-item>
                         </template>
                     </CDataActionsDial>
                 </template>
@@ -114,7 +115,7 @@ import moment from 'moment';
 import { mapState, mapActions } from "vuex";
 export default {
     data: () => ({
-        title: "FARMACIA-VENTAS",
+        title: "FARMACIA - VENTAS",
         icon: "gif-jeringuilla",
         permissions: "Ventas",
         form: new Form({

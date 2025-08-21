@@ -79,6 +79,7 @@ class Servicio extends ModelSIGH {
         'VigenciaReceta',
         'EsProcedimiento',
         'GeneraCitaRefcon',
+        'EsTerapia'
     ];
 
     protected $casts = [
@@ -104,6 +105,7 @@ class Servicio extends ModelSIGH {
         'VigenciaReceta' => 'integer',
         'EsProcedimiento' => 'boolean',
         'GeneraCitaRefcon' => 'boolean',
+        'EsTerapia' => 'boolean'
     ];
 
     public static function serviciosQueSonPuntosCarga($IdTipoServicio)

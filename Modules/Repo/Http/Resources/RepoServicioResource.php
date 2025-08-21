@@ -23,6 +23,7 @@ class RepoServicioResource extends JsonResource
             'Triaje' => $this->Triaje,
             'EsTriaje' => $this->EsTriaje,
             'TopicoAmbulatorio' => $this->TopicoAmbulatorio,
+            'EsTerapia' => $this->EsTerapia,
             'EsObservacionEmergencia' => $this->EsObservacionEmergencia,
             'FuaCodigoPrestacion' => $this->CodigoPrestacional? $this->CodigoPrestacional->FuaCodigoPrestacion: null,
             'EsObservacionEmergencia' => $this->EsObservacionEmergencia,
@@ -33,6 +34,10 @@ class RepoServicioResource extends JsonResource
             'GeneraFuaEnCita' => $this->GeneraFuaEnCita,
             'IdDepartamento' => $this->Especialidad? $this->Especialidad->IdDepartamento: null,
             'EsImagenologia' => $this->EsImagenologia,
+
+            'TieneCamas' => $this->camasDisp()->exists(), // Nueva propiedad
+            'TotalCamas' => $this->camasDisp()->count(),  // Total de camas
+            'CamasDisponibles' => $this->camasDisp()->where('IdEstadoCama', '1')->count(),
         ];
     }
 }

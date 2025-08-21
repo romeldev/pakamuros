@@ -160,6 +160,7 @@ class ResultadosController extends Controller
         $filteredData = $fullData->map(function ($item) {
             return [
                 'IdInforme' => $item->IdInforme,
+                'EsPositivo' => $item->EsPositivo,
                 'FechaFinaliza' => optional($item->updated_at)->format('Y/m/d'),
                 'Correlativo' => $item->solicitudes->Correlativo,
                 'Paciente' => $item->solicitudes->atencionAnato->paciente->ApellidosNombres ?? null,

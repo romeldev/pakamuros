@@ -29,7 +29,7 @@
                 singleExpand>
                 <template #expandedItem="{ item, headers }">
                     <td :colspan="headers.length" class="px-0">
-                        <div class="text-wrap" style="width: 95vw">
+                        <div class="text-wrap scrollable-content">
                             {{ item.respuesta }}
                         </div>
                     </td>
@@ -119,3 +119,12 @@ export default {
     },
 };
 </script>
+<style scoped>
+.scrollable-content {
+    width: 100vw;
+    max-height: 25vw;       /* Altura máxima */
+    overflow-y: auto;       /* Scroll vertical */
+    word-wrap: break-word;  /* Asegura que el texto no desborde horizontalmente */
+    /* padding: 8px;           Espacio interno opcional */
+}
+</style>

@@ -1,94 +1,93 @@
 <template>
     <v-dialog
         v-model="dialog"
-        scrollable width="900"
+        scrollable width="950"
         persistent
         :fullscreen="$vuetify.breakpoint.smAndDown"
     >
-        <v-card outlined>
+        <v-card>
             <v-card-title>
-                <v-row>
-                    <v-col cols="12" class="d-flex">
                         <v-icon left>{{icon}}</v-icon>
-                        <span class="mt-1">{{ title }}</span>
+                        <span>{{ title }}</span>
 
 
-                        <div style="width: 330px;">
+                        <div style="width: 250px;">
                             <v-text-field dense outlined rounded
-                                class="ml-5"
-                                placeholder="Buscar por cuenta | Historia Clínica "
+                                class="ml-3"
+                                label="N° Cuenta | Historia Clínica"
                                 v-model="form.BuscarTexto"
-                                hide-details="auto"
-                                autofocus
+                                hide-details="auto" maxlength="8"
+                                append-icon="mdi-magnify"
                                 @keyup.enter="getData()"
+                                @click:append="getData()"
                             ></v-text-field>
                         </div>
 
                         <v-spacer></v-spacer>
-                        <v-btn icon @click="close()" tabindex="-1">
+                        <v-btn dark fab x-small color="error" @click="close()" tabindex="-1">
                             <v-icon>mdi-close</v-icon>
                         </v-btn>
-                    </v-col>
-                </v-row>
-                
             </v-card-title>
+            <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text class="pt-3">
-                <v-row>
+                <v-row dense>
                     <v-col cols="12" class="d-flex align-center justify-center">
-                        <div class="px-2" style="background-color: #f9efe1;">
-                            <span class="mt-2 pr-2"><strong>Fecha:</strong> {{ $moment(this.item?.Fecha).format('DD/MM/YYYY') }}</span>
-                            <span class="mt-2 pr-2"><strong>Hora Inicio:</strong>  {{this.item?.HoraInicio}}</span>
-                            <span class="mt-2"><strong>Hora Fin:</strong>  {{this.item?.HoraFin}}</span>
-                        </div>
+                        <v-alert dense text type="warning" class="mb-0">
+                            <span><strong>Fecha:</strong> {{ $moment(this.item?.Fecha).format('DD/MM/YYYY') }}</span>
+                            <span><strong>Hora Inicio:</strong>  {{this.item?.HoraInicio}}</span>
+                            <span><strong>Hora Fin:</strong>  {{this.item?.HoraFin}}</span>
+                        </v-alert>
                         
                     </v-col>
+                    <v-col cols="12" sm="12" md="12" class="mb-2">
+                        <v-data-table
+                            :headers="headers"
+                            :items="items"
+                            :loading="loading"
+                            disable-sort
+                            disable-filtering
+                            disable-pagination
+                            hide-default-footer
+                            class="elevation-2 rounded"
+                        >
+                            <template v-slot:[`item.actions`]="{ item }" >
+                                <v-btn v-if="mostrarMensaje(item) == ''" :loading="saveLoading" @click="onSelect(item)" icon small title="Reprogramar Cita">
+                                    <v-icon>mdi-cursor-pointer</v-icon>
+                                </v-btn>
+                                <v-tooltip v-if="mostrarMensaje(item) != '' " top >
+                                        <template v-slot:activator="{ on, attrs }">
+                                            <v-btn icon small v-bind="attrs" v-on="on">
+                                            <v-icon color="warning">mdi-alert </v-icon>
+                                            </v-btn>
+                                        </template>
+                                        <span>{{mostrarMensaje(item)}}</span>
+                                </v-tooltip>
+                            </template>
+                            <template v-slot:[`item.FechaNacimiento`]="{ item }" >
+                                {{  item.FechaNacimiento? $moment(item.FechaNacimiento).format('DD/MM/YYYY'): null }}
+                            </template>
+                        </v-data-table>
+                    </v-col>
+                    <v-col cols="12" sm="2" md="2">
+                            <v-select dense outlined
+                                v-model="itemsPerPage"
+                                :items="[10, 25, 50, 100]"
+                                label="Ítems por página"
+                                hide-details="auto"
+                                @change="getData()"
+                            ></v-select>
+                        </v-col>
+                        <v-col cols="12" sm="10" md="10">
+                            <v-pagination
+                                v-model="page"
+                                :length="pageCount"
+                                total-visible="5"
+                                @input="getData(false)"
+                            ></v-pagination>
+                        </v-col>
                 </v-row>
-                <v-data-table
-                    :headers="headers"
-                    :items="items"
-                    :loading="loading"
-                    disable-sort
-                    disable-filtering
-                    disable-pagination
-                    hide-default-footer
-                    mobile-breakpoint="0"
-                >
-                    <template v-slot:[`item.actions`]="{ item }" >
-                        <v-btn v-if="mostrarMensaje(item) == ''" :loading="saveLoading"  @click="onSelect(item)" icon small title="Reprogramar Cita">
-                            <v-icon>mdi-cursor-pointer</v-icon>
-                        </v-btn>
-                        <v-tooltip v-if="mostrarMensaje(item) != '' " top >
-                                  <template v-slot:activator="{ on, attrs }">
-                                    <v-btn icon v-bind="attrs" v-on="on" style="margin-left:-10px">
-                                      <v-icon>mdi-alert </v-icon>
-                                    </v-btn>
-                                  </template>
-                                  <span>{{mostrarMensaje(item)}}</span>
-                        </v-tooltip>
-                    </template>
-                    <template v-slot:[`item.FechaNacimiento`]="{ item }" >
-                        {{  item.FechaNacimiento? $moment(item.FechaNacimiento).format('DD/MM/YYYY'): null }}
-                    </template>
-                </v-data-table>
 
             </v-card-text>
-            <v-card-actions>
-                <div style="width: 120px;">
-                    <v-select dense outlined
-                        v-model="itemsPerPage"
-                        :items="[10, 25, 50, 100]"
-                        label="Item por pagina"
-                        hide-details="auto"
-                        @change="getData()"
-                    ></v-select>
-                </div>
-                <v-pagination class="mx-auto"
-                    v-model="page"
-                    :length="pageCount"
-                    total-visible="7"
-                    @input="getData(false)"
-                ></v-pagination>
-            </v-card-actions>
         </v-card>
     </v-dialog>
 </template>
@@ -118,14 +117,14 @@ export default {
 
             headers: [
                 { text: '', value: 'actions', width: '50px', align: 'center' },
-                { text: 'N° Historia', value: 'NroHistoria' },
-                { text: 'N° Cuenta', value: 'IdCuenta' },
+                { text: 'N° Historia', value: 'NroHistoria', align: 'center' },
+                { text: 'N° Cuenta', value: 'IdCuenta', align: 'center' },
                 //{ text: 'Especialidad', value: 'Especialidad' },
-                { text: 'Servicio', value: 'ServicioNombre' },
+                { text: 'Consultorio', value: 'ServicioNombre', align: 'center' },
                 { text: 'Paciente', value: 'ApellidosNombres' },
-                { text: 'Fecha', value: 'Fecha' },
-                { text: 'Hora Inicio', value: 'HoraInicio' },
-                { text: 'Hora Fin', value: 'HoraFin' },
+                { text: 'Fecha Cita', value: 'Fecha', align: 'center' },
+                { text: 'Hora Inicio', value: 'HoraInicio', align: 'center' },
+                { text: 'Hora Fin', value: 'HoraFin', align: 'center' },
             ],
 
             programacion: null,

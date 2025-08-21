@@ -54,7 +54,17 @@
                         <v-icon :color="item.Resultado.length <= 50 ? 'success' : 'danger'">mdi-check</v-icon>                        
                     </template>
                 </template>  
+                <template v-slot:[`item.HisLab`]="{ item }" >
+                    {{ (item.HisLab.Codigo == LAB_NUMERIC && item.HisLab.Estado == '1')  ? item.LabNumeric : item.HisLab.Valor}}
+                </template>
 
+                <template v-slot:[`item.HisLab2`]="{ item }" >
+                    {{ (item.HisLab2.Codigo == LAB_NUMERIC && item.HisLab2.Estado == '1')  ? item.Lab2Numeric : item.HisLab2.Valor}}
+                </template>
+
+                <template v-slot:[`item.HisLab3`]="{ item }" >
+                    {{ (item.HisLab3.Codigo == LAB_NUMERIC && item.HisLab3.Estado == '1')  ? item.Lab3Numeric : item.HisLab3.Valor}}
+                </template>
                 <template v-slot:[`item.actions`]="{ item }" >
                     <!-- Menu -->
                     <v-menu offset-y >
@@ -108,6 +118,7 @@ export default {
             icon: 'mdi-hammer-screwdriver',
             title: 'PROCEDIMIENTOS',
             loading: false,
+            LAB_NUMERIC: 999999,
             apiResource: '/topico/procedimiento-topico',
             apiSincroniza:'/topico/atenciones',
             form: new Form({
@@ -117,6 +128,9 @@ export default {
                 { text: "Código", value: "CodigoProducto", align: "center" },
                 { text: "Descripción", value: "NombreProducto" },                             
                 { text: "Diagnóstico", value: "CodigoDx", align: "center" },
+                { text: 'Lab 1', value: 'HisLab', width: 80, align: 'center' },
+                { text: 'Lab 2', value: 'HisLab2', width: 80, align: 'center' },
+                { text: 'Lab 3', value: 'HisLab3', width: 80, align: 'center' },
                 { text: "Resultado", value: "Resultado", align: "center" },
                 { text: "Ejecutado", value: "CantidadEjecutada", align: "center" },
                 { text: "Acciones", value: "actions", width: 100, align: "center" },

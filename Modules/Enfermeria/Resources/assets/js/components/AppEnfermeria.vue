@@ -7,7 +7,8 @@
                 <template v-if="$vuetify.breakpoint.xsOnly">
                     <v-col cols="12">
                         <div class="d-flex align-center">
-                            <v-btn icon small class="mr-2" dark title="Volver a ATENCIONES" @click="$router.push('/spa/enfermeria/atenciones')">
+                            <v-btn icon small class="mr-2" dark title="Volver a ATENCIONES"
+                                @click="$router.push('/spa/enfermeria/atenciones')">
                                 <v-icon>mdi-arrow-left-bold</v-icon>
                             </v-btn>
                             <v-chip small label color="white" class="font-weight-bold">
@@ -15,48 +16,77 @@
                             </v-chip>
                         </div>
                     </v-col>
+                    <v-col cols="12">
+                        <v-chip v-if="estancia?.Cama?.Codigo" small class="ml-2"
+                            :color="estancia.Cama.Estado?.Color || 'orange'" dark>
+                            <v-icon left>mdi-bed</v-icon>
+                            <b>{{ estancia.Cama.Codigo.trim() }}</b>
+                        </v-chip>
+                    </v-col>
                     <v-col cols="12" class="d-flex justify-center align-center">
                         <menu-buttons :menus="menus" @goAtencionMed="goAtencionMed" />
                     </v-col>
                     <v-col cols="12">
                         <paciente-info :paciente="paciente" :descripcion="descripcionPaciente" />
                     </v-col>
+
+
+
                 </template>
 
                 <template v-else-if="$vuetify.breakpoint.smOnly">
                     <v-col cols="12" class="d-flex align-center">
-                        <v-btn icon small class="mr-2" dark title="Volver a ATENCIONES" @click="$router.push('/spa/enfermeria/atenciones')">
+                        <v-btn icon small class="mr-2" dark title="Volver a ATENCIONES"
+                            @click="$router.push('/spa/enfermeria/atenciones')">
                             <v-icon>mdi-arrow-left-bold</v-icon>
                         </v-btn>
                         <v-chip small label color="white" class="font-weight-bold mr-2">
                             <v-icon left>mdi-cash</v-icon>{{ atencion.IdCuenta }}
                         </v-chip>
                         <v-spacer></v-spacer>
+                        <v-col cols="12">
+                            <v-chip v-if="estancia?.Cama?.Codigo" small class="ml-2"
+                                :color="estancia.Cama.Estado?.Color || 'orange'" dark>
+                                <v-icon left>mdi-bed</v-icon>
+                                <b>{{ estancia.Cama.Codigo.trim() }}</b>
+                            </v-chip>
+                        </v-col>
                         <menu-buttons :menus="menus" @goAtencionMed="goAtencionMed" />
                     </v-col>
                     <v-col cols="12">
                         <paciente-info :paciente="paciente" :descripcion="descripcionPaciente" />
                     </v-col>
+
                 </template>
 
                 <template v-else-if="$vuetify.breakpoint.mdAndUp">
                     <v-col cols="12" class="d-flex align-center">
-                        <v-btn icon small class="mr-2" dark title="Volver a ATENCIONES" @click="$router.push('/spa/enfermeria/atenciones')">
+                        <v-btn icon small class="mr-2" dark title="Volver a ATENCIONES"
+                            @click="$router.push('/spa/enfermeria/atenciones')">
                             <v-icon>mdi-arrow-left-bold</v-icon>
                         </v-btn>
                         <v-chip small label color="white" class="font-weight-bold mr-2">
                             <v-icon left>mdi-cash</v-icon>{{ atencion.IdCuenta }}
                         </v-chip>
+
                         <paciente-info :paciente="paciente" :descripcion="descripcionPaciente" />
-                        <v-spacer/>
+                        <v-chip v-if="estancia?.Cama?.Codigo" small class="ml-2"
+                            :color="estancia.Cama.Estado?.Color || 'orange'" dark>
+                            <v-icon left>mdi-bed</v-icon>
+                            <b>{{ estancia.Cama.Codigo.trim() }}</b>
+                        </v-chip>
+                        <v-spacer />
                         <menu-buttons :menus="menus" @goAtencionMed="goAtencionMed" />
+
+
+
                     </v-col>
                 </template>
             </v-row>
         </v-card-subtitle>
 
         <v-card-text style="overflow-y: auto; height: calc(100% - 24px);">
-            <router-view class="pt-3"/>
+            <router-view class="pt-3" />
         </v-card-text>
     </v-card>
 </template>
@@ -110,7 +140,7 @@ export default {
                         <template v-slot:activator="{ on, attrs }">
                             <v-btn icon v-bind="attrs" v-on="on" @click="$emit('goAtencionMed')">
                                 <v-avatar size="32">
-                                    <img src="/img/icon/doctor.png">
+                                    <img src="/img/icon/medico.png">
                                 </v-avatar>
                             </v-btn>
                         </template>
@@ -122,7 +152,7 @@ export default {
         'paciente-info': {
             props: ['paciente', 'descripcion'],
             template: `
-                <span class="font-weight-bold d-flex align-center">
+                <span class="d-flex align-center">
                     <v-avatar color="white" size="28" title="Masculino" v-if="paciente.IdTipoSexo==1">
                         <v-icon dark color="blue">mdi-face-man</v-icon>
                     </v-avatar>
@@ -136,9 +166,12 @@ export default {
     },
 
     watch: {
-        group () {
+        group() {
             this.drawer = false
         },
+    },
+    mounted() {
+        console.log("🛏️ Estancia actual:", this.estancia);
     },
 
     computed: {
@@ -156,17 +189,17 @@ export default {
             if (this.paciente.ApellidosNombres) descripcion += this.paciente.ApellidosNombres;
             if (this.paciente.FechaNacimiento) descripcion += ` (${this.paciente.edadEscalaTexto} - ${this.atencion.TipoFinanciamiento}) `;
 
-            if(this.estancia.Secuencia>=0) descripcion += `(${this.estancia.Servicio})`
+            if (this.estancia.Secuencia >= 0) descripcion += `(${this.estancia.Servicio})`
 
             return descripcion
         },
 
         _sizeBarMain() {
-            return this.$vuetify.breakpoint.smAndDown? 56: 64
+            return this.$vuetify.breakpoint.smAndDown ? 56 : 64
         },
 
         _sizeBarEnf() {
-            return this.$vuetify.breakpoint.smAndDown? 56: 64
+            return this.$vuetify.breakpoint.smAndDown ? 56 : 64
         },
 
         _heightCard() {
@@ -176,8 +209,8 @@ export default {
 
     methods: {
         goAtencionMed() {
-            if(this.estancia?.Recibido) window.open(`/spa/emergencia/atencion/${this.atencion.IdAtencion}`, '_blank')
-            else this.$toast('info','El Paciente todavía no ha sido recibido en el servicio')
+            if (this.estancia?.Recibido) window.open(`/spa/emergencia/atencion/${this.atencion.IdAtencion}`, '_blank')
+            else this.$toast('info', 'El Paciente todavía no ha sido recibido en el servicio')
         },
     },
 }
