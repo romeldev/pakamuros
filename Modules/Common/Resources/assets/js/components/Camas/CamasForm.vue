@@ -135,17 +135,17 @@
                             :readonly="readonly"
                         ></v-autocomplete>
                     </v-col>
-                    <!-- <v-col cols="12" sm="6">
+                    <v-col cols="12" sm="6">
                         <v-checkbox
                             v-model="form.EsVirtual"
-                            label="¿Es Cama Virtual?"
+                            label="¿Es Adicional?"
                             dense hide-details
                             class="custom-checkbox"
                             :readonly="readonly"
                             :error="form.errors.has('EsVirtual')"
                             :error-messages="form.errors.get('EsVirtual')" 
                         ></v-checkbox>
-                    </v-col> -->
+                    </v-col>
                     <v-col cols="12" sm="6">
                         <v-checkbox
                             v-model="form.EsAislado"

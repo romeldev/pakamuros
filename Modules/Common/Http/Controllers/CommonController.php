@@ -1225,6 +1225,7 @@ class CommonController extends Controller
         $counts = DB::connection('sigh')->table('Camas')
             ->select('IdServicioPropietario as IdServicio', 'IdEstadoCama', DB::raw('COUNT(*) as total'))
             ->whereIn('IdServicioPropietario', $serviceIds)
+            ->whereIn('IdEstadoCama', [1, 3]) // <-- filtros aquí
             ->groupBy('IdServicioPropietario', 'IdEstadoCama')
             ->get();
         // Convertir a mapa: serviceId => [estadoId => count, total => x]
@@ -1233,18 +1234,22 @@ class CommonController extends Controller
             $sid = $r->IdServicio;
             $estado = $r->IdEstadoCama;
             $map[$sid]['by_estado'][$estado] = $r->total;
-            $map[$sid]['total'] = ($map[$sid]['total'] ?? 0) + $r->total;
+            // $map[$sid]['total'] = ($map[$sid]['total'] ?? 0) + $r->total;
         }
         $data['servicios'] = $servicios->map(function($item) use ($map) {
                 $sid = $item->IdServicio;
                 $byEstado = $map[$sid]['by_estado'] ?? [];
+
+                $disponibles = (int) ($byEstado[1] ?? 0);
+                $ocupadas    = (int) ($byEstado[3] ?? 0);
+                $total       = $disponibles + $ocupadas; // total = suma de 1 + 3
             return [
                 'IdServicio' => $item->IdServicio,
                 'Nombre' => $item->Nombre,
                 'IdTipoServicio' => $item->IdTipoServicio,
-                'TotalCamas' => (int) ($map[$sid]['total'] ?? 0),
-                'Disponibles' => (int) ($byEstado[1] ?? 0),
-                'Ocupadas'   => (int) ($byEstado[3] ?? 0),
+                'TotalCamas' => $total,
+                'Disponibles' => $disponibles,
+                'Ocupadas'   => $ocupadas,
             ];
         });
 

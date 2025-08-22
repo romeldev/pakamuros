@@ -16,7 +16,7 @@ export default {
 
         {
             icon: "mdi-file-document",
-            title: "Cortes de Camas",
+            title: "Corte de Camas",
             to: {
                 name: "cortecama",
             },

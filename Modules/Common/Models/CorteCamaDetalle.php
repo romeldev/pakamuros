@@ -20,6 +20,7 @@ class CorteCamaDetalle extends ModelSIGH
         'IdCorteCama',
         'IdCama',
         'EsAislado',
+        'EsVirtual',
         'ConOxigeno',
         'ConVentilador',
         'IdPaciente',

@@ -27,6 +27,7 @@ class TareaProgramadaController extends Controller
                 'Class' => $request->Class,
                 'DiaEjecucion' => $request->DiaEjecucion,
                 'TiempoEjecucion' => Carbon::parse($request->TiempoEjecucion)->format('H:i:s'),
+                'IdEmpleado' => $request->IdEmpleado,
             ]);
 
             return response()->json(TareaProgramadaResource::make($task));
@@ -47,6 +48,7 @@ class TareaProgramadaController extends Controller
                 'Class' => $request->Class,
                 'DiaEjecucion' => $request->DiaEjecucion,
                 'TiempoEjecucion' => Carbon::parse($request->TiempoEjecucion)->format('H:i:s'),
+                'IdEmpleado' => $request->IdEmpleado,
             ]);
 
             return response()->json(TareaProgramadaResource::make($tareaProgramada));

@@ -160,9 +160,9 @@ class SolicitadoController extends Controller
             ->leftJoin("SISJAEN.dbo.HisEstados as his_est", "his_at.IdEstado", "=", "his_est.Id")
             ->orderByRaw("c.Fecha,s.Nombre,c.HoraInicio");
             // Filtro para Tiene Egreso
-            if ($tieneEgreso == 1) {
+            if ($tieneEgreso == '1') {
                 $query->whereNotNull('at.FechaEgreso');
-            } elseif ($tieneEgreso == 0) {
+            } elseif ($tieneEgreso == '0') {
                 $query->whereNull('at.FechaEgreso');
             }
             // dd($date_btw, $date_start, $date_end);

@@ -236,6 +236,7 @@ class SearchController extends Controller
     public function diagnosticos(Request $request)
     {
         $data = Diagnostico::query()
+            ->where('EsActivo', true)
             ->when($request->search, function ($q, $value) {
                 $q->where('Descripcion', 'like', "%{$value}%")
                     ->orWhere('CodigoCIE10', 'like', "%{$value}%");

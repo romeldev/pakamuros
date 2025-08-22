@@ -45,7 +45,20 @@ class AppCommand extends Command
         foreach (TareaProgramada::where('TiempoEjecucion', $now->format('H:i') . ':00')->get() as $task) {
             if ($task->DiaEjecucion && $task->DiaEjecucion != $now->dayOfWeek) continue;
             try {
-                Artisan::call($task->Class);
+                // Preparar parámetros según el tipo de comando
+                $params = [];
+                
+                // Si es el comando de corte de camas, pasar el IdEmpleado
+                if (strpos($task->Class, 'GenerarCorteCamasCommand') !== false && $task->IdEmpleado) {
+                    $params = ['userId' => $task->IdEmpleado];
+                }
+                
+                // Ejecutar el comando con parámetros si los hay
+                if (!empty($params)) {
+                    Artisan::call($task->Class, $params);
+                } else {
+                    Artisan::call($task->Class);
+                }
 
                 $task->Output = Artisan::output();
                 $task->UltimaEjecucion = $now;

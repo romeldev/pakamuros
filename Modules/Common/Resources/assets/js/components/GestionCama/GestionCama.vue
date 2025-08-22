@@ -60,11 +60,11 @@
                                         {{ item.Nombre }}
                                     </div>
                                     <div class="d-flex align-center">
-                                        <v-chip small rounded class="ma-1" title="Libres" color="primary" v-if="item.Disponibles !== undefined">
-                                            {{ Number(item.Disponibles) }}
-                                        </v-chip>
-                                        <v-chip small rounded class="ma-1" title="Ocupadas" color="warning" text-color="white" v-if="item.Ocupadas !== undefined">
-                                            {{ Number(item.Ocupadas) }}
+                                        <v-chip small rounded class="ma-1" title="Libres" color="info" v-if="item.Disponibles !== undefined">
+                                            {{ Number(item.Disponibles) }} /
+                                        <!-- </v-chip>
+                                        <v-chip small rounded class="ma-1" title="TotalCamas" color="warning" text-color="white" v-if="item.TotalCamas !== undefined"> -->
+                                            {{ Number(item.TotalCamas) }}
                                         </v-chip>
                                     </div>
                                 </div>
@@ -74,11 +74,11 @@
                             <template v-slot:selection="{ item }">
                                 <div class="d-flex align-center">
                                     <span v-if="item && item.Nombre" class="mr-2">{{ item.Nombre }}</span>
-                                    <v-chip small rounded class="ma-0" color="primary" v-if="item && item.Disponibles !== undefined">
-                                        {{ Number(item.Disponibles) }}
-                                    </v-chip>
-                                    <v-chip small rounded class="ma-0 ml-1" color="warning" text-color="white" v-if="item && item.Ocupadas !== undefined">
-                                        {{ Number(item.Ocupadas) }}
+                                    <v-chip small rounded class="ma-0" color="info" v-if="item && item.Disponibles !== undefined">
+                                        {{ Number(item.Disponibles) }} /
+                                    <!-- </v-chip>
+                                    <v-chip small rounded class="ma-0 ml-1" color="warning" text-color="white" v-if="item && item.TotalCamas !== undefined"> -->
+                                        {{ Number(item.TotalCamas) }}
                                     </v-chip>
                                 </div>
                             </template>
@@ -134,7 +134,7 @@
                                         <v-row dense>
                                             <v-col cols="12" sm="6" md="4" v-for="(cama, j) in servicio.Camas" :key="j">
                                             <Cama 
-                                                :cama="cama"
+                                                :cama="cama" @estado-cambiado="actualizarEstadoCama"
                                                 @click:liberar="openDesocuparCama"
                                                 @click:recibir="openSeleccionarPaciente"
                                             />
@@ -351,7 +351,10 @@ export default {
 
             this.getData()
         },
-
+        actualizarEstadoCama(camaActualizada) {
+            this.getMeta()
+            this.getData()
+        },
         close() {
             this.stopSocket()
             this.dialog = false

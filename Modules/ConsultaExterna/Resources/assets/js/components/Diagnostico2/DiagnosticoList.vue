@@ -7,7 +7,7 @@
                 <v-btn small color="primary" class="ml-1"
                     icon
                     @click="clickCrud('create', null)"
-                    v-if="!readonly"
+              
                     title="Nuevo Diagnóstico"
                 >
                     <v-icon>mdi-plus</v-icon>

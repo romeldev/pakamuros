@@ -17,7 +17,7 @@
         <v-divider class="ma-0"></v-divider>
         <v-card-text>
             <v-row dense>
-                <v-col cols="10" md="4" sm="6">
+                <v-col cols="12" md="4" sm="5" lg="3">
                     <v-text-field dense outlined clearable
                         label="CIE10 | Descripción"
                         v-model="form.BuscarTexto"
@@ -25,7 +25,20 @@
                         @keyup.enter="getData()"
                     ></v-text-field>
                 </v-col>
-                <v-col cols="2" md="2" sm="2" class="text-left">
+                <v-col cols="10" sm="4" md="3" lg="2">
+                    <v-select dense outlined
+                        label="Estado"
+                        v-model="form.esActivo"
+                        :items="itemsEstados"
+                        item-text="text"
+                        item-value="value"
+                        hide-details="auto"
+                        :error="form.errors.has('esActivo')"
+                        :error-messages="form.errors.get('esActivo')"
+                        @change="getData()"
+                    ></v-select>
+                </v-col>
+                <v-col cols="auto" class="text-left">
                     <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
                 </v-col>
                 <v-col cols="12" class="mb-2">
@@ -44,7 +57,7 @@
                         </template>
                         <template v-slot:[`item.EsActivo`]="{ item }" >
                             <v-icon small color="success" v-if="item.EsActivo">mdi-check</v-icon>
-                            <v-icon small color="error" v-else>mdi-check</v-icon>
+                            <v-icon small color="error" v-else>mdi-cancel</v-icon>
                         </template>
 
                         <template v-slot:[`item.actions`]="{ item, index }" >
@@ -124,10 +137,14 @@ export default {
                 { text: 'Acciones', value: 'actions', width: 80, align: 'center' },
             ],
 
-
+            itemsEstados: [
+                { text: 'Todos', value: 'all' },
+                { text: 'Activos', value: '1' },
+                { text: 'Inactivos', value: '0' },
+            ],
             form: new Form({
                 Fecha: this.$moment().format('YYYY-MM-DD'),
-                BuscarPor: 'CodigoDescripcion',
+                esActivo: 'all',
                 BuscarTexto: null,
             }),
 
@@ -182,5 +199,9 @@ export default {
 </script>
 
 <style scoped>
+    .custom-checkbox >>> .v-label {
+        /* padding-bottom: 0 !important; */
 
+        margin-bottom: 0px !important;
+    }
 </style>

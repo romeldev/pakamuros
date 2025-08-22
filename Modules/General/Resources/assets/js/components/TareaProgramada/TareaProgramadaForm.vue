@@ -9,22 +9,25 @@
         <template v-slot:body>
             <v-row>
                 <v-col cols="12">
-                    <v-select dense hide-details="auto" label="Tarea Programada" v-model="form.Class" item-text="name"
-                        item-value="Class" :items="meta['commands']" :error-messages="form.errors.get('Class')" clearable
+                    <v-autocomplete dense hide-details="auto" label="Tarea Programada" v-model="form.Class" item-text="name"
+                        item-value="Class" :items="meta['commands']" :error-messages="form.errors.get('Class')"
                         :clearable="!readonly" :readonly="readonly" outlined>
-                    </v-select>
+                    </v-autocomplete>
                 </v-col>
                 <v-col cols="12" md="6">
-                    <v-select dense hide-details="auto" label="Dia Ejecución" v-model="form.DiaEjecucion" clearable
+                    <v-select dense hide-details="auto" label="Dia Ejecución" v-model="form.DiaEjecucion"
                         type="date" :items="meta['days']"  :error-messages="form.errors.get('DiaEjecucion')" :clearable="!readonly"
                         :readonly="readonly" outlined>
                     </v-select>
                 </v-col>
                 <v-col cols="12" md="6">
                     <v-text-field dense hide-details="auto" label="Hora Ejecución*" v-model="form.TiempoEjecucion"
-                        type="time" :error-messages="form.errors.get('TiempoEjecucion')" :clearable="!readonly" clearable
+                        type="time" :error-messages="form.errors.get('TiempoEjecucion')" :clearable="!readonly"
                         :readonly="readonly" outlined>
                     </v-text-field>
+                </v-col>
+                <v-col cols="12">
+                    <CBuscadorEmpleado @selected="selected" :value="form.IdEmpleado" :label="'Empleado'" />
                 </v-col>
                 <v-col cols="12">
                     <v-textarea dense hide-details="auto" label="Mensaje" v-model="form.Output" rows="3" clearable
@@ -53,6 +56,8 @@ export default {
             DiaEjecucion: null,
             TiempoEjecucion: null,
             Output: null,
+            IdEmpleado: null,
+            Empleado: null
         }),
     }),
     computed: {
@@ -110,6 +115,10 @@ export default {
             let { data } = await this.form.get(`${this.apiUrl}/${id}`);
             this.form.fill(data);
         },
+        selected(IdEmpleado){
+            this.form.IdEmpleado = IdEmpleado
+            console.log(IdEmpleado)
+        }
 
     },
 }

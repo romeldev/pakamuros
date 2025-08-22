@@ -30,10 +30,10 @@ class CorteCamaExcelExport implements FromView, WithStyles, WithEvents
     public function styles(Worksheet $sheet)
     {
         // Aplica filtros automáticos a los encabezados (C5:J5)
-        $sheet->setAutoFilter('C5:R5');
+        $sheet->setAutoFilter('C5:S5');
         $sheet->getRowDimension(5)->setRowHeight(30);
         // Estilo para los encabezados
-        $sheet->getStyle('A5:R5')->applyFromArray([
+        $sheet->getStyle('A5:S5')->applyFromArray([
             'font' => [
                 'bold' => true,
                 'color' => ['rgb' => '000000'],
@@ -73,10 +73,11 @@ class CorteCamaExcelExport implements FromView, WithStyles, WithEvents
         $sheet->getColumnDimension('N')->setWidth(15);
         $sheet->getColumnDimension('O')->setWidth(15);
         $sheet->getColumnDimension('P')->setWidth(15);
-        $sheet->getColumnDimension('Q')->setWidth(45);
-        $sheet->getColumnDimension('R')->setWidth(65);
+        $sheet->getColumnDimension('Q')->setWidth(15);
+        $sheet->getColumnDimension('R')->setWidth(45);
+        $sheet->getColumnDimension('S')->setWidth(65);
 
-        $sheet->getStyle('R6:R' . $sheet->getHighestRow())
+        $sheet->getStyle('S6:S' . $sheet->getHighestRow())
             ->getAlignment()
             ->setWrapText(true);
         foreach ($sheet->getRowDimensions() as $rowDimension) {
@@ -95,7 +96,7 @@ class CorteCamaExcelExport implements FromView, WithStyles, WithEvents
                 $worksheet = $event->sheet->getDelegate();
                 foreach ($worksheet->getRowIterator() as $row) {
                     foreach ($row->getCellIterator() as $cell) {
-                        if ($cell->getColumn() == 'R') { // Columna de diagnósticos
+                        if ($cell->getColumn() == 'S') { // Columna de diagnósticos
                             $cell->setValueExplicit(
                                 str_replace("<br>", "\n", $cell->getValue()),
                                 \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING

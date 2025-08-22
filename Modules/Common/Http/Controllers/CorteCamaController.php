@@ -105,7 +105,8 @@ class CorteCamaController extends Controller
                 'UsuarioCorte' => $corte->usuarioCorte->ApellidosNombres ?? 'N/A',
                 'Paciente' => $item->paciente->ApellidosNombres ?? null,
                 'Dx' => !empty($diagnosticosFormateados) ? implode("<br>", $diagnosticosFormateados) : 'N/A',
-                'Prestada' => $this->esCamaPrestada($item) ? 'SI' : 'NO'
+                'Prestada' => $this->esCamaPrestada($item) ? 'SI' : 'NO',
+                'EsAdicional' => $item->EsVirtual == 1 ? 'SI' : 'NO',
             ];
         });
     
@@ -114,10 +115,7 @@ class CorteCamaController extends Controller
             'total_camas' => $corte->detallesCorte->count(),
             'camas_disponibles' => $corte->detallesCorte->where('IdEstadoCama', 1)->count(),
             'camas_ocupadas' => $corte->detallesCorte->where('IdEstadoCama', 3)->count(),
-            'camas_reservadas' => $corte->detallesCorte->where('IdEstadoCama', 2)->count(),
-            'camas_limpieza' => $corte->detallesCorte->where('IdEstadoCama', 4)->count(),
-            'camas_reparacion' => $corte->detallesCorte->where('IdEstadoCama', 5)->count(),
-            'camas_no_disponible' => $corte->detallesCorte->where('IdEstadoCama', 6)->count(),
+            'camas_inoperativas' => $corte->detallesCorte->where('IdEstadoCama', 2)->count(),
             'fecha_corte' => $corte->FechaCorte->format('d/m/Y H:i'),
             'camas_prestadas' => $corte->detallesCorte->filter(function($item) {
             // Asegurarnos de que ambos valores existen y son comparables

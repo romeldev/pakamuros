@@ -16,10 +16,7 @@
             Total Camas: {{ $resumen['total_camas'] }} | 
             Disponibles: {{ $resumen['camas_disponibles'] }} | 
             Ocupadas: {{ $resumen['camas_ocupadas'] }} |
-            Reservadas: {{ $resumen['camas_reservadas'] }} | 
-            Necesita Limpieza: {{ $resumen['camas_limpieza'] }} | 
-            Necesita Reparación: {{ $resumen['camas_reparacion'] }} |
-            No Disponibles: {{ $resumen['camas_no_disponible'] }} |
+            Inoperativas: {{ $resumen['camas_inoperativas'] }} | 
             PRESTADAS: {{ $resumen['camas_prestadas'] }}
         </td>
     </tr>
@@ -39,6 +36,7 @@
         <th style="text-align: center; width: 35px; white-space: normal; word-wrap: break-word;">Departamento</th>
         <th style="text-align: center; width: 25px; white-space: normal; word-wrap: break-word;">Tipo Servicio</th>
         <th style="text-align: center; width: 15px; white-space: normal; word-wrap: break-word;">Prestada</th>
+        <th style="text-align: center; width: 15px; white-space: normal; word-wrap: break-word;">Es Adicional</th>
         <th style="text-align: center; width: 15px; white-space: normal; word-wrap: break-word;">Es Aislado</th>
         <th style="text-align: center; width: 15px; white-space: normal; word-wrap: break-word;">Con Oxígeno</th>
         <th style="text-align: center; width: 15px; white-space: normal; word-wrap: break-word;">Con Ventilador</th>
@@ -62,6 +60,7 @@
         <td style="text-align: center;">{{ $item['Departamento'] }}</td>
         <td style="text-align: center;">{{ $item['TipoServicio'] }}</td>
         <td style="text-align: center;">{{ $item['Prestada'] }}</td>
+        <td style="text-align: center;">{{ $item['EsAdicional'] }}</td>
         <td style="text-align: center;">{{ $item['EsAislado'] }}</td>
         <td style="text-align: center;">{{ $item['ConOxigeno'] }}</td>
         <td style="text-align: center;">{{ $item['ConVentilador'] }}</td>

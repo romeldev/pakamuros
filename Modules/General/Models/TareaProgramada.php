@@ -3,6 +3,7 @@
 namespace Modules\General\Models;
 
 use App\Models\ModelBase;
+use App\SIGH\Models\Common\Empleado;
 
 class TareaProgramada extends ModelBase {
 
@@ -24,11 +25,13 @@ class TareaProgramada extends ModelBase {
         'TiempoEjecucion',
         'Output',
         'UltimaEjecucion',
+        'IdEmpleado'
     ];
 
     protected $casts = [
         'DiaEjecucion' => 'integer',
         'UltimaEjecucion' => 'datetime',
+        'IdEmpleado' => 'integer',
     ];
 
     public function detalles() {
@@ -37,5 +40,9 @@ class TareaProgramada extends ModelBase {
 
     public function getDiaEjecucionTextoAttribute() {
         return self::DIAS[$this->DiaEjecucion] ?? null;
+    }
+    public function usuario()
+    {
+        return $this->belongsTo(Empleado::class, 'IdEmpleado');
     }
 }

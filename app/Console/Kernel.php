@@ -17,6 +17,7 @@ class Kernel extends ConsoleKernel
         \Modules\SISPRO\Console\UpdateMedicamentos::class,
         \Modules\SISPRO\Console\UpdateInsumos::class,
         \Modules\SISPRO\Console\TCPServer::class,
+        \App\Console\Commands\GenerarCorteCamasCommand::class,
     ];
 
     /**
@@ -29,7 +30,8 @@ class Kernel extends ConsoleKernel
     {
         // $schedule->command('inspire')->hourly();
         //    $schedule->call('App\Http\Controllers\Oxigeno\PrescripcionController@calcConsumoDiario')->cron('0 8 * * *');
-
+        // Ejecutar el verificador de tareas programadas cada minuto
+        $schedule->command('camas:generar-corte')->everyMinute();
         // $schedule->command('sis:consultar-paquetes')->everyMinute();
         $schedule->command('sis:consultar-paquetes')->everyTwoMinutes();
     }

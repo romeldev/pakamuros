@@ -25,6 +25,7 @@ class TareaProgramadaRequest extends FormRequest
             'Class' => 'required|string',
             'DiaEjecucion' => 'nullable|numeric',
             'TiempoEjecucion' => 'required|date_format:H:i',
+            'IdEmpleado' => 'required|integer',
         ];
     }
 }

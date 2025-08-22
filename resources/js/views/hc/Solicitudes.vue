@@ -56,17 +56,18 @@
                         <v-text-field hide-details dense outlined type="time" v-model="form.time_end" label="Hora fin"
                             @change="getData()" @keydown.enter="getData()" clearable></v-text-field>
                     </v-col>
-                    <v-col cols="auto mr-2">
-                        <v-checkbox dense outlined class="custom-checkbox"
-                            label="Tiene Egreso"
-                            :true-value="1"
-                            :false-value="0"
+                    <v-col cols="10" sm="6" md="3">
+                        <v-select dense outlined
+                            label="Estado"
                             v-model="form.TieneEgreso"
+                            :items="itemsEstados"
+                            item-text="text"
+                            item-value="value"
                             hide-details="auto"
-                            :error="form.errors.has('TieneEgreso')"
-                            :error-messages="form.errors.get('TieneEgreso')"
+                            :error="form.errors.has('esActivo')"
+                            :error-messages="form.errors.get('esActivo')"
                             @change="getData()"
-                        ></v-checkbox>
+                        ></v-select>
                     </v-col>
                     <!-- <v-spacer></v-spacer> -->
                 </template>
@@ -172,6 +173,11 @@ export default {
             { text: 'Apellidos y Nombres', value: 'ApellidosNombres' },
 
         ],
+        itemsEstados: [
+                { text: 'Todos', value: 'all' },
+                { text: 'Con Egreso', value: '1' },
+                { text: 'Sin Egreso', value: '0' },
+            ],
         form: new Form({
             date_start: Moment().format("YYYY-MM-DD"),
             date_end: Moment().format("YYYY-MM-DD"),
@@ -190,7 +196,7 @@ export default {
             IdServicio: null,
             BuscarTexto: null,
             BuscarPor: 'NroCuenta',
-            TieneEgreso: 1,
+            TieneEgreso: 'all',
             Valor: ''
            // BuscarPor: null,
         }),

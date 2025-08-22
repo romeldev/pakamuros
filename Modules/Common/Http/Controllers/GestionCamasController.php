@@ -219,11 +219,13 @@ class GestionCamasController extends Controller
     {
         DB::connection('sigh')->beginTransaction();
         try {
+            // Obtener el user_id de la request o usar auth()->id() como fallback
+            $userId = $request->user_id ?? auth()->id();
             $fecha = now();
 
             $corte = CorteCama::create([
                 'FechaCorte' => $fecha,
-                'IdUsuarioCorte' => auth()->id(),
+                'IdUsuarioCorte' => $userId,
             ]);
 
             $camas = DB::connection('sigh')->table('camas')->select([
@@ -234,6 +236,7 @@ class GestionCamasController extends Controller
                 'IdServicioPropietario',
                 'IdServicioUbicacionActual',
                 'EsAislado',
+                'EsVirtual',
                 'ConOxigeno',
                 'ConVentilador',
                 'EquipoMulti',
@@ -251,6 +254,7 @@ class GestionCamasController extends Controller
                     'IdPaciente' => $cama->IdPaciente,
                     'IdEstadoCama' => $cama->IdEstadoCama,
                     'EsAislado' => $cama->EsAislado,
+                    'EsVirtual' => $cama->EsVirtual,
                     'ConOxigeno' => $cama->ConOxigeno,
                     'ConVentilador' => $cama->ConVentilador,
                     'EquipoMulti' => $cama->EquipoMulti,
@@ -263,7 +267,7 @@ class GestionCamasController extends Controller
             }
 
             DB::connection('sigh')->commit();
-            return response()->json(['message' => 'Corte creado con éxito'], 201);
+            return response()->json(['message' => 'Corte creado con exito'], 201);
         } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();
             return response()->json(['error' => 'Error al crear el Corte', 'message' => $e->getMessage()], 500);
@@ -334,5 +338,69 @@ class GestionCamasController extends Controller
 
         // Convertir explícitamente a array
         return $diagnosticos->isNotEmpty() ? $diagnosticos->toArray() : null;
+    }
+
+    public function cambiarEstado(Request $request)
+    {
+        DB::connection('sigh')->beginTransaction();
+        try {
+            $cama = GestionCama::find($request->IdCama);
+            
+            if (!$cama) {
+                return response()->json(['error' => 'Cama no encontrada'], 404);
+            }
+
+            // Guardar estado anterior para auditoría
+            $estadoAnterior = $cama->toArray();
+            
+            // Aplicar cambios según la acción
+            switch ($request->Accion) {
+                case 'aislada':
+                    $cama->EsAislado = true;
+                    break;
+
+                case 'disponible':
+                    $cama->IdEstadoCama = 1;
+                    break;
+
+                case 'normal':
+                    $cama->EsAislado = false;
+                    break;
+                    
+                case 'inoperativa':
+                    $cama->IdEstadoCama = 2;
+                    break;
+                    
+                default:
+                    return response()->json(['error' => 'Acción no válida'], 400);
+            }
+
+            $cama->save();
+
+            // Registrar auditoría
+            Auditoria::Agregar(
+                auth()->id(),
+                Auditoria::MODIFICAR,
+                $cama->IdCama,
+                $cama->getTable(),
+                deviceName(),
+                $estadoAnterior, // Datos anteriores
+                $cama->toArray() // Datos nuevos
+            );
+
+            DB::connection('sigh')->commit();
+            
+            return response()->json([
+                'success' => true,
+                'message' => 'Estado de cama actualizado correctamente',
+                'data' => new GestionCamaResource($cama)
+            ]);
+            
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
+            return response()->json([
+                'error' => 'Error al cambiar el estado de la cama: ' . $e->getMessage()
+            ], 500);
+        }
     }
 }

@@ -26,12 +26,27 @@ export default {
         label: { type: String, default: '' },
         error: { type: Boolean },
         errorMessages: { type: String },
+        value: { type: [Number, String], default: null }
     },
-
+     watch: {
+        // Observar cambios en la prop value
+        value(newVal) {
+            this.empleadoId = newVal;
+            if (newVal) {
+                this.findById(newVal);
+            }
+        }
+    },
+    mounted() {
+        // Si hay un valor inicial, buscar el empleado
+        if (this.value) {
+            this.findById(this.value);
+        }
+    },
     data() {
         return {
             empleados: null,
-            empleadoId: null,
+            empleadoId: this.value,
             loading: false,
         }
     },
@@ -76,7 +91,9 @@ export default {
                     const {data} = await axios.get('/buscar/empleado',{params})
                     this.empleados = data
                     this.empleadoId = data[0].value
-
+                    if (data && data.length > 0) {
+                        this.empleadoId = data[0].value;
+                    }
             } catch (error) {
                     this.$toast("error", error.message);
             } finally {

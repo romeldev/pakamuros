@@ -11,6 +11,21 @@
                         </v-chip>
                     </v-col>
                     <v-spacer></v-spacer>
+                    <v-col cols="auto">
+                        <v-btn
+                            color="success" small
+                            :loading="loading"
+                            :disabled="loading"
+                            @click="generarCorte"
+                        >   <v-icon small left>mdi-content-cut</v-icon>
+                            Generar Corte
+                            <template v-slot:loader>
+                                <span class="custom-loader">
+                                    <v-icon light>mdi-cached</v-icon>
+                                </span>
+                            </template>
+                        </v-btn>
+                    </v-col>
                 </v-row>
             </legend>
             <v-row>
@@ -61,36 +76,26 @@
                         class="elevation-2 rounded"
                     >   
                         <template v-slot:[`item.camasDisponibles`]="{ item }" >
-                            <v-chip rounded color="success" dark small>
+                            <v-chip rounded color="primary" dark small>
                               {{ (item.camasDisponibles)}}
                             </v-chip>
                         </template>
                         <template v-slot:[`item.camasOcupadas`]="{ item }" >
-                            <v-chip rounded color="error" dark small>
+                            <v-chip rounded color="warning" dark small>
                               {{ (item.camasOcupadas)}}
                             </v-chip>
                         </template>
-                        <template v-slot:[`item.camasReservadas`]="{ item }" >
-                            <v-chip rounded color="warning" dark small>
-                              {{ (item.camasReservadas)}}
+                        <template v-slot:[`item.camasInoperativas`]="{ item }" >
+                            <v-chip rounded color="#D9D9D9" class="black--text" dark small>
+                              {{ (item.camasInoperativas)}}
                             </v-chip>
                         </template>
-                        <template v-slot:[`item.camasLimpieza`]="{ item }" >
-                            <v-chip rounded color="cyan" dark small>
-                              {{ (item.camasLimpieza)}}
+                        <template v-slot:[`item.camasAdicionales`]="{ item }" >
+                            <v-chip rounded color="#238265" dark small>
+                              {{ (item.camasAdicionales)}}
                             </v-chip>
                         </template>
-                        <template v-slot:[`item.camasReparacion`]="{ item }" >
-                            <v-chip rounded color="indigo" dark small>
-                              {{ (item.camasReparacion)}}
-                            </v-chip>
-                        </template>
-                        <template v-slot:[`item.camasNoDisponible`]="{ item }" >
-                            <v-chip rounded color="black" dark small>
-                              {{ (item.camasNoDisponible)}}
-                            </v-chip>
-                        </template>
-                        <template v-slot:[`item.actions`]="{ item, index }" >
+                        <template v-slot:[`item.actions`]="{ item }" >
                             <v-menu offset-y>
                                 <template v-slot:activator="{ on, attrs }">
                                     <v-btn icon small
@@ -160,10 +165,8 @@ export default {
                 { text: 'ID Corte', value: 'IdCorteCama', align: 'center', width: 100, },
                 { text: 'Camas Disponibles', value: 'camasDisponibles', align: 'center'},
                 { text: 'Camas Ocupadas', value: 'camasOcupadas', align: 'center'},
-                { text: 'Camas Reservadas', value: 'camasReservadas', align: 'center'},
-                { text: 'Camas Para Limpieza', value: 'camasLimpieza', align: 'center'},
-                { text: 'Camas Para Reparación', value: 'camasReparacion', align: 'center'},
-                { text: 'Camas No Disponibles', value: 'camasNoDisponible', align: 'center'},
+                { text: 'Camas Inoperativas', value: 'camasInoperativas', align: 'center'},
+                { text: 'Camas Adicionales', value: 'camasAdicionales', align: 'center'},
                 { text: 'Usuario Corte', value: 'UsuarioCorte'},
                 { text: 'Fecha de Corte', value: 'FechaCorte', align: 'center'},
                 { text: 'Acciones', value: 'actions', width: 100, align: 'center' },
@@ -183,6 +186,19 @@ export default {
     },
 
     methods: {
+        async generarCorte() {
+            this.loading = true;
+            try {
+                const response = await axios.post('/common/gestioncamas/generarCorte');
+                this.$toast('success', response.data.message || 'Corte generado con éxito');
+                this.getData()
+            } catch (error) {
+                const errorMessage = error.response?.data?.message || 'Error al generar el corte';
+                this.$toast.error(errorMessage);
+            } finally {
+                this.loading = false;
+            }
+        },
         clickCrud(action = 'create', item = null) {
             this.$emit('click:crud', { action, item })
         },

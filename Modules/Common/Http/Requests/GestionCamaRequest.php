@@ -32,9 +32,17 @@ class GestionCamaRequest extends FormRequest
             'IdCondicionOcupacion' => 'required|integer',
             'IdEstadoCama' => 'required|integer',
             'CodigoFisico' => 'required|string',
-            'EsVirtual' => 'nullable|boolean',
-            'Estado' => 'required|integer',
-            'EsAislado' => 'required|boolean',
+            'EsVirtual' => ['required', 'boolean'],
+            'EsAislado' => [
+                'required',
+                'boolean',
+                function ($attribute, $value, $fail) {
+                    if ($value && (bool) $this->input('EsVirtual')) {
+                        $fail('La Cama no puede ser Aislada y Adicional al mismo tiempo.');
+                    }
+                },
+            ],
+            'Estado' => 'required|boolean',
         ];
 
         return $rules;

@@ -31,6 +31,7 @@ class CamaController extends Controller
             'Atencion',
             'Atencion.UltimaEstancia',
         ])
+        ->where('Estado', '=', 1)
         ->when($request->IdTipoServicio, function($q, $value) {
             $q->whereHas('ServicioUbicacionActual', function($q) use ($value) {
             //$q->whereHas('ServicioPropietario', function($q) use ($value) {

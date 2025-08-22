@@ -24,12 +24,20 @@
                     </v-btn>
                 </template>
                 <v-list dense class="py-0">
-                    <!-- <v-list-item @click="a" v-if="cama.IdEstado==3">
-                        <v-list-item-title>Parámetros</v-list-item-title>
-                    </v-list-item>
-                    <v-list-item @click="a" v-if="cama.IdEstado!==3">
-                        <v-list-item-title>Editar</v-list-item-title>
-                    </v-list-item> -->
+                        <v-list dense class="py-0">
+                            <v-list-item @click="cambiarEstadoCama('aislada')" v-if="cama.IdEstado == 1 && cama.EsVirtual !== true && cama.EsAislado !== true">
+                                <v-list-item-title class="error--text">Es Aislada</v-list-item-title>
+                            </v-list-item>
+                            <v-list-item @click="cambiarEstadoCama('normal')" v-if="cama.EsAislado == true && cama.IdEstado == 1">
+                                <v-list-item-title class="primary--text">Normal</v-list-item-title>
+                            </v-list-item>
+                            <v-list-item @click="cambiarEstadoCama('disponible')" v-if="cama.IdEstado == 2">
+                                <v-list-item-title class="primary--text">Disponible</v-list-item-title>
+                            </v-list-item>
+                            <v-list-item @click="cambiarEstadoCama('inoperativa')" v-if="cama.IdEstado == 1">
+                                <v-list-item-title class="gray--text">Inoperativa</v-list-item-title>
+                            </v-list-item>
+                        </v-list>
                     <!-- 
                     <v-list-item @click="onLiberar()" v-if="cama.IdEstado===3">
                         <v-list-item-title>Liberar</v-list-item-title>
@@ -73,7 +81,7 @@
                         </span>
                     </div>
                 </v-col>
-                <v-col cols="6" class="d-flex align-center">
+                <v-col cols="4" class="d-flex align-center">
                     <v-btn small icon class="mr-2" title="Ir a la atención de enfermería" 
                         v-if="cama.Paciente.NumeroHistoria && cama.IdCuenta"
                         @click="goAtencionEnf(cama.IdAtencion)" >
@@ -89,7 +97,7 @@
                         </v-avatar>
                     </v-btn>
                 </v-col>
-                <v-col cols="6" class="d-flex justify-center align-center">
+                <v-col cols="8" class="d-flex justify-center align-center">
                     <div class="font-weight-bold text-center" :class="{ 'white--text': cama.EsAislado }" v-if="cama.IdCuenta">
                         <div>HC: {{ cama.Paciente.NumeroHistoria }}</div>
                         <div>CTA: {{ cama.IdCuenta }}</div>
@@ -137,6 +145,28 @@ export default {
             
            
         },
+        async cambiarEstadoCama(accion) {
+            try {
+                const params = {
+                    IdCama: this.cama.IdCama,
+                    Accion: accion
+                };
+
+                const { data } = await axios.post('/common/camas/cambiar-estado', params);
+                
+                // Emitir evento para actualizar la lista de camas
+                this.$emit('estado-cambiado', data.data);
+                
+                this.$toast('success', `Estado de cama actualizado a ${accion}`);
+            } catch (error) {
+                console.error('Error al cambiar estado de cama:', error);
+                if (error.response && error.response.data && error.response.data.errors) {
+                    this.$toast('error', 'Error al cambiar el estado de la cama');
+                } else {
+                    this.$toast('error', 'Error de conexión con el servidor');
+                }
+            }
+        }
     }
 }
 </script>

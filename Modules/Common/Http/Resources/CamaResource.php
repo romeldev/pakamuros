@@ -13,7 +13,33 @@ class CamaResource extends JsonResource
      * @return array
      */
     public function toArray($request)
-    {
+    {   
+        // dentro de toArray() o donde calcules el color
+        $default = '#9E9E9E'; // fallback por si no hay color en EstadoCama
+        $estadoColor = optional($this->EstadoCama)->Color ?? $default;
+
+        // normalizar valores
+        $isAislado = (bool) $this->EsAislado;
+        $isVirtual = (bool) $this->EsVirtual;
+        $idEstado = isset($this->IdEstado) ? (int) $this->IdEstado : null;
+
+        $color = $estadoColor; // valor por defecto
+
+        if ($isAislado) {
+            if ($idEstado !== 2) {
+                $color = $this->Color ?? '#d92121'; // usa color del registro o fallback
+            } else {
+                $color = $estadoColor; // caso EsAislado y estado == 2
+            }
+        } elseif ($isVirtual) {
+            if ($idEstado !== 2) {
+                $color = '#238265'; // color fijo para virtual + estado != 2
+            } else {
+                $color = $estadoColor; // EsVirtual y estado == 2
+            }
+        } else {
+            $color = $estadoColor; // demás casos
+        }
         return [
             'IdCama' => $this->IdCama,
             'Codigo' => trim($this->Codigo),
@@ -30,13 +56,12 @@ class CamaResource extends JsonResource
             'MonitorFetal' => $this->MonitorFetal,
             'BombaInfusion' => $this->BombaInfusion,
             'EsAislado' => $this->EsAislado,
+            'EsVirtual' => $this->EsVirtual,
             'IdCamasConOxigeno' => $this->IdCamasConOxigeno,
             'IdCamasConVentilador' => $this->IdCamasConVentilador,
 
             'Estado' => $this->EstadoCama->Descripcion,
-            'Color' => $this->EsAislado 
-            ? '#d92121' // Color ámbar para cama aislada
-            : optional($this->EstadoCama)->Color, // Color según estado normal
+            'Color' => $color,
             'Tipo' => $this->TipoCama->Descripcion,
 
             'IdPaciente' => $this->IdPaciente,

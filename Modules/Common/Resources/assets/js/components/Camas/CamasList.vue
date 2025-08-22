@@ -8,20 +8,7 @@
                 <v-icon>mdi-plus</v-icon>
             </v-btn>
             <v-spacer></v-spacer>
-                <v-btn class="mr-1"
-                    color="success" small
-                    :loading="loading"
-                    :disabled="loading"
-                    @click="generarCorte"
-                >   <v-icon small left>mdi-content-cut</v-icon>
-                    Generar Corte
-                    <template v-slot:loader>
-                        <span class="custom-loader">
-                            <v-icon light>mdi-cached</v-icon>
-                        </span>
-                    </template>
-                </v-btn>
-            <CamaHistorial @filtro="handleServiceFilter" ref="CamaHistorial"/>
+            <!-- <CamaHistorial @filtro="handleServiceFilter" ref="CamaHistorial"/> -->
         </v-card-title>
         <v-divider class="ma-0 mb-2"></v-divider>
         <v-card-text>
@@ -111,9 +98,13 @@
                         <template v-slot:[`item.EstadoCama`]="{ item }" >
                             <!-- <v-icon small v-if="item.Estado" color="success">mdi-check</v-icon>
                             <v-icon small v-else color="error">mdi-cancel</v-icon> -->
-                            <v-chip rounded :color="setColorEstado(item)" dark small>
+                            <v-chip rounded :color="item.Color" dark small>
                               {{ (item.EstadoCama)}}
                             </v-chip>
+                        </template>
+                        <template v-slot:[`item.Estado`]="{ item }">
+                            <v-icon color="green" v-if="item.Estado" size="20" title="Activa">mdi-check-bold</v-icon>
+                            <v-icon color="error" v-else size="20" title="Inactiva">mdi-cancel</v-icon>
                         </template>
                         <template v-slot:[`item.TipoCama`]="{ item }">
                         <v-tooltip top>
@@ -202,8 +193,9 @@ export default {
                 { text: 'Paciente', value: 'pacienteCama' },
                 { text: 'Tipo Cama', value: 'TipoCama', align: 'center' },
                 { text: 'Servicio Origen', value: 'ServProp' },
-                { text: 'Estado Cama', value: 'EstadoCama', align: 'center' },
+                { text: 'Disponibilidad', value: 'EstadoCama', align: 'center' },
                 { text: 'Servicio Actual', value: 'ServActual' },
+                { text: 'Estado', value: 'Estado', width: 60, align: 'center' },
                 { text: 'Acciones', value: 'actions', width: 100, align: 'center' },
             ],
             form: new Form({
@@ -213,6 +205,7 @@ export default {
                 IdEstadoCama: null,
                 IdTiposCama: null,
                 EsPrestamo: null,
+                Color: null
             }),
             items: [],
             meta: {
@@ -238,37 +231,25 @@ export default {
         clickCrud(action = 'create', item = null) {
           this.$emit('click:crud', { action, item })
         },
-        async generarCorte() {
-            this.loading = true;
+        async getData(resetPage = true) {
+            if (resetPage) this.page = 1
             try {
-                const response = await axios.post('/common/gestioncamas/generarCorte');
-                this.$toast('success', response.data.message || 'Corte generado con éxito');
+                this.loading = true
+                const params = {
+                ...this.form.data(),
+                itemsPerPage: this.itemsPerPage,
+                page: this.page,
+                }
+                const {data} = await axios.get(`${this.apiResource}`, {params})
+                        this.items = data.data
+                        this.pageCount = data.data.length==0? 0: data.meta.last_page
             } catch (error) {
-                const errorMessage = error.response?.data?.message || 'Error al generar el corte';
-                this.$toast.error(errorMessage);
+                this.$toast('error', error.message)
             } finally {
-                this.loading = false;
+                this.loading = false
             }
         },
-        async getData(resetPage = true) {
-          if (resetPage) this.page = 1
-          try {
-              this.loading = true
-              const params = {
-              ...this.form.data(),
-              itemsPerPage: this.itemsPerPage,
-              page: this.page,
-              }
-              const {data} = await axios.get(`${this.apiResource}`, {params})
-                      this.items = data.data
-                      this.pageCount = data.data.length==0? 0: data.meta.last_page
-          } catch (error) {
-              this.$toast('error', error.message)
-          } finally {
-              this.loading = false
-          }
-        },
-         async getMeta() {
+        async getMeta() {
             try {
                 this.loadingMeta = true
                 const params = {
@@ -287,42 +268,27 @@ export default {
             }
         },
         handleServiceFilter(serviceId) {
-      // Aplicar filtro a tu listado principal
-      this.filters.IdServicioPropietario = serviceId;
-      this.getData();
-    },
-      setColorEstado(item)
-        {
-            if(item.Estado) {
-                switch (item.IdEstadoCama)
-                {
-                    case 1: return 'green';
-                    case 2: return 'light-blue lighten-1';
-                    case 3: return 'red';
-                    case 4: return 'grey lighten-1';
-                    case 5: return 'grey lighten-1';
-                }
+            // Aplicar filtro a tu listado principal
+            this.filters.IdServicioPropietario = serviceId;
+            this.getData();
+        },
+        updateItem({ action, item }) {
+            if (action === 'create') {
+                this.items.unshift(item)
+            } else if (action === 'delete') {
+                const foundIndex = this.items.findIndex(x => x.IdCama === item.IdCama)
+                // if (foundIndex !== -1) {
+                this.items.splice(foundIndex, 1)
+                // }
+            } else if (action === 'edit') {
+                const foundIndex = this.items.findIndex(x => x.IdCama === item.IdCama);
+                // if (foundIndex !== -1) {
+                this.items.splice(foundIndex, 1, item);
             }
-            return '';
         },
 
-    updateItem({ action, item }) {
-      if (action === 'create') {
-        this.items.unshift(item)
-      } else if (action === 'delete') {
-        const foundIndex = this.items.findIndex(x => x.IdCama === item.IdCama)
-        // if (foundIndex !== -1) {
-          this.items.splice(foundIndex, 1)
-        // }
-      } else if (action === 'edit') {
-        const foundIndex = this.items.findIndex(x => x.IdCama === item.IdCama);
-        // if (foundIndex !== -1) {
-          this.items.splice(foundIndex, 1, item);
-      }
-    },
-
     } //revisado
-  };
+};
 </script>
 <style scoped>
     .custom-loader {

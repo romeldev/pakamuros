@@ -34,7 +34,7 @@ class GestionCamaResource extends JsonResource
             'pacienteCama' => $this->pacienteCamas->ApellidosNombres ?? null,
             'EsVirtual' => $this->EsVirtual,
             'EsAislado' => $this->EsAislado,
-
+            'Color' => $this->estado_cama->Color ?? null,
         ];
     }
 }

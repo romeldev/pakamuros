@@ -19,7 +19,12 @@ class DiagnosticoController extends Controller
                 $q->Where('CodigoCIE10', 'like', '%'.$request->BuscarTexto.'%')
                     ->orWhere('Descripcion', 'like', '%'.$request->BuscarTexto.'%');
             })
-
+            ->when($request->esActivo === '1', function ($q) {
+                $q->where('EsActivo', true); // Activos
+            })
+            ->when($request->esActivo === '0', function ($q) {
+                $q->where('EsActivo', false); // Inactivos
+            })
             ->orderBy('Descripcion')
             ->paginate($request->itemsPerPage?? 10);
 
