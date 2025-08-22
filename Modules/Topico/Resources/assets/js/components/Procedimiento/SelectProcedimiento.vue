@@ -20,7 +20,7 @@
 
         <template v-slot:item="data">
             <v-list-item-content>
-                <v-list-item-title>{{`${data.item.Codigo} - ${data.item.Nombre}`}}</v-list-item-title>
+                <v-list-item-title>{{ truncateText(`${data.item.Codigo} - ${data.item.Nombre}`, 150) }}</v-list-item-title>
             </v-list-item-content>
         </template>
 
@@ -82,7 +82,18 @@ export default {
                 this.$refs.autocomplete.focus()
             })
         },
-
+        truncateText(text, maxLength) {
+            if (!text) return '';
+            if (text.length <= maxLength) return text;
+            
+            // Truncar conservando palabras completas
+            const truncated = text.substr(0, maxLength);
+            const lastSpace = truncated.lastIndexOf(' ');
+            
+            return lastSpace > 0 
+                ? truncated.substr(0, lastSpace) + '...' 
+                : truncated + '...';
+        },
         async findAndSelect(id) {
             try {
                 this.items = []

@@ -21,12 +21,15 @@ class AtencionShowResource extends JsonResource
     public function toArray($request)
     {   
         // Obtener las sesiones a través de la relación completa
-        // Calcular progreso: suma de CantidadEjecutada del primer procedimiento
         $progreso = 0;
 
         if ($this->IdOrdenTerapia) {
+            // Convertir a formato ISO 8601 para SQL Server
+            $fechaActual = $this->FechaIngreso->format('Y-m-d\TH:i:s.v');
+            
             $atencionesAnteriores = Atencion::where('IdOrdenTerapia', $this->IdOrdenTerapia)
-                ->where('IdAtencion', '<', $this->IdAtencion)
+                ->where('FechaIngreso', '<', $fechaActual)
+                ->orderBy('FechaIngreso', 'asc')
                 ->with(['procedimientos' => function ($q) {
                     $q->orderBy('IdAtencionProcedimiento'); // para asegurar el primero
                 }])
@@ -38,6 +41,10 @@ class AtencionShowResource extends JsonResource
                     $progreso += $primerProcedimiento->CantidadEjecutada ?? 0;
                 }
             }
+
+            $sesionActual = Atencion::where('IdOrdenTerapia', $this->IdOrdenTerapia)
+                ->where('FechaIngreso', '<=', $fechaActual)
+                ->count();
         }
         return [
             'IdAtencion' => $this->IdAtencion,
@@ -68,8 +75,7 @@ class AtencionShowResource extends JsonResource
             'CodigoPrestacion' => $this->DatosAdicionales->FuaCodigoPrestacion,
             'IdSiaSis' => $this->DatosAdicionales->IdSiaSis,
             'CodigoEstablAdscripcion' => null,
-            'SesionActual' => Atencion::where('IdOrdenTerapia', $this->IdOrdenTerapia)
-                ->where(function ($q) { $q->where('IdAtencion', '<=', $this->IdAtencion); })->count(),
+            'SesionActual' => $sesionActual,
             // Asignar los valores
             'Progreso' => $progreso + 1,
             // Control

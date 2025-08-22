@@ -6,7 +6,7 @@
             <v-btn small color="primary" class="ml-1"
                 icon
                 @click="clickCrud()"
-                v-if="!readonly"
+             
                 title="Nuevo Procedimiento"
             >
                 <v-icon>mdi-plus</v-icon>

@@ -1,7 +1,8 @@
 <template>
     <v-card outlined :loading="loading">
         <v-card-subtitle class="d-flex py-2">
-            <b>ATENCIÓN VINCULADA</b> {{ form.IdServicioIngreso }}
+            <b>ATENCIÓN VINCULADA</b> 
+            <!-- {{ form.IdServicioIngreso }} -->
             <!--v-btn color="info" x-small
                 @click="buscarReceta('ver')"
                 v-if="disabled && form.IdRecetaV"
@@ -316,7 +317,7 @@ export default {
 
             // Si no está disponible o precio es null -> mostrar mensaje y no permitir selección
             if (data.Precio === null) {
-                this.$toast("error", "Este Procedimiento no tiene Precio para este financiamiento", { timeout: 5000 });
+                this.$toast("warning", "Este Procedimiento no tiene Precio para este financiamiento", { timeout: 5000 });
                 this.$refs.SelectProcedimiento.$refs.autocomplete.internalValue = null;
                 return;
             }
