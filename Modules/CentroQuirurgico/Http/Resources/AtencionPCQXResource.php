@@ -95,11 +95,16 @@ class AtencionPCQXResource extends JsonResource
             'Paciente' => [
                 'IdPaciente' => $this->Paciente->IdPaciente,
                 'ApellidosNombres' => $this->Paciente->ApellidosNombres,
+                'ApellidoPaterno' => $this->Paciente->ApellidoPaterno,
+                'ApellidoMaterno' => $this->Paciente->ApellidoMaterno,
+                'PrimerNombre' => $this->Paciente->PrimerNombre,
+                'SegundoNombre' => $this->Paciente->SegundoNombre,
                 'NumeroHistoria' => $this->Paciente->NumeroHistoria,
                 'NumeroArchivo' => $this->Paciente->NumeroArchivo,
                 'FechaNacimiento' => $this->Paciente->FechaNacimiento ? $this->Paciente->FechaNacimiento->format('Y-m-d') : null,
                 'Sexo' => $this->Paciente->Sexo->Descripcion,
                 'Telefono' => $this->Paciente->Telefono,
+                'edadEscalaTexto' => $this->Paciente->edadEscalaTexto,
             ],
             'ProgramacionCqx' => [
 

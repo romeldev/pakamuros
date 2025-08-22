@@ -1,19 +1,16 @@
 <template>
     <v-card flat tile>
-        <v-card-subtitle class="emergencia white--text" dark>
+        <v-card-subtitle class=" emergencia white--text" dark>
             <v-row no-gutters>
                 <v-col cols="12" v-if="$vuetify.breakpoint.xsOnly">
-                    <v-btn icon small class="mr-2" dark title="Volver a ATENCIONES" @click="$router.push('/spa/emergencia/atenciones')">
-                            <v-icon>mdi-arrow-left-bold</v-icon>
-                        </v-btn>
-                        <v-chip class="mr-2"
-                            color="white" style="min-width: 90px;"
-                            label small
-                            title="Cuenta"
-                        >
-                            <v-icon left>mdi-cash</v-icon>
-                            <b>{{atencion.IdCuenta}}</b>
-                        </v-chip>
+                    <v-btn icon small class="mr-2" dark title="Volver a ATENCIONES"
+                        @click="$router.push('/spa/emergencia/atenciones')">
+                        <v-icon>mdi-arrow-left-bold</v-icon>
+                    </v-btn>
+                    <v-chip class="mr-2" color="white" style="min-width: 90px;" label small title="Cuenta">
+                        <v-icon left>mdi-cash</v-icon>
+                        <b>{{ atencion.IdCuenta }}</b>
+                    </v-chip>
                 </v-col>
                 <v-col cols="12" class="d-flex justify-center align-center">
                     <template v-if="$vuetify.breakpoint.smAndUp">
@@ -21,11 +18,7 @@
                             @click="$router.push('/spa/emergencia/atenciones')">
                             <v-icon>mdi-arrow-left-bold</v-icon>
                         </v-btn>
-                        <v-chip class="mr-2"
-                            color="white"
-                            label small style="min-width: 90px;"
-                            title="Cuenta"
-                        >
+                        <v-chip class="mr-2" color="white" label small style="min-width: 90px;" title="Cuenta">
                             <v-icon left>mdi-cash</v-icon>
                             <b>{{ atencion.IdCuenta }}</b>
                         </v-chip>
@@ -47,7 +40,7 @@
                     <template v-if="$vuetify.breakpoint.smAndUp">
                         <v-spacer />
                     </template>
-                        <v-btn icon class="mr-1 ml-2" title="IR A ATENCIÓN DE SOP" @click="goAtencionSop()">
+                    <v-btn icon class="mr-1 ml-2" title="IR A ATENCIÓN DE SOP" @click="goAtencionSop()">
                         <v-avatar size="30">
                             <img src="/img/icon/doctor-cir.png">
                         </v-avatar>
@@ -64,7 +57,7 @@
                             <img src="/img/icon/enfermera.png">
                         </v-avatar>
                     </v-btn>
-                
+
                     <!-- <v-btn
                         icon
                         class="mr-2"
@@ -92,6 +85,8 @@
                 </v-col>
             </v-row>
         </v-card-subtitle>
+
+
         <v-card-text class="pt-3">
             <router-view />
         </v-card-text>
@@ -200,5 +195,13 @@ export default {
 .max-heigth-scroll {
     height: calc(100vh - 80px - 64px - 50px);
     overflow-y: scroll;
+}
+.franja {
+    padding-top: 4px !important;
+    padding-bottom: 4px !important;
+    min-height: 16px !important;
+    /* controla lo delgado */
+    line-height: 1.2;
+    /* ajusta la altura del texto si hay */
 }
 </style>
