@@ -15,8 +15,6 @@
                                 <v-icon left>mdi-cash</v-icon>{{ atencion.IdCuenta }}
                             </v-chip>
                         </div>
-                    </v-col>
-                    <v-col cols="12">
                         <v-chip v-if="estancia?.Cama?.Codigo" small class="ml-2"
                             :color="estancia.Cama.Estado?.Color || 'orange'" dark>
                             <v-icon left>mdi-bed</v-icon>
