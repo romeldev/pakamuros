@@ -17,7 +17,7 @@
                         <SelectProcedimiento v-model="form.IdProducto" label="Procedimiento"
                             :error="form.errors.has('IdProducto')" :error-messages="form.errors.get('IdProducto')"
                             ref="SelectProcedimiento" :IdTipoFinanciamiento="IdTipoFinanciamiento"
-                            :IdPuntoCarga="IdPuntoCarga" 
+                            :IdPuntoCarga="IdPuntoCarga" :IdServicioIngreso="IdServicioIngreso"
                             :readonly="readonly" :clearable="clearable"/>
                     </v-col>
                     <!-- tipo diagnostico -->
@@ -62,7 +62,7 @@
                             :readonly="readonly" :clearable="clearable"></v-text-field>
                     </v-col>
                     <!-- LABS -->
-                    <LabForm :meta="meta" :form="form" v-if="HisProgramas"/>
+                    <LabForm :meta="meta" :form="form" v-if="HisProgramas" :clearable="clearable" :readonly="readonly"/>
 
                     <!-- Resultado -->
                     <v-col cols="12">
@@ -108,6 +108,7 @@ export default {
         IdClasificacionDx: { type: Number },
         SubClasificacionesDx: { type: Array, default: () => [] },
         HisProgramas: { type: Boolean },
+        IdServicioIngreso: { type: Number},
     },
 
     components: {

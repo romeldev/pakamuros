@@ -143,6 +143,23 @@ class OrdenTerapiaController extends Controller
         return $pdf->inline();
     }
 
+    public function ordenesTerapia(Request $request)
+    {
+        $data = OrdenTerapia::query()
+        ->with([
+            'Terapia',
+            'Procedimientos',
+            'Sesiones',
+            'Atencion.Paciente',
+            'Medico',
+        ])
+        ->where('IdOrdenTerapia', $request->IdOrdenAsociada)
+        ->orderBy('IdOrdenTerapia', 'desc')
+        ->paginate($request->itemsPerPage?? 10);
+
+        return OrdenTerapiaListResource::collection($data);
+    }
+
     public function ordenes(Request $request)
     {
         $data = OrdenTerapia::query()

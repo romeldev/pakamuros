@@ -1,14 +1,15 @@
 <template>
     <v-card outlined>
         <v-card-subtitle class="d-flex py-2">
-            <v-icon left>{{icon}}</v-icon>
-            {{ title }}
+            <v-icon size="20" left>{{icon}}</v-icon>
+            {{ title }} 
+            <!-- - {{ IdAtencion }} {{ this.esCuenta }} -->
 
             <v-spacer></v-spacer>
 
             <v-btn rounded class="ml-1" x-small color="primary"
                 @click="clickTriajeCrud('create')"
-                v-if="!readMode && loadedOrder"
+                v-if="!esCuenta"
             >
                 <v-icon small>mdi-plus</v-icon>Triaje
             </v-btn>
@@ -46,7 +47,8 @@
                             >
                                 <v-icon small>mdi-cog</v-icon>
                             </v-btn>
-                        </template>
+                        </template> 
+                        <!-- CUANDO esCuenta (cuentaactual y de sesion son iguales) pasar a itematencion props de solo lectura-->
                         <v-list dense>
                             <v-list-item @click="clickCrud( esHoy(item.Fecha)?'edit':'show', item)" v-if="item.Estado!=0">
                                 <v-list-item-title>
@@ -60,7 +62,7 @@
                                     Triaje
                                 </v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="onDelete(item)" v-if="esHoy(item.Fecha)">
+                            <v-list-item @click="onDelete(item)" v-if="esHoy(item.Fecha) && (IdAtencion == item.IdCuenta)">
                                 <v-list-item-title class="error--text">
                                     <v-icon small class="error--text" left>mdi-delete</v-icon>
                                     Eliminar
@@ -79,6 +81,7 @@ export default {
     props: {
         readMode: { type: Boolean, default: false },
         IdOrdenTerapia: { type: Number },
+        IdAtencion: { type: Number },
         items: { type: Array, default: () => [] },
         loading: { type: Boolean },
         loadedOrder: { type: Boolean, default: false },
@@ -95,6 +98,7 @@ export default {
                 { text: 'ID', value: 'IdSesion', align: 'center' },
                 // { text: 'F.Registro', value: 'Fecha' },
                 { text: 'Fecha', value: 'FechaEjecucion', align: 'center' },
+                { text: 'N° Cuenta', value: 'IdCuenta' },
                 { text: 'Responable', value: 'Empleado' },
                 { text: 'Estado', value: 'EstadoItem', align: 'center' },
                 { text: 'Acciones', value: 'actions', align: 'center', width: 80 },
@@ -104,7 +108,13 @@ export default {
             // loading: false,
         }
     },
-
+    computed: {
+        esCuenta() {
+            return this.items.some(
+                sesion => sesion.IdCuenta === this.IdAtencion
+            );
+        }
+    },
 
     methods: {
         esHoy(fecha) {

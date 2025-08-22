@@ -25,6 +25,7 @@
                 <td style="border: 1px solid #000000; text-align: center; height: 35px; width: 50px; white-space: normal; word-wrap: break-word;">DIAGNÓSTICO</td>
                 <td style="border: 1px solid #000000; text-align: center; height: 35px; width: 35px; white-space: normal; word-wrap: break-word;">C. ORIGEN</td>
                 <td style="border: 1px solid #000000; text-align: center; height: 35px; width: 35px; white-space: normal; word-wrap: break-word;">P. DE LA SALUD</td>
+                <td style="border: 1px solid #000000; text-align: center; height: 35px; width: 12px; white-space: normal; word-wrap: break-word;">POSITIVO CÁNCER</td>
             </tr>
             @foreach ($data as $item)
                 <tr>
@@ -40,6 +41,7 @@
                     <td style="border: 1px solid #000000;                     height: 30px; white-space: normal; word-wrap: break-word;">{{ $item['Diagnostico'] }}</td>
                     <td style="border: 1px solid #000000;                     height: 30px; white-space: normal; word-wrap: break-word;">{{ $item['ServicioOrigen'] }}</td>
                     <td style="border: 1px solid #000000;                     height: 30px; white-space: normal; word-wrap: break-word;">{{ $item['UsuarioFinaliza'] }}</td>
+                    <td style="border: 1px solid #000000;                     height: 30px; white-space: normal; word-wrap: break-word;">{{ $item['EsPositivo'] == 1 ? 'SI' : 'NO' }}</td>
                 </tr>
             @endforeach
     </table>

@@ -133,6 +133,10 @@
                         :loading="loading"
                         class="elevation-2 rounded"
                     >
+                    <template v-slot:[`item.EsPositivo`]="{ item}">
+                            <v-chip rounded small color="warning" v-if="item.EsPositivo">SI</v-chip>
+                            <v-chip v-else small rounded color="success">NO</v-chip>
+                        </template>
                     </v-data-table>
                 </v-col>
                 <v-col cols="12" sm="2" md="2">
@@ -172,10 +176,10 @@ export default {
                 { text: 'ID', value: 'IdInforme', align: 'center' },
                 { text: 'N° Cuenta', value: 'IdAtencion', align: 'center' },
                 { text: 'N° Historia Clínica', value: 'NroHistoria', align: 'center' },
-                { text: 'N° Archivo', value: 'NroArchivo', align: 'center' },
+                // { text: 'N° Archivo', value: 'NroArchivo', align: 'center' },
                 { text: 'Paciente', value: 'Paciente' },
                 { text: 'Tipo Solicitud', value: 'nombreSolicitud', align: 'center', width: '280px' },
-                { text: 'Dx', value: 'Dx' },
+                { text: 'Positivo A Cáncer', value: 'EsPositivo', align: 'center' },
                 { text: 'Consultorio Origen', value: 'ServicioOrigen'},
                 { text: 'Fecha Solicitud', value: 'FechaSolicitud', align: 'center', width: '110px' },
                 { text: 'Usuario Solicitud', value: 'UsuarioSolicitud' },

@@ -1,6 +1,6 @@
 @php
     $orden = $ordenTerapia;
-
+    $NroOrden = $orden->IdOrdenTerapia;
     $atencion = $orden->Atencion;
 @endphp
 
@@ -8,9 +8,9 @@
 @extends('layouts.ticket.ticket')
 
 @section('documento','ORDEN DE TERAPIA')
-{{-- @section('adicional')
-    ({{ $orden->Terapia->Descripcion }})
-@endsection --}}
+@section('cupo')
+    {{ $NroOrden }}
+@endsection
 
 @section('fecha', $orden->Fecha->format('d/m/Y') )
 @section('hora', $orden->Fecha->format('H:i A') )

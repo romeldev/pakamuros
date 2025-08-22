@@ -1,8 +1,8 @@
 <template>
     <v-card elevation="0">
         <v-card-title v-if="!hidenHeader">
-            <div class="row">
-                <div class="col-md-9">
+            <v-row dense>
+                <v-col cols="12" class="d-flex justify-center align-center">
                     <v-btn-toggle v-model="fmtSelected" mandatory borderless active-class="primary--text text--accent-4"
                         style="width: 100%">
                         <v-btn v-for="(item, i) in fmtOptions" :key="i" label outlined :value="item.value"
@@ -10,13 +10,13 @@
                             {{ item.text }}
                         </v-btn>
                     </v-btn-toggle>
-                </div>
-                <div class="col-md-3 mt-1">
+                <!-- </v-col>
+                <v-col class="col-md-3" v-if="printable"> -->
                     <v-btn v-if="printable" color="primary" @click="print()" :loading="busy">
                         <v-icon left>mdi-printer</v-icon>IMPRIMIR
                     </v-btn>
-                </div>
-            </div>
+                </v-col>
+            </v-row>
         </v-card-title>
         <v-card-text>
             <PDFViewer :url="url_formatted" @click:close="closeForm()" id="printf"></PDFViewer>

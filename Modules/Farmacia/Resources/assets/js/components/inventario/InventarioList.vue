@@ -42,7 +42,7 @@
                             clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col> -->
-                    <v-spacer></v-spacer>
+                    <!-- <v-spacer></v-spacer> -->
                 </template>
             </CDataFilter>
         </v-card-subtitle>
@@ -99,12 +99,12 @@ export default {
         }),
         meta: [],
         headers: [
-            { text: 'N° Inventario', value: 'numeroInventario' },
-            { text: 'Almacen', value: 'nombreAlmacen'},
-            { text: 'F.Creacion', value: 'FechaCreacion' },
-            { text: 'Estado', value: 'estadoI'},
+            { text: 'N° Inventario', value: 'numeroInventario', align: 'center' },
+            { text: 'Almacén', value: 'nombreAlmacen', align: 'left'},
+            { text: 'Fecha Creación', value: 'FechaCreacion', align: 'center' },
+            { text: 'Estado', value: 'estadoI', align: 'center'},
            // { text: 'Estado', value: 'estadoI'},
-            { text: '', value: 'actions', sortable: false, "width": "1rem" },
+            { text: 'Acciones', value: 'actions', sortable: false, "width": "1rem", align: 'center' },
         ],
     }),
     mounted() {

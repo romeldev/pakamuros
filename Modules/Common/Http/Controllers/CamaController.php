@@ -134,6 +134,9 @@ class CamaController extends Controller
         ->with([
             'Atencion.Paciente'
         ])
+        ->when($request->IdAtencion, function($q, $value) {
+            $q->where('IdAtencion', $value);
+        })
         ->when($request->CambiarCama=="0", function($q, $value) {
             $q->whereNull('IdCama');
         }, function($q) {

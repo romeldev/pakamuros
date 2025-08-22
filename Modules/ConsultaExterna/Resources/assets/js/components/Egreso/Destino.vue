@@ -53,7 +53,7 @@
                         ></v-text-field>
                     </v-col>
                     <v-col cols="12" sm="6">
-                        <v-select dense outlined
+                        <v-autocomplete dense outlined
                             :items="_destinos"
                             label="Destino" :clearable="!readonly"
                             v-model="form.IdDestinoAtencion"
@@ -62,7 +62,7 @@
                             :error-messages="form.errors.get('IdDestinoAtencion')"
                             @change="changeDestino"
                             :readonly="readonly"
-                        ></v-select>
+                        ></v-autocomplete>
                     </v-col>
                    
                     <v-col cols="12" sm="6" v-if="form.IdDestinoAtencion === 60 || form.IdDestinoAtencion === 91">  
@@ -110,7 +110,7 @@
                         ></select-establecimiento>
                     </v-col> -->
                     <v-col cols="12" :sm="(form.IdDestinoAtencion === 60 || form.IdDestinoAtencion === 91) ? 6 : 12">
-                        <v-select dense outlined
+                        <v-autocomplete dense outlined
                             :items="_condicionesAlta"
                             label="Condición del paciente"
                             v-model="form.IdCondicionAlta"
@@ -118,7 +118,7 @@
                             :error="form.errors.has('IdCondicionAlta')"
                             :error-messages="form.errors.get('IdCondicionAlta')"
                             :readonly="readonly"
-                        ></v-select>
+                        ></v-autocomplete>
                     </v-col>
                     <v-col cols="12">
                         <v-textarea
@@ -135,7 +135,12 @@
                 </v-row>
             </v-card-text>
             <v-card-actions>
-                <BtnFormatoCe />
+                <!-- <BtnFormatoCe /> -->
+                <div class="text-center mt-3" v-if="form.TieneEgreso && $user().IdMedico === Atencion.IdMedicoIngreso">
+                <v-alert type="warning" dense text>
+                    <b>SE REQUIERE FIRMAR LA HISTORIA</b>
+                </v-alert>
+                </div>
                 <v-spacer></v-spacer>
                 <v-btn
                     @click="onDelete()"
@@ -262,9 +267,15 @@ export default {
             servicios: (state) => state.repo.maestras.servicios,
             condicionesAlta: (state) => state.repo.maestras.condicionesAlta,
         }),
-
+        destinosPermitidos() {
+            return [10, 11, 13, 54, 60, 84, 91]; // Ejemplo: IDs específicos que quieres incluir
+        },
         _destinos() {
-            return this.destinosAtencion.filter((item) => item.IdTipoServicio == 1)
+            // return this.destinosAtencion.filter((item) => item.IdTipoServicio == 1)
+            return this.destinosAtencion.filter((item) => 
+                item.IdTipoServicio == 1 && 
+                this.destinosPermitidos.includes(item.IdDestinoAtencion)
+            );
         },
 
         _destinosAtencion() {

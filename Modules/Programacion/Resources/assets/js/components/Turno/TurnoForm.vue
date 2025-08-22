@@ -148,6 +148,12 @@
             >
             </v-select>
           </v-col>
+          <!-- Mensaje de error al eliminar -->
+          <v-col cols="12" v-if="deleteError">
+            <v-alert type="error" outlined dense dismissible @input="deleteError = null">
+              {{ deleteError }}
+            </v-alert>
+          </v-col>
         </v-row>
       </v-card-text>
       <v-card-actions>
@@ -201,6 +207,7 @@ export default {
       dialog: false,
       saving: false,
       loading: false,
+      deleteError: null,
       loadingForm: false,
       form: new Form({
         IdTurno: null,
@@ -239,6 +246,7 @@ export default {
       this.form.reset();
       this.dialog = true;
       this.action = action;
+      this.deleteError = null;
 
 
        if(!this.loadedMeta) this.getMeta()
@@ -264,12 +272,14 @@ export default {
       this.item = null;
       this.dialog = false;
       this.mostrarHorasBreak=false;
+      this.deleteError = null;
     },
 
     async onSubmit() {
       try {
         this.saving = true;
         this.form.clear();
+        this.deleteError = null;
 
         const method =
           this.action == "edit"
@@ -309,7 +319,14 @@ export default {
         }
         this.closeForm();
       } catch (error) {
-        if (error.response && error.response.status != 422) {
+        if (error.response) {
+          // Capturar error específico de eliminación
+          if (error.response.status === 400 && this.action === 'delete') {
+            this.deleteError = error.response.data.error || 'No se puede eliminar el periodo';
+          } else {
+            this.$toast("error", error.message);
+          }
+        } else {
           this.$toast("error", error.message);
         }
       } finally {
@@ -325,6 +342,7 @@ export default {
             this.index = null
             this.dialog = false
             this.mostrarHorasBreak=false
+            this.deleteError = null;
             //this.paciente = {}
             //this.atencion = {}
         },

@@ -102,7 +102,7 @@
                                         :clearable="clearable" persistent-hint
                                     ></v-textarea>
                                 </v-col>
-                            
+                                <template v-if="action != 'create'">                                           
                                 <v-col cols="12" sm="6">
                                     <v-textarea dense outlined rows="1" label="Usuario Describe"
                                         v-model="form.detallesMicro.UsuarioDescribe" hide-details="auto"
@@ -119,6 +119,7 @@
                                         readonly
                                     ></v-textarea>
                                 </v-col>
+                                </template>
                             </template>
                             <template v-if="this.form.IdTipoSolicitud == 3">
                                 <v-col cols="12" sm="6">
@@ -355,6 +356,31 @@
                                 </v-col>
                                 </template>
                             </template>
+                            <v-col cols="12">
+                                <v-card>
+                                        <v-card-subtitle class="pt-2 pb-2 d-flex justify-center align-center white--text" dark style="background-color: #144c6f">
+                                            ¿ES POSITIVO EN CÁNCER?
+                                        </v-card-subtitle>
+                                        <v-divider class="ma-0"></v-divider>
+                                        <v-card-text>
+                                            <v-row dense>
+                                                <v-col cols="12" sm="12" md="12" class="mt-0 d-flex justify-center  align-center">
+                                                    <v-radio-group
+                                                        v-model="form.EsPositivo"
+                                                        :error="form.errors.has('EsPositivo')"
+                                                        :error-messages="form.errors.get('EsPositivo')"
+                                                        :readonly="readonly"
+                                                        row dense hide-details="auto"
+                                                        class="custom-checkbox mt-0"
+                                                    >
+                                                        <v-radio label="Sí" :value="true" ></v-radio>
+                                                        <v-radio label="No" :value="false" ></v-radio>
+                                                    </v-radio-group>
+                                                </v-col>
+                                            </v-row>
+                                        </v-card-text>
+                                    </v-card>
+                            </v-col>
                     </template>
                 </v-row>
             </v-card-text>
@@ -394,6 +420,7 @@ export default {
             form: new Form({
                 IdInforme: null,
                 IdAtencion: null,
+                EsPositivo: null,
                 detallesMicro: {
                     Diagnosticos: [],
                     DiagnosticosSoli: [],

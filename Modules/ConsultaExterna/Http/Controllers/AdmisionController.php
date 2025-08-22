@@ -2,11 +2,9 @@
 
 namespace Modules\ConsultaExterna\Http\Controllers;
 
-use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Auditoria;
 use App\SIGH\Models\Common\Paciente;
-use App\SIGH\Models\Common\Receta;
-use App\SIGH\Models\Common\RecetaDetalle;
+use App\SIGH\Models\ConsultaExterna\AtencionCe;
 use App\SIGH\Models\Maestra\EstadoAtencion;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -20,12 +18,9 @@ use Modules\ConsultaExterna\Http\Requests\AdmisionRequest;
 use Modules\ConsultaExterna\Http\Requests\RecetaVinculadaRequest;
 use Modules\ConsultaExterna\Http\Resources\AdmisionHistorialResource;
 use Modules\ConsultaExterna\Http\Resources\BuscarCitaResource;
-use Modules\ConsultaExterna\Http\Resources\RecetaVinculadaResource;
 use Modules\ConsultaExterna\Models\Admision;
-use Modules\ConsultaExterna\Models\AdmisionProcedimiento;
 use Modules\ConsultaExterna\Models\CuposTemp;
 use Modules\Laboratorio\Models\v1\Orden;
-use Modules\SISPRO\Models\Rc\Rc24;
 
 class AdmisionController extends Controller
 {
@@ -36,7 +31,7 @@ class AdmisionController extends Controller
         DB::connection('sigh')->beginTransaction();
         try {
             $admision = (new Admision())->saveAdmision($request);
-
+            // dd($admision);
             $cita = $admision->Cita->load('Atencion.Cuenta');
             CitaAsignadaJob::dispatch($cita->IdCita);
             $a = Auditoria::Agregar( auth()->id(), Auditoria::AGREGAR, $cita->IdCita, $cita->getTable(), deviceName(), $cita->toArray() );
@@ -76,7 +71,53 @@ class AdmisionController extends Controller
     {
         DB::connection('sigh')->beginTransaction();
         try {
-            $cita = $admision->Cita->load('Atencion.Cuenta','Atencion.AdmisionDiagnosticos','Atencion.AdmisionProcedimientos');
+            $cita = $admision->Cita->load('Atencion.Cuenta','Atencion.AdmisionDiagnosticos','Atencion.AdmisionProcedimientos', 'Atencion.procedimientos');
+
+            
+            // 1. Validación para servicios de Triaje
+            if ($admision->servicioIngreso->Triaje == 1) {
+                // $tieneTriaje = DB::connection('sigh_externa')
+                //     ->table('atencionesCE')
+                //     ->where('IdAtencion', $cita->Atencion->IdAtencion)
+                //     ->whereNotNull('TriajeFecha')
+                //     ->exists();
+                $tieneTriaje = AtencionCe::where('IdAtencion', $cita->Atencion->IdAtencion)
+                    ->whereNotNull('TriajeFecha')
+                    ->exists();
+                
+                if ($tieneTriaje) {
+                    throw new \Exception("No se puede eliminar la admisión porque tiene triaje registrado");
+                }
+            }
+            // 2. Validación para procedimientos en servicios no-Triaje
+            else {
+                // Considerar el estado de $beforeIdTipoFinanciamiento si es necesario
+                $procedimientos = $cita->Atencion->procedimientos;
+                
+                // Verificar si hay procedimientos ejecutados
+                $tieneEjecuciones = $procedimientos->contains('CantidadEjecutada', '>', 0);
+                
+                // Verificar si hay procedimientos pendientes
+                $tieneSolicitados = $procedimientos->contains('CantidadSolicitada', '>', 0);
+                // dd($tieneEjecuciones);
+                if ($tieneEjecuciones) {
+                    throw new \Exception("No se puede eliminar la admisión porque tiene procedimientos ejecutados");
+                }
+            }
+
+            // 3. Eliminar órdenes de laboratorio asociadas
+            if ($admision->servicioIngreso->SincronizaLab) {
+                $orden = Orden::where('id_atencion', $admision->IdCuentaAtencion)->first();
+                if ($orden) {
+                    // Validar estado de la orden antes de anular
+                    if ($orden->Estado === 'Completado') {
+                        throw new \Exception("No se puede anular órdenes de laboratorio completadas");
+                    }
+                    $orden->anular();
+                }
+            }
+
+            // 4. Continuar con eliminación normal
             $data['success'] = $admision->deleteAdmision($request);
 
             $a = Auditoria::Agregar( auth()->id(), Auditoria::ELIMINAR, $cita->IdCita, $cita->getTable(), deviceName(), $cita->toArray() );
@@ -144,34 +185,12 @@ class AdmisionController extends Controller
 
     public function listarRecetaVinculada(RecetaVinculadaRequest $request){
 
-        $receta = Receta::find($request->IdRecetaV);
-        $paciente = Paciente::find($receta->Atencion->IdPaciente);
-        $data['Paciente'] = $paciente->NombreCompleto;
-        $data['Cuenta'] = $receta->idCuentaAtencion;
-
-        if($request->action =='ver'){
-
-            $detalle = AdmisionProcedimiento::where('IdAtencion',$request->IdAtencion)->get();
-            $data['Detalle'] = RecetaVinculadaResource::collection($detalle);
-
-        }else {
-            $atencion = Atencion::firstWhere('IdCuentaAtencion',$receta->idCuentaAtencion);
-            $atencionCodigosPrestacion = $atencion->ServicioIngreso->CodigosPrestacionales->pluck('FuaCodigoPrestacion')->toArray();
-            $aplicaRC24 = count(array_intersect($atencionCodigosPrestacion, ['056', '906', '908'])) > 0;
-            if ($aplicaRC24) {
-
-                 // Obtengo los productos que no esten en la tabla Rc24
-                 $detalle = RecetaDetalle::where('idReceta',$request->IdRecetaV)
-                 ->whereHas('producto', function($q){
-                     $q->whereNotIn('Codigo',Rc24::pluck('CodigoCpms')->toArray());
-                 })->get();
-
-            } else $detalle = [];
-            $data['Detalle'] = RecetaVinculadaResource::collection($detalle);
-
+        try {
+            $data = (new Admision())->getRecetaAtencionVinculada($request);
+            return  response()->json($data);
+        } catch (\Exception $e) {
+            return response()->json($e->getMessage(), 500);
         }
-
-        return $data;
     }
 
 }

@@ -1,137 +1,128 @@
 <template>
-    <div class="container-fluid mt-4">
-
-        <div class="row" v-if="mostrarFragmentoPagina === 0">
-            <div class="col-12">
-                <div class="alert alert-info">
-                    Tiene que tener una caja aperturada para poder registrar una nota de crédito. <br>
-                    Por favor, aperture una caja con su usuario en el sistema SIHCE y vuelva a cargar esta opción.
-                </div>
-            </div>
-        </div>
-
-        <div class="row" v-if="mostrarFragmentoPagina > 0">
-            <div class="col-12">
-                <div class="alert alert-info">
-                    La caja aperturada en la cual se guardará la nota de crédito es: {{ gestionCaja.Descripcion }} <br>
-                    El número de gestión de caja es: {{ gestionCaja.IdGestionCaja }}
-                </div>
-            </div>
-        </div>
-
-        <div class="row" v-if="mostrarFragmentoPagina > 0">
-            <div class="col-12">
-                <h5>EMITIR NOTA DE CRÉDITO</h5>
-                <hr>
-            </div>
-        </div>
-
-        <div class="row mt-0 pt-0" v-if="mostrarFragmentoPagina > 0">
-            <div class="col-5">
-                <v-text-field type="text" outlined dense clearable v-model="serie" label="Ingrese serie" :error-messages="errors.get('IdComprobantePago')"/>
-            </div>
-            <div class="col-5">
-                <v-text-field type="number" outlined dense clearable v-model="correlativo" label="Ingrese correlativo" />
-            </div>
-            <div class="col-2">
-                <v-btn :loading="loadingBuscarComprobante === 1" title="Ver detalle" color="primary" fab small dark
-                    @click="buscarComprobante()">
-                    <v-icon>mdi-layers-search-outline</v-icon>
-                </v-btn>
-            </div>
-        </div>
-
-        <div class="row mt-0 pt-0" v-if="mostrarFragmentoPagina === 2">
-            <table class="table table-bordered table-hover">
-                <tr class="bg bg-info">
-                    <th>Concepto</th>
-                    <th>Descripción</th>
-                </tr>
-                <tr>
-                    <td>Serie</td>
-                    <td>{{ comprobante.NroSerie }}</td>
-                </tr>
-                <tr>
-                    <td>Correlativo</td>
-                    <td>{{ comprobante.NroDocumento }}</td>
-                </tr>
-                <tr>
-                    <td>Razón Social / Paciente</td>
-                    <td>{{ comprobante.RazonSocial }}</td>
-                </tr>
-                <tr>
-                    <td>Imprimir formato 50mm</td>
-                    <td>
-                        <template v-if="comprobante.UrlEmisionFactControl">
-                            <a :href="`${comprobante.UrlEmisionFactControl}/ticket_50`" target="_blank">Click aquí</a>
-                        </template>
-                    </td>
-                </tr>
-                <tr>
-                    <td>Imprimir formato 80MM</td>
-                    <td>
-                        <template v-if="comprobante.UrlEmisionFactControl">
-                            <a :href="`${comprobante.UrlEmisionFactControl}/ticket`" target="_blank">Click aquí</a>
-                        </template>
-                    </td>
-                </tr>
-                <tr>
-                    <td>Imprimir formato A4</td>
-                    <td>
-                        <template v-if="comprobante.UrlEmisionFactControl">
-                            <a :href="`${comprobante.UrlEmisionFactControl}/a4`" target="_blank">Click aquí</a>
-                        </template>
-                    </td>
-                </tr>
-            </table>
-        </div>
-
-        <div class="row mt-0 pt-0" v-if="mostrarFragmentoPagina === 2">
-            <div class="col-6">
-                <v-select label="Tipo de nota de crédito" v-model="opcionTipoNota" :items="opcionesTipoNota" item-value="id"
-                    item-text="nombre"></v-select>
-            </div>
-            <div class="col-6">
-                <v-text-field type="text" v-model="motivoNota" label="Indique motivo de nota de crédito:" />
-            </div>
-        </div>
-
-        <div class="row mt-0 pt-0" v-if="mostrarFragmentoPagina === 2">
-            <div class="col-4 offset-8">
-                <v-btn :loading="loadingRegistrarNota" title="Registrar nota de crédito" color="primary" block dark
-                    @click="registrarNotaCredito()">
-                    Registrar nota de crédito
-                </v-btn>
-            </div>
-        </div>
-
-        <div class="row mt-0 pt-0" v-if="mostrarFragmentoPagina === 3">
-            <div class="col-12">
-                <h5>Datos de nota de crédito generada</h5>
-                <hr>
-                <table class="table table-bordered table-hover">
-                    <tr class="bg bg-success">
-                        <th>Concepto</th>
-                        <th>Descripción</th>
-                    </tr>
-                    <tr>
-                        <td>Comprobante</td>
-                        <td>{{ comprobante.NotaCreditoNumero }}</td>
-                    </tr>
-                    <tr>
-                        <td>Archivo generado para SUNAT</td>
-                        <td>{{ comprobante.NotaCreditoFilename }}</td>
-                    </tr>
-                    <tr>
-                        <td>Imprimir formato 50mm</td>
-                        <td><a :href="comprobante.NotaCreditoUrl + '/ticket_50'" target="_blank">Click aquí</a></td>
-                    </tr>
-                </table>
-            </div>
-        </div>
-
-
-    </div>
+    <v-card class="elevation-0">
+        <v-card-text>
+            <v-row dense>
+                <v-col cols="12" v-if="mostrarFragmentoPagina === 0">
+                    <div class="alert alert-info">
+                        Tiene que tener una caja aperturada para poder registrar una nota de crédito. <br>
+                        Por favor, aperture una caja con su usuario en el sistema SIHCE y vuelva a cargar esta opción.
+                    </div>
+                </v-col>
+                <v-col cols="12" v-if="mostrarFragmentoPagina > 0">
+                    <div class="alert alert-info">
+                        La caja aperturada en la cual se guardará la nota de crédito es: {{ gestionCaja.Descripcion }} <br>
+                        El número de gestión de caja es: {{ gestionCaja.IdGestionCaja }}
+                    </div>
+                </v-col>
+            </v-row>
+            <v-row class="pt-0 mt-0">
+                <v-col cols="12" v-if="mostrarFragmentoPagina > 0">
+                    <v-card>
+                        <v-card-title>
+                            <v-icon left>mdi-file</v-icon><b>EMITIR NOTA DE CRÉDITO</b>
+                        </v-card-title>
+                        <v-divider class="ma-0 mb-2"></v-divider>
+                        <v-card-text class="pt-3">
+                            <v-row>
+                                <v-col cols="12" sm="5" md="4" lg="3">
+                                    <v-text-field type="text" outlined dense clearable v-model="serie" label="Ingrese serie" :error-messages="errors.get('IdComprobantePago')"/>
+                                </v-col>
+                                <v-col cols="10" sm="5" md="4" lg="3">
+                                    <v-text-field type="number" outlined dense clearable v-model="correlativo" label="Ingrese correlativo" />
+                                </v-col>
+                                <v-col cols="auto">
+                                    <v-btn :loading="loadingBuscarComprobante === 1" title="Ver detalle" color="primary" fab small dark
+                                        @click="buscarComprobante()">
+                                        <v-icon>mdi-magnify</v-icon>
+                                    </v-btn>
+                                </v-col>
+                                <template v-if="mostrarFragmentoPagina === 2">
+                                <v-col cols="12">
+                                    <table class="table table-bordered table-hover">
+                                        <tr class="bg bg-info">
+                                            <th class="text-center" width="50%">Concepto</th>
+                                            <th class="text-center" width="50%">Descripción</th>
+                                        </tr>
+                                        <tr>
+                                            <td>Serie</td>
+                                            <td>{{ comprobante.NroSerie }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Correlativo</td>
+                                            <td>{{ comprobante.NroDocumento }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Razón Social / Paciente</td>
+                                            <td>{{ comprobante.RazonSocial }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Imprimir formato 50mm</td>
+                                            <td>
+                                                <template v-if="comprobante.UrlEmisionFactControl">
+                                                    <a :href="`${comprobante.UrlEmisionFactControl}/ticket_50`" target="_blank">Click aquí</a>
+                                                </template>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>Imprimir formato 80MM</td>
+                                            <td>
+                                                <template v-if="comprobante.UrlEmisionFactControl">
+                                                    <a :href="`${comprobante.UrlEmisionFactControl}/ticket`" target="_blank">Click aquí</a>
+                                                </template>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>Imprimir formato A4</td>
+                                            <td>
+                                                <template v-if="comprobante.UrlEmisionFactControl">
+                                                    <a :href="`${comprobante.UrlEmisionFactControl}/a4`" target="_blank">Click aquí</a>
+                                                </template>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </v-col>
+                                <v-col cols="12" sm="6">
+                                    <v-select label="Tipo de nota de crédito" v-model="opcionTipoNota" :items="opcionesTipoNota" 
+                                        item-value="id" item-text="nombre" outlined dense hide-details clearable></v-select>
+                                </v-col>
+                                <v-col cols="12" sm="6">
+                                    <v-text-field type="text" v-model="motivoNota" outlined dense hide-details clearable 
+                                        label="Motivo de nota de crédito" />
+                                </v-col>
+                                <v-col cols="12" class="d-flex align-center justify-center">
+                                    <v-btn :loading="loadingRegistrarNota" title="Registrar nota de crédito" color="primary" dark
+                                        @click="registrarNotaCredito()">Registrar
+                                    </v-btn>
+                                </v-col>
+                                <v-col cols="12" v-if="mostrarFragmentoPagina === 3">
+                                    <h5>Datos de nota de crédito generada</h5><hr>
+                                    <table class="table table-bordered table-hover">
+                                        <tr class="bg bg-success">
+                                            <th>Concepto</th>
+                                            <th>Descripción</th>
+                                        </tr>
+                                        <tr>
+                                            <td>Comprobante</td>
+                                            <td>{{ comprobante.NotaCreditoNumero }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Archivo generado para SUNAT</td>
+                                            <td>{{ comprobante.NotaCreditoFilename }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Imprimir formato 50mm</td>
+                                            <td><a :href="comprobante.NotaCreditoUrl + '/ticket_50'" target="_blank">Click aquí</a></td>
+                                        </tr>
+                                    </table>
+                                </v-col>
+                                </template>
+                            </v-row>
+                        </v-card-text>
+                    </v-card>
+                </v-col>
+            </v-row>
+        </v-card-text>
+    </v-card>
 </template>
 
 <script>

@@ -1,7 +1,7 @@
 <template>
   <v-dialog
     v-model="dialog"
-    width="1000"
+    width="960"
     scrollable
     persistent
     :fullscreen="$vuetify.breakpoint.smAndDown"
@@ -12,82 +12,81 @@
         {{ title }}
 
         <v-spacer></v-spacer>
-        <v-btn icon @click="close()">
+        <v-btn dark fab x-small color="error" @click="close()">
           <v-icon>mdi-close</v-icon>
         </v-btn>
       </v-card-title>
+      <v-divider class="ma-0 mb-2"></v-divider>
       <v-card-text class="pt-3" ref="form">
-        <v-row class="py-1">
-          <v-col cols="4" class=" mt-1 pl-2">
-            <div class="d-block">
-                <v-autocomplete dense outlined
-                clearable
+        <v-row dense>
+          <v-col cols="12" sm="6" md="6">
+              <v-autocomplete dense outlined
                 :loading="loadingMeta"
                 :items="meta.motivoMovimiento"
                 type="search"
                 label="Motivo"
-                placeholder="Motivo"
                 v-model="form.IdMotivo"
                 hide-details
                 :error="form.errors.has('IdMotivo')"
                 :error-messages="form.errors.get('IdMotivo')"
-                :disabled="action !='create'"
+                :readonly="action !='create'"
+                :clearable="action =='create'"
                 @change="selectMotivo()"
-                ></v-autocomplete>
-            </div>
-            <div>
-              <v-alert class="px-2 py-2 body-2">
-                  <strong>Archivador :</strong> {{ (meta.empleado[0]?.text) | capitalize }}
-              </v-alert>
-            </div>
+              ></v-autocomplete>
           </v-col>
-          <v-col cols="8 pt-0 pl-1" v-if="action == 'create'">
-            <fieldset class="border">
-              <legend class="w-auto">
-                  <label class="text-subtitle-2">Filtros</label>
-              </legend>
-              <v-row class="row-2">
-                  <v-col class="d-flex pt-1 pb-0" cols="12" md="4">
+          <v-col cols="12" sm="6" md="6">
+            <v-text-field
+              label="Archivador"
+              :value="meta.empleado[0]?.text"
+              readonly outlined
+              plain dense
+              :loading="loadingMeta"
+              hide-details
+            />
+          </v-col>
+          <v-col cols="12" class="mt-2" v-if="action == 'create'">
+            <v-card>
+              <v-card-subtitle class="pt-2 pb-2 d-flex white--text" dark style="background-color: #144c6f">
+                FILTROS
+              </v-card-subtitle>
+              <v-divider class="ma-0"></v-divider>
+              <v-card-text>
+                <v-row dense>
+                  <v-col :cols="form.IdMotivo == '7' ? '12' : '10'" sm="5" md="4">
                       <v-text-field dense outlined
                         ref="nroArchivo"
                         @keyup.enter="getDataCitasAsignadas()"
                         @input = "handleInputHc()"
                         v-model="form.Hc"
                         type="number"
+                        :min="1"
                         label="N° Archivo"
                         hide-details="auto"
                         :error="form.errors.has('Hc')"
                         :readonly="action !='create'" 
                       ></v-text-field>
                   </v-col>
-                  <v-col class="d-flex pb-0 pt-1" cols="12" md="6">
+                  <v-col cols="10" sm="6" md="7" v-if="form.IdMotivo == '7'">
                     <v-text-field dense outlined
-                        v-if="form.IdMotivo == '7'"
-                        v-model="origen"
+                        v-model="origen" hide-details="auto"
                         label="Servicio Origen"
-                        placeholder="Servicio Origen"
-                        readonly
-                      >
+                        readonly>
                       </v-text-field>
-
                   </v-col>
-                  <v-col class="d-flex pt-1 pb-0 ml-auto" cols="12" md="2">
-                    <v-btn class="mx-2" fab dark x-small color="primary" @click=" form.IdMotivo =='7' ?  addTransferenciaServicios()  :  getDataCitasAsignadas()" >
-                        <v-icon dark >
-                            mdi-magnify
-                        </v-icon>
+                  <v-col cols="2" sm="1">
+                    <v-btn fab small class="primary" hide-details @click=" form.IdMotivo =='7' ?  addTransferenciaServicios()  :  getDataCitasAsignadas()" >
+                        <v-icon>mdi-magnify</v-icon>
                     </v-btn>
                   </v-col>
-              </v-row>
-              <!-- Segunda Fila -->
-              <v-row class="row-2 mb-1">
-                  <v-col class="d-flex pt-1 pr-0" cols="12" md="8">
+                </v-row>
+                <!-- Segunda Fila -->
+              <v-row dense>
+                  <v-col cols="12" sm="7" md="8">
                       <v-autocomplete dense outlined
                           clearable
                           :loading="loadingMeta"
                           :items="meta.servicios"
                           label="Servicio Destino"
-                          placeholder="Servicio Destino"
                           v-model="form.IdServicioDestino"
                           hide-details
                           :disabled="readonly"
@@ -97,12 +96,11 @@
                           @keyup.enter="getDataCitasAsignadas()"
                       ></v-autocomplete>
                   </v-col>
-                  <v-col class="d-flex pb-0 pt-1 pr-4" cols="12" md="4">
+                  <v-col cols="12" sm="5" md="4">
                       <v-select dense outlined
                           clearable
                           :items="turnos"
                           label="Turno"
-                          placeholder="Turno"
                           v-model="form.Turno"
                           hide-details
                           :disabled="readonly"
@@ -112,13 +110,12 @@
                   </v-col>
               </v-row>
               <!-- tercera fila-->
-              <v-row v-if="!esGenerico">
-                <v-col class="d-flex pt-1 pr-0" cols="12" md="3">
+              <v-row dense v-if="!esGenerico">
+                <v-col cols="12" sm="4" md="4">
                     <v-select dense outlined
                         clearable
                         :items="operadorFiltro"
                         label="Operador"
-                        placeholder="Operador"
                         v-model="form.operadorFiltro"
                         hide-details
                         :disabled="readonly"
@@ -126,34 +123,34 @@
                         :error-messages="form.errors.get('operadorFiltro')"
                     ></v-select>
                 </v-col>
-                <v-col class="d-flex pb-0 pt-1 pr-4" cols="12" md="4">
+                <v-col :cols="form.operadorFiltro == 'entre' ? '6' : '12'" sm="4" md="4">
                   <v-text-field dense outlined clearable
                     v-model="form.Fecha"
-                    label="Fecha"
+                    label="Fecha" hide-details="auto"
                     :error="form.errors.has('Fecha')"
                     @keyup.enter="getDataCitasAsignadas()"
                     type="date"
                   ></v-text-field>
                 </v-col>
-                <v-col class="d-flex pb-0 pt-1 pr-0" cols="12" md="4" v-if="form.operadorFiltro == 'entre'">
+                <v-col :cols="form.operadorFiltro == 'entre' ? '6' : '12'" sm="4" md="4" v-if="form.operadorFiltro == 'entre'">
                   <v-text-field dense outlined clearable
                     v-model="form.FechaHasta"
-                    label="Hasta"
+                    label="Hasta" hide-details="auto"
                     @keyup.enter="getDataCitasAsignadas()"
                     type="date">
                   </v-text-field>
                 </v-col>
               </v-row>
-            </fieldset>
+              </v-card-text>
+            </v-card>
           </v-col>
         </v-row>
         <v-row>
           <v-col cols="12" md="12">
             <v-tabs
                 v-model="tab"
-                background-color="blue-grey darken-3"
-                dark
-                align-tabs="center"
+                background-color="blue lighten-5"
+                show-arrows
                 >
                 <v-tab>Historias</v-tab>
                 <v-tab>Datos Complementarios</v-tab>
@@ -173,6 +170,7 @@
                 <!-- DATOS COMPLEMENTARIOS -->
                 <DatosComplementarios 
                   :form="form"
+                  :action="action" 
                   :empleadoArchivo="empleadoArchivo"
                   :empleadosTransporte="empleadosTransporte"
                   :empleadosRecepcion="empleadosRecepcion"
@@ -228,7 +226,7 @@ export default {
       noGenerico: [1,2,3,7,9], // IdMotivos
       apiResource: '/archivoclinico/movimiento-hc',
       icon: "mdi-folder-move",
-      title: "Registro - Movimiento Historia Clínica",
+      title: "REGISTRO - MOVIMIENTO HISTORIA CLÍNICA",
       dialog: false,
       saving: false,
       loading: false,

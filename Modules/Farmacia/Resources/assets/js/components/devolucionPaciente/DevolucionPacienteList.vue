@@ -6,36 +6,36 @@
                 <template #crud>
                     <v-col cols="auto">
                         <v-spacer></v-spacer>
-                        <v-btn color="error" small outlined @click="print('pdf')" :loading="form.busy">
+                        <v-btn color="error" small @click="print('pdf')" :loading="form.busy">
                             <VueIcon icon="mdi-file-pdf-box" left></VueIcon>
                             EXPORTAR
                         </v-btn>
-                        <v-btn color="success" small outlined @click="print('excel')" :loading="form.busy">
-                            <VueIcon icon="mdi-file-excel-outline" left></VueIcon>
+                        <v-btn color="success" small @click="print('excel')" :loading="form.busy">
+                            <VueIcon icon="mdi-file-excel" left></VueIcon>
                             EXPORTAR
                         </v-btn>
                     </v-col>
                 </template>
                 <template #body.append>
-                    <v-col md="2">
+                    <v-col cols="12" sm="6" md="3">
                         <v-autocomplete label="Farmacia" :items="almacenes" v-model="form.almacenId" hide-details dense
                             outlined clearable></v-autocomplete>
                     </v-col>
-                    <v-col md="2">
+                    <v-col cols="12" sm="6" md="3">
                         <v-autocomplete label="Personal" :items="meta.empleados" v-model="form.empleadoId" hide-details
                             dense outlined clearable></v-autocomplete>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="12" sm="5" class="custom-campo">
                         <v-text-field label="Fecha Inicio" type="date" v-model="form.fechaInicio" hide-details dense
                             outlined clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="12" sm="5" class="custom-campo">
                         <v-text-field label="Fecha Fin" type="date" v-model="form.fechaFin" hide-details dense outlined
                             clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-spacer></v-spacer>
+                    <!-- <v-spacer></v-spacer> -->
                 </template>
             </CDataFilter>
         </v-card-subtitle>
@@ -62,16 +62,17 @@
                     {{ $moment(item.FechaCreacion, "YYYY-MM-DD HH:mm").format("DD/MM/YYYY HH:mm") }}
                 </template>
                 <template #Estado="{ item }">
-                    <v-chip :color="item.EstadoColor" label outlined small>{{ item.Estado }}</v-chip>
+                    <v-chip :color="item.EstadoColor" x-small>{{ item.Estado }}</v-chip>
                 </template>
                 <template #actions="{ item }">
                     <CDataActionsDial hiddeEdit :hiddeDelete="hiddeDelete(item)"
                         @click="$emit('click:crud', $event, item)" :permissions="permissions">
-                        <template #body.prepend>
-                            <v-btn v-if="$can(permissions, 'C')" fab x-small color="success" title="TICKET"
+                        <template #body.append>
+                            <v-list-item v-if="$can(permissions, 'C')" title="Ticket"
                                 @click="ticket(item)">
-                                <v-icon>mdi-file-document </v-icon>
-                            </v-btn>
+                                <v-icon small left class="warning--text">mdi-invoice-text-outline</v-icon>
+                                <v-list-item-title class="warning--text">Ticket</v-list-item-title>
+                            </v-list-item>
                         </template>
                     </CDataActionsDial>
                 </template>
@@ -87,7 +88,7 @@ import { mapState, mapActions } from "vuex";
 export default {
     data: () => ({
         apiUrl: "/farmacia/reportes/devoluciones-paciente",
-        title: "DEVOLUCIONES-PACIENTE",
+        title: "DEVOLUCIONES PACIENTE",
         icon: "mdi-clipboard-arrow-down-outline",
         permissions: "NI",
         form: new Form({
@@ -102,18 +103,18 @@ export default {
         }),
         meta: [],
         headers: [
-            { text: 'N° Movimiento', value: 'MovNumero' },
-            { text: 'Tipo', value: 'MovTipo' },
-            { text: 'Origen', value: 'AlmacenOrigen' },
+            { text: 'N° Movimiento', value: 'MovNumero', align: 'center' },
+            { text: 'Tipo', value: 'MovTipo', align: 'center' },
+            { text: 'Origen', value: 'AlmacenOrigen', align: 'center' },
             { text: 'Destino', value: 'AlmacenDestino' },
-            { text: 'Tipo Doc.', value: 'TipoDocAbreviatura' },
-            { text: 'N° Documento', value: 'DocumentoNumero' },
-            { text: 'Estado', value: 'Estado' },
-            { text: 'Concepto', value: 'TipoConcepto' },
-            { text: 'Total', value: 'Total' },
-            { text: 'N° Cuenta', value: 'Cuenta' },
+            { text: 'Tipo Documento', value: 'TipoDocAbreviatura', align: 'center' },
+            { text: 'N° Documento', value: 'DocumentoNumero', align: 'center' },
+            { text: 'Estado', value: 'Estado', align: 'center' },
+            { text: 'Concepto', value: 'TipoConcepto', align: 'center' },
+            { text: 'Total', value: 'Total', align: 'center' },
+            { text: 'N° Cuenta', value: 'Cuenta', align: 'center' },
             { text: 'Empleado', value: 'Empleado' },
-            { text: 'Fecha', value: 'FechaCreacion' },
+            { text: 'Fecha Registro', value: 'FechaCreacion', align: 'center' },
             // { text: '', value: 'actions', sortable: false, "width": "1rem" },
         ],
     }),
@@ -177,4 +178,10 @@ export default {
 .fix-check-lbl>>>label {
     margin-bottom: 0px !important;
 }
+@media (min-width: 960px) {  /* breakpoint lg de Vuetify */
+        .custom-campo {
+            flex: 0 0 22.00% !important;  /* 2.5/12 = 20.8333% */
+            max-width: 22.00% !important;
+        }
+    }
 </style>

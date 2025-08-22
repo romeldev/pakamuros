@@ -20,8 +20,8 @@
 
                     <v-row dense>
                         <v-col cols="12" sm="6">
-                            <v-text-field dense filled rounded
-                                placeholder="Buscar" clearable
+                            <v-text-field dense filled rounded outlined
+                                label="Buscar Paquete" clearable
                                 v-model="search"
                                 append-icon="mdi-magnify"
                                 @keyup.enter="getData()"
@@ -34,7 +34,7 @@
                                 :items="diagnosticos"
                                 item-value="IdAtencionDiagnostico"
                                 item-text="Diagnostico"
-                                placeholder="Diagnóstico"
+                                label="Seleccione Diagnóstico"
                                 v-model="diagnostico"
                                 @keyup.enter="getData()"
                                 hide-details="auto"

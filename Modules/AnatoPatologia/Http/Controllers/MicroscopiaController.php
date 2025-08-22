@@ -52,6 +52,7 @@ class MicroscopiaController extends Controller
         try {
             // Actualizar el estado del informe
             $microscopia->EstadoPro = $request->EstadoPro;
+            $microscopia->EsPositivo = $request->EsPositivo;
             $microscopia->save();
             $microscopia->IdTipoSolicitud = $request->input('IdTipoSolicitud');
 

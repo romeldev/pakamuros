@@ -75,6 +75,7 @@ use Modules\Reporte\Traits\ReporteTopico;
 // use Modules\Topico\Models\DiagnosticoTopico;
 use Modules\Topico\Models\MotivoTopico;
 use Modules\Common\Models\Empleado as ModelsEmpleado;
+use Modules\Rehabilitacion\Models\SesionTerapia;
 
 class Atencion extends ModelSIGH
 {
@@ -140,7 +141,8 @@ class Atencion extends ModelSIGH
         'IdCuentaOrigen',
         'IdTriajeIngreso',
         'IntraExtraMural',
-        'Interconsulta'
+        'Interconsulta',
+        'IdOrdenTerapia'
     ];
 
     protected $casts = [
@@ -192,6 +194,7 @@ class Atencion extends ModelSIGH
         'IdCuentaOrigen' => 'integer',
         'IdTriajeIngreso' => 'integer',
         'Interconsulta' => 'boolean',
+        'IdOrdenTerapia' => 'integer',
     ];
 
     protected $appends = [
@@ -450,6 +453,15 @@ class Atencion extends ModelSIGH
     public function ordenesTerapias()
     {
         return $this->hasMany(OrdenTerapia::class, 'IdAtencion', 'IdAtencion');
+    }
+
+    public function sesionTerapia()
+    {
+        return $this->hasOne(OrdenTerapia::class, 'IdAtencion', 'IdAtencion');
+    }
+    public function sesionesTerapia()
+    {
+        return $this->hasMany(SesionTerapia::class, 'IdAtencion');
     }
 
     public function historiaEmergencia()
@@ -786,6 +798,10 @@ class Atencion extends ModelSIGH
     public function atencionV()
     {
         return $this->belongsTo(Atencion::class, 'IdAtencionV', 'IdAtencion')->withDefault();
+    }
+    public function ordenTerapia()
+    {
+        return $this->belongsTo(OrdenTerapia::class, 'IdOrdenTerapia', 'IdOrdenTerapia')->withDefault();
     }
 
     // Interconsultas
