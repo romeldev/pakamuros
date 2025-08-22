@@ -514,7 +514,7 @@ class Orden extends ModelBase
         $orden['examenes'] = [];
         if ($cuenta->OrdenExterna) {
             $procedimientos = $cuenta->admisionProcedimientos;
-            $examenes = ExamenPlantilla::whereIn('codigo', $procedimientos->pluck('Item.Codigo')->IsActive()->toArray())->get();
+            $examenes = ExamenPlantilla::query()->IsActive()->whereIn('codigo', $procedimientos->pluck('Item.Codigo')->toArray())->get();
             foreach ($examenes as  $value) {
                 $detalle = $procedimientos->where('Item.Codigo', $value->codigo)->first();
                 for ($i = 0; $i < $detalle->CantidadSolicitada; $i++) {
@@ -525,7 +525,7 @@ class Orden extends ModelBase
             //save examenes
             if ($ordenMed) {
                 $detalles = $ordenMed->Detalles;
-                $examenes = ExamenPlantilla::whereIn('codigo', $detalles->pluck('Item.Codigo')->IsActive()->toArray())->get();
+                $examenes = ExamenPlantilla::query()->IsActive()->whereIn('codigo', $detalles->pluck('Item.Codigo')->toArray())->get();
                 foreach ($examenes as  $value) {
                     $detalle = $detalles->where('Item.Codigo', $value->codigo)->first();
                     for ($i = 0; $i < $detalle->CantidadPedida; $i++) {
