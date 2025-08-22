@@ -7,6 +7,7 @@ use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\Maestra\OrigenAtencion;
 use App\SIGH\Models\Maestra\TipoServicio;
 use Illuminate\Foundation\Http\FormRequest;
+use App\SIGH\Models\Maestra\TipoReferencia;
 
 class AdmisionRequest extends FormRequest
 {
@@ -43,6 +44,12 @@ class AdmisionRequest extends FormRequest
             $rules['IdTipoReferenciaOrigen'] = 'required';
             $rules['NroReferenciaOrigen'] = ['required'];
             $rules['IdEstablecimientoOrigen'] = 'required';
+            $rules['FechaReferencia'] = 'nullable|date';
+            if($this->IdTipoReferenciaOrigen) {
+                if(param('ADMISION.VALIDA_REFERENCIA') && $this->IdTipoReferenciaOrigen==TipoReferencia::MINSA) {
+                    $rules['IdReferenciaOrigen'] = 'required';
+                }
+            }
         }
 
         if( $this->FechaHoraIngreso ){

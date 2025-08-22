@@ -2,6 +2,7 @@
 
 namespace Modules\SISPRO\Traits;
 
+use App\Models\Atencion;
 use App\Services\ReniecService;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Maestra\Establecimiento;
@@ -129,6 +130,15 @@ trait ReferenciaBuilder
 
         $detalles = $recetas->pluck('Detalles')->flatten()->where('Item.TipoProducto', 0)->values();
 
+        // Consolidar por producto y diagnostico
+        $detalles = $detalles
+            ->groupBy(fn($d) => $d->idItem . '_' . $d->idDiagnostico)
+            ->map(function($group) {
+                $first = $group->first();
+                $first->CantidadPedida = $group->sum('CantidadPedida');
+                return $first;
+            })->values();
+
         $diagnosticos = $this->SolicitudDiagnosticos;
 
         $data = $detalles->map(function($detalle, $key) use($diagnosticos) {
@@ -148,14 +158,18 @@ trait ReferenciaBuilder
                 'NumeroDx' => $numeroDx,
             ]);
         });
-
+        //dd($data->toArray());
 
         $this->setRelation('SolicitudTratamientos', $data);
+
+        //dd($this->SolicitudTratamientos);
     }
 
     public function buildDiagnosticos()
-    {
-        $data = $this->Atencion->AtencionDiagnosticos->map(function($item, $key){
+    {   
+        $diagnosticos = $this->atencion->IdTipoServicio == TipoServicio::CONSULTA_EXTERNA ?  $this->Atencion->AtencionDiagnosticos : $this->atencion->Evoluciones->pluck('EvolucionDiagnosticos')->flatten();
+
+        $data = $diagnosticos->unique('IdDiagnostico')->values()->map(function($item, $key){
             $tipoDx = TipoDx::find($item->SubClasificacionDx->Codigo);
             return new SolicitudDiagnostico([
                 'Codigo' => trim($item->Diagnostico->CodigoHis),

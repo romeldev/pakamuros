@@ -75,11 +75,12 @@ use Modules\Reporte\Traits\ReporteTopico;
 // use Modules\Topico\Models\DiagnosticoTopico;
 use Modules\Topico\Models\MotivoTopico;
 use Modules\Common\Models\Empleado as ModelsEmpleado;
+use Modules\Refcon\Traits\ReferenciaAtencionBuilder;
 use Modules\Rehabilitacion\Models\SesionTerapia;
 
 class Atencion extends ModelSIGH
 {
-    use \Awobaz\Compoships\Compoships, ReporteHistoriaCe, ReporteTopico;
+    use \Awobaz\Compoships\Compoships, ReporteHistoriaCe, ReporteTopico, ReferenciaAtencionBuilder;
 
     protected $table = 'SIGH.dbo.Atenciones';
 

@@ -114,11 +114,25 @@ export default {
             // verificar si el diagnostico no esta usando en un tratamiento
             const medicamentoFound = this.form.Tratamientos.find(x => x.CodigoDx === item.Codigo)
             if(medicamentoFound) {
-                this.$toast('warning', `El diagnóstico <b>${item.Codigo}</b> está siendo usado en un tratamiento.`)
+                this.$store.dispatch("DIALOG_CONFIRM", {
+                    title: "Eliminar Diagnóstico",
+                    message: `Se eliminará tambien los tratamientos asociados, Desea continuar?`,
+                    callback: () => {
+                        this.removeTratamiento(item.Codigo)
+                    },
+                });
+                //this.$toast('warning', `El diagnóstico <b>${item.Codigo}</b> está siendo usado en un tratamiento.`)
                 return
             }
             const index = this.form.Diagnosticos.findIndex(x => x.Codigo === item.Codigo)
             this.form.Diagnosticos.splice(index, 1)
+            //this.$toast('success', `El diagnóstico eliminado`)
+        },
+
+        removeTratamiento(codigoDx){
+            const index = this.form.Diagnosticos.findIndex(x => x.Codigo === codigoDx)
+            this.form.Diagnosticos.splice(index, 1)
+            this.form.Tratamientos = this.form.Tratamientos.filter( item => item.CodigoDx !== codigoDx)
         }
     }
 }

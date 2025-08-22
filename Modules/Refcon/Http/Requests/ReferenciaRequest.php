@@ -5,6 +5,8 @@ namespace Modules\Refcon\Http\Requests;
 use Carbon\Carbon;
 use Illuminate\Foundation\Http\FormRequest;
 use Modules\Refcon\Models\Maestro\Estado;
+use Modules\Refcon\Models\Maestro\Upss;
+use Illuminate\Support\Str;
 
 class ReferenciaRequest extends FormRequest
 {   
@@ -124,8 +126,12 @@ class ReferenciaRequest extends FormRequest
             $rules['Procedimientos.*.Grupo'] = 'required|in:P,I,L,B';
         }
 
+        $upsDestino = Upss::find($this->CodigoUpssDestino);
+        $acompania = false;
+        if($upsDestino && Str::contains($upsDestino->Descripcion, ['PRIORIDAD 1', 'PRIORIDAD 2'])) $acompania = true;
+
         // ResponsableAcompania
-        if($this['ResponsableAcompania.NroDocumento']){
+        if($this['ResponsableAcompania.NroDocumento'] || $acompania){
             $rules['ResponsableAcompania.CodigoDocumento'] = 'required|integer|exists:RefDocumentos,Codigo';
             $rules['ResponsableAcompania.NroDocumento'] = 'required|digits_between:8,15';
             $rules['ResponsableAcompania.ApellidoPaterno'] = 'required|string|max:150';

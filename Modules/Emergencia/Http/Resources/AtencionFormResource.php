@@ -53,6 +53,7 @@ class AtencionFormResource extends JsonResource
             'NroReferenciaOrigen' => $this->DatosAdicionales->NroReferenciaOrigen,
             'EstablecimientoOrigen' => $this->getEstablecimientoOrigen(),
             'FechaReferencia' => $this->DatosAdicionales->FechaReferencia,
+            'IdReferenciaOrigen' => $this->DatosAdicionales->IdReferenciaOrigen,
 
             // 'IdTriaje' => $this->triajeIngreso->IdTriaje,
 

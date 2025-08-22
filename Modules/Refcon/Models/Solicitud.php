@@ -20,6 +20,7 @@ use Modules\Refcon\Models\Maestro\TipoRegistro;
 use Modules\Refcon\Models\Maestro\Transporte;
 use Modules\Refcon\Models\Maestro\Upss;
 use Modules\SISPRO\Traits\ReferenciaBuilder;
+use phpDocumentor\Reflection\Types\This;
 
 class Solicitud extends ModelBase {
 
@@ -167,9 +168,14 @@ class Solicitud extends ModelBase {
         ;
     }
 
-    public function tratamientos()
+    /*public function tratamientos()
     {
         return $this->belongsToMany(Medicamento::class, SolicitudTratamiento::class, 'IdSolicitud', 'Codigo', 'IdSolicitud', 'Codigo');
+    }*/
+
+    public function tratamientos()
+    {
+        return $this->hasMany(SolicitudTratamiento::class, 'IdSolicitud', 'IdSolicitud');
     }
 
     public function procedimientos()
@@ -336,7 +342,7 @@ class Solicitud extends ModelBase {
 
     public function saveDiagnosticos($data)
     {
-        $data = collect($data)->mapWithKeys(function ($row, $key) {
+        $data = collect($data)->values()->mapWithKeys(function ($row, $key) {
             return [
                 $row['Codigo'] => [
                     'Tipo' => SolicitudDiagnostico::TIPO_EGRESO,
@@ -345,14 +351,17 @@ class Solicitud extends ModelBase {
                 ]
             ];
         })->toArray();
+
+        //dd($data);
         $this->Diagnosticos()->sync($data);
     }
 
     public function saveTratamientos($data)
     {
-        $diagnosticos = $this->SolicitudDiagnosticos;
-        $data = collect($data)->mapWithKeys(function ($row, $key) use($diagnosticos) {
-            $dx = $diagnosticos->where('Codigo', $row['CodigoDx'])->first();
+        //$diagnosticos = $this->SolicitudDiagnosticos;
+
+        /*$data = collect($data)->values()->mapWithKeys(function ($row, $key) { // no genera el correlativo de Numero
+            //$dx = $diagnosticos->firstWhere('Codigo', $row['CodigoDx']);
             return [
                 $row['Codigo'] => [
                     'Numero' => $key+1,
@@ -360,12 +369,32 @@ class Solicitud extends ModelBase {
                     'Frecuencia' => $row['Frecuencia'],
                     'Periodo' => $row['Periodo']?? null,
                     'CodigoUnidad' => $row['CodigoUnidad']?? null,
-                    'CodigoDx' => $dx->Codigo,
-                    'NumeroDx' => $dx->NumeroDx,
+                    'CodigoDx' => 'N185',//$dx->Codigo,
+                    'NumeroDx' => 1,//$dx->NumeroDx,
                 ]
             ];
-        })->toArray();
-        $this->Tratamientos()->sync($data);
+        })->toArray();*/
+
+        $diagnosticos = $this->SolicitudDiagnosticos;
+        //dd(collect($data)->values());
+        $data = collect($data)->values()->map(function($row, $key) use($diagnosticos) {
+            $dx = $diagnosticos->firstWhere('Codigo', $row['CodigoDx']);
+
+            return new SolicitudTratamiento([
+                'Numero' => ($key+1),
+                'Codigo' => $row['Codigo'],
+                'Cantidad' => $row['Cantidad'],
+                'Frecuencia' => $row['Frecuencia'] ?? null,
+                'Periodo' => $row['Periodo'] ?? null,
+                'CodigoUnidad' => $row['CodigoUnidad']?? null,
+                'CodigoDx' => $dx->Codigo,
+                'NumeroDx' => $dx->NumeroDx,
+            ]);
+        });
+
+        $this->Tratamientos()->delete();
+        $this->Tratamientos()->saveMany($data);
+        //$this->Tratamientos()->sync($data);
     }
 
     public function saveProcedimientos($data)

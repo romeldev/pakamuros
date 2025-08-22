@@ -88,6 +88,7 @@
                                 @click:append="openBuscarServicios('Destino')"
                                 :disabled="readonly"
                                 :clearable="clearable"
+                                readonly
                             ></v-text-field>
                         </v-col>
                         <!-- IdEspecialidad -->
@@ -238,6 +239,15 @@ export default {
 
         }
     },
+
+    /*watch:{
+        'form.UpssDestinoDescripcion'(newVal){
+            if (!newVal) {
+                this.form.CodigoUpssDestino = null
+            }
+            
+        }
+    },*/
 
     computed: {
 
